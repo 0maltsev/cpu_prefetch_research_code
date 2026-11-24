@@ -1,0 +1,15 @@
+{
+  "io": "rchar: 7103445058\nwchar: 272604646\nsyscr: 699290\nsyscw: 5003\nread_bytes: 0\nwrite_bytes: 25100288\ncancelled_write_bytes: 0\n",
+  "monotonic_ns": 1971709752104051,
+  "namespace_files": [
+    "intent.json",
+    "owner.lock",
+    "ready.json",
+    "reuse-intent.json",
+    "stand-history.json"
+  ],
+  "observed_at_utc": "2026-11-24T15:46:15.455245+00:00",
+  "schedstat": "370179232868 71864412 2699\n",
+  "source_author_exists": true,
+  "wchan": "0"
+}

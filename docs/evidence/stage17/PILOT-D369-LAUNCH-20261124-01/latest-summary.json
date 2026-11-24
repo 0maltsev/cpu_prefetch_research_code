@@ -1,0 +1,27 @@
+{
+  "automatic_restarts": 0,
+  "estimated_elapsed_seconds_range": [
+    43200,
+    50400
+  ],
+  "invocation_id": "6b3c908f6ea440d287ebee2a44a280fd",
+  "main_pid": 405145,
+  "observed_at_utc": "2026-11-24T15:46:29.193535+00:00",
+  "original_deadline_estimated_utc": "2026-11-25T13:16:55.131757+00:00",
+  "original_source_files": 108,
+  "phase18_authority": false,
+  "qualification_started": false,
+  "scientific_captures_collected": 0,
+  "scientific_captures_planned": 180,
+  "source_generation_repeated": false,
+  "source_jobs": 36,
+  "source_verification_completed": false,
+  "source_verification_deadline_estimated_utc": "2026-11-24T19:42:12.979344+00:00",
+  "stage17_complete": false,
+  "status": "RUNNING_FIRST_RETAINED_SOURCE_VERIFICATION",
+  "window_binding": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "end_monotonic_ns": 2049149428595552,
+    "start_monotonic_ns": 1962749428595552
+  }
+}

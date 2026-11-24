@@ -1,0 +1,129 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "size_bytes": 4117,
+      "sha256": "eed16c8d9a2ff1ef156da7fa95a4e9ef83cc0c34ba0bfe571531abcda5f9f3f5"
+    },
+    {
+      "path": "d369-install-service.py",
+      "size_bytes": 3129,
+      "sha256": "824068abde02a717f970715ded9d61ecce77b5374197a324b33e6454279c0a6a"
+    },
+    {
+      "path": "d369-install-units.py",
+      "size_bytes": 3845,
+      "sha256": "64dbbcb597011b3ff8200f6b68887274794fd282c54a29151da30eb66b6ea4fa"
+    },
+    {
+      "path": "d369-poll.py",
+      "size_bytes": 2647,
+      "sha256": "e7f1dc5592ba64ecb1fe7dd70a7540a97bfd89ceb8d1f1684b11456ffd97e272"
+    },
+    {
+      "path": "d369-service-cleanup.json",
+      "size_bytes": 274,
+      "sha256": "2a53b7f500a0737d858a68031214449a9e1b3997d59068f4a6b1c6e6487ff3cf"
+    },
+    {
+      "path": "d369-service-package.json",
+      "size_bytes": 392,
+      "sha256": "7ce9ecd7c32241e4e1ab00ac681d2dd2890dea88e019b973f5314d8722f79d01"
+    },
+    {
+      "path": "d369-service-profile.json",
+      "size_bytes": 7229,
+      "sha256": "e1d35b195b53be4932c68f98980493100c48cc1b3a6fe676b0e927eb3c00c729"
+    },
+    {
+      "path": "d369-stand-install-final.json",
+      "size_bytes": 267,
+      "sha256": "99a278244f2a50f18766bcde9ef1395c9ee15290c33dd1acd1594b605aadeae6"
+    },
+    {
+      "path": "d369-stand-install-final.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "d369-stand-preflight.json",
+      "size_bytes": 3761,
+      "sha256": "7867e21b7dc56eeb256d5fdc9b5261028295e9558489e931ab233227a5992c39"
+    },
+    {
+      "path": "d369-stand-preflight.py",
+      "size_bytes": 2240,
+      "sha256": "4792600d798781217c12b0089e3db7240dba47a56539ebe985a4518cd8ccc977"
+    },
+    {
+      "path": "d369-stand-preflight.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "d369-stand-units-final.json",
+      "size_bytes": 3350,
+      "sha256": "a1ca01291713e60dcf634bca833f72ff82d350c7bb2472a1bcb862a52ebae60b"
+    },
+    {
+      "path": "d369-stand-units-final.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "d369-start-once.py",
+      "size_bytes": 3904,
+      "sha256": "c1e1e05d4fad9a0e3c0232fc10a0d198acd6a2aee5d93d025c2c297d9ff87ab5"
+    },
+    {
+      "path": "d369-start-request-final.json",
+      "size_bytes": 3507,
+      "sha256": "96ff1f6776487df8abd3c610252dc6f9d7f641bacd5ba7ac1dc6871c1bf1d1f6"
+    },
+    {
+      "path": "d369-start-request-final.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "d369-startup-progress.json",
+      "size_bytes": 465,
+      "sha256": "2171a333c103013b55f5092372e32ed42e302e3463f09a6c3013b664fb1eddfc"
+    },
+    {
+      "path": "d369-status-1.json",
+      "size_bytes": 1967,
+      "sha256": "dc811962d323384c2ecf08d698748c431e30e43958da2dd541175836973deafe"
+    },
+    {
+      "path": "d369-status-2.json",
+      "size_bytes": 1967,
+      "sha256": "9790092b49df18dd54fd4ac7e46b0324cb13cbaee4077b963ecf5bd8553c56b1"
+    },
+    {
+      "path": "d369-status-3.json",
+      "size_bytes": 4079,
+      "sha256": "eee90061bc5cc1a9e943fb3a4ee4120c4c5903afad44e1a9ffee201005de06e9"
+    },
+    {
+      "path": "d369-status-4.json",
+      "size_bytes": 4079,
+      "sha256": "b4e32e2ebab129c328419b9841a0ded59e86d050cb830de35027b749d98730a5"
+    },
+    {
+      "path": "d369-status-5.json",
+      "size_bytes": 4079,
+      "sha256": "8df5c88383fc557c871e325832702fbb90d159dd164a4dfa16b73c49d2b24953"
+    },
+    {
+      "path": "d369-status-6.json",
+      "size_bytes": 5637,
+      "sha256": "15fc50409e403efa44c377b1cbf04781a8567ecb7be726ba8aa4ffea7c46e84b"
+    },
+    {
+      "path": "latest-summary.json",
+      "size_bytes": 914,
+      "sha256": "5b62defa6ae922d20e76c6228c2b3b0c3dd2740bc3d73dcc51d280980c251dbc"
+    }
+  ]
+}

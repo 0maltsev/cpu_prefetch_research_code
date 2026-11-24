@@ -1,0 +1,75 @@
+{
+  "actual_unit": {
+    "ActiveState": "activating",
+    "ControlPID": "405140",
+    "InvocationID": "6b3c908f6ea440d287ebee2a44a280fd",
+    "MainPID": "0",
+    "NRestarts": "0",
+    "SubState": "start-pre"
+  },
+  "automatic_retry": false,
+  "deadline_reset": false,
+  "eligibility": {
+    "approval_sha256": "07c275aacc4274d3b83cafd6c309dc90cf860c25a85086feedf2f7bf04aa519d",
+    "deadline_reset": false,
+    "execution_authority": false,
+    "failed_metadata_charge_ns": 30000000000,
+    "old_failure_preserved": true,
+    "old_live_owners_reconstructed": false,
+    "original_bank_metadata_verified": true,
+    "original_files": [
+      {
+        "path": "controller-failure.json",
+        "sha256": "73b98488cb8213f017dcfe19dbd9e7217a4835580e7abaff385ef3d14094f06f",
+        "size_bytes": 418
+      },
+      {
+        "path": "controller-intent.json",
+        "sha256": "fead30b92e9e65f6d81c067eeb5f7d9c04247fc8bd5365bf566d3be082699cb5",
+        "size_bytes": 377
+      },
+      {
+        "path": "pre-hardware-abort.json",
+        "sha256": "97832098810d7ef7cc8168f2d30dbfbca40ed27f993dc00b0a52933781b5654b",
+        "size_bytes": 1052
+      }
+    ],
+    "original_stop_post_success_durably_verified": true,
+    "phase18_authority": false,
+    "remaining_declared_caps_ns": 71251000000000,
+    "remaining_metadata_ns": 570000000000,
+    "remaining_window_ns": 77859738066068,
+    "source_payload_bytes_read": 0,
+    "source_provenance_verified": false,
+    "stop_post_status_cleared_by_reload": true,
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2049149428595552,
+      "start_monotonic_ns": 1962749428595552
+    }
+  },
+  "estimated_elapsed_seconds_range": [
+    43200,
+    50400
+  ],
+  "loaded_runtime_properties": {
+    "DropInPaths": "",
+    "NeedDaemonReload": "no",
+    "RuntimeMaxUSec": "21h 32min 39s",
+    "TimeoutStartUSec": "2min",
+    "TimeoutStopUSec": "2min"
+  },
+  "measurement_captures_planned": 180,
+  "operator_unit_sha256": "d33aaca8d5ceb82d58ed167eb9c8feb73a5c633edce375307436d0b4883c30b8",
+  "operator_unit_text": "[Unit]\nDescription=Approved once-only descriptive S180 pilot\nOnSuccess=cpu-prefetch-s180-exit-3.service\n[Service]\nType=exec\nUser=root\nGroup=root\nSlice=-.slice\nKillMode=control-group\nSendSIGKILL=yes\nRestart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\nLimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStartSec=120\nTimeoutStopSec=120\nRuntimeDirectory=cpu-prefetch-s180-operator-3\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\nRuntimeMaxSec=77559\nExecStartPre=/usr/bin/python3.14 -B /opt/cpu-prefetch-s180-service-3/stage17_s180_service_v1.py prepare-runtime --profile-sha256 e1d35b195b53be4932c68f98980493100c48cc1b3a6fe676b0e927eb3c00c729\nExecStart=/usr/bin/python3.14 -B /opt/cpu-prefetch-s180-service-3/stage17_s180_service_v1.py run --profile-sha256 e1d35b195b53be4932c68f98980493100c48cc1b3a6fe676b0e927eb3c00c729\nExecStopPost=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-3/stop_post.py\n",
+  "original_window": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "end_monotonic_ns": 2049149428595552,
+    "start_monotonic_ns": 1962749428595552
+  },
+  "requested_at_monotonic_ns": 1971290265768812,
+  "requested_at_utc": "2026-11-24T15:39:15.968900+00:00",
+  "requested_operator_runtime_seconds": 77559,
+  "source_generation_authorized": false,
+  "status": "D369_ONE_APPROVED_START_REQUEST_SENT"
+}

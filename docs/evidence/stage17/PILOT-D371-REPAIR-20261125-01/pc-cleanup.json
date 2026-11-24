@@ -1,0 +1,7 @@
+{
+  "removed_path": "build/stage17-s180-repair-prep/d371-repair-candidate.tar",
+  "size_bytes": 13066240,
+  "sha256": "76409941d79d3645bf2e959cecb7f9cbefee8508f6baa542acba668c62f582ea",
+  "reason": "verified redundant PC deployment transport; protected stand candidate authentication passed",
+  "source_or_raw_deleted": false
+}

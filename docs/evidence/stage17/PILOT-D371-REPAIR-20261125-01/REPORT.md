@@ -38,8 +38,14 @@ software correctness only. Formatting, imported protocol integrity, schema
 fixtures and canonical JSON checks pass. [Checks](d371-contract-final.log).
 
 The failed service remains stopped with its originals retained; no new source,
-qualification or measurement has been started. Clean candidate packaging and
-stand-side read-only authentication/replay follow this source checkpoint.
+qualification or measurement has been started. Clean49-file candidate from revision dba5c721ac5f4d2bdeab8b8ec48a5fb43106c229
+was packaged and installed at a separate protected stand path. Actual stand
+authentication verified the repaired Q15 module was imported from that package;
+it accepted the original Q15 output and signed authorization schema and rejected
+six value/identity/order/extent/counter mutants. No operational entry was called
+and the original failed service has zero processes/restarts.
+[Actual stand proof](d371-stand-candidate.json), [clean package](d371-repair-package.json),
+[fixed installer/replay](d371-install-check-candidate.py).
 
 Restart timing remains a separate constraint. The existing D369 deadline is
 25November16:16:55Moscow and cannot fit all71281seconds of declared work. Closed
@@ -49,3 +55,10 @@ unchanged originals, fresh qualification and all180 captures once, stop on first
 failure and no automatic retry. Estimate12–14h from launch. Its window exception
 is not yet accepted; source/calendar/calibration data have not been discarded.
 [Exact restart scope](../../../decisions/0372-s180-q15-repair-restart-window-proposal.md).
+
+A fresh post-candidate read-only check confirms the same stopped invocation,
+successful stop-post, original MSRs0/CPU0,1,8, empty isolation set and restored
+compact_unevictable_allowed=1. The full declared budget does not fit the old
+deadline. [Fresh stopped/budget inspection](d372-stopped-stand-inspection.json).
+The specific new-window decision was presented to the owner; acceptance remains
+pending. No launch was requested and no deadline was changed.

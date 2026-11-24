@@ -1,0 +1,32 @@
+{
+  "actual_imported_q15": "/opt/cpu-prefetch-s180-service-repair-dba5c72-1/tools/stage17_s180_q15_session_v1.py",
+  "candidate_root": "/opt/cpu-prefetch-s180-service-repair-dba5c72-1",
+  "execution_authority": false,
+  "old_failed_service": {
+    "ActiveState": "failed",
+    "ControlPID": "0",
+    "InvocationID": "6b3c908f6ea440d287ebee2a44a280fd",
+    "MainPID": "0",
+    "NRestarts": "0"
+  },
+  "operational_window_started": false,
+  "original_authorization_schema_accepted": true,
+  "original_output_accepted": true,
+  "pilot_captures_collected": 0,
+  "production_units_modified": false,
+  "profile_files": 49,
+  "profile_sha256": "21c6f55831f245d505eecaea3fd9e106d33319afdaf0aec7fa983a55bbbb9db6",
+  "qualification_performed": false,
+  "rejected_mutants": [
+    "restore-value",
+    "restore-cpu",
+    "restore-order",
+    "restore-missing",
+    "apply-value",
+    "counter"
+  ],
+  "software_inspection_seam": "PACKAGE candidate location for authentication only",
+  "source_payload_bytes_read": 0,
+  "source_revision": "dba5c721ac5f4d2bdeab8b8ec48a5fb43106c229",
+  "status": "D371_CLEAN_CANDIDATE_AUTHENTICATED_AND_ORIGINAL_GATE_REPLAY_PASSED"
+}

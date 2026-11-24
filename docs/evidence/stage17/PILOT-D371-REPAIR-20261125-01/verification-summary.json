@@ -1,5 +1,5 @@
 {
-  "status": "REPAIR_SOFTWARE_VERIFIED_STAND_CANDIDATE_PENDING",
+  "status": "REPAIR_SOFTWARE_AND_ACTUAL_STAND_CANDIDATE_VERIFIED",
   "q15_session_tests": 28,
   "q15_session_sanitized_cpp_peer_exercised": true,
   "service_tests": 12,
@@ -11,5 +11,10 @@
   "initial_service_failure": "unprivileged root-owned source check; final isolated-root 12 cases pass",
   "native_code_changed": false,
   "experiment_restarted": false,
-  "window_exception_accepted": false
+  "window_exception_accepted": false,
+  "clean_candidate_revision": "dba5c721ac5f4d2bdeab8b8ec48a5fb43106c229",
+  "candidate_profile_sha256": "21c6f55831f245d505eecaea3fd9e106d33319afdaf0aec7fa983a55bbbb9db6",
+  "actual_imported_repair_verified": true,
+  "actual_retained_output_replayed": true,
+  "actual_negative_mutants_rejected": 6
 }

@@ -1,0 +1,37 @@
+{
+  "observed_utc": "2026-11-24T21:28:32.153996+00:00",
+  "documents": {
+    "compaction/normal-platform.json": {
+      "execution_authority": false,
+      "owner_sha256": "488112a4d855237ed54fd8360b842a489b51fe749efcf45c78a3b339d40036cd",
+      "platform": {
+        "cpu_isolation_restoration_verified": true,
+        "errors": [],
+        "hardware_restoration_verified": true,
+        "maintenance_restoration_verified": true
+      }
+    },
+    "compaction/guard/prepared.json": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "observed_value": 0,
+      "requested_value": 0,
+      "verified": true
+    },
+    "compaction/guard/intent.json": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "control_path": "/proc/sys/vm/compact_unevictable_allowed",
+      "deadline_monotonic_ns": 2049149428595552,
+      "experiment_authority": false,
+      "observed_prestate": 1,
+      "requested_value": 0,
+      "schema_version": "cpu-prefetch-locked-compaction-intent/1",
+      "supervisor_pid": 405145
+    }
+  },
+  "journal_tail": "2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_q15_session_v1.py\", line 174, in _write_gate\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     require(value['restore_readback']==expected and value['apply_readback']==[\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:         dict(cpu=row['cpu'],complete_value_hex=f\"{int(row['complete_value_hex'],16)|15:016x}\") for row in expected],\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:         'Q15-W exact apply/restore readbacks differ')\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_q15_session_v1.py\", line 61, in require\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     if not value:raise SessionError('S180 Q15: '+message)\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]: stage17_s180_q15_session_v1.SessionError: S180 Q15: Q15-W exact apply/restore readbacks differ\n2026-11-24T22:22:53+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-3.service: Main process exited, code=exited, status=1/FAILURE\n2026-11-24T22:22:55+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-3.service: Failed with result 'exit-code'.\n2026-11-24T22:22:55+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-3.service: Consumed 3h 39min 28.782s CPU time over 3h 43min 39.085s wall clock time, 1.6G memory peak.\n",
+  "pids_absent": {
+    "405145": true,
+    "407793": true
+  },
+  "recovery_cgroup_exists": false
+}

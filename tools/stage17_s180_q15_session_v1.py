@@ -171,7 +171,9 @@ def _write_gate(value,context,authorization_sha):
         require(value[key]==inputs[key],'Q15-W exact R/session lineage differs')
     require(value['authorization_sha256']==authorization_sha,'Q15-W authorization differs')
     expected=inputs['prestate']
-    require(value['restore_readback']==expected and value['apply_readback']==[
+    # HardwarePrefetchWholePlotControl unwinds successful writes in reverse.
+    # Keep CPU identities, complete values, extent and native order exact.
+    require(value['restore_readback']==expected[::-1] and value['apply_readback']==[
         dict(cpu=row['cpu'],complete_value_hex=f"{int(row['complete_value_hex'],16)|15:016x}") for row in expected],
         'Q15-W exact apply/restore readbacks differ')
     # Existing native ADR0150 tolerance, not a new zero-counter requirement.

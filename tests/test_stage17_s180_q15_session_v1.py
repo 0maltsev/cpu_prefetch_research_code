@@ -56,8 +56,44 @@ def templates():
             authorization_sha256='a'*64,q15_r_attempt_sha256='c'*64,q15_r_result_sha256='d'*64,live_prestate_matches=True,
             apply_readback=[dict(cpu=c,complete_value_hex='000000000000000f') for c in (0,1,8)],
             regular_probe=dict(counter_value=0,accepted=True,integrity_verified=True),
-            pointer_probe=dict(counter_value=0,accepted=True,integrity_verified=True),restore_readback=copy.deepcopy(pre),
+            pointer_probe=dict(counter_value=0,accepted=True,integrity_verified=True),restore_readback=copy.deepcopy(pre[::-1]),
             restoration_verified=True,quarantine_operation=dict(performed=False,reason='RESTORATION_VERIFIED'),complete=True)}
+
+
+class WriteGateTests(unittest.TestCase):
+    def original(self):
+        path=Path(__file__).resolve().parents[1]/'docs/evidence/stage17/PILOT-D369-STOP-20261125-01/d369-failure-details-20261125.json'
+        documents=json.loads(path.read_bytes())['documents']
+        output=documents['q15-qualification/q15-w-output-v3.json']['document']
+        context=documents['q15-qualification/q15-w-request.json']['document']
+        return output,context,output['authorization_sha256']
+
+    def test_original_native_reverse_restoration_is_accepted_without_changing_evidence(self):
+        value,context,authorization=self.original();before=copy.deepcopy(value)
+        self.assertEqual([r['cpu'] for r in value['restore_readback']],[8,1,0])
+        session._write_gate(value,context,authorization)
+        self.assertEqual(value,before)
+
+    def test_restore_order_identity_value_and_extent_remain_exact(self):
+        value,context,authorization=self.original()
+        rows=[]
+        forward=copy.deepcopy(value);forward['restore_readback'].reverse();rows.append(forward)
+        duplicate=copy.deepcopy(value);duplicate['restore_readback'][0]=copy.deepcopy(duplicate['restore_readback'][1]);rows.append(duplicate)
+        missing=copy.deepcopy(value);missing['restore_readback'].pop();rows.append(missing)
+        changed=copy.deepcopy(value);changed['restore_readback'][0]['complete_value_hex']='0000000000000010';rows.append(changed)
+        foreign=copy.deepcopy(value);foreign['restore_readback'][0]['cpu']=9;rows.append(foreign)
+        for row in rows:
+            with self.subTest(row=row['restore_readback']),self.assertRaisesRegex(session.SessionError,'apply/restore'):
+                session._write_gate(row,context,authorization)
+
+    def test_apply_readbacks_and_counter_limit_remain_required(self):
+        value,context,authorization=self.original()
+        changed=copy.deepcopy(value);changed['apply_readback'][0]['complete_value_hex']='0000000000000000'
+        with self.assertRaisesRegex(session.SessionError,'apply/restore'):session._write_gate(changed,context,authorization)
+        for role in ('regular_probe','pointer_probe'):
+            changed=copy.deepcopy(value);changed[role]['counter_value']=2001
+            with self.subTest(role=role),self.assertRaisesRegex(session.SessionError,'counter tolerance'):
+                session._write_gate(changed,context,authorization)
 
 
 class SessionTests(unittest.TestCase):

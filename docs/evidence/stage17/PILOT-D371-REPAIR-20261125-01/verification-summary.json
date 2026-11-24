@@ -1,0 +1,15 @@
+{
+  "status": "REPAIR_SOFTWARE_VERIFIED_STAND_CANDIDATE_PENDING",
+  "q15_session_tests": 28,
+  "q15_session_sanitized_cpp_peer_exercised": true,
+  "service_tests": 12,
+  "authorization_tests": 16,
+  "neighbor_qualification_evidence_tests": 15,
+  "neighbor_qualification_evidence_sanitizer_optional_case_skipped": 1,
+  "neighbor_execution_tests": 23,
+  "initial_authorization_schema_failure": "stale old native and evidence root bindings; exact current bindings corrected; final 16 cases pass",
+  "initial_service_failure": "unprivileged root-owned source check; final isolated-root 12 cases pass",
+  "native_code_changed": false,
+  "experiment_restarted": false,
+  "window_exception_accepted": false
+}

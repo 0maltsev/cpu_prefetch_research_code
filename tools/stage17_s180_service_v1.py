@@ -49,6 +49,8 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'tools/stage17_s180_compaction_v1.py','tools/stage17_s180_plan_prepare_v1.py','tools/stage17_s180_source_author_v1.py',
     'tools/stage17_s180_retained_bank_v1.py','tools/stage17_s180_environment_v1.py',
     'tools/stage17_s180_same_window_v1.py',
+    'tools/stage17_s180_q15_session_v1.py',
+    'config/schemas/stage17-s180-q15-authorization-v1.schema.json',
     'tools/stage17_recovery_isolation_core_v1.py',
     'tools/stage17_s180_resource_plan_v1.py','tools/stage17_s180_resource_admission_v1.py',
     'tools/stage17_s180_namespace_admission_v1.py','tools/stage17_s180_calibration_compatibility_v1.py',
@@ -135,7 +137,7 @@ def authenticate(expected):
     sys.path[:0]=[str(PACKAGE/'tools'),str(COMMON/'tools')]
     import stage17_s180_execution_v1 as execution
     import stage17_s180_exit_v1 as exit_check
-    for module in (execution,execution.analysis,execution.qualification,execution.authority,
+    for module in (execution,execution.analysis,execution.qualification,execution.q15,execution.authority,
             execution.journal,execution.authority.signatures,execution.compaction,execution.author,
             execution.author.planning,execution.retained,execution.environment,execution.budgets,execution.resources,
             execution.namespaces,execution.compatibility,execution.admission,execution.restart,exit_check):

@@ -1,0 +1,7 @@
+{
+  "observed_utc": "2026-11-24T21:28:56.127494+00:00",
+  "control_path": "/proc/sys/vm/compact_unevictable_allowed",
+  "observed_value": 1,
+  "expected_original_value": 1,
+  "root_isolated": ""
+}

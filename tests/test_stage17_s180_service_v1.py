@@ -93,6 +93,8 @@ class ProfileTests(unittest.TestCase):
         self.assertNotIn('command',service.MEMBERS);self.assertNotIn('private-key',service.MEMBERS)
         self.assertIn(service.HEADER,service.MEMBERS)
         self.assertIn('tools/stage17_s180_qualification_evidence_v1.py',service.MEMBERS)
+        self.assertIn('tools/stage17_s180_q15_session_v1.py',service.MEMBERS)
+        self.assertIn('config/schemas/stage17-s180-q15-authorization-v1.schema.json',service.MEMBERS)
         self.assertIn('config/schemas/qualification-evidence-v3.schema.json',service.MEMBERS)
 
 

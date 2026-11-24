@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "d369-check-20261125.json",
+      "size_bytes": 13146,
+      "sha256": "aa3aa03823851c514f72da3b007b6f1ebff9d99345a94c6b8f1fb4ce58f4482b"
+    },
+    {
+      "path": "d369-failure-inventory-20261125.json",
+      "size_bytes": 5405,
+      "sha256": "1c9e123210a1fe6dfafa4e029777ee890c3b2095545160a486a9696ec63d4f63"
+    },
+    {
+      "path": "d369-failure-details-20261125.json",
+      "size_bytes": 29515,
+      "sha256": "98095387684e7c9f61da23e9babf8b72794a7727f9335690d5e44d8332735c89"
+    },
+    {
+      "path": "d369-stop-check-20261125.json",
+      "size_bytes": 3417,
+      "sha256": "6981e3d4da61b018d56083d0e733aa7bba49c77e8580cd4310a4d7306c3c9857"
+    },
+    {
+      "path": "d369-restored-control-20261125.json",
+      "size_bytes": 197,
+      "sha256": "981ea230607de1d66af2a196f9a3489d59196ab4e50ca8b91d526fcf475116e3"
+    }
+  ]
+}

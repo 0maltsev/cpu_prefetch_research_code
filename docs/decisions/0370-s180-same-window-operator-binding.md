@@ -63,3 +63,12 @@ subtracting120s startup,120s stop-post and60s publication reserve. Immediately
 before invocation they refresh the inactive unit and verify startup/runtime/stop
 can still end before the original deadline. No PC uptime or fresh24h runtime is
 used. The actual requested cap and loaded unit hash are retained as evidence.
+
+Actual daemon-reload clears systemd's volatile ExecStopPost timestamps/PID/exit
+display even though the original invocation/result and durable abort remain.
+The restart guard therefore verifies the exact hash-bound original successful
+stop-post readback alongside the original protected abort receipt. Current
+command identity, dead unchanged invocation, no cgroup/later stages and current
+controls remain mandatory. A current failed command rejects; only exact success
+or the observed fully-cleared status form is accepted. The pre-start rejection
+consumed no invocation: operator-3 stayed inactive with no InvocationID/root.

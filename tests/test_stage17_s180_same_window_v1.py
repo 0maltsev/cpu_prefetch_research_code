@@ -22,6 +22,7 @@ class RestartTests(unittest.TestCase):
         self.root=Path(t);self.old=self.root/'old';self.old.mkdir(mode=0o700)
         evidence=REPO/'docs/evidence/stage17/PILOT-D367-CONTINUATION-20261124-01'
         records=json.loads((evidence/'d367-failure-restoration.json').read_bytes())
+        self.historical_stop_post=dict(row.split('=',1) for row in records['unit'].splitlines())['ExecStopPost']
         intent=json.loads((evidence/'d367-start-status-3.json').read_bytes())['controller_intent']
         self.documents={n:(intent if n=='controller-intent.json' else records[n]['document']) for n in restart.FILES}
         for n,d in self.documents.items():(self.old/n).write_bytes(restart.archive.canonical(d))
@@ -50,7 +51,7 @@ class RestartTests(unittest.TestCase):
             'source-author/bank.json':(len(raw),hashlib.sha256(raw).hexdigest())}))
 
     def assess(self,**changes):
-        args=dict(documents=self.documents,unit=self.unit,present_stages=[],observed=self.observed,
+        args=dict(documents=self.documents,unit=self.unit,historical_stop_post=self.historical_stop_post,present_stages=[],observed=self.observed,
             boot_id=restart.WINDOW['boot_id'],now_ns=self.now);args.update(changes)
         return restart.assess(**args)
 
@@ -85,6 +86,15 @@ class RestartTests(unittest.TestCase):
         for command in (self.unit['ExecStopPost'].replace('status=0','status=1'),
                         self.unit['ExecStopPost'].replace('operator-2','operator-9')):
             with self.assertRaisesRegex(restart.RestartError,'stop-post'):self.assess(unit=dict(self.unit,ExecStopPost=command))
+
+    def test_reload_clears_volatile_status_but_exact_durable_success_is_required(self):
+        before=copy.deepcopy(self.unit)
+        self.unit['ExecStopPost']=self.historical_stop_post.split(' ; start_time=',1)[0]+' ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }'
+        proof=self.verify();self.assertTrue(proof['stop_post_status_cleared_by_reload'])
+        self.assertTrue(proof['original_stop_post_success_durably_verified'])
+        with self.assertRaisesRegex(restart.RestartError,'durable original'):
+            self.assess(historical_stop_post=self.historical_stop_post.replace('status=0','status=1'))
+        self.unit=before
 
     def test_later_source_or_hardware_stage_forbids_restart(self):
         for name in restart.FORBIDDEN:

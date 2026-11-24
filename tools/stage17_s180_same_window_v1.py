@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import time
 
 import stage17_s180_compaction_v1 as compaction
@@ -14,6 +15,8 @@ ROOT=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-3
 UNIT='cpu-prefetch-s180-operator-2.service'
 APPROVAL='docs/evidence/stage17/PILOT-D369-ACCEPTED-20261124-01/owner-acceptance.json'
 APPROVAL_SHA='07c275aacc4274d3b83cafd6c309dc90cf860c25a85086feedf2f7bf04aa519d'
+HISTORICAL_STATUS='docs/evidence/stage17/PILOT-D367-CONTINUATION-20261124-01/d367-failure-restoration.json'
+HISTORICAL_STATUS_SHA='bddc8a179fa1faef89bbb92af16d5035ffdeb67b95da1ae60f26367bbc6e2623'
 WINDOW=dict(boot_id='4c08cd05-b362-49dd-b37f-629e9c7ad79a',
     start_monotonic_ns=1962749428595552,end_monotonic_ns=2049149428595552)
 FAILED_METADATA_NS=30*10**9
@@ -43,7 +46,7 @@ def approval():
     return APPROVAL_SHA
 
 
-def assess(*,documents,unit,present_stages,observed,boot_id,now_ns):
+def assess(*,documents,unit,historical_stop_post,present_stages,observed,boot_id,now_ns):
     """Fixed finite eligibility facts, not reconstructed admission owners."""
     require(boot_id==WINDOW['boot_id'] and WINDOW['start_monotonic_ns']<=now_ns
         and now_ns+REMAINING_CAPS_NS<WINDOW['end_monotonic_ns'],
@@ -60,15 +63,21 @@ def assess(*,documents,unit,present_stages,observed,boot_id,now_ns):
             Result='exit-code',NeedDaemonReload='no',InvocationID='6dafa31c04b8435493d91e73041e5b95').items():
         require(unit.get(key)==value,'old fixed invocation is not stopped/unchanged: '+key)
     command=unit.get('ExecStopPost','')
-    require(command.count('argv[]=')==1 and command.split('argv[]=',1)[1].split(' ;',1)[0]
-        =='/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-2/stop_post.py'
-        and 'code=exited' in command and 'status=0 ' in command,'old supervised stop-post did not succeed')
+    def fixed_command(value):
+        return (value.count('argv[]=')==1 and value.split('argv[]=',1)[1].split(' ;',1)[0]
+            =='/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-2/stop_post.py')
+    require(fixed_command(historical_stop_post) and re.search(r' ; code=exited ; status=0 }$',historical_stop_post),
+        'durable original supervised stop-post success required')
+    success=re.search(r' ; code=exited ; status=0 }$',command) is not None
+    cleared=command.endswith(' ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }')
+    require(fixed_command(command) and (success or cleared),'old supervised stop-post changed or failed')
     require(not present_stages,'old attempt progressed beyond the permitted startup failure')
     require(archive.canonical(observed)==archive.canonical(abort['unchanged_original_state']),
         'current original controls differ from the verified abort')
     return dict(window_binding=dict(WINDOW),failed_metadata_charge_ns=FAILED_METADATA_NS,
         remaining_metadata_ns=570*10**9,remaining_declared_caps_ns=REMAINING_CAPS_NS,
         remaining_window_ns=WINDOW['end_monotonic_ns']-now_ns,deadline_reset=False,
+        stop_post_status_cleared_by_reload=cleared,original_stop_post_success_durably_verified=True,
         old_live_owners_reconstructed=False,old_failure_preserved=True,execution_authority=False,phase18_authority=False)
 
 
@@ -80,6 +89,14 @@ def verify_previous(*,hardware_prestate,deadline_ns):
         raw=compaction._root_file(ROOT/name,65536)
         require(len(raw)==size and hashlib.sha256(raw).hexdigest()==digest,'original failure/abort/intent bytes changed')
         documents[name]=archive.parse_json(raw)
+    raw=compaction._root_file(Path(__file__).resolve().parents[1]/HISTORICAL_STATUS,65536)
+    require(hashlib.sha256(raw).hexdigest()==HISTORICAL_STATUS_SHA,'original stop-post readback changed')
+    historical=json.loads(raw)
+    require(historical['pre-hardware-abort.json']['sha256']==FILES['pre-hardware-abort.json'][1],
+        'historical stop-post/actual abort binding differs')
+    old_properties=dict(row.split('=',1) for row in historical['unit'].splitlines())
+    require(all(old_properties[k]=='0' for k in ('MainPID','ControlPID','NRestarts')),
+        'original readback did not verify stopped ownership')
     unit=dict(row.split('=',1) for row in compaction._systemctl('show',UNIT,
         '--property=MainPID,ControlPID,NRestarts,ActiveState,SubState,Result,NeedDaemonReload,InvocationID,ExecStopPost',
         deadline=deadline_ns).splitlines())
@@ -99,7 +116,7 @@ def verify_previous(*,hardware_prestate,deadline_ns):
             retained._epoch(p);require(p.stat().st_size==ref['size_bytes'],'original bank extent changed');paths.add(p)
     require(len(bank['sources'])==36 and len(paths)==108 and set((retained.ROOT/'namespace/sources').iterdir())==paths,
         'original bank inventory differs')
-    proof=assess(documents=documents,unit=unit,present_stages=stages,observed=observed,
+    proof=assess(documents=documents,unit=unit,historical_stop_post=old_properties['ExecStopPost'],present_stages=stages,observed=observed,
         boot_id=compaction.environment._boot(),now_ns=time.monotonic_ns())
     require(time.monotonic_ns()<deadline_ns,'restart inspection deadline expired')
     proof.update(approval_sha256=APPROVAL_SHA,original_files=[dict(path=name,size_bytes=v[0],sha256=v[1])

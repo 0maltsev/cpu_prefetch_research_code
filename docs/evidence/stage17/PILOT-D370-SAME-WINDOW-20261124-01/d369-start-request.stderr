@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/opt/cpu-prefetch-s180-service-3/tools/stage17_s180_same_window_v1.py", line 102, in verify_previous
+    proof=assess(documents=documents,unit=unit,present_stages=stages,observed=observed,
+        boot_id=compaction.environment._boot(),now_ns=time.monotonic_ns())
+  File "/opt/cpu-prefetch-s180-service-3/tools/stage17_s180_same_window_v1.py", line 63, in assess
+    require(command.count('argv[]=')==1 and command.split('argv[]=',1)[1].split(' ;',1)[0]
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        =='/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-2/stop_post.py'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        and 'code=exited' in command and 'status=0 ' in command,'old supervised stop-post did not succeed')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/cpu-prefetch-s180-service-3/tools/stage17_s180_same_window_v1.py", line 33, in require
+    if not ok:raise RestartError('S180 same window: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_same_window_v1.RestartError: S180 same window: old supervised stop-post did not succeed

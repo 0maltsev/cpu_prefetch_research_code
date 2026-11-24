@@ -42,3 +42,13 @@ bound, with explicit120s startup/120s stop caps. The installer/start gate leaves
 a further60s publication reserve and checks the original absolute end again.
 All12 service cases pass Python development checks, including invalid/missing
 runtime-bound rejection. [Final service checks](d369-runtime-service-debug.log).
+
+A pre-start guard rejected after daemon-reload cleared the old command
+status display. This happened before any systemctl start request: unit-3 was
+inactive, InvocationID empty and both new root/runtime absent. The corrected
+guard binds the preserved exact original successful exit readback and original
+abort, while requiring the unchanged stopped invocation, command and controls.
+Only exact live success or the observed fully-cleared form is accepted;
+failures/replaced commands still reject. All23 focused guard/service cases pass.
+[Actual systemd state](d369-prestart-systemd-state.json),
+[final checks](d369-reload-final-debug.log). No authorized invocation was consumed.

@@ -58,6 +58,7 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'config/stage17/s180-calibration-compatibility-review-v2.json','config/stage17/s180-scoped-semantic-policy-v2.json',
     'docs/evidence/stage17/PILOT-D367-ACCEPTED-20261124-01/owner-acceptance.json',
     'docs/evidence/stage17/PILOT-D369-ACCEPTED-20261124-01/owner-acceptance.json',
+    'docs/evidence/stage17/PILOT-D367-CONTINUATION-20261124-01/d367-failure-restoration.json',
     'metadata-timing.json',HEADER,*HISTORICAL_DECLARATIONS,*RELOCATED,*('support/'+name for name in SUPPORT)))
 NS=10**9
 GIB=1024**3

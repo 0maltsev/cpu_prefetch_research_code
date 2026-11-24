@@ -7,8 +7,8 @@
     },
     {
       "path": "REPORT.md",
-      "size_bytes": 2885,
-      "sha256": "c36755f3eee2c111f61e292a62aa340d9f1cc8c8f04198fd15294ac8147fd635"
+      "size_bytes": 3564,
+      "sha256": "ac6e3c01f092f13f1f58f37b8cb6287307fc02775305eef83c425f2be0aabf33"
     },
     {
       "path": "d369-affected-ctest.log",
@@ -31,9 +31,29 @@
       "sha256": "5e1b2bcb12568b7ebfe9c01f30025b50582542accfb0e303f7c2be22a732335c"
     },
     {
+      "path": "d369-prestart-systemd-state.json",
+      "size_bytes": 1164,
+      "sha256": "b872f3f05c2a2b340929f4a69eb42c3e9f46b28c41a51c9724c9884554afef26"
+    },
+    {
+      "path": "d369-reload-final-debug.log",
+      "size_bytes": 4014,
+      "sha256": "cf96711cd35d5ff357435033561d2baea62e5e83a56eaacb4b2e52c4bd5840c7"
+    },
+    {
+      "path": "d369-reload-guard-debug.log",
+      "size_bytes": 4014,
+      "sha256": "bd3f682d4d7e9a79ea41819b1684d40538f50e73d6539c8c00a3bb4edaeaf41c"
+    },
+    {
       "path": "d369-runtime-service-debug.log",
       "size_bytes": 2199,
       "sha256": "b1584b0c7d90159261db5d19bd890f7b254064aaf0aacd6d1119316a07814700"
+    },
+    {
+      "path": "d369-start-request.stderr",
+      "size_bytes": 1333,
+      "sha256": "303354bd84791a9a9f4697560954ddbaf01fbf82e3593447daf664b2c5f76b1d"
     },
     {
       "path": "d369-window-service-debug.log",

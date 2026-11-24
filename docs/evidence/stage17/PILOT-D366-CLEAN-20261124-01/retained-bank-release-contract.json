@@ -1,0 +1,26 @@
+{
+  "bank_metadata_origin_sha256": "4431093e00b65b2bb123577274257ffd41642dfb154b17baf7086ae5370509cf",
+  "execution_authority": false,
+  "original_generation_repeated": false,
+  "outputs": [
+    {
+      "error": "S180 planning: native description failed or expired: CROSS_FIELD S17-S180-INPUT $s180/input: formal identity is not a bounded opaque ID\n",
+      "status": "REPRODUCED_ORIGINAL_REJECTION",
+      "worker": "ORIGINAL_FROZEN",
+      "worker_sha256": "7460102040fb9685af75131e6810494960b149fcf82d95d776347e4379d8f0fc"
+    },
+    {
+      "captures": 180,
+      "source_dirty": false,
+      "source_revision": "55f40650521ebe4e11378781437fccfcb3a29251",
+      "status": "PASSED_REALIZED_ID_LAYOUTS",
+      "worker": "REPAIRED_CLEAN_RELEASE",
+      "worker_sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1"
+    }
+  ],
+  "phase18_authority": false,
+  "retained_research_payload_read": false,
+  "source_jobs": 36,
+  "source_provenance_verified": false,
+  "status": "RETAINED_BANK_METADATA_NATIVE_CONTRACT_VERIFIED"
+}

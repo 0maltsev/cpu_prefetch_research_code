@@ -43,6 +43,15 @@ class BudgetTests(unittest.TestCase):
 
 
 class ProfileTests(unittest.TestCase):
+    def test_units_require_explicit_stand_runtime_and_keep_start_stop_reserves(self):
+        units=service.service_units('f'*64,runtime_max_seconds=70000)
+        operator=units['cpu-prefetch-s180-operator-3.service']
+        self.assertIn('RuntimeMaxSec=70000\n',operator)
+        self.assertIn('TimeoutStartSec=120\n',operator);self.assertIn('TimeoutStopSec=120\n',operator)
+        self.assertIn('Restart=no\n',operator)
+        for cap in (0,-1,86401,True,None):
+            with self.subTest(cap=cap),self.assertRaises(RuntimeError):service.service_units('f'*64,runtime_max_seconds=cap)
+
     def verify(self,rows,files):
         root=Path('/opt/SOFTWARE');raw=json.dumps(dict(files=rows)).encode()
         def read(path,maximum):return raw if path.name=='manifest.json' else files[str(path.relative_to(root))]

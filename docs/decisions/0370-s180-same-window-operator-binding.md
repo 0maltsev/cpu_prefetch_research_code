@@ -56,3 +56,10 @@ admission and independent-exit regressions remain required.
 Completion still requires actual qualification/scoped admission, all180 captures,
 independent scientific validation, restoration and signed operational exit.
 Stage18 execution and legacy inferential-freeze authority remain false.
+
+The outer unit renderer also requires an explicit remaining-runtime bound. The
+installer and final start gate derive it from the actual stand monotonic clock,
+subtracting120s startup,120s stop-post and60s publication reserve. Immediately
+before invocation they refresh the inactive unit and verify startup/runtime/stop
+can still end before the original deadline. No PC uptime or fresh24h runtime is
+used. The actual requested cap and loaded unit hash are retained as evidence.

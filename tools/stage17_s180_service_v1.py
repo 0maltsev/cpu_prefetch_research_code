@@ -323,18 +323,20 @@ def prepare_runtime(execution):
     require(_read(RUN/'stop_post.py',4096)==execution.compaction.stop_post_script(),'installed recovery entry differs')
 
 
-def service_units(profile_sha256):
+def service_units(profile_sha256,*,runtime_max_seconds):
     """Installer renders fixed units only after the clean packet is verified."""
     require(len(profile_sha256)==64 and all(c in '0123456789abcdef' for c in profile_sha256),'exact profile digest required')
+    require(type(runtime_max_seconds) is int and 0<runtime_max_seconds<=86400,
+        'actual stand remaining-window runtime bound required')
     command=f'{PYTHON} -B {PACKAGE}/stage17_s180_service_v1.py'
     option=' --profile-sha256 '+profile_sha256
     shared=('User=root\nGroup=root\nSlice=-.slice\nKillMode=control-group\nSendSIGKILL=yes\n'
         'Restart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\n'
-        'LimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStopSec=120\n')
+        'LimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStartSec=120\nTimeoutStopSec=120\n')
     operator=('[Unit]\nDescription=Approved once-only descriptive S180 pilot\n'
         'OnSuccess=cpu-prefetch-s180-exit-3.service\n[Service]\nType=exec\n'+shared+
         'RuntimeDirectory=cpu-prefetch-s180-operator-3\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
-        'RuntimeMaxSec=86400\nExecStartPre='+command+' prepare-runtime'+option+'\nExecStart='+command+' run'+option+
+        f'RuntimeMaxSec={runtime_max_seconds}\nExecStartPre='+command+' prepare-runtime'+option+'\nExecStart='+command+' run'+option+
         f'\nExecStopPost={PYTHON} -B {RUN}/stop_post.py\n')
     observer=('[Unit]\nDescription=Independent S180 operational exit verification\n[Service]\nType=exec\n'+shared+
         'RuntimeMaxSec=1800\nExecStart='+command+' exit'+option+'\n')

@@ -1,0 +1,17 @@
+test_slow_inconsistent_or_empirical_input_cannot_pass_budget (test_stage17_s180_service_v1.BudgetTests.test_slow_inconsistent_or_empirical_input_cannot_pass_budget) ... ok
+test_whole_analysis_and_pilot_estimates_fit_original_caps (test_stage17_s180_service_v1.BudgetTests.test_whole_analysis_and_pilot_estimates_fit_original_caps) ... ok
+test_duplicate_absolute_and_traversal_member_rejected (test_stage17_s180_service_v1.ProfileTests.test_duplicate_absolute_and_traversal_member_rejected) ... ok
+test_exact_source_bindings_are_checked_before_import (test_stage17_s180_service_v1.ProfileTests.test_exact_source_bindings_are_checked_before_import) ... ok
+test_external_manifest_digest_is_required (test_stage17_s180_service_v1.ProfileTests.test_external_manifest_digest_is_required) ... ok
+test_extra_module_not_in_profile_is_rejected (test_stage17_s180_service_v1.ProfileTests.test_extra_module_not_in_profile_is_rejected) ... ok
+test_profile_cannot_select_commands_keys_or_runtime_backends (test_stage17_s180_service_v1.ProfileTests.test_profile_cannot_select_commands_keys_or_runtime_backends) ... ok
+test_public_entry_rejects_wrong_source_location_before_controller_import (test_stage17_s180_service_v1.ProfileTests.test_public_entry_rejects_wrong_source_location_before_controller_import) ... ok
+test_units_require_explicit_stand_runtime_and_keep_start_stop_reserves (test_stage17_s180_service_v1.ProfileTests.test_units_require_explicit_stand_runtime_and_keep_start_stop_reserves) ... ok
+test_recovery_runtime_uses_verified_repair_overlay_and_preserves_common (test_stage17_s180_service_v1.RecoveryPackagingTests.test_recovery_runtime_uses_verified_repair_overlay_and_preserves_common) ... ok
+test_relocated_environment_requires_its_actual_frozen_core_neighbor (test_stage17_s180_service_v1.RecoveryPackagingTests.test_relocated_environment_requires_its_actual_frozen_core_neighbor) ... ok
+test_relocated_namespace_reader_requires_all_actual_frozen_declarations (test_stage17_s180_service_v1.RecoveryPackagingTests.test_relocated_namespace_reader_requires_all_actual_frozen_declarations) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.876s
+
+OK

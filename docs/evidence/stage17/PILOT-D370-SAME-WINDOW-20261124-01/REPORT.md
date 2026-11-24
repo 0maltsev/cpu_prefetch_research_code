@@ -36,3 +36,9 @@ or capture has started at this checkpoint. Actual fixed-path package/readiness
 and current time/capacity gates still precede launch. Stop on the first failure,
 retain all evidence and preserve the original deadline, approximately
 25November16:16:55Moscow. Stage17 remains incomplete; Stage18 execution is false.
+
+The final unit renderer additionally requires an actual stand-derived runtime
+bound, with explicit120s startup/120s stop caps. The installer/start gate leaves
+a further60s publication reserve and checks the original absolute end again.
+All12 service cases pass Python development checks, including invalid/missing
+runtime-bound rejection. [Final service checks](d369-runtime-service-debug.log).

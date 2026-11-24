@@ -1,8 +1,11 @@
 {
+  "actual_stand_runtime_bound_required": true,
   "contracts_exit": 0,
   "debug_exit": 0,
   "debug_window_service_cases": 21,
   "execution_authority": false,
+  "final_service_debug_cases": 12,
+  "final_service_debug_exit": 0,
   "hardware_writes": 0,
   "phase18_authority": false,
   "python_ast_and_changed_links_passed": true,

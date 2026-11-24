@@ -7,8 +7,8 @@
     },
     {
       "path": "REPORT.md",
-      "size_bytes": 2489,
-      "sha256": "9885bc3c5a8d154d6cc294aed16172dbaaf0fa16d6436f344990ad61ab376e3e"
+      "size_bytes": 2885,
+      "sha256": "c36755f3eee2c111f61e292a62aa340d9f1cc8c8f04198fd15294ac8147fd635"
     },
     {
       "path": "d369-affected-ctest.log",
@@ -31,14 +31,19 @@
       "sha256": "5e1b2bcb12568b7ebfe9c01f30025b50582542accfb0e303f7c2be22a732335c"
     },
     {
+      "path": "d369-runtime-service-debug.log",
+      "size_bytes": 2199,
+      "sha256": "b1584b0c7d90159261db5d19bd890f7b254064aaf0aacd6d1119316a07814700"
+    },
+    {
       "path": "d369-window-service-debug.log",
       "size_bytes": 3620,
       "sha256": "3f985f6ddeae09dbf997a237953d191b7d83c582aa3324a6b90b05164a802661"
     },
     {
       "path": "verification-summary.json",
-      "size_bytes": 1646,
-      "sha256": "2c50723e39407f0a686111f73d1f57f82398ddbe67b1cd7528933c526b714f5a"
+      "size_bytes": 1761,
+      "sha256": "14aba62d5df865e9e8f1bc3c5552b90e913339f5cd5b830f8b03d94ca3069e81"
     }
   ]
 }

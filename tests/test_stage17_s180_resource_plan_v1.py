@@ -128,8 +128,8 @@ class ResourceTests(unittest.TestCase):
 
     def test_budget_caps_fit_one_day_but_do_not_assert_measured_eta(self):
         result=resource_plan.time_envelope(self.bounded,self.final_report)
-        self.assertEqual(result['total_declared_stage_caps_ns'],85681*10**9)
-        self.assertEqual(result['remaining_window_margin_ns'],719*10**9)
+        self.assertEqual(result['total_declared_stage_caps_ns'],71281*10**9)
+        self.assertEqual(result['remaining_window_margin_ns'],15119*10**9)
         self.assertFalse(result['expected_elapsed_time_verified'])
         self.assertFalse(result['execution_authority'])
         bad=copy.deepcopy(self.bounded)

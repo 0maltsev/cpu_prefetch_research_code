@@ -1,0 +1,67 @@
+{
+  "runner.s180_calibration_compatibility_v1": {
+    "cases": 19,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_compaction_v1": {
+    "cases": 30,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_environment_v1": {
+    "cases": 18,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_execution_v1": {
+    "cases": 22,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_exit_v1": {
+    "cases": 17,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_namespace_admission_v1": {
+    "cases": 18,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_plan_admission_v1": {
+    "cases": 14,
+    "log": "d367-final-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_qualification_evidence_v1": {
+    "cases": 15,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_resource_admission_v1": {
+    "cases": 17,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_resource_plan_v1": {
+    "cases": 8,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_retained_bank_v1": {
+    "cases": 11,
+    "log": "d367-final-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_service_v1": {
+    "cases": 9,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  },
+  "runner.s180_source_author_v1": {
+    "cases": 16,
+    "log": "d367-first-LastTest.log",
+    "passed": true
+  }
+}

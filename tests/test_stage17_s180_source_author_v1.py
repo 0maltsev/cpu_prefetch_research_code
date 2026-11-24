@@ -27,14 +27,17 @@ REPO=Path(__file__).resolve().parents[1]
 
 class RequirementTests(unittest.TestCase):
     def setUp(self):
-        self.sizing=json.loads((REPO/'config/stage17/d362-s180-stand-sizing-v1.json').read_bytes())
+        self.sizing=json.loads((REPO/author.SIZING_PATH).read_bytes())
 
-    def test_stand_packet_changes_only_the_accepted_archive_implementation_binding(self):
-        old=json.loads((REPO/'docs/evidence/stage17/PILOT-D334-COMPACTION-INTEGRATION-20261123-01/d333-sizing-v3.json').read_bytes())
+    def test_retained_packet_changes_only_repaired_native_and_fresh_monitoring_locator(self):
+        old=json.loads((REPO/'config/stage17/d362-s180-stand-sizing-v1.json').read_bytes())
         with self.assertRaisesRegex(author.AuthorError,'exact verified'):author.requirements(old)
         self.assertEqual(self.sizing['storage']['implementation_profile_sha256'],
             '23fac285def38a913d4fbb2727eebdb4cda0a18a8f9352bfa9aafa6bee3ca9f6')
-        old['storage']['implementation_profile_sha256']=self.sizing['storage']['implementation_profile_sha256']
+        old['source_revision']=self.sizing['source_revision']
+        for c in old['captures']:
+            for r in c['monitoring']['environment_sources']:
+                r['path']=r['path'].replace('/cpu-prefetch-recovery-s180-1.service/','/cpu-prefetch-recovery-s180-2.service/')
         self.assertEqual(self.sizing,old)
 
     def test_actual_frozen_ceiling_packet_has36_streams_without_generation(self):
@@ -102,7 +105,7 @@ class AuthorTests(unittest.TestCase):
                     expected_layout=dict(region_bytes=[4096]*9,total_mapping_bytes=9*4096)) for r in sizing['captures']],
                 execution_authority=False,phase18_authority=False,session_admission_performed=False)
         self.stack.enter_context(mock.patch.object(author.planning,'native_layouts',side_effect=software_layouts))
-        path=REPO/'build/stage17-s180-release-34247ce/cpu_prefetch_runner'
+        path=REPO/'build/stage17-s180-repair-release-55f4065/cpu_prefetch_runner'
         self.image=author.runtime.ImageBinding(path,author.resources.NATIVE_SIZE,author.resources.NATIVE_SHA)
         self.protected=4*3600*10**9
 

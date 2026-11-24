@@ -25,7 +25,7 @@ class BudgetTests(unittest.TestCase):
         result=service.analysis_budget(self.timing())
         self.assertEqual(result['estimated_analysis_ns'],5348934515095)
         self.assertEqual(result['estimated_analysis_margin_ns'],51065484905)
-        self.assertEqual(result['estimated_whole_run_ns'],57084*10**9)
+        self.assertEqual(result['estimated_whole_run_ns'],44888*10**9)
         self.assertLess(result['estimated_whole_run_ns'],result['operational_cap_ns'])
         self.assertFalse(result['estimate_is_guarantee']);self.assertFalse(result['execution_authority'])
 
@@ -103,7 +103,8 @@ class RecoveryPackagingTests(unittest.TestCase):
             # Only the root ownership/ancestor observation is a software seam.
             # Actual directory copies, replacement, hashes and modes execute.
             with mock.patch.object(service,'COMMON',common),mock.patch.object(service,'PACKAGE',package), \
-                    mock.patch.object(service,'RUN',runtime),mock.patch.object(service,'_read',side_effect=lambda p,maximum:p.read_bytes()):
+                    mock.patch.object(service,'RUN',runtime),mock.patch.object(service,'MEMBERS',frozenset({'tools/stage17_s180_compaction_v1.py'})), \
+                    mock.patch.object(service,'_read',side_effect=lambda p,maximum:p.read_bytes()):
                 service.prepare_runtime(execution)
             self.assertEqual((runtime/'tools/stage17_s180_compaction_v1.py').read_bytes(),b'FIXED QUALIFIED RECOVERY')
             self.assertEqual((common/'tools/stage17_s180_compaction_v1.py').read_bytes(),b'OLD COMMON RECOVERY')

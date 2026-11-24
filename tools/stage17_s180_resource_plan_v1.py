@@ -27,7 +27,7 @@ ANALYSIS_FAMILY_METADATA=4*MIB
 CAPTURE_NS=260*NS
 ARCHIVE_NS=140*NS
 EXTERNAL_TIME=dict(public_preflight_ns=600*NS,qualification_ns=1800*NS,
-    source_generation_and_verification_ns=28800*NS,independent_validation_ns=5400*NS,
+    source_generation_and_verification_ns=14400*NS,independent_validation_ns=5400*NS,
     restoration_and_exit_ns=1800*NS)
 RESOURCE_FIELDS=('workers controller_stack tls_module_capacity thread_stat_bytes thread_status_bytes '
                  'thread_affinity_words initial_consumer_state phase_capacity').split()

@@ -66,7 +66,9 @@ class ExecutionTests(unittest.TestCase):
             unrelated_reservations=dict(declaration_sha256=execution.DECLARATION_SHA,reserved_bytes=8*execution.GIB,
                 reserved_inodes=131072,workspace_committed_bytes=88*execution.GIB,scratch_committed_bytes=88*execution.GIB))
         self.patch(execution.namespaces,'reserve',self.reserve)
-        self.patch(execution.author,'prepare_sources',self.sources)
+        self.patch(execution.author,'prepare_retained_sources',self.sources)
+        self.patch(execution.retained,'own_retained_bank',lambda:contextlib.nullcontext(SimpleNamespace(
+            software_fixture_only=True,verification_deadline_ns=time.monotonic_ns()+execution.retained.VERIFY_NS)))
         self.patch(execution.compatibility,'verify',lambda **kwargs:self.event('compatibility'))
         self.patch(execution.environment,'prospective_config',lambda **kwargs:{})
         self.patch(execution.environment,'prepare_environment',self.environment)

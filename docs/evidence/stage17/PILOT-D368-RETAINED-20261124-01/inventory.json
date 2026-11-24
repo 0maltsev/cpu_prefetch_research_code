@@ -1,0 +1,129 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "size_bytes": 4221,
+      "sha256": "cd3513feb3f52165bf7be566f3226e34b0b3ba375d478abc72de038815d3f357"
+    },
+    {
+      "path": "d367-affected-ctest.log",
+      "size_bytes": 35247,
+      "sha256": "f7887261f27d832f6a949f22c51826313012370c7450fbe7e379f30e185d0625"
+    },
+    {
+      "path": "d367-contract-checks.log",
+      "size_bytes": 462,
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0"
+    },
+    {
+      "path": "d367-dev-configure.log",
+      "size_bytes": 177,
+      "sha256": "3a1cb68dded010d50c6d86540bde1c8a1b1e9c40bc82885aa4a80be0a77e0c0c"
+    },
+    {
+      "path": "d367-document-baseline-classification.json",
+      "size_bytes": 258,
+      "sha256": "b740d84ad0f8099c39c156fd4ebe6e1e2ff51964a11aadd4cdf6fa89b1e88d41"
+    },
+    {
+      "path": "d367-document-baseline.log",
+      "size_bytes": 46,
+      "sha256": "8284874321830267e420707d298a986fed1cd923113576769b7c9a4e0943c553"
+    },
+    {
+      "path": "d367-document-check.log",
+      "size_bytes": 2663,
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3"
+    },
+    {
+      "path": "d367-final-LastTest.log",
+      "size_bytes": 1919,
+      "sha256": "02d257541dc9226559f6faf3eaeb01e6122645506f4acaf5b8f15ad1e2b91cc9"
+    },
+    {
+      "path": "d367-final-ctest.log",
+      "size_bytes": 597,
+      "sha256": "5ba229502daa3aad47a0d59f456bbd012bcca9195c8a89439112d1bb3667aa02"
+    },
+    {
+      "path": "d367-first-LastTest.log",
+      "size_bytes": 44982,
+      "sha256": "635ca31b62c392025b974e059ea4c5510dee54b5ce4cd0c9e3ae5db4bd6e6ed6"
+    },
+    {
+      "path": "d367-install-native-software.py",
+      "size_bytes": 2451,
+      "sha256": "3d8ffd741784d0053ae78ea3cd92b0572e3351f7cab46f159d8046c60c73c68a"
+    },
+    {
+      "path": "d367-native-cleanup.json",
+      "size_bytes": 548,
+      "sha256": "ccb38459c6083ccb295735c0213a423c9c8f3d2eda77b101fe1e7546a07d6667"
+    },
+    {
+      "path": "d367-native-source-manifest.json",
+      "size_bytes": 154455,
+      "sha256": "89db548833f00e5575b196f0f7540ef10376c4fe117f2d440a5400446bbd4945"
+    },
+    {
+      "path": "d367-native-transport.json",
+      "size_bytes": 286,
+      "sha256": "c3fd8cd0e4f2721f7a783abed612ae1b7efcef99a56236fecde4b9d6f4b74745"
+    },
+    {
+      "path": "d367-registered-results.json",
+      "size_bytes": 1505,
+      "sha256": "4b1302c6d1312dd1c5535b0b0971f658940588227d3db801885e3c3c3c2d93be"
+    },
+    {
+      "path": "d367-retained-complete-debug.log",
+      "size_bytes": 2312,
+      "sha256": "9f2c6c8704e0db7480d73e7e3c708fd03d608ada763dd5a1f7d02231002c70e0"
+    },
+    {
+      "path": "d367-retained-debug.log",
+      "size_bytes": 1920,
+      "sha256": "ecf31db065fc775ab5f30ef0061e291de933d7ebc0dad8930625130d217fed09"
+    },
+    {
+      "path": "d367-retained-final-debug.log",
+      "size_bytes": 2106,
+      "sha256": "043d9c710f1928776767e6404a8298f290296e018ca769534e4bd41dc7777c42"
+    },
+    {
+      "path": "d367-retained-root-tests-v2.log",
+      "size_bytes": 1920,
+      "sha256": "fbd4c3f177986c72deb9e2f5a50c9da279d7087fb9afeda1bd1c6269ff2e5007"
+    },
+    {
+      "path": "d367-retained-root-tests.log",
+      "size_bytes": 16358,
+      "sha256": "53b69dc8e305ea8efe69ce2764bbecf85809598a98e48cb6eefc9c86bf99c79f"
+    },
+    {
+      "path": "d367-retained-tests.log",
+      "size_bytes": 18965,
+      "sha256": "0709a12b10829c9559851d35a9f4d27f2ec31f9e97b0f56a301fb62e825d510d"
+    },
+    {
+      "path": "d367-stand-native-install.json",
+      "size_bytes": 329,
+      "sha256": "681e9ce1cd993b60e84f97292b8b8286ca207c2538cca2c538c612f37410ef84"
+    },
+    {
+      "path": "d367-stand-native-install.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source-bindings.json",
+      "size_bytes": 7962,
+      "sha256": "8de1a0abbb84072a6bff8c326b7acb4418df04cffb38c8f9c0aaf3e5389cb2f9"
+    },
+    {
+      "path": "verification-summary.json",
+      "size_bytes": 1127,
+      "sha256": "7949c561c1f40a3f226f6063364971a50ce0347cb28fc95bdf1578ec30f155a2"
+    }
+  ]
+}

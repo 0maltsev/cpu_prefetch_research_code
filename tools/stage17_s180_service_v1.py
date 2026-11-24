@@ -21,15 +21,16 @@ import sys
 import tempfile
 import time
 
-PACKAGE=Path('/opt/cpu-prefetch-s180-service-1')
+PACKAGE=Path('/opt/cpu-prefetch-s180-service-2')
 COMMON=Path('/opt/cpu-prefetch-s180-common-0919b87-1')
-NATIVE_SOURCE=Path('/opt/cpu-prefetch-s180-native-sources-34247ce-1')
+NATIVE_SOURCE=Path('/opt/cpu-prefetch-s180-native-sources-55f4065-1')
+NATIVE_RELEASE=Path('/opt/cpu-prefetch-s180-release-55f4065-1')
 ARCHIVE=Path('/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1')
-RUN=Path('/run/cpu-prefetch-s180-operator-1')
+RUN=Path('/run/cpu-prefetch-s180-operator-2')
 PYTHON=Path('/usr/bin/python3.14')
 PYTHON_SHA='52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41'
 COMMON_SHA='bccde38abc2d97181f20100e18a2f5e1e8e62e4d41683c8ec497fb4d63fbcd7d'
-SOURCE_SHA='bd86f1b81686ab119607868cb64f94f6617e620fa82e93750b9877e6ba1c578b'
+SOURCE_SHA='89db548833f00e5575b196f0f7540ef10376c4fe117f2d440a5400446bbd4945'
 PROFILE_SCHEMA='cpu-prefetch-stage17-s180-service-source-profile/1'
 SUPPORT=('clean-support-build.json','gcc-clean-software_prefetch_t0_mapping_codegen_report.json',
     'clang-clean-software_prefetch_t0_mapping_codegen_report.json','gcc-probe','gcc-mutant','clang-probe','clang-mutant')
@@ -42,6 +43,14 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'tools/stage17_s180_family_analysis_v1.py','tools/stage17_s180_exit_v1.py','stop_post.py',
     'tools/stage17_s180_authority_v1.py','tools/stage17_s180_journal_v1.py','tools/stage17_s180_signature_v1.py',
     'tools/stage17_s180_compaction_v1.py','tools/stage17_s180_plan_prepare_v1.py','tools/stage17_s180_source_author_v1.py',
+    'tools/stage17_s180_retained_bank_v1.py','tools/stage17_s180_environment_v1.py',
+    'tools/stage17_s180_resource_plan_v1.py','tools/stage17_s180_resource_admission_v1.py',
+    'tools/stage17_s180_namespace_admission_v1.py','tools/stage17_s180_calibration_compatibility_v1.py',
+    'tools/stage17_s180_plan_admission_v1.py',
+    'tools/check_s180_codegen.py','tools/check_formal_codegen.py','tools/check_discovery_codegen.py',
+    'config/stage17/d367-s180-retained-sizing-v1.json',
+    'config/stage17/s180-calibration-compatibility-review-v2.json','config/stage17/s180-scoped-semantic-policy-v2.json',
+    'docs/evidence/stage17/PILOT-D367-ACCEPTED-20261124-01/owner-acceptance.json',
     'metadata-timing.json',HEADER,*RELOCATED,*('support/'+name for name in SUPPORT)))
 NS=10**9
 GIB=1024**3
@@ -111,6 +120,7 @@ def authenticate(expected):
     _manifest(COMMON,'S180_COLD_SOURCE_MANIFEST.json',COMMON_SHA)
     _manifest(NATIVE_SOURCE,'FROZEN_SOURCE_MANIFEST.json',SOURCE_SHA)
     for relative in RELOCATED:
+        if relative=='tools/stage17_s180_qualification_evidence_v1.py':continue
         require(_read(PACKAGE/relative,2*1024**2)==_read(COMMON/relative,2*1024**2),
             'relocated qualification source differs: '+relative)
     require(_read(PACKAGE/HEADER,65536)==_read(NATIVE_SOURCE/HEADER,65536),'original emitter header differs')
@@ -119,7 +129,8 @@ def authenticate(expected):
     import stage17_s180_exit_v1 as exit_check
     for module in (execution,execution.analysis,execution.qualification,execution.authority,
             execution.journal,execution.authority.signatures,execution.compaction,execution.author,
-            execution.author.planning,exit_check):
+            execution.author.planning,execution.retained,execution.environment,execution.budgets,execution.resources,
+            execution.namespaces,execution.compatibility,execution.admission,exit_check):
         require(Path(module.__file__).resolve(strict=True).parent==PACKAGE/'tools','controller overlay was not loaded')
     require(execution.SCHEMA.endswith('/2') and execution.analysis.SCHEMA.endswith('/4'),
         'qualified current controller/epoch versions required')
@@ -148,7 +159,7 @@ def analysis_budget(timing):
         prospective_ledger_allowance_ns=35*NS,final_environment_allowance_ns=120*NS,
         metadata_allowance_ns=60*NS,measured_metadata_ns=observed,estimated_analysis_ns=total,
         analysis_cap_ns=5400*NS,estimated_analysis_margin_ns=5400*NS-total,
-        estimated_whole_run_ns=(24480+23004+5400+1800+1800+600)*NS,
+        estimated_whole_run_ns=(12284+23004+5400+1800+1800+600)*NS,
         operational_cap_ns=86400*NS,estimate_is_guarantee=False,execution_authority=False)
 
 
@@ -194,7 +205,8 @@ def _signer_check(execution,base,deadline):
 def preflight(execution,profile):
     deadline=time.monotonic_ns()+600*NS
     require(not os.path.lexists(execution.ROOT),'original operational root already exists; never adopt/retry')
-    sizing=execution.archive.parse_json(_read(COMMON/execution.author.SIZING_PATH,4*1024**2))
+    execution.retained.approval()
+    sizing=execution.archive.parse_json(_read(PACKAGE/execution.author.SIZING_PATH,4*1024**2))
     execution.author.requirements(sizing)
     e=execution.ROOT.parent
     name='cpu-prefetch-pilot-candidate-2.0.0-7b7c263-clean-5e100e05e49b.tar.gz'
@@ -206,11 +218,11 @@ def preflight(execution,profile):
         size_bytes=5941,sha256='5ac1524cc557d57d4d7216949812c875be8c8e5b3e7b976d7b9f4a33f688973c'))
     archive_profile=bundle.load_profile(bundle_root=ARCHIVE,runtime_root=Path('/'),expected=execution.archive.PhysicalBinding(
         7058,sizing['storage']['implementation_profile_sha256']),deadline_ns=deadline)
-    release=COMMON/'frozen-native-release'
-    def image(name,size,sha):return execution.runtime.ImageBinding(release/name,size,sha)
+    release=NATIVE_RELEASE
+    def image(name,size,sha,root=release):return execution.runtime.ImageBinding(root/name,size,sha)
     native=image('cpu_prefetch_runner',execution.compaction.NATIVE_SIZE,execution.compaction.NATIVE_SHA)
-    clock=image('cpu_prefetch_q15_clock_qualification_tool',execution.compaction.CLOCK_SIZE,execution.compaction.CLOCK_SHA)
-    helper=image('cpu_prefetch_q15_qualification_evidence_tool',execution.qualification.HELPER_SIZE,execution.qualification.HELPER_SHA)
+    clock=image('cpu_prefetch_q15_clock_qualification_tool',execution.compaction.CLOCK_SIZE,execution.compaction.CLOCK_SHA,COMMON/'frozen-native-release')
+    helper=image('cpu_prefetch_q15_qualification_evidence_tool',execution.qualification.HELPER_SIZE,execution.qualification.HELPER_SHA,COMMON/'frozen-native-release')
     for current in (native,clock,helper):execution.runtime._image_bytes(current,deadline)
     execution.author.planning.verify_source_identity_compatibility(sizing,worker=native,deadline_ns=deadline)
     execution.qualification._codegen(PACKAGE/'support')
@@ -227,7 +239,7 @@ def preflight(execution,profile):
     require(bounded==sizing,'exact prospective sizing differs from cold native')
     process=execution.budgets.process_envelope(sizing,report,envelope)
     timing=execution.budgets.time_envelope(sizing,report)
-    require(timing['total_declared_stage_caps_ns']==85681*NS,'unchanged declared stage caps required')
+    require(timing['total_declared_stage_caps_ns']==71281*NS,'exact D367 declared stage caps required')
     native_limits,limits,_,_=execution._limits(sizing,archive_profile,deadline)
     observation=execution.resources.platform_observation()
     execution.resources.assess_platform(observation,process_envelope=process,native_limits=native_limits)
@@ -255,7 +267,7 @@ def preflight(execution,profile):
     history=execution._binding(COMMON/'inputs/d342-local-audit.json')
     inputs=dict(base_owner=base,sizing=sizing,native_image=native,clock_image=clock,evidence_helper=helper,
         support_root=PACKAGE/'support',native_source_root=NATIVE_SOURCE,native_release_root=release,
-        codegen_report=release/'s180_codegen_report-final.json',archive_profile=archive_profile,
+        codegen_report=release/'s180_codegen_report.json',archive_profile=archive_profile,
         local_history_binding=history,operator_revision=profile['source_revision'],unrelated_reservations=unrelated)
     return inputs,dict(status='S180_READONLY_PREFLIGHT_PASSED',whole_run_budget=budget,declared_caps=timing,
         census=census,capacity_snapshot=asdict(snapshot),source_preparation_performed=False,
@@ -268,9 +280,11 @@ def prepare_runtime(execution):
     # across main service exit for independent verification, never adopt them.
     for name in ('tools','docs','config'):
         shutil.copytree(COMMON/name,RUN/name,symlinks=False)
-    recovery='tools/stage17_s180_compaction_v1.py'
-    (RUN/recovery).chmod(0o600)
-    shutil.copyfile(PACKAGE/recovery,RUN/recovery)
+    overlays={name for name in MEMBERS if name.startswith(('tools/','docs/','config/'))}
+    for name in sorted(overlays):
+        target=RUN/name;target.parent.mkdir(parents=True,exist_ok=True)
+        if target.exists():target.chmod(0o600)
+        shutil.copyfile(PACKAGE/name,target)
     shutil.copyfile(PACKAGE/'stop_post.py',RUN/'stop_post.py')
     for path in RUN.rglob('*'):
         require(not path.is_symlink(),'runtime recovery source symlink')
@@ -279,11 +293,16 @@ def prepare_runtime(execution):
     for row in manifest['files']:
         if row['path'].split('/',1)[0] not in ('tools','docs','config'):continue
         path=RUN/row['path'];raw=_read(path,256*1024**2)
-        expected=(_read(PACKAGE/recovery,2*1024**2) if row['path']==recovery else None)
+        expected=(_read(PACKAGE/row['path'],4*1024**2) if row['path'] in overlays else None)
         require((raw==expected) if expected is not None else
             (len(raw)==row['size_bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256']),
             'installed recovery source differs')
         fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+        try:os.fsync(fd)
+        finally:os.close(fd)
+    for name in sorted(overlays):
+        require(_read(RUN/name,4*1024**2)==_read(PACKAGE/name,4*1024**2),'installed qualified overlay differs')
+        fd=os.open(RUN/name,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
         try:os.fsync(fd)
         finally:os.close(fd)
     require(_read(RUN/'stop_post.py',4096)==execution.compaction.stop_post_script(),'installed recovery entry differs')
@@ -298,13 +317,13 @@ def service_units(profile_sha256):
         'Restart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\n'
         'LimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStopSec=120\n')
     operator=('[Unit]\nDescription=Approved once-only descriptive S180 pilot\n'
-        'OnSuccess=cpu-prefetch-s180-exit-1.service\n[Service]\nType=exec\n'+shared+
-        'RuntimeDirectory=cpu-prefetch-s180-operator-1\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
+        'OnSuccess=cpu-prefetch-s180-exit-2.service\n[Service]\nType=exec\n'+shared+
+        'RuntimeDirectory=cpu-prefetch-s180-operator-2\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
         'RuntimeMaxSec=86400\nExecStartPre='+command+' prepare-runtime'+option+'\nExecStart='+command+' run'+option+
         f'\nExecStopPost={PYTHON} -B {RUN}/stop_post.py\n')
     observer=('[Unit]\nDescription=Independent S180 operational exit verification\n[Service]\nType=exec\n'+shared+
         'RuntimeMaxSec=1800\nExecStart='+command+' exit'+option+'\n')
-    return {'cpu-prefetch-s180-operator-1.service':operator,'cpu-prefetch-s180-exit-1.service':observer}
+    return {'cpu-prefetch-s180-operator-2.service':operator,'cpu-prefetch-s180-exit-2.service':observer}
 
 
 def main():

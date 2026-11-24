@@ -31,8 +31,8 @@ import stage17_s180_verified_sources_v1 as sources
 import stage17_s180_admission_custody_v1 as admission_custody
 
 SCHEMA='cpu-prefetch-stage17-s180-live-resource-evidence/4'
-NATIVE_SHA='7460102040fb9685af75131e6810494960b149fcf82d95d776347e4379d8f0fc'
-NATIVE_SIZE=6151832
+NATIVE_SHA='ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1'
+NATIVE_SIZE=6152256
 GIB=1024**3
 _TOKEN=object()
 

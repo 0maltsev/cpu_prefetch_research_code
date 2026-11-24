@@ -1,0 +1,435 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 676: runner.s180_environment_v1
+ 1/13 Test #676: runner.s180_environment_v1 .................   Passed    7.50 sec
+      Start 679: runner.s180_compaction_v1
+ 2/13 Test #679: runner.s180_compaction_v1 ..................   Passed   23.25 sec
+      Start 683: runner.s180_qualification_evidence_v1
+ 3/13 Test #683: runner.s180_qualification_evidence_v1 ......   Passed  183.88 sec
+      Start 684: runner.s180_calibration_compatibility_v1
+ 4/13 Test #684: runner.s180_calibration_compatibility_v1 ...   Passed    0.33 sec
+      Start 686: runner.s180_namespace_admission_v1
+ 5/13 Test #686: runner.s180_namespace_admission_v1 .........   Passed    7.35 sec
+      Start 687: runner.s180_source_author_v1
+ 6/13 Test #687: runner.s180_source_author_v1 ...............   Passed   16.16 sec
+      Start 688: runner.s180_retained_bank_v1
+ 7/13 Test #688: runner.s180_retained_bank_v1 ...............   Passed   14.03 sec
+      Start 689: runner.s180_execution_v1
+ 8/13 Test #689: runner.s180_execution_v1 ...................   Passed   17.19 sec
+      Start 690: runner.s180_exit_v1
+ 9/13 Test #690: runner.s180_exit_v1 ........................   Passed   29.54 sec
+      Start 691: runner.s180_service_v1
+10/13 Test #691: runner.s180_service_v1 .....................   Passed    0.13 sec
+      Start 693: runner.s180_plan_admission_v1
+11/13 Test #693: runner.s180_plan_admission_v1 ..............***Failed   35.76 sec
+EEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_actual_signed_ext008_journal_uses_owned_callback_and_preserves_original_seven (__main__.PlanAdmissionTests.test_actual_signed_ext008_journal_uses_owned_callback_and_preserves_original_seven)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 192, in test_actual_signed_ext008_journal_uses_owned_callback_and_preserves_original_seven
+    self.base.latest_journal_sha256='c'*64;plan=self.verify()
+                                                ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_changed_current_source_bank_cannot_reuse_previously_valid_ext008 (__main__.PlanAdmissionTests.test_changed_current_source_bank_cannot_reuse_previously_valid_ext008)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 142, in test_changed_current_source_bank_cannot_reuse_previously_valid_ext008
+    owner=self.verify();(self.fixture.root/'namespace'/'sources'/'unexpected').write_bytes(b'keep')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_changed_typed_platform_compatibility_evidence_latches_live_failure (__main__.PlanAdmissionTests.test_changed_typed_platform_compatibility_evidence_latches_live_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 136, in test_changed_typed_platform_compatibility_evidence_latches_live_failure
+    owner=self.verify();path=self.root/'compatibility.json';raw=path.read_bytes();path.write_bytes(raw+b' ')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_context_and_payload_returned_copies_cannot_mutate_owner (__main__.PlanAdmissionTests.test_context_and_payload_returned_copies_cannot_mutate_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 164, in test_context_and_payload_returned_copies_cannot_mutate_owner
+    owner=self.verify();context=self.replay(owner);context['runtime_profile_sha256']='f'*64
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_cross_environment_qualification_rejects_before_publication (__main__.PlanAdmissionTests.test_cross_environment_qualification_rejects_before_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 110, in test_cross_environment_qualification_rejects_before_publication
+    with self.assertRaisesRegex(gate.PlanAdmissionError,'different owners'):self.verify()
+                                                                            ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_fixed_router_delegates_only_owned_plan_resource_and_leaves_ext010_to_journal (__main__.PlanAdmissionTests.test_fixed_router_delegates_only_owned_plan_resource_and_leaves_ext010_to_journal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 170, in test_fixed_router_delegates_only_owned_plan_resource_and_leaves_ext010_to_journal
+    plan=self.verify();resource=object.__new__(gate.resources._VerifiedResources)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_launcher_checks_actual_frozen_identity_then_releases_programme_before_relocking (__main__.PlanAdmissionTests.test_launcher_checks_actual_frozen_identity_then_releases_programme_before_relocking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 211, in test_launcher_checks_actual_frozen_identity_then_releases_programme_before_relocking
+    launch=gate.resources.launcher;plan=self.verify();context=self.replay(plan)
+                                        ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_live_expiry_stops_and_historical_inspection_cannot_revalidate (__main__.PlanAdmissionTests.test_live_expiry_stops_and_historical_inspection_cannot_revalidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 127, in test_live_expiry_stops_and_historical_inspection_cannot_revalidate
+    owner=self.verify();context=self.replay(owner)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_nonempty_original_family_and_different_programme_cannot_admit (__main__.PlanAdmissionTests.test_nonempty_original_family_and_different_programme_cannot_admit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 123, in test_nonempty_original_family_and_different_programme_cannot_admit
+    with self.assertRaisesRegex(gate.resources.admission_custody.ProgrammeError,'inventory or file stamp changed'):self.verify()
+                                                                                                                   ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_owned_source_and_real_reserved_family_derive_exact_narrow_ext008 (__main__.PlanAdmissionTests.test_owned_source_and_real_reserved_family_derive_exact_narrow_ext008)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 86, in test_owned_source_and_real_reserved_family_derive_exact_narrow_ext008
+    owner=self.verify();context=self.replay(owner)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_reports_different_owners_and_inspection_mirrors_cannot_substitute (__main__.PlanAdmissionTests.test_reports_different_owners_and_inspection_mirrors_cannot_substitute)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 105, in test_reports_different_owners_and_inspection_mirrors_cannot_substitute
+    with self.assertRaisesRegex(gate.PlanAdmissionError,'prerequisites are incomplete'):self.verify()
+                                                                                        ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_scoped_evidence_replacement_and_completed_reuse_are_rejected (__main__.PlanAdmissionTests.test_scoped_evidence_replacement_and_completed_reuse_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 156, in test_scoped_evidence_replacement_and_completed_reuse_are_rejected
+    owner=self.verify();self.root.rename(self.root.with_name('retained-plan-evidence'));self.root.mkdir(mode=0o700)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_unknown_payload_changed_original_or_synthetic_view_never_derive (__main__.PlanAdmissionTests.test_unknown_payload_changed_original_or_synthetic_view_never_derive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 147, in test_unknown_payload_changed_original_or_synthetic_view_never_derive
+    owner=self.verify()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_wrong_profile_window_ancestry_or_qualification_binding_rejects (__main__.PlanAdmissionTests.test_wrong_profile_window_ancestry_or_qualification_binding_rejects) (field='qualification_profile_sha256')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 118, in test_wrong_profile_window_ancestry_or_qualification_binding_rejects
+    with self.subTest(field=key),self.assertRaises(gate.PlanAdmissionError):self.verify()
+                                                                            ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_wrong_profile_window_ancestry_or_qualification_binding_rejects (__main__.PlanAdmissionTests.test_wrong_profile_window_ancestry_or_qualification_binding_rejects) (field='envelope_count')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 118, in test_wrong_profile_window_ancestry_or_qualification_binding_rejects
+    with self.subTest(field=key),self.assertRaises(gate.PlanAdmissionError):self.verify()
+                                                                            ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_wrong_profile_window_ancestry_or_qualification_binding_rejects (__main__.PlanAdmissionTests.test_wrong_profile_window_ancestry_or_qualification_binding_rejects) (field='plan_sha256')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 118, in test_wrong_profile_window_ancestry_or_qualification_binding_rejects
+    with self.subTest(field=key),self.assertRaises(gate.PlanAdmissionError):self.verify()
+                                                                            ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_wrong_profile_window_ancestry_or_qualification_binding_rejects (__main__.PlanAdmissionTests.test_wrong_profile_window_ancestry_or_qualification_binding_rejects) (field='base_resolutions')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 118, in test_wrong_profile_window_ancestry_or_qualification_binding_rejects
+    with self.subTest(field=key),self.assertRaises(gate.PlanAdmissionError):self.verify()
+                                                                            ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+======================================================================
+ERROR: test_wrong_profile_window_ancestry_or_qualification_binding_rejects (__main__.PlanAdmissionTests.test_wrong_profile_window_ancestry_or_qualification_binding_rejects) (field='window_binding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 118, in test_wrong_profile_window_ancestry_or_qualification_binding_rejects
+    with self.subTest(field=key),self.assertRaises(gate.PlanAdmissionError):self.verify()
+                                                                            ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 100, in _facts
+    _policy();plan=archive.parse_json(self._plan);blueprint.verify(plan['blueprint'])
+    ~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 54, in _policy
+    return archive.parse_json(raw)
+           ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+----------------------------------------------------------------------
+Ran 14 tests in 35.189s
+
+FAILED (errors=18)
+
+      Start 706: runner.s180_resource_admission_v1
+12/13 Test #706: runner.s180_resource_admission_v1 ..........   Passed   64.14 sec
+      Start 708: runner.s180_resource_plan_v1
+13/13 Test #708: runner.s180_resource_plan_v1 ...............   Passed   24.17 sec
+
+92% tests passed, 1 tests failed out of 13
+
+Label Time Summary:
+pilot        = 423.42 sec*proc (13 tests)
+python       = 423.42 sec*proc (13 tests)
+runner       = 423.42 sec*proc (13 tests)
+synthetic    = 423.42 sec*proc (13 tests)
+
+Total Test time (real) = 423.46 sec
+
+The following tests FAILED:
+	693 - runner.s180_plan_admission_v1 (Failed)            pilot python runner synthetic
+Errors while running CTest

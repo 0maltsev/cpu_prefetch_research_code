@@ -175,18 +175,30 @@ class _GenerationPermit:
     intent_sha256: str
 
 
+@dataclass(frozen=True)
+class _ReusePermit:
+    owner: object
+    deadline_ns: int
+    intent_sha256: str
+
+
 class _NamespaceOwner:
-    def __init__(self,*,token,directory,lock,intent,bindings,local_binding):
+    def __init__(self,*,token,directory,lock,intent,bindings,local_binding,retained_bank=None):
         require(token is _TOKEN,'actual owned reservation required')
         self.directory=directory;self.lock=lock;self._intent=archive.canonical(intent)
         self._bindings=archive.canonical(dict(files=bindings));self._local=archive.canonical(local_binding)
         self.pid=os.getpid();self.ticks=_ticks();self.failed=False;self.closed=False
         self.generation=None;self.source_owner=None;self._source_binding=None;self._source_directory=None
+        self.retained_bank=retained_bank;self.reuse=None
         self._identity=(os.fstat(directory).st_dev,os.fstat(directory).st_ino)
         self._lock_identity=(os.fstat(lock).st_dev,os.fstat(lock).st_ino)
 
     def _add(self,binding):
         rows=archive.parse_json(self._bindings)['files'];rows.append(binding);self._bindings=archive.canonical(dict(files=rows))
+
+    @property
+    def source_directory(self):
+        return ROOT/'sources' if self.retained_bank is None else self.retained_bank.source_directory
 
     def _check(self):
         require(not self.closed and not self.failed and os.getpid()==self.pid and _ticks()==self.ticks,
@@ -204,8 +216,10 @@ class _NamespaceOwner:
             'original namespace lease identity differs')
         fcntl.flock(self.lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         files=archive.parse_json(self._bindings)['files'];expected={Path(r['path']).name for r in files}|{'owner.lock'}
-        if self.generation is not None:
-            expected.add('sources');path=ROOT/'sources';source_dir=path.stat(follow_symlinks=False)
+        if self.retained_bank is not None:self.retained_bank.check()
+        if self.generation is not None or self.reuse is not None:
+            if self.retained_bank is None:expected.add('sources')
+            path=self.source_directory;source_dir=path.stat(follow_symlinks=False)
             require(path.resolve(strict=True)==path and stat.S_ISDIR(source_dir.st_mode) and source_dir.st_uid==0
                 and stat.S_IMODE(source_dir.st_mode)==0o700
                 and (source_dir.st_dev,source_dir.st_ino)==self._source_directory,'original source directory identity changed')
@@ -217,7 +231,7 @@ class _NamespaceOwner:
             proof=self.source_owner.proof(plan_sha256=record['plan_sha256'])
             require(proof['generation_report_sha256']==record['source_generation_report_sha256'],
                 'original bound source bank changed')
-            require(set((ROOT/'sources').iterdir())=={Path(p) for p in record['source_paths']},
+            require(set(self.source_directory.iterdir())=={Path(p) for p in record['source_paths']},
                 'bound source bank inventory changed')
         return intent
 
@@ -237,7 +251,7 @@ class _NamespaceOwner:
                 operator_profile_sha256=intent['operator_profile_sha256'],namespace_reservation_verified=True,
                 planned_namespaces_including_root=52,planned_phase_identities=360,planned_source_identities=36,
                 stand_history_at_reservation_verified=True,frozen_local_antecedent_verified=True,global_unused_claim=False,
-                source_generation_consumed=self.generation is not None,source_bank_binding=
+                source_generation_consumed=self.generation is not None,source_reuse_consumed=self.reuse is not None,source_bank_binding=
                     None if self._source_binding is None else archive.parse_json(self._source_binding),
                 namespace_metadata_upper_bytes=METADATA_RESERVE_BYTES,namespace_metadata_upper_inodes=METADATA_RESERVE_INODES,
                 resource_admission_performed=False,full_ext008_admission=False,execution_authority=False,phase18_authority=False)
@@ -246,6 +260,7 @@ class _NamespaceOwner:
     def consume_generation(self,*,deadline_ns,protected_remaining_ns):
         try:
             intent=self._check();require(self.generation is None,'source generation already consumed')
+            require(self.retained_bank is None,'retained continuation cannot generate sources')
             now=time.monotonic_ns();require(type(deadline_ns) is int and now<deadline_ns<=now+SOURCE_NS
                 and type(protected_remaining_ns) is int and protected_remaining_ns>0
                 and deadline_ns+protected_remaining_ns<intent['window_binding']['end_monotonic_ns'],
@@ -261,9 +276,30 @@ class _NamespaceOwner:
             self.proof();return self.generation
         except BaseException as error:self._failure(error);raise
 
+    def consume_reuse(self,*,deadline_ns,protected_remaining_ns):
+        try:
+            import stage17_s180_retained_bank_v1 as retained
+            intent=self._check()
+            require(type(self.retained_bank) is retained._RetainedBank and self.reuse is None and self.generation is None,
+                'one actual retained bank reuse required')
+            retained.approval();now=time.monotonic_ns()
+            require(type(deadline_ns) is int and now<deadline_ns<=self.retained_bank.verification_deadline_ns
+                and type(protected_remaining_ns) is int and protected_remaining_ns>0
+                and deadline_ns+protected_remaining_ns<intent['window_binding']['end_monotonic_ns'],
+                'retained verification/post-work cannot fit new finite window')
+            binding=_save(ROOT/'reuse-intent.json',dict(schema_version=SCHEMA,kind='ONE_RETAINED_BANK_VERIFICATION_CONSUMED',
+                retained_bank=self.retained_bank.proof(),started_monotonic_ns=now,deadline_monotonic_ns=deadline_ns,
+                protected_remaining_ns=protected_remaining_ns,window_binding=intent['window_binding'],
+                automatic_retry=False,execution_authority=False,phase18_authority=False))
+            self._add(binding);self.reuse=_ReusePermit(self,deadline_ns,binding['sha256'])
+            st=self.source_directory.stat(follow_symlinks=False);self._source_directory=(st.st_dev,st.st_ino)
+            self.proof();return self.reuse
+        except BaseException as error:self._failure(error);raise
+
     def bind_sources(self,*,permit,source_owner,plan):
         try:
-            intent=self._check();require(permit is self.generation and type(permit) is _GenerationPermit
+            intent=self._check();require(((permit is self.generation and type(permit) is _GenerationPermit)
+                or (permit is self.reuse and type(permit) is _ReusePermit))
                 and permit.owner is self and self.source_owner is None,'original single-use generation permit required')
             _before(permit.deadline_ns);require(type(source_owner) is sources._VerifiedSources,'actual verified source owner required')
             family=environment.planning.sha(plan)
@@ -283,15 +319,16 @@ class _NamespaceOwner:
                     'source seed/namespace/derivation differs from reserved identities')
                 for kind,identity in (('binary','artifact_id'),('envelope','envelope_artifact_id'),('derivation','derivation_artifact_id')):
                     path=Path(row[kind]['path']);s=path.stat(follow_symlinks=False)
-                    require(path.parent==ROOT/'sources' and path.resolve(strict=True)==path and s.st_uid==0
+                    require(path.parent==self.source_directory and path.resolve(strict=True)==path and s.st_uid==0
                         and s.st_nlink==1 and row[kind]['artifact_id']==declared[identity],
                         'source file was not exclusively published in the owned bank')
                     paths.add(path)
-            require(not expected and len(paths)==108 and {p for p in (ROOT/'sources').iterdir()}==paths,
+            require(not expected and len(paths)==108 and set(self.source_directory.iterdir())==paths,
                 'owned source directory inventory differs')
             _before(permit.deadline_ns)
             binding=_save(ROOT/'source-binding.json',dict(schema_version=SCHEMA,plan_sha256=family,
                 generation_intent_sha256=permit.intent_sha256,source_generation_report_sha256=proof['generation_report_sha256'],
+                source_origin='ORIGINAL_GENERATION' if self.retained_bank is None else 'D367_RETAINED_ORIGINAL_BANK',
                 source_paths=sorted(str(p) for p in paths),
                 completed_monotonic_ns=time.monotonic_ns(),generation_deadline_ns=permit.deadline_ns,
                 namespace_reservation_verified=True,scoped_source_membership_verified=True,
@@ -314,7 +351,7 @@ class _NamespaceOwner:
         require(not errors,'; '.join(errors))
 
 
-def reserve(*,blueprint,local_history_binding,base_validation,operator_profile_sha256,window_binding,deadline_ns):
+def reserve(*,blueprint,local_history_binding,base_validation,operator_profile_sha256,window_binding,deadline_ns,retained_bank=None):
     """Only after complete prospective package/ETA gates; starts no worker."""
     require(os.geteuid()==0,'qualified root owner required')
     identities=audit.planned_identities(blueprint);archive.sha(operator_profile_sha256,'qualified outer profile')
@@ -322,6 +359,10 @@ def reserve(*,blueprint,local_history_binding,base_validation,operator_profile_s
     require(deadline_ns-time.monotonic_ns()<=PREPARATION_METADATA_NS and deadline_ns<=window_binding['end_monotonic_ns'],
         'namespace preparation exceeds original metadata/window bounds')
     local=_local(local_history_binding,blueprint)
+    if retained_bank is not None:
+        import stage17_s180_retained_bank_v1 as retained
+        require(type(retained_bank) is retained._RetainedBank,'actual retained-bank owner required')
+        retained.approval();retained_bank.check()
     require(ROOT.parent.resolve(strict=True)==ROOT.parent and ROOT.parent.stat().st_uid==0
         and stat.S_IMODE(ROOT.parent.stat().st_mode)==0o700,'fixed protected namespace parent required')
     ROOT.mkdir(mode=0o700)  # Existing success/failure is never adopted or erased.
@@ -337,6 +378,7 @@ def reserve(*,blueprint,local_history_binding,base_validation,operator_profile_s
             owner_pid=os.getpid(),owner_start_ticks=_ticks(),local_history=local_history_binding,
             local_history_review=local,namespace_registration_performed=True,source_generation_performed=False,
             automatic_retry=False,execution_authority=False,phase18_authority=False)
+        if retained_bank is not None:intent['retained_bank']=retained_bank.proof()
         original=_save(ROOT/'intent.json',intent)
         # No prospective exclusions are supplied; all selected stand history is
         # checked by the original strict D325 auditor after claim-root creation.
@@ -348,7 +390,7 @@ def reserve(*,blueprint,local_history_binding,base_validation,operator_profile_s
             local_history_sha256=local_history_binding['sha256'],namespace_reservation_verified=True,
             selected_history_scope_only=True,execution_authority=False,phase18_authority=False))
         owner=_NamespaceOwner(token=_TOKEN,directory=directory,lock=lock,intent=intent,
-            bindings=[original,history,ready],local_binding=local_history_binding)
+            bindings=[original,history,ready],local_binding=local_history_binding,retained_bank=retained_bank)
         owner.proof();return owner
     except BaseException as error:
         if owner is not None:owner._failure(error);owner.close()

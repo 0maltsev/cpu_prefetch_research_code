@@ -1,0 +1,7 @@
+{
+  "global_document_check_passed": false,
+  "existing_failure_lines": 17,
+  "unchanged_failure_documents": 8,
+  "all_failure_documents_byte_identical_to_prechange_HEAD": true,
+  "clean_worktree_checker_invalid_baseline_because_build_paths_excluded": true
+}

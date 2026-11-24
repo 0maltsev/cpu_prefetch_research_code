@@ -200,7 +200,7 @@ class CompatibilityTests(unittest.TestCase):
 class FixedReviewTests(unittest.TestCase):
     def test_actual_review_bytes_are_pinned_and_preserve_scope(self):
         rules=compatibility._review()
-        self.assertEqual(rules['current_source_revision'],'34247cedab4abe4b44732daae8fdac1700eccffd')
+        self.assertEqual(rules['current_source_revision'],'55f40650521ebe4e11378781437fccfcb3a29251')
         self.assertEqual(sum(r['identical'] for r in rules['libraries']),8)
         self.assertEqual(len(rules['original_unbundled_native_sources']),54)
         self.assertEqual(len(rules['changed_native_sources']),23)

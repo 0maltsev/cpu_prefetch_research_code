@@ -40,6 +40,7 @@ import stage17_s180_qualification_evidence_v1 as qualification
 import stage17_s180_resource_admission_v1 as resources
 import stage17_s180_resource_plan_v1 as budgets
 import stage17_s180_source_author_v1 as author
+import stage17_s180_retained_bank_v1 as retained
 
 ROOT=environment.EVIDENCE.parent
 PROGRAM=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1')
@@ -217,8 +218,8 @@ def _append(book,input_id,payload,deadline):
 def _authorize(plan,view,window,output):
     eight=view.resolutions['S17-EXT-008'].semantic_context;now=time.monotonic_ns();epoch=time.time_ns()//NS
     remaining=window['end_monotonic_ns']-now;require(remaining>0,'original authorization window expired')
-    return dict(schema_version=authority.SCHEMA,authorization_id='S180-D310-1-AUTH',session_id='S180-D310-1-SESSION',
-        request_id='S180-D310-1-REQUEST',attempt_id='S180-D310-1-ATTEMPT',stand_id=plan['blueprint']['stand_id'],actor=PRINCIPAL,
+    return dict(schema_version=authority.SCHEMA,authorization_id='S180-D367-1-AUTH',session_id='S180-D367-1-SESSION',
+        request_id='S180-D367-1-REQUEST',attempt_id='S180-D367-1-ATTEMPT',stand_id=plan['blueprint']['stand_id'],actor=PRINCIPAL,
         trust_context={key:authority.binding(view.resolutions[name]) for key,name in
             (('ext002_resolution','S17-EXT-002'),('ext003_resolution','S17-EXT-003'))},
         plan_sha256=_sha(plan),runtime_binding=eight['runtime_binding'],release_binding=eight['release_binding'],
@@ -232,15 +233,15 @@ def _authorize(plan,view,window,output):
         synthetic_test_only=False,phase18_authority=False)
 
 
-def _collect(inputs,base,window,metadata):
+def _collect(inputs,base,window,metadata,retained_bank):
     owner=namespaces.reserve(blueprint=inputs.sizing['blueprint'],local_history_binding=inputs.local_history_binding,
         base_validation=base,operator_profile_sha256=inputs.operator_profile_sha256,window_binding=window,
-        deadline_ns=metadata.deadline(window))
+        deadline_ns=metadata.deadline(window),retained_bank=retained_bank)
     try:
         metadata.stop()
         post=environment._work_ns(inputs.sizing)
-        with author.prepare_sources(namespace_owner=owner,sizing=inputs.sizing,native_image=inputs.native_image,
-                deadline_ns=min(window['end_monotonic_ns']-post-1,time.monotonic_ns()+namespaces.SOURCE_NS),
+        with author.prepare_retained_sources(namespace_owner=owner,sizing=inputs.sizing,native_image=inputs.native_image,
+                deadline_ns=min(window['end_monotonic_ns']-post-1,retained_bank.verification_deadline_ns),
                 protected_remaining_ns=post) as authored:
             plan=authored.plan;family=_sha(plan);source_owner=authored.source_owner
             metadata.start();native,ledger,broker,decoder=_limits(plan,inputs.archive_profile,window['end_monotonic_ns'])
@@ -326,7 +327,8 @@ def _run(inputs,base):
         automatic_retry=False,execution_authority=False,phase18_authority=False))
     try:
         compaction.record_pre_hardware(window_binding=window,hardware_prestate=inputs.sizing['hardware']['prestate'])
-        collected=_collect(inputs,base,window,metadata)
+        with retained.own_retained_bank() as retained_bank:
+            collected=_collect(inputs,base,window,metadata,retained_bank)
         # _collect returns only after source descriptors and all collection
         # contexts close. The actual transition proves release and restoration.
         family=_sha(collected['plan'])

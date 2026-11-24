@@ -1,0 +1,27 @@
+{
+  "amendment": "AMEND-2.0.0-pre.3-S180-RETAINED-BANK-CONTINUATION-v1",
+  "approval_context": "Reply to the explicit D367 approval question after the verified D366 repair report.",
+  "approved": true,
+  "automatic_retry": false,
+  "continuations_authorized": 1,
+  "decision": "D367",
+  "execution_authority": false,
+  "measurement_captures": 180,
+  "measurement_seconds": 1,
+  "new_absolute_operational_cap_seconds": 86400,
+  "new_window_started": false,
+  "owner_answer": "continue",
+  "phase18_authority": false,
+  "proposal": {
+    "path": "docs/decisions/0367-s180-retained-bank-continuation-proposal.md",
+    "sha256": "c6d03a30d617271e2ef624e4256bf97b122047a05f1e83fbdcad359c28ce542f",
+    "size_bytes": 6156
+  },
+  "qualification_performed": false,
+  "recorded_at_utc": "2026-11-24T12:42:01.668335+00:00",
+  "retained_source_count": 36,
+  "retained_source_files": 108,
+  "source_generation_authorized": false,
+  "verification_and_sealing_cap_seconds": 14400,
+  "warmup_seconds": 5
+}

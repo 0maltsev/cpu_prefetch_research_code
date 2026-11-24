@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "path": "LastTest.log",
+      "size_bytes": 10773,
+      "sha256": "c9b67acbe230677ee24ef40324c6ef36ec0b639539806a5b6ea34575ecb6fa7d"
+    },
+    {
+      "path": "REPORT.md",
+      "size_bytes": 2489,
+      "sha256": "9885bc3c5a8d154d6cc294aed16172dbaaf0fa16d6436f344990ad61ab376e3e"
+    },
+    {
+      "path": "d369-affected-ctest.log",
+      "size_bytes": 1833,
+      "sha256": "1e2dfca25e46c3e4c19826d770f66f76987a827fe6a339701d03150f7b69bbc4"
+    },
+    {
+      "path": "d369-configure.log",
+      "size_bytes": 177,
+      "sha256": "1a671857bb46d06e53e1defa9cba76eab4c5cdda856a9347e57c31648d1cf87e"
+    },
+    {
+      "path": "d369-contracts.log",
+      "size_bytes": 462,
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0"
+    },
+    {
+      "path": "d369-initial-stand-state.json",
+      "size_bytes": 1072,
+      "sha256": "5e1b2bcb12568b7ebfe9c01f30025b50582542accfb0e303f7c2be22a732335c"
+    },
+    {
+      "path": "d369-window-service-debug.log",
+      "size_bytes": 3620,
+      "sha256": "3f985f6ddeae09dbf997a237953d191b7d83c582aa3324a6b90b05164a802661"
+    },
+    {
+      "path": "verification-summary.json",
+      "size_bytes": 1646,
+      "sha256": "2c50723e39407f0a686111f73d1f57f82398ddbe67b1cd7528933c526b714f5a"
+    }
+  ]
+}

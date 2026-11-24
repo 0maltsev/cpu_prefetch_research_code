@@ -66,6 +66,11 @@ class ExecutionTests(unittest.TestCase):
             unrelated_reservations=dict(declaration_sha256=execution.DECLARATION_SHA,reserved_bytes=8*execution.GIB,
                 reserved_inodes=131072,workspace_committed_bytes=88*execution.GIB,scratch_committed_bytes=88*execution.GIB))
         self.patch(execution.namespaces,'reserve',self.reserve)
+        self.original_window=dict(boot_id=execution.environment._boot(),start_monotonic_ns=time.monotonic_ns()-60*execution.NS,
+            end_monotonic_ns=time.monotonic_ns()-60*execution.NS+execution.budgets.planning.DAY_NS)
+        self.original_window['end_monotonic_ns']=self.original_window['start_monotonic_ns']+execution.budgets.planning.DAY_NS
+        self.patch(execution.restart,'verify_previous',lambda **kwargs:dict(window_binding=self.original_window,
+            failed_metadata_charge_ns=30*execution.NS,software_fixture_only=True))
         self.patch(execution.author,'prepare_retained_sources',self.sources)
         self.patch(execution.retained,'own_retained_bank',lambda:contextlib.nullcontext(SimpleNamespace(
             software_fixture_only=True,verification_deadline_ns=time.monotonic_ns()+execution.retained.VERIFY_NS)))
@@ -181,6 +186,9 @@ class ExecutionTests(unittest.TestCase):
     def test_full_coordinator_real_signed_journal_and_programme_bindings(self):
         result=self.run_flow()
         self.assertEqual(result['report']['status'],'VALIDATED_PILOT_PENDING_INDEPENDENT_OPERATIONAL_EXIT')
+        self.assertEqual(result['report']['window_binding'],self.original_window)
+        intent=json.loads((self.root/'controller-intent.json').read_bytes())
+        self.assertEqual(intent['same_window_restart']['failed_metadata_charge_ns'],30*execution.NS)
         self.assertFalse(result['report']['independent_service_exit_verified'])
         self.assertFalse(result['report']['phase18_authority'])
         self.assertEqual(self.events.count('native'),1);self.assertEqual(self.events.count('source-start'),1)
@@ -333,6 +341,9 @@ class ExecutionTests(unittest.TestCase):
 
 
 class BudgetTests(unittest.TestCase):
+    def test_failed_metadata_charge_leaves_only_570_seconds(self):
+        budget=execution._MetadataBudget(execution.restart.FAILED_METADATA_NS)
+        self.assertEqual(budget.remaining(),570*execution.NS)
     def test_metadata_budget_pauses_work_but_never_resets_spent_time(self):
         now=[100]
         with mock.patch.object(execution.time,'monotonic_ns',side_effect=lambda:now[0]):

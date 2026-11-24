@@ -1,0 +1,27 @@
+{
+  "additional_invocations": 1,
+  "amendment": "AMEND-2.0.0-pre.3-S180-SAME-WINDOW-STARTUP-RESTART-v1",
+  "approved": true,
+  "automatic_retry": false,
+  "deadline_reset": false,
+  "decision": "D369",
+  "execution_authority": false,
+  "failed_metadata_charge_ns": 30000000000,
+  "measurement_captures": 180,
+  "new_window_authorized": false,
+  "owner_answer": "approve",
+  "phase18_authority": false,
+  "proposal": {
+    "path": "docs/decisions/0369-s180-startup-failure-and-same-window-restart-proposal.md",
+    "sha256": "e5a5434abd15c264260c0cf687afb17e6c4201b94654add2f92b1a3380300d28",
+    "size_bytes": 5564
+  },
+  "recorded_at_utc": "2026-11-24T15:11:51.919444+00:00",
+  "remaining_public_metadata_ns": 570000000000,
+  "source_generation_authorized": false,
+  "window_binding": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "end_monotonic_ns": 2049149428595552,
+    "start_monotonic_ns": 1962749428595552
+  }
+}

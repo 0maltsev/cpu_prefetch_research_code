@@ -1,0 +1,78 @@
+{
+  "contracts_exit": 0,
+  "debug_exit": 0,
+  "debug_window_service_cases": 21,
+  "execution_authority": false,
+  "hardware_writes": 0,
+  "phase18_authority": false,
+  "python_ast_and_changed_links_passed": true,
+  "recorded_at_utc": "2026-11-24T15:22:00.191720+00:00",
+  "registered_cases": 194,
+  "registered_exit": 0,
+  "registered_suites": 12,
+  "restart_launched": false,
+  "source_payload_bytes_read": 0,
+  "source_regenerated": false,
+  "suites": [
+    {
+      "cases": 18,
+      "passed": true,
+      "suite": "runner.s180_environment_v1"
+    },
+    {
+      "cases": 30,
+      "passed": true,
+      "suite": "runner.s180_compaction_v1"
+    },
+    {
+      "cases": 18,
+      "passed": true,
+      "suite": "runner.s180_namespace_admission_v1"
+    },
+    {
+      "cases": 16,
+      "passed": true,
+      "suite": "runner.s180_source_author_v1"
+    },
+    {
+      "cases": 12,
+      "passed": true,
+      "suite": "runner.s180_retained_bank_v1"
+    },
+    {
+      "cases": 10,
+      "passed": true,
+      "suite": "runner.s180_same_window_v1"
+    },
+    {
+      "cases": 23,
+      "passed": true,
+      "suite": "runner.s180_execution_v1"
+    },
+    {
+      "cases": 17,
+      "passed": true,
+      "suite": "runner.s180_exit_v1"
+    },
+    {
+      "cases": 11,
+      "passed": true,
+      "suite": "runner.s180_service_v1"
+    },
+    {
+      "cases": 14,
+      "passed": true,
+      "suite": "runner.s180_plan_admission_v1"
+    },
+    {
+      "cases": 17,
+      "passed": true,
+      "suite": "runner.s180_resource_admission_v1"
+    },
+    {
+      "cases": 8,
+      "passed": true,
+      "suite": "runner.s180_resource_plan_v1"
+    }
+  ]
+}

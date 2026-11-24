@@ -21,12 +21,12 @@ import sys
 import tempfile
 import time
 
-PACKAGE=Path('/opt/cpu-prefetch-s180-service-2')
+PACKAGE=Path('/opt/cpu-prefetch-s180-service-3')
 COMMON=Path('/opt/cpu-prefetch-s180-common-0919b87-1')
 NATIVE_SOURCE=Path('/opt/cpu-prefetch-s180-native-sources-55f4065-1')
 NATIVE_RELEASE=Path('/opt/cpu-prefetch-s180-release-55f4065-1')
 ARCHIVE=Path('/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1')
-RUN=Path('/run/cpu-prefetch-s180-operator-2')
+RUN=Path('/run/cpu-prefetch-s180-operator-3')
 PYTHON=Path('/usr/bin/python3.14')
 PYTHON_SHA='52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41'
 COMMON_SHA='bccde38abc2d97181f20100e18a2f5e1e8e62e4d41683c8ec497fb4d63fbcd7d'
@@ -48,14 +48,16 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'tools/stage17_s180_authority_v1.py','tools/stage17_s180_journal_v1.py','tools/stage17_s180_signature_v1.py',
     'tools/stage17_s180_compaction_v1.py','tools/stage17_s180_plan_prepare_v1.py','tools/stage17_s180_source_author_v1.py',
     'tools/stage17_s180_retained_bank_v1.py','tools/stage17_s180_environment_v1.py',
+    'tools/stage17_s180_same_window_v1.py',
     'tools/stage17_recovery_isolation_core_v1.py',
     'tools/stage17_s180_resource_plan_v1.py','tools/stage17_s180_resource_admission_v1.py',
     'tools/stage17_s180_namespace_admission_v1.py','tools/stage17_s180_calibration_compatibility_v1.py',
     'tools/stage17_s180_plan_admission_v1.py',
     'tools/check_s180_codegen.py','tools/check_formal_codegen.py','tools/check_discovery_codegen.py',
-    'config/stage17/d367-s180-retained-sizing-v1.json',
+    'config/stage17/d369-s180-retained-sizing-v1.json',
     'config/stage17/s180-calibration-compatibility-review-v2.json','config/stage17/s180-scoped-semantic-policy-v2.json',
     'docs/evidence/stage17/PILOT-D367-ACCEPTED-20261124-01/owner-acceptance.json',
+    'docs/evidence/stage17/PILOT-D369-ACCEPTED-20261124-01/owner-acceptance.json',
     'metadata-timing.json',HEADER,*HISTORICAL_DECLARATIONS,*RELOCATED,*('support/'+name for name in SUPPORT)))
 NS=10**9
 GIB=1024**3
@@ -135,7 +137,7 @@ def authenticate(expected):
     for module in (execution,execution.analysis,execution.qualification,execution.authority,
             execution.journal,execution.authority.signatures,execution.compaction,execution.author,
             execution.author.planning,execution.retained,execution.environment,execution.budgets,execution.resources,
-            execution.namespaces,execution.compatibility,execution.admission,exit_check):
+            execution.namespaces,execution.compatibility,execution.admission,execution.restart,exit_check):
         require(Path(module.__file__).resolve(strict=True).parent==PACKAGE/'tools','controller overlay was not loaded')
     require(execution.SCHEMA.endswith('/2') and execution.analysis.SCHEMA.endswith('/4'),
         'qualified current controller/epoch versions required')
@@ -143,6 +145,7 @@ def authenticate(expected):
     sizing=execution.archive.parse_json(_read(PACKAGE/execution.author.SIZING_PATH,4*1024**2))
     history=execution._binding(COMMON/'inputs/d342-local-audit.json')
     execution.namespaces._local(history,sizing['blueprint'])
+    execution.restart.approval()
     require(_read(PACKAGE/'stop_post.py',4096)==execution.compaction.stop_post_script(),'fixed recovery entry bytes required')
     return profile,execution,exit_check
 
@@ -217,6 +220,7 @@ def preflight(execution,profile):
     execution.retained.approval()
     sizing=execution.archive.parse_json(_read(PACKAGE/execution.author.SIZING_PATH,4*1024**2))
     execution.author.requirements(sizing)
+    previous=execution.restart.verify_previous(hardware_prestate=sizing['hardware']['prestate'],deadline_ns=deadline)
     e=execution.ROOT.parent
     name='cpu-prefetch-pilot-candidate-2.0.0-7b7c263-clean-5e100e05e49b.tar.gz'
     arguments=dict(repository_root=e/'admission-root',evidence_root=e,latest_journal=e/'journal/stage17-state-journal-000010.json',
@@ -278,7 +282,9 @@ def preflight(execution,profile):
         support_root=PACKAGE/'support',native_source_root=NATIVE_SOURCE,native_release_root=release,
         codegen_report=release/'s180_codegen_report.json',archive_profile=archive_profile,
         local_history_binding=history,operator_revision=profile['source_revision'],unrelated_reservations=unrelated)
+    previous=execution.restart.verify_previous(hardware_prestate=sizing['hardware']['prestate'],deadline_ns=deadline)
     return inputs,dict(status='S180_READONLY_PREFLIGHT_PASSED',whole_run_budget=budget,declared_caps=timing,
+        same_window_restart=previous,
         census=census,capacity_snapshot=asdict(snapshot),source_preparation_performed=False,
         qualification_performed=False,operational_window_started=False,execution_authority=False,phase18_authority=False)
 
@@ -326,13 +332,13 @@ def service_units(profile_sha256):
         'Restart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\n'
         'LimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStopSec=120\n')
     operator=('[Unit]\nDescription=Approved once-only descriptive S180 pilot\n'
-        'OnSuccess=cpu-prefetch-s180-exit-2.service\n[Service]\nType=exec\n'+shared+
-        'RuntimeDirectory=cpu-prefetch-s180-operator-2\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
+        'OnSuccess=cpu-prefetch-s180-exit-3.service\n[Service]\nType=exec\n'+shared+
+        'RuntimeDirectory=cpu-prefetch-s180-operator-3\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
         'RuntimeMaxSec=86400\nExecStartPre='+command+' prepare-runtime'+option+'\nExecStart='+command+' run'+option+
         f'\nExecStopPost={PYTHON} -B {RUN}/stop_post.py\n')
     observer=('[Unit]\nDescription=Independent S180 operational exit verification\n[Service]\nType=exec\n'+shared+
         'RuntimeMaxSec=1800\nExecStart='+command+' exit'+option+'\n')
-    return {'cpu-prefetch-s180-operator-2.service':operator,'cpu-prefetch-s180-exit-2.service':observer}
+    return {'cpu-prefetch-s180-operator-3.service':operator,'cpu-prefetch-s180-exit-3.service':observer}
 
 
 def main():

@@ -41,6 +41,7 @@ import stage17_s180_resource_admission_v1 as resources
 import stage17_s180_resource_plan_v1 as budgets
 import stage17_s180_source_author_v1 as author
 import stage17_s180_retained_bank_v1 as retained
+import stage17_s180_same_window_v1 as restart
 
 ROOT=environment.EVIDENCE.parent
 PROGRAM=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1')
@@ -194,7 +195,10 @@ def _limits(plan,profile,deadline):
 
 class _MetadataBudget:
     """Spend one600-second budget across preparation and final admission."""
-    def __init__(self):self.spent=0;self.started=None
+    def __init__(self,spent_ns=0):
+        require(type(spent_ns) is int and 0<=spent_ns<budgets.EXTERNAL_TIME['public_preflight_ns'],
+            'finite previously consumed metadata charge required')
+        self.spent=spent_ns;self.started=None
     def start(self):
         require(self.started is None,'metadata clock already running');self.started=time.monotonic_ns()
     def remaining(self):
@@ -218,8 +222,8 @@ def _append(book,input_id,payload,deadline):
 def _authorize(plan,view,window,output):
     eight=view.resolutions['S17-EXT-008'].semantic_context;now=time.monotonic_ns();epoch=time.time_ns()//NS
     remaining=window['end_monotonic_ns']-now;require(remaining>0,'original authorization window expired')
-    return dict(schema_version=authority.SCHEMA,authorization_id='S180-D367-1-AUTH',session_id='S180-D367-1-SESSION',
-        request_id='S180-D367-1-REQUEST',attempt_id='S180-D367-1-ATTEMPT',stand_id=plan['blueprint']['stand_id'],actor=PRINCIPAL,
+    return dict(schema_version=authority.SCHEMA,authorization_id='S180-D369-1-AUTH',session_id='S180-D369-1-SESSION',
+        request_id='S180-D369-1-REQUEST',attempt_id='S180-D369-1-ATTEMPT',stand_id=plan['blueprint']['stand_id'],actor=PRINCIPAL,
         trust_context={key:authority.binding(view.resolutions[name]) for key,name in
             (('ext002_resolution','S17-EXT-002'),('ext003_resolution','S17-EXT-003'))},
         plan_sha256=_sha(plan),runtime_binding=eight['runtime_binding'],release_binding=eight['release_binding'],
@@ -318,12 +322,14 @@ def _collect(inputs,base,window,metadata,retained_bank):
 
 
 def _run(inputs,base):
-    started=time.monotonic_ns();window=dict(boot_id=environment._boot(),start_monotonic_ns=started,
-        end_monotonic_ns=started+budgets.planning.DAY_NS)
-    metadata=_MetadataBudget();metadata.start()
+    started=time.monotonic_ns();metadata=_MetadataBudget(restart.FAILED_METADATA_NS);metadata.start()
+    previous=restart.verify_previous(hardware_prestate=inputs.sizing['hardware']['prestate'],
+        deadline_ns=started+min(metadata.remaining(),120*NS))
+    window=previous['window_binding']
     ROOT.mkdir(mode=0o700);namespaces._sync_directory(ROOT.parent)
     _save('controller-intent.json',dict(operator_revision=inputs.operator_revision,
         operator_profile_sha256=inputs.operator_profile_sha256,window_binding=window,
+        invocation_started_monotonic_ns=started,same_window_restart=previous,
         automatic_retry=False,execution_authority=False,phase18_authority=False))
     try:
         compaction.record_pre_hardware(window_binding=window,hardware_prestate=inputs.sizing['hardware']['prestate'])

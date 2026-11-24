@@ -1,0 +1,28 @@
+{
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "controller-failure.json": {
+    "sha256": "73b98488cb8213f017dcfe19dbd9e7217a4835580e7abaff385ef3d14094f06f",
+    "size_bytes": 418
+  },
+  "controller-intent.json": {
+    "sha256": "fead30b92e9e65f6d81c067eeb5f7d9c04247fc8bd5365bf566d3be082699cb5",
+    "size_bytes": 377
+  },
+  "fresh_root_absent": true,
+  "monotonic_ns": 1969925621063221,
+  "pre-hardware-abort.json": {
+    "sha256": "97832098810d7ef7cc8168f2d30dbfbca40ed27f993dc00b0a52933781b5654b",
+    "size_bytes": 1052
+  },
+  "previous_unit": {
+    "ActiveState": "failed",
+    "ControlPID": "0",
+    "ExecStopPost": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-2/stop_post.py ; ignore_errors=no ; start_time=[Tue 2026-11-24 16:16:55 MSK] ; stop_time=[Tue 2026-11-24 16:16:55 MSK] ; pid=402520 ; code=exited ; status=0 }",
+    "InvocationID": "6dafa31c04b8435493d91e73041e5b95",
+    "MainPID": "0",
+    "NRestarts": "0",
+    "NeedDaemonReload": "no",
+    "Result": "exit-code",
+    "SubState": "failed"
+  }
+}

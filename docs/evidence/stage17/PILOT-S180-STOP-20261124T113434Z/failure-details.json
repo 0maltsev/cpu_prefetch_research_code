@@ -1,0 +1,1034 @@
+{
+  "bank.json": {
+    "execution_authority": false,
+    "independent_verification_performed": false,
+    "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+    "source_count": 36,
+    "sources": [
+      {
+        "offered_count": 6261746,
+        "ordinal": 0,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L075/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-00.u64be",
+            "sha256": "59c8181f7c734dd2c5e885f5c693ad73d2a18c3bad16e56fe138fb32a410ccd8",
+            "size_bytes": 50093968
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L075/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-00-derivation.json",
+            "sha256": "79792c8511966969166bfc84c31502b783f3fd81b8287c1d951570074c34b9f8",
+            "size_bytes": 847
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L075/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-00-schedule.json",
+            "sha256": "fb32db1cf53376d63fc6786221aaa8ef9e866948df3988c849266909b67d82e2",
+            "size_bytes": 1481
+          },
+          "load_level": "L075",
+          "phase": "warmup",
+          "placement": "FAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 1252055,
+        "ordinal": 1,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L075/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-01.u64be",
+            "sha256": "5b31adc05007549111cbb2086f78af89b815800fe75a6bf39fa542192f398693",
+            "size_bytes": 10016440
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L075/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-01-derivation.json",
+            "sha256": "8f7e71c0d8a9f3fe9b255e3cbf377bdf2e7c5c9e3f4b6590b47a508864e7f8f8",
+            "size_bytes": 857
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L075/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-01-schedule.json",
+            "sha256": "f79c15bc773ca552f1c573cb24f5e0e36ccb80e1e023b075674b492978b25e8a",
+            "size_bytes": 1500
+          },
+          "load_level": "L075",
+          "phase": "measurement",
+          "placement": "FAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 2086250,
+        "ordinal": 2,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L025/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-02.u64be",
+            "sha256": "6dacdb2110f606ef9619d57330254f15dbee02d3f823c1903d2c818244c25835",
+            "size_bytes": 16690000
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L025/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-02-derivation.json",
+            "sha256": "c72cdf35188c816103b080c87716e857f56aa6bd35d6d48a7b9aadd88df9c2b8",
+            "size_bytes": 847
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L025/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-02-schedule.json",
+            "sha256": "24e5409d0d07086d79ed2c5278c24f09f71522056cb3437099fdb98053c34a62",
+            "size_bytes": 1481
+          },
+          "load_level": "L025",
+          "phase": "warmup",
+          "placement": "FAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 416713,
+        "ordinal": 3,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L025/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-03.u64be",
+            "sha256": "5938096e574d8e7337421ed996dbf9dd4c5aa38e3d84db4031b5f5e6887a95e4",
+            "size_bytes": 3333704
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L025/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-03-derivation.json",
+            "sha256": "643adb516ec9d4501b91598dfddea1eb3b9d410653106aa4f8f2e7450439357b",
+            "size_bytes": 857
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L025/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-03-schedule.json",
+            "sha256": "bdce3161c55386cf95464424b9e9800a69af95612143a5be9a7afc4431386fc5",
+            "size_bytes": 1497
+          },
+          "load_level": "L025",
+          "phase": "measurement",
+          "placement": "FAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 2089945,
+        "ordinal": 4,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L025/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-04.u64be",
+            "sha256": "bccfe2bc0fa1a668acec7f2d234a4981a5ad37442f1c1949f98dd9510c33e920",
+            "size_bytes": 16719560
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L025/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-04-derivation.json",
+            "sha256": "0850c0500679a8ed23f18172bb63d1f436939f149c71d7075b3914fc256e5adb",
+            "size_bytes": 847
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L025/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-04-schedule.json",
+            "sha256": "c24996faaabb1d9643dfbe03b3b37be3e363b4056643655acd46b516e9c59fa7",
+            "size_bytes": 1481
+          },
+          "load_level": "L025",
+          "phase": "warmup",
+          "placement": "NEAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 417351,
+        "ordinal": 5,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L025/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-05.u64be",
+            "sha256": "e35271c61ee1f7652b2d9b25679a84eb9341d7c8414448e051b97c2590e9c90d",
+            "size_bytes": 3338808
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L025/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-05-derivation.json",
+            "sha256": "b6e89d18a419a8ce8592640e1d42f1c4767eacdcebedafebba530ab35cecc896",
+            "size_bytes": 857
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L025/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-05-schedule.json",
+            "sha256": "0da18a67d7abbb1ef00db0ef3ed54608dfc52abd1aa4dd97cc1f8c578fa38ffb",
+            "size_bytes": 1497
+          },
+          "load_level": "L025",
+          "phase": "measurement",
+          "placement": "NEAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 4179651,
+        "ordinal": 6,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L050/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-06.u64be",
+            "sha256": "2b27c0d13ae04f854ccd69d81a52c749a47f027159808fe3ef3b1314a59ea171",
+            "size_bytes": 33437208
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L050/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-06-derivation.json",
+            "sha256": "ad92f102afcefc7e747e90cd926a409b1279bdaf43c5b9c50f879f895995d31d",
+            "size_bytes": 847
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L050/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-06-schedule.json",
+            "sha256": "aa9a3deeacbed7b4b3a87919dc57514dfc31303b52680fc5af519570005a6824",
+            "size_bytes": 1481
+          },
+          "load_level": "L050",
+          "phase": "warmup",
+          "placement": "FAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 835996,
+        "ordinal": 7,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L050/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-07.u64be",
+            "sha256": "b08c98e50d04a5fc77fd28a128365db214478a216e37a42f8c3687e860e24ed3",
+            "size_bytes": 6687968
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L050/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-07-derivation.json",
+            "sha256": "a8910ed4c25f58913ce7257acd639634cb2165eb7c9be4fd01de4c6d35d7a3e3",
+            "size_bytes": 857
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/L2_RESIDENT/L050/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-07-schedule.json",
+            "sha256": "386d84a1a3e9457dcef1cca12ea6f4016e58d3a96bf98a0e4a7f55b3c9abf581",
+            "size_bytes": 1497
+          },
+          "load_level": "L050",
+          "phase": "measurement",
+          "placement": "FAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 6263005,
+        "ordinal": 8,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L075/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-08.u64be",
+            "sha256": "2a2c2a68051b6fe19685af2f785207fa2e49a513e5e2bdf8ed5ac02f282eb3d6",
+            "size_bytes": 50104040
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L075/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-08-derivation.json",
+            "sha256": "70e0f028d377817aff860c9d9e6f1ea5286c6a983a3b5f380a95f02cefab01a9",
+            "size_bytes": 847
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L075/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-08-schedule.json",
+            "sha256": "6f4354f68fb42c916697c1214faaae7f9c2d13008c7cc316f62e658fa2e5de0d",
+            "size_bytes": 1481
+          },
+          "load_level": "L075",
+          "phase": "warmup",
+          "placement": "NEAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 1253176,
+        "ordinal": 9,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L075/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-09.u64be",
+            "sha256": "68298a31ef69093ffd4ca991c7a5a38d906a7c0405d59a47c8d3de06b55dbb29",
+            "size_bytes": 10025408
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L075/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-09-derivation.json",
+            "sha256": "479cd0ed1cdc0a57e575ddeb7ce4deaa145be11d2799edf77a32893671b3c4b3",
+            "size_bytes": 857
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L075/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-09-schedule.json",
+            "sha256": "9e57d6619fb7e90375a2ac789a96b1cf4514e171457f22d5a34e64ca954dbb8e",
+            "size_bytes": 1500
+          },
+          "load_level": "L075",
+          "phase": "measurement",
+          "placement": "NEAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 4174511,
+        "ordinal": 10,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L050/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-10.u64be",
+            "sha256": "96c7270ce4b595adf976deb57fc1c94b898a50ef48c42994af26c189bb54a2f3",
+            "size_bytes": 33396088
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L050/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-10-derivation.json",
+            "sha256": "8aaffe91bf8a288106737238f3e31fadf5f39871dff08191402a95073133e81d",
+            "size_bytes": 847
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L050/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-10-schedule.json",
+            "sha256": "ae56b1c97442e04ddab741c5968b0bd39544561d39c48b90230ef48124b5f2e0",
+            "size_bytes": 1481
+          },
+          "load_level": "L050",
+          "phase": "warmup",
+          "placement": "NEAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 835774,
+        "ordinal": 11,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L050/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-11.u64be",
+            "sha256": "90aed9c4c26e7fc786e65d5308bf798872086616387897976c67d496f3e122fc",
+            "size_bytes": 6686192
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L050/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-11-derivation.json",
+            "sha256": "a78049583dbd81451ff61f4563387feaa5ccfaec756a486c0748e6590d3b7c04",
+            "size_bytes": 857
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/BEYOND_LLC/L050/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-11-schedule.json",
+            "sha256": "471980ad5b30e09d750ebd3a0c6a2a762a653258938a7ea2118baa65c3449dfd",
+            "size_bytes": 1497
+          },
+          "load_level": "L050",
+          "phase": "measurement",
+          "placement": "NEAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 2089265,
+        "ordinal": 12,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L025/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-12.u64be",
+            "sha256": "831b178e997dc31fe29158313220f0fc4389bd800f5a5b1f1b123312100cbb94",
+            "size_bytes": 16714120
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L025/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-12-derivation.json",
+            "sha256": "30b8c06572908852306b19912ab341c07a8219570b1476096239d50a7e16d356",
+            "size_bytes": 849
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L025/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-12-schedule.json",
+            "sha256": "c574f4b1777833c7b96873822dd385df62f41543fe73fd8a441418be3c4b8326",
+            "size_bytes": 1485
+          },
+          "load_level": "L025",
+          "phase": "warmup",
+          "placement": "FAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 418011,
+        "ordinal": 13,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L025/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-13.u64be",
+            "sha256": "09e7a3c00fed98721a9d5c38e84e92effab72eabeb6bbb74da835dcb00ffe0cc",
+            "size_bytes": 3344088
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L025/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-13-derivation.json",
+            "sha256": "ab837e8d92e1378ab5ceb75eab1a9fb0d644e84f6fa8467cf6f9669287eb22cf",
+            "size_bytes": 859
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L025/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-13-schedule.json",
+            "sha256": "1877e03180a958838dbcaff091a869a35f9b16fcefa3490a616356872cd2dc72",
+            "size_bytes": 1501
+          },
+          "load_level": "L025",
+          "phase": "measurement",
+          "placement": "FAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 6260780,
+        "ordinal": 14,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L075/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-14.u64be",
+            "sha256": "c93102ba617cb8e898ab495caf0104f936ec415f33c9ba21dbc086c39702bcd2",
+            "size_bytes": 50086240
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L075/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-14-derivation.json",
+            "sha256": "eda2534a81e9c7f36df4d2533a9b5cfc3a1a44e1435d82fc61e7fa7902c4ec72",
+            "size_bytes": 851
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L075/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-14-schedule.json",
+            "sha256": "3de78e19b973b9aae1323c8320623d67a99b5e6c268a26becdbd313347353a7a",
+            "size_bytes": 1489
+          },
+          "load_level": "L075",
+          "phase": "warmup",
+          "placement": "NEAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 1253247,
+        "ordinal": 15,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L075/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-15.u64be",
+            "sha256": "ac8eb3da2711df503bf11f355781ad71c0880b358bf5c2d5fd92d3ef0152b3e8",
+            "size_bytes": 10025976
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L075/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-15-derivation.json",
+            "sha256": "e2004ede2ba625936ebd1f3afd48028b4651844168a0a7ae9bdba447d2c89890",
+            "size_bytes": 861
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L075/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-15-schedule.json",
+            "sha256": "1004e1a2ce358f7064d8cf692708137442b8d9bfe05395879cce0cdf37d61dd4",
+            "size_bytes": 1508
+          },
+          "load_level": "L075",
+          "phase": "measurement",
+          "placement": "NEAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 4176674,
+        "ordinal": 16,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L050/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-16.u64be",
+            "sha256": "e3e7412e60f3dc35a88431c93413e20235f4362a1a5043e9cb845ecafb614d25",
+            "size_bytes": 33413392
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L050/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-16-derivation.json",
+            "sha256": "20688540d234172c4d9dcf726bd8e4637daab1ba18a415cab105b68d9d0945ee",
+            "size_bytes": 845
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L050/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-16-schedule.json",
+            "sha256": "c04b124139f1c21f3dcb17b4f2ed7d3fa68cfdb417047f142f659513e5bb2597",
+            "size_bytes": 1477
+          },
+          "load_level": "L050",
+          "phase": "warmup",
+          "placement": "FAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 834736,
+        "ordinal": 17,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L050/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-17.u64be",
+            "sha256": "2d3473f89d72f6da5bf4d8dfcbe61725e46bf9c28d95deab2fe9cecc924c0c4e",
+            "size_bytes": 6677888
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L050/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-17-derivation.json",
+            "sha256": "37a6183b93bd21a11c5ffd57d72e7c70d750aa33cdd717b44d946af23262823a",
+            "size_bytes": 855
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L050/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-17-schedule.json",
+            "sha256": "2cc787a8910d04b48fb1caddec248cc3371c4592ca58d57cac40e98f5b5b5f94",
+            "size_bytes": 1493
+          },
+          "load_level": "L050",
+          "phase": "measurement",
+          "placement": "FAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 4177430,
+        "ordinal": 18,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L050/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-18.u64be",
+            "sha256": "e354a8c6b015ee5c5028592d9ce72d39993a7822f974650716d06f4f34f91eae",
+            "size_bytes": 33419440
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L050/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-18-derivation.json",
+            "sha256": "e284cad9f1e65d2246fb4787d5fcca0105abe919d5e2686f551a98c9e28ac8e1",
+            "size_bytes": 849
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L050/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-18-schedule.json",
+            "sha256": "7853bd91a6f69062bf5dd88209e0009b1a3db95890171d5119ce3b21b4e80745",
+            "size_bytes": 1485
+          },
+          "load_level": "L050",
+          "phase": "warmup",
+          "placement": "NEAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 833308,
+        "ordinal": 19,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L050/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-19.u64be",
+            "sha256": "924e0182167e5951da8c58c9d1c3b6479dfb2a1df724ba3a775d057c3245f95c",
+            "size_bytes": 6666464
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L050/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-19-derivation.json",
+            "sha256": "0edbed95b7f214d86363c099c928e88ddd23e85803134410990a2679d7457ce8",
+            "size_bytes": 859
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L050/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-19-schedule.json",
+            "sha256": "82a1ccf033a1c68b72c377e3be5ce6ca6e43714b221c7f13b9b63a4f85116008",
+            "size_bytes": 1501
+          },
+          "load_level": "L050",
+          "phase": "measurement",
+          "placement": "NEAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 2087928,
+        "ordinal": 20,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L025/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-20.u64be",
+            "sha256": "b2015d00f17e582f94bce61db43b4882d1c2bbe57f73cef2711f4c83e2af111c",
+            "size_bytes": 16703424
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L025/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-20-derivation.json",
+            "sha256": "60e308df2b518d10f3b71db8b250ec6318f7a5d811473af3f443e2ed699095ea",
+            "size_bytes": 845
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L025/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-20-schedule.json",
+            "sha256": "25bbcd9502ef21958c7cc4ce815bbcd332f7b2024c736ae13cf57802ef72eec6",
+            "size_bytes": 1477
+          },
+          "load_level": "L025",
+          "phase": "warmup",
+          "placement": "FAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 418473,
+        "ordinal": 21,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L025/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-21.u64be",
+            "sha256": "c7acea5f728e038925f2b46e696962cf7871b67a1fb74f1f6e4c9aaa6ef3511d",
+            "size_bytes": 3347784
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L025/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-21-derivation.json",
+            "sha256": "032f0d755232c6c9444140b5a9bfec5c556f6d34f7881f386b4ff39441b8b0f1",
+            "size_bytes": 855
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L025/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-21-schedule.json",
+            "sha256": "58bcebd166c05b922ce2ce6f5a0d0e26d523562e064ba67cb265c1e6e108b73b",
+            "size_bytes": 1493
+          },
+          "load_level": "L025",
+          "phase": "measurement",
+          "placement": "FAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 4174498,
+        "ordinal": 22,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L050/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-22.u64be",
+            "sha256": "9e0381cc615790a7ee18d8d02362b17130b00c12378b5881933b15a6b8ee5da4",
+            "size_bytes": 33395984
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L050/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-22-derivation.json",
+            "sha256": "ee813a34075575daa40723020b0185a01be9d061f7539402ca0cbe1065518456",
+            "size_bytes": 849
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L050/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-22-schedule.json",
+            "sha256": "8674416caf7478260126f6d79efa40df0e737abd766ce881220e4f034a5ace18",
+            "size_bytes": 1485
+          },
+          "load_level": "L050",
+          "phase": "warmup",
+          "placement": "FAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 836826,
+        "ordinal": 23,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L050/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-23.u64be",
+            "sha256": "adde555726e6d76397ff0f9df617751906573dcce299984a39e2db314ea53a85",
+            "size_bytes": 6694608
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L050/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-23-derivation.json",
+            "sha256": "1bf491c350c5bbc2c1b8d558c1a991c943c63f9baee5d350179a02d925ec1f84",
+            "size_bytes": 859
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L050/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-23-schedule.json",
+            "sha256": "6d6a3930cd78f8635c07407160ff16bb3b20001466c670653fa623fcb27077bb",
+            "size_bytes": 1501
+          },
+          "load_level": "L050",
+          "phase": "measurement",
+          "placement": "FAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 2087123,
+        "ordinal": 24,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L025/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-24.u64be",
+            "sha256": "45076c10e288688a4396a902f2221e5fee7b5542c713a2f52ec59a1927a0ef08",
+            "size_bytes": 16696984
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L025/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-24-derivation.json",
+            "sha256": "93be09e91408bcb8824b5b09d13bf75fcbc383ee104a4723538d78101037ef86",
+            "size_bytes": 851
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L025/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-24-schedule.json",
+            "sha256": "9e41c4b51d4d8666f220efd23b92765c37f882f8b61eae7c94909fb5fd971831",
+            "size_bytes": 1489
+          },
+          "load_level": "L025",
+          "phase": "warmup",
+          "placement": "NEAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 417664,
+        "ordinal": 25,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L025/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-25.u64be",
+            "sha256": "cf29cfceb69fab7883e7c96486192b12e20a3bc92fc64f936846066b83450e69",
+            "size_bytes": 3341312
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L025/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-25-derivation.json",
+            "sha256": "5d3915c1c99151c0918bf0d2deb1aa1de33b9644af7dbd844e77a1a47aa12dfd",
+            "size_bytes": 861
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L025/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-25-schedule.json",
+            "sha256": "b1ce00d6cdb1c471e04b2b7d9bbb5a3ee5965ae569cb070d09c2b6227b9e4090",
+            "size_bytes": 1505
+          },
+          "load_level": "L025",
+          "phase": "measurement",
+          "placement": "NEAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 6261938,
+        "ordinal": 26,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L075/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-26.u64be",
+            "sha256": "ed32a342ee6c43f1aa2487e1891539f04555db62e50fd3df4547de6c72555071",
+            "size_bytes": 50095504
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L075/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-26-derivation.json",
+            "sha256": "9640d35080538f110a28fcb1c0f19babdfbee947ee1f43453a9cce241863d76b",
+            "size_bytes": 849
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L075/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-26-schedule.json",
+            "sha256": "07ff7cfad3de8ad158dcb8699e3f54cb2ac414c3e7bbeb2ee88b8db876dd9544",
+            "size_bytes": 1485
+          },
+          "load_level": "L075",
+          "phase": "warmup",
+          "placement": "NEAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 1253820,
+        "ordinal": 27,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L075/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-27.u64be",
+            "sha256": "f8707abf13d27883e1ffb2fb91585c2cd6eb8e0ed37539c0518c7d6b6f94308c",
+            "size_bytes": 10030560
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L075/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-27-derivation.json",
+            "sha256": "979bd5b4a0bd7840ba1845ca4d5b5dafeee5a2827f95e4aa6e9bfadebe1c79fa",
+            "size_bytes": 859
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L075/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-27-schedule.json",
+            "sha256": "df797f3e0a39e6af5187d7299c5ae85cdda8774f0cd2bedeabb88abc1bab167c",
+            "size_bytes": 1504
+          },
+          "load_level": "L075",
+          "phase": "measurement",
+          "placement": "NEAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 6264299,
+        "ordinal": 28,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L075/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-28.u64be",
+            "sha256": "bdd3302746d76dc94ffd00c55aa318b6246123ffb71776b1892c5c8580c8e053",
+            "size_bytes": 50114392
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L075/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-28-derivation.json",
+            "sha256": "eac8f4a8a1c00fe5c29402f40e3670f6a19c036e764f6cdf1876c851b1bb458a",
+            "size_bytes": 845
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L075/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-28-schedule.json",
+            "sha256": "800891cdc504cb09791d616eacb40d9b2337a7bb734933f6a0f2b5cb4dbb27e5",
+            "size_bytes": 1477
+          },
+          "load_level": "L075",
+          "phase": "warmup",
+          "placement": "FAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 1252014,
+        "ordinal": 29,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L075/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-29.u64be",
+            "sha256": "3907f300bfd8b6bc675834cbed23a375287ffd8eb326ad25283a5c9ccdfc08a5",
+            "size_bytes": 10016112
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L075/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-29-derivation.json",
+            "sha256": "c9c10666968782836859520faf91cc6c8c68ab1602ab50a7409df62c39121df1",
+            "size_bytes": 855
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/BEYOND_LLC/L075/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-29-schedule.json",
+            "sha256": "51107706d35d359075305638643b12bfde559af80539bf710b8a81a05dbaed84",
+            "size_bytes": 1496
+          },
+          "load_level": "L075",
+          "phase": "measurement",
+          "placement": "FAR",
+          "working_set_class": "BEYOND_LLC"
+        }
+      },
+      {
+        "offered_count": 6264794,
+        "ordinal": 30,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L075/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-30.u64be",
+            "sha256": "1ba1a04abfb21179a75e1d8495a9747875f2b8dcb3bb917e6fc1d77443316b9b",
+            "size_bytes": 50118352
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L075/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-30-derivation.json",
+            "sha256": "a62aeeeb66d04165cf3ca0cc7471aeaa57e10d8011a11e8e83b9841abcdc4276",
+            "size_bytes": 849
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L075/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-30-schedule.json",
+            "sha256": "8f8ea60a7761884ba7fd91cbc12a68e3a38fae4ca83f021b5896af22727c8816",
+            "size_bytes": 1485
+          },
+          "load_level": "L075",
+          "phase": "warmup",
+          "placement": "FAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 1252714,
+        "ordinal": 31,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L075/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-31.u64be",
+            "sha256": "fde3aacabebb5ae0a8f131941bbd0e23230f65f5176bc6e6159790a99e4451c1",
+            "size_bytes": 10021712
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L075/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-31-derivation.json",
+            "sha256": "f7219b8aa6bace1347af5387238f0474ec2ca4edf43364f117003bc0d7d2107b",
+            "size_bytes": 859
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/FAR/LLC_RESIDENT/L075/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-31-schedule.json",
+            "sha256": "4290ee0fa49d1ace22643436a596294fbb47a825cfbdce867fbf40043a2f630c",
+            "size_bytes": 1504
+          },
+          "load_level": "L075",
+          "phase": "measurement",
+          "placement": "FAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 2090177,
+        "ordinal": 32,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L025/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-32.u64be",
+            "sha256": "5bee5d65d4f4ce8fe2fa1ad1bc626bba554b20897cec0065be4b424b5e698dee",
+            "size_bytes": 16721416
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L025/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-32-derivation.json",
+            "sha256": "b55955fb7e677c820a6a3ed0bfd0088cdd861bcc3463839d6f11013ea5ebdbdb",
+            "size_bytes": 849
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L025/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-32-schedule.json",
+            "sha256": "b26df0ad3943f6f363f7c4b466a7f79fc31e1b6492c16dabd12c36608e3885be",
+            "size_bytes": 1485
+          },
+          "load_level": "L025",
+          "phase": "warmup",
+          "placement": "NEAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 416733,
+        "ordinal": 33,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L025/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-33.u64be",
+            "sha256": "6d5abd1b7afe2a81f5362717004a9c2d9c006f3d606b32cefaafb85bb1b3ae08",
+            "size_bytes": 3333864
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L025/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-33-derivation.json",
+            "sha256": "1434879b8f682222a8bda108354b0c7a30b53bd9c8b87f6e260eac12fb38e1d3",
+            "size_bytes": 859
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/L2_RESIDENT/L025/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-33-schedule.json",
+            "sha256": "45f9366552607bae1ef350dd18877cfb309d10d3f25fbe342ab54dbf482c62a7",
+            "size_bytes": 1501
+          },
+          "load_level": "L025",
+          "phase": "measurement",
+          "placement": "NEAR",
+          "working_set_class": "L2_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 4176614,
+        "ordinal": 34,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L050/WARMUP/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-34.u64be",
+            "sha256": "563077c6955e5529aab7d22a95669bb68b1eb8b25d23043d801614c636906aa6",
+            "size_bytes": 33412912
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L050/WARMUP/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-34-derivation.json",
+            "sha256": "02d13fa1d41d8e78c868fc112b42b6b1513e098634fd051997fd60c582950628",
+            "size_bytes": 851
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L050/WARMUP/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-34-schedule.json",
+            "sha256": "d9216c55c0b004c0d41fbdf90670d97e48ae83e11d6a84081d9d0d685f08b469",
+            "size_bytes": 1489
+          },
+          "load_level": "L050",
+          "phase": "warmup",
+          "placement": "NEAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      },
+      {
+        "offered_count": 833987,
+        "ordinal": 35,
+        "record": {
+          "binary": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L050/MEASUREMENT/ORIGINAL-U64BE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-35.u64be",
+            "sha256": "7e2056e6190ad6a5fad94f195d1f03d6e0e5fb9bcbbc3c690d7210066b7e11b7",
+            "size_bytes": 6671896
+          },
+          "derivation": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L050/MEASUREMENT/DERIVATION",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-35-derivation.json",
+            "sha256": "adfbeea11611558b765843aac631f972713cb69887d7279861e62771b34d8364",
+            "size_bytes": 861
+          },
+          "envelope": {
+            "artifact_id": "CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/NEAR/LLC_RESIDENT/L050/MEASUREMENT/ENVELOPE",
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-35-schedule.json",
+            "sha256": "2e7a7ae72b89901ab7e49e7105b7d0b5131b18f20c4801a0f5cd81afa9f2dc41",
+            "size_bytes": 1505
+          },
+          "load_level": "L050",
+          "phase": "measurement",
+          "placement": "NEAR",
+          "working_set_class": "LLC_RESIDENT"
+        }
+      }
+    ]
+  },
+  "compaction_control": "1",
+  "journal": "2026-11-24T11:03:47+03:00 cpu-prefetch-v5 systemd[1]: Starting cpu-prefetch-s180-operator-1.service - Approved once-only descriptive S180 pilot...\n2026-11-24T11:03:53+03:00 cpu-prefetch-v5 systemd[1]: Started cpu-prefetch-s180-operator-1.service - Approved once-only descriptive S180 pilot.\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]: Traceback (most recent call last):\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:   File \"/opt/cpu-prefetch-s180-service-1/stage17_s180_service_v1.py\", line 325, in <module>\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     if __name__=='__main__':main()\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:                             ~~~~^^\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:   File \"/opt/cpu-prefetch-s180-service-1/stage17_s180_service_v1.py\", line 321, in main\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     result=execution.execute_once(execution.Inputs(**inputs,supervision=supervision,operator_profile_sha256=args.profile_sha256))\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:   File \"/opt/cpu-prefetch-s180-service-1/tools/stage17_s180_execution_v1.py\", line 391, in execute_once\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     return _run(inputs,base)\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:   File \"/opt/cpu-prefetch-s180-service-1/tools/stage17_s180_execution_v1.py\", line 327, in _run\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     collected=_collect(inputs,base,window,metadata)\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:   File \"/opt/cpu-prefetch-s180-service-1/tools/stage17_s180_execution_v1.py\", line 242, in _collect\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     with author.prepare_sources(namespace_owner=owner,sizing=inputs.sizing,native_image=inputs.native_image,\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:             deadline_ns=min(window['end_monotonic_ns']-post-1,time.monotonic_ns()+namespaces.SOURCE_NS),\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:             protected_remaining_ns=post) as authored:\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:   File \"/usr/lib/python3.14/contextlib.py\", line 141, in __enter__\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     return next(self.gen)\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_source_author_v1.py\", line 383, in prepare_sources\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     plan,preparation=planning.prepare(exact,worker=native_image,deadline_ns=deadline_ns)\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_plan_prepare_v1.py\", line 180, in prepare\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     report = native_layouts(sizing, worker=worker, deadline_ns=deadline_ns)\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_plan_prepare_v1.py\", line 112, in native_layouts\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     require(time.monotonic_ns() < deadline_ns and result.returncode == 0,\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:             \"native description failed or expired: \" + result.stderr[:1024].decode(errors=\"replace\"))\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_plan_prepare_v1.py\", line 33, in require\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]:     raise PlanError(\"S180 planning: \" + message)\n2026-11-24T14:34:33+03:00 cpu-prefetch-v5 python3.14[396684]: stage17_s180_plan_prepare_v1.PlanError: S180 planning: native description failed or expired: CROSS_FIELD S17-S180-INPUT $s180/input: formal identity is not a bounded opaque ID\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-1.service: Main process exited, code=exited, status=1/FAILURE\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]: Traceback (most recent call last):\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:   File \"/run/cpu-prefetch-s180-operator-1/stop_post.py\", line 6, in <module>\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:     recover()\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:     ~~~~~~~^^\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:   File \"/run/cpu-prefetch-s180-operator-1/tools/stage17_s180_compaction_v1.py\", line 404, in recover\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:     raw=_root_file(ROOT/'owner.json',OWNER_LIMIT);owner=archive.parse_json(raw)\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:   File \"/run/cpu-prefetch-s180-operator-1/tools/stage17_s180_compaction_v1.py\", line 88, in _root_file\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:     raw=_read(path,maximum);s=Path(path).stat(follow_symlinks=False)\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:   File \"/run/cpu-prefetch-s180-operator-1/tools/stage17_s180_compaction_v1.py\", line 77, in _read\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:     with archive.open_regular(path) as stream:\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:          ~~~~~~~~~~~~~~~~~~~~^^^^^^\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:   File \"/run/cpu-prefetch-s180-operator-1/tools/stage17_formal_archive_v1.py\", line 106, in open_regular\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]:     fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK)\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 python3.14[398299]: FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/compaction/owner.json'\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-1.service: Control process exited, code=exited, status=1/FAILURE\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-1.service: Failed with result 'exit-code'.\n2026-11-24T14:34:34+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-1.service: Consumed 3h 31min 5.632s CPU time over 3h 30min 47.151s wall clock time, 2.6G memory peak.\n",
+  "original_journal": {
+    "sha256": "9a7766e806b872133dbd0f6a746d75ae315dae69bc8c5e7b9bad9f95c9c003e0",
+    "size_bytes": 3838
+  },
+  "paths_exist": {
+    "clock_qualification": false,
+    "compaction_owner": false,
+    "isolation_evidence": false,
+    "operator_cgroup": false,
+    "recovery_cgroup": false,
+    "recovery_unit_file": false,
+    "scoped_journal": false
+  },
+  "utc": "2026-11-24T11:52:57.034313+00:00"
+}

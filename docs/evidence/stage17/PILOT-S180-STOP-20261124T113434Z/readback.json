@@ -1,0 +1,35 @@
+{
+  "compaction_control": "1",
+  "hardware_prestate_all_matched": true,
+  "hardware_writes": 0,
+  "msr_readbacks": [
+    {
+      "cpu": 0,
+      "expected_value": 0,
+      "matches": true,
+      "observed_value": 0
+    },
+    {
+      "cpu": 1,
+      "expected_value": 0,
+      "matches": true,
+      "observed_value": 0
+    },
+    {
+      "cpu": 8,
+      "expected_value": 0,
+      "matches": true,
+      "observed_value": 0
+    }
+  ],
+  "read_only": true,
+  "recovery_unit": {
+    "ActiveState": "inactive",
+    "ControlPID": "0",
+    "LoadState": "not-found",
+    "MainPID": "0",
+    "SubState": "dead"
+  },
+  "root_isolated_cpus": "",
+  "utc": "2026-11-24T11:54:26.808532+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "source_revision": "1248201bd5f53f29f39a57f1f1a5f40cd89221b9",
+  "source_clean_verified": true,
+  "files": 44,
+  "profile_size_bytes": 6714,
+  "profile_sha256": "f47402f5a461c1faca70b5de8fa7d744ea4013160f27ff60bd02dead72b1cbfd",
+  "transport_size_bytes": 12994560,
+  "transport_sha256": "7c17b4b2ffa2a1a0bb6e231335d52cba81a79b92b5b11d425ca6161b35ad4add",
+  "candidate_root": "/opt/cpu-prefetch-s180-service-repair-1248201-1",
+  "execution_authority": false
+}

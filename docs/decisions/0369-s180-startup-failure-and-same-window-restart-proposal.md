@@ -1,6 +1,9 @@
 # D369: startup packaging correction and one same-window restart proposal
 
-Engineering packaging fix: **IMPLEMENTED, verification in progress**.
+Engineering packaging fix: **IMPLEMENTED AND VERIFIED**: all11 service cases
+pass in Python development mode, and the44-file repaired candidate passes actual
+stand authentication and the exact frozen local-history reader. The diagnostic
+uses an explicitly declared candidate-location seam and grants no execution.
 Restart exception: **PROPOSED, NOT ACCEPTED**. No new invocation or experimental
 authority is granted by this file. The D367 failure remains stopped.
 
@@ -19,6 +22,13 @@ hash-bound PC audit and all three declarations before any operational window
 can begin. A real relocated-reader regression first rejects missing neighbors,
 then verifies the exact historical files and requires complete profile coverage.
 The repaired native, source bank, scientific settings and limits do not change.
+
+Verified candidate source1248201bd5f53f29f39a57f1f1a5f40cd89221b9,
+profileSHAf47402f5a461c1faca70b5de8fa7d744ea4013160f27ff60bd02dead72b1cbfd,
+is retained at `/opt/cpu-prefetch-s180-service-repair-1248201-1`.
+[Actual candidate proof](../evidence/stage17/PILOT-D367-CONTINUATION-20261124-01/d369-candidate-stand-check.json).
+It is a software repair candidate; the separate same-window execution binding
+must still be implemented and qualified after this restart exception is accepted.
 
 The fixed supervised stop-post succeeded with `PRE_HARDWARE_ABORT_VERIFIED`,
 zero hardware writes, original MSRs0 on CPU0/1/8, compaction1, unchanged root

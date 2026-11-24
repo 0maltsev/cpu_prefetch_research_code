@@ -52,8 +52,14 @@ Every file-relative path in the qualified Python overlay was also inspected;
 the core, approval receipts, policy/review, schema, codegen probes/rules and emitter
 header are explicit profile members. The native image/kernels do not change.
 
-Remaining steps are: verify this exact corrected data reader on the stand;
-obtain the [D369 same-window exception](../../../decisions/0369-s180-startup-failure-and-same-window-restart-proposal.md);
+The corrected44-file candidate from clean1248201 is now installed at a separate
+protected software-only path. Its actual stand authentication and exact frozen
+local-history reader pass, including all three declaration hashes. The diagnostic
+declares its candidate-location seam; the failed production package/units remain
+unchanged, and no source payload, qualification or new window is involved.
+[Actual corrected candidate proof](d369-candidate-stand-check.json).
+
+Remaining steps are: obtain the [D369 same-window exception](../../../decisions/0369-s180-startup-failure-and-same-window-restart-proposal.md);
 implement/bind its separate fixed owner; pass remaining time/storage/readiness
 gates; verify the original bank once; qualify and admit EXT008–010; collect180
 settings; validate, restore and complete independent scoped exit.

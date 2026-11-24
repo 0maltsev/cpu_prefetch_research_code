@@ -63,3 +63,13 @@ Expected runtime remains 12–14 hours after launch, with one absolute 24-hour c
 and stop on the first failure. Stage17 is incomplete; Stage18 execution is false.
 
 [Verification summary](verification-summary.json).
+
+Final packaging supplement: review of the relocated environment loader found its
+unchanged frozen isolation-core neighbor was absent from the controller profile.
+The unstarted package was not launched. The profile now includes the exact
+23,863-byte core and authentication actually loads/hash-checks it before entry.
+All 10 service cases pass in Python development mode, including an actual
+relocated-module missing/present-neighbor regression. There are now 216 distinct
+collected cases: 215 passed and one optional skip. No scientific or native change,
+window consumption, hardware preparation or source verification occurred.
+[Final service/core proof](d367-core-service-debug.log).

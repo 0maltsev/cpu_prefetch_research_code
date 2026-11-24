@@ -1,6 +1,7 @@
 """Fixed software profile and time accounting; no stand or experiment actions."""
 import copy
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -87,6 +88,21 @@ class ProfileTests(unittest.TestCase):
 
 
 class RecoveryPackagingTests(unittest.TestCase):
+    def test_relocated_environment_requires_its_actual_frozen_core_neighbor(self):
+        repo=Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory(prefix='s180-core-neighbor-',dir=repo/'build') as temporary:
+            root=Path(temporary);path=root/'stage17_s180_environment_v1.py'
+            path.write_bytes((repo/'tools'/path.name).read_bytes())
+            spec=importlib.util.spec_from_file_location('s180_cold_environment_fixture',path)
+            module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+            with self.assertRaises(FileNotFoundError):module._load_core()
+            core=root/'stage17_recovery_isolation_core_v1.py'
+            core.write_bytes((repo/'tools'/core.name).read_bytes());core.chmod(0o444)
+            self.assertIn('tools/'+core.name,service.MEMBERS)
+            loaded=module._load_core()
+            self.assertEqual(loaded.__file__,str(core))
+            self.assertIn('RuntimeMaxSec=3600',loaded.unit_text(module.UNIT,core,3600,120))
+
     def test_recovery_runtime_uses_verified_repair_overlay_and_preserves_common(self):
         with tempfile.TemporaryDirectory(prefix='s180-runtime-copy-',dir=Path(__file__).resolve().parents[1]/'build') as temporary:
             root=Path(temporary);common=root/'common';package=root/'package';runtime=root/'runtime'

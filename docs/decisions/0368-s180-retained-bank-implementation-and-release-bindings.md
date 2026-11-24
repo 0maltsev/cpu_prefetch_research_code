@@ -69,7 +69,11 @@ still checks the current identical emitter bytes against both compilers. The
 repaired parser does not change those emitters or the helper implementation.
 
 The qualified service profile includes every changed controller dependency, new
-fixed input and acceptance record. Recovery copies verified overlays as real
+fixed input and acceptance record. It also includes the unchanged frozen
+isolation core beside the relocated environment module; authentication actually
+loads and hash-checks that neighboring file before a window can start. A real
+relocated-module test rejects its absence and accepts only the exact core bytes.
+Recovery copies verified overlays as real
 files onto the immutable common-source snapshot, checks all common bytes and
 every overlay, and retains them for independent exit. Missing overlays fail;
 the old operator and recovery package are never overwritten. Separate repaired

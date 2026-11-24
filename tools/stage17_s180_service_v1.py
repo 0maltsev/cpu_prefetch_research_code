@@ -44,6 +44,7 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'tools/stage17_s180_authority_v1.py','tools/stage17_s180_journal_v1.py','tools/stage17_s180_signature_v1.py',
     'tools/stage17_s180_compaction_v1.py','tools/stage17_s180_plan_prepare_v1.py','tools/stage17_s180_source_author_v1.py',
     'tools/stage17_s180_retained_bank_v1.py','tools/stage17_s180_environment_v1.py',
+    'tools/stage17_recovery_isolation_core_v1.py',
     'tools/stage17_s180_resource_plan_v1.py','tools/stage17_s180_resource_admission_v1.py',
     'tools/stage17_s180_namespace_admission_v1.py','tools/stage17_s180_calibration_compatibility_v1.py',
     'tools/stage17_s180_plan_admission_v1.py',
@@ -134,6 +135,7 @@ def authenticate(expected):
         require(Path(module.__file__).resolve(strict=True).parent==PACKAGE/'tools','controller overlay was not loaded')
     require(execution.SCHEMA.endswith('/2') and execution.analysis.SCHEMA.endswith('/4'),
         'qualified current controller/epoch versions required')
+    execution.environment._load_core()
     require(_read(PACKAGE/'stop_post.py',4096)==execution.compaction.stop_post_script(),'fixed recovery entry bytes required')
     return profile,execution,exit_check
 

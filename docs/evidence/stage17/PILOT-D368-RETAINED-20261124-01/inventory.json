@@ -2,8 +2,8 @@
   "files": [
     {
       "path": "REPORT.md",
-      "size_bytes": 4221,
-      "sha256": "cd3513feb3f52165bf7be566f3226e34b0b3ba375d478abc72de038815d3f357"
+      "size_bytes": 4908,
+      "sha256": "cfa85fd1469b7f08d69d7983330ab847868a3c4879928d47b481b2fa9432792a"
     },
     {
       "path": "d367-affected-ctest.log",
@@ -14,6 +14,11 @@
       "path": "d367-contract-checks.log",
       "size_bytes": 462,
       "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0"
+    },
+    {
+      "path": "d367-core-service-debug.log",
+      "size_bytes": 1801,
+      "sha256": "6d66f02a831b975106f0496ffa4afd8b843ed28306e8f94046752da5d399dec3"
     },
     {
       "path": "d367-dev-configure.log",
@@ -122,8 +127,8 @@
     },
     {
       "path": "verification-summary.json",
-      "size_bytes": 1127,
-      "sha256": "7949c561c1f40a3f226f6063364971a50ce0347cb28fc95bdf1578ec30f155a2"
+      "size_bytes": 1248,
+      "sha256": "4257911fad9580ffc94692df8cd856fab3b1562efdbf8c5300a1d2146fba718b"
     }
   ]
 }

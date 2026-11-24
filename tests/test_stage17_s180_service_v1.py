@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -82,6 +84,34 @@ class ProfileTests(unittest.TestCase):
         self.assertIn(service.HEADER,service.MEMBERS)
         self.assertIn('tools/stage17_s180_qualification_evidence_v1.py',service.MEMBERS)
         self.assertIn('config/schemas/qualification-evidence-v3.schema.json',service.MEMBERS)
+
+
+class RecoveryPackagingTests(unittest.TestCase):
+    def test_recovery_runtime_uses_verified_repair_overlay_and_preserves_common(self):
+        with tempfile.TemporaryDirectory(prefix='s180-runtime-copy-',dir=Path(__file__).resolve().parents[1]/'build') as temporary:
+            root=Path(temporary);common=root/'common';package=root/'package';runtime=root/'runtime'
+            common.mkdir();package.mkdir();runtime.mkdir();rows=[]
+            files={'tools/stage17_s180_compaction_v1.py':b'OLD COMMON RECOVERY',
+                'tools/helper.py':b'COMMON HELPER','docs/proof.json':b'{}','config/input.json':b'{}'}
+            for name,raw in files.items():
+                p=common/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw);p.chmod(0o444)
+                rows.append(dict(path=name,size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+            (common/'S180_COLD_SOURCE_MANIFEST.json').write_text(json.dumps(dict(files=rows)))
+            repair=package/'tools/stage17_s180_compaction_v1.py';repair.parent.mkdir();repair.write_bytes(b'FIXED QUALIFIED RECOVERY')
+            (package/'stop_post.py').write_bytes(b'FIXED ENTRY')
+            execution=SimpleNamespace(compaction=SimpleNamespace(stop_post_script=lambda:b'FIXED ENTRY'))
+            # Only the root ownership/ancestor observation is a software seam.
+            # Actual directory copies, replacement, hashes and modes execute.
+            with mock.patch.object(service,'COMMON',common),mock.patch.object(service,'PACKAGE',package), \
+                    mock.patch.object(service,'RUN',runtime),mock.patch.object(service,'_read',side_effect=lambda p,maximum:p.read_bytes()):
+                service.prepare_runtime(execution)
+            self.assertEqual((runtime/'tools/stage17_s180_compaction_v1.py').read_bytes(),b'FIXED QUALIFIED RECOVERY')
+            self.assertEqual((common/'tools/stage17_s180_compaction_v1.py').read_bytes(),b'OLD COMMON RECOVERY')
+            self.assertEqual((runtime/'tools/helper.py').read_bytes(),b'COMMON HELPER')
+            self.assertEqual((runtime/'stop_post.py').stat().st_mode&0o777,0o444)
+            # Restore only this disposable fixture's directory write modes.
+            for p in runtime.rglob('*'):
+                if p.is_dir():p.chmod(0o700)
 
 
 if __name__=='__main__':unittest.main()

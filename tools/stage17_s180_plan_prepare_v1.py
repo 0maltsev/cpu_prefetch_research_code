@@ -122,6 +122,36 @@ def native_layouts(sizing, *, worker: runtime.ImageBinding, deadline_ns):
     return report
 
 
+def verify_source_identity_compatibility(sizing, *, worker, deadline_ns):
+    """Cold parser check of approved IDs, never a bank or executable plan.
+
+    Counts remain explicitly prospective. The fixed diagnostic hash stands for
+    no observed source bytes; it cannot establish source provenance/admission.
+    """
+    import stage17_s180_namespace_audit_v1 as identities
+    require(sizing['source_count_basis']=='PROSPECTIVE_UPPER_CEILINGS',
+        'identity preview requires explicit prospective ceilings')
+    source_groups(sizing)
+    declarations=identities.planned_identities(sizing['blueprint'])['sources']
+    lookup={tuple(row[k] for k in ('placement','working_set_class','load_level','phase')):row['artifact_id']
+        for row in declarations}
+    preview=copy.deepcopy(sizing)
+    digest=hashlib.sha256(b'S180 SOFTWARE IDENTITY PREVIEW ONLY; NO SOURCE BYTES').hexdigest()
+    for row,entry in zip(sorted(preview['blueprint']['captures'],key=lambda r:r['execution_ordinal']),
+            preview['captures'],strict=True):
+        for phase,p in zip(('warmup','measurement'),entry['phases'],strict=True):
+            require(p['source_artifact'] is None,'preview must not replace any actual source binding')
+            p['source_artifact']=dict(artifact_id=lookup[tuple(row[k] for k in
+                ('placement','working_set_class','load_level'))+(phase,)],sha256=digest)
+    described=native_layouts(preview,worker=worker,deadline_ns=deadline_ns)
+    require(len(described['captures'])==180 and len(lookup)==36,'complete cold source-ID check required')
+    return dict(schema_version='cpu-prefetch-stage17-s180-source-identity-compatibility/1',
+        status='COMPATIBLE_PROSPECTIVE_SOURCE_IDENTITIES_ONLY',sizing_plan_sha256=sha(sizing),
+        diagnostic_input_sha256=sha(preview),worker_sha256=worker.sha256,source_identities_checked=36,
+        source_count_basis='PROSPECTIVE_UPPER_CEILINGS',source_bytes_verified=False,
+        source_generation_performed=False,execution_authority=False,phase18_authority=False)
+
+
 def resource_minima(sizing, report):
     groups, order = source_groups(sizing)
     require(report["schema_version"] == REPORT and report["sizing_plan_sha256"] == sha(sizing),

@@ -1,0 +1,152 @@
+Start testing: Nov 24 15:11 MSK
+----------------------------------------------------------
+688/728 Testing: runner.s180_execution_v1
+688/728 Test: runner.s180_execution_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_execution_v1.py" "--worker" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_runner"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_execution_v1" start time: Nov 24 15:11 MSK
+Output:
+----------------------------------------------------------
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 18.400s
+
+OK
+<end of output>
+Test time =  19.06 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_execution_v1" end time: Nov 24 15:12 MSK
+"runner.s180_execution_v1" time elapsed: 00:00:19
+----------------------------------------------------------
+
+689/728 Testing: runner.s180_exit_v1
+689/728 Test: runner.s180_exit_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_exit_v1.py" "--worker" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_runner"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_exit_v1" start time: Nov 24 15:11 MSK
+Output:
+----------------------------------------------------------
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 34.199s
+
+OK
+<end of output>
+Test time =  34.88 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_exit_v1" end time: Nov 24 15:12 MSK
+"runner.s180_exit_v1" time elapsed: 00:00:34
+----------------------------------------------------------
+
+679/728 Testing: runner.s180_compaction_v1
+679/728 Test: runner.s180_compaction_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_compaction_v1" start time: Nov 24 15:12 MSK
+Output:
+----------------------------------------------------------
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 26.681s
+
+OK
+<end of output>
+Test time =  27.06 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_compaction_v1" end time: Nov 24 15:12 MSK
+"runner.s180_compaction_v1" time elapsed: 00:00:27
+----------------------------------------------------------
+
+676/728 Testing: runner.s180_environment_v1
+676/728 Test: runner.s180_environment_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_environment_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_environment_v1" start time: Nov 24 15:12 MSK
+Output:
+----------------------------------------------------------
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 5.697s
+
+OK
+<end of output>
+Test time =   5.99 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_environment_v1" end time: Nov 24 15:12 MSK
+"runner.s180_environment_v1" time elapsed: 00:00:05
+----------------------------------------------------------
+
+670/728 Testing: runner.s180_plan_prepare_v1
+670/728 Test: runner.s180_plan_prepare_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_prepare_v1.py" "--worker" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_runner"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_plan_prepare_v1" start time: Nov 24 15:12 MSK
+Output:
+----------------------------------------------------------
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 3.939s
+
+OK
+<end of output>
+Test time =   4.06 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_plan_prepare_v1" end time: Nov 24 15:12 MSK
+"runner.s180_plan_prepare_v1" time elapsed: 00:00:04
+----------------------------------------------------------
+
+690/728 Testing: runner.s180_service_v1
+690/728 Test: runner.s180_service_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_service_v1" start time: Nov 24 15:12 MSK
+Output:
+----------------------------------------------------------
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_service_v1" end time: Nov 24 15:12 MSK
+"runner.s180_service_v1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+687/728 Testing: runner.s180_source_author_v1
+687/728 Test: runner.s180_source_author_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_source_author_v1" start time: Nov 24 15:12 MSK
+Output:
+----------------------------------------------------------
+................
+----------------------------------------------------------------------
+Ran 16 tests in 35.402s
+
+OK
+<end of output>
+Test time =  35.76 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_source_author_v1" end time: Nov 24 15:12 MSK
+"runner.s180_source_author_v1" time elapsed: 00:00:35
+----------------------------------------------------------
+
+End testing: Nov 24 15:12 MSK
+
+pilot = 126.96 sec*proc
+
+python = 126.96 sec*proc
+
+runner = 126.96 sec*proc
+
+synthetic = 126.96 sec*proc
+

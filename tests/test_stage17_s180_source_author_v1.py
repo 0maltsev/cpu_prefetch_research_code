@@ -195,6 +195,14 @@ class AuthorTests(unittest.TestCase):
                 with self.prepare():self.fail('insufficient storage')
         self.assertFalse(self.author_root.exists());self.assertIsNone(self.owner.generation)
 
+    def test_incompatible_native_ids_fail_before_any_original_generation(self):
+        with mock.patch.object(author.planning,'native_layouts',side_effect=author.planning.PlanError('incompatible source ID')), \
+                mock.patch.object(author.generator,'generate_schedule',side_effect=AssertionError('generation must not start')) as generate:
+            with self.assertRaisesRegex(author.planning.PlanError,'incompatible source ID'):
+                with self.prepare():self.fail('incompatible worker cannot consume sources')
+        generate.assert_not_called()
+        self.assertFalse(self.author_root.exists());self.assertIsNone(self.owner.generation)
+
     def test_changed_original_and_completion_latch_ownership_failure(self):
         with self.prepare() as owner:
             p=self.author_root/'completion.json';raw=p.read_bytes();p.write_bytes(raw+b' ')

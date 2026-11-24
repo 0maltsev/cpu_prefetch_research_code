@@ -10,6 +10,22 @@ void require(bool b, const char* message) {
   if (!b)
     throw std::invalid_argument(message);
 }
+auto source_artifact_id(const Object& object) -> const std::string& {
+  const auto& id = text(object, "artifact_id");
+  const auto alphanumeric = [](char c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
+  };
+  // Approved D310 source names contain '/'. These are opaque identifiers,
+  // never filesystem locators; preserve every byte in phases and descriptors.
+  require(!id.empty() && id.size() <= 256U && alphanumeric(id.front()) &&
+              std::all_of(id.begin(), id.end(),
+                          [&](char c) {
+                            return alphanumeric(c) || c == '_' || c == '.' ||
+                                   c == ':' || c == '-' || c == '/';
+                          }),
+          "S180 source artifact is not a bounded opaque ID");
+  return id;
+}
 auto hash(const Object& o, std::string_view key) -> const std::string& {
   const auto& s = text(o, key);
   require(protocol::Sha256::parse(s, "$s180").has_value(), "S180 hash is invalid");
@@ -235,9 +251,8 @@ auto ParsedS180Input::parse(Object plan, const Object* source_context_ptr,
         require(fd > 2U &&
                     fd <= static_cast<std::uint64_t>(std::numeric_limits<int>::max()),
                 "S180 source descriptor invalid");
-        out.bindings_.push_back({opaque_text(b, "artifact_id"),
-                                 hash(b, "canonical_sha256"), number(b, "size_bytes"),
-                                 static_cast<int>(fd)});
+        out.bindings_.push_back({source_artifact_id(b), hash(b, "canonical_sha256"),
+                                 number(b, "size_bytes"), static_cast<int>(fd)});
       }
       out.reserved_.assign(reserved.begin(), reserved.end());
       input.sources = {out.bindings_, number(source_context, "maximum_vector_bytes"),
@@ -358,7 +373,7 @@ auto ParsedS180Input::parse(Object plan, const Object* source_context_ptr,
                                         : "measurement_schedule_namespace"))};
         const auto& b = object(p, "source_artifact");
         fields(b, {"artifact_id", "sha256"});
-        S180SourceArtifact source{opaque_text(b, "artifact_id"), hash(b, "sha256")};
+        S180SourceArtifact source{source_artifact_id(b), hash(b, "sha256")};
         auto& expected = input.source_artifacts[group(row)][phase];
         require(expected.artifact_id.empty() ||
                     (expected.artifact_id == source.artifact_id &&

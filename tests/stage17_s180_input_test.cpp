@@ -4,6 +4,7 @@
 #include "s180_session_test_support.hpp"
 #include <cerrno>
 #include <chrono>
+#include <map>
 #include <poll.h>
 #include <sys/socket.h>
 #include <sys/wait.h>
@@ -301,6 +302,91 @@ auto sizing_plan(O plan) -> O {
   plan["captures"] = V(std::move(rows));
   return plan;
 }
+void bind_namespaced_artifacts(Documents& documents) {
+  std::map<std::string, std::string> replacement;
+  auto captures = *documents.plan.at("captures").as_array();
+  const auto& blueprint = *documents.plan.at("blueprint").as_object();
+  const auto& rows = *blueprint.at("captures").as_array();
+  for (auto& value : captures) {
+    auto capture = *value.as_object();
+    const auto ordinal = number(capture, "execution_ordinal");
+    const auto found = std::find_if(rows.begin(), rows.end(), [&](const auto& row) {
+      return number(*row.as_object(), "execution_ordinal") == ordinal;
+    });
+    if (found == rows.end())
+      throw std::logic_error("missing approved source coordinates");
+    auto phases = *capture.at("phases").as_array();
+    for (std::size_t phase = 0; phase < phases.size(); ++phase) {
+      auto entry = *phases[phase].as_object();
+      auto artifact = *entry.at("source_artifact").as_object();
+      const auto id =
+          text(*found->as_object(), phase == 0U ? "warmup_schedule_namespace"
+                                                : "measurement_schedule_namespace") +
+          "/ORIGINAL-U64BE";
+      const auto [it, inserted] =
+          replacement.emplace(text(artifact, "artifact_id"), id);
+      if (!inserted && it->second != id)
+        throw std::logic_error("paired approved artifact differs");
+      artifact["artifact_id"] = t(id);
+      entry["source_artifact"] = V(std::move(artifact));
+      phases[phase] = V(std::move(entry));
+    }
+    capture["phases"] = V(std::move(phases));
+    value = V(std::move(capture));
+  }
+  documents.plan["captures"] = V(std::move(captures));
+  auto bindings = *documents.source.at("bindings").as_array();
+  for (auto& value : bindings) {
+    auto binding = *value.as_object();
+    binding["artifact_id"] = t(replacement.at(text(binding, "artifact_id")));
+    value = V(std::move(binding));
+  }
+  documents.source["bindings"] = V(std::move(bindings));
+}
+TEST(S180Input, ApprovedNamespacedArtifactIdsSurviveDescriptorAndPhaseParsing) {
+  Fixture f;
+  Documents d(f);
+  bind_namespaced_artifacts(d);
+  const auto parsed = r::parse_s180_session_input(d.plan, d.source, {});
+  ASSERT_TRUE(parsed) << parsed.errors().front().message;
+  const auto input = parsed.value().input();
+  ASSERT_EQ(input.sources.bindings.size(), 36U);
+  for (const auto& binding : input.sources.bindings) {
+    EXPECT_TRUE(
+        binding.artifact_id.starts_with("CPU-PREFETCH-V5-D310-S180-1/PILOT/SCHEDULE/"));
+    EXPECT_TRUE(binding.artifact_id.ends_with("/ORIGINAL-U64BE"));
+  }
+  EXPECT_TRUE(r::validate_s180_session(input));
+}
+TEST(S180Input, ReadOnlySizingAcceptsActualApprovedSourceIdentityGrammar) {
+  Fixture f;
+  Documents d(f);
+  bind_namespaced_artifacts(d);
+  const auto described = r::describe_s180_session_layouts(sizing_plan(d.plan));
+  ASSERT_TRUE(described) << described.errors().front().message;
+  EXPECT_FALSE(*described.value().at("execution_authority").as_bool());
+}
+TEST(S180Input, NamespacedArtifactsDoNotRelaxProgrammeIdentityGrammar) {
+  Fixture f;
+  Documents d(f);
+  bind_namespaced_artifacts(d);
+  field(d.plan, {"storage", "program_id"}, t("programme/invalid"));
+  EXPECT_FALSE(r::parse_s180_session_input(d.plan, d.source, {}));
+}
+TEST(S180Input, InvalidSourceArtifactBytesAndExtentRemainRejected) {
+  Fixture f;
+  for (const auto& invalid :
+       {std::string{}, std::string("A bad/id"), std::string("A\\bad"),
+        std::string("A\nbad"), std::string("A\0bad", 5U), std::string(257U, 'A')}) {
+    Documents d(f);
+    auto bindings = *d.source.at("bindings").as_array();
+    auto binding = *bindings.front().as_object();
+    binding["artifact_id"] = t(invalid);
+    bindings.front() = V(std::move(binding));
+    d.source["bindings"] = V(std::move(bindings));
+    EXPECT_FALSE(r::parse_s180_session_input(d.plan, d.source, {}));
+  }
+}
 TEST(S180Input, PureFamilySizingRequiresNoSourcesAndCannotBecomeAnExecutionTicket) {
   Fixture f;
   Documents d(f);
@@ -580,7 +666,8 @@ auto entry(int mode) -> EntryResult {
   if (mode == 10)
     context["phase18_authority"] = V(true);
   if (mode == 11)
-    field(context, {"archive_channel", "controller_pid"}, n(1U));
+    field(context, {"archive_channel", "controller_pid"},
+          n(static_cast<std::uint64_t>(::getpid()) + 1U));
   if (mode == 12)
     context["plan_sha256"] = t(std::string(64U, '0'));
   if (mode == 13)

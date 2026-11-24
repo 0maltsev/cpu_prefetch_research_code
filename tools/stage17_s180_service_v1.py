@@ -35,11 +35,13 @@ SUPPORT=('clean-support-build.json','gcc-clean-software_prefetch_t0_mapping_code
     'clang-clean-software_prefetch_t0_mapping_codegen_report.json','gcc-probe','gcc-mutant','clang-probe','clang-mutant')
 RELOCATED=('tools/stage17_s180_qualification_evidence_v1.py',
     'tools/software_prefetch_mapping_codegen_probe.cpp','tools/software_prefetch_mapping_codegen_mutant.cpp',
-    'tools/check_software_prefetch_mapping_codegen.py','config/schemas/qualification-evidence-v3.schema.json')
+    'tools/check_software_prefetch_mapping_codegen.py','config/schemas/qualification-evidence-v3.schema.json',
+    'docs/evidence/stage17/PILOT-D333-ACCEPTED-20261123-01/owner-acceptance.json')
 HEADER='include/cpu_prefetch/runner/software_prefetch.hpp'
 MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1.py',
     'tools/stage17_s180_family_analysis_v1.py','tools/stage17_s180_exit_v1.py','stop_post.py',
     'tools/stage17_s180_authority_v1.py','tools/stage17_s180_journal_v1.py','tools/stage17_s180_signature_v1.py',
+    'tools/stage17_s180_compaction_v1.py','tools/stage17_s180_plan_prepare_v1.py','tools/stage17_s180_source_author_v1.py',
     'metadata-timing.json',HEADER,*RELOCATED,*('support/'+name for name in SUPPORT)))
 NS=10**9
 GIB=1024**3
@@ -116,7 +118,8 @@ def authenticate(expected):
     import stage17_s180_execution_v1 as execution
     import stage17_s180_exit_v1 as exit_check
     for module in (execution,execution.analysis,execution.qualification,execution.authority,
-            execution.journal,execution.authority.signatures,exit_check):
+            execution.journal,execution.authority.signatures,execution.compaction,execution.author,
+            execution.author.planning,exit_check):
         require(Path(module.__file__).resolve(strict=True).parent==PACKAGE/'tools','controller overlay was not loaded')
     require(execution.SCHEMA.endswith('/2') and execution.analysis.SCHEMA.endswith('/4'),
         'qualified current controller/epoch versions required')
@@ -209,6 +212,7 @@ def preflight(execution,profile):
     clock=image('cpu_prefetch_q15_clock_qualification_tool',execution.compaction.CLOCK_SIZE,execution.compaction.CLOCK_SHA)
     helper=image('cpu_prefetch_q15_qualification_evidence_tool',execution.qualification.HELPER_SIZE,execution.qualification.HELPER_SHA)
     for current in (native,clock,helper):execution.runtime._image_bytes(current,deadline)
+    execution.author.planning.verify_source_identity_compatibility(sizing,worker=native,deadline_ns=deadline)
     execution.qualification._codegen(PACKAGE/'support')
     for row in sizing['hardware']['prestate']:
         fd,_=execution.environment._open_msr(row['cpu'])
@@ -264,6 +268,9 @@ def prepare_runtime(execution):
     # across main service exit for independent verification, never adopt them.
     for name in ('tools','docs','config'):
         shutil.copytree(COMMON/name,RUN/name,symlinks=False)
+    recovery='tools/stage17_s180_compaction_v1.py'
+    (RUN/recovery).chmod(0o600)
+    shutil.copyfile(PACKAGE/recovery,RUN/recovery)
     shutil.copyfile(PACKAGE/'stop_post.py',RUN/'stop_post.py')
     for path in RUN.rglob('*'):
         require(not path.is_symlink(),'runtime recovery source symlink')
@@ -272,7 +279,9 @@ def prepare_runtime(execution):
     for row in manifest['files']:
         if row['path'].split('/',1)[0] not in ('tools','docs','config'):continue
         path=RUN/row['path'];raw=_read(path,256*1024**2)
-        require(len(raw)==row['size_bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256'],
+        expected=(_read(PACKAGE/recovery,2*1024**2) if row['path']==recovery else None)
+        require((raw==expected) if expected is not None else
+            (len(raw)==row['size_bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256']),
             'installed recovery source differs')
         fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
         try:os.fsync(fd)

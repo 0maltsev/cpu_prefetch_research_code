@@ -370,6 +370,7 @@ def prepare_sources(*,namespace_owner,sizing,native_image,deadline_ns,protected_
         deadline_ns=min(deadline_ns,time.monotonic_ns()+60*10**9))
         ==archive.PhysicalBinding(native_image.size_bytes,native_image.sha256),
         'actual frozen native bytes differ before source consumption')
+    planning.verify_source_identity_compatibility(sizing,worker=native_image,deadline_ns=deadline_ns)
     ROOT.mkdir(mode=0o700);namespaces._sync_directory(ROOT.parent);permit=None;authored=None
     st=ROOT.stat(follow_symlinks=False);directory_identity=(st.st_dev,st.st_ino)
     try:

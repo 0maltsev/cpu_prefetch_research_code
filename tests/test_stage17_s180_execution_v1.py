@@ -72,6 +72,8 @@ class ExecutionTests(unittest.TestCase):
         self.patch(execution.environment,'prepare_environment',self.environment)
         self.patch(execution.compaction,'verify_supervision',lambda **kwargs:self.event('supervision-fresh'))
         self.patch(execution.compaction,'prepare',lambda **kwargs:self.event('compaction'))
+        self.patch(execution.compaction,'record_pre_hardware',lambda **kwargs:self.event('pre-hardware-witness'))
+        self.patch(execution.compaction,'begin_hardware_preparation',lambda **kwargs:self.event('hardware-preparation-intent'))
         self.patch(execution.clocks,'qualify_clocks',lambda **kwargs:self.event('clocks'))
         self.patch(execution.q15,'prepare',lambda **kwargs:SimpleNamespace(execute=self.q15,completed=lambda:self.event('q15-completed')))
         self.patch(execution.qualification,'publish',lambda **kwargs:self.event('export'))
@@ -182,6 +184,8 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(self.events.count('native'),1);self.assertEqual(self.events.count('source-start'),1)
         self.assertLess(self.events.index('S17-EXT-009'),self.events.index('native'))
         self.assertLess(self.events.index('source-start'),self.events.index('supervision-fresh'))
+        self.assertLess(self.events.index('pre-hardware-witness'),self.events.index('source-start'))
+        self.assertLess(self.events.index('hardware-preparation-intent'),self.events.index('environment'))
         self.assertLess(self.events.index('supervision-fresh'),self.events.index('environment'))
         self.assertLess(self.events.index('restored'),self.events.index('analysis-phase'))
         self.assertLess(self.events.index('source-released'),self.events.index('analysis-phase'))
@@ -239,6 +243,18 @@ class ExecutionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'forced source-start'):self.run_flow()
         self.assertNotIn('environment',self.events);self.assertNotIn('clocks',self.events)
         self.assertIn('namespace-closed',self.events);self.assertFalse((self.root/'controller-handoff.json').exists())
+
+    def test_original_witness_failure_prevents_namespace_and_source_entry(self):
+        self.failure='pre-hardware-witness'
+        with self.assertRaisesRegex(ValueError,'pre-hardware-witness'):self.run_flow()
+        self.assertNotIn('namespace',self.events);self.assertNotIn('source-start',self.events)
+        self.assertTrue((self.root/'controller-failure.json').is_file())
+
+    def test_preparation_marker_failure_prevents_environment_entry(self):
+        self.failure='hardware-preparation-intent'
+        with self.assertRaisesRegex(ValueError,'hardware-preparation-intent'):self.run_flow()
+        self.assertNotIn('environment',self.events);self.assertNotIn('native',self.events)
+        self.assertTrue(self.source.released)
 
     def test_compatibility_failure_releases_sources_without_hardware(self):
         self.failure='compatibility'

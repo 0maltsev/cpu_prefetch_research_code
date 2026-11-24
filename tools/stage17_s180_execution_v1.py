@@ -257,6 +257,7 @@ def _collect(inputs,base,window,metadata):
                 supervision=compaction.verify_supervision(recovery_script=inputs.supervision.script,
                     deadline_ns=metadata.deadline(window))
                 config=environment.prospective_config(plan=plan,window=window,operator_revision=inputs.operator_revision)
+                compaction.begin_hardware_preparation(window_binding=window,plan_sha256=family)
                 with environment.prepare_environment(plan=plan,window=window,operator_config=config) as env:
                     compaction.prepare(environment_owner=env,supervision=supervision)
                     metadata.stop();qualification_deadline=min(window['end_monotonic_ns'],time.monotonic_ns()+1800*NS)
@@ -324,6 +325,7 @@ def _run(inputs,base):
         operator_profile_sha256=inputs.operator_profile_sha256,window_binding=window,
         automatic_retry=False,execution_authority=False,phase18_authority=False))
     try:
+        compaction.record_pre_hardware(window_binding=window,hardware_prestate=inputs.sizing['hardware']['prestate'])
         collected=_collect(inputs,base,window,metadata)
         # _collect returns only after source descriptors and all collection
         # contexts close. The actual transition proves release and restoration.

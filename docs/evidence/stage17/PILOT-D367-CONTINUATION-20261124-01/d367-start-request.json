@@ -1,0 +1,21 @@
+{
+  "actual_unit": {
+    "ActiveState": "activating",
+    "ControlPID": "402183",
+    "InvocationID": "6dafa31c04b8435493d91e73041e5b95",
+    "MainPID": "0",
+    "NRestarts": "0",
+    "SubState": "start-pre"
+  },
+  "automatic_retry": false,
+  "estimated_elapsed_seconds_range": [
+    43200,
+    50400
+  ],
+  "measurement_captures_planned": 180,
+  "requested_at_monotonic_ns": 1962574965949189,
+  "requested_at_utc": "2026-11-24T13:14:00.669070+00:00",
+  "source_generation_authorized": false,
+  "status": "D367_ONE_START_REQUEST_SENT",
+  "window_started_observation_pending": true
+}

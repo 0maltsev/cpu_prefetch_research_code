@@ -1,0 +1,84 @@
+{
+  "controller_intent": {
+    "automatic_retry": false,
+    "execution_authority": false,
+    "operator_profile_sha256": "5d918ab2e315228ad98e9eb7fbc42e5433709a92689ea7239958017030c49bcc",
+    "operator_revision": "bd960038c75865ff2002a5bf63fd453f928ae853",
+    "phase18_authority": false,
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2049149428595552,
+      "start_monotonic_ns": 1962749428595552
+    }
+  },
+  "deadline_estimated_utc_from_current_clock": "2026-11-25T13:16:55.131756+00:00",
+  "exists": {
+    "admission-complete.json": false,
+    "compaction/owner.json": false,
+    "controller-failure.json": true,
+    "controller-handoff.json": false,
+    "controller-intent.json": true,
+    "hardware-preparation-intent.json": false,
+    "isolation": false,
+    "namespace/failure.json": false,
+    "namespace/intent.json": false,
+    "namespace/reuse-intent.json": false,
+    "namespace/source-binding.json": false,
+    "pre-hardware-state.json": true,
+    "source-author/completion.json": false,
+    "source-author/failure.json": false,
+    "source-author/intent.json": false
+  },
+  "failures": {
+    "controller-failure.json": {
+      "automatic_retry": false,
+      "error_type": "FileNotFoundError",
+      "execution_authority": false,
+      "failure": "[Errno 2] No such file or directory: '/opt/cpu-prefetch-s180-service-2/docs/evidence/stage17/PILOT-D326-RESOURCES-20261122-01'",
+      "phase18_authority": false,
+      "stage17_complete": false,
+      "window_binding": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "end_monotonic_ns": 2049149428595552,
+        "start_monotonic_ns": 1962749428595552
+      }
+    }
+  },
+  "journal_tail": "2026-11-24T16:14:00+03:00 cpu-prefetch-v5 systemd[1]: Starting cpu-prefetch-s180-operator-2.service - Approved once-only descriptive S180 pilot...\n2026-11-24T16:14:06+03:00 cpu-prefetch-v5 systemd[1]: Started cpu-prefetch-s180-operator-2.service - Approved once-only descriptive S180 pilot.\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]: Traceback (most recent call last):\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/opt/cpu-prefetch-s180-service-2/stage17_s180_service_v1.py\", line 355, in <module>\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     if __name__=='__main__':main()\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:                             ~~~~^^\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/opt/cpu-prefetch-s180-service-2/stage17_s180_service_v1.py\", line 351, in main\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     result=execution.execute_once(execution.Inputs(**inputs,supervision=supervision,operator_profile_sha256=args.profile_sha256))\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/opt/cpu-prefetch-s180-service-2/tools/stage17_s180_execution_v1.py\", line 395, in execute_once\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     return _run(inputs,base)\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/opt/cpu-prefetch-s180-service-2/tools/stage17_s180_execution_v1.py\", line 331, in _run\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     collected=_collect(inputs,base,window,metadata,retained_bank)\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/opt/cpu-prefetch-s180-service-2/tools/stage17_s180_execution_v1.py\", line 237, in _collect\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     owner=namespaces.reserve(blueprint=inputs.sizing['blueprint'],local_history_binding=inputs.local_history_binding,\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:         base_validation=base,operator_profile_sha256=inputs.operator_profile_sha256,window_binding=window,\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:         deadline_ns=metadata.deadline(window),retained_bank=retained_bank)\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/opt/cpu-prefetch-s180-service-2/tools/stage17_s180_namespace_admission_v1.py\", line 361, in reserve\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     local=_local(local_history_binding,blueprint)\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/opt/cpu-prefetch-s180-service-2/tools/stage17_s180_namespace_admission_v1.py\", line 152, in _local\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     return review_local_history(report,blueprint=blueprint)\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/opt/cpu-prefetch-s180-service-2/tools/stage17_s180_namespace_admission_v1.py\", line 128, in review_local_history\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     reader=readers.BoundReader();document=reader.document(dict(path=str(root/name),size_bytes=size,sha256=sha));reader.finish()\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:                                           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_q16a_continuation_admission_v1.py\", line 121, in document\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     return _json(self.read(binding))\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:                  ~~~~~~~~~^^^^^^^^^\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_q16a_continuation_admission_v1.py\", line 101, in read\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     require(p.resolve(strict=True) == p, 'symlink in bound path')\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:             ~~~~~~~~~^^^^^^^^^^^^^\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"/usr/lib/python3.14/pathlib/__init__.py\", line 939, in resolve\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:     return self.with_segments(os.path.realpath(self, strict=strict))\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]:   File \"<frozen posixpath>\", line 457, in realpath\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 python3.14[402188]: FileNotFoundError: [Errno 2] No such file or directory: '/opt/cpu-prefetch-s180-service-2/docs/evidence/stage17/PILOT-D326-RESOURCES-20261122-01'\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-2.service: Main process exited, code=exited, status=1/FAILURE\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-2.service: Failed with result 'exit-code'.\n2026-11-24T16:16:55+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-2.service: Consumed 2min 55.161s CPU time over 2min 55.261s wall clock time, 631.7M memory peak.\n",
+  "observed_at_utc": "2026-11-24T13:17:23.659654+00:00",
+  "observed_monotonic_ns": 1962777956485169,
+  "observed_realtime_ns": 1795526243659645648,
+  "root_exists": true,
+  "units": {
+    "cpu-prefetch-s180-exit-2.service": {
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-operator-1.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "b9e25b8ac2764d4b9922c9563de2af76",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-2.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "6dafa31c04b8435493d91e73041e5b95",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    }
+  }
+}

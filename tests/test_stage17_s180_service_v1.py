@@ -88,6 +88,29 @@ class ProfileTests(unittest.TestCase):
 
 
 class RecoveryPackagingTests(unittest.TestCase):
+    def test_relocated_namespace_reader_requires_all_actual_frozen_declarations(self):
+        import test_stage17_s180_namespace_admission_v1 as fixture
+        fixture.LocalReviewTests.setUpClass()
+        self.addCleanup(fixture.LocalReviewTests.tearDownClass)
+        repo=Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory(prefix='s180-history-neighbors-',dir=repo/'build') as temporary:
+            root=Path(temporary);(root/'tools').mkdir();path=root/'tools/stage17_s180_namespace_admission_v1.py'
+            path.write_bytes((repo/'tools'/path.name).read_bytes())
+            spec=importlib.util.spec_from_file_location('s180_namespace_relocation_fixture',path)
+            module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module
+            self.addCleanup(sys.modules.pop,spec.name,None);spec.loader.exec_module(module)
+            module.LOCAL_BASE=str(fixture.LocalReviewTests.history.local)
+            report=copy.deepcopy(fixture.LocalReviewTests.original)
+            blueprint=fixture.LocalReviewTests.history.bp
+            with self.assertRaises(FileNotFoundError):module.review_local_history(report,blueprint=blueprint)
+            self.assertEqual(set(service.HISTORICAL_DECLARATIONS),set(module.DECLARATIONS))
+            for name in module.DECLARATIONS:
+                self.assertIn(name,service.MEMBERS)
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes((repo/name).read_bytes())
+            result=module.review_local_history(report,blueprint=blueprint)
+            self.assertEqual(len(result['recognized_prospective_declarations']),3)
+            self.assertFalse(result['source_generation_performed']);self.assertFalse(result['execution_authority'])
+
     def test_relocated_environment_requires_its_actual_frozen_core_neighbor(self):
         repo=Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory(prefix='s180-core-neighbor-',dir=repo/'build') as temporary:

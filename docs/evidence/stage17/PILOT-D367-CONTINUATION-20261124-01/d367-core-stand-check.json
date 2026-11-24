@@ -1,0 +1,70 @@
+{
+  "execution_authority": false,
+  "frozen_core_sha256": "49e20041be148142898e46bb6bc72d15cbb4b23859aee12403c5586594358a8a",
+  "hardware_writes": 0,
+  "observed_original_pre_hardware": {
+    "compaction_value": 1,
+    "hardware": [
+      {
+        "cpu": 0,
+        "device": [
+          7,
+          171,
+          51712
+        ],
+        "observed_value": 0
+      },
+      {
+        "cpu": 1,
+        "device": [
+          7,
+          173,
+          51713
+        ],
+        "observed_value": 0
+      },
+      {
+        "cpu": 8,
+        "device": [
+          7,
+          187,
+          51720
+        ],
+        "observed_value": 0
+      }
+    ],
+    "lease_identity": [
+      28,
+      54699
+    ],
+    "maintenance": {
+      "apt-daily-upgrade.service": {
+        "UnitFileState": "static"
+      },
+      "apt-daily-upgrade.timer": {
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      },
+      "apt-daily.service": {
+        "UnitFileState": "static"
+      },
+      "apt-daily.timer": {
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      }
+    },
+    "root": {
+      "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+      "cgroup.subtree_control": "cpu memory pids",
+      "cpuset.cpus.effective": "0-31",
+      "cpuset.cpus.isolated": "",
+      "cpuset.mems.effective": "0-1"
+    }
+  },
+  "operational_window_started": false,
+  "pilot_captures_collected": 0,
+  "profile_sha256": "5d918ab2e315228ad98e9eb7fbc42e5433709a92689ea7239958017030c49bcc",
+  "qualification_performed": false,
+  "source_revision": "bd960038c75865ff2002a5bf63fd453f928ae853",
+  "status": "D367_PACKAGED_CORE_AND_ORIGINAL_PRESTATE_PASSED"
+}

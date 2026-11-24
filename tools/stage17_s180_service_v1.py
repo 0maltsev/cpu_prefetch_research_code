@@ -39,6 +39,10 @@ RELOCATED=('tools/stage17_s180_qualification_evidence_v1.py',
     'tools/check_software_prefetch_mapping_codegen.py','config/schemas/qualification-evidence-v3.schema.json',
     'docs/evidence/stage17/PILOT-D333-ACCEPTED-20261123-01/owner-acceptance.json')
 HEADER='include/cpu_prefetch/runner/software_prefetch.hpp'
+HISTORICAL_DECLARATIONS=(
+    'docs/evidence/stage17/PILOT-D326-RESOURCES-20261122-01/bounded-sizing.json',
+    'docs/evidence/stage17/PILOT-D329-ENVIRONMENT-20261123-01/managed-sizing-v2.json',
+    'docs/evidence/stage17/PILOT-D334-COMPACTION-INTEGRATION-20261123-01/d333-sizing-v3.json')
 MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1.py',
     'tools/stage17_s180_family_analysis_v1.py','tools/stage17_s180_exit_v1.py','stop_post.py',
     'tools/stage17_s180_authority_v1.py','tools/stage17_s180_journal_v1.py','tools/stage17_s180_signature_v1.py',
@@ -52,7 +56,7 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'config/stage17/d367-s180-retained-sizing-v1.json',
     'config/stage17/s180-calibration-compatibility-review-v2.json','config/stage17/s180-scoped-semantic-policy-v2.json',
     'docs/evidence/stage17/PILOT-D367-ACCEPTED-20261124-01/owner-acceptance.json',
-    'metadata-timing.json',HEADER,*RELOCATED,*('support/'+name for name in SUPPORT)))
+    'metadata-timing.json',HEADER,*HISTORICAL_DECLARATIONS,*RELOCATED,*('support/'+name for name in SUPPORT)))
 NS=10**9
 GIB=1024**3
 
@@ -136,6 +140,9 @@ def authenticate(expected):
     require(execution.SCHEMA.endswith('/2') and execution.analysis.SCHEMA.endswith('/4'),
         'qualified current controller/epoch versions required')
     execution.environment._load_core()
+    sizing=execution.archive.parse_json(_read(PACKAGE/execution.author.SIZING_PATH,4*1024**2))
+    history=execution._binding(COMMON/'inputs/d342-local-audit.json')
+    execution.namespaces._local(history,sizing['blueprint'])
     require(_read(PACKAGE/'stop_post.py',4096)==execution.compaction.stop_post_script(),'fixed recovery entry bytes required')
     return profile,execution,exit_check
 

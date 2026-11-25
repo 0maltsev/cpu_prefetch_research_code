@@ -67,7 +67,16 @@ class NamespaceAdmissionTests(unittest.TestCase):
         self.history.save(self.history.receipts/'consumed.json',dict(run=self.blueprint['captures'][0]['run_id']))
         with self.assertRaisesRegex(admission.NamespaceError,'stand history'):self.reserve()
         self.assertTrue((admission.ROOT/'failure.json').is_file());self.assertFalse((admission.ROOT/'ready.json').exists())
+        report=json.loads((admission.ROOT/'stand-history.json').read_bytes())
+        self.assertEqual(report['status'],'FAIL');self.assertTrue(report['matches'])
         with self.assertRaises(FileExistsError):self.reserve()
+
+    def test_audit_exception_is_saved_without_ready_or_execution_authority(self):
+        with mock.patch.object(admission.audit,'audit',side_effect=ValueError('software audit unavailable')):
+            with self.assertRaisesRegex(ValueError,'audit unavailable'):self.reserve()
+        report=json.loads((admission.ROOT/'stand-history.json').read_bytes())
+        self.assertEqual(report['status'],'FAIL');self.assertEqual(report['error_type'],'ValueError')
+        self.assertFalse(report['execution_authority']);self.assertFalse((admission.ROOT/'ready.json').exists())
 
     def test_existing_claim_is_never_adopted_even_after_close(self):
         owner=self.reserve();raw=(admission.ROOT/'intent.json').read_bytes();owner.close()

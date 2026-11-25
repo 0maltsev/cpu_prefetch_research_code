@@ -2,8 +2,8 @@
 
 The external installer pins profile.json's digest in the loaded systemd unit.
 The profile contains source bindings only, never commands, keys or permission.
-Only `run` begins the once-only operational window. `check` is read-only except
-for a disposable, non-JSON offline signer challenge. No retry/adoption exists.
+Only `run` begins the once-only operational window. `check` retains exclusive
+audit reports and makes a disposable offline signer challenge. No retry exists.
 """
 from __future__ import annotations
 import argparse
@@ -56,6 +56,7 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'tools/stage17_recovery_isolation_core_v1.py',
     'tools/stage17_s180_resource_plan_v1.py','tools/stage17_s180_resource_admission_v1.py',
     'tools/stage17_s180_namespace_admission_v1.py','tools/stage17_s180_calibration_compatibility_v1.py',
+    'tools/stage17_s180_namespace_audit_v1.py',
     'tools/stage17_s180_plan_admission_v1.py',
     'tools/check_s180_codegen.py','tools/check_formal_codegen.py','tools/check_discovery_codegen.py',
     'config/stage17/d372-s180-retained-sizing-v1.json',
@@ -145,7 +146,8 @@ def authenticate(expected):
     for module in (execution,execution.analysis,execution.qualification,execution.q15,execution.authority,
             execution.journal,execution.authority.signatures,execution.compaction,execution.author,
             execution.author.planning,execution.retained,execution.environment,execution.budgets,execution.resources,
-            execution.namespaces,execution.compatibility,execution.admission,execution.restart,execution.retired,exit_check):
+            execution.namespaces,execution.namespaces.audit,execution.compatibility,execution.admission,
+            execution.restart,execution.retired,exit_check):
         require(Path(module.__file__).resolve(strict=True).parent==PACKAGE/'tools','controller overlay was not loaded')
     require(execution.SCHEMA.endswith('/2') and execution.analysis.SCHEMA.endswith('/4'),
         'qualified current controller/epoch versions required')
@@ -222,12 +224,24 @@ def _signer_check(execution,base,deadline):
             base.resolutions['S17-EXT-003'].semantic_context['trust'])
 
 
+def history_preflight(execution,sizing):
+    """Retain/check full history before any window or namespace is constructed."""
+    directory=Path(tempfile.mkdtemp(prefix='s180-history-preflight-',dir=execution.ROOT.parent))
+    report,binding=execution.namespaces.checked_stand_history(
+        blueprint=sizing['blueprint'],report_path=directory/'stand-history.json')
+    return dict(status=report['status'],report_binding=binding,checked_files=report['checked_files'],
+        retained_s180_history_review=report.get('retained_s180_history_review'),
+        namespace_registration_performed=False,operational_window_started=False,execution_authority=False)
+
+
 def preflight(execution,profile):
     deadline=time.monotonic_ns()+600*NS
     require(not os.path.lexists(execution.ROOT),'original operational root already exists; never adopt/retry')
     execution.retained.approval()
     sizing=execution.archive.parse_json(_read(PACKAGE/execution.author.SIZING_PATH,4*1024**2))
     execution.author.requirements(sizing)
+    history_check=history_preflight(execution,sizing)
+    require(time.monotonic_ns()<deadline,'history preflight exhausted original preparation deadline')
     previous=execution.restart.verify_previous(hardware_prestate=sizing['hardware']['prestate'],deadline_ns=deadline)
     e=execution.ROOT.parent
     name='cpu-prefetch-pilot-candidate-2.0.0-7b7c263-clean-5e100e05e49b.tar.gz'
@@ -292,7 +306,7 @@ def preflight(execution,profile):
         local_history_binding=history,operator_revision=profile['source_revision'],unrelated_reservations=unrelated)
     previous=execution.restart.verify_previous(hardware_prestate=sizing['hardware']['prestate'],deadline_ns=deadline)
     return inputs,dict(status='S180_READONLY_PREFLIGHT_PASSED',whole_run_budget=budget,declared_caps=timing,
-        q15_repair_restart=previous,retained_failed_reservation=retired,
+        q15_repair_restart=previous,retained_failed_reservation=retired,stand_history_preflight=history_check,
         census=census,capacity_snapshot=asdict(snapshot),source_preparation_performed=False,
         qualification_performed=False,operational_window_started=False,execution_authority=False,phase18_authority=False)
 

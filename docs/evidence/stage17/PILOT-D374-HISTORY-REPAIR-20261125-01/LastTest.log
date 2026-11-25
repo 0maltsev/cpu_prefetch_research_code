@@ -1,0 +1,112 @@
+Start testing: Nov 25 14:25 MSK
+----------------------------------------------------------
+686/732 Testing: runner.s180_namespace_admission_v1
+686/732 Test: runner.s180_namespace_admission_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_namespace_admission_v1" start time: Nov 25 14:25 MSK
+Output:
+----------------------------------------------------------
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 10.309s
+
+OK
+<end of output>
+Test time =  10.72 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_namespace_admission_v1" end time: Nov 25 14:25 MSK
+"runner.s180_namespace_admission_v1" time elapsed: 00:00:10
+----------------------------------------------------------
+
+687/732 Testing: runner.s180_source_author_v1
+687/732 Test: runner.s180_source_author_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_source_author_v1" start time: Nov 25 14:25 MSK
+Output:
+----------------------------------------------------------
+................
+----------------------------------------------------------------------
+Ran 16 tests in 15.846s
+
+OK
+<end of output>
+Test time =  16.19 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_source_author_v1" end time: Nov 25 14:25 MSK
+"runner.s180_source_author_v1" time elapsed: 00:00:16
+----------------------------------------------------------
+
+688/732 Testing: runner.s180_retained_bank_v1
+688/732 Test: runner.s180_retained_bank_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_retained_bank_v1" start time: Nov 25 14:25 MSK
+Output:
+----------------------------------------------------------
+............
+----------------------------------------------------------------------
+Ran 12 tests in 14.865s
+
+OK
+<end of output>
+Test time =  15.32 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_retained_bank_v1" end time: Nov 25 14:25 MSK
+"runner.s180_retained_bank_v1" time elapsed: 00:00:15
+----------------------------------------------------------
+
+694/732 Testing: runner.s180_service_v1
+694/732 Test: runner.s180_service_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_service_v1" start time: Nov 25 14:25 MSK
+Output:
+----------------------------------------------------------
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 1.526s
+
+OK
+<end of output>
+Test time =   1.66 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_service_v1" end time: Nov 25 14:25 MSK
+"runner.s180_service_v1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+710/732 Testing: runner.s180_namespace_audit_v1
+710/732 Test: runner.s180_namespace_audit_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_audit_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_namespace_audit_v1" start time: Nov 25 14:25 MSK
+Output:
+----------------------------------------------------------
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.691s
+
+OK
+<end of output>
+Test time =   0.83 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_namespace_audit_v1" end time: Nov 25 14:25 MSK
+"runner.s180_namespace_audit_v1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 25 14:25 MSK
+
+pilot =  44.71 sec*proc
+
+python =  44.71 sec*proc
+
+runner =  44.71 sec*proc
+
+synthetic =  44.71 sec*proc
+

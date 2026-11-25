@@ -351,6 +351,21 @@ class _NamespaceOwner:
         require(not errors,'; '.join(errors))
 
 
+def checked_stand_history(*,blueprint,report_path):
+    """Publish the actual bounded result before enforcing the history gate."""
+    try:report=audit.audit('stand',STAND_BASE,blueprint)
+    except BaseException as error:
+        _save(report_path,dict(schema_version='cpu-prefetch-stage17-s180-history-error/1',status='FAIL',
+            error_type=type(error).__name__,failure=str(error)[:4096],
+            namespace_registration_performed=False,source_generation_performed=False,
+            execution_authority=False,phase18_authority=False),REPORT_BYTES)
+        raise
+    binding=_save(report_path,report,REPORT_BYTES)
+    require(report['status']=='PASS_SCOPED_HISTORY_AUDIT' and not report['matches'] and not report['errors'],
+        'stand history contains a collision, missing evidence or audit failure; report='+str(report_path))
+    return report,binding
+
+
 def reserve(*,blueprint,local_history_binding,base_validation,operator_profile_sha256,window_binding,deadline_ns,retained_bank=None):
     """Only after complete prospective package/ETA gates; starts no worker."""
     require(os.geteuid()==0,'qualified root owner required')
@@ -382,10 +397,8 @@ def reserve(*,blueprint,local_history_binding,base_validation,operator_profile_s
         original=_save(ROOT/'intent.json',intent)
         # No prospective exclusions are supplied; all selected stand history is
         # checked by the original strict D325 auditor after claim-root creation.
-        report=audit.audit('stand',STAND_BASE,blueprint)
-        require(report['status']=='PASS_SCOPED_HISTORY_AUDIT' and not report['matches'] and not report['errors'],
-            'stand history contains a collision, missing evidence or audit failure')
-        _before(deadline_ns);history=_save(ROOT/'stand-history.json',report,REPORT_BYTES)
+        report,history=checked_stand_history(blueprint=blueprint,report_path=ROOT/'stand-history.json')
+        _before(deadline_ns)
         ready=_save(ROOT/'ready.json',dict(schema_version=SCHEMA,intent=original,stand_history=history,
             local_history_sha256=local_history_binding['sha256'],namespace_reservation_verified=True,
             selected_history_scope_only=True,execution_authority=False,phase18_authority=False))

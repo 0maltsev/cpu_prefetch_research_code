@@ -1,0 +1,35 @@
+EE
+======================================================================
+ERROR: test_stand_collision_stops_before_ready_and_preserves_failed_claim (test_stage17_s180_namespace_admission_v1.NamespaceAdmissionTests.test_stand_collision_stops_before_ready_and_preserves_failed_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 70, in test_stand_collision_stops_before_ready_and_preserves_failed_claim
+    report=json.loads((admission.ROOT/'stand-history.json').read_bytes())
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/s180-namespace-software-ffgz59mm/stage17-owner-evidence/local-authoring-software-1/s180-d310-1/namespace/stand-history.json'
+
+======================================================================
+ERROR: test_audit_exception_is_saved_without_ready_or_execution_authority (test_stage17_s180_namespace_admission_v1.NamespaceAdmissionTests.test_audit_exception_is_saved_without_ready_or_execution_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 77, in test_audit_exception_is_saved_without_ready_or_execution_authority
+    report=json.loads((admission.ROOT/'stand-history.json').read_bytes())
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/s180-namespace-software-dzhcctku/stage17-owner-evidence/local-authoring-software-1/s180-d310-1/namespace/stand-history.json'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.052s
+
+FAILED (errors=2)

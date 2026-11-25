@@ -1,6 +1,7 @@
 """Bounded metadata-only tests; no namespace registration or source generation."""
 from dataclasses import replace
 import copy
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -56,6 +57,14 @@ class NamespaceTests(unittest.TestCase):
         self.assertEqual(d['master_seed']['seed_hex'],self.bp['master_seed_hex'])
         for key in ('registration_performed','source_generation_performed','execution_authority','phase18_authority'):
             self.assertIs(d[key],False)
+
+    def test_retained_plan_pins_match_the_existing_empty_reservation_boundary(self):
+        from dataclasses import asdict
+        import stage17_s180_restart_reservation_v1 as retired
+        self.assertEqual(audit.RETAINED_PLAN_SHA,retired.OLD_FAMILY)
+        self.assertEqual(audit.RETAINED_RECORD,asdict(retired.OLD_RECORD))
+        self.assertEqual(audit.RETAINED_EXTENSION,asdict(retired.OLD_EXTENSION))
+        self.assertEqual(audit.RETAINED_RESERVATION,asdict(retired.OLD_RESERVATION))
 
     def test_changed_blueprint_or_seed_cannot_select_different_audit_targets(self):
         for mutate in (lambda b:b.update(master_seed_hex='0'*64),
@@ -171,6 +180,95 @@ class NamespaceTests(unittest.TestCase):
             raw+self.identities['namespace_root'].encode(),raw.replace(b'262144647168',b'262144647169')):
             path.write_bytes(changed)
             self.assertEqual(self.run_audit()['status'],'FAIL')
+
+
+class RetainedPlanTests(unittest.TestCase):
+    def setUp(self):
+        self.f=NamespaceTests();self.f.setUp();self.addCleanup(self.f.doCleanups)
+        self.plan=dict(schema_version='cpu-prefetch-stage17-s180-session-plan/1',blueprint=self.f.bp,
+            captures=[dict(run_id=r['run_id']) for r in self.f.bp['captures']])
+        self.family=audit.sha(self.plan)
+        self.program=self.f.stand/'local-authoring-cpuprefetchv5-23/formal-archive-program-1'
+        self.working=self.program/'working'/self.family;self.working.mkdir(parents=True)
+        (self.program/'metadata').mkdir();(self.program/'ledger').mkdir()
+        self.f.save(self.program/'scope.json',dict(software_fixture_only=True))
+        self.path=self.f.stand/'local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/plan.json'
+        self.path.parent.mkdir(parents=True);self.f.save(self.path,self.plan)
+        self.extension=dict(schema_version='cpu-prefetch-stage17-s180-storage-extension/2',family_id=self.family)
+        ext=self.write('metadata/extension.json',self.extension)
+        st=self.working.stat();payload=dict(family_id=self.family,device=st.st_dev,inode=st.st_ino,storage_extension=ext)
+        self.record=dict(schema_version=audit.LEDGER_SCHEMA,kind='FAMILY',artifact_id=None,sequence=0,payload=payload)
+        rec=self.write('ledger/0000000000000000.json',self.record)
+        self.reservation=dict(family_id=self.family,family_record=rec,storage_extension=ext,admission_bound=False,
+            evidence_root_binding=dict(absolute_path=str(self.working),device=st.st_dev,inode=st.st_ino))
+        res=self.write('metadata/reservation.json',self.reservation)
+        changes={'RETAINED_PLAN_SHA':self.family,'RETAINED_PLAN_SIZE':self.path.stat().st_size,
+            'RETAINED_RECORD':rec,'RETAINED_EXTENSION':ext,'RETAINED_RESERVATION':res,
+            'RETAINED_OWNER':os.getuid()}
+        for key,value in changes.items():
+            patch=mock.patch.object(audit,key,value,create=True);patch.start();self.addCleanup(patch.stop)
+
+    def write(self,name,value):
+        path=self.program/name;self.f.save(path,value)
+        return dict(file_name=path.name,size_bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+
+    def run_audit(self,**changes):return self.f.run_audit('stand',**changes)
+
+    def test_exact_approved_empty_reservation_has_recognized_original_plan(self):
+        before={p:p.read_bytes() for p in self.program.rglob('*') if p.is_file()}
+        report=self.run_audit()
+        self.assertEqual(report['status'],'PASS_SCOPED_HISTORY_AUDIT',report['errors'])
+        self.assertEqual(report['schema_version'],audit.STAND_AUDIT_SCHEMA)
+        self.assertEqual(report['matches'],[]);self.assertIn(self.family,report['historical_plan_sha256'])
+        review=report['retained_s180_history_review']
+        self.assertTrue(review['old_directory_empty']);self.assertFalse(review['global_unused_claim'])
+        self.assertTrue(review['original_identity_matches']);self.assertFalse(review['execution_authority'])
+        self.assertIn(str(self.path),{r['path'] for r in report['checked_inventory']})
+        self.assertEqual(before,{p:p.read_bytes() for p in before})
+
+    def test_changed_or_missing_original_plan_still_fails(self):
+        raw=self.path.read_bytes();self.path.write_bytes(raw+b' ')
+        self.assertEqual(self.run_audit()['status'],'FAIL')
+        self.path.unlink();self.assertEqual(self.run_audit()['status'],'FAIL')
+
+    def test_old_capture_or_admission_cannot_be_reviewed_as_empty(self):
+        p=self.working/'old-attempt.json';p.write_bytes(b'{"do_not_read_raw":true}')
+        self.assertEqual(self.run_audit()['status'],'FAIL');p.unlink()
+        p=self.program/'metadata'/('s180-admission-'+self.family+'.json');p.write_bytes(b'{}')
+        self.assertEqual(self.run_audit()['status'],'FAIL')
+
+    def test_other_namespace_collision_is_not_cleared_by_approved_history(self):
+        self.f.save(self.f.receipts/'collision.json',dict(seed=self.f.bp['master_seed_hex']))
+        report=self.run_audit();self.assertEqual(report['status'],'FAIL');self.assertEqual(len(report['matches']),1)
+
+    def test_other_registered_family_or_later_ledger_activity_is_not_ignored(self):
+        self.f.save(self.program/'ledger/0000000000000001.json',dict(schema_version=audit.LEDGER_SCHEMA,
+            kind='FAMILY',payload=dict(family_id='f'*64)))
+        report=self.run_audit();self.assertEqual(report['status'],'FAIL')
+        self.assertTrue(any('f'*64 in e.get('missing',[]) for e in report['errors']))
+
+    def test_changed_old_reservation_and_duplicate_plan_are_not_whitelisted(self):
+        p=self.program/'metadata/reservation.json';raw=p.read_bytes();p.write_bytes(raw+b' ')
+        self.assertEqual(self.run_audit()['status'],'FAIL');p.write_bytes(raw)
+        self.f.save(self.f.receipts/'duplicate-plan.json',self.plan)
+        report=self.run_audit();self.assertEqual(report['status'],'FAIL');self.assertTrue(report['matches'])
+
+    def test_supplemental_original_respects_metadata_limits(self):
+        ordinary=self.run_audit();limit=ordinary['checked_bytes']-1
+        report=self.run_audit(limits=replace(audit.public.Limits(),max_total_bytes=limit))
+        self.assertEqual(report['status'],'FAIL')
+
+    def test_missing_approval_or_changed_empty_directory_during_review_fails(self):
+        with mock.patch.object(audit,'RETAINED_APPROVAL_SHA','0'*64):
+            self.assertEqual(self.run_audit()['status'],'FAIL')
+        original=audit.public.read_metadata
+        def read(path,maximum):
+            raw=original(path,maximum)
+            if path==self.path:(self.working/'late').write_bytes(b'RETAIN')
+            return raw
+        with mock.patch.object(audit.public,'read_metadata',side_effect=read):
+            report=self.run_audit()
+        self.assertEqual(report['status'],'FAIL');self.assertTrue(report['errors'])
 
 
 if __name__=='__main__':unittest.main()

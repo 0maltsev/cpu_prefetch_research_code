@@ -94,8 +94,45 @@ class ProfileTests(unittest.TestCase):
         self.assertIn(service.HEADER,service.MEMBERS)
         self.assertIn('tools/stage17_s180_qualification_evidence_v1.py',service.MEMBERS)
         self.assertIn('tools/stage17_s180_q15_session_v1.py',service.MEMBERS)
+        self.assertIn('tools/stage17_s180_namespace_audit_v1.py',service.MEMBERS)
         self.assertIn('config/schemas/stage17-s180-q15-authorization-v1.schema.json',service.MEMBERS)
         self.assertIn('config/schemas/qualification-evidence-v3.schema.json',service.MEMBERS)
+
+
+class HistoryPreflightTests(unittest.TestCase):
+    def setUp(self):
+        import test_stage17_s180_namespace_admission_v1 as fixture
+        self.f=fixture.NamespaceAdmissionTests();self.f.setUp();self.addCleanup(self.f.doCleanups)
+        self.admission=fixture.admission
+        self.execution=SimpleNamespace(ROOT=self.f.root/'unused-operator',namespaces=fixture.admission)
+        self.sizing=dict(blueprint=self.f.blueprint)
+
+    def test_real_history_is_persisted_without_window_or_namespace_and_never_overwritten(self):
+        first=service.history_preflight(self.execution,self.sizing)
+        second=service.history_preflight(self.execution,self.sizing)
+        for result in (first,second):
+            self.assertEqual(result['status'],'PASS_SCOPED_HISTORY_AUDIT')
+            self.assertFalse(result['operational_window_started']);self.assertFalse(result['namespace_registration_performed'])
+            path=Path(result['report_binding']['path']);self.assertTrue(path.is_file())
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),result['report_binding']['sha256'])
+        self.assertNotEqual(first['report_binding']['path'],second['report_binding']['path'])
+        self.assertFalse(self.execution.ROOT.exists());self.assertFalse(self.f.root.joinpath('namespace').exists())
+
+    def test_history_failure_precedes_restart_and_preserves_actual_collision_report(self):
+        self.f.history.save(self.f.history.receipts/'collision.json',dict(seed=self.f.blueprint['master_seed_hex']))
+        restart=mock.Mock(side_effect=AssertionError('restart must not be inspected before failing history'))
+        self.execution.retained=SimpleNamespace(approval=lambda:None)
+        self.execution.archive=SimpleNamespace(parse_json=json.loads)
+        self.execution.author=SimpleNamespace(SIZING_PATH='software.json',requirements=lambda sizing:None)
+        self.execution.restart=SimpleNamespace(verify_previous=restart)
+        with mock.patch.object(service,'_read',return_value=json.dumps(self.sizing).encode()):
+            with self.assertRaisesRegex(self.admission.NamespaceError,'stand history'):
+                service.preflight(self.execution,dict(source_revision='a'*40))
+        restart.assert_not_called()
+        reports=list(self.f.root.glob('s180-history-preflight-*/stand-history.json'))
+        self.assertEqual(len(reports),1)
+        report=json.loads(reports[0].read_bytes());self.assertEqual(report['status'],'FAIL');self.assertTrue(report['matches'])
+        self.assertFalse(self.execution.ROOT.exists());self.assertFalse(self.f.root.joinpath('namespace').exists())
 
 
 class RecoveryPackagingTests(unittest.TestCase):

@@ -46,7 +46,7 @@ class BudgetTests(unittest.TestCase):
 class ProfileTests(unittest.TestCase):
     def test_units_require_explicit_stand_runtime_and_keep_start_stop_reserves(self):
         units=service.service_units('f'*64,runtime_max_seconds=70000)
-        operator=units['cpu-prefetch-s180-operator-6.service']
+        operator=units['cpu-prefetch-s180-operator-7.service']
         self.assertIn('RuntimeMaxSec=70000\n',operator)
         self.assertIn('TimeoutStartSec=120\n',operator);self.assertIn('TimeoutStopSec=120\n',operator)
         self.assertIn('Restart=no\n',operator)
@@ -98,6 +98,18 @@ class ProfileTests(unittest.TestCase):
         self.assertIn('tools/stage17_s180_namespace_audit_v1.py',service.MEMBERS)
         self.assertIn('config/schemas/stage17-s180-q15-authorization-v1.schema.json',service.MEMBERS)
         self.assertIn('config/schemas/qualification-evidence-v3.schema.json',service.MEMBERS)
+
+
+class RuntimeBridgePreflightTests(unittest.TestCase):
+    def test_actual_retained_native_binding_is_exercised_without_live_qualification(self):
+        import stage17_s180_execution_v1 as execution
+        report=service.runtime_bridge_dependencies(execution)
+        self.assertEqual(report['status'],'RETAINED_ACTUAL_RUNTIME_BRIDGE_VERIFIED')
+        bridge=report['bridge']
+        self.assertEqual(bridge['qualification_runtime_binding']['role'],'STAGE17_FIXED_ACTION_WORKER')
+        self.assertEqual(bridge['pilot_runtime_binding']['role'],'STAGE17_S180_NATIVE_WORKER')
+        self.assertEqual(bridge['qualification_runtime_binding']['sha256'],bridge['pilot_runtime_binding']['sha256'])
+        self.assertFalse(report['qualification_performed']);self.assertFalse(report['execution_authority'])
 
 
 class HistoryPreflightTests(unittest.TestCase):

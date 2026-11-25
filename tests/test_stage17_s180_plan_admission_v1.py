@@ -54,7 +54,7 @@ class PlanAdmissionTests(unittest.TestCase):
         self.software_proof=dict(plan_sha256=self.family,base_resolutions=original,software_compatibility_verified=True,
             inspection_mirror=False,current_source_revision=gate.resources.environment.NATIVE_REVISION)
         self.qualified_proof=dict(plan_sha256=self.family,base_resolutions=original,window_binding=window,
-            measurement_runtime_binding=dict(role=gate.authority.ROLE,profile=gate.authority.PROFILE,
+            measurement_runtime_binding=dict(role=gate.qualification.q15.authority.ROLE,profile=gate.qualification.q15.authority.PROFILE,
                 sha256=gate.resources.NATIVE_SHA,size_bytes=gate.resources.NATIVE_SIZE),
             qualification_sha256='a'*64,qualification_profile_sha256=self.profile,dynamic_qualification_verified=True,envelope_count=10)
         raw=gate.archive.canonical(dict(schema_version='SOFTWARE-PLATFORM',plan_sha256=self.family))
@@ -97,6 +97,35 @@ class PlanAdmissionTests(unittest.TestCase):
         self.assertEqual(self.replay(owner,for_execution=False),context)
         self.assertEqual(before,{p.name:p.read_bytes() for p in (self.program/'ledger').iterdir()})
         self.assertFalse(any(self.working.iterdir()));self.assertEqual(len(list(self.root.iterdir())),4)
+
+    def test_actual_retained_qualification_carrier_is_bridged_without_relabeling(self):
+        path=Path(__file__).resolve().parents[1]/'docs/evidence/stage17/PILOT-D378-STOP-20261126-01/failure-restoration.json'
+        original=json.loads(path.read_bytes())['reports']['qualification-evidence/index.json']['document']
+        binding=copy.deepcopy(original['measurement_runtime_binding'])
+        self.qualified_proof['measurement_runtime_binding']=binding
+        before=copy.deepcopy(binding);owner=self.verify();context=self.replay(owner)
+        self.assertEqual(binding,before)
+        self.assertEqual(context['runtime_binding'],dict(role=gate.authority.ROLE,profile=gate.authority.PROFILE,
+            sha256=binding['sha256'],size_bytes=binding['size_bytes']))
+        bridge=json.loads(owner.report())['runtime_identity_bridge']
+        self.assertEqual(bridge['qualification_runtime_binding'],before)
+        self.assertEqual(bridge['pilot_runtime_binding'],context['runtime_binding'])
+        self.assertFalse(bridge['execution_authority'])
+        self.assertEqual(json.loads(owner.compatibility_report())['runtime_identity_bridge'],bridge)
+
+    def test_exact_carrier_image_revision_and_no_extra_fields_required(self):
+        original=copy.deepcopy(self.qualified_proof['measurement_runtime_binding'])
+        cases=[dict(original,role=gate.authority.ROLE),dict(original,profile=gate.authority.PROFILE),
+            dict(original,sha256='f'*64),dict(original,size_bytes=original['size_bytes']+1),dict(original,extra=True)]
+        for binding in cases:
+            self.qualified_proof['measurement_runtime_binding']=binding
+            with self.subTest(binding=binding),self.assertRaises(gate.PlanAdmissionError):self.verify()
+            self.assertFalse(self.root.exists())
+        self.qualified_proof['measurement_runtime_binding']=original
+        self.software_proof['current_source_revision']='f'*40
+        self.platform_proof['software_compatibility_sha256']=gate._sha(self.software_proof)
+        with self.assertRaises(gate.PlanAdmissionError):self.verify()
+        self.assertFalse(self.root.exists())
 
     def test_reports_different_owners_and_inspection_mirrors_cannot_substitute(self):
         with self.assertRaisesRegex(gate.PlanAdmissionError,'actual live'):
@@ -206,6 +235,55 @@ class PlanAdmissionTests(unittest.TestCase):
                 self.assertFalse(view.pilot_ready);self.assertFalse(view.execution_authority);self.assertFalse(view.phase18_authority)
                 for name,original in self.base.resolutions.items():
                     self.assertEqual(vars(view.resolutions[name]),vars(original))
+
+    def test_bridged_carrier_reaches_signed_ext008_ext009_ext010_without_dispatch(self):
+        import stage17_s180_execution_v1 as execution
+        retained=Path(__file__).resolve().parents[1]/'docs/evidence/stage17/PILOT-D378-STOP-20261126-01/failure-restoration.json'
+        report=json.loads(retained.read_bytes())['reports']['qualification-evidence/index.json']['document']
+        self.qualified_proof['measurement_runtime_binding']=copy.deepcopy(report['measurement_runtime_binding'])
+        key=self.fixture.root/'chain-owner'
+        subprocess.run(['/usr/bin/ssh-keygen','-q','-t','ed25519','-N','','-f',str(key)],check=True,capture_output=True,timeout=10)
+        allowed=self.fixture.root/'chain-signers';allowed.write_text('software-owner namespaces="cpu-prefetch-stage17" '+key.with_suffix('.pub').read_text())
+        self.base.resolutions['S17-EXT-003'].semantic_context=dict(trust=dict(measurements=dict(principal='software-owner',
+            sshsig_namespace='cpu-prefetch-stage17',allowed_signers_path=str(allowed),allowed_signers_size_bytes=allowed.stat().st_size,
+            allowed_signers_sha256=gate.authority.sha(allowed.read_bytes()))))
+        self.base.latest_journal_sha256='c'*64;plan=self.verify();context=self.replay(plan)
+        resource=object.__new__(gate.resources._VerifiedResources)
+        resource._environment=self.environment;resource._sources=self.authored.source_owner;resource._family=self.family
+        resource._programme=self.programme;resource._worker=gate.resources.runtime.ImageBinding(Path('/SOFTWARE/qualified-native'),gate.resources.NATIVE_SIZE,gate.resources.NATIVE_SHA)
+        resource._pid=os.getpid();resource._failed=False;resource._context=None;resource._prior=None
+        resource._report=gate.archive.canonical(dict(software_resource_observation=True,plan_sha256=self.family))
+        observed=dict(hardware=dict(window_binding=self.fixture.window),storage=dict(evidence_root_binding=context['evidence_root_binding']))
+        router=gate.ScopedSemantics(plan_owner=plan,resource_owner=resource)
+        def sign(path):
+            subprocess.run(['/usr/bin/ssh-keygen','-Y','sign','-f',str(key),'-n','cpu-prefetch-stage17',str(path)],check=True,capture_output=True,timeout=10)
+            return Path(str(path)+'.sig')
+        def binding(path):
+            raw=path.read_bytes();return dict(path=str(path),size_bytes=len(raw),sha256=gate.authority.sha(raw))
+        def append(book,name,payload):
+            path=self.fixture.root/(name+'-signed.json');path.write_bytes(book.prepare_record(input_id=name,resolution_id='SOFTWARE-'+name,payload=payload))
+            return book.append(record_binding=binding(path),signature_binding=binding(sign(path)))
+        with mock.patch.object(gate.journal,'BLUEPRINT_SHA256',gate._sha(self.plan['blueprint'])), \
+                mock.patch.object(gate.authority,'BLUEPRINT_SHA256',gate._sha(self.plan['blueprint'])), \
+                mock.patch.object(gate.resources._VerifiedResources,'_observe',return_value=observed), \
+                mock.patch.object(execution,'PRINCIPAL','software-owner'):
+            book=gate.journal.ScopedJournal(self.fixture.root/'complete-scoped-chain',base_validation=self.base,plan=self.plan,
+                semantic_policy_sha256=gate.POLICY_SHA,semantic_replay=router,synthetic_test_only=False)
+            book.initialize()
+            with book:
+                append(book,'S17-EXT-008',plan.payload)
+                view=append(book,'S17-EXT-009',dict(resource_proof_sha256=gate.authority.sha(resource.report())))
+                self.programme.bind_resource_admission(view=view)
+                auth=execution._authorize(self.plan,view,self.fixture.window,context['evidence_root_binding'])
+                raw=gate.archive.canonical(auth);path=self.fixture.root/'pilot-auth.json';path.write_bytes(raw);signature=sign(path)
+                gate.authority.verify_authorization(authorization_bytes=raw,signature_path=signature,plan=self.plan,validation=view)
+                view=append(book,'S17-EXT-010',dict(authorization=binding(path),signature=binding(signature)))
+                verified=gate.authority.verify_admitted_authorization(authorization_bytes=raw,signature_path=signature,plan=self.plan,validation=view)
+                self.assertEqual(view.generation,3)
+                self.assertEqual(json.loads(verified.request_bytes)['runtime_binding'],context['runtime_binding'])
+                self.assertEqual(book.inspect(for_execution=True).generation,3)
+        self.assertFalse(any(self.working.iterdir()))
+        self.assertEqual(self.qualified_proof['measurement_runtime_binding']['role'],'STAGE17_FIXED_ACTION_WORKER')
 
     def test_launcher_checks_actual_frozen_identity_then_releases_programme_before_relocking(self):
         launch=gate.resources.launcher;plan=self.verify();context=self.replay(plan)

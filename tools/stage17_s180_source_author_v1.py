@@ -30,8 +30,8 @@ archive=namespaces.archive
 planning=namespaces.environment.planning
 generator=namespaces.sources.provenance.generator
 ROOT=namespaces.ROOT.parent/'source-author'
-SIZING_PATH='config/stage17/d378-s180-retained-sizing-v1.json'
-SIZING_SHA='8ae371bcb2ee64c1306a0f9908baa869620bc28d49929fade80d0559bd43e1dd'
+SIZING_PATH='config/stage17/d380-s180-retained-sizing-v1.json'
+SIZING_SHA='0cd8531d53033f38296f492a6d4e0fe9ee9660fdbaa4943c5d2aaac0c58e444b'
 SCHEMA='cpu-prefetch-stage17-s180-source-author/1'
 SOURCE_CPU=3
 CHILD_AS=8*1024**3
@@ -419,7 +419,7 @@ def prepare_sources(*,namespace_owner,sizing,native_image,deadline_ns,protected_
 
 @contextlib.contextmanager
 def prepare_retained_sources(*,namespace_owner,sizing,native_image,deadline_ns,protected_remaining_ns):
-    """D378: one fresh independent verification, no original generation call."""
+    """D380: one fresh independent verification, no original generation call."""
     import stage17_s180_retained_bank_v1 as retained
     retained.approval()
     require(os.getresuid()==(0,0,0) and type(namespace_owner) is namespaces._NamespaceOwner

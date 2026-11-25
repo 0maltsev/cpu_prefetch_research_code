@@ -21,12 +21,12 @@ import sys
 import tempfile
 import time
 
-PACKAGE=Path('/opt/cpu-prefetch-s180-service-6')
+PACKAGE=Path('/opt/cpu-prefetch-s180-service-7')
 COMMON=Path('/opt/cpu-prefetch-s180-common-0919b87-1')
 NATIVE_SOURCE=Path('/opt/cpu-prefetch-s180-native-sources-55f4065-1')
 NATIVE_RELEASE=Path('/opt/cpu-prefetch-s180-release-55f4065-1')
 ARCHIVE=Path('/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1')
-RUN=Path('/run/cpu-prefetch-s180-operator-6')
+RUN=Path('/run/cpu-prefetch-s180-operator-7')
 PYTHON=Path('/usr/bin/python3.14')
 PYTHON_SHA='52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41'
 COMMON_SHA='bccde38abc2d97181f20100e18a2f5e1e8e62e4d41683c8ec497fb4d63fbcd7d'
@@ -59,7 +59,7 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'tools/stage17_s180_retained_bank_v1.py','tools/stage17_s180_environment_v1.py',
     'tools/stage17_s180_same_window_v1.py',
     'tools/stage17_s180_q15_restart_v1.py',
-    'tools/stage17_s180_history_restart_v1.py','tools/stage17_s180_schema_restart_v1.py',
+    'tools/stage17_s180_history_restart_v1.py','tools/stage17_s180_schema_restart_v1.py','tools/stage17_s180_runtime_restart_v1.py',
     'tools/stage17_s180_restart_reservation_v1.py',
     'tools/stage17_s180_q15_session_v1.py',
     'config/schemas/stage17-s180-q15-authorization-v1.schema.json',
@@ -69,13 +69,15 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'tools/stage17_s180_namespace_audit_v1.py',
     'tools/stage17_s180_plan_admission_v1.py',
     'tools/check_s180_codegen.py','tools/check_formal_codegen.py','tools/check_discovery_codegen.py',
-    'config/stage17/d378-s180-retained-sizing-v1.json',
+    'config/stage17/d380-s180-retained-sizing-v1.json',
     'config/stage17/s180-calibration-compatibility-review-v2.json','config/stage17/s180-scoped-semantic-policy-v2.json',
     'docs/evidence/stage17/PILOT-D367-ACCEPTED-20261124-01/owner-acceptance.json',
     'docs/evidence/stage17/PILOT-D369-ACCEPTED-20261124-01/owner-acceptance.json',
     'docs/evidence/stage17/PILOT-D372-ACCEPTED-20261125-01/owner-acceptance.json',
     'docs/evidence/stage17/PILOT-D375-ACCEPTED-20261125-01/owner-acceptance.json',
     'docs/evidence/stage17/PILOT-D378-ACCEPTED-20261125-01/owner-acceptance.json',
+    'docs/evidence/stage17/PILOT-D380-ACCEPTED-20261126-01/owner-acceptance.json',
+    'docs/evidence/stage17/PILOT-D380-PREPARATION-20261126-01/failed-originals.json',
     'docs/evidence/stage17/PILOT-D378-PREPARATION-20261125-01/failed-originals.json',
     'docs/evidence/stage17/PILOT-D375-PREPARATION-20261125-01/d375-restart-inspection.json',
     'docs/evidence/stage17/PILOT-D371-REPAIR-20261125-01/d372-stopped-stand-inspection.json',
@@ -167,6 +169,7 @@ def authenticate(expected):
         'qualified current controller/epoch versions required')
     execution.environment._load_core()
     qualification_dependencies(execution)
+    runtime_bridge_dependencies(execution)
     sizing=execution.archive.parse_json(_read(PACKAGE/execution.author.SIZING_PATH,4*1024**2))
     history=execution._binding(COMMON/'inputs/d342-local-audit.json')
     execution.namespaces._local(history,sizing['blueprint'])
@@ -181,6 +184,18 @@ def qualification_dependencies(execution):
     require({row['path'] for row in report['bindings']}==expected
         and len(report['bindings'])==len(expected),'actual relocated Q15 dependency closure differs')
     return report
+
+
+def runtime_bridge_dependencies(execution):
+    # The retained report supplies only a cold software fixture. The actual
+    # run still requires all original live owners and fresh qualification.
+    historical=execution.restart._frozen(execution.restart.HISTORY,execution.restart.HISTORY_SHA)
+    report=historical['files']['qualification-evidence/index.json']['document']
+    bridge=execution.admission.runtime_identity_bridge(report['measurement_runtime_binding'],
+        source_revision=report['qualified_measurement_source_revision'])
+    return dict(status='RETAINED_ACTUAL_RUNTIME_BRIDGE_VERIFIED',bridge=bridge,
+        historical_report_sha256=historical['files']['qualification-evidence/index.json']['sha256'],
+        qualification_performed=False,execution_authority=False,phase18_authority=False)
 
 
 def analysis_budget(timing):
@@ -267,6 +282,7 @@ def preflight(execution,profile):
     history_check=history_preflight(execution,sizing)
     require(time.monotonic_ns()<deadline,'history preflight exhausted original preparation deadline')
     q15_dependencies=qualification_dependencies(execution)
+    runtime_bridge=runtime_bridge_dependencies(execution)
     previous=execution.restart.verify_previous(hardware_prestate=sizing['hardware']['prestate'],deadline_ns=deadline)
     e=execution.ROOT.parent
     name='cpu-prefetch-pilot-candidate-2.0.0-7b7c263-clean-5e100e05e49b.tar.gz'
@@ -331,7 +347,7 @@ def preflight(execution,profile):
         local_history_binding=history,operator_revision=profile['source_revision'],unrelated_reservations=unrelated)
     previous=execution.restart.verify_previous(hardware_prestate=sizing['hardware']['prestate'],deadline_ns=deadline)
     return inputs,dict(status='S180_READONLY_PREFLIGHT_PASSED',whole_run_budget=budget,declared_caps=timing,
-        q15_software_dependencies=q15_dependencies,
+        q15_software_dependencies=q15_dependencies,runtime_identity_bridge_check=runtime_bridge,
         history_repair_restart=previous,retained_failed_reservation=retired,stand_history_preflight=history_check,
         census=census,capacity_snapshot=asdict(snapshot),source_preparation_performed=False,
         qualification_performed=False,operational_window_started=False,execution_authority=False,phase18_authority=False)
@@ -382,13 +398,13 @@ def service_units(profile_sha256,*,runtime_max_seconds):
         'Restart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\n'
         'LimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStartSec=120\nTimeoutStopSec=120\n')
     operator=('[Unit]\nDescription=Approved once-only descriptive S180 pilot\n'
-        'OnSuccess=cpu-prefetch-s180-exit-6.service\n[Service]\nType=exec\n'+shared+
-        'RuntimeDirectory=cpu-prefetch-s180-operator-6\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
+        'OnSuccess=cpu-prefetch-s180-exit-7.service\n[Service]\nType=exec\n'+shared+
+        'RuntimeDirectory=cpu-prefetch-s180-operator-7\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
         f'RuntimeMaxSec={runtime_max_seconds}\nExecStartPre='+command+' prepare-runtime'+option+'\nExecStart='+command+' run'+option+
         f'\nExecStopPost={PYTHON} -B {RUN}/stop_post.py\n')
     observer=('[Unit]\nDescription=Independent S180 operational exit verification\n[Service]\nType=exec\n'+shared+
         'RuntimeMaxSec=1800\nExecStart='+command+' exit'+option+'\n')
-    return {'cpu-prefetch-s180-operator-6.service':operator,'cpu-prefetch-s180-exit-6.service':observer}
+    return {'cpu-prefetch-s180-operator-7.service':operator,'cpu-prefetch-s180-exit-7.service':observer}
 
 
 def main():

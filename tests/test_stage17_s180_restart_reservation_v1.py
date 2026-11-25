@@ -27,8 +27,24 @@ class RestartReservationTests(unittest.TestCase):
                 admission_bound=False,execution_authority=False,phase18_authority=False)
             bound=store.retain_metadata(primitive._names(store)[1],retired.archive.canonical(doc))
             second=dict(document=doc,binding=asdict(bound))
+        self.third='1'*64
+        with self.f.store(family_id=self.third) as store:
+            primitive=retired.reservation
+            store._extension_binding=store.retain_metadata(primitive._names(store)[0],retired.archive.canonical(primitive._extension(store)))
+            store._reserving_directory=True
+            try:retired.base.ProgramStore.prepare_family(store,store.family_id)
+            finally:store._reserving_directory=False
+            doc=dict(schema_version=primitive.RESERVATION_SCHEMA,family_id=store.family_id,
+                program_scope_sha256=store.scope_sha256,storage_extension=asdict(store._extension_binding),
+                family_record=asdict(store.ledger_binding()),evidence_root_binding=primitive._root(store),
+                admission_bound=False,execution_authority=False,phase18_authority=False)
+            bound=store.retain_metadata(primitive._names(store)[1],retired.archive.canonical(doc));third=dict(document=doc,binding=asdict(bound))
         self.before={p:p.read_bytes() for p in self.f.root.rglob('*') if p.is_file()}
         self.stack=contextlib.ExitStack();self.addCleanup(self.stack.close)
+        self.stack.enter_context(mock.patch.object(retired,'THIRD_FAMILY',self.third))
+        self.stack.enter_context(mock.patch.object(retired,'THIRD_EXTENSION',retired.base.BoundFile(**third['document']['storage_extension'])))
+        self.stack.enter_context(mock.patch.object(retired,'THIRD_RECORD',retired.base.BoundFile(**third['document']['family_record'])))
+        self.stack.enter_context(mock.patch.object(retired,'THIRD_RESERVATION',retired.base.BoundFile(**third['binding'])))
         self.stack.enter_context(mock.patch.object(retired,'OLD_FAMILY',self.old))
         self.stack.enter_context(mock.patch.object(retired,'SECOND_FAMILY',self.second))
         self.stack.enter_context(mock.patch.object(retired,'SECOND_EXTENSION',retired.base.BoundFile(**second['document']['storage_extension'])))
@@ -50,7 +66,7 @@ class RestartReservationTests(unittest.TestCase):
             self.assertFalse(result['document']['admission_bound'])
             self.assertFalse(result['document']['execution_authority'])
             self.assertEqual(store.scope['shared_program_quota_bytes'],6000000000000)
-            self.assertEqual(set(store._families),{self.f.prior,self.old,self.second,self.new})
+            self.assertEqual(set(store._families),{self.f.prior,self.old,self.second,self.third,self.new})
             with self.assertRaises(retired.base.CustodyError):store.prepare_family(self.new)
         self.assertEqual(self.before,{p:p.read_bytes() for p in self.before})
         with self.store('e'*64) as store:
@@ -59,7 +75,7 @@ class RestartReservationTests(unittest.TestCase):
 
     def test_repeated_third_and_old_family_reservations_cannot_be_adopted(self):
         self.reserve()
-        for family in (self.old,self.second,self.new,'f'*64):
+        for family in (self.old,self.second,self.third,self.new,'f'*64):
             with self.subTest(family=family),self.store(family_id=family) as store:
                 before=store._sequence
                 with self.assertRaises(retired.base.CustodyError):retired.reserve_family(store)

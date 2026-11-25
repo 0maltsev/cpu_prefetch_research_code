@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_bridged_carrier_reaches_signed_ext008_ext009_ext010_without_dispatch (test_stage17_s180_plan_admission_v1.PlanAdmissionTests.test_bridged_carrier_reaches_signed_ext008_ext009_ext010_without_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 279, in test_bridged_carrier_reaches_signed_ext008_ext009_ext010_without_dispatch
+    self.assertEqual(verified.request()['runtime_binding'],context['runtime_binding'])
+                     ^^^^^^^^^^^^^^^^
+AttributeError: 'VerifiedRequest' object has no attribute 'request'
+
+----------------------------------------------------------------------
+Ran 1 test in 21.058s
+
+FAILED (errors=1)

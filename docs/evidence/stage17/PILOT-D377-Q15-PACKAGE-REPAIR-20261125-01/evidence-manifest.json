@@ -1,0 +1,72 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "602a05f252ac16ef05eb483995669e42b1ff50618e10dca9f211936ddeaaa045",
+      "size_bytes": 2546
+    },
+    {
+      "path": "d377-affected-ctest.log",
+      "sha256": "fc2add93c7c52e6f047522ee3d5a9c5334da6e1dd99f235d1d649c5780950e10",
+      "size_bytes": 1086
+    },
+    {
+      "path": "d377-contract-checks.log",
+      "sha256": "7391d11f631da1894a3b6ad0fac533c771cf5c461f374e3ff0d736b6974fb59d",
+      "size_bytes": 744
+    },
+    {
+      "path": "d377-install-candidate.py",
+      "sha256": "6c8f1eda18548e43ff6b7a82c04bb0a8f5cbf712fda9ce8d26683f82ac8bb8bb",
+      "size_bytes": 4890
+    },
+    {
+      "path": "d377-pc-transport-cleanup.json",
+      "sha256": "36c7dc4c0b68f909214afed59097848673dbdfdbf8c0f020908dd7c0d371d790",
+      "size_bytes": 484
+    },
+    {
+      "path": "d377-protocol-qualified-env.log",
+      "sha256": "43969417a0a18c80a6be233ced80f3c36765363ea29a95ede923ea7241b7e8e9",
+      "size_bytes": 187
+    },
+    {
+      "path": "d377-regression-after.log",
+      "sha256": "93b9c8139758f9ad0cc0bcf1c765992ad8aa46570d1ac56c7d45c175956a7c44",
+      "size_bytes": 102
+    },
+    {
+      "path": "d377-regression-before.log",
+      "sha256": "19e980115a51c55bf993961085b1081fc7cb7a9701d7754e81e2b94e924a9b19",
+      "size_bytes": 4428
+    },
+    {
+      "path": "d377-schema-package.json",
+      "sha256": "a3fe546947a97eb1721c6f148283c2f7b30af568f6f019764d70b776e6086b1c",
+      "size_bytes": 432
+    },
+    {
+      "path": "d377-schema-profile.json",
+      "sha256": "384cae0c30d3ac63d362f57bbcbb79dabed5d735129da1f973e5a648cadcd349",
+      "size_bytes": 10367
+    },
+    {
+      "path": "d377-service-development.log",
+      "sha256": "6cf680c2d0000322770722958e9466fda8cb792b206db7ce1ad064e3b167e23a",
+      "size_bytes": 117
+    },
+    {
+      "path": "d377-stand-candidate-proof.json",
+      "sha256": "25ea6a95164ef8419463bbbfa07391f28a3e76336791b3cd75bae4cd455254c4",
+      "size_bytes": 6096
+    },
+    {
+      "path": "verification.json",
+      "sha256": "8ce050bf3ad46a9e0ffe24e09ca129858166f4e8cfe570bdf1dce9cbef1f57f4",
+      "size_bytes": 2204
+    }
+  ],
+  "operational_window_started": false,
+  "raw_payload_transferred": false
+}

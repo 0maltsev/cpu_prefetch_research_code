@@ -1,5 +1,7 @@
 {
+  "actual_stand_dependency_bindings": 8,
   "affected_ctest_suites_passed": 6,
+  "candidate_root": "/opt/cpu-prefetch-s180-schema-repair-6706741-1",
   "checks": [
     "format-check",
     "schema-fixture-check",
@@ -7,6 +9,7 @@
     "protocol-check with pinned PYTHONPATH"
   ],
   "execution_authority": false,
+  "failed_production_profile_unchanged": true,
   "hardware_actions_performed": false,
   "initial_protocol_environment_mismatch": "First contract command omitted pinned PYTHONPATH and found system rpds-py2026.9.1 instead of required2026.5.1; protocol-check passed with the unchanged pre-provisioned prefix. No dependencies were installed or changed.",
   "logs": [
@@ -43,9 +46,13 @@
   ],
   "new_regression_cases_passed": 4,
   "operational_window_started": false,
+  "original_native_reports_validated": 8,
   "phase18_authority": false,
+  "profile_files": 66,
+  "profile_sha256": "384cae0c30d3ac63d362f57bbcbb79dabed5d735129da1f973e5a648cadcd349",
   "recorded_at_utc": "2026-11-25T16:38:59.083973+00:00",
   "scientific_captures_collected": 0,
   "service_development_cases_passed": 18,
-  "status": "SOFTWARE_REPAIR_VERIFIED_STAND_CANDIDATE_PENDING"
+  "source_revision": "670674182de91b3153b8bb697c5b7cac0e9a3c34",
+  "status": "SOFTWARE_REPAIR_AND_ACTUAL_STAND_CONSUMERS_VERIFIED"
 }

@@ -9,6 +9,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest import mock
+from jsonschema.exceptions import SchemaError
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import stage17_s180_service_v1 as service
@@ -133,6 +134,86 @@ class HistoryPreflightTests(unittest.TestCase):
         self.assertEqual(len(reports),1)
         report=json.loads(reports[0].read_bytes());self.assertEqual(report['status'],'FAIL');self.assertTrue(report['matches'])
         self.assertFalse(self.execution.ROOT.exists());self.assertFalse(self.f.root.joinpath('namespace').exists())
+
+
+class Q15PackagingTests(unittest.TestCase):
+    REQUIRED_SCHEMAS=(
+        'stage17-phase-action-result-v4.schema.json',
+        'stage17-q15-r-address-residency-raw-v1.schema.json',
+        'stage17-q15-r-atomic-layout-raw-v1.schema.json',
+        'stage17-q15-r-cpu-migration-raw-v1.schema.json',
+        'stage17-q15-r-output-v3.schema.json',
+        'stage17-q15-r-software-prefetch-raw-v2.schema.json',
+        'stage17-q15-w-output-v3.schema.json')
+    DEFINITION='config/stage17/stage17-fixed-phase-actions-v5.json'
+
+    def setUp(self):
+        self.repo=Path(__file__).resolve().parents[1]
+        temporary=tempfile.TemporaryDirectory(prefix='s180-q15-cold-package-')
+        self.addCleanup(temporary.cleanup);self.root=Path(temporary.name)
+        path=self.root/'tools/stage17_s180_q15_session_v1.py';path.parent.mkdir()
+        path.write_bytes((self.repo/'tools'/path.name).read_bytes())
+        spec=importlib.util.spec_from_file_location('s180_q15_package_fixture',path)
+        self.q15=importlib.util.module_from_spec(spec);sys.modules[spec.name]=self.q15
+        self.addCleanup(sys.modules.pop,spec.name,None);spec.loader.exec_module(self.q15)
+        for name in service.MEMBERS:
+            if name.startswith('config/'):
+                target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes((self.repo/name).read_bytes())
+
+    def test_actual_relocated_loader_with_original_native_w_and_synthetic_r(self):
+        validators=self.q15._schemas()
+        self.assertEqual(set(validators),set(self.REQUIRED_SCHEMAS))
+        original=json.loads((self.repo/'docs/evidence/stage17/PILOT-D369-STOP-20261125-01/d369-failure-details-20261125.json').read_bytes())['documents']
+        from test_stage17_s180_q15_session_v1 import templates
+        synthetic=templates()
+        for phase,entries in self.q15.ARTIFACTS.items():
+            for _,filename,schema in entries:
+                document=(original['q15-qualification/'+filename]['document']
+                    if phase=='Q15-W' else synthetic[filename])
+                validators[schema][1].validate(document)
+        validators['stage17-phase-action-result-v4.schema.json'][1].validate(
+            original['q15-qualification/stage17-q15-w-result-v4.json']['document'])
+        self.assertEqual((self.root/self.DEFINITION).read_bytes(),(self.repo/self.DEFINITION).read_bytes())
+
+    def check(self):
+        with mock.patch.object(service,'PACKAGE',self.root):
+            return service.qualification_dependencies(SimpleNamespace(q15=self.q15))
+
+    def test_cold_check_uses_real_consumer_and_binds_all_eight_original_files(self):
+        result=self.check()
+        bindings=result['bindings']
+        expected={'config/schemas/'+n for n in self.REQUIRED_SCHEMAS}|{self.DEFINITION}
+        self.assertEqual({str(Path(r['path']).relative_to(self.root)) for r in bindings},expected)
+        for row in bindings:
+            raw=Path(row['path']).read_bytes()
+            self.assertEqual((row['size_bytes'],row['sha256']),(len(raw),hashlib.sha256(raw).hexdigest()))
+        self.assertFalse(result['qualification_performed']);self.assertFalse(result['execution_authority'])
+        self.assertEqual(result['hardware_writes'],0)
+        self.assertFalse((self.root/'q15-qualification').exists())
+
+    def test_each_missing_or_invalid_schema_blocks_before_any_run(self):
+        for name in self.REQUIRED_SCHEMAS:
+            p=self.root/'config/schemas'/name;original=p.read_bytes()
+            with self.subTest(name=name):
+                p.unlink()
+                with self.assertRaises(FileNotFoundError):self.check()
+                p.write_bytes(b'{"type":"INVALID-TYPE"}')
+                with self.assertRaises(SchemaError):
+                    self.check()
+                p.write_bytes(original)
+        (self.root/self.DEFINITION).unlink()
+        with self.assertRaises(FileNotFoundError):self.check()
+
+    def test_missing_package_dependencies_precede_restart_inspection(self):
+        execution=SimpleNamespace(ROOT=self.root/'unused-run',retained=SimpleNamespace(approval=lambda:None),
+            archive=SimpleNamespace(parse_json=json.loads),author=SimpleNamespace(SIZING_PATH='software.json',requirements=lambda value:None),
+            q15=self.q15,restart=SimpleNamespace(verify_previous=mock.Mock(side_effect=AssertionError('restart must remain untouched'))))
+        (self.root/'config/schemas'/self.REQUIRED_SCHEMAS[0]).unlink()
+        with mock.patch.object(service,'PACKAGE',self.root),mock.patch.object(service,'_read',return_value=b'{}'), \
+                mock.patch.object(service,'history_preflight',return_value={'status':'PASS_SCOPED_HISTORY_AUDIT'}):
+            with self.assertRaises(FileNotFoundError):service.preflight(execution,{'source_revision':'a'*40})
+        execution.restart.verify_previous.assert_not_called();self.assertFalse(execution.ROOT.exists())
 
 
 class RecoveryPackagingTests(unittest.TestCase):

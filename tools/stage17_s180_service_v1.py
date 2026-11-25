@@ -34,7 +34,16 @@ SOURCE_SHA='89db548833f00e5575b196f0f7540ef10376c4fe117f2d440a5400446bbd4945'
 PROFILE_SCHEMA='cpu-prefetch-stage17-s180-service-source-profile/1'
 SUPPORT=('clean-support-build.json','gcc-clean-software_prefetch_t0_mapping_codegen_report.json',
     'clang-clean-software_prefetch_t0_mapping_codegen_report.json','gcc-probe','gcc-mutant','clang-probe','clang-mutant')
-RELOCATED=('tools/stage17_s180_qualification_evidence_v1.py',
+Q15_INPUTS=(
+    'config/schemas/stage17-phase-action-result-v4.schema.json',
+    'config/schemas/stage17-q15-r-address-residency-raw-v1.schema.json',
+    'config/schemas/stage17-q15-r-atomic-layout-raw-v1.schema.json',
+    'config/schemas/stage17-q15-r-cpu-migration-raw-v1.schema.json',
+    'config/schemas/stage17-q15-r-output-v3.schema.json',
+    'config/schemas/stage17-q15-r-software-prefetch-raw-v2.schema.json',
+    'config/schemas/stage17-q15-w-output-v3.schema.json',
+    'config/stage17/stage17-fixed-phase-actions-v5.json')
+RELOCATED=(*Q15_INPUTS,'tools/stage17_s180_qualification_evidence_v1.py',
     'tools/software_prefetch_mapping_codegen_probe.cpp','tools/software_prefetch_mapping_codegen_mutant.cpp',
     'tools/check_software_prefetch_mapping_codegen.py','config/schemas/qualification-evidence-v3.schema.json',
     'docs/evidence/stage17/PILOT-D333-ACCEPTED-20261123-01/owner-acceptance.json')
@@ -155,12 +164,21 @@ def authenticate(expected):
     require(execution.SCHEMA.endswith('/2') and execution.analysis.SCHEMA.endswith('/4'),
         'qualified current controller/epoch versions required')
     execution.environment._load_core()
+    qualification_dependencies(execution)
     sizing=execution.archive.parse_json(_read(PACKAGE/execution.author.SIZING_PATH,4*1024**2))
     history=execution._binding(COMMON/'inputs/d342-local-audit.json')
     execution.namespaces._local(history,sizing['blueprint'])
     execution.restart.approval()
     require(_read(PACKAGE/'stop_post.py',4096)==execution.compaction.stop_post_script(),'fixed recovery entry bytes required')
     return profile,execution,exit_check
+
+
+def qualification_dependencies(execution):
+    report=execution.q15.software_dependencies()
+    expected={str(PACKAGE/name) for name in Q15_INPUTS}
+    require({row['path'] for row in report['bindings']}==expected
+        and len(report['bindings'])==len(expected),'actual relocated Q15 dependency closure differs')
+    return report
 
 
 def analysis_budget(timing):
@@ -245,6 +263,7 @@ def preflight(execution,profile):
     execution.author.requirements(sizing)
     history_check=history_preflight(execution,sizing)
     require(time.monotonic_ns()<deadline,'history preflight exhausted original preparation deadline')
+    q15_dependencies=qualification_dependencies(execution)
     previous=execution.restart.verify_previous(hardware_prestate=sizing['hardware']['prestate'],deadline_ns=deadline)
     e=execution.ROOT.parent
     name='cpu-prefetch-pilot-candidate-2.0.0-7b7c263-clean-5e100e05e49b.tar.gz'
@@ -309,6 +328,7 @@ def preflight(execution,profile):
         local_history_binding=history,operator_revision=profile['source_revision'],unrelated_reservations=unrelated)
     previous=execution.restart.verify_previous(hardware_prestate=sizing['hardware']['prestate'],deadline_ns=deadline)
     return inputs,dict(status='S180_READONLY_PREFLIGHT_PASSED',whole_run_budget=budget,declared_caps=timing,
+        q15_software_dependencies=q15_dependencies,
         history_repair_restart=previous,retained_failed_reservation=retired,stand_history_preflight=history_check,
         census=census,capacity_snapshot=asdict(snapshot),source_preparation_performed=False,
         qualification_performed=False,operational_window_started=False,execution_authority=False,phase18_authority=False)

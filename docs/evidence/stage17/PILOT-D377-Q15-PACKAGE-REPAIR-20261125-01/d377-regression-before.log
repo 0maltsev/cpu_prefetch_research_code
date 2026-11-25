@@ -1,0 +1,58 @@
+EEEE
+======================================================================
+ERROR: test_actual_relocated_schema_loader_and_original_native_outputs (test_stage17_s180_service_v1.Q15PackagingTests.test_actual_relocated_schema_loader_and_original_native_outputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py", line 165, in test_actual_relocated_schema_loader_and_original_native_outputs
+    validators=self.q15._schemas()
+  File "/tmp/s180-q15-cold-package-ud6u_xhe/tools/stage17_s180_q15_session_v1.py", line 95, in _schemas
+    raw=compaction._read(root/name,FILE_BYTES);value=json.loads(raw)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 78, in _read
+    with archive.open_regular(path) as stream:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 106, in open_regular
+    fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/s180-q15-cold-package-ud6u_xhe/config/schemas/stage17-phase-action-result-v4.schema.json'
+
+======================================================================
+ERROR: test_cold_check_uses_real_consumer_and_binds_all_eight_original_files (test_stage17_s180_service_v1.Q15PackagingTests.test_cold_check_uses_real_consumer_and_binds_all_eight_original_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py", line 181, in test_cold_check_uses_real_consumer_and_binds_all_eight_original_files
+    result=self.check()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py", line 178, in check
+    return service.qualification_dependencies(SimpleNamespace(q15=self.q15))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_service_v1' has no attribute 'qualification_dependencies'
+
+======================================================================
+ERROR: test_each_missing_or_invalid_schema_blocks_before_any_run (test_stage17_s180_service_v1.Q15PackagingTests.test_each_missing_or_invalid_schema_blocks_before_any_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py", line 194, in test_each_missing_or_invalid_schema_blocks_before_any_run
+    p=self.root/'config/schemas'/name;original=p.read_bytes()
+                                               ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/s180-q15-cold-package-3nj3a23k/config/schemas/stage17-phase-action-result-v4.schema.json'
+
+======================================================================
+ERROR: test_missing_package_dependencies_precede_restart_inspection (test_stage17_s180_service_v1.Q15PackagingTests.test_missing_package_dependencies_precede_restart_inspection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py", line 209, in test_missing_package_dependencies_precede_restart_inspection
+    (self.root/'config/schemas'/self.REQUIRED_SCHEMAS[0]).unlink()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1042, in unlink
+    os.unlink(self)
+    ~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/s180-q15-cold-package-k9cmrlgk/config/schemas/stage17-phase-action-result-v4.schema.json'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.203s
+
+FAILED (errors=4)

@@ -1,0 +1,62 @@
+{
+  "family_id": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+  "metadata": {
+    "extension": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/s180-extension-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122.json",
+      "size_bytes": 938,
+      "sha256": "d8526dc2c54a24e91ae108864c196d3dfdc19c1eb0a8b0fd169c8456681901e4",
+      "document": {
+        "admission_receipt_name": "s180-admission-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122.json",
+        "admission_required_before_capture": true,
+        "analysis_scratch_bytes": 274877906944,
+        "approval_sha256": "3673f215a10cac54577acb5fa85b5adabc4262eb63bcf260c6ec15143e822ab7",
+        "blueprint_sha256": "e95183365023a06b9da0d6cdff042bce556b9eb60c701dfb0f9e6df6ca22685c",
+        "execution_authority": false,
+        "family_id": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+        "independent_raw_backup": false,
+        "phase18_authority": false,
+        "policy_id": "D310-S180-LOSSLESS-STAND-PRIMARY-v1",
+        "program_id": "CPU-PREFETCH-V5-V23-EXT007-FORMAL-1",
+        "program_scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+        "reserve_bytes": 17179869184,
+        "schema_version": "cpu-prefetch-stage17-s180-storage-extension/2",
+        "shared_program_quota_bytes": 6000000000000,
+        "storage_domain_id": "CPU-PREFETCH-V5-V23-STAND-RAID",
+        "workspace_bytes": 549755813888
+      }
+    },
+    "reservation": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/s180-reservation-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122.json",
+      "size_bytes": 923,
+      "sha256": "71ddb26ddd245d9aef0d9576c8adcdd70a25397e153d5f29adcf0dfcd83020be",
+      "document": {
+        "admission_bound": false,
+        "evidence_root_binding": {
+          "absolute_path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/working/217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+          "device": 2307,
+          "inode": 211814497
+        },
+        "execution_authority": false,
+        "family_id": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+        "family_record": {
+          "file_name": "0000000000079869.json",
+          "sha256": "3e7ee44667508a2f438954b01d6af07f8f3a9f5e71e98238c836dd85e51b202a",
+          "size_bytes": 767
+        },
+        "phase18_authority": false,
+        "program_scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+        "schema_version": "cpu-prefetch-stage17-s180-directory-reservation/1",
+        "storage_extension": {
+          "file_name": "s180-extension-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122.json",
+          "sha256": "d8526dc2c54a24e91ae108864c196d3dfdc19c1eb0a8b0fd169c8456681901e4",
+          "size_bytes": 938
+        }
+      }
+    },
+    "admission": {
+      "exists": false
+    }
+  },
+  "working_exists": true,
+  "working_entries": []
+}

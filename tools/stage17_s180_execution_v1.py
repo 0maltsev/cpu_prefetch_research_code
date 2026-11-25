@@ -41,7 +41,8 @@ import stage17_s180_resource_admission_v1 as resources
 import stage17_s180_resource_plan_v1 as budgets
 import stage17_s180_source_author_v1 as author
 import stage17_s180_retained_bank_v1 as retained
-import stage17_s180_same_window_v1 as restart
+import stage17_s180_q15_restart_v1 as restart
+import stage17_s180_restart_reservation_v1 as retired
 
 ROOT=environment.EVIDENCE.parent
 PROGRAM=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1')
@@ -254,7 +255,7 @@ def _collect(inputs,base,window,metadata,retained_bank):
                 source_root=inputs.native_source_root,release_root=inputs.native_release_root,codegen_report=inputs.codegen_report)
             with stores.ProgramStore(PROGRAM,scope_sha256=plan['storage']['program_scope_sha256'],family_id=family,
                     limits=replace(ledger,deadline_ns=metadata.deadline(window)),ext009_resolution_sha256=None) as store:
-                reservation=store.reserve_family()['document']
+                reservation=retired.reserve_family(store)['document']
             with programme.own_programme(plan=plan,window_binding=window,program_root=PROGRAM,custody_limits=ledger,
                     deadline_ns=window['end_monotonic_ns'],preparation_deadline_ns=metadata.deadline(window)) as owned_programme:
                 # Source preparation can take hours. Re-observe the actual
@@ -325,11 +326,11 @@ def _run(inputs,base):
     started=time.monotonic_ns();metadata=_MetadataBudget(restart.FAILED_METADATA_NS);metadata.start()
     previous=restart.verify_previous(hardware_prestate=inputs.sizing['hardware']['prestate'],
         deadline_ns=started+min(metadata.remaining(),120*NS))
-    window=previous['window_binding']
+    window=restart.new_window(proof=previous,started_ns=started)
     ROOT.mkdir(mode=0o700);namespaces._sync_directory(ROOT.parent)
     _save('controller-intent.json',dict(operator_revision=inputs.operator_revision,
         operator_profile_sha256=inputs.operator_profile_sha256,window_binding=window,
-        invocation_started_monotonic_ns=started,same_window_restart=previous,
+        invocation_started_monotonic_ns=started,q15_repair_restart=previous,
         automatic_retry=False,execution_authority=False,phase18_authority=False))
     try:
         compaction.record_pre_hardware(window_binding=window,hardware_prestate=inputs.sizing['hardware']['prestate'])

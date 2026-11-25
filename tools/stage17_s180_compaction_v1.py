@@ -26,8 +26,8 @@ import stage17_s180_environment_v1 as environment
 APPROVAL_PATH='docs/evidence/stage17/PILOT-D333-ACCEPTED-20261123-01/owner-acceptance.json'
 APPROVAL_SHA='5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019'
 ROOT=environment.EVIDENCE.parent/'compaction'
-UNIT='cpu-prefetch-s180-operator-3.service'
-RECOVERY_SCRIPT=Path('/run/cpu-prefetch-s180-operator-3/stop_post.py')
+UNIT='cpu-prefetch-s180-operator-4.service'
+RECOVERY_SCRIPT=Path('/run/cpu-prefetch-s180-operator-4/stop_post.py')
 OPERATOR_CGROUP=Path('/sys/fs/cgroup')/UNIT
 PYTHON=Path('/usr/bin/python3.14')
 NATIVE_SHA='ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1'

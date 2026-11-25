@@ -1,0 +1,132 @@
+Start testing: Nov 25 07:32 MSK
+----------------------------------------------------------
+672/732 Testing: runner.s180_archive_reservation_v1
+672/732 Test: runner.s180_archive_reservation_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_archive_reservation_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_archive_reservation_v1" start time: Nov 25 07:32 MSK
+Output:
+----------------------------------------------------------
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.182s
+
+OK
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_archive_reservation_v1" end time: Nov 25 07:32 MSK
+"runner.s180_archive_reservation_v1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+687/732 Testing: runner.s180_source_author_v1
+687/732 Test: runner.s180_source_author_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_source_author_v1" start time: Nov 25 07:32 MSK
+Output:
+----------------------------------------------------------
+................
+----------------------------------------------------------------------
+Ran 16 tests in 14.511s
+
+OK
+<end of output>
+Test time =  14.82 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_source_author_v1" end time: Nov 25 07:32 MSK
+"runner.s180_source_author_v1" time elapsed: 00:00:14
+----------------------------------------------------------
+
+690/732 Testing: runner.s180_q15_restart_v1
+690/732 Test: runner.s180_q15_restart_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_restart_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_q15_restart_v1" start time: Nov 25 07:32 MSK
+Output:
+----------------------------------------------------------
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.057s
+
+OK
+<end of output>
+Test time =   0.32 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_q15_restart_v1" end time: Nov 25 07:32 MSK
+"runner.s180_q15_restart_v1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+691/732 Testing: runner.s180_restart_reservation_v1
+691/732 Test: runner.s180_restart_reservation_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_restart_reservation_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_restart_reservation_v1" start time: Nov 25 07:32 MSK
+Output:
+----------------------------------------------------------
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.212s
+
+OK
+<end of output>
+Test time =   0.47 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_restart_reservation_v1" end time: Nov 25 07:32 MSK
+"runner.s180_restart_reservation_v1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+692/732 Testing: runner.s180_execution_v1
+692/732 Test: runner.s180_execution_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_execution_v1.py" "--worker" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_runner"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_execution_v1" start time: Nov 25 07:32 MSK
+Output:
+----------------------------------------------------------
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 15.742s
+
+OK
+<end of output>
+Test time =  16.28 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_execution_v1" end time: Nov 25 07:33 MSK
+"runner.s180_execution_v1" time elapsed: 00:00:16
+----------------------------------------------------------
+
+694/732 Testing: runner.s180_service_v1
+694/732 Test: runner.s180_service_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_service_v1" start time: Nov 25 07:33 MSK
+Output:
+----------------------------------------------------------
+............
+----------------------------------------------------------------------
+Ran 12 tests in 1.497s
+
+OK
+<end of output>
+Test time =   1.63 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_service_v1" end time: Nov 25 07:33 MSK
+"runner.s180_service_v1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Nov 25 07:33 MSK
+
+pilot =  33.80 sec*proc
+
+python =  33.80 sec*proc
+
+runner =  33.80 sec*proc
+
+synthetic =  33.80 sec*proc
+

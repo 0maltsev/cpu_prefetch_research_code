@@ -1,0 +1,12 @@
+{
+  "comm": "python3.14",
+  "free_bytes": 6274945421312,
+  "observed_at_utc": "2026-11-25T17:35:15.048988+00:00",
+  "pid": 435783,
+  "rss_bytes": 364965888,
+  "start_ticks": 206405444,
+  "state": "R",
+  "stime_ticks": 2824,
+  "ticks_per_second": 100,
+  "utime_ticks": 52360
+}

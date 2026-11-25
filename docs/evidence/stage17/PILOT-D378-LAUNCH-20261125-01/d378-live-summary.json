@@ -1,0 +1,32 @@
+{
+  "actual_retained_input_layouts_prepared": 180,
+  "automatic_retry": false,
+  "controller_deadline_estimated_utc": "2026-11-26T17:31:23.205235+00:00",
+  "controller_start_estimated_utc": "2026-11-25T17:31:23.205235+00:00",
+  "earlier_supervisor_deadline_estimated_utc": "2026-11-26T17:20:20.174422+00:00",
+  "estimate_is_guarantee": false,
+  "expected_completion_moscow": [
+    "2026-11-26T08:25:00+03:00",
+    "2026-11-26T10:25:00+03:00"
+  ],
+  "failure_records": {},
+  "invocation_id": "717845f9e54d48e79699a0e3e7b01828",
+  "main_pid": 435783,
+  "measurement_captures": 0,
+  "measurement_captures_planned": 180,
+  "namespace_reservation_verified": true,
+  "observed_at_utc": "2026-11-25T17:34:50.068747+00:00",
+  "phase18_authority": false,
+  "restarts": 0,
+  "source_generation_authorized": false,
+  "source_verification_completed": false,
+  "source_verification_deadline_estimated_utc": "2026-11-25T21:31:23.345102+00:00",
+  "source_verification_started": true,
+  "stage17_complete": false,
+  "status": "D378_RUNNING_RETAINED_INPUT_VERIFICATION",
+  "window_binding": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "end_monotonic_ns": 2150817502073778,
+    "start_monotonic_ns": 2064417502073778
+  }
+}

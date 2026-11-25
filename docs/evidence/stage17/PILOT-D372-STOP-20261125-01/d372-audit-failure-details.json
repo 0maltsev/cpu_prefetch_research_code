@@ -1,0 +1,203 @@
+{
+  "observed_at_utc": "2026-11-25T07:15:56.731363+00:00",
+  "documents": {
+    "namespace/stand-history.json": {
+      "exists": false
+    },
+    "pre-hardware-abort.json": {
+      "size_bytes": 1052,
+      "sha256": "1fbce907ac3eb2f1f98c58f475d475ccbf814c8fe2724c64a60c3e37786e9c87",
+      "document": {
+        "execution_authority": false,
+        "hardware_writes": 0,
+        "original_owner_gone": true,
+        "original_pre_hardware_sha256": "a7b02a3a797f71f608c340211e66ede62d2b984be7ce4bd8bb9826ecd45d9ef8",
+        "phase18_authority": false,
+        "schema_version": "cpu-prefetch-stage17-s180-pre-hardware-abort/1",
+        "stage17_complete": false,
+        "status": "PRE_HARDWARE_ABORT_VERIFIED",
+        "unchanged_original_state": {
+          "compaction_value": 1,
+          "hardware": [
+            {
+              "cpu": 0,
+              "device": [
+                7,
+                171,
+                51712
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 1,
+              "device": [
+                7,
+                173,
+                51713
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 8,
+              "device": [
+                7,
+                187,
+                51720
+              ],
+              "observed_value": 0
+            }
+          ],
+          "lease_identity": [
+            28,
+            54699
+          ],
+          "maintenance": {
+            "apt-daily-upgrade.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily-upgrade.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            },
+            "apt-daily.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            }
+          },
+          "root": {
+            "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+            "cgroup.subtree_control": "cpu memory pids",
+            "cpuset.cpus.effective": "0-31",
+            "cpuset.cpus.isolated": "",
+            "cpuset.mems.effective": "0-1"
+          }
+        }
+      }
+    },
+    "pre-hardware-state.json": {
+      "size_bytes": 1103,
+      "sha256": "a7b02a3a797f71f608c340211e66ede62d2b984be7ce4bd8bb9826ecd45d9ef8",
+      "document": {
+        "execution_authority": false,
+        "hardware_prestate": [
+          {
+            "cpu": 0,
+            "value": 0
+          },
+          {
+            "cpu": 1,
+            "value": 0
+          },
+          {
+            "cpu": 8,
+            "value": 0
+          }
+        ],
+        "observation": {
+          "compaction_value": 1,
+          "hardware": [
+            {
+              "cpu": 0,
+              "device": [
+                7,
+                171,
+                51712
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 1,
+              "device": [
+                7,
+                173,
+                51713
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 8,
+              "device": [
+                7,
+                187,
+                51720
+              ],
+              "observed_value": 0
+            }
+          ],
+          "lease_identity": [
+            28,
+            54699
+          ],
+          "maintenance": {
+            "apt-daily-upgrade.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily-upgrade.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            },
+            "apt-daily.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            }
+          },
+          "root": {
+            "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+            "cgroup.subtree_control": "cpu memory pids",
+            "cpuset.cpus.effective": "0-31",
+            "cpuset.cpus.isolated": "",
+            "cpuset.mems.effective": "0-1"
+          }
+        },
+        "owner_pid": 425238,
+        "owner_start_ticks": 201848390,
+        "phase18_authority": false,
+        "schema_version": "cpu-prefetch-stage17-s180-pre-hardware-state/1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2105053500189290,
+          "start_monotonic_ns": 2018653500189290
+        }
+      }
+    },
+    "controller-failure.json": {
+      "size_bytes": 375,
+      "sha256": "7ac3c782de918f1fc8b2a31691331fd7b5398a55d58434f1181910cf88d61386",
+      "document": {
+        "automatic_retry": false,
+        "error_type": "NamespaceError",
+        "execution_authority": false,
+        "failure": "S180 namespaces: stand history contains a collision, missing evidence or audit failure",
+        "phase18_authority": false,
+        "stage17_complete": false,
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2105053500189290,
+          "start_monotonic_ns": 2018653500189290
+        }
+      }
+    }
+  },
+  "unit_stop": {
+    "InvocationID": "c886cbaa7e32478f85179ca41c2a5d74",
+    "MainPID": "0",
+    "ControlPID": "0",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecStopPost": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-4/stop_post.py ; ignore_errors=no ; start_time=[Wed 2026-11-25 07:51:46 MSK] ; stop_time=[Wed 2026-11-25 07:51:46 MSK] ; pid=425999 ; code=exited ; status=0 }"
+  },
+  "live_controls": {
+    "compact_unevictable_allowed": 1,
+    "isolated_cpus": "",
+    "0": 0,
+    "1": 0,
+    "8": 0
+  },
+  "new_recovery_cgroup_exists": false
+}

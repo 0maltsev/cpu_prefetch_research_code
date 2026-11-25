@@ -1,0 +1,36 @@
+{
+  "admission_complete": false,
+  "automatic_retry": false,
+  "binary_hash_and_size_agree": true,
+  "different_fields": [
+    "role",
+    "profile"
+  ],
+  "dynamic_qualification_envelopes": 10,
+  "expected_runtime_binding": {
+    "profile": "STAGE17-S180-NATIVE-WORKER-v1",
+    "role": "STAGE17_S180_NATIVE_WORKER",
+    "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+    "size_bytes": 6152256
+  },
+  "measurement_captures": 0,
+  "near_far_clocks_passed": true,
+  "observed_at_utc": "2026-11-25T21:47:19.283400+00:00",
+  "observed_runtime_binding": {
+    "profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+    "role": "STAGE17_FIXED_ACTION_WORKER",
+    "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+    "size_bytes": 6152256
+  },
+  "phase18_authority": false,
+  "planned_captures": 180,
+  "production_code_changed": false,
+  "q15_rw_verified": true,
+  "reserved_family_empty": true,
+  "restarts": 0,
+  "restoration_verified": true,
+  "source_verification_passed": true,
+  "stage17_complete": false,
+  "status": "STOPPED_PLAN_ADMISSION_RUNTIME_ROLE_PROFILE_MISMATCH_RESTORED",
+  "stop_post_exit_status": 0
+}

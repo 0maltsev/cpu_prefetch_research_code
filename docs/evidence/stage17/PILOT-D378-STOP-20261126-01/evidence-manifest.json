@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "f9d0786b2a1809df2a3aec3beb80c64b32a95c1310c2b5fe6a9183fca63ae838",
+      "size_bytes": 2913
+    },
+    {
+      "path": "failed-poll.json",
+      "sha256": "c2a8cd87f3c57ce1a53c81ab590b42db09686c35774f7f366f85c00d872cc518",
+      "size_bytes": 18232
+    },
+    {
+      "path": "failed-reservation.json",
+      "sha256": "edcd13e385411193085e107aa0514e7d0e024c585a8ff17b0b3efef0b3775417",
+      "size_bytes": 1698
+    },
+    {
+      "path": "failure-inventory.json",
+      "sha256": "eaf35336c16b22d448b5a6772366a55db0cf329bd0920fcab4ed922e824ee3d8",
+      "size_bytes": 7100
+    },
+    {
+      "path": "failure-restoration.json",
+      "sha256": "e5ee26a8bc49a2efe43db2b49c8fa49e26f53b5cfc388d40ad0e59bd4a6a0824",
+      "size_bytes": 58188
+    },
+    {
+      "path": "read-only-inspection.py",
+      "sha256": "a2168fb1a9748020feae3df76ae92cd961172793b0a7e06e04fff8ed3f90bc4e",
+      "size_bytes": 3607
+    },
+    {
+      "path": "summary.json",
+      "sha256": "65bfd9c7824b8c49ee7692339ae30942e37e5651d45b6cef6665aa15f31d44df",
+      "size_bytes": 1164
+    }
+  ],
+  "raw_payload_transferred": false,
+  "stage17_complete": false
+}

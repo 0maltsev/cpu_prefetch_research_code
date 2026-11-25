@@ -1,0 +1,37 @@
+{
+  "admission_absent": true,
+  "automatic_retry": false,
+  "family_id": "304e93292a56c275ec8bb3850337fc37d904a99fb742dca72702e44f09f1cf31",
+  "ledger_tip": {
+    "document": {
+      "artifact_id": null,
+      "kind": "FAMILY",
+      "payload": {
+        "device": 2307,
+        "family_id": "304e93292a56c275ec8bb3850337fc37d904a99fb742dca72702e44f09f1cf31",
+        "inode": 211814637,
+        "storage_extension": {
+          "file_name": "s180-extension-304e93292a56c275ec8bb3850337fc37d904a99fb742dca72702e44f09f1cf31.json",
+          "sha256": "7b55e64be1f3c646b6e52af99e37c42c6d2146c90c554f8a1dff288fcacf8242",
+          "size_bytes": 938
+        },
+        "working_relative_path": "working/304e93292a56c275ec8bb3850337fc37d904a99fb742dca72702e44f09f1cf31"
+      },
+      "previous_sha256": "5e5db28f63d26d287e165a51aaddaca5b95b1a67eccad2032902bc76afeab1f4",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 79871,
+      "timestamp_unix_ns": 1795640754974472240
+    },
+    "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079871.json",
+    "sha256": "b21d16df0733b33a221ca3cc1a2d5f0c46843f1b9e327f9c9872141138f2da20",
+    "size_bytes": 767
+  },
+  "observed_at_utc": "2026-11-25T21:48:20.214959+00:00",
+  "working_directory": {
+    "device": 2307,
+    "empty": true,
+    "inode": 211814637,
+    "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/working/304e93292a56c275ec8bb3850337fc37d904a99fb742dca72702e44f09f1cf31"
+  }
+}

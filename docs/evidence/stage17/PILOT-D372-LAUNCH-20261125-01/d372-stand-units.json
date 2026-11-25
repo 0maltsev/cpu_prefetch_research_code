@@ -1,0 +1,141 @@
+{
+  "status": "D372_FIXED_UNITS_INSTALLED_NOT_STARTED",
+  "source_revision": "446abdd878e4a6589db7403a78ee51bfa05b8403",
+  "profile_sha256": "5fefe049454acecb72f68dd45ea85a783a9773e623b5ac1b32a01b48660eb9f4",
+  "units": [
+    {
+      "path": "/run/systemd/system/cpu-prefetch-s180-operator-4.service",
+      "size_bytes": 959,
+      "sha256": "00d95f1133653b15f74c8c70fe91812da327f3f5ce915dd36f597f8963b32296",
+      "text": "[Unit]\nDescription=Approved once-only descriptive S180 pilot\nOnSuccess=cpu-prefetch-s180-exit-4.service\n[Service]\nType=exec\nUser=root\nGroup=root\nSlice=-.slice\nKillMode=control-group\nSendSIGKILL=yes\nRestart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\nLimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStartSec=120\nTimeoutStopSec=120\nRuntimeDirectory=cpu-prefetch-s180-operator-4\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\nRuntimeMaxSec=86100\nExecStartPre=/usr/bin/python3.14 -B /opt/cpu-prefetch-s180-service-4/stage17_s180_service_v1.py prepare-runtime --profile-sha256 5fefe049454acecb72f68dd45ea85a783a9773e623b5ac1b32a01b48660eb9f4\nExecStart=/usr/bin/python3.14 -B /opt/cpu-prefetch-s180-service-4/stage17_s180_service_v1.py run --profile-sha256 5fefe049454acecb72f68dd45ea85a783a9773e623b5ac1b32a01b48660eb9f4\nExecStopPost=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-4/stop_post.py\n"
+    },
+    {
+      "path": "/run/systemd/system/cpu-prefetch-s180-exit-4.service",
+      "size_bytes": 543,
+      "sha256": "5d9131a13c976162eb152075137d7e47b68757da664fa1882b704b6c3f4dd29a",
+      "text": "[Unit]\nDescription=Independent S180 operational exit verification\n[Service]\nType=exec\nUser=root\nGroup=root\nSlice=-.slice\nKillMode=control-group\nSendSIGKILL=yes\nRestart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\nLimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStartSec=120\nTimeoutStopSec=120\nRuntimeMaxSec=1800\nExecStart=/usr/bin/python3.14 -B /opt/cpu-prefetch-s180-service-4/stage17_s180_service_v1.py exit --profile-sha256 5fefe049454acecb72f68dd45ea85a783a9773e623b5ac1b32a01b48660eb9f4\n"
+    }
+  ],
+  "observed": {
+    "cpu-prefetch-s180-operator-4.service": {
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "DropInPaths": "",
+      "NeedDaemonReload": "no",
+      "InvocationID": "",
+      "Restart": "no",
+      "TimeoutStartUSec": "2min",
+      "TimeoutStopUSec": "2min",
+      "RuntimeMaxUSec": "23h 55min",
+      "MainPID": "0",
+      "ControlPID": "0",
+      "NRestarts": "0",
+      "KillMode": "control-group"
+    },
+    "cpu-prefetch-s180-exit-4.service": {
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "DropInPaths": "",
+      "NeedDaemonReload": "no",
+      "InvocationID": "",
+      "Restart": "no",
+      "TimeoutStartUSec": "2min",
+      "TimeoutStopUSec": "2min",
+      "RuntimeMaxUSec": "30min",
+      "MainPID": "0",
+      "ControlPID": "0",
+      "NRestarts": "0",
+      "KillMode": "control-group"
+    }
+  },
+  "old_failed_eligibility": {
+    "status": "ELIGIBLE_D372_RESTART",
+    "approval_sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367",
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "previous_window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "start_monotonic_ns": 1962749428595552,
+      "end_monotonic_ns": 2049149428595552
+    },
+    "failed_metadata_charge_ns": 0,
+    "remaining_metadata_ns": 600000000000,
+    "remaining_declared_caps_ns": 71281000000000,
+    "old_failure_preserved": true,
+    "old_live_owners_reconstructed": false,
+    "operational_window_started": false,
+    "historical_source_verification_passes": 1,
+    "fresh_source_verification_required": true,
+    "stop_post_status_cleared_by_reload": true,
+    "execution_authority": false,
+    "phase18_authority": false,
+    "original_files": [
+      {
+        "path": "controller-intent.json",
+        "size_bytes": 1581,
+        "sha256": "752b3af5d70b1e5a13559010cda616fb417df6aece027873a381ec1175a0fe7f"
+      },
+      {
+        "path": "controller-failure.json",
+        "size_bytes": 339,
+        "sha256": "6dd6f26382b363e9ccc3494d6bebcab82ea5f42529e26ac0cfea020b040ba0f2"
+      },
+      {
+        "path": "source-author/completion.json",
+        "size_bytes": 759,
+        "sha256": "caab2835fdc46a7435f4320473791eb251f5005b859311b720ed6510d8ffb828"
+      },
+      {
+        "path": "source-author/failure.json",
+        "size_bytes": 277,
+        "sha256": "1f82fddd189a7eb1b8b8e1dc1e8ddd0439d8fcd2a904611d3837cf6a743e73c6"
+      },
+      {
+        "path": "namespace/source-binding.json",
+        "size_bytes": 14126,
+        "sha256": "e93593de956b26cde29a0ede224639e8bd6dcf4d9aef84fa54a3e9ab8199e387"
+      },
+      {
+        "path": "namespace/failure.json",
+        "size_bytes": 251,
+        "sha256": "b716500858da4514ad87dc140b2f4e15fbbd16e2ae19541a6cccf9319ebccc54"
+      },
+      {
+        "path": "isolation/s180-restoration.json",
+        "size_bytes": 960,
+        "sha256": "1c6d251bb16c012780c6150015cd161b336c71c8da224a08e6f1cd7c2322eefc"
+      },
+      {
+        "path": "isolation/restoration.json",
+        "size_bytes": 842,
+        "sha256": "a8e0f87f62ce0c935891ad4059f704a0171d3189ea43925ccbcc5a70f7cd2a45"
+      },
+      {
+        "path": "clock-qualification/completion.json",
+        "size_bytes": 1377,
+        "sha256": "277b400f8be5bd049dc25c298009a78847b309a24531f44afe70b1e50ebf87c1"
+      },
+      {
+        "path": "q15-qualification/terminal.json",
+        "size_bytes": 2739,
+        "sha256": "ac3b1fc3ca05027beb7baf89d417afdb02ba1e024c11ba3703d309418ca2a865"
+      },
+      {
+        "path": "q15-qualification/q15-w-output-v3.json",
+        "size_bytes": 1068,
+        "sha256": "da0c53a2e1573a03bea5727cc72ecd1e12c48e70bb88c3d6bbc125188910a6e4"
+      },
+      {
+        "path": "compaction/guard/restoration.json",
+        "size_bytes": 252,
+        "sha256": "51edf4c39240d3cdf3991bc3ff0097e4b119c12eaa5707c477d8d0af2237043a"
+      }
+    ],
+    "original_bank_metadata_verified": true,
+    "source_payload_bytes_read": 0,
+    "source_provenance_verified": false
+  },
+  "operator_runtime_seconds": 86100,
+  "operational_window_started": false
+}

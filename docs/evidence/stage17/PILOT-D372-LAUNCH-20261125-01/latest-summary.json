@@ -1,0 +1,31 @@
+{
+  "observed_at_utc": "2026-11-25T04:50:38.325197+00:00",
+  "status": "RUNNING_NAMESPACE_HISTORY_PREPARATION",
+  "unit": {
+    "ActiveState": "active",
+    "ControlPID": "0",
+    "ExecMainStatus": "0",
+    "InvocationID": "c886cbaa7e32478f85179ca41c2a5d74",
+    "MainPID": "425238",
+    "NRestarts": "0",
+    "Result": "success",
+    "SubState": "running"
+  },
+  "scientific_captures": 0,
+  "planned_captures": 180,
+  "window_binding": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "end_monotonic_ns": 2105053500189290,
+    "start_monotonic_ns": 2018653500189290
+  },
+  "deadline_estimated_utc_from_current_clock": "2026-11-26T04:48:39.203351+00:00",
+  "estimated_completion_moscow_range": [
+    "2026-11-25T19:45:00+03:00",
+    "2026-11-25T21:45:00+03:00"
+  ],
+  "qualified_source_revision": "446abdd878e4a6589db7403a78ee51bfa05b8403",
+  "profile_sha256": "5fefe049454acecb72f68dd45ea85a783a9773e623b5ac1b32a01b48660eb9f4",
+  "automatic_retry": false,
+  "stage17_complete": false,
+  "phase18_authority": false
+}

@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "1311c900b3b052daa6a307d22d6ffa370e437bcb56be93d1683d7e803a38f615",
+      "size_bytes": 2439
+    },
+    {
+      "path": "failed-poll.json",
+      "sha256": "daf3d2141e26640c4576551f9d29844233c481482b68d2541e9005caa0848921",
+      "size_bytes": 18647
+    },
+    {
+      "path": "failure-inventory.json",
+      "sha256": "50c8c59dd521a194958463d4e0f10f337f7eb6f98d62548795f807cdf7dd2451",
+      "size_bytes": 3993
+    },
+    {
+      "path": "failure-restoration.json",
+      "sha256": "270d808b9d24163ffe2339151cdf73a51288cf3070f08639199169a8ea38229d",
+      "size_bytes": 13565
+    },
+    {
+      "path": "read-only-inspection.py",
+      "sha256": "4281f7f1154aefa71d586cabb5b2deab47b693954fef3bda08710db8b3ce9c73",
+      "size_bytes": 3053
+    },
+    {
+      "path": "summary.json",
+      "sha256": "cd45ada3a5a1052ac950d620528f314ef9d950550c62ca79b56bfc0186a438f0",
+      "size_bytes": 1061
+    }
+  ],
+  "raw_payload_transferred": false
+}

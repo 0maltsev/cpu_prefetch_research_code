@@ -1,0 +1,395 @@
+{
+  "absent": {
+    "/run/systemd/system/cpu-prefetch-recovery-s180-5.service": true,
+    "/sys/fs/cgroup/cpu-prefetch-recovery-s180-5.service": true,
+    "/sys/fs/cgroup/cpu-prefetch-s180-operator-5.service": true
+  },
+  "admission_complete": false,
+  "automatic_retry": false,
+  "current_controls": {
+    "compaction_value": 1,
+    "hardware": [
+      {
+        "cpu": 0,
+        "device": [
+          7,
+          171,
+          51712
+        ],
+        "observed_value": 0
+      },
+      {
+        "cpu": 1,
+        "device": [
+          7,
+          173,
+          51713
+        ],
+        "observed_value": 0
+      },
+      {
+        "cpu": 8,
+        "device": [
+          7,
+          187,
+          51720
+        ],
+        "observed_value": 0
+      }
+    ],
+    "lease_identity": [
+      28,
+      54699
+    ],
+    "maintenance": {
+      "apt-daily-upgrade.service": {
+        "UnitFileState": "static"
+      },
+      "apt-daily-upgrade.timer": {
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      },
+      "apt-daily.service": {
+        "UnitFileState": "static"
+      },
+      "apt-daily.timer": {
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      }
+    },
+    "root": {
+      "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+      "cgroup.subtree_control": "cpu memory pids",
+      "cpuset.cpus.effective": "0-31",
+      "cpuset.cpus.isolated": "",
+      "cpuset.mems.effective": "0-1"
+    }
+  },
+  "frozen_common_has_missing_schemas": {
+    "stage17-phase-action-result-v4.schema.json": true,
+    "stage17-q15-r-address-residency-raw-v1.schema.json": true,
+    "stage17-q15-r-atomic-layout-raw-v1.schema.json": true,
+    "stage17-q15-r-cpu-migration-raw-v1.schema.json": true,
+    "stage17-q15-r-output-v3.schema.json": true,
+    "stage17-q15-r-software-prefetch-raw-v2.schema.json": true,
+    "stage17-q15-w-output-v3.schema.json": true
+  },
+  "missing_q15_schemas": [
+    "stage17-phase-action-result-v4.schema.json",
+    "stage17-q15-r-address-residency-raw-v1.schema.json",
+    "stage17-q15-r-atomic-layout-raw-v1.schema.json",
+    "stage17-q15-r-cpu-migration-raw-v1.schema.json",
+    "stage17-q15-r-output-v3.schema.json",
+    "stage17-q15-r-software-prefetch-raw-v2.schema.json",
+    "stage17-q15-w-output-v3.schema.json"
+  ],
+  "observed_at_utc": "2026-11-25T16:25:54.551087+00:00",
+  "original_controls_match": true,
+  "profile_authenticated": true,
+  "profile_sha256": "5df0a5afac9b8ec2d68e08517a6c7395c45e2749009588706c1799d350904d60",
+  "q15_directory_exists": false,
+  "reports": {
+    "clock-qualification/completion.json": {
+      "document": {
+        "clock_pairs_qualified": true,
+        "completed_monotonic_ns": 2059464179526339,
+        "deadline_monotonic_ns": 2060976556513403,
+        "execution_authority": false,
+        "full_qualification": false,
+        "pair_results": [
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/clock-qualification/near/result.json",
+            "sha256": "115330d744bcdd7239b99e465846467010887d5b56868807058eb4336430f7b6",
+            "size_bytes": 6201
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/clock-qualification/near/clock-raw.json",
+            "sha256": "a02cecc776c43aef4969ef40cc1f6b6aac170e5117947fd0afa5341d6916632c",
+            "size_bytes": 485
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/clock-qualification/far/result.json",
+            "sha256": "67a8b35bfa73656cf2800437c364842896418ae19a661fc8126799d1a975773c",
+            "size_bytes": 6195
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/clock-qualification/far/clock-raw.json",
+            "sha256": "b2b7a9febe4a9a46dece2ae63def2e8e9f8dfaa7a95a1e4c524775458560daa3",
+            "size_bytes": 484
+          }
+        ],
+        "plan_sha256": "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+        "schema_version": "cpu-prefetch-stage17-s180-clock-qualification/1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2132681341298989,
+          "start_monotonic_ns": 2046281341298989
+        }
+      },
+      "sha256": "c16e0309f0b67aed44497acbe0dd279873315e7b70114e99c3e1641eb20f7e33",
+      "size_bytes": 1377
+    },
+    "compaction/guard/restoration.json": {
+      "document": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "intent_sha256": "b6ebf93acb7db032f40ede8784800ee56a8813dd24c425be61113c2596d81c1a",
+        "observed_value": 1,
+        "requested_value": 1,
+        "schema_version": "cpu-prefetch-locked-compaction-restoration/1",
+        "verified": true
+      },
+      "sha256": "ef25bb51cc8e831c5d38f296e6e5e333f44685482f1db673afdc65256f6cd955",
+      "size_bytes": 252
+    },
+    "compaction/normal-platform.json": {
+      "document": {
+        "execution_authority": false,
+        "owner_sha256": "6bde719d1c23dff8e97a922047bcc1ceef9a303e9acf35b0ff281d85bee6738e",
+        "platform": {
+          "cpu_isolation_restoration_verified": true,
+          "errors": [],
+          "hardware_restoration_verified": true,
+          "maintenance_restoration_verified": true
+        }
+      },
+      "sha256": "d07e40c60c1df865b149146d7b15c828ca748088073c95dd19a2696acb9c5d7a",
+      "size_bytes": 255
+    },
+    "controller-failure.json": {
+      "document": {
+        "automatic_retry": false,
+        "error_type": "FileNotFoundError",
+        "execution_authority": false,
+        "failure": "[Errno 2] No such file or directory: '/opt/cpu-prefetch-s180-service-5/config/schemas/stage17-q15-w-output-v3.schema.json'",
+        "phase18_authority": false,
+        "stage17_complete": false,
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2132681341298989,
+          "start_monotonic_ns": 2046281341298989
+        }
+      },
+      "sha256": "cad52fdc802771a1a9bf2fdf385e2918cc43a3d1207163d8abbaed2509fe27aa",
+      "size_bytes": 414
+    },
+    "isolation/restoration.json": {
+      "document": {
+        "errors": [],
+        "maintenance": {
+          "apt-daily-upgrade.service": {
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "UnitFileState": "static"
+          },
+          "apt-daily-upgrade.timer": {
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "UnitFileState": "enabled"
+          },
+          "apt-daily.service": {
+            "ActiveState": "activating",
+            "SubState": "start-pre",
+            "UnitFileState": "static"
+          },
+          "apt-daily.timer": {
+            "ActiveState": "active",
+            "SubState": "running",
+            "UnitFileState": "enabled"
+          }
+        },
+        "maintenance_restoration_verified": true,
+        "partition_absent": true,
+        "partition_cleanup": {
+          "controller_already_absent": false,
+          "removed": true
+        },
+        "root": {
+          "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+          "cgroup.subtree_control": "cpu memory pids",
+          "cpuset.cpus.effective": "0-31",
+          "cpuset.cpus.isolated": "",
+          "cpuset.mems.effective": "0-1"
+        },
+        "root_restoration_verified": true,
+        "utc": "2026-11-25T16:09:03.827232+00:00",
+        "verified": true
+      },
+      "sha256": "236f020bf135f98d9a789cbd3492909be46b5f4f65a7d81605af331dd7d8c489",
+      "size_bytes": 849
+    },
+    "isolation/s180-restoration.json": {
+      "document": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "cleanup_deadline_monotonic_ns": 2132681341298989,
+        "collection_authority_extended": false,
+        "compaction_restoration_verified": true,
+        "cpu_isolation_restoration_verified": true,
+        "errors": [],
+        "execution_authority": false,
+        "hardware_readbacks": [
+          {
+            "before_value": 0,
+            "cpu": 8,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          },
+          {
+            "before_value": 0,
+            "cpu": 1,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          },
+          {
+            "before_value": 0,
+            "cpu": 0,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          }
+        ],
+        "maintenance_restoration_verified": true,
+        "operational_deadline_overrun": false,
+        "phase18_authority": false,
+        "plan_sha256": "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+        "scientific_validity": "NOT_ASSESSED",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2132681341298989,
+          "start_monotonic_ns": 2046281341298989
+        }
+      },
+      "sha256": "65b701209ba64727d535a92b1f63b5a829dd67e4396fc10ace28536f63a4a758",
+      "size_bytes": 960
+    },
+    "pre-hardware-state.json": {
+      "document": {
+        "execution_authority": false,
+        "hardware_prestate": [
+          {
+            "cpu": 0,
+            "value": 0
+          },
+          {
+            "cpu": 1,
+            "value": 0
+          },
+          {
+            "cpu": 8,
+            "value": 0
+          }
+        ],
+        "observation": {
+          "compaction_value": 1,
+          "hardware": [
+            {
+              "cpu": 0,
+              "device": [
+                7,
+                171,
+                51712
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 1,
+              "device": [
+                7,
+                173,
+                51713
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 8,
+              "device": [
+                7,
+                187,
+                51720
+              ],
+              "observed_value": 0
+            }
+          ],
+          "lease_identity": [
+            28,
+            54699
+          ],
+          "maintenance": {
+            "apt-daily-upgrade.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily-upgrade.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            },
+            "apt-daily.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            }
+          },
+          "root": {
+            "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+            "cgroup.subtree_control": "cpu memory pids",
+            "cpuset.cpus.effective": "0-31",
+            "cpuset.cpus.isolated": "",
+            "cpuset.mems.effective": "0-1"
+          }
+        },
+        "owner_pid": 429601,
+        "owner_start_ticks": 204591920,
+        "phase18_authority": false,
+        "schema_version": "cpu-prefetch-stage17-s180-pre-hardware-state/1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2132681341298989,
+          "start_monotonic_ns": 2046281341298989
+        }
+      },
+      "sha256": "a213217f49d4977fb544f1e28a7be775c75bbf8eb2ae2f53540ea24b3a9e619b",
+      "size_bytes": 1103
+    },
+    "source-author/completion.json": {
+      "document": {
+        "completed_monotonic_ns": 2059097411811132,
+        "execution_authority": false,
+        "full_ext008_admission": false,
+        "independent_generation_verification_passes": 1,
+        "namespace_source_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/namespace/source-binding.json",
+          "sha256": "b5b677150e6fe13b2ea19c58ebfb9965b8d32ccc1d6464947b8e6a8210c1cd65",
+          "size_bytes": 14126
+        },
+        "original_generation_passes": 1,
+        "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+        "original_generation_repeated": false,
+        "plan_sha256": "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+        "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+        "source_verification_deadline_ns": 2060681466373419
+      },
+      "sha256": "21c8e44de0d90d328fee32b6741cbfc52bdc0c8443f830b5e6c36e07ead627ce",
+      "size_bytes": 759
+    },
+    "source-author/failure.json": {
+      "document": {
+        "automatic_retry": false,
+        "execution_authority": false,
+        "failure": "[Errno 2] No such file or directory: '/opt/cpu-prefetch-s180-service-5/config/schemas/stage17-q15-w-output-v3.schema.json'",
+        "original_generation_repeated": false,
+        "partial_outputs_retained": true,
+        "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+        "source_reuse_consumed": true
+      },
+      "sha256": "dcfc0b4c9d8ca3c1d45bcc01ff3acd17a11d3e6b25b486ce738dabfcb64fe656",
+      "size_bytes": 347
+    }
+  },
+  "restoration_verified": true,
+  "stage17_complete": false
+}

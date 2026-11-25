@@ -1,0 +1,174 @@
+{
+  "files": [
+    {
+      "path": "clock-qualification/attempt.json",
+      "size_bytes": 355
+    },
+    {
+      "path": "clock-qualification/completion.json",
+      "size_bytes": 1377
+    },
+    {
+      "path": "clock-qualification/far/clock-raw.json",
+      "size_bytes": 484
+    },
+    {
+      "path": "clock-qualification/far/intent.json",
+      "size_bytes": 2984
+    },
+    {
+      "path": "clock-qualification/far/result.json",
+      "size_bytes": 6195
+    },
+    {
+      "path": "clock-qualification/near/clock-raw.json",
+      "size_bytes": 485
+    },
+    {
+      "path": "clock-qualification/near/intent.json",
+      "size_bytes": 2985
+    },
+    {
+      "path": "clock-qualification/near/result.json",
+      "size_bytes": 6201
+    },
+    {
+      "path": "compaction/guard/intent.json",
+      "size_bytes": 303
+    },
+    {
+      "path": "compaction/guard/prepared.json",
+      "size_bytes": 105
+    },
+    {
+      "path": "compaction/guard/restoration.json",
+      "size_bytes": 252
+    },
+    {
+      "path": "compaction/normal-platform.json",
+      "size_bytes": 255
+    },
+    {
+      "path": "compaction/owner.json",
+      "size_bytes": 3288718
+    },
+    {
+      "path": "compaction/worker-far.json",
+      "size_bytes": 257
+    },
+    {
+      "path": "compaction/worker-near.json",
+      "size_bytes": 258
+    },
+    {
+      "path": "controller-failure.json",
+      "size_bytes": 414
+    },
+    {
+      "path": "controller-intent.json",
+      "size_bytes": 2054
+    },
+    {
+      "path": "hardware-preparation-intent.json",
+      "size_bytes": 421
+    },
+    {
+      "path": "isolation/after-reload.json",
+      "size_bytes": 1516
+    },
+    {
+      "path": "isolation/before-reload.json",
+      "size_bytes": 1516
+    },
+    {
+      "path": "isolation/isolation-ready.json",
+      "size_bytes": 1699
+    },
+    {
+      "path": "isolation/preparation-intent.json",
+      "size_bytes": 1948
+    },
+    {
+      "path": "isolation/prospective-prestate.json",
+      "size_bytes": 2371
+    },
+    {
+      "path": "isolation/restoration.json",
+      "size_bytes": 849
+    },
+    {
+      "path": "isolation/s180-restoration.json",
+      "size_bytes": 960
+    },
+    {
+      "path": "namespace/failure.json",
+      "size_bytes": 321
+    },
+    {
+      "path": "namespace/intent.json",
+      "size_bytes": 4098
+    },
+    {
+      "path": "namespace/ready.json",
+      "size_bytes": 743
+    },
+    {
+      "path": "namespace/reuse-intent.json",
+      "size_bytes": 1211
+    },
+    {
+      "path": "namespace/source-binding.json",
+      "size_bytes": 14126
+    },
+    {
+      "path": "namespace/stand-history.json",
+      "size_bytes": 21780507
+    },
+    {
+      "path": "pre-hardware-state.json",
+      "size_bytes": 1103
+    },
+    {
+      "path": "source-author/completion.json",
+      "size_bytes": 759
+    },
+    {
+      "path": "source-author/failure.json",
+      "size_bytes": 347
+    },
+    {
+      "path": "source-author/intent.json",
+      "size_bytes": 2308
+    },
+    {
+      "path": "source-author/plan-preparation.json",
+      "size_bytes": 1179
+    },
+    {
+      "path": "source-author/plan.json",
+      "size_bytes": 3285609
+    }
+  ],
+  "observed_at_utc": "2026-11-25T16:24:29.294286+00:00",
+  "units": {
+    "cpu-prefetch-recovery-s180-5.service": {
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "LoadState": "not-found",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-operator-5.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecStopPost": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-5/stop_post.py ; ignore_errors=no ; start_time=[Wed 2026-11-25 19:09:09 MSK] ; stop_time=[Wed 2026-11-25 19:09:10 MSK] ; pid=433130 ; code=exited ; status=0 }",
+      "LoadState": "loaded",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    }
+  }
+}

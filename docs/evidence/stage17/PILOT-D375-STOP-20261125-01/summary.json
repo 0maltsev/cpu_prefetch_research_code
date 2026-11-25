@@ -1,0 +1,28 @@
+{
+  "automatic_retry": false,
+  "clocks_completed_estimated_utc": "2026-11-25T16:08:49.882687+00:00",
+  "measurement_captures": 0,
+  "missing_q15_schemas": [
+    "stage17-phase-action-result-v4.schema.json",
+    "stage17-q15-r-address-residency-raw-v1.schema.json",
+    "stage17-q15-r-atomic-layout-raw-v1.schema.json",
+    "stage17-q15-r-cpu-migration-raw-v1.schema.json",
+    "stage17-q15-r-output-v3.schema.json",
+    "stage17-q15-r-software-prefetch-raw-v2.schema.json",
+    "stage17-q15-w-output-v3.schema.json"
+  ],
+  "near_far_clocks_passed": true,
+  "observed_at_utc": "2026-11-25T16:25:54.551087+00:00",
+  "phase18_authority": false,
+  "planned_captures": 180,
+  "q15_started": false,
+  "raw_payload_transferred": false,
+  "restarts": 0,
+  "restoration_verified": true,
+  "source_completed_estimated_utc": "2026-11-25T16:02:43.114972+00:00",
+  "source_verification_passed": true,
+  "source_verification_seconds": 12622.335080732,
+  "stage17_complete": false,
+  "status": "STOPPED_PACKAGING_FAILURE_RESTORATION_VERIFIED",
+  "stop_post_exit_status": 0
+}

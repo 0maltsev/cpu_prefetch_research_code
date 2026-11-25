@@ -58,3 +58,13 @@ any measurement. Recheck literal-path package authentication, full preflight,
 restored old ownership and loaded fixed systemd controls before the one launch.
 Stage17 remains incomplete until successful validation and signed scoped exit;
 Stage18 execution is deferred.
+
+Literal stand installation exposed the accepted core retain() ownership policy:
+its two restoration reports are UID/GID1000 with mode0400. The first check
+stopped before any service invocation/window because the new guard incorrectly
+required root ownership for them. Read only these two exact hash-pinned reports
+under their observed UID/GID/mode policy, with single-link and stable file-stamp
+checks. Keep every other record root-protected. Do not chown or rewrite old
+reports. All22 focused guard/service cases pass, including wrong-mode and
+hardlink rejection. The unstarted candidate is preserved before replacement;
+no additional invocation permission is consumed.

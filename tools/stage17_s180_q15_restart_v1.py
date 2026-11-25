@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import time
 
 import stage17_s180_compaction_v1 as compaction
@@ -35,6 +36,8 @@ FAILED_METADATA_NS=0
 REMAINING_CAPS_NS=71281*10**9
 DAY_NS=86400*10**9
 _WINDOW_CREATED=False
+REPORT_UID=1000
+RETAINED_REPORTS=frozenset(('isolation/s180-restoration.json','isolation/restoration.json'))
 
 
 class RestartError(archive.ArchiveError):pass
@@ -48,6 +51,23 @@ def _frozen(relative,digest):
     raw=compaction._root_file(Path(__file__).resolve().parents[1]/relative,65536)
     require(hashlib.sha256(raw).hexdigest()==digest,'accepted/historical metadata changed: '+relative)
     return json.loads(raw)
+
+
+def _original_file(name,maximum):
+    path=ROOT/name
+    if name not in RETAINED_REPORTS:return compaction._root_file(path,maximum)
+    # The accepted isolation core's retain() deliberately chowns only its
+    # published reports to1000:1000 and makes them0400. Never rewrite them.
+    def stamp(row):
+        return (*archive.file_stamp(row),row.st_uid,row.st_gid,row.st_mode)
+    with archive.open_regular(path) as stream:
+        before=os.fstat(stream.fileno())
+        require(before.st_uid==before.st_gid==REPORT_UID and before.st_nlink==1
+            and stat.S_IMODE(before.st_mode)==0o400,'original retained-report protection differs')
+        raw=stream.read(maximum+1)
+        require(len(raw)<=maximum and stamp(before)==stamp(os.fstat(stream.fileno()))
+            ==stamp(path.stat(follow_symlinks=False)),'retained report changed or exceeds bound')
+    return raw
 
 
 def approval():
@@ -113,7 +133,7 @@ def verify_previous(*,hardware_prestate,deadline_ns):
     require(set(bindings)==set(FILES),'exact original failed-file inventory required')
     documents={}
     for name,row in bindings.items():
-        raw=compaction._root_file(ROOT/name,65536)
+        raw=_original_file(name,65536)
         require(len(raw)==row['size_bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256'],
             'original failed evidence changed: '+name)
         documents[name]=archive.parse_json(raw)

@@ -3,6 +3,7 @@ import contextlib
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -95,6 +96,7 @@ class RestartTests(unittest.TestCase):
         old=root/'old';old.mkdir();bindings=[]
         for name,document in self.documents.items():
             p=old/name;p.parent.mkdir(parents=True,exist_ok=True);raw=restart.archive.canonical(document);p.write_bytes(raw)
+            if name in restart.RETAINED_REPORTS:p.chmod(0o400)
             bindings.append(dict(path=str(p),size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
         raw=restart.archive.canonical(self.prestate);(old/'pre-hardware-state.json').write_bytes(raw)
         prestate=dict(document=self.prestate,size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
@@ -112,10 +114,24 @@ class RestartTests(unittest.TestCase):
             dict(self.historical,original_documents=bindings) if path==restart.HISTORY else
             dict(documents={'pre-hardware-state.json':prestate}) if path==restart.DETAILS else original(path,digest)))
         self.stack.enter_context(mock.patch.object(restart,'ROOT',old))
+        # The single-ID root namespace maps the fixture's actual owner to0;
+        # production retains the observed core policy UID1000, mode0400.
+        self.stack.enter_context(mock.patch.object(restart,'REPORT_UID',os.getuid()))
         self.stack.enter_context(mock.patch.object(restart.compaction,'_systemctl',side_effect=lambda *args,**kwargs:'\n'.join(k+'='+v for k,v in self.unit.items())))
         self.stack.enter_context(mock.patch.object(restart.compaction,'_pre_hardware_observation',return_value=self.expected))
         self.stack.enter_context(mock.patch.object(restart.compaction,'_ticks',side_effect=FileNotFoundError))
         return old,source
+
+    def test_retained_core_reports_keep_exact_mode_and_single_link(self):
+        self.assertEqual(restart.REPORT_UID,1000)
+        old,_=self.prepare_disjoint_files();path=old/'isolation/restoration.json'
+        self.assertTrue(restart._original_file('isolation/restoration.json',65536))
+        path.chmod(0o600)
+        with self.assertRaisesRegex(restart.RestartError,'protection differs'):
+            restart._original_file('isolation/restoration.json',65536)
+        path.chmod(0o400);os.link(path,old/'alias')
+        with self.assertRaisesRegex(restart.RestartError,'protection differs'):
+            restart._original_file('isolation/restoration.json',65536)
 
     def test_real_metadata_replay_preserves_all_originals_and_does_not_begin_source_ownership(self):
         old,_=self.prepare_disjoint_files();before={p:p.read_bytes() for p in old.rglob('*') if p.is_file()}

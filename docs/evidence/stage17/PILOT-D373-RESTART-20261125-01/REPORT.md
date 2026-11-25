@@ -40,3 +40,11 @@ stand qualification or empirical performance results.
 The clean qualified package and literal stand preflight/loaded-unit checks
 follow this source checkpoint. No new verification/qualification/capture has
 started at this point. Stage17 remains incomplete; Stage18 execution is deferred.
+
+The first actual fixed-path inspection rejected UID1000/mode0400 restoration
+reports produced by the accepted frozen retain() implementation. No service4
+invocation, runtime directory or evidence root was created. The two exact pinned
+report readers now honor that policy while requiring single links and stable
+stamps; all other records stay root-protected. All22 final guard/service cases
+pass including mode/hardlink mutants. [Original metadata](d373-original-file-protection.json),
+[original rejection](d372-stand-install.stderr), [focused verification](d373-report-uid-tests.log).

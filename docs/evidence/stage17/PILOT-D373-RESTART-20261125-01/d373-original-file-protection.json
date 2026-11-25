@@ -1,0 +1,106 @@
+[
+  {
+    "path": "controller-intent.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 1581
+  },
+  {
+    "path": "controller-failure.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 339
+  },
+  {
+    "path": "source-author/completion.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 759
+  },
+  {
+    "path": "source-author/failure.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 277
+  },
+  {
+    "path": "namespace/source-binding.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 14126
+  },
+  {
+    "path": "namespace/failure.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 251
+  },
+  {
+    "path": "isolation/s180-restoration.json",
+    "uid": 1000,
+    "gid": 1000,
+    "nlink": 1,
+    "mode": "0o400",
+    "size_bytes": 960
+  },
+  {
+    "path": "isolation/restoration.json",
+    "uid": 1000,
+    "gid": 1000,
+    "nlink": 1,
+    "mode": "0o400",
+    "size_bytes": 842
+  },
+  {
+    "path": "clock-qualification/completion.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 1377
+  },
+  {
+    "path": "q15-qualification/terminal.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 2739
+  },
+  {
+    "path": "q15-qualification/q15-w-output-v3.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 1068
+  },
+  {
+    "path": "compaction/guard/restoration.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 252
+  },
+  {
+    "path": "pre-hardware-state.json",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "mode": "0o600",
+    "size_bytes": 1103
+  }
+]

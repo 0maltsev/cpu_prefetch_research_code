@@ -136,7 +136,9 @@ def verify_previous(*,hardware_prestate,deadline_ns):
         raw=_original_file(name,65536)
         require(len(raw)==row['size_bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256'],
             'original failed evidence changed: '+name)
-        documents[name]=archive.parse_json(raw)
+        # The same frozen retain() writer adds one newline. Keep/authenticate
+        # those original bytes; all other records remain exact JCS objects.
+        documents[name]=json.loads(raw) if name in RETAINED_REPORTS else archive.parse_json(raw)
     prestate=details['documents']['pre-hardware-state.json'];raw=compaction._root_file(ROOT/'pre-hardware-state.json',65536)
     require(len(raw)==prestate['size_bytes'] and hashlib.sha256(raw).hexdigest()==prestate['sha256'],
         'original pre-hardware witness changed')

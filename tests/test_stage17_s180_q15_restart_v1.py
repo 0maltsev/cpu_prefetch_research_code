@@ -95,7 +95,9 @@ class RestartTests(unittest.TestCase):
         root=Path(self.stack.enter_context(tempfile.TemporaryDirectory(prefix='s180-q15-restart-',dir=REPO/'build')))
         old=root/'old';old.mkdir();bindings=[]
         for name,document in self.documents.items():
-            p=old/name;p.parent.mkdir(parents=True,exist_ok=True);raw=restart.archive.canonical(document);p.write_bytes(raw)
+            p=old/name;p.parent.mkdir(parents=True,exist_ok=True);raw=restart.archive.canonical(document)
+            if name in restart.RETAINED_REPORTS:raw+=b'\n'
+            p.write_bytes(raw)
             if name in restart.RETAINED_REPORTS:p.chmod(0o400)
             bindings.append(dict(path=str(p),size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
         raw=restart.archive.canonical(self.prestate);(old/'pre-hardware-state.json').write_bytes(raw)

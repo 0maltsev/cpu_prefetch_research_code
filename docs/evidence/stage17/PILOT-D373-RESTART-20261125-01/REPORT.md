@@ -53,3 +53,11 @@ Final review also requires integer-to-integer comparison of original /proc start
 ticks. A dedicated live-original-owner regression exercises the actual integer
 return type and rejects a still-live owner. All23 final guard/service cases pass.
 [Final checks](d373-final-guard-tests.log).
+
+The same two accepted-core reports include their original trailing newline.
+After authenticating full unchanged bytes, decode only those reports using
+JSON; all other records remain exact canonical objects. The complete actual
+historical fact/protection check passes, and all23 focused cases now use the
+real newline/ownership format. [Actual format inventory](d373-history-format-inspection.json),
+[final regressions](d373-final-original-format-tests.log). No invocation or
+window was consumed by these metadata-only package inspections.

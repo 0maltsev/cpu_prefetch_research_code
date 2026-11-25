@@ -68,3 +68,8 @@ checks. Keep every other record root-protected. Do not chown or rewrite old
 reports. All22 focused guard/service cases pass, including wrong-mode and
 hardlink rejection. The unstarted candidate is preserved before replacement;
 no additional invocation permission is consumed.
+
+The accepted retain() writer also appends one newline. Decode only those two
+exact hash-authenticated original report bytes with JSON; retain strict JCS
+for every other record. Test fixtures now reproduce both real ownership and
+newline behavior; the actual complete original-fact inspection passes.

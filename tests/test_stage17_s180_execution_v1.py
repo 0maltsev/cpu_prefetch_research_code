@@ -192,7 +192,7 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(result['report']['status'],'VALIDATED_PILOT_PENDING_INDEPENDENT_OPERATIONAL_EXIT')
         self.assertEqual(result['report']['window_binding'],self.original_window)
         intent=json.loads((self.root/'controller-intent.json').read_bytes())
-        self.assertEqual(intent['q15_repair_restart']['failed_metadata_charge_ns'],0)
+        self.assertEqual(intent['history_repair_restart']['failed_metadata_charge_ns'],0)
         self.assertFalse(result['report']['independent_service_exit_verified'])
         self.assertFalse(result['report']['phase18_authority'])
         self.assertEqual(self.events.count('native'),1);self.assertEqual(self.events.count('source-start'),1)

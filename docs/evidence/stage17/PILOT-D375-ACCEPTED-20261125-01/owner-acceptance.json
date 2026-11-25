@@ -1,0 +1,22 @@
+{
+  "additional_invocations": 1,
+  "amendment": "AMEND-2.0.0-pre.3-S180-HISTORY-REPAIR-RESTART-v1",
+  "approved": true,
+  "automatic_retry": false,
+  "decision": "D375",
+  "execution_authority": false,
+  "fresh_verification_and_qualification_authorized": true,
+  "measurement_captures": 180,
+  "new_window_authorized": true,
+  "operational_cap_seconds": 86400,
+  "owner_answer": "approve",
+  "phase18_authority": false,
+  "proposal": {
+    "path": "docs/decisions/0375-s180-history-repair-restart-window-proposal.md",
+    "sha256": "16f424d8b6f50ca03fdefd2aed9bfd642ed61755ff1a114059b4c6c485dcf4cb",
+    "size_bytes": 5326
+  },
+  "recorded_at_utc": "2026-11-25T12:05:24.220741+00:00",
+  "source_generation_authorized": false,
+  "verification_and_sealing_cap_seconds": 14400
+}

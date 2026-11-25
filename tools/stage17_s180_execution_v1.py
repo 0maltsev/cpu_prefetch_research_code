@@ -41,7 +41,7 @@ import stage17_s180_resource_admission_v1 as resources
 import stage17_s180_resource_plan_v1 as budgets
 import stage17_s180_source_author_v1 as author
 import stage17_s180_retained_bank_v1 as retained
-import stage17_s180_q15_restart_v1 as restart
+import stage17_s180_history_restart_v1 as restart
 import stage17_s180_restart_reservation_v1 as retired
 
 ROOT=environment.EVIDENCE.parent
@@ -330,7 +330,7 @@ def _run(inputs,base):
     ROOT.mkdir(mode=0o700);namespaces._sync_directory(ROOT.parent)
     _save('controller-intent.json',dict(operator_revision=inputs.operator_revision,
         operator_profile_sha256=inputs.operator_profile_sha256,window_binding=window,
-        invocation_started_monotonic_ns=started,q15_repair_restart=previous,
+        invocation_started_monotonic_ns=started,history_repair_restart=previous,
         automatic_retry=False,execution_authority=False,phase18_authority=False))
     try:
         compaction.record_pre_hardware(window_binding=window,hardware_prestate=inputs.sizing['hardware']['prestate'])

@@ -22,9 +22,9 @@ import stage17_s180_resource_plan_v1 as resources
 
 CORE_SHA='49e20041be148142898e46bb6bc72d15cbb4b23859aee12403c5586594358a8a'
 CORE_SIZE=23863
-UNIT='cpu-prefetch-recovery-s180-4.service'
+UNIT='cpu-prefetch-recovery-s180-5.service'
 CG=Path('/sys/fs/cgroup')/UNIT/'reserved'
-EVIDENCE=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d372-1/isolation')
+EVIDENCE=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/isolation')
 CPUS=(0,1,8)
 MSR=0x1a4
 MASK=15

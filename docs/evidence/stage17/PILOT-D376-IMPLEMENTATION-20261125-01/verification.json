@@ -1,0 +1,36 @@
+{
+  "affected_ctest_passed": 12,
+  "affected_ctest_suites": 12,
+  "checks": [
+    "format-check",
+    "protocol-check",
+    "schema-fixture-check",
+    "canonical-check"
+  ],
+  "execution_authority": false,
+  "logs": {
+    "d376-affected-ctest.log": {
+      "sha256": "11846255cc944608d4b4bc988f6c5c237e8cb9d060cc9d1ea40e95861e17f672",
+      "size_bytes": 1839
+    },
+    "d376-configure.log": {
+      "sha256": "3a1cb68dded010d50c6d86540bde1c8a1b1e9c40bc82885aa4a80be0a77e0c0c",
+      "size_bytes": 177
+    },
+    "d376-contract-checks.log": {
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    "d376-guard-service.log": {
+      "sha256": "aa8b94b59f8c022f3566204a82ca1aa32333dda27676534ba3b8b6dc404cf962",
+      "size_bytes": 123
+    }
+  },
+  "measurement_captures_planned": 180,
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "python_development_guard_service_cases": 24,
+  "recorded_at_utc": "2026-11-25T12:14:20.340183+00:00",
+  "source_generation_authorized": false,
+  "status": "D375_IMPLEMENTATION_VERIFIED_NOT_STARTED"
+}

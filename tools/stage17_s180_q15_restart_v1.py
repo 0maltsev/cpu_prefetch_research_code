@@ -150,7 +150,7 @@ def verify_previous(*,hardware_prestate,deadline_ns):
     for pid,ticks in ((prestate['owner_pid'],prestate['owner_start_ticks']),
             (documents['q15-qualification/terminal.json']['native_pid'],
              str(documents['q15-qualification/terminal.json']['native_start_ticks']))):
-        try:live=compaction._ticks(pid)==str(ticks)
+        try:live=compaction._ticks(pid)==int(ticks)
         except FileNotFoundError:live=False
         require(not live,'original owner/worker is still live')
     observed=compaction._pre_hardware_observation(hardware_prestate,deadline_ns)

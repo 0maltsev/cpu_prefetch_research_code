@@ -48,3 +48,8 @@ report readers now honor that policy while requiring single links and stable
 stamps; all other records stay root-protected. All22 final guard/service cases
 pass including mode/hardlink mutants. [Original metadata](d373-original-file-protection.json),
 [original rejection](d372-stand-install.stderr), [focused verification](d373-report-uid-tests.log).
+
+Final review also requires integer-to-integer comparison of original /proc start
+ticks. A dedicated live-original-owner regression exercises the actual integer
+return type and rejects a still-live owner. All23 final guard/service cases pass.
+[Final checks](d373-final-guard-tests.log).

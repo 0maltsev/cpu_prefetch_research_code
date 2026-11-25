@@ -149,5 +149,11 @@ class RestartTests(unittest.TestCase):
         with self.assertRaisesRegex(restart.RestartError,'extent changed'):
             restart.verify_previous(hardware_prestate=[],deadline_ns=self.now+30*10**9)
 
+    def test_live_original_owner_is_rejected_using_integer_proc_start_ticks(self):
+        self.prepare_disjoint_files()
+        with mock.patch.object(restart.compaction,'_ticks',return_value=int(self.prestate['owner_start_ticks'])):
+            with self.assertRaisesRegex(restart.RestartError,'still live'):
+                restart.verify_previous(hardware_prestate=[],deadline_ns=self.now+30*10**9)
+
 
 if __name__=='__main__':unittest.main()

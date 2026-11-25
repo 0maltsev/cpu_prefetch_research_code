@@ -49,7 +49,34 @@ metadata-only repair. The native's previously retained sanitizer/codegen proof
 is separate and conveys no new stand qualification.
 [Contract checks](d374-contract-checks.log).
 
-A separate clean candidate will be authenticated and its history preflight run
-against the actual stand without modifying the failed production package/unit.
-The full audit stays on the stand; only the summary/bindings are copied here.
+The separate55-file candidate from clean source
+1ce4abaa86a4d437c00367ffd2d63dc1cc9caa80 authenticated at
+`/opt/cpu-prefetch-s180-history-repair-1ce4aba-1`. Its actual imported auditor
+is the repaired overlay; profile SHA256
+6e1905365258fbf4c13644da8c75a8101cb9fa102ac31ffbcdbba7aa40e41209.
+The explicit PACKAGE location seam is authentication-only; no operational
+entry or failed-root adoption is performed.
+[Clean package](d374-history-package.json), [actual authentication](d374-stand-install.json).
+
+The exact service history-preflight helper passed the full actual stand audit
+on25November at14:34:06Moscow in191.1seconds:91,727checked files,
+zero errors and zero public identity matches. The exact3,285,609-byte original
+217fcb12… plan is explicitly recognized as historical approved reuse; its
+actual prior identity matches remain visible in the separate review, with
+no global-unused or execution claim. Stand report version/2 and all original
+bounds remain enforced. The complete21,780,522-byte report stays on the stand,
+SHA2563a6c90a379f655847da76e9c13b197ff476a09070b1a9a08dd2553a54c76b598.
+Only its9,435-byte summary/bindings were copied here.
+[Actual full-corpus result](d374-stand-history-result.json),
+[exact verification script](d374-stand-history-check.py).
+
+The original service4 remains failed with the same invocation, zero PID/control
+PID/restarts and successful original stop-post. Its production profile is
+unchanged5fefe049…. No namespace/window, source verification, qualification,
+scientific capture, hardware write or restart occurred. This confirms the
+repaired history gate; it does not issue full operational admission or a new
+invocation permission. The previously consumed D372 invocation remains stopped.
+The verified13,137,920-byte PC transfer archive was removed after authenticated
+stand publication; source, reports, profiles and all original data remain.
+[Cleanup receipt](pc-cleanup.json).
 No experiment is restarted. Stage17 remains incomplete; Stage18 is deferred.

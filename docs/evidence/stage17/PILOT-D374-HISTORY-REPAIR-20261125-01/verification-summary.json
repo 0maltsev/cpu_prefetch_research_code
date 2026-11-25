@@ -1,0 +1,21 @@
+{
+  "status": "HISTORY_REPAIR_VERIFIED_LOCALLY_AND_ON_STAND",
+  "observed_at_utc": "2026-11-25T11:34:06.283802+00:00",
+  "qualified_source_revision": "1ce4abaa86a4d437c00367ffd2d63dc1cc9caa80",
+  "candidate_profile_sha256": "6e1905365258fbf4c13644da8c75a8101cb9fa102ac31ffbcdbba7aa40e41209",
+  "registered_affected_tests": 84,
+  "final_development_mode_tests": 56,
+  "stand_audit_checked_files": 91727,
+  "stand_audit_errors": [],
+  "stand_audit_collision_matches": [],
+  "stand_audit_elapsed_ns": 191092462188,
+  "full_stand_report_binding": {
+    "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-history-preflight-5wwmnk3s/stand-history.json",
+    "size_bytes": 21780522,
+    "sha256": "3a6c90a379f655847da76e9c13b197ff476a09070b1a9a08dd2553a54c76b598"
+  },
+  "failed_experiment_restarted": false,
+  "scientific_captures": 0,
+  "stage17_complete": false,
+  "phase18_authority": false
+}

@@ -1,0 +1,444 @@
+{
+  "observed_at_utc": "2026-11-25T11:38:00.020349+00:00",
+  "observed_monotonic_ns": 2043214316954336,
+  "files": {
+    "controller-intent.json": {
+      "size_bytes": 2896,
+      "sha256": "b1d696b04fa6eb5c7fb9805ca78967ee9a184922fb26ca26bc2c9454b7829afe",
+      "document": {
+        "automatic_retry": false,
+        "execution_authority": false,
+        "invocation_started_monotonic_ns": 2018653500189290,
+        "operator_profile_sha256": "5fefe049454acecb72f68dd45ea85a783a9773e623b5ac1b32a01b48660eb9f4",
+        "operator_revision": "446abdd878e4a6589db7403a78ee51bfa05b8403",
+        "phase18_authority": false,
+        "q15_repair_restart": {
+          "approval_sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367",
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "execution_authority": false,
+          "failed_metadata_charge_ns": 0,
+          "fresh_source_verification_required": true,
+          "historical_source_verification_passes": 1,
+          "old_failure_preserved": true,
+          "old_live_owners_reconstructed": false,
+          "operational_window_started": false,
+          "original_bank_metadata_verified": true,
+          "original_files": [
+            {
+              "path": "controller-intent.json",
+              "sha256": "752b3af5d70b1e5a13559010cda616fb417df6aece027873a381ec1175a0fe7f",
+              "size_bytes": 1581
+            },
+            {
+              "path": "controller-failure.json",
+              "sha256": "6dd6f26382b363e9ccc3494d6bebcab82ea5f42529e26ac0cfea020b040ba0f2",
+              "size_bytes": 339
+            },
+            {
+              "path": "source-author/completion.json",
+              "sha256": "caab2835fdc46a7435f4320473791eb251f5005b859311b720ed6510d8ffb828",
+              "size_bytes": 759
+            },
+            {
+              "path": "source-author/failure.json",
+              "sha256": "1f82fddd189a7eb1b8b8e1dc1e8ddd0439d8fcd2a904611d3837cf6a743e73c6",
+              "size_bytes": 277
+            },
+            {
+              "path": "namespace/source-binding.json",
+              "sha256": "e93593de956b26cde29a0ede224639e8bd6dcf4d9aef84fa54a3e9ab8199e387",
+              "size_bytes": 14126
+            },
+            {
+              "path": "namespace/failure.json",
+              "sha256": "b716500858da4514ad87dc140b2f4e15fbbd16e2ae19541a6cccf9319ebccc54",
+              "size_bytes": 251
+            },
+            {
+              "path": "isolation/s180-restoration.json",
+              "sha256": "1c6d251bb16c012780c6150015cd161b336c71c8da224a08e6f1cd7c2322eefc",
+              "size_bytes": 960
+            },
+            {
+              "path": "isolation/restoration.json",
+              "sha256": "a8e0f87f62ce0c935891ad4059f704a0171d3189ea43925ccbcc5a70f7cd2a45",
+              "size_bytes": 842
+            },
+            {
+              "path": "clock-qualification/completion.json",
+              "sha256": "277b400f8be5bd049dc25c298009a78847b309a24531f44afe70b1e50ebf87c1",
+              "size_bytes": 1377
+            },
+            {
+              "path": "q15-qualification/terminal.json",
+              "sha256": "ac3b1fc3ca05027beb7baf89d417afdb02ba1e024c11ba3703d309418ca2a865",
+              "size_bytes": 2739
+            },
+            {
+              "path": "q15-qualification/q15-w-output-v3.json",
+              "sha256": "da0c53a2e1573a03bea5727cc72ecd1e12c48e70bb88c3d6bbc125188910a6e4",
+              "size_bytes": 1068
+            },
+            {
+              "path": "compaction/guard/restoration.json",
+              "sha256": "51edf4c39240d3cdf3991bc3ff0097e4b119c12eaa5707c477d8d0af2237043a",
+              "size_bytes": 252
+            }
+          ],
+          "phase18_authority": false,
+          "previous_window_binding": {
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "end_monotonic_ns": 2049149428595552,
+            "start_monotonic_ns": 1962749428595552
+          },
+          "remaining_declared_caps_ns": 71281000000000,
+          "remaining_metadata_ns": 600000000000,
+          "source_payload_bytes_read": 0,
+          "source_provenance_verified": false,
+          "status": "ELIGIBLE_D372_RESTART",
+          "stop_post_status_cleared_by_reload": true
+        },
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2105053500189290,
+          "start_monotonic_ns": 2018653500189290
+        }
+      }
+    },
+    "controller-failure.json": {
+      "size_bytes": 375,
+      "sha256": "7ac3c782de918f1fc8b2a31691331fd7b5398a55d58434f1181910cf88d61386",
+      "document": {
+        "automatic_retry": false,
+        "error_type": "NamespaceError",
+        "execution_authority": false,
+        "failure": "S180 namespaces: stand history contains a collision, missing evidence or audit failure",
+        "phase18_authority": false,
+        "stage17_complete": false,
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2105053500189290,
+          "start_monotonic_ns": 2018653500189290
+        }
+      }
+    },
+    "pre-hardware-state.json": {
+      "size_bytes": 1103,
+      "sha256": "a7b02a3a797f71f608c340211e66ede62d2b984be7ce4bd8bb9826ecd45d9ef8",
+      "document": {
+        "execution_authority": false,
+        "hardware_prestate": [
+          {
+            "cpu": 0,
+            "value": 0
+          },
+          {
+            "cpu": 1,
+            "value": 0
+          },
+          {
+            "cpu": 8,
+            "value": 0
+          }
+        ],
+        "observation": {
+          "compaction_value": 1,
+          "hardware": [
+            {
+              "cpu": 0,
+              "device": [
+                7,
+                171,
+                51712
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 1,
+              "device": [
+                7,
+                173,
+                51713
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 8,
+              "device": [
+                7,
+                187,
+                51720
+              ],
+              "observed_value": 0
+            }
+          ],
+          "lease_identity": [
+            28,
+            54699
+          ],
+          "maintenance": {
+            "apt-daily-upgrade.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily-upgrade.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            },
+            "apt-daily.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            }
+          },
+          "root": {
+            "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+            "cgroup.subtree_control": "cpu memory pids",
+            "cpuset.cpus.effective": "0-31",
+            "cpuset.cpus.isolated": "",
+            "cpuset.mems.effective": "0-1"
+          }
+        },
+        "owner_pid": 425238,
+        "owner_start_ticks": 201848390,
+        "phase18_authority": false,
+        "schema_version": "cpu-prefetch-stage17-s180-pre-hardware-state/1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2105053500189290,
+          "start_monotonic_ns": 2018653500189290
+        }
+      }
+    },
+    "pre-hardware-abort.json": {
+      "size_bytes": 1052,
+      "sha256": "1fbce907ac3eb2f1f98c58f475d475ccbf814c8fe2724c64a60c3e37786e9c87",
+      "document": {
+        "execution_authority": false,
+        "hardware_writes": 0,
+        "original_owner_gone": true,
+        "original_pre_hardware_sha256": "a7b02a3a797f71f608c340211e66ede62d2b984be7ce4bd8bb9826ecd45d9ef8",
+        "phase18_authority": false,
+        "schema_version": "cpu-prefetch-stage17-s180-pre-hardware-abort/1",
+        "stage17_complete": false,
+        "status": "PRE_HARDWARE_ABORT_VERIFIED",
+        "unchanged_original_state": {
+          "compaction_value": 1,
+          "hardware": [
+            {
+              "cpu": 0,
+              "device": [
+                7,
+                171,
+                51712
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 1,
+              "device": [
+                7,
+                173,
+                51713
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 8,
+              "device": [
+                7,
+                187,
+                51720
+              ],
+              "observed_value": 0
+            }
+          ],
+          "lease_identity": [
+            28,
+            54699
+          ],
+          "maintenance": {
+            "apt-daily-upgrade.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily-upgrade.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            },
+            "apt-daily.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            }
+          },
+          "root": {
+            "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+            "cgroup.subtree_control": "cpu memory pids",
+            "cpuset.cpus.effective": "0-31",
+            "cpuset.cpus.isolated": "",
+            "cpuset.mems.effective": "0-1"
+          }
+        }
+      }
+    },
+    "namespace/intent.json": {
+      "size_bytes": 4098,
+      "sha256": "79511fc45566a728b477657cb0d366f41d54bee831d01a3da76cad4c083cc695",
+      "document": {
+        "automatic_retry": false,
+        "base_resolutions": [
+          {
+            "input_id": "S17-EXT-001",
+            "resolution_id": "S17-EXT-001-RESOLUTION-001",
+            "sha256": "7a6119a95334f3526fd28bfe05e78b06ffadf2c9210e1203cfe19e4445db8668"
+          },
+          {
+            "input_id": "S17-EXT-002",
+            "resolution_id": "S17-EXT-002-RESOLUTION-002",
+            "sha256": "a260dc4464195902810cf9f30401a23afdd3c243db95042bc5db517139c5bad3"
+          },
+          {
+            "input_id": "S17-EXT-003",
+            "resolution_id": "S17-EXT-003-RESOLUTION-003",
+            "sha256": "b7b64d2be119b07c906718ca0811a71d26b44c22a2527b70727368f01d11040e"
+          },
+          {
+            "input_id": "S17-EXT-004",
+            "resolution_id": "S17-EXT-004-RESOLUTION-005",
+            "sha256": "df4bcac1985bab99716d91042f612ec1a59f7670706e6d1a354c2c34d56a16bf"
+          },
+          {
+            "input_id": "S17-EXT-005",
+            "resolution_id": "S17-EXT-005-RESOLUTION-006",
+            "sha256": "9e162cfefc240eefa15d3c28c7a80af2a00f5dd5586f58967593129163c5b5d3"
+          },
+          {
+            "input_id": "S17-EXT-006",
+            "resolution_id": "S17-EXT-006-RESOLUTION-004",
+            "sha256": "0c45b4f94cd6229adea3a76ff9735c414f951e9fd088a7edaae88c04e28ac115"
+          },
+          {
+            "input_id": "S17-EXT-007",
+            "resolution_id": "S17-EXT-007-RESOLUTION-007",
+            "sha256": "fd4a2b1a1c0c9cf0ab6ecf47fa838de81e67746c67caebad8b15779f4c70f104"
+          }
+        ],
+        "blueprint_sha256": "e95183365023a06b9da0d6cdff042bce556b9eb60c701dfb0f9e6df6ca22685c",
+        "execution_authority": false,
+        "identities_sha256": "a45a0182454be2fb77c59852502d4815cdbdfdd94b643a51494a5a8dc59b5b96",
+        "local_history": {
+          "path": "/opt/cpu-prefetch-s180-common-0919b87-1/inputs/d342-local-audit.json",
+          "sha256": "36b26846c28842645346d3e67959c8a0d7e1a00ea5dfbaeaf2b9bad0f6534311",
+          "size_bytes": 12165984
+        },
+        "local_history_review": {
+          "execution_authority": false,
+          "frozen_local_antecedent_only": true,
+          "global_unused_claim": false,
+          "namespace_registration_performed": false,
+          "original_checked_files": 36946,
+          "original_checked_inventory_sha256": "511f10009712ba4f01dbf7768bc48c5cd907a1cdd483af82acdd362d266a3b4f",
+          "original_observed_at_utc": "2026-11-23T13:03:38.567835+00:00",
+          "original_status": "FAIL",
+          "phase18_authority": false,
+          "recognized_prospective_declarations": [
+            {
+              "classification": "EXACT_SOFTWARE_SIZING_WITHOUT_ORIGINAL_SOURCES",
+              "relative_path": "docs/evidence/stage17/PILOT-D326-RESOURCES-20261122-01/bounded-sizing.json",
+              "sha256": "f7d1f971f49fd1efbda1a4a83eab88fa85c5377d00c194a3242c4bedcdf3088f",
+              "size_bytes": 3061798
+            },
+            {
+              "classification": "EXACT_SOFTWARE_SIZING_WITHOUT_ORIGINAL_SOURCES",
+              "relative_path": "docs/evidence/stage17/PILOT-D329-ENVIRONMENT-20261123-01/managed-sizing-v2.json",
+              "sha256": "0269ca1d6fd598d41d3bfce0d7139f7852591a8affe5deb1203789fea7e35448",
+              "size_bytes": 3071698
+            },
+            {
+              "classification": "EXACT_SOFTWARE_SIZING_WITHOUT_ORIGINAL_SOURCES",
+              "relative_path": "docs/evidence/stage17/PILOT-D334-COMPACTION-INTEGRATION-20261123-01/d333-sizing-v3.json",
+              "sha256": "2f33f33a070be20f2c6a00f86a51f52c1912bb4393113178a95431b247e1cc86",
+              "size_bytes": 3098878
+            }
+          ],
+          "schema_version": "cpu-prefetch-stage17-s180-reviewed-local-history/1",
+          "selected_history_reviewed": true,
+          "source_generation_performed": false,
+          "unrecognized_consumption_matches": 0
+        },
+        "namespace_registration_performed": true,
+        "operator_profile_sha256": "5fefe049454acecb72f68dd45ea85a783a9773e623b5ac1b32a01b48660eb9f4",
+        "owner_pid": 425238,
+        "owner_start_ticks": "201848390",
+        "phase18_authority": false,
+        "retained_bank": {
+          "approval_sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367",
+          "execution_authority": false,
+          "old_namespace_status": "FAILED_NO_RETRY",
+          "old_window_adopted": false,
+          "original_bank_sha256": "ac2e67a71a68c58522875ba8d8b6ec2e69c10f0946f72e1c3256e095cd145859",
+          "original_epochs_unchanged": true,
+          "original_generation_passes": 1,
+          "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+          "original_root": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1",
+          "phase18_authority": false,
+          "schema_version": "cpu-prefetch-stage17-s180-retained-bank/1",
+          "source_files": 108,
+          "source_generation_repeated": false,
+          "source_jobs": 36,
+          "source_provenance_verified": false
+        },
+        "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+        "source_generation_performed": false,
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2105053500189290,
+          "start_monotonic_ns": 2018653500189290
+        }
+      }
+    },
+    "namespace/failure.json": {
+      "size_bytes": 286,
+      "sha256": "ff696ed7ffadd4ccbf61925b4d97d0bfa74a93de564d56a8aa5878e646c30ed9",
+      "document": {
+        "execution_authority": false,
+        "failure": "S180 namespaces: stand history contains a collision, missing evidence or audit failure",
+        "phase18_authority": false,
+        "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+        "source_generation_performed": false,
+        "status": "FAILED_NO_RETRY"
+      }
+    }
+  },
+  "unit": {
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "NeedDaemonReload": "no",
+    "InvocationID": "c886cbaa7e32478f85179ca41c2a5d74",
+    "MainPID": "0",
+    "ControlPID": "0",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecStopPost": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-4/stop_post.py ; ignore_errors=no ; start_time=[Wed 2026-11-25 07:51:46 MSK] ; stop_time=[Wed 2026-11-25 07:51:46 MSK] ; pid=425999 ; code=exited ; status=0 }"
+  },
+  "remaining_old_window_seconds": 61839,
+  "declared_work_seconds": 71281,
+  "fits_old_window": false,
+  "free_bytes": 6275136622592,
+  "live_msr_0x1a4": {
+    "0": 0,
+    "1": 0,
+    "8": 0
+  },
+  "compact_unevictable_allowed": 1,
+  "isolated_cpus": "",
+  "source_reuse_intent_exists": false,
+  "source_author_exists": false,
+  "hardware_preparation_exists": false,
+  "new_root_5_exists": false,
+  "new_window_started": false,
+  "execution_authority": false
+}

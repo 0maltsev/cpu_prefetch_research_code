@@ -1,0 +1,12 @@
+{
+  "measurement_captures": 180,
+  "new_sha256": "7e01d0f8265e3596b6de23359dd0e0722a02d399084a761b547e0c6a71fd31f2",
+  "old_sha256": "f23a128da57351b33502fedaa66cb2731323d81522c2e57d98a96dcd4b81e76b",
+  "only_replacement": [
+    "cpu-prefetch-recovery-s180-4",
+    "cpu-prefetch-recovery-s180-5"
+  ],
+  "recovery_monitor_paths_changed": 900,
+  "source_generation_authorized": false,
+  "status": "D375_SCIENTIFIC_PACKET_UNCHANGED"
+}

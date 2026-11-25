@@ -1,0 +1,133 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "1e2624f7265754ab9b33d46a0828777169c118506c8b32007d4667a33b192124",
+      "size_bytes": 3345
+    },
+    {
+      "path": "d375-controller-poll.json",
+      "sha256": "14b0f91d66aa9ec41dca84039e61ed8b26262bc236b79186a00e765f4a29205a",
+      "size_bytes": 2563
+    },
+    {
+      "path": "d375-handoff-poll.json",
+      "sha256": "59bb1d3bc866497f80343089502feaae2188a9c2637c134a150aac76c3e9c242",
+      "size_bytes": 11759
+    },
+    {
+      "path": "d375-initial-poll.json",
+      "sha256": "8df2889e00a3ea191968bb146abc20f415e0b8d41fb9f811e82f8fef68763c18",
+      "size_bytes": 2563
+    },
+    {
+      "path": "d375-install-service.json",
+      "sha256": "1a09a128a00aac7414e4178f70a2e5d993be885c2bae034521f6f5a764548abd",
+      "size_bytes": 2508
+    },
+    {
+      "path": "d375-install-service.py",
+      "sha256": "3544e2072e94c4a8c99ca91d6334ac7c9108c53fb37e1152d6e66a1206dab97b",
+      "size_bytes": 3361
+    },
+    {
+      "path": "d375-install-units.py",
+      "sha256": "a9960fc108896b107eb3acd876b3b7994e126f2ede43c782ddbd0326434cc189",
+      "size_bytes": 3173
+    },
+    {
+      "path": "d375-installed-units.json",
+      "sha256": "604eb55a3a5170d980a22e8bcb4890276cab846d65aae2ac81c3ca812f7a549f",
+      "size_bytes": 5242
+    },
+    {
+      "path": "d375-live-summary.json",
+      "sha256": "99188da4d5b10f7b6d11457401064c28fc6d0b5fa9508bea78cf9751203b126d",
+      "size_bytes": 1301
+    },
+    {
+      "path": "d375-namespace-progress.json",
+      "sha256": "0530ce1c4a0e62f44abe0fe50afe3a7542c6a182a90c8cf832a8c8d23662220d",
+      "size_bytes": 6317
+    },
+    {
+      "path": "d375-packet-delta.json",
+      "sha256": "1d262bba1989da5f85e19c46444eedef98f86ec7fa124111b707a45a57f84249",
+      "size_bytes": 432
+    },
+    {
+      "path": "d375-poll.py",
+      "sha256": "05355803937092bc71f74ad27fb08ffe6e48378c62c1c9aa5fb2fa3417281f54",
+      "size_bytes": 2725
+    },
+    {
+      "path": "d375-progress-poll.py",
+      "sha256": "5e38b396925308a16e597f7e34b664dd51266cd77d24b696d779b5227f5baee6",
+      "size_bytes": 3134
+    },
+    {
+      "path": "d375-service-history-progress.json",
+      "sha256": "8f696ed313e9c6db6ef3f0b8c953e63c6fdd04d0c69596db4ff69a02c858b907",
+      "size_bytes": 389
+    },
+    {
+      "path": "d375-service-package.json",
+      "sha256": "2708a4ccec0ed616661f912128187ef41acc7e9608d2547245f689b70bdc7977",
+      "size_bytes": 431
+    },
+    {
+      "path": "d375-service-profile.json",
+      "sha256": "5df0a5afac9b8ec2d68e08517a6c7395c45e2749009588706c1799d350904d60",
+      "size_bytes": 9059
+    },
+    {
+      "path": "d375-stand-preflight.json",
+      "sha256": "6c641566cd7ece120e075a0ea8ced6ceca170cfc75ee21b3cb57568d06d0f8cd",
+      "size_bytes": 6303
+    },
+    {
+      "path": "d375-stand-preflight.py",
+      "sha256": "4b74755f4b5bd868338036f8fff419a95b48c11dee6973abd37064e16cb395be",
+      "size_bytes": 2240
+    },
+    {
+      "path": "d375-start-once.json",
+      "sha256": "70196b330192e0ea1221d6e3e6f89a460208683e19ccfb1bbffaa0bea3293c56",
+      "size_bytes": 2813
+    },
+    {
+      "path": "d375-start-once.py",
+      "sha256": "dfac341b019fb641094714241672079fe57feb926cbe0fb9f3e74828f1306fac",
+      "size_bytes": 2435
+    },
+    {
+      "path": "d375-startup-poll.json",
+      "sha256": "91cab42f55a3a0faea748a165acb77592d80d7271e581654a918e2423423b00e",
+      "size_bytes": 2563
+    },
+    {
+      "path": "d375-verifier-process.json",
+      "sha256": "b36b737043f5d3268227c45696c98e538afc36e0aa1676579cbd8bba1d53e444",
+      "size_bytes": 106
+    },
+    {
+      "path": "d375-verifier-process2.json",
+      "sha256": "ee00666a1244097445f872c0e56e63fafd62a543dbe104493caee87008cd8fa8",
+      "size_bytes": 280
+    },
+    {
+      "path": "d375-window-poll.json",
+      "sha256": "234f3e7c8fc01acc6ba8c5240612bd6f8e4f5376536ec8a60b220fc59e72a906",
+      "size_bytes": 5326
+    },
+    {
+      "path": "pc-transport-cleanup.json",
+      "sha256": "63e4dd2b238aa804e4eb3815c3c03aff05f662a3121fe537d269bd963dfe8b39",
+      "size_bytes": 509
+    }
+  ],
+  "phase18_authority": false,
+  "raw_payload_transferred": false,
+  "schema_version": "cpu-prefetch-stage17-d375-launch-evidence/1",
+  "stage17_complete": false
+}

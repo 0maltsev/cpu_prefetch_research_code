@@ -1,0 +1,13 @@
+{
+  "children": [],
+  "comm": "python3.14",
+  "controller_pid": 429601,
+  "observed_at_utc": "2026-11-25T12:33:30.129803+00:00",
+  "processor": 8,
+  "read_bytes": 0,
+  "rss_pages": 88982,
+  "start_ticks": 204591920,
+  "state": "R",
+  "stime_ticks": 2795,
+  "utime_ticks": 55405
+}

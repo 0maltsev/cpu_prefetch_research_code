@@ -1,0 +1,48 @@
+{
+  "status": "D380_ONE_APPROVED_START_REQUEST_SENT",
+  "requested_at_utc": "2026-11-25T22:24:41.059409+00:00",
+  "requested_at_monotonic_ns": 2082015356276031,
+  "unit": {
+    "ActiveState": "activating",
+    "SubState": "start-pre",
+    "InvocationID": "76f87f17dd484e12a7a833075bc465c0",
+    "MainPID": "0",
+    "ControlPID": "441918",
+    "NRestarts": "0"
+  },
+  "old_failed_eligibility": {
+    "status": "ELIGIBLE_D380_RESTART",
+    "approval_sha256": "c9b94d6e9e51e7e02f047588aed1c442f7b18d6e237ff050e3c0552138cd1313",
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "previous_window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "start_monotonic_ns": 2064417502073778,
+      "end_monotonic_ns": 2150817502073778
+    },
+    "failed_metadata_charge_ns": 0,
+    "remaining_metadata_ns": 600000000000,
+    "remaining_declared_caps_ns": 71281000000000,
+    "old_failure_preserved": true,
+    "old_live_owners_reconstructed": false,
+    "old_restoration_verified": true,
+    "operational_window_started": false,
+    "fresh_source_verification_required": true,
+    "stop_post_status_cleared_by_reload": true,
+    "execution_authority": false,
+    "phase18_authority": false,
+    "original_bank_metadata_verified": true,
+    "source_payload_bytes_read": 0,
+    "source_provenance_verified": false
+  },
+  "source_revision": "8fb5bb7a2965ff282a7fcaba0a0c07f9bb8e482d",
+  "profile_sha256": "ef7e2f8cab2cda7e6fadd92c57e1a9299ad23fea0f8d039a84c38c8bd1da2685",
+  "estimated_elapsed_seconds_range": [
+    43200,
+    50400
+  ],
+  "measurement_captures_planned": 180,
+  "source_generation_authorized": false,
+  "automatic_retry": false,
+  "maximum_new_window_seconds": 86400,
+  "operator_runtime_seconds": 86100
+}

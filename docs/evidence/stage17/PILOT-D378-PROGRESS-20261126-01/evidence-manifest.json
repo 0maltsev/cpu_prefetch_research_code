@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "path": "0007-qualification.json",
+      "sha256": "80ef0fe12b93d786dc0590409155fe2609a5be5973258c2204b0f21798b249b3",
+      "size_bytes": 754
+    },
+    {
+      "path": "0007-status.json",
+      "sha256": "26d3c78d7eba5edeb082bda008d02edcfa0b5747b428d07add3dcc8eb193f429",
+      "size_bytes": 11952
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "202736177b6ac522800cb73724f5f4ee9e444960b0d79398b36a178cacd99eda",
+      "size_bytes": 1388
+    }
+  ],
+  "raw_payload_transferred": false,
+  "stage17_complete": false
+}

@@ -1,4 +1,4 @@
-"""D372: retain the exact empty failed reservation, create one fresh directory.
+"""D378: retain both exact empty failed reservations, create one fresh directory.
 
 The original broker, ledger, quota, reservation/admission formats and capture
 checks are unchanged. This qualified parent-only helper grants no capture.
@@ -9,7 +9,7 @@ import stat
 
 import stage17_s180_archive_custody_v1 as stores
 import stage17_s180_archive_reservation_v1 as reservation
-import stage17_s180_history_restart_v1 as restart
+import stage17_s180_schema_restart_v1 as restart
 
 archive=reservation.archive
 base=reservation.base
@@ -18,40 +18,55 @@ OLD_RECORD=base.BoundFile('0000000000079869.json',767,'3e7ee44667508a2f438954b01
 OLD_EXTENSION=base.BoundFile('s180-extension-'+OLD_FAMILY+'.json',938,'d8526dc2c54a24e91ae108864c196d3dfdc19c1eb0a8b0fd169c8456681901e4')
 OLD_RESERVATION=base.BoundFile('s180-reservation-'+OLD_FAMILY+'.json',923,'71ddb26ddd245d9aef0d9576c8adcdd70a25397e153d5f29adcf0dfcd83020be')
 
+SECOND_FAMILY='8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48'
+SECOND_RECORD=base.BoundFile('0000000000079870.json',767,'5e5db28f63d26d287e165a51aaddaca5b95b1a67eccad2032902bc76afeab1f4')
+SECOND_EXTENSION=base.BoundFile('s180-extension-'+SECOND_FAMILY+'.json',938,'9309cb6967b0c176cafd1bf2c3a62f0f1b0dbad497d457eaa73e0d1b9825681d')
+SECOND_RESERVATION=base.BoundFile('s180-reservation-'+SECOND_FAMILY+'.json',923,'8ff1718fa60565992d086d3c90c9c64fa76cb5d1ddb408f1ad4ca39b70d836f4')
+
 
 def require(ok,message):
     if not ok:raise base.CustodyError('S180 restart reservation: '+message)
 
 
-def verify_old_empty(store,*,before_new_family=True):
-    restart.approval();store._check()
-    extensions={key for key,row in store._families.items() if row.get('storage_extension') is not None}
-    require(OLD_FAMILY in extensions and (extensions=={OLD_FAMILY} if before_new_family else
-        extensions<={OLD_FAMILY,store.family_id}),'only the exact old empty reservation may coexist')
-    require(store.family_id!=OLD_FAMILY,'failed directory cannot be adopted')
-    old=store._families[OLD_FAMILY]
-    require(old['storage_extension']==asdict(OLD_EXTENSION),'old extension binding changed')
-    original=store.read_verified_record(OLD_RECORD)
+def _verify_empty(store,family,record,extension,reservation_binding):
+    old=store._families[family]
+    require(old['storage_extension']==asdict(extension),'old extension binding changed')
+    original=store.read_verified_record(record)
     require(original['kind']=='FAMILY' and original['artifact_id'] is None
         and original['payload']==old,'old original FAMILY record differs')
-    if before_new_family:
-        require(store._sequence==original['sequence']+1 and store._previous==OLD_RECORD.sha256,
-            'later ledger activity forbids another reservation')
-    for bound in (OLD_EXTENSION,OLD_RESERVATION):
+    for bound in (extension,reservation_binding):
         store._read_bound(store.root/'metadata'/bound.file_name,bound.binding(),store.limits.max_record_bytes)
-    prior=archive.parse_json(store._read_bound(store.root/'metadata'/OLD_RESERVATION.file_name,
-        OLD_RESERVATION.binding(),store.limits.max_record_bytes))
-    directory=store.root/'working'/OLD_FAMILY;st=directory.stat(follow_symlinks=False)
+    prior=archive.parse_json(store._read_bound(store.root/'metadata'/reservation_binding.file_name,
+        reservation_binding.binding(),store.limits.max_record_bytes))
+    directory=store.root/'working'/family;st=directory.stat(follow_symlinks=False)
     require(stat.S_ISDIR(st.st_mode) and st.st_uid==os.geteuid() and not st.st_mode&0o022
         and (st.st_dev,st.st_ino)==(old['device'],old['inode']),'old directory identity/owner changed')
-    require(prior['family_id']==OLD_FAMILY and prior['family_record']==asdict(OLD_RECORD)
+    require(prior['family_id']==family and prior['family_record']==asdict(record)
         and prior['evidence_root_binding']==dict(absolute_path=str(directory),device=st.st_dev,inode=st.st_ino)
         and prior['admission_bound'] is False,'original unadmitted reservation differs')
-    require(not any(directory.iterdir()) and not os.path.lexists(store.root/'metadata'/('s180-admission-'+OLD_FAMILY+'.json'))
-        and not any(key.startswith(OLD_FAMILY+':') for key in store._states),'old reservation is not empty/unadmitted')
+    require(not any(directory.iterdir()) and not os.path.lexists(store.root/'metadata'/('s180-admission-'+family+'.json'))
+        and not any(key.startswith(family+':') for key in store._states),'old reservation is not empty/unadmitted')
+    return original
+
+
+def verify_old_empty(store,*,before_new_family=True):
+    restart.approval();store._check()
+    old_families={OLD_FAMILY,SECOND_FAMILY}
+    extensions={key for key,row in store._families.items() if row.get('storage_extension') is not None}
+    require(len(old_families)==2 and old_families<=extensions and (extensions==old_families if before_new_family else
+        extensions<=old_families|{store.family_id}),'only the exact old empty reservations may coexist')
+    require(store.family_id not in old_families,'failed directory cannot be adopted')
+    first=_verify_empty(store,OLD_FAMILY,OLD_RECORD,OLD_EXTENSION,OLD_RESERVATION)
+    second=_verify_empty(store,SECOND_FAMILY,SECOND_RECORD,SECOND_EXTENSION,SECOND_RESERVATION)
+    require(second['sequence']==first['sequence']+1 and second['previous_sha256']==OLD_RECORD.sha256,
+        'original retained ledger chain differs')
+    if before_new_family:
+        require(store._sequence==second['sequence']+1 and store._previous==SECOND_RECORD.sha256,
+            'later ledger activity forbids another reservation')
     require(not store._capture_pending and all(s['kind']=='RELEASED' for s in store._states.values()),
         'prior custody is incomplete')
-    return dict(old_family_id=OLD_FAMILY,original_reservation_preserved=True,old_directory_empty=True,
+    return dict(old_family_id=OLD_FAMILY,old_family_ids=[OLD_FAMILY,SECOND_FAMILY],
+        original_reservation_preserved=True,old_directory_empty=True,
         old_admission_absent=True,old_family_adopted=False,execution_authority=False)
 
 

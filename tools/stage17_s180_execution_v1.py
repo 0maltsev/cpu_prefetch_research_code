@@ -41,7 +41,7 @@ import stage17_s180_resource_admission_v1 as resources
 import stage17_s180_resource_plan_v1 as budgets
 import stage17_s180_source_author_v1 as author
 import stage17_s180_retained_bank_v1 as retained
-import stage17_s180_history_restart_v1 as restart
+import stage17_s180_schema_restart_v1 as restart
 import stage17_s180_restart_reservation_v1 as retired
 
 ROOT=environment.EVIDENCE.parent

@@ -17,6 +17,11 @@
       "size_bytes": 630
     },
     {
+      "path": "failed-originals.json",
+      "sha256": "00d7247a74fa3e303bf363aa8dced0f7ab8f015291f6e31c14fa581e2fa88706",
+      "size_bytes": 33048
+    },
+    {
       "path": "fresh-restoration.json",
       "sha256": "cf8d65b12e0f4479ea2c61e77519a63bc0ab7e29f8f197ddd2753e2681773392",
       "size_bytes": 13565

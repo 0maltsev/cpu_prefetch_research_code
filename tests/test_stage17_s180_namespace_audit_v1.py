@@ -271,4 +271,43 @@ class RetainedPlanTests(unittest.TestCase):
         self.assertEqual(report['status'],'FAIL');self.assertTrue(report['errors'])
 
 
+class TwoRetainedPlanTests(RetainedPlanTests):
+    def setUp(self):
+        super().setUp()
+        plan=dict(self.plan,software_monitor='second retained empty reservation')
+        self.second=audit.sha(plan);directory=self.program/'working'/self.second;directory.mkdir()
+        self.second_path=self.f.stand/audit.SECOND_PLAN;self.second_path.parent.mkdir(parents=True);self.f.save(self.second_path,plan)
+        ext=self.write('metadata/second-extension.json',dict(schema_version='cpu-prefetch-stage17-s180-storage-extension/2',family_id=self.second))
+        st=directory.stat();record=dict(schema_version=audit.LEDGER_SCHEMA,kind='FAMILY',artifact_id=None,sequence=1,
+            previous_sha256=audit.RETAINED_RECORD['sha256'],payload=dict(family_id=self.second,device=st.st_dev,inode=st.st_ino,storage_extension=ext))
+        rec=self.write('ledger/0000000000000001.json',record)
+        res=self.write('metadata/second-reservation.json',dict(family_id=self.second,family_record=rec,storage_extension=ext,admission_bound=False,
+            evidence_root_binding=dict(absolute_path=str(directory),device=st.st_dev,inode=st.st_ino)))
+        for key,value in dict(SECOND_PLAN_SHA=self.second,SECOND_PLAN_SIZE=self.second_path.stat().st_size,
+                SECOND_RECORD=rec,SECOND_EXTENSION=ext,SECOND_RESERVATION=res).items():
+            patch=mock.patch.object(audit,key,value);patch.start();self.addCleanup(patch.stop)
+
+    def test_both_exact_originals_are_reviewed_and_preserved(self):
+        before={p:p.read_bytes() for p in self.program.rglob('*') if p.is_file()}
+        result=self.run_audit();self.assertEqual(result['status'],'PASS_SCOPED_HISTORY_AUDIT',result['errors'])
+        self.assertEqual(len(result['retained_s180_history_reviews']),2)
+        self.assertTrue({self.family,self.second}<=set(result['historical_plan_sha256']))
+        self.assertEqual(before,{p:p.read_bytes() for p in before})
+
+    def test_second_plan_receipt_or_used_data_stays_blocking(self):
+        for path in (self.second_path,self.program/'metadata/second-reservation.json'):
+            raw=path.read_bytes();path.write_bytes(raw+b' ')
+            self.assertEqual(self.run_audit()['status'],'FAIL');path.write_bytes(raw)
+        directory=self.program/'working'/self.second;p=directory/'old-data';p.write_bytes(b'SOFTWARE')
+        self.assertEqual(self.run_audit()['status'],'FAIL');p.unlink()
+        (self.program/'metadata'/('s180-admission-'+self.second+'.json')).write_bytes(b'{}')
+        self.assertEqual(self.run_audit()['status'],'FAIL')
+
+    def test_even_a_rebound_wrong_chain_is_not_a_valid_second_original(self):
+        p=self.program/'ledger/0000000000000001.json';record=json.loads(p.read_bytes());record['previous_sha256']='f'*64
+        self.f.save(p,record)
+        changed=dict(audit.SECOND_RECORD,size_bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+        with mock.patch.object(audit,'SECOND_RECORD',changed):self.assertEqual(self.run_audit()['status'],'FAIL')
+
+
 if __name__=='__main__':unittest.main()

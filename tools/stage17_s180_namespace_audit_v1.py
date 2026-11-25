@@ -15,7 +15,7 @@ import stage17_public_namespace_audit_v1 as public
 BLUEPRINT_SHA256 = "e95183365023a06b9da0d6cdff042bce556b9eb60c701dfb0f9e6df6ca22685c"
 SCHEMA = "cpu-prefetch-stage17-s180-prospective-identities/1"
 AUDIT_SCHEMA = "cpu-prefetch-stage17-s180-namespace-audit/1"
-STAND_AUDIT_SCHEMA = "cpu-prefetch-stage17-s180-namespace-audit/2"
+STAND_AUDIT_SCHEMA = "cpu-prefetch-stage17-s180-namespace-audit/3"
 LEDGER_SCHEMA = "cpu-prefetch-stage17-formal-representation-ledger/1"
 REQUIRED_PLANS = (*public.FAMILIES, public.PLAN_SHA,
     "4a0eb6531c93141b1215a5aa5c18bae0831a0d6f4d6e80f949856c77d9b9fda8",
@@ -36,6 +36,18 @@ RETAINED_RESERVATION = dict(file_name='s180-reservation-'+RETAINED_PLAN_SHA+'.js
     sha256='71ddb26ddd245d9aef0d9576c8adcdd70a25397e153d5f29adcf0dfcd83020be')
 RETAINED_APPROVAL = 'docs/evidence/stage17/PILOT-D372-ACCEPTED-20261125-01/owner-acceptance.json'
 RETAINED_APPROVAL_SHA = 'ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367'
+
+SECOND_PLAN_SHA = '8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48'
+SECOND_PLAN_SIZE = 3285609
+SECOND_PLAN = 'local-authoring-cpuprefetchv5-32/s180-d375-1/source-author/plan.json'
+SECOND_RECORD = dict(file_name='0000000000079870.json',size_bytes=767,
+    sha256='5e5db28f63d26d287e165a51aaddaca5b95b1a67eccad2032902bc76afeab1f4')
+SECOND_EXTENSION = dict(file_name='s180-extension-'+SECOND_PLAN_SHA+'.json',size_bytes=938,
+    sha256='9309cb6967b0c176cafd1bf2c3a62f0f1b0dbad497d457eaa73e0d1b9825681d')
+SECOND_RESERVATION = dict(file_name='s180-reservation-'+SECOND_PLAN_SHA+'.json',size_bytes=923,
+    sha256='8ff1718fa60565992d086d3c90c9c64fa76cb5d1ddb408f1ad4ca39b70d836f4')
+SECOND_APPROVAL = 'docs/evidence/stage17/PILOT-D375-ACCEPTED-20261125-01/owner-acceptance.json'
+SECOND_APPROVAL_SHA = 'f5ece6d42bbee8e38e9a1e872ec645ceeeea6fb2c48eef737633ebe8828a0259'
 
 
 def sha(value):
@@ -153,18 +165,22 @@ def _clone(function,scope):
     return result
 
 
-def _retained_history(base,blueprint,matcher,read,children,snapshot,limits):
-    """Recognize one approved historical original, never clear public collisions.
+def _retained_history(base,blueprint,matcher,read,children,snapshot,limits,*,second=False,tip=None):
+    """Recognize one member of the exact retained chain; keep public collisions.
 
-    Only exact protected bytes and an empty, unadmitted, last FAMILY qualify.
+    Require exact protected bytes, an empty unadmitted directory and known tip.
     Identity matches in this original remain visible in the separate review.
     The original collision scanner and every other missing-plan gate stay intact.
     """
-    approval_path=Path(__file__).resolve().parents[1]/RETAINED_APPROVAL
+    family,plan_path,plan_size=(SECOND_PLAN_SHA,SECOND_PLAN,SECOND_PLAN_SIZE) if second else (RETAINED_PLAN_SHA,RETAINED_PLAN,RETAINED_PLAN_SIZE)
+    record_ref,extension_ref,reservation_ref=(SECOND_RECORD,SECOND_EXTENSION,SECOND_RESERVATION) if second else (RETAINED_RECORD,RETAINED_EXTENSION,RETAINED_RESERVATION)
+    approval_ref,approval_sha,decision=(SECOND_APPROVAL,SECOND_APPROVAL_SHA,'D375') if second else (RETAINED_APPROVAL,RETAINED_APPROVAL_SHA,'D372')
+    tip=record_ref if tip is None else tip
+    approval_path=Path(__file__).resolve().parents[1]/approval_ref
     approval_raw=read(approval_path)
-    public.require(hashlib.sha256(approval_raw).hexdigest()==RETAINED_APPROVAL_SHA,'exact retained-plan approval required')
+    public.require(hashlib.sha256(approval_raw).hexdigest()==approval_sha,'exact retained-plan approval required')
     approval=public.parse(approval_raw)
-    public.require(approval['approved'] is True and approval['decision']=='D372'
+    public.require(approval['approved'] is True and approval['decision']==decision
         and approval['source_generation_authorized'] is False and approval['measurement_captures']==180,
         'retained-plan approval scope differs')
     program=Path(base)/RETAINED_PROGRAM
@@ -175,32 +191,35 @@ def _retained_history(base,blueprint,matcher,read,children,snapshot,limits):
         public.require(len(raw)==expected['size_bytes'] and hashlib.sha256(raw).hexdigest()==expected['sha256'],
             'retained historical original bytes differ: '+str(path))
         return public.parse(raw)
-    record=original(program/'ledger'/RETAINED_RECORD['file_name'],RETAINED_RECORD)
-    original(program/'metadata'/RETAINED_EXTENSION['file_name'],RETAINED_EXTENSION)
-    reservation=original(program/'metadata'/RETAINED_RESERVATION['file_name'],RETAINED_RESERVATION)
+    record=original(program/'ledger'/record_ref['file_name'],record_ref)
+    original(program/'metadata'/extension_ref['file_name'],extension_ref)
+    reservation=original(program/'metadata'/reservation_ref['file_name'],reservation_ref)
     public.require(record['kind']=='FAMILY' and record['artifact_id'] is None
-        and record['payload']['family_id']==RETAINED_PLAN_SHA
-        and record['payload']['storage_extension']==RETAINED_EXTENSION,'exact original retained FAMILY required')
+        and record['payload']['family_id']==family
+        and record['payload']['storage_extension']==extension_ref,'exact original retained FAMILY required')
     ledger=children(program/'ledger',limits.max_entries)
-    public.require(len(ledger)==record['sequence']+1
-        and max(p.name for p in ledger)==RETAINED_RECORD['file_name'],'later ledger activity forbids retained-plan review')
-    directory=program/'working'/RETAINED_PLAN_SHA;snapshot(directory);st=directory.stat(follow_symlinks=False)
+    public.require(record['sequence']==int(Path(record_ref['file_name']).stem) and len(ledger)==int(Path(tip['file_name']).stem)+1
+        and max(p.name for p in ledger)==tip['file_name'],'later ledger activity forbids retained-plan review')
+    if second:
+        public.require(record['sequence']==int(Path(RETAINED_RECORD['file_name']).stem)+1
+            and record['previous_sha256']==RETAINED_RECORD['sha256'],'original retained ledger chain differs')
+    directory=program/'working'/family;snapshot(directory);st=directory.stat(follow_symlinks=False)
     public.require(stat.S_ISDIR(st.st_mode) and st.st_uid==RETAINED_OWNER and not st.st_mode&0o022
         and (st.st_dev,st.st_ino)==(record['payload']['device'],record['payload']['inode']),
         'original retained directory identity differs')
     public.require(not children(directory,limits.max_entries)
-        and not os.path.lexists(program/'metadata'/('s180-admission-'+RETAINED_PLAN_SHA+'.json')),
+        and not os.path.lexists(program/'metadata'/('s180-admission-'+family+'.json')),
         'retained directory is not empty and unadmitted')
-    public.require(reservation['family_id']==RETAINED_PLAN_SHA and reservation['admission_bound'] is False
-        and reservation['family_record']==RETAINED_RECORD and reservation['storage_extension']==RETAINED_EXTENSION
+    public.require(reservation['family_id']==family and reservation['admission_bound'] is False
+        and reservation['family_record']==record_ref and reservation['storage_extension']==extension_ref
         and reservation['evidence_root_binding']==dict(absolute_path=str(directory),device=st.st_dev,inode=st.st_ino),
         'original retained reservation differs')
-    path=Path(base)/RETAINED_PLAN
+    path=Path(base)/plan_path
     raw=read(path)
     st=path.stat(follow_symlinks=False)
     public.require(st.st_uid==RETAINED_OWNER and st.st_nlink==1 and not st.st_mode&0o022,
         'retained original plan protection differs')
-    public.require(len(raw)==RETAINED_PLAN_SIZE and hashlib.sha256(raw).hexdigest()==RETAINED_PLAN_SHA,
+    public.require(len(raw)==plan_size and hashlib.sha256(raw).hexdigest()==family,
         'exact original retained S180 plan bytes required')
     plan=public.parse(raw)
     public.require(public.canonical(plan)==raw and plan['schema_version']=='cpu-prefetch-stage17-s180-session-plan/1'
@@ -259,12 +278,18 @@ def audit(mode,base,blueprint,*,limits=public.Limits()):
         remaining=limits.max_total_bytes-result['checked_bytes']-extra['bytes']
         raw=read_metadata(path,min(limits.max_file_bytes,remaining));extra['bytes']+=len(raw)
         return raw
+    reviews=[]
     if mode=='stand' and RETAINED_PLAN_SHA in matcher.registered_plans:
         try:
-            review=_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits)
-            result['historical_plan_sha256']=sorted(set(result['historical_plan_sha256'])|{RETAINED_PLAN_SHA})
-            result['checked_inventory'].append(dict(review['plan_binding'],metadata_status='EXACT_APPROVED_RETAINED_S180_PLAN'))
-            result['checked_bytes']+=review['plan_binding']['size_bytes']
+            has_second=SECOND_PLAN_SHA in matcher.registered_plans
+            review=_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,
+                tip=SECOND_RECORD if has_second else RETAINED_RECORD)
+            reviews=[review]
+            if has_second:reviews.append(_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,second=True))
+            for item in reviews:
+                result['historical_plan_sha256']=sorted(set(result['historical_plan_sha256'])|{item['plan_binding']['sha256']})
+                result['checked_inventory'].append(dict(item['plan_binding'],metadata_status='EXACT_APPROVED_RETAINED_S180_PLAN'))
+                result['checked_bytes']+=item['plan_binding']['size_bytes']
             public.require(len(result['checked_inventory'])<=limits.max_files,'metadata file count bound')
         except (OSError,ValueError,KeyError,TypeError) as error:
             result['errors'].append(dict(path='<retained-s180-plan-review>',reason=str(error)))
@@ -274,6 +299,7 @@ def audit(mode,base,blueprint,*,limits=public.Limits()):
     result['attempted_file_reads']+=extra['reads']
     result['total_metadata_bytes_read']=original_checked_bytes+extra['bytes']
     result['retained_s180_history_review']=review
+    result['retained_s180_history_reviews']=reviews
     try:
         for i,path in enumerate(tuple(snapshots)):
             if i % 256 == 0:matcher._before()

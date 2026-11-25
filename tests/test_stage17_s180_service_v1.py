@@ -46,7 +46,7 @@ class BudgetTests(unittest.TestCase):
 class ProfileTests(unittest.TestCase):
     def test_units_require_explicit_stand_runtime_and_keep_start_stop_reserves(self):
         units=service.service_units('f'*64,runtime_max_seconds=70000)
-        operator=units['cpu-prefetch-s180-operator-5.service']
+        operator=units['cpu-prefetch-s180-operator-6.service']
         self.assertIn('RuntimeMaxSec=70000\n',operator)
         self.assertIn('TimeoutStartSec=120\n',operator);self.assertIn('TimeoutStopSec=120\n',operator)
         self.assertIn('Restart=no\n',operator)

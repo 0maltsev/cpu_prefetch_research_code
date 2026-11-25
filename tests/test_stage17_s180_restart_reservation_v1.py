@@ -1,6 +1,7 @@
 """Real ledger/directory checks for one retained empty reservation exception."""
 import contextlib
 from pathlib import Path
+from dataclasses import asdict
 import sys
 import unittest
 from unittest import mock
@@ -13,10 +14,26 @@ import test_stage17_s180_archive_reservation_v1 as fixtures
 class RestartReservationTests(unittest.TestCase):
     def setUp(self):
         self.f=fixtures.ReservationTests();self.f.setUp();self.addCleanup(self.f.doCleanups)
-        result=self.f.reserve();self.old=self.f.family;self.new='d'*64
+        result=self.f.reserve();self.old=self.f.family;self.second='e'*64;self.new='d'*64
+        with self.f.store(family_id=self.second) as store:
+            primitive=retired.reservation
+            store._extension_binding=store.retain_metadata(primitive._names(store)[0],retired.archive.canonical(primitive._extension(store)))
+            store._reserving_directory=True
+            try:retired.base.ProgramStore.prepare_family(store,store.family_id)
+            finally:store._reserving_directory=False
+            doc=dict(schema_version=primitive.RESERVATION_SCHEMA,family_id=store.family_id,
+                program_scope_sha256=store.scope_sha256,storage_extension=asdict(store._extension_binding),
+                family_record=asdict(store.ledger_binding()),evidence_root_binding=primitive._root(store),
+                admission_bound=False,execution_authority=False,phase18_authority=False)
+            bound=store.retain_metadata(primitive._names(store)[1],retired.archive.canonical(doc))
+            second=dict(document=doc,binding=asdict(bound))
         self.before={p:p.read_bytes() for p in self.f.root.rglob('*') if p.is_file()}
         self.stack=contextlib.ExitStack();self.addCleanup(self.stack.close)
         self.stack.enter_context(mock.patch.object(retired,'OLD_FAMILY',self.old))
+        self.stack.enter_context(mock.patch.object(retired,'SECOND_FAMILY',self.second))
+        self.stack.enter_context(mock.patch.object(retired,'SECOND_EXTENSION',retired.base.BoundFile(**second['document']['storage_extension'])))
+        self.stack.enter_context(mock.patch.object(retired,'SECOND_RECORD',retired.base.BoundFile(**second['document']['family_record'])))
+        self.stack.enter_context(mock.patch.object(retired,'SECOND_RESERVATION',retired.base.BoundFile(**second['binding'])))
         self.stack.enter_context(mock.patch.object(retired,'OLD_EXTENSION',retired.base.BoundFile(**result['document']['storage_extension'])))
         self.stack.enter_context(mock.patch.object(retired,'OLD_RECORD',retired.base.BoundFile(**result['document']['family_record'])))
         self.stack.enter_context(mock.patch.object(retired,'OLD_RESERVATION',retired.base.BoundFile(**result['binding'])))
@@ -33,7 +50,7 @@ class RestartReservationTests(unittest.TestCase):
             self.assertFalse(result['document']['admission_bound'])
             self.assertFalse(result['document']['execution_authority'])
             self.assertEqual(store.scope['shared_program_quota_bytes'],6000000000000)
-            self.assertEqual(set(store._families),{self.f.prior,self.old,self.new})
+            self.assertEqual(set(store._families),{self.f.prior,self.old,self.second,self.new})
             with self.assertRaises(retired.base.CustodyError):store.prepare_family(self.new)
         self.assertEqual(self.before,{p:p.read_bytes() for p in self.before})
         with self.store('e'*64) as store:
@@ -42,7 +59,7 @@ class RestartReservationTests(unittest.TestCase):
 
     def test_repeated_third_and_old_family_reservations_cannot_be_adopted(self):
         self.reserve()
-        for family in (self.old,self.new,'f'*64):
+        for family in (self.old,self.second,self.new,'f'*64):
             with self.subTest(family=family),self.store(family_id=family) as store:
                 before=store._sequence
                 with self.assertRaises(retired.base.CustodyError):retired.reserve_family(store)
@@ -63,8 +80,8 @@ class RestartReservationTests(unittest.TestCase):
     def test_missing_old_family_or_later_ledger_activity_is_rejected(self):
         with mock.patch.object(retired,'OLD_FAMILY','f'*64):
             with self.assertRaisesRegex(retired.base.CustodyError,'exact old'):self.reserve()
-        with retired.base.ProgramStore(self.f.root,scope_sha256=self.f.scope,family_id='e'*64,
-                limits=self.f.limits) as store:store.prepare_family('e'*64)
+        with retired.base.ProgramStore(self.f.root,scope_sha256=self.f.scope,family_id='a'*64,
+                limits=self.f.limits) as store:store.prepare_family('a'*64)
         with self.assertRaisesRegex(retired.base.CustodyError,'later ledger'):self.reserve()
 
     def test_orphan_new_outputs_remain_preserved(self):
@@ -75,6 +92,14 @@ class RestartReservationTests(unittest.TestCase):
     def test_extra_s180_family_still_rejects_under_original_api(self):
         with self.store() as store:
             with self.assertRaisesRegex(retired.base.CustodyError,'only one'):store.reserve_family()
+
+    def test_second_retained_data_admission_and_changed_receipts_are_rejected(self):
+        directory=self.f.root/'working'/self.second
+        p=directory/'preserved-evidence';p.write_bytes(b'SOFTWARE')
+        with self.assertRaisesRegex(retired.base.CustodyError,'empty/unadmitted'):self.reserve()
+        p.unlink()
+        p=self.f.root/'metadata'/retired.SECOND_RESERVATION.file_name;p.write_bytes(p.read_bytes()+b' ')
+        with self.assertRaises(retired.base.CustodyError):self.reserve()
 
 
 if __name__=='__main__':unittest.main()

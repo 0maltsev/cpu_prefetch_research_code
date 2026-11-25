@@ -1,0 +1,45 @@
+{
+  "affected_ctest_suites_passed": 15,
+  "checks": [
+    "format-check",
+    "protocol-check",
+    "schema-fixture-check",
+    "canonical-check"
+  ],
+  "execution_authority": false,
+  "guard_history_reservation_development_cases": 52,
+  "initial_fixture_failure": "Synthetic unrelated-family constructor changed to a but prepare_family still used e; fixture corrected consistently. No production defect or hidden retry.",
+  "logs": [
+    {
+      "path": "d379-new-guards.log",
+      "sha256": "4620efbf5d6d39cfccc149b502241bc9ad0ffcaa7e2316b0f6e4e382496c3425",
+      "size_bytes": 1139
+    },
+    {
+      "path": "d379-new-guards-fixed.log",
+      "sha256": "7e0d53f557b331c6f4d32d4b77016a9393639d704fd2d12aa7d0ac1e8f49ee22",
+      "size_bytes": 152
+    },
+    {
+      "path": "d379-configure.log",
+      "sha256": "530ea220436cf023d5b3670f87131b4daab6e62afe743ed6183ea91eb7dc98f4",
+      "size_bytes": 177
+    },
+    {
+      "path": "d379-affected-ctest.log",
+      "sha256": "ec0a521dea7093b5567026394160aaf3d7501260bef1c03f106cce0a908865e5",
+      "size_bytes": 2261
+    },
+    {
+      "path": "d379-contract-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    }
+  ],
+  "measurement_captures_planned": 180,
+  "native_measurement_image_unchanged": true,
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "recorded_at_utc": "2026-11-25T17:16:45.532858+00:00",
+  "status": "D378_IMPLEMENTATION_VERIFIED_NOT_STARTED"
+}

@@ -1,0 +1,614 @@
+{
+  "files": {
+    "clock-qualification/completion.json": {
+      "document": {
+        "clock_pairs_qualified": true,
+        "completed_monotonic_ns": 2059464179526339,
+        "deadline_monotonic_ns": 2060976556513403,
+        "execution_authority": false,
+        "full_qualification": false,
+        "pair_results": [
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/clock-qualification/near/result.json",
+            "sha256": "115330d744bcdd7239b99e465846467010887d5b56868807058eb4336430f7b6",
+            "size_bytes": 6201
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/clock-qualification/near/clock-raw.json",
+            "sha256": "a02cecc776c43aef4969ef40cc1f6b6aac170e5117947fd0afa5341d6916632c",
+            "size_bytes": 485
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/clock-qualification/far/result.json",
+            "sha256": "67a8b35bfa73656cf2800437c364842896418ae19a661fc8126799d1a975773c",
+            "size_bytes": 6195
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/clock-qualification/far/clock-raw.json",
+            "sha256": "b2b7a9febe4a9a46dece2ae63def2e8e9f8dfaa7a95a1e4c524775458560daa3",
+            "size_bytes": 484
+          }
+        ],
+        "plan_sha256": "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+        "schema_version": "cpu-prefetch-stage17-s180-clock-qualification/1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2132681341298989,
+          "start_monotonic_ns": 2046281341298989
+        }
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "c16e0309f0b67aed44497acbe0dd279873315e7b70114e99c3e1641eb20f7e33",
+      "size_bytes": 1377,
+      "uid": 0
+    },
+    "compaction/guard/intent.json": {
+      "document": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "control_path": "/proc/sys/vm/compact_unevictable_allowed",
+        "deadline_monotonic_ns": 2132681341298989,
+        "experiment_authority": false,
+        "observed_prestate": 1,
+        "requested_value": 0,
+        "schema_version": "cpu-prefetch-locked-compaction-intent/1",
+        "supervisor_pid": 429601
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "b6ebf93acb7db032f40ede8784800ee56a8813dd24c425be61113c2596d81c1a",
+      "size_bytes": 303,
+      "uid": 0
+    },
+    "compaction/guard/restoration.json": {
+      "document": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "intent_sha256": "b6ebf93acb7db032f40ede8784800ee56a8813dd24c425be61113c2596d81c1a",
+        "observed_value": 1,
+        "requested_value": 1,
+        "schema_version": "cpu-prefetch-locked-compaction-restoration/1",
+        "verified": true
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "ef25bb51cc8e831c5d38f296e6e5e333f44685482f1db673afdc65256f6cd955",
+      "size_bytes": 252,
+      "uid": 0
+    },
+    "compaction/normal-platform.json": {
+      "document": {
+        "execution_authority": false,
+        "owner_sha256": "6bde719d1c23dff8e97a922047bcc1ceef9a303e9acf35b0ff281d85bee6738e",
+        "platform": {
+          "cpu_isolation_restoration_verified": true,
+          "errors": [],
+          "hardware_restoration_verified": true,
+          "maintenance_restoration_verified": true
+        }
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "d07e40c60c1df865b149146d7b15c828ca748088073c95dd19a2696acb9c5d7a",
+      "size_bytes": 255,
+      "uid": 0
+    },
+    "controller-failure.json": {
+      "document": {
+        "automatic_retry": false,
+        "error_type": "FileNotFoundError",
+        "execution_authority": false,
+        "failure": "[Errno 2] No such file or directory: '/opt/cpu-prefetch-s180-service-5/config/schemas/stage17-q15-w-output-v3.schema.json'",
+        "phase18_authority": false,
+        "stage17_complete": false,
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2132681341298989,
+          "start_monotonic_ns": 2046281341298989
+        }
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "cad52fdc802771a1a9bf2fdf385e2918cc43a3d1207163d8abbaed2509fe27aa",
+      "size_bytes": 414,
+      "uid": 0
+    },
+    "controller-intent.json": {
+      "document": {
+        "automatic_retry": false,
+        "execution_authority": false,
+        "history_repair_restart": {
+          "approval_sha256": "f5ece6d42bbee8e38e9a1e872ec645ceeeea6fb2c48eef737633ebe8828a0259",
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "execution_authority": false,
+          "failed_metadata_charge_ns": 0,
+          "fresh_source_verification_required": true,
+          "old_failure_preserved": true,
+          "old_live_owners_reconstructed": false,
+          "old_pre_hardware_abort_verified": true,
+          "operational_window_started": false,
+          "original_bank_metadata_verified": true,
+          "original_files": [
+            {
+              "path": "controller-intent.json",
+              "sha256": "b1d696b04fa6eb5c7fb9805ca78967ee9a184922fb26ca26bc2c9454b7829afe",
+              "size_bytes": 2896
+            },
+            {
+              "path": "controller-failure.json",
+              "sha256": "7ac3c782de918f1fc8b2a31691331fd7b5398a55d58434f1181910cf88d61386",
+              "size_bytes": 375
+            },
+            {
+              "path": "pre-hardware-state.json",
+              "sha256": "a7b02a3a797f71f608c340211e66ede62d2b984be7ce4bd8bb9826ecd45d9ef8",
+              "size_bytes": 1103
+            },
+            {
+              "path": "pre-hardware-abort.json",
+              "sha256": "1fbce907ac3eb2f1f98c58f475d475ccbf814c8fe2724c64a60c3e37786e9c87",
+              "size_bytes": 1052
+            },
+            {
+              "path": "namespace/intent.json",
+              "sha256": "79511fc45566a728b477657cb0d366f41d54bee831d01a3da76cad4c083cc695",
+              "size_bytes": 4098
+            },
+            {
+              "path": "namespace/failure.json",
+              "sha256": "ff696ed7ffadd4ccbf61925b4d97d0bfa74a93de564d56a8aa5878e646c30ed9",
+              "size_bytes": 286
+            }
+          ],
+          "phase18_authority": false,
+          "previous_window_binding": {
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "end_monotonic_ns": 2105053500189290,
+            "start_monotonic_ns": 2018653500189290
+          },
+          "remaining_declared_caps_ns": 71281000000000,
+          "remaining_metadata_ns": 600000000000,
+          "source_payload_bytes_read": 0,
+          "source_provenance_verified": false,
+          "status": "ELIGIBLE_D375_RESTART",
+          "stop_post_status_cleared_by_reload": true
+        },
+        "invocation_started_monotonic_ns": 2046281341298989,
+        "operator_profile_sha256": "5df0a5afac9b8ec2d68e08517a6c7395c45e2749009588706c1799d350904d60",
+        "operator_revision": "c40e14d00491648de2db8cf412d4641372ef25f8",
+        "phase18_authority": false,
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2132681341298989,
+          "start_monotonic_ns": 2046281341298989
+        }
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "d2a7e11427b5827175b506fb766af9d8be24be75363793100e71fc61cc9e70c0",
+      "size_bytes": 2054,
+      "uid": 0
+    },
+    "hardware-preparation-intent.json": {
+      "document": {
+        "execution_authority": false,
+        "hardware_preparation_may_have_started": true,
+        "original_pre_hardware_sha256": "a213217f49d4977fb544f1e28a7be775c75bbf8eb2ae2f53540ea24b3a9e619b",
+        "phase18_authority": false,
+        "plan_sha256": "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2132681341298989,
+          "start_monotonic_ns": 2046281341298989
+        }
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "e92fe2e68aae7d41971585c57d71b84871916fd96e7d4008f097685ee6d0f870",
+      "size_bytes": 421,
+      "uid": 0
+    },
+    "isolation/restoration.json": {
+      "document": {
+        "errors": [],
+        "maintenance": {
+          "apt-daily-upgrade.service": {
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "UnitFileState": "static"
+          },
+          "apt-daily-upgrade.timer": {
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "UnitFileState": "enabled"
+          },
+          "apt-daily.service": {
+            "ActiveState": "activating",
+            "SubState": "start-pre",
+            "UnitFileState": "static"
+          },
+          "apt-daily.timer": {
+            "ActiveState": "active",
+            "SubState": "running",
+            "UnitFileState": "enabled"
+          }
+        },
+        "maintenance_restoration_verified": true,
+        "partition_absent": true,
+        "partition_cleanup": {
+          "controller_already_absent": false,
+          "removed": true
+        },
+        "root": {
+          "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+          "cgroup.subtree_control": "cpu memory pids",
+          "cpuset.cpus.effective": "0-31",
+          "cpuset.cpus.isolated": "",
+          "cpuset.mems.effective": "0-1"
+        },
+        "root_restoration_verified": true,
+        "utc": "2026-11-25T16:09:03.827232+00:00",
+        "verified": true
+      },
+      "gid": 1000,
+      "mode": 256,
+      "nlink": 1,
+      "sha256": "236f020bf135f98d9a789cbd3492909be46b5f4f65a7d81605af331dd7d8c489",
+      "size_bytes": 849,
+      "uid": 1000
+    },
+    "isolation/s180-restoration.json": {
+      "document": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "cleanup_deadline_monotonic_ns": 2132681341298989,
+        "collection_authority_extended": false,
+        "compaction_restoration_verified": true,
+        "cpu_isolation_restoration_verified": true,
+        "errors": [],
+        "execution_authority": false,
+        "hardware_readbacks": [
+          {
+            "before_value": 0,
+            "cpu": 8,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          },
+          {
+            "before_value": 0,
+            "cpu": 1,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          },
+          {
+            "before_value": 0,
+            "cpu": 0,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          }
+        ],
+        "maintenance_restoration_verified": true,
+        "operational_deadline_overrun": false,
+        "phase18_authority": false,
+        "plan_sha256": "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+        "scientific_validity": "NOT_ASSESSED",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2132681341298989,
+          "start_monotonic_ns": 2046281341298989
+        }
+      },
+      "gid": 1000,
+      "mode": 256,
+      "nlink": 1,
+      "sha256": "65b701209ba64727d535a92b1f63b5a829dd67e4396fc10ace28536f63a4a758",
+      "size_bytes": 960,
+      "uid": 1000
+    },
+    "namespace/failure.json": {
+      "document": {
+        "execution_authority": false,
+        "failure": "[Errno 2] No such file or directory: '/opt/cpu-prefetch-s180-service-5/config/schemas/stage17-q15-w-output-v3.schema.json'",
+        "phase18_authority": false,
+        "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+        "source_generation_consumed": false,
+        "status": "FAILED_NO_RETRY"
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "d83ecd7ca54d0827e136197871c987f00cad93429f3ed238308c35870fcd9b16",
+      "size_bytes": 321,
+      "uid": 0
+    },
+    "namespace/source-binding.json": {
+      "document": {
+        "completed_monotonic_ns": 2059096906622836,
+        "execution_authority": false,
+        "generation_deadline_ns": 2060681466373419,
+        "generation_intent_sha256": "ce234603dfc116fca483c4d6a4a7f0b37cfd3fc05be541f5a141483b6b80c9c4",
+        "namespace_reservation_verified": true,
+        "phase18_authority": false,
+        "plan_sha256": "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+        "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+        "scoped_source_membership_verified": true,
+        "source_generation_report_sha256": "ee41a1388882ddabda01ec05efa63f21b7f957a02a75f17db0c6536f93add7b4",
+        "source_origin": "D367_RETAINED_ORIGINAL_BANK",
+        "source_paths": [
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-00-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-00-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-00.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-01-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-01-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-01.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-02-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-02-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-02.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-03-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-03-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-03.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-04-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-04-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-04.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-05-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-05-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-05.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-06-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-06-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-06.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-07-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-07-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-07.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-08-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-08-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-08.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-09-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-09-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-09.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-10-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-10-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-10.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-11-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-11-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-11.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-12-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-12-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-12.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-13-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-13-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-13.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-14-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-14-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-14.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-15-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-15-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-15.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-16-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-16-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-16.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-17-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-17-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-17.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-18-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-18-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-18.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-19-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-19-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-19.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-20-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-20-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-20.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-21-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-21-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-21.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-22-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-22-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-22.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-23-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-23-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-23.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-24-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-24-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-24.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-25-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-25-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-25.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-26-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-26-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-26.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-27-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-27-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-27.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-28-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-28-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-28.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-29-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-29-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-29.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-30-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-30-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-30.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-31-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-31-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-31.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-32-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-32-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-32.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-33-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-33-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-33.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-34-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-34-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-34.u64be",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-35-derivation.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-35-schedule.json",
+          "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-35.u64be"
+        ]
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "b5b677150e6fe13b2ea19c58ebfb9965b8d32ccc1d6464947b8e6a8210c1cd65",
+      "size_bytes": 14126,
+      "uid": 0
+    },
+    "pre-hardware-state.json": {
+      "document": {
+        "execution_authority": false,
+        "hardware_prestate": [
+          {
+            "cpu": 0,
+            "value": 0
+          },
+          {
+            "cpu": 1,
+            "value": 0
+          },
+          {
+            "cpu": 8,
+            "value": 0
+          }
+        ],
+        "observation": {
+          "compaction_value": 1,
+          "hardware": [
+            {
+              "cpu": 0,
+              "device": [
+                7,
+                171,
+                51712
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 1,
+              "device": [
+                7,
+                173,
+                51713
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 8,
+              "device": [
+                7,
+                187,
+                51720
+              ],
+              "observed_value": 0
+            }
+          ],
+          "lease_identity": [
+            28,
+            54699
+          ],
+          "maintenance": {
+            "apt-daily-upgrade.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily-upgrade.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            },
+            "apt-daily.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            }
+          },
+          "root": {
+            "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+            "cgroup.subtree_control": "cpu memory pids",
+            "cpuset.cpus.effective": "0-31",
+            "cpuset.cpus.isolated": "",
+            "cpuset.mems.effective": "0-1"
+          }
+        },
+        "owner_pid": 429601,
+        "owner_start_ticks": 204591920,
+        "phase18_authority": false,
+        "schema_version": "cpu-prefetch-stage17-s180-pre-hardware-state/1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2132681341298989,
+          "start_monotonic_ns": 2046281341298989
+        }
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "a213217f49d4977fb544f1e28a7be775c75bbf8eb2ae2f53540ea24b3a9e619b",
+      "size_bytes": 1103,
+      "uid": 0
+    },
+    "source-author/completion.json": {
+      "document": {
+        "completed_monotonic_ns": 2059097411811132,
+        "execution_authority": false,
+        "full_ext008_admission": false,
+        "independent_generation_verification_passes": 1,
+        "namespace_source_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/namespace/source-binding.json",
+          "sha256": "b5b677150e6fe13b2ea19c58ebfb9965b8d32ccc1d6464947b8e6a8210c1cd65",
+          "size_bytes": 14126
+        },
+        "original_generation_passes": 1,
+        "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+        "original_generation_repeated": false,
+        "plan_sha256": "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+        "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+        "source_verification_deadline_ns": 2060681466373419
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "21c8e44de0d90d328fee32b6741cbfc52bdc0c8443f830b5e6c36e07ead627ce",
+      "size_bytes": 759,
+      "uid": 0
+    },
+    "source-author/failure.json": {
+      "document": {
+        "automatic_retry": false,
+        "execution_authority": false,
+        "failure": "[Errno 2] No such file or directory: '/opt/cpu-prefetch-s180-service-5/config/schemas/stage17-q15-w-output-v3.schema.json'",
+        "original_generation_repeated": false,
+        "partial_outputs_retained": true,
+        "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+        "source_reuse_consumed": true
+      },
+      "gid": 0,
+      "mode": 384,
+      "nlink": 1,
+      "sha256": "dcfc0b4c9d8ca3c1d45bcc01ff3acd17a11d3e6b25b486ce738dabfcb64fe656",
+      "size_bytes": 347,
+      "uid": 0
+    }
+  },
+  "observed_at_utc": "2026-11-25T17:03:42.351916+00:00",
+  "unit": {
+    "ActiveState": "failed",
+    "ControlPID": "0",
+    "ExecStopPost": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-5/stop_post.py ; ignore_errors=no ; start_time=[Wed 2026-11-25 19:09:09 MSK] ; stop_time=[Wed 2026-11-25 19:09:10 MSK] ; pid=433130 ; code=exited ; status=0 }",
+    "InvocationID": "a978cf4d933345eea8c58904ceab7ce7",
+    "MainPID": "0",
+    "NRestarts": "0",
+    "NeedDaemonReload": "no",
+    "Result": "exit-code",
+    "SubState": "failed"
+  }
+}

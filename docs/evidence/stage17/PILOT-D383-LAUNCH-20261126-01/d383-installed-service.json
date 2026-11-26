@@ -1,0 +1,34 @@
+{
+  "status": "D383_LITERAL_FIXED_PATH_PACKAGE_AUTHENTICATED",
+  "package_root": "/opt/cpu-prefetch-s180-service-9",
+  "source_revision": "a0e365283d2312cf19f0b6d40f63c90aec329521",
+  "profile_sha256": "019b0046ce5613ca7e2a8a233f63138f5d197883d3f56606acd56b3b1ecded8d",
+  "profile_files": 77,
+  "actual_auditor": "/opt/cpu-prefetch-s180-service-9/tools/stage17_s180_namespace_audit_v1.py",
+  "old_failed_eligibility": {
+    "status": "ELIGIBLE_D383_RESTART",
+    "approval_sha256": "30c22e39e90b13fefb1b4ba0e8a44f0f5da6aaefcec1ca558067e15438ed37be",
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "previous_window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "start_monotonic_ns": 2116528680672067,
+      "end_monotonic_ns": 2202928680672067
+    },
+    "failed_metadata_charge_ns": 0,
+    "remaining_metadata_ns": 600000000000,
+    "remaining_declared_caps_ns": 71281000000000,
+    "old_failure_preserved": true,
+    "old_live_owners_reconstructed": false,
+    "old_restoration_verified": true,
+    "operational_window_started": false,
+    "fresh_source_verification_required": true,
+    "stop_post_status_cleared_by_reload": false,
+    "execution_authority": false,
+    "phase18_authority": false,
+    "original_bank_metadata_verified": true,
+    "source_payload_bytes_read": 0,
+    "source_provenance_verified": false
+  },
+  "operational_window_started": false,
+  "execution_authority": false
+}

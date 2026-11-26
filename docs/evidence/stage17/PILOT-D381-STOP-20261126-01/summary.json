@@ -1,0 +1,20 @@
+{
+  "automatic_restarts": 0,
+  "captures": 0,
+  "clock_pairs_qualified": true,
+  "collection_handoff": false,
+  "ext010_published": false,
+  "initial_resource_admission_report_published": true,
+  "new_run_started": false,
+  "observed_at_utc": "2026-11-26T12:54:10.864266+00:00",
+  "planned_settings": 180,
+  "previous_finish_estimate_withdrawn": true,
+  "q15_status": "Q15_RW_VERIFIED",
+  "restoration_verified": true,
+  "scoped_ext008_ext009_records_published": true,
+  "scoped_journal_generation": 2,
+  "source_verification_complete": true,
+  "stage17_complete": false,
+  "stage18_authority": false,
+  "status": "STOPPED_FINAL_AUTHORIZATION_RESOURCE_REPLAY_DEADLINE"
+}

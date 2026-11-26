@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "8f66976cac15a7ada7ec335eac49ba1052ec8b85134e12acd34190a1e4a1e383",
+      "size_bytes": 3864
+    },
+    {
+      "path": "failed-poll.json",
+      "sha256": "f9d3fd5b03ae9bd18933dad4f1ee74fc5596aeb170a74c69e91407a389bd6f23",
+      "size_bytes": 21029
+    },
+    {
+      "path": "read-only-restoration.py",
+      "sha256": "04d18015be0349d43c8cf799cdaadd2e2bc337e0ff01de16214ce50cae8ffb50",
+      "size_bytes": 3607
+    },
+    {
+      "path": "read-only-timeline.py",
+      "sha256": "2585dabb3016a6e433a64ab286aff52936f3999038c1ea2b0ded186a40f718eb",
+      "size_bytes": 2459
+    },
+    {
+      "path": "restoration-readback.json",
+      "sha256": "50ac23657e626b1139f1cd85ff3f3de586c8214167342137d44b911d9aeef2ed",
+      "size_bytes": 58177
+    },
+    {
+      "path": "summary.json",
+      "sha256": "4b98123ead8f94b84d93c12702eb91a744a6770febdc030acbfe07d46150cb90",
+      "size_bytes": 671
+    },
+    {
+      "path": "timeline-and-journal.json",
+      "sha256": "5afcd83dfc05d9a981e8c225fdc015daedf8d4ba98fc97eb3c17ded7bcaf9873",
+      "size_bytes": 24175
+    }
+  ],
+  "raw_payload_transferred": false,
+  "stage17_complete": false
+}

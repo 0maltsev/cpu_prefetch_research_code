@@ -1,0 +1,27 @@
+{
+  "observed_at_utc": "2026-11-26T18:48:15.745326+00:00",
+  "software_only": true,
+  "hardware_writes": 0,
+  "native_measurements": 0,
+  "original_files_changed": false,
+  "native_image_sha256": "3aff20a92b35eadb698cdb0bb28707d903952edbd2649f24f84edceacd8225d3",
+  "wrapper_sha256": "5a5e42072355d3db5261258a27e4c654b50bc4497b89ca5652b2aecc6a7b49e0",
+  "archive_profile_unchanged": true,
+  "private_probe_binding_only": true,
+  "results": [
+    {
+      "method": "original_python_inverse",
+      "elapsed_seconds": 29.583124861,
+      "canonical_sha256": "96d59de36dfd7e4a88af6a7b93a15f4dc0134562f7ea05bf191087c05017ecbd",
+      "canonical_size_bytes": 1051973328,
+      "physical_sha256": "c01a0a23b2b351b3a61fa1528d0fb2c5ee701470c3f40a577fe194244c838122"
+    },
+    {
+      "method": "existing_D252_native_inverse_private_probe",
+      "elapsed_seconds": 4.935525964,
+      "canonical_sha256": "96d59de36dfd7e4a88af6a7b93a15f4dc0134562f7ea05bf191087c05017ecbd",
+      "canonical_size_bytes": 1051973328,
+      "physical_sha256": "c01a0a23b2b351b3a61fa1528d0fb2c5ee701470c3f40a577fe194244c838122"
+    }
+  ]
+}

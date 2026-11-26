@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "d384-diagnose-readonly.json",
+      "sha256": "e5a5a8c448d4ed8a3e4ef4f4e30c612ab38203c09f195feba8c0f101fa8be4a9",
+      "size_bytes": 13149
+    },
+    {
+      "path": "d384-diagnose-readonly.py",
+      "sha256": "0337c47eac05b4d9eedbec4ae86cdfd12ca5ce6e9059c1af176c25d4dd10fa64",
+      "size_bytes": 1827
+    },
+    {
+      "path": "d384-readback-probe.json",
+      "sha256": "72e702383c38601ae703a65449ab1d3f7768a2e075a45ac9b6998f7edabfcd20",
+      "size_bytes": 1111
+    },
+    {
+      "path": "d384-readback-probe.py",
+      "sha256": "90f3c718fa7344b6ef85eb13ac8a6a7a7078d7a4293e9eea650dc8f76c759ce5",
+      "size_bytes": 29974
+    },
+    {
+      "path": "d384-recovery-tests.log",
+      "sha256": "594729d0bc05d6c062dc448d23dfcbbac29734d54a9fdd139ffa6737cc154993",
+      "size_bytes": 102
+    }
+  ]
+}

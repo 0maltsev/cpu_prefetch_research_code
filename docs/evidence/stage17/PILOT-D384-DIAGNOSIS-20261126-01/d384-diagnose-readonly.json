@@ -1,0 +1,276 @@
+{
+  "archive_count": 8646,
+  "directories": [
+    "working",
+    "archives",
+    "ledger",
+    "metadata",
+    "spool",
+    "release-hold"
+  ],
+  "family_states": {
+    "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-control.json": {
+      "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-control.json",
+      "kind": "SOURCE_BOUND",
+      "payload": {
+        "checkpoint_sha256": "ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53",
+        "source": {
+          "actual": {
+            "sha256": "582187fcec26b17f097ae72a998437424b5a74f91fedd68f1ac86581f8714671",
+            "size_bytes": 82604420
+          },
+          "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-control.json",
+          "expected": {
+            "file_name": "s180-e0-control.json",
+            "sha256": "582187fcec26b17f097ae72a998437424b5a74f91fedd68f1ac86581f8714671",
+            "size_bytes": 82604420
+          },
+          "failure_receipt": null
+        }
+      },
+      "previous_sha256": "34b7c60d51006e83fa9eec3a4c97de8b13630310fedb85cfa387bb4d7a7465d6",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 79883,
+      "timestamp_unix_ns": 1795716707878239597
+    },
+    "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-measurement-consumer.bin": {
+      "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-measurement-consumer.bin",
+      "kind": "SOURCE_BOUND",
+      "payload": {
+        "checkpoint_sha256": "ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53",
+        "source": {
+          "actual": {
+            "sha256": "c8f6eab31cc23ff76490f58f56f35fb9fb623337c8e1a52c10858037c239d68a",
+            "size_bytes": 160263040
+          },
+          "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-measurement-consumer.bin",
+          "expected": {
+            "file_name": "s180-e0-measurement-consumer.bin",
+            "sha256": "c8f6eab31cc23ff76490f58f56f35fb9fb623337c8e1a52c10858037c239d68a",
+            "size_bytes": 160263040
+          },
+          "failure_receipt": null
+        }
+      },
+      "previous_sha256": "b0734b9a84dfb4e01680f5583f28ddb3ad2cf72f6f3f54c6648f67cb51bd2d68",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 79879,
+      "timestamp_unix_ns": 1795716702189753011
+    },
+    "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-measurement-producer.bin": {
+      "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-measurement-producer.bin",
+      "kind": "SOURCE_BOUND",
+      "payload": {
+        "checkpoint_sha256": "ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53",
+        "source": {
+          "actual": {
+            "sha256": "037456f71cce6d29d39bcfadb2f909c9cdfb4e3015069bc66300bf6a304007f2",
+            "size_bytes": 210345240
+          },
+          "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-measurement-producer.bin",
+          "expected": {
+            "file_name": "s180-e0-measurement-producer.bin",
+            "sha256": "037456f71cce6d29d39bcfadb2f909c9cdfb4e3015069bc66300bf6a304007f2",
+            "size_bytes": 210345240
+          },
+          "failure_receipt": null
+        }
+      },
+      "previous_sha256": "dea1e1c06f3bad0b1a260f867806fc8692489ffa9812c333621ecaad5079a492",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 79878,
+      "timestamp_unix_ns": 1795716700773729547
+    },
+    "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-measurement-schedule.bin": {
+      "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-measurement-schedule.bin",
+      "kind": "SOURCE_BOUND",
+      "payload": {
+        "checkpoint_sha256": "ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53",
+        "source": {
+          "actual": {
+            "sha256": "0c75e051822a8c6460d0be14477ebe1204fa0168635f1d5cf67f4dc4fd68ab6f",
+            "size_bytes": 10016440
+          },
+          "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-measurement-schedule.bin",
+          "expected": {
+            "file_name": "s180-e0-measurement-schedule.bin",
+            "sha256": "0c75e051822a8c6460d0be14477ebe1204fa0168635f1d5cf67f4dc4fd68ab6f",
+            "size_bytes": 10016440
+          },
+          "failure_receipt": null
+        }
+      },
+      "previous_sha256": "274260c5163a228fbb56f982031a8c04a7ad7901ad405a93253a6d28a896be9b",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 79882,
+      "timestamp_unix_ns": 1795716706450832198
+    },
+    "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-node-order.bin": {
+      "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-node-order.bin",
+      "kind": "SOURCE_BOUND",
+      "payload": {
+        "checkpoint_sha256": "ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53",
+        "source": {
+          "actual": {
+            "sha256": "314560888cbd1d0ca9464cc91ae0f2d6ea710f6f2c64a93de1ebaa7b653d4a41",
+            "size_bytes": 4104
+          },
+          "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-node-order.bin",
+          "expected": {
+            "file_name": "s180-e0-node-order.bin",
+            "sha256": "314560888cbd1d0ca9464cc91ae0f2d6ea710f6f2c64a93de1ebaa7b653d4a41",
+            "size_bytes": 4104
+          },
+          "failure_receipt": null
+        }
+      },
+      "previous_sha256": "33c788e5e77fa65e8b976e7133a69286fadb887db5392fb2e590e26deef96e43",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 79880,
+      "timestamp_unix_ns": 1795716703605913348
+    },
+    "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-warmup-consumer.bin": {
+      "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-warmup-consumer.bin",
+      "kind": "SOURCE_BOUND",
+      "payload": {
+        "checkpoint_sha256": "ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53",
+        "source": {
+          "actual": {
+            "sha256": "fcf437e345c6521760bfcc16ef0eac20da74769f8239d29b84a328a6877fef9c",
+            "size_bytes": 799817984
+          },
+          "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-warmup-consumer.bin",
+          "expected": {
+            "file_name": "s180-e0-warmup-consumer.bin",
+            "sha256": "fcf437e345c6521760bfcc16ef0eac20da74769f8239d29b84a328a6877fef9c",
+            "size_bytes": 799817984
+          },
+          "failure_receipt": null
+        }
+      },
+      "previous_sha256": "2800d0168e35cc2a0e51b1003e5ff040ce24de0886a5e6e623ebb87e94772f07",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 79877,
+      "timestamp_unix_ns": 1795716699356302278
+    },
+    "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-warmup-producer.bin": {
+      "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-warmup-producer.bin",
+      "kind": "PUBLISHED",
+      "payload": {
+        "archive_name": "65c7bcdb9ec81a2f0d1ccd6c9edbdcdfbb8cb9c388b32a4380e9f87840a319b6.cpfa",
+        "checkpoint_sha256": "ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53",
+        "header": {
+          "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-warmup-producer.bin",
+          "artifact_role": "S180_PRIMARY_RAW",
+          "block_count": 765,
+          "block_size_bytes": 1376256,
+          "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+          "canonical_sha256": "96d59de36dfd7e4a88af6a7b93a15f4dc0134562f7ea05bf191087c05017ecbd",
+          "canonical_size_bytes": 1051973328,
+          "checksum_flag": 1,
+          "codec_id": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+          "compression_level": 3,
+          "content_size_flag": 1,
+          "dictionary_id_flag": 0,
+          "encoder_sha256": "c34056b6059c3936499fca3156b981ecfe7903b80153a917f76e9193987988ea",
+          "fallback_reason": null,
+          "implementation_profile_sha256": "23fac285def38a913d4fbb2727eebdb4cda0a18a8f9352bfa9aafa6bee3ca9f6",
+          "phase": "warmup",
+          "policy_id": "EXT007-FORMAL-LOSSLESS-STAND-PRIMARY-v1",
+          "row_bytes": 168,
+          "row_count": 6261746,
+          "run_id": "CPU-PREFETCH-V5-D310-S180-1:C137:R000:WARMUP",
+          "schema_version": "cpu-prefetch-formal-archive-header/1",
+          "window_log": 22,
+          "worker": "producer",
+          "worker_threads": 1,
+          "zstd_library_sha256": "f023d49e85fb22057bfdd21857263d2638b73356c06f3b342f678a75212379f8",
+          "zstd_version": "1.5.7"
+        },
+        "physical": {
+          "sha256": "c01a0a23b2b351b3a61fa1528d0fb2c5ee701470c3f40a577fe194244c838122",
+          "size_bytes": 143532789
+        },
+        "role": {
+          "artifact_role": "S180_PRIMARY_RAW",
+          "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+          "layout": "producer"
+        },
+        "source": {
+          "actual": {
+            "sha256": "96d59de36dfd7e4a88af6a7b93a15f4dc0134562f7ea05bf191087c05017ecbd",
+            "size_bytes": 1051973328
+          },
+          "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-warmup-producer.bin",
+          "expected": {
+            "file_name": "s180-e0-warmup-producer.bin",
+            "sha256": "96d59de36dfd7e4a88af6a7b93a15f4dc0134562f7ea05bf191087c05017ecbd",
+            "size_bytes": 1051973328
+          },
+          "failure_receipt": null
+        },
+        "storage_domain_id": "CPU-PREFETCH-V5-V23-STAND-RAID",
+        "verified_at_unix_ns": 1795716761005400051
+      },
+      "previous_sha256": "ff3177cf0f57455ea4f889d80db02c82922b3138364103326195c5ca25c430ba",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 79887,
+      "timestamp_unix_ns": 1795716763421100977
+    },
+    "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-warmup-schedule.bin": {
+      "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-warmup-schedule.bin",
+      "kind": "SOURCE_BOUND",
+      "payload": {
+        "checkpoint_sha256": "ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53",
+        "source": {
+          "actual": {
+            "sha256": "115042ad76bbbeb4f9fa49c652a6db0fb47f4922e4bdbb09eb063bd80130ed3f",
+            "size_bytes": 50093968
+          },
+          "artifact_id": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d:s180-e0-warmup-schedule.bin",
+          "expected": {
+            "file_name": "s180-e0-warmup-schedule.bin",
+            "sha256": "115042ad76bbbeb4f9fa49c652a6db0fb47f4922e4bdbb09eb063bd80130ed3f",
+            "size_bytes": 50093968
+          },
+          "failure_receipt": null
+        }
+      },
+      "previous_sha256": "c0160a9a1697fd4ecc6154f3553ee1af6a0da0fd9d02954f59c5083de5c81f18",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 79881,
+      "timestamp_unix_ns": 1795716705034081003
+    }
+  },
+  "limits": {
+    "authority_expiry_monotonic_ns": 2226238201261109,
+    "broker_address_space_bytes": 2147483648,
+    "cleanup_reserve_ns": 10000000000,
+    "codec_address_space_bytes": 2147483648,
+    "deadline_ns": 2226238201261109,
+    "max_children": 24,
+    "max_console_bytes": 16384,
+    "max_input_bytes": 16777216,
+    "max_result_bytes": 2097152
+  },
+  "metadata_count": 9696,
+  "observed_at_utc": "2026-11-26T18:45:19.328598+00:00",
+  "pending": [
+    [
+      "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d",
+      "ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53"
+    ]
+  ],
+  "replay_seconds": 25.905512239,
+  "sequence": 79889,
+  "staging_files": [],
+  "tip": "441346e85a636137f37a66189f50cff4fc17b2dcc5cea8defccac8524c56f809"
+}

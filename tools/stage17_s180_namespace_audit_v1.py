@@ -15,7 +15,7 @@ import stage17_public_namespace_audit_v1 as public
 BLUEPRINT_SHA256 = "e95183365023a06b9da0d6cdff042bce556b9eb60c701dfb0f9e6df6ca22685c"
 SCHEMA = "cpu-prefetch-stage17-s180-prospective-identities/1"
 AUDIT_SCHEMA = "cpu-prefetch-stage17-s180-namespace-audit/1"
-STAND_AUDIT_SCHEMA = "cpu-prefetch-stage17-s180-namespace-audit/4"
+STAND_AUDIT_SCHEMA = "cpu-prefetch-stage17-s180-namespace-audit/5"
 LEDGER_SCHEMA = "cpu-prefetch-stage17-formal-representation-ledger/1"
 REQUIRED_PLANS = (*public.FAMILIES, public.PLAN_SHA,
     "4a0eb6531c93141b1215a5aa5c18bae0831a0d6f4d6e80f949856c77d9b9fda8",
@@ -60,6 +60,15 @@ THIRD_RESERVATION = dict(file_name='s180-reservation-'+THIRD_PLAN_SHA+'.json',si
     sha256='d6596a732386988ac100d04cbcf4a513f51e6ceacf8818dceebc3fd186671908')
 THIRD_APPROVAL = 'docs/evidence/stage17/PILOT-D378-ACCEPTED-20261125-01/owner-acceptance.json'
 THIRD_APPROVAL_SHA = '26c0b2c7c655769bc48730bb8acc95ae54966913052a5888d6477a21dc1b561d'
+
+FOURTH_PLAN_SHA='5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d'
+FOURTH_PLAN_SIZE=3285609
+FOURTH_PLAN='local-authoring-cpuprefetchv5-32/s180-d380-1/source-author/plan.json'
+FOURTH_RECORD={'file_name': '0000000000079872.json', 'size_bytes': 767, 'sha256': 'd528b169d7a1408ed89d574350167f9c3ef5a80e4550e47e1132286b19f69102'}
+FOURTH_EXTENSION={'file_name': 's180-extension-5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d.json', 'size_bytes': 938, 'sha256': 'bf84c669d721eb3781f66e0a5fff97e8ceaa334e0209f4e796e0c932e0865651'}
+FOURTH_RESERVATION={'file_name': 's180-reservation-5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d.json', 'size_bytes': 923, 'sha256': '865e3b0223e9bb25913b4716b7fbe05321e599dabde8c4f4f12a5788e1250a9a'}
+FOURTH_APPROVAL='docs/evidence/stage17/PILOT-D380-ACCEPTED-20261126-01/owner-acceptance.json'
+FOURTH_APPROVAL_SHA='c9b94d6e9e51e7e02f047588aed1c442f7b18d6e237ff050e3c0552138cd1313'
 
 
 def sha(value):
@@ -177,7 +186,7 @@ def _clone(function,scope):
     return result
 
 
-def _retained_history(base,blueprint,matcher,read,children,snapshot,limits,*,second=False,third=False,tip=None):
+def _retained_history(base,blueprint,matcher,read,children,snapshot,limits,*,second=False,third=False,fourth=False,tip=None):
     """Recognize one member of the exact retained chain; keep public collisions.
 
     Require exact protected bytes, an empty unadmitted directory and known tip.
@@ -191,6 +200,10 @@ def _retained_history(base,blueprint,matcher,read,children,snapshot,limits,*,sec
         family,plan_path,plan_size=THIRD_PLAN_SHA,THIRD_PLAN,THIRD_PLAN_SIZE
         record_ref,extension_ref,reservation_ref=THIRD_RECORD,THIRD_EXTENSION,THIRD_RESERVATION
         approval_ref,approval_sha,decision=THIRD_APPROVAL,THIRD_APPROVAL_SHA,'D378'
+    if fourth:
+        family,plan_path,plan_size=FOURTH_PLAN_SHA,FOURTH_PLAN,FOURTH_PLAN_SIZE
+        record_ref,extension_ref,reservation_ref=FOURTH_RECORD,FOURTH_EXTENSION,FOURTH_RESERVATION
+        approval_ref,approval_sha,decision=FOURTH_APPROVAL,FOURTH_APPROVAL_SHA,'D380'
     tip=record_ref if tip is None else tip
     approval_path=Path(__file__).resolve().parents[1]/approval_ref
     approval_raw=read(approval_path)
@@ -222,6 +235,9 @@ def _retained_history(base,blueprint,matcher,read,children,snapshot,limits,*,sec
     if third:
         public.require(record['sequence']==int(Path(SECOND_RECORD['file_name']).stem)+1
             and record['previous_sha256']==SECOND_RECORD['sha256'],'original retained third ledger chain differs')
+    if fourth:
+        public.require(record['sequence']==int(Path(THIRD_RECORD['file_name']).stem)+1
+            and record['previous_sha256']==THIRD_RECORD['sha256'],'original retained fourth ledger chain differs')
     directory=program/'working'/family;snapshot(directory);st=directory.stat(follow_symlinks=False)
     public.require(stat.S_ISDIR(st.st_mode) and st.st_uid==RETAINED_OWNER and not st.st_mode&0o022
         and (st.st_dev,st.st_ino)==(record['payload']['device'],record['payload']['inode']),
@@ -302,13 +318,16 @@ def audit(mode,base,blueprint,*,limits=public.Limits()):
         try:
             has_second=SECOND_PLAN_SHA in matcher.registered_plans
             has_third=THIRD_PLAN_SHA in matcher.registered_plans
+            has_fourth=FOURTH_PLAN_SHA in matcher.registered_plans
+            public.require(not has_fourth or has_third,'fourth original omits preceding retained family')
             public.require(not has_third or has_second,'third original omits preceding retained family')
-            tip=THIRD_RECORD if has_third else SECOND_RECORD if has_second else RETAINED_RECORD
+            tip=FOURTH_RECORD if has_fourth else THIRD_RECORD if has_third else SECOND_RECORD if has_second else RETAINED_RECORD
             review=_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,
                 tip=tip)
             reviews=[review]
             if has_second:reviews.append(_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,second=True,tip=tip))
             if has_third:reviews.append(_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,third=True,tip=tip))
+            if has_fourth:reviews.append(_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,fourth=True,tip=tip))
             for item in reviews:
                 result['historical_plan_sha256']=sorted(set(result['historical_plan_sha256'])|{item['plan_binding']['sha256']})
                 result['checked_inventory'].append(dict(item['plan_binding'],metadata_status='EXACT_APPROVED_RETAINED_S180_PLAN'))

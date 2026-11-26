@@ -26,8 +26,8 @@ import stage17_s180_environment_v1 as environment
 APPROVAL_PATH='docs/evidence/stage17/PILOT-D333-ACCEPTED-20261123-01/owner-acceptance.json'
 APPROVAL_SHA='5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019'
 ROOT=environment.EVIDENCE.parent/'compaction'
-UNIT='cpu-prefetch-s180-operator-7.service'
-RECOVERY_SCRIPT=Path('/run/cpu-prefetch-s180-operator-7/stop_post.py')
+UNIT='cpu-prefetch-s180-operator-8.service'
+RECOVERY_SCRIPT=Path('/run/cpu-prefetch-s180-operator-8/stop_post.py')
 OPERATOR_CGROUP=Path('/sys/fs/cgroup')/UNIT
 PYTHON=Path('/usr/bin/python3.14')
 NATIVE_SHA='ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1'
@@ -263,6 +263,25 @@ class _Lease(original.Guard):
         return dict(super().expected_lease(),scope='D333-S180-v1',owner_sha256=self.owner_sha256)
 
 
+def _owner_bytes(value):
+    """Encode the fixed owner for equality with its already accepted JCS bytes.
+
+    Fail closed if the fast encoder cannot reproduce those exact bytes. Check
+    JSON types explicitly: stdlib JSON alone also accepts tuples and integer
+    dictionary keys, which must never alias a different original JSON value.
+    """
+    pending=[value]
+    while pending:
+        item=pending.pop();kind=type(item)
+        require(kind in (dict,list,str,int,float,bool,type(None)),'guard owner contains a non-JSON value')
+        if kind is dict:
+            require(all(type(k) is str for k in item),'guard owner contains a non-string JSON key')
+            pending.extend(item.values())
+        elif kind is list:pending.extend(item)
+    return json.dumps(value,ensure_ascii=False,allow_nan=False,sort_keys=True,
+        separators=(',',':')).encode('utf-8')
+
+
 class _OwnedCompaction:
     def __init__(self,*,token,owner,owner_raw,guard,supervision):
         require(token is _TOKEN,'actual owned preparation required')
@@ -273,7 +292,7 @@ class _OwnedCompaction:
         require(not self.closed and self.pid==os.getpid(),'guard is closed or belongs to another process')
         require(_identity(original.LEASE)==self.lease_identity==list((os.fstat(self.guard.fd).st_dev,os.fstat(self.guard.fd).st_ino))
             and _root_file(ROOT/'owner.json',OWNER_LIMIT)==self.owner_raw
-            and archive.canonical(self.owner)==self.owner_raw,'guard ownership/record changed')
+            and _owner_bytes(self.owner)==self.owner_raw,'guard ownership/record changed')
         self.supervision.check()
 
     def check(self,*,boundary,ordinal=None):

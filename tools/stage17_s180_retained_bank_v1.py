@@ -1,4 +1,4 @@
-"""D380 fixed original-bank custody; metadata checks never grant provenance.
+"""D381 fixed original-bank custody; metadata checks never grant provenance.
 
 The new process retains the original lease and epochs. Only the existing D323
 accepted-generator verifier can establish source provenance and seal payloads.
@@ -18,8 +18,8 @@ import stage17_s180_namespace_admission_v1 as namespaces
 
 archive=namespaces.archive
 ROOT=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1')
-APPROVAL='docs/evidence/stage17/PILOT-D380-ACCEPTED-20261126-01/owner-acceptance.json'
-APPROVAL_SHA='c9b94d6e9e51e7e02f047588aed1c442f7b18d6e237ff050e3c0552138cd1313'
+APPROVAL='docs/evidence/stage17/PILOT-D381-ACCEPTED-20261126-01/owner-acceptance.json'
+APPROVAL_SHA='8976af58f9f8daae12744fb31ff0f861a1d48cf2b90e5c639feeda480cc807c4'
 ORIGINALS={
     'source-author/bank.json':(42141,'ac2e67a71a68c58522875ba8d8b6ec2e69c10f0946f72e1c3256e095cd145859'),
     'source-author/generation-result.json':(841,'0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b'),
@@ -41,11 +41,11 @@ def require(ok,message):
 
 def approval():
     p=Path(__file__).resolve().parents[1]/APPROVAL
-    raw=p.read_bytes();require(hashlib.sha256(raw).hexdigest()==APPROVAL_SHA,'exact D380 acceptance required')
+    raw=p.read_bytes();require(hashlib.sha256(raw).hexdigest()==APPROVAL_SHA,'exact D381 acceptance required')
     v=json.loads(raw)
-    require(v['approved'] is True and v['decision']=='D380' and v['additional_invocations']==1
+    require(v['approved'] is True and v['decision']=='D381' and v['additional_invocations']==1
         and v['source_generation_authorized'] is False and v['verification_and_sealing_cap_seconds']==14400,
-        'D380 acceptance scope differs')
+        'D381 acceptance scope differs')
     return APPROVAL_SHA
 
 

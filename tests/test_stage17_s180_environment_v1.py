@@ -46,6 +46,13 @@ class EnvironmentTests(unittest.TestCase):
             verify_remaining_lifetime=lambda *args:None,restore=self.restore_core,retain=self.retain)
         self.affinity=set(os.sched_getaffinity(0))
 
+    def test_guard_hashes_original_bytes_and_rejects_changed_plan_before_decode(self):
+        owner=self.guard()
+        plan,window=owner._guard(self.sha)
+        self.assertEqual(plan,self.plan);self.assertEqual(window,self.window)
+        original=owner._plan;owner._plan=original+b' '
+        with self.assertRaisesRegex(env.EnvironmentError,'another plan'):owner._guard(self.sha)
+
     def retain(self,path,value):
         self.retained.append((str(path),value));Path(path).write_text(json.dumps(value))
 

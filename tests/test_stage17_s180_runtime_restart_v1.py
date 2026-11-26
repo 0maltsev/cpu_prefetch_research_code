@@ -1,4 +1,4 @@
-"""D380 exact restored runtime-failure and one-window software regressions."""
+"""D381 exact restored admission-deadline and one-window software regressions."""
 import contextlib
 import copy
 import hashlib
@@ -124,6 +124,21 @@ class RestartTests(unittest.TestCase):
         self.stack.enter_context(mock.patch.object(restart.compaction,'_pre_hardware_observation',return_value=self.expected))
         self.stack.enter_context(mock.patch.object(restart.compaction,'_ticks',side_effect=FileNotFoundError))
         return old,source
+
+    def test_completed_plan_support_cannot_mask_resource_admission_or_a_different_image(self):
+        for mutate in (
+                lambda p:p.update(scoped_ext008_semantics_verified=False),
+                lambda p:p.update(full_programme_resource_admission=True),
+                lambda p:p['runtime_identity_bridge'].update(same_image_verified=False),
+                lambda p:p['runtime_identity_bridge']['pilot_runtime_binding'].update(sha256='f'*64)):
+            docs=copy.deepcopy(self.documents);mutate(docs['plan-admission/plan-evidence.json'])
+            with self.assertRaisesRegex(restart.RestartError,'completed plan bridge'):
+                self.assess(documents=docs)
+
+    def test_extra_plan_support_file_is_not_accepted_as_old_verified_evidence(self):
+        old,_=self.prepare_files();(old/'plan-admission/unbound.json').write_bytes(b'{}')
+        with self.assertRaisesRegex(restart.RestartError,'plan-support inventory'):
+            restart.verify_previous(hardware_prestate=[],deadline_ns=self.now+30*10**9)
 
     def test_actual_metadata_replay_preserves_originals_and_constructs_no_source_owner(self):
         old,_=self.prepare_files();before={p:p.read_bytes() for p in old.rglob('*') if p.is_file()}

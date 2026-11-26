@@ -115,6 +115,15 @@ class CompactionTests(unittest.TestCase):
         result=owned.check(boundary='FAMILY_ENTRY')
         self.assertFalse(result['execution_authority']);self.assertEqual(result['requested_value'],0)
 
+    def test_fixed_owner_encoder_matches_canonical_bytes_and_rejects_json_aliases(self):
+        value=dict(a=[None,True,False,0,2**64-1,'é'],z=dict(cpu=8))
+        self.assertEqual(compaction._owner_bytes(value),compaction.archive.canonical(value))
+        for bad in (dict(a=(1,2)),{1:'alias'},dict(a=b'bytes')):
+            with self.subTest(value=bad),self.assertRaises(compaction.CompactionError):
+                compaction._owner_bytes(bad)
+        self.assertNotEqual(compaction._owner_bytes(dict(cpu=True)),compaction.archive.canonical(dict(cpu=1)))
+        self.assertNotEqual(compaction._owner_bytes(dict(cpu=1.0)),compaction.archive.canonical(dict(cpu=1)))
+
     def test_actual_script_hash_and_loaded_systemd_command_are_required(self):
         root=self.hardware.root;script=root/'verified-stop-post.py';script.write_bytes(compaction.stop_post_script());script.chmod(0o444)
         image=compaction.runtime.ImageBinding(script,script.stat().st_size,hashlib.sha256(script.read_bytes()).hexdigest())

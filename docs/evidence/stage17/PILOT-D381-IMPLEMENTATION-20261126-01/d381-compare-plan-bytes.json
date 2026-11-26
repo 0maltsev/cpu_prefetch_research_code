@@ -1,0 +1,17 @@
+{
+  "software_only": true,
+  "hardware_writes": 0,
+  "captures": 0,
+  "source_payload_bytes_read": 0,
+  "exact_plan_identity_equal": true,
+  "timings": [
+    {
+      "name": "original_plan_identity",
+      "elapsed_ns": 779927460
+    },
+    {
+      "name": "repaired_plan_identity",
+      "elapsed_ns": 8466875
+    }
+  ]
+}

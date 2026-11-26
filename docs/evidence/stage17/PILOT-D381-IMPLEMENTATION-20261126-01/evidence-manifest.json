@@ -1,0 +1,96 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "0b9c212491591e3c6382b24eedd9843e45fd5382f9132c8ca3242e5f9483f2a5",
+      "size_bytes": 3781
+    },
+    {
+      "path": "d381-affected-ctest.log",
+      "sha256": "f34b11cbc25b6f41bf0c2f1718d9b22b707fd1e8ae8251d73e5c724d59a8c96b",
+      "size_bytes": 19184
+    },
+    {
+      "path": "d381-compaction.log",
+      "sha256": "fce5c0002746b10e84bc2033b6a4c93433054c08632d521bac5dae05430d1e9e",
+      "size_bytes": 57223
+    },
+    {
+      "path": "d381-compare-cold.json",
+      "sha256": "4c7ad6c8bf08f47d8b53c5dd0b16108ca4871840a78b07ccf3f169c4ded92ef0",
+      "size_bytes": 868
+    },
+    {
+      "path": "d381-compare-cold.py",
+      "sha256": "dbb6238596bd8f2b05e5f9621ef36a0f7b3ff72c01f2d16b273e8b2c7cc8f29b",
+      "size_bytes": 57160
+    },
+    {
+      "path": "d381-compare-plan-bytes.json",
+      "sha256": "0fe2fe5dfd520543e67f132f8907f453dd9cb80c1b044bd3d53315a50841037d",
+      "size_bytes": 323
+    },
+    {
+      "path": "d381-compare-plan-bytes.py",
+      "sha256": "b896b4ae28272a6c9404ffb02d700b3f10ce88748a1d0a10fc2f28bbfbdd6f85",
+      "size_bytes": 1720
+    },
+    {
+      "path": "d381-contract-checks-final.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "d381-contract-checks-provisioned.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "d381-contract-checks.log",
+      "sha256": "c0b6488ba120aedeb8bb0f4598264aadbcee1edf5df0d14c165d984272d44075",
+      "size_bytes": 30779
+    },
+    {
+      "path": "d381-environment.log",
+      "sha256": "b73e8cf2729d60366f6e30d603e35c330838465f0523a57b10e74f4a5642c93c",
+      "size_bytes": 5541
+    },
+    {
+      "path": "d381-final-isolated-ctest.log",
+      "sha256": "db79984326186541b3eb80cab2c8301bcba522ee0691507b8b6b313e91bb366f",
+      "size_bytes": 3543
+    },
+    {
+      "path": "d381-focused-fakeroot.log",
+      "sha256": "8f6f032eef36f9dc5c43bde11b1dc67cebea36ff469a9e8986cf6501d0858d13",
+      "size_bytes": 690
+    },
+    {
+      "path": "d381-isolated-boundary-tests.log",
+      "sha256": "a27ee2855da1d26b3509033d9959483801e40b6cb3b706b37bc9e3b313b775ca",
+      "size_bytes": 102865
+    },
+    {
+      "path": "d381-launcher-host.log",
+      "sha256": "6cd6e29b95e58a3989932bebef648bb236bbb5e49421f5f093a910b004bc7252",
+      "size_bytes": 24926
+    },
+    {
+      "path": "d381-profile-cold.json",
+      "sha256": "01b7e266c9dfcf94a3c5c8c7fe1beaa2c1a2910a257593bf8899ff37dc339cb8",
+      "size_bytes": 7600
+    },
+    {
+      "path": "d381-profile-cold.py",
+      "sha256": "018ef3272efdfc7de935499cf4cc45e67a4610e126c29b1376162e7781cd15f3",
+      "size_bytes": 2201
+    },
+    {
+      "path": "d381-runtime-guard-dev.log",
+      "sha256": "95ee8324b3b2fb83c45fdceb3dcd5e3728556347e7d12ffdfef7131cd1c104b2",
+      "size_bytes": 111
+    }
+  ],
+  "software_only": true,
+  "stage17_complete": false
+}

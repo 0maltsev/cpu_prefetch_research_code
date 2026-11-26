@@ -1,0 +1,1257 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 659: runner.s180_launcher_v1
+    Start 681: runner.s180_q15_authority_v1
+1/6 Test #681: runner.s180_q15_authority_v1 ............   Passed    0.87 sec
+    Start 683: runner.s180_qualification_evidence_v1
+2/6 Test #683: runner.s180_qualification_evidence_v1 ...***Failed   14.55 sec
+EEEEEEEEEEE.sE.
+======================================================================
+ERROR: test_actual_ten_typed_envelopes_keep_source_producer_identities_and_limits (__main__.EvidenceTests.test_actual_ten_typed_envelopes_keep_source_producer_identities_and_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 79, in test_actual_ten_typed_envelopes_keep_source_producer_identities_and_limits
+    owner=self.completed();export=self.publish(owner);proof=export.proof(plan_sha256=self.f.hardware.sha)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_author_deadline_failure_retains_pid_and_quiescence (__main__.EvidenceTests.test_author_deadline_failure_retains_pid_and_quiescence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 167, in test_author_deadline_failure_retains_pid_and_quiescence
+    owner=self.completed();original=evidence._before
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_background_thread_blocks_author_before_export_namespace (__main__.EvidenceTests.test_background_thread_blocks_author_before_export_namespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 187, in test_background_thread_blocks_author_before_export_namespace
+    owner=self.completed();release=threading.Event();thread=threading.Thread(target=release.wait)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_changed_clock_raw_is_rejected_before_any_export (__main__.EvidenceTests.test_changed_clock_raw_is_rejected_before_any_export)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 162, in test_changed_clock_raw_is_rejected_before_any_export
+    owner=self.completed();path=evidence.q15.clocks.ROOT/'far/clock-raw.json';path.write_bytes(path.read_bytes()+b' ')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_changed_export_directory_and_unexpected_file_reject (__main__.EvidenceTests.test_changed_export_directory_and_unexpected_file_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 134, in test_changed_export_directory_and_unexpected_file_reject
+    owner=self.completed();export=self.publish(owner);(self.root/'unexpected.json').write_text('{}')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_changed_export_latches_without_republishing (__main__.EvidenceTests.test_changed_export_latches_without_republishing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 127, in test_changed_export_latches_without_republishing
+    owner=self.completed();export=self.publish(owner);path=self.root/'far-SELECTED_PAIR_CLOCK.json';raw=path.read_bytes()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_changed_original_signature_latches_completed_owner_even_if_restored (__main__.EvidenceTests.test_changed_original_signature_latches_completed_owner_even_if_restored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 113, in test_changed_original_signature_latches_completed_owner_even_if_restored
+    owner=self.completed();path=self.f.root/'q15-r-authorization.json.sig';raw=path.read_bytes();path.write_bytes(raw+b'x')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_completed_evidence_survives_action_expiry_without_run_authority (__main__.EvidenceTests.test_completed_evidence_survives_action_expiry_without_run_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 105, in test_completed_evidence_survives_action_expiry_without_run_authority
+    owner=self.completed();export=self.publish(owner);before=owner.proof(plan_sha256=self.f.hardware.sha)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_existing_export_directory_is_never_adopted_or_modified (__main__.EvidenceTests.test_existing_export_directory_is_never_adopted_or_modified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 138, in test_existing_export_directory_is_never_adopted_or_modified
+    owner=self.completed();self.root.mkdir(mode=0o700);marker=self.root/'historical';marker.write_bytes(b'retain')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_helper_failure_retains_partial_output_stops_and_proves_cleanup (__main__.EvidenceTests.test_helper_failure_retains_partial_output_stops_and_proves_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 150, in test_helper_failure_retains_partial_output_stops_and_proves_cleanup
+    owner=self.completed();original=evidence._author
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_late_export_cannot_reset_original_qualification_deadline (__main__.EvidenceTests.test_late_export_cannot_reset_original_qualification_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 144, in test_late_export_cannot_reset_original_qualification_deadline
+    owner=self.completed();proof=owner.proof(plan_sha256=self.f.hardware.sha)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_wrong_builder_binding_is_rejected_without_namespace (__main__.EvidenceTests.test_wrong_builder_binding_is_rejected_without_namespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 181, in test_wrong_builder_binding_is_rejected_without_namespace
+    owner=self.completed();bad=evidence.runtime.ImageBinding(self.helper,self.helper_image.size_bytes,'f'*64)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py", line 73, in completed
+    prepared=self.f.prepare();self.f.execute(prepared);return prepared.completed()
+                              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+----------------------------------------------------------------------
+Ran 15 tests in 14.062s
+
+FAILED (errors=12, skipped=1)
+
+    Start 682: runner.s180_q15_session_v1
+3/6 Test #659: runner.s180_launcher_v1 .................***Failed   28.77 sec
+EEEEE...E.EE.E.E..
+======================================================================
+ERROR: test_attempt_cannot_dispatch_twice (__main__.LauncherTests.test_attempt_cannot_dispatch_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 223, in test_attempt_cannot_dispatch_twice
+    self.run_case('exit')
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 355, in _execute_verified
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 201, in _execute_verified
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_bad_independent_restoration_never_promotes_success (__main__.LauncherTests.test_bad_independent_restoration_never_promotes_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 244, in test_bad_independent_restoration_never_promotes_success
+    result=self.run_case('exit',restore_environment=bad)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 355, in _execute_verified
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 201, in _execute_verified
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_escaped_descendant_is_reaped_before_environment_restoration (__main__.LauncherTests.test_escaped_descendant_is_reaped_before_environment_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 206, in test_escaped_descendant_is_reaped_before_environment_restoration
+    result=self.run_case('descendant')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 355, in _execute_verified
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 201, in _execute_verified
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_failed_capture_uses_real_broker_stop_ack_then_allows_native_finalization (__main__.LauncherTests.test_failed_capture_uses_real_broker_stop_ack_then_allows_native_finalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 189, in test_failed_capture_uses_real_broker_stop_ack_then_allows_native_finalization
+    result=self.run_case('stop')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 355, in _execute_verified
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 201, in _execute_verified
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_failure_after_marker_publication_restores_without_dispatch_or_retry (__main__.LauncherTests.test_failure_after_marker_publication_restores_without_dispatch_or_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 232, in test_failure_after_marker_publication_restores_without_dispatch_or_retry
+    result=launch._execute_verified(**self.arguments())
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 355, in _execute_verified
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 201, in _execute_verified
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_native_console_exhaustion_stops_and_reaps_owned_group (__main__.LauncherTests.test_native_console_exhaustion_stops_and_reaps_owned_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 197, in test_native_console_exhaustion_stops_and_reaps_owned_group
+    result=self.run_case('spam')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 355, in _execute_verified
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 201, in _execute_verified
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_preexec_membership_mismatch_never_executes_native_endpoint (__main__.LauncherTests.test_preexec_membership_mismatch_never_executes_native_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 174, in test_preexec_membership_mismatch_never_executes_native_endpoint
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 355, in _execute_verified
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 201, in _execute_verified
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_preexec_placement_writes_only_child_pid_verifies_membership_and_affinity (__main__.LauncherTests.test_preexec_placement_writes_only_child_pid_verifies_membership_and_affinity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 160, in test_preexec_placement_writes_only_child_pid_verifies_membership_and_affinity
+    result=self.run_case('exit',native_partition=dict(descriptor=fd,relative_path=membership,
+        controller_cpu=min(os.sched_getaffinity(0))))
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 355, in _execute_verified
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 201, in _execute_verified
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_real_fixed_dispatch_reads_all36_sources_and_retains_nonzero_exit (__main__.LauncherTests.test_real_fixed_dispatch_reads_all36_sources_and_retains_nonzero_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 134, in test_real_fixed_dispatch_reads_all36_sources_and_retains_nonzero_exit
+    result=self.run_case('exit')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 355, in _execute_verified
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 201, in _execute_verified
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_sigterm_runs_cleanup_and_restoration_then_restores_handlers (__main__.LauncherTests.test_sigterm_runs_cleanup_and_restoration_then_restores_handlers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 202, in test_sigterm_runs_cleanup_and_restoration_then_restores_handlers
+    result=self.run_case('interrupt')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 355, in _execute_verified
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 201, in _execute_verified
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+----------------------------------------------------------------------
+Ran 18 tests in 28.392s
+
+FAILED (errors=10)
+
+    Start 694: runner.s180_restart_reservation_v1
+4/6 Test #694: runner.s180_restart_reservation_v1 ......   Passed    1.19 sec
+    Start 691: runner.s180_runtime_restart_v1
+5/6 Test #691: runner.s180_runtime_restart_v1 ..........   Passed    0.44 sec
+6/6 Test #682: runner.s180_q15_session_v1 ..............***Failed   23.69 sec
+...EEEEEEE.EEEEEEEsEEEEEE...
+======================================================================
+ERROR: test_console_overflow_stops_before_write (__main__.SessionTests.test_console_overflow_stops_before_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 282, in test_console_overflow_stops_before_write
+    with self.assertRaisesRegex(session.SessionError,'console bound'):self.execute()
+                                                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_denied_read_signature_never_spawns_or_signs_write (__main__.SessionTests.test_denied_read_signature_never_spawns_or_signs_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 213, in test_denied_read_signature_never_spawns_or_signs_write
+    self.assertIsNone(self.terminal()['native_pid']);self.stopped()
+                                                     ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 163, in stopped
+    self.assertFalse(value['execution_authority']);self.assertFalse(session.supervisor.ProcfsIdentityModel().direct_children())
+                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_denied_write_signature_reaps_waiting_read_worker (__main__.SessionTests.test_denied_write_signature_reaps_waiting_read_worker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 219, in test_denied_write_signature_reaps_waiting_read_worker
+    with self.assertRaisesRegex(ValueError,'write signing denied'):self.execute(signer=denied)
+                                                                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_escaped_child_is_reaped_and_rejects_success (__main__.SessionTests.test_escaped_child_is_reaped_and_rejects_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 277, in test_escaped_child_is_reaped_and_rejects_success
+    with self.assertRaisesRegex(session.SessionError,'abnormal cleanup'):self.execute()
+                                                                         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_exceeded_native_counter_tolerance_stops (__main__.SessionTests.test_exceeded_native_counter_tolerance_stops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 263, in test_exceeded_native_counter_tolerance_stops
+    with self.assertRaisesRegex(session.SessionError,'counter tolerance'):self.execute()
+                                                                          ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_existing_incomplete_ready_file_waits_for_actual_pipe_barrier (__main__.SessionTests.test_existing_incomplete_ready_file_waits_for_actual_pipe_barrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 198, in test_existing_incomplete_ready_file_waits_for_actual_pipe_barrier
+    with mock.patch.object(session,'_waiting',side_effect=waiting):result=self.execute()
+                                                                          ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_existing_native_counter_tolerance_is_retained (__main__.SessionTests.test_existing_native_counter_tolerance_is_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 259, in test_existing_native_counter_tolerance_is_retained
+    self.assertEqual(self.execute()['document']['status'],'Q15_RW_VERIFIED')
+                     ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_live_write_timeout_reaps_without_retry (__main__.SessionTests.test_live_write_timeout_reaps_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 272, in test_live_write_timeout_reaps_without_retry
+    with self.assertRaisesRegex(session.SessionError,'original Q15 timeout'):self.execute()
+                                                                             ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_migrated_cpu_rejects_before_write_signature (__main__.SessionTests.test_migrated_cpu_rejects_before_write_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 229, in test_migrated_cpu_rejects_before_write_signature
+    with self.assertRaisesRegex(session.SessionError,'CPU/migration'):self.execute()
+                                                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_nonlockfree_atomic_rejects_before_write_signature (__main__.SessionTests.test_nonlockfree_atomic_rejects_before_write_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 234, in test_nonlockfree_atomic_rejects_before_write_signature
+    with self.assertRaisesRegex(session.SessionError,'atomic/layout'):self.execute()
+                                                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_nonzero_write_exit_retains_read_evidence (__main__.SessionTests.test_nonzero_write_exit_retains_read_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 288, in test_nonzero_write_exit_retains_read_evidence
+    with self.assertRaisesRegex(session.SessionError,'abnormal cleanup'):self.execute()
+                                                                         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_one_native_buffer_separate_signed_write_and_verified_restoration (__main__.SessionTests.test_one_native_buffer_separate_signed_write_and_verified_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 170, in test_one_native_buffer_separate_signed_write_and_verified_restoration
+    prepared=self.prepare();result=self.execute(prepared);value=result['document']
+                                   ~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_preexisting_signature_path_is_never_adopted (__main__.SessionTests.test_preexisting_signature_path_is_never_adopted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 225, in test_preexisting_signature_path_is_never_adopted
+    self.assertEqual(self.signed,[]);self.stopped()
+                                     ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 163, in stopped
+    self.assertFalse(value['execution_authority']);self.assertFalse(session.supervisor.ProcfsIdentityModel().direct_children())
+                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_repeat_attempt_and_namespace_never_adopt_completed_work (__main__.SessionTests.test_repeat_attempt_and_namespace_never_adopt_completed_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 292, in test_repeat_attempt_and_namespace_never_adopt_completed_work
+    prepared=self.prepare();self.execute(prepared)
+                            ~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_signing_deadline_interrupts_callback_and_restores_timer_handler (__main__.SessionTests.test_signing_deadline_interrupts_callback_and_restores_timer_handler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 320, in test_signing_deadline_interrupts_callback_and_restores_timer_handler
+    self.stopped()
+    ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 163, in stopped
+    self.assertFalse(value['execution_authority']);self.assertFalse(session.supervisor.ProcfsIdentityModel().direct_children())
+                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_unavailable_procfs_barrier_stops_and_reaps_without_fallback (__main__.SessionTests.test_unavailable_procfs_barrier_stops_and_reaps_without_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 207, in test_unavailable_procfs_barrier_stops_and_reaps_without_fallback
+    with self.assertRaisesRegex(PermissionError,'ptrace access denied'):self.execute()
+                                                                        ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_uninformative_h0_regular_counter_never_authorizes_write (__main__.SessionTests.test_uninformative_h0_regular_counter_never_authorizes_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 249, in test_uninformative_h0_regular_counter_never_authorizes_write
+    with self.assertRaisesRegex(session.SessionError,'distinguish'):self.execute()
+                                                                    ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_wrong_full_restore_readback_fails_despite_zero_exit (__main__.SessionTests.test_wrong_full_restore_readback_fails_despite_zero_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 254, in test_wrong_full_restore_readback_fails_despite_zero_exit
+    with self.assertRaisesRegex(session.SessionError,'apply/restore'):self.execute()
+                                                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_wrong_page_rejects_before_write_signature (__main__.SessionTests.test_wrong_page_rejects_before_write_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 239, in test_wrong_page_rejects_before_write_signature
+    with self.assertRaisesRegex(session.SessionError,'residency'):self.execute()
+                                                                  ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+======================================================================
+ERROR: test_wrong_prefetch_capability_rejects_before_write_signature (__main__.SessionTests.test_wrong_prefetch_capability_rejects_before_write_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 244, in test_wrong_prefetch_capability_rejects_before_write_signature
+    with self.assertRaisesRegex(session.SessionError,'PRFCHW'):self.execute()
+                                                               ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 157, in execute
+    def execute(self,prepared=None,signer=None):return (prepared or self.prepare()).execute(native_image=self.image,signer=signer or self.signer)
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 262, in execute
+    return _execute(self,native_image=native_image,signer=signer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 616, in _execute
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 509, in _execute
+    lease.enter()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 156, in _capture_self
+    nspgid = _parse_integer_vector(fields.get("NSpgid", ""), "NSpgid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 97, in _parse_integer_vector
+    raise SupervisorError(f"empty or nonpositive {label}")
+stage17_process_group_supervisor_v2.SupervisorError: empty or nonpositive NSpgid
+
+----------------------------------------------------------------------
+Ran 28 tests in 23.111s
+
+FAILED (errors=20, skipped=1)
+
+
+50% tests passed, 3 tests failed out of 6
+
+Label Time Summary:
+archive      =  28.77 sec*proc (1 test)
+pilot        =  69.52 sec*proc (6 tests)
+python       =  69.52 sec*proc (6 tests)
+runner       =  69.52 sec*proc (6 tests)
+synthetic    =  69.52 sec*proc (6 tests)
+
+Total Test time (real) =  39.13 sec
+
+The following tests FAILED:
+	659 - runner.s180_launcher_v1 (Failed)                  archive pilot python runner synthetic
+	682 - runner.s180_q15_session_v1 (Failed)               pilot python runner synthetic
+	683 - runner.s180_qualification_evidence_v1 (Failed)    pilot python runner synthetic
+Errors while running CTest

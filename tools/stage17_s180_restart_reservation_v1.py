@@ -1,4 +1,4 @@
-"""D380: retain three exact empty failed reservations, create one fresh directory.
+"""D381: retain four exact empty failed reservations, create one fresh directory.
 
 The original broker, ledger, quota, reservation/admission formats and capture
 checks are unchanged. This qualified parent-only helper grants no capture.
@@ -28,6 +28,11 @@ THIRD_RECORD=base.BoundFile('0000000000079871.json',767,'b21d16df0733b33a221ca3c
 THIRD_EXTENSION=base.BoundFile('s180-extension-'+THIRD_FAMILY+'.json',938,'7b55e64be1f3c646b6e52af99e37c42c6d2146c90c554f8a1dff288fcacf8242')
 THIRD_RESERVATION=base.BoundFile('s180-reservation-'+THIRD_FAMILY+'.json',923,'d6596a732386988ac100d04cbcf4a513f51e6ceacf8818dceebc3fd186671908')
 
+FOURTH_FAMILY='5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d'
+FOURTH_RECORD=base.BoundFile('0000000000079872.json',767,'d528b169d7a1408ed89d574350167f9c3ef5a80e4550e47e1132286b19f69102')
+FOURTH_EXTENSION=base.BoundFile('s180-extension-5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d.json',938,'bf84c669d721eb3781f66e0a5fff97e8ceaa334e0209f4e796e0c932e0865651')
+FOURTH_RESERVATION=base.BoundFile('s180-reservation-5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d.json',923,'865e3b0223e9bb25913b4716b7fbe05321e599dabde8c4f4f12a5788e1250a9a')
+
 
 def require(ok,message):
     if not ok:raise base.CustodyError('S180 restart reservation: '+message)
@@ -56,9 +61,9 @@ def _verify_empty(store,family,record,extension,reservation_binding):
 
 def verify_old_empty(store,*,before_new_family=True):
     restart.approval();store._check()
-    old_families={OLD_FAMILY,SECOND_FAMILY,THIRD_FAMILY}
+    old_families={OLD_FAMILY,SECOND_FAMILY,THIRD_FAMILY,FOURTH_FAMILY}
     extensions={key for key,row in store._families.items() if row.get('storage_extension') is not None}
-    require(len(old_families)==3 and old_families<=extensions and (extensions==old_families if before_new_family else
+    require(len(old_families)==4 and old_families<=extensions and (extensions==old_families if before_new_family else
         extensions<=old_families|{store.family_id}),'only the exact old empty reservations may coexist')
     require(store.family_id not in old_families,'failed directory cannot be adopted')
     first=_verify_empty(store,OLD_FAMILY,OLD_RECORD,OLD_EXTENSION,OLD_RESERVATION)
@@ -68,12 +73,15 @@ def verify_old_empty(store,*,before_new_family=True):
     third=_verify_empty(store,THIRD_FAMILY,THIRD_RECORD,THIRD_EXTENSION,THIRD_RESERVATION)
     require(third['sequence']==second['sequence']+1 and third['previous_sha256']==SECOND_RECORD.sha256,
         'original retained third ledger chain differs')
+    fourth=_verify_empty(store,FOURTH_FAMILY,FOURTH_RECORD,FOURTH_EXTENSION,FOURTH_RESERVATION)
+    require(fourth['sequence']==third['sequence']+1 and fourth['previous_sha256']==THIRD_RECORD.sha256,
+        'original retained fourth ledger chain differs')
     if before_new_family:
-        require(store._sequence==third['sequence']+1 and store._previous==THIRD_RECORD.sha256,
+        require(store._sequence==fourth['sequence']+1 and store._previous==FOURTH_RECORD.sha256,
             'later ledger activity forbids another reservation')
     require(not store._capture_pending and all(s['kind']=='RELEASED' for s in store._states.values()),
         'prior custody is incomplete')
-    return dict(old_family_id=OLD_FAMILY,old_family_ids=[OLD_FAMILY,SECOND_FAMILY,THIRD_FAMILY],
+    return dict(old_family_id=OLD_FAMILY,old_family_ids=[OLD_FAMILY,SECOND_FAMILY,THIRD_FAMILY,FOURTH_FAMILY],
         original_reservation_preserved=True,old_directory_empty=True,
         old_admission_absent=True,old_family_adopted=False,execution_authority=False)
 

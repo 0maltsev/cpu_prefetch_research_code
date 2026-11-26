@@ -1,0 +1,675 @@
+EEEEE.EE.EEEEE.EEEEEEEEE.EEEEEE
+======================================================================
+ERROR: test_actual_durable_prestate_and_extended_lease_are_published_before_control_write (__main__.CompactionTests.test_actual_durable_prestate_and_extended_lease_are_published_before_control_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 42, in test_actual_durable_prestate_and_extended_lease_are_published_before_control_write
+    owned,control,_=self.attach()
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_actual_script_hash_and_loaded_systemd_command_are_required (__main__.CompactionTests.test_actual_script_hash_and_loaded_systemd_command_are_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 134, in test_actual_script_hash_and_loaded_systemd_command_are_required
+    result=compaction.verify_supervision(recovery_script=image,deadline_ns=time.monotonic_ns()+10**9)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 143, in verify_supervision
+    approval();require(os.geteuid()==0,'root supervisor required')
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root supervisor required
+
+======================================================================
+ERROR: test_changed_control_latches_and_cannot_continue_after_it_recovers (__main__.CompactionTests.test_changed_control_latches_and_cannot_continue_after_it_recovers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 81, in test_changed_control_latches_and_cannot_continue_after_it_recovers
+    owned,control,_=self.attach();control.write_text('1\n')
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_changed_original_control_or_unknown_tasks_cannot_be_repaired (__main__.CompactionTests.test_changed_original_control_or_unknown_tasks_cannot_be_repaired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 314, in test_changed_original_control_or_unknown_tasks_cannot_be_repaired
+    control,_,group=self.pre_hardware_fixture();control.write_text('0\n')
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 264, in pre_hardware_fixture
+    compaction.record_pre_hardware(window_binding=self.hardware.window,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hardware_prestate=self.hardware.plan['hardware']['prestate'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 208, in record_pre_hardware
+    require(os.getresuid()==(0,0,0) and _membership(os.getpid())=='/'+UNIT,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'actual fixed root operator required for pre-hardware witness')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: actual fixed root operator required for pre-hardware witness
+
+======================================================================
+ERROR: test_changed_original_msr_blocks_noop_without_repair (__main__.CompactionTests.test_changed_original_msr_blocks_noop_without_repair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 302, in test_changed_original_msr_blocks_noop_without_repair
+    self.pre_hardware_fixture();self.hardware.set_value(8,15)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 264, in pre_hardware_fixture
+    compaction.record_pre_hardware(window_binding=self.hardware.window,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hardware_prestate=self.hardware.plan['hardware']['prestate'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 208, in record_pre_hardware
+    require(os.getresuid()==(0,0,0) and _membership(os.getpid())=='/'+UNIT,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'actual fixed root operator required for pre-hardware witness')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: actual fixed root operator required for pre-hardware witness
+
+======================================================================
+ERROR: test_expired_guard_does_not_renew_deadline_but_can_restore_after_quiescence (__main__.CompactionTests.test_expired_guard_does_not_renew_deadline_but_can_restore_after_quiescence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 102, in test_expired_guard_does_not_renew_deadline_but_can_restore_after_quiescence
+    owned,control,_=self.attach();owned.guard.deadline_ns=time.monotonic_ns()-1
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_failed_platform_restoration_keeps_control_and_lease_quarantined (__main__.CompactionTests.test_failed_platform_restoration_keeps_control_and_lease_quarantined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 68, in test_failed_platform_restoration_keeps_control_and_lease_quarantined
+    owned,control,_=self.attach()
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_foreign_recovery_lease_never_overwrites_a_control (__main__.CompactionTests.test_foreign_recovery_lease_never_overwrites_a_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 238, in test_foreign_recovery_lease_never_overwrites_a_control
+    owned,control,unit=self.recovery_fixture();owned.guard.unlock()
+                       ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 195, in recovery_fixture
+    owned,control,_=self.attach()
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_live_native_partition_prevents_compaction_restoration (__main__.CompactionTests.test_live_native_partition_prevents_compaction_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 90, in test_live_native_partition_prevents_compaction_restoration
+    owned,control,_=self.attach();(self.hardware.cg/'cgroup.procs').write_text('555\n')
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_live_original_source_owner_blocks_noop_recovery (__main__.CompactionTests.test_live_original_source_owner_blocks_noop_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 298, in test_live_original_source_owner_blocks_noop_recovery
+    self.pre_hardware_fixture()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 264, in pre_hardware_fixture
+    compaction.record_pre_hardware(window_binding=self.hardware.window,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hardware_prestate=self.hardware.plan['hardware']['prestate'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 208, in record_pre_hardware
+    require(os.getresuid()==(0,0,0) and _membership(os.getpid())=='/'+UNIT,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'actual fixed root operator required for pre-hardware witness')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: actual fixed root operator required for pre-hardware witness
+
+======================================================================
+ERROR: test_live_owner_cannot_be_recovered_and_occupied_evidence_is_retained (__main__.CompactionTests.test_live_owner_cannot_be_recovered_and_occupied_evidence_is_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 150, in test_live_owner_cannot_be_recovered_and_occupied_evidence_is_retained
+    owned,control,_=self.recovery_fixture();owned.guard.unlock()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 195, in recovery_fixture
+    owned,control,_=self.attach()
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_missing_pre_hardware_witness_cannot_reconstruct_ownership_from_failure_reports (__main__.CompactionTests.test_missing_pre_hardware_witness_cannot_reconstruct_ownership_from_failure_reports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 292, in test_missing_pre_hardware_witness_cannot_reconstruct_ownership_from_failure_reports
+    self.pre_hardware_fixture();(self.hardware.root/'pre-hardware-state.json').unlink()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 264, in pre_hardware_fixture
+    compaction.record_pre_hardware(window_binding=self.hardware.window,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hardware_prestate=self.hardware.plan['hardware']['prestate'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 208, in record_pre_hardware
+    require(os.getresuid()==(0,0,0) and _membership(os.getpid())=='/'+UNIT,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'actual fixed root operator required for pre-hardware witness')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: actual fixed root operator required for pre-hardware witness
+
+======================================================================
+ERROR: test_native_placement_and_capture_permission_are_not_issued_by_guard_preparation (__main__.CompactionTests.test_native_placement_and_capture_permission_are_not_issued_by_guard_preparation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 113, in test_native_placement_and_capture_permission_are_not_issued_by_guard_preparation
+    owned,_,_=self.attach()
+              ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_normal_environment_restores_exact_sysctl_and_returns_version_two (__main__.CompactionTests.test_normal_environment_restores_exact_sysctl_and_returns_version_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 54, in test_normal_environment_restores_exact_sysctl_and_returns_version_two
+    owned,control,_=self.attach()
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_normal_exit_stop_post_independently_confirms_completed_restoration_without_writes (__main__.CompactionTests.test_normal_exit_stop_post_independently_confirms_completed_restoration_without_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 220, in test_normal_exit_stop_post_independently_confirms_completed_restoration_without_writes
+    owned,control,unit=self.recovery_fixture()
+                       ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 195, in recovery_fixture
+    owned,control,_=self.attach()
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_observed_zero_prestate_stays_zero_after_restoration (__main__.CompactionTests.test_observed_zero_prestate_stays_zero_after_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 62, in test_observed_zero_prestate_stays_zero_after_restoration
+    owned,control,_=s180_compaction_fixture.attach(self,self.environment,self.hardware.root,initial=0)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_occupied_lease_blocks_noop_without_clearing (__main__.CompactionTests.test_occupied_lease_blocks_noop_without_clearing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 308, in test_occupied_lease_blocks_noop_without_clearing
+    _,lease,_=self.pre_hardware_fixture();lease.write_bytes(b'foreign-owner')
+              ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 264, in pre_hardware_fixture
+    compaction.record_pre_hardware(window_binding=self.hardware.window,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hardware_prestate=self.hardware.plan['hardware']['prestate'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 208, in record_pre_hardware
+    require(os.getresuid()==(0,0,0) and _membership(os.getpid())=='/'+UNIT,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'actual fixed root operator required for pre-hardware witness')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: actual fixed root operator required for pre-hardware witness
+
+======================================================================
+ERROR: test_owner_record_change_is_not_accepted_as_a_report (__main__.CompactionTests.test_owner_record_change_is_not_accepted_as_a_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 96, in test_owner_record_change_is_not_accepted_as_a_report
+    owned,control,_=self.attach();path=compaction.ROOT/'owner.json';path.write_bytes(path.read_bytes()+b' ')
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_partial_isolation_without_owner_stays_quarantined (__main__.CompactionTests.test_partial_isolation_without_owner_stays_quarantined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 323, in test_partial_isolation_without_owner_stays_quarantined
+    self.pre_hardware_fixture();compaction.environment.EVIDENCE.mkdir()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 264, in pre_hardware_fixture
+    compaction.record_pre_hardware(window_binding=self.hardware.window,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hardware_prestate=self.hardware.plan['hardware']['prestate'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 208, in record_pre_hardware
+    require(os.getresuid()==(0,0,0) and _membership(os.getpid())=='/'+UNIT,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'actual fixed root operator required for pre-hardware witness')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: actual fixed root operator required for pre-hardware witness
+
+======================================================================
+ERROR: test_preparation_intent_prevents_missing_owner_from_becoming_a_noop (__main__.CompactionTests.test_preparation_intent_prevents_missing_owner_from_becoming_a_noop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 284, in test_preparation_intent_prevents_missing_owner_from_becoming_a_noop
+    control,lease,_=self.pre_hardware_fixture()
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 264, in pre_hardware_fixture
+    compaction.record_pre_hardware(window_binding=self.hardware.window,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hardware_prestate=self.hardware.plan['hardware']['prestate'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 208, in record_pre_hardware
+    require(os.getresuid()==(0,0,0) and _membership(os.getpid())=='/'+UNIT,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'actual fixed root operator required for pre-hardware witness')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: actual fixed root operator required for pre-hardware witness
+
+======================================================================
+ERROR: test_primary_guard_failure_survives_failure_receipt_io_error (__main__.CompactionTests.test_primary_guard_failure_survives_failure_receipt_io_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 158, in test_primary_guard_failure_survives_failure_receipt_io_error
+    owned,control,_=self.attach();control.write_text('1\n')
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_recovery_restores_hardware_then_control_after_verified_quiescence (__main__.CompactionTests.test_recovery_restores_hardware_then_control_after_verified_quiescence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 206, in test_recovery_restores_hardware_then_control_after_verified_quiescence
+    owned,control,unit=self.recovery_fixture();owned.guard.unlock();shutil.rmtree(unit)
+                       ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 195, in recovery_fixture
+    owned,control,_=self.attach()
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_source_only_abort_verifies_original_state_without_control_or_msr_writes (__main__.CompactionTests.test_source_only_abort_verifies_original_state_without_control_or_msr_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 272, in test_source_only_abort_verifies_original_state_without_control_or_msr_writes
+    control,lease,_=self.pre_hardware_fixture()
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 264, in pre_hardware_fixture
+    compaction.record_pre_hardware(window_binding=self.hardware.window,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hardware_prestate=self.hardware.plan['hardware']['prestate'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 208, in record_pre_hardware
+    require(os.getresuid()==(0,0,0) and _membership(os.getpid())=='/'+UNIT,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'actual fixed root operator required for pre-hardware witness')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: actual fixed root operator required for pre-hardware witness
+
+======================================================================
+ERROR: test_stop_post_restoration_requires_real_service_context (__main__.CompactionTests.test_stop_post_restoration_requires_real_service_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 179, in test_stop_post_restoration_requires_real_service_context
+    self.attach()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_unknown_live_task_is_quarantined_before_any_stop_or_control_write (__main__.CompactionTests.test_unknown_live_task_is_quarantined_before_any_stop_or_control_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 229, in test_unknown_live_task_is_quarantined_before_any_stop_or_control_write
+    owned,control,unit=self.recovery_fixture();owned.guard.unlock()
+                       ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 195, in recovery_fixture
+    owned,control,_=self.attach()
+                    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_wrong_process_or_cgroup_cannot_supply_supervision (__main__.CompactionTests.test_wrong_process_or_cgroup_cannot_supply_supervision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 143, in test_wrong_process_or_cgroup_cannot_supply_supervision
+    owned,_,supervision=self.attach()
+                        ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+======================================================================
+ERROR: test_wrong_worker_image_cannot_get_a_recovery_witness (__main__.CompactionTests.test_wrong_worker_image_cannot_get_a_recovery_witness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 169, in test_wrong_worker_image_cannot_get_a_recovery_witness
+    owned,_,_=self.attach();process=subprocess.Popen(['/usr/bin/sleep','10'])
+              ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_compaction_v1.py", line 31, in attach
+    return s180_compaction_fixture.attach(self,self.environment,self.hardware.root)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/s180_compaction_fixture.py", line 19, in attach
+    owned=compaction.prepare(environment_owner=environment_owner,supervision=supervision)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 390, in prepare
+    supervision.check()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 137, in check
+    require(hashlib.sha256(_root_file(self.script.path,1024**2)).hexdigest()==self.script.sha256,
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 90, in _root_file
+    require(s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022,'root-owned protected record required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_compaction_v1.py", line 48, in require
+    if not value:raise CompactionError('S180 compaction: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_compaction_v1.CompactionError: S180 compaction: root-owned protected record required
+
+----------------------------------------------------------------------
+Ran 31 tests in 9.361s
+
+FAILED (errors=27)

@@ -182,11 +182,21 @@ def bound_packet(sizing,report,*,compress_bound):
     require(len(report['captures'])==180,'complete actual cold layouts required')
     out=copy.deepcopy(sizing)
     rows=sorted(out['blueprint']['captures'],key=lambda r:r['execution_ordinal'])
-    bounds=[];archive_total=0;max_staging=0;max_heap=0;peak_capture=0
+    bounds=[];archive_total=0;max_staging=0;max_heap=0;peak_capture=0;metadata_cache={}
     for row,entry,computed in zip(rows,out['captures'],report['captures'],strict=True):
         require(computed['execution_ordinal']==entry['execution_ordinal'] and computed['cell_ordinal']==entry['cell_ordinal'],
                 'actual cold layout order differs')
-        meta=metadata_envelope(computed['expected_layout'],entry['monitoring'],entry['resources'])
+        # The symbolic model consumes precisely these geometry/monitor/capacity
+        # inputs. Reuse only equal inputs within this one bounded calculation;
+        # no platform observations, layouts or cross-plan results are cached.
+        key=archive.canonical(dict(region_bytes=computed['expected_layout']['region_bytes'],
+            during_page_count=entry['monitoring']['during_page_count'],
+            environment_sources=entry['monitoring']['environment_sources'],
+            resources={k:entry['resources'][k] for k in ('tls_module_capacity','thread_stat_bytes',
+                'thread_status_bytes','thread_affinity_words')}))
+        if key not in metadata_cache:
+            metadata_cache[key]=metadata_envelope(computed['expected_layout'],entry['monitoring'],entry['resources'])
+        meta=dict(metadata_cache[key])
         extents=[];widths=[]
         for phase_index,phase in enumerate(('warmup','measurement')):
             run=row['warmup_run_id' if phase_index==0 else 'run_id']

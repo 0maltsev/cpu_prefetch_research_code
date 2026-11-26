@@ -1,0 +1,25 @@
+{
+  "additional_confirmation_required": false,
+  "additional_invocations": 1,
+  "amendment": "AMEND-2.0.0-pre.3-S180-ADMISSION-COST-RESTART-v1",
+  "approved": true,
+  "authorization_source": "EXPLICIT_OWNER_REPAIR_AND_NEW_RUN_INSTRUCTION",
+  "automatic_retry": false,
+  "decision": "D381",
+  "decision_record": {
+    "path": "docs/decisions/0381-s180-admission-cost-repair-and-authorized-restart.md",
+    "sha256": "0b773cc22b6cce1e99b092e980ce0c0e01405fd1adc993c7399628b85dc214fd",
+    "size_bytes": 5633
+  },
+  "exact_document_review_claim": false,
+  "execution_authority": false,
+  "fresh_verification_and_qualification_authorized": true,
+  "measurement_captures": 180,
+  "new_window_authorized": true,
+  "operational_cap_seconds": 86400,
+  "owner_answer": "fix it and start new run, no approve need",
+  "phase18_authority": false,
+  "recorded_at_utc": "2026-11-26T07:22:54.106822+00:00",
+  "source_generation_authorized": false,
+  "verification_and_sealing_cap_seconds": 14400
+}

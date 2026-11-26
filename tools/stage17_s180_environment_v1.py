@@ -22,9 +22,9 @@ import stage17_s180_resource_plan_v1 as resources
 
 CORE_SHA='49e20041be148142898e46bb6bc72d15cbb4b23859aee12403c5586594358a8a'
 CORE_SIZE=23863
-UNIT='cpu-prefetch-recovery-s180-7.service'
+UNIT='cpu-prefetch-recovery-s180-8.service'
 CG=Path('/sys/fs/cgroup')/UNIT/'reserved'
-EVIDENCE=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d380-1/isolation')
+EVIDENCE=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d381-1/isolation')
 CPUS=(0,1,8)
 MSR=0x1a4
 MASK=15
@@ -248,8 +248,11 @@ class _PreparedEnvironment:
 
     def _guard(self,plan_sha256,*,cleanup=False):
         require(not self._closed and self._pid==os.getpid(),'environment is closed or belongs to another process')
-        plan=archive.parse_json(self._plan);window=archive.parse_json(self._window)
-        require(planning.sha(plan)==plan_sha256,'environment belongs to another plan')
+        # _plan was canonicalized at construction. Authenticate those exact
+        # immutable bytes before decoding; re-encoding the whole plan on every
+        # nested guard check adds no integrity information.
+        require(hashlib.sha256(self._plan).hexdigest()==plan_sha256,'environment belongs to another plan')
+        plan=json.loads(self._plan);window=archive.parse_json(self._window)
         require(cleanup or not self._qualification_failed,'qualification failed; restoration only')
         if not cleanup and self._compaction is not None:
             self.compaction_guard().check(boundary='ADMISSION')
@@ -258,7 +261,7 @@ class _PreparedEnvironment:
     def compaction_guard(self):
         from stage17_s180_compaction_v1 import _OwnedCompaction
         require(type(self._compaction) is _OwnedCompaction
-            and self._compaction.owner['plan_sha256']==planning.sha(archive.parse_json(self._plan))
+            and self._compaction.owner['plan_sha256']==hashlib.sha256(self._plan).hexdigest()
             and archive.canonical(self._compaction.owner['window'])==self._window,
             'actual approved D333 guard is not bound to this environment')
         return self._compaction

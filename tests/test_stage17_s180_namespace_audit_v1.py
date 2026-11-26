@@ -339,4 +339,33 @@ class ThreeRetainedPlanTests(TwoRetainedPlanTests):
         self.assertEqual(self.run_audit()['status'],'FAIL')
 
 
+class FourRetainedPlanTests(ThreeRetainedPlanTests):
+    def setUp(self):
+        super().setUp()
+        plan=dict(self.plan,software_monitor='fourth preserved empty reservation');self.fourth=audit.sha(plan)
+        directory=self.program/'working'/self.fourth;directory.mkdir()
+        self.fourth_path=self.f.stand/audit.FOURTH_PLAN;self.fourth_path.parent.mkdir(parents=True);self.f.save(self.fourth_path,plan)
+        ext=self.write('metadata/fourth-extension.json',dict(schema_version='cpu-prefetch-stage17-s180-storage-extension/2',family_id=self.fourth))
+        st=directory.stat();rec=self.write('ledger/0000000000000003.json',dict(schema_version=audit.LEDGER_SCHEMA,kind='FAMILY',artifact_id=None,sequence=3,
+            previous_sha256=audit.THIRD_RECORD['sha256'],payload=dict(family_id=self.fourth,device=st.st_dev,inode=st.st_ino,storage_extension=ext)))
+        res=self.write('metadata/fourth-reservation.json',dict(family_id=self.fourth,family_record=rec,storage_extension=ext,admission_bound=False,
+            evidence_root_binding=dict(absolute_path=str(directory),device=st.st_dev,inode=st.st_ino)))
+        for key,value in dict(FOURTH_PLAN_SHA=self.fourth,FOURTH_PLAN_SIZE=self.fourth_path.stat().st_size,
+                FOURTH_RECORD=rec,FOURTH_EXTENSION=ext,FOURTH_RESERVATION=res).items():
+            patch=mock.patch.object(audit,key,value);patch.start();self.addCleanup(patch.stop)
+
+    def test_both_exact_originals_are_reviewed_and_preserved(self):
+        result=self.run_audit();self.assertEqual(result['status'],'PASS_SCOPED_HISTORY_AUDIT',result['errors'])
+        self.assertEqual(len(result['retained_s180_history_reviews']),4)
+        self.assertTrue({self.family,self.second,self.third,self.fourth}<=set(result['historical_plan_sha256']))
+
+    def test_fourth_original_data_receipts_and_admission_are_never_ignored(self):
+        for p in (self.fourth_path,self.program/'metadata/fourth-reservation.json'):
+            raw=p.read_bytes();p.write_bytes(raw+b' ');self.assertEqual(self.run_audit()['status'],'FAIL');p.write_bytes(raw)
+        p=self.program/'working'/self.fourth/'old-data';p.write_bytes(b'SOFTWARE')
+        self.assertEqual(self.run_audit()['status'],'FAIL');p.unlink()
+        (self.program/'metadata'/('s180-admission-'+self.fourth+'.json')).write_bytes(b'{}')
+        self.assertEqual(self.run_audit()['status'],'FAIL')
+
+
 if __name__=='__main__':unittest.main()

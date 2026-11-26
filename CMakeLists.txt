@@ -1774,6 +1774,12 @@ if(BUILD_TESTING)
     set_tests_properties(runner.s180_archive_broker_v1 PROPERTIES
       LABELS "runner;pilot;archive;synthetic;python" TIMEOUT 180
       ENVIRONMENT "TMPDIR=${PROJECT_BINARY_DIR}/stage17-archive-jobs-tmp")
+    add_test(NAME runner.s180_archive_bundle_profile_v2
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_archive_bundle_profile_v2.py"
+        --encoder "$<TARGET_FILE:cpu_prefetch_stage17_archive_encoder>")
+    set_tests_properties(runner.s180_archive_bundle_profile_v2 PROPERTIES
+      LABELS "runner;pilot;archive;synthetic;python" TIMEOUT 180)
     add_test(NAME runner.s180_failed_archive_recovery_v1
       COMMAND "${Python3_EXECUTABLE}" -B
         "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_failed_archive_recovery_v1.py"

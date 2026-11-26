@@ -1,0 +1,31 @@
+{
+  "images": [
+    {
+      "elf_sha256": "3187d8a5d86deecb440af4468f80e31149e7a4fa0c8c23f4a3decc3cf46d2071",
+      "elf_size": 25104,
+      "path": "stage17_archive_inventory_image_v1.py",
+      "retained_source": "build/stage17-d260-release/cold-profile-07a93fb/selected/tools/stage17_archive_inventory_image_v1.py",
+      "sha256": "96fea0d3d6d04c220c4ff1768d08c5363f14f5d15e43d92bb6267f8301ca0485",
+      "size_bytes": 34090
+    },
+    {
+      "elf_sha256": "3aff20a92b35eadb698cdb0bb28707d903952edbd2649f24f84edceacd8225d3",
+      "elf_size": 15384,
+      "path": "stage17_archive_inverse_image_v1.py",
+      "retained_source": "build/stage17-d260-release/cold-profile-07a93fb/selected/tools/stage17_archive_inverse_image_v1.py",
+      "sha256": "18e81bbe70e5c1c276149744aecdb9b95da50149c50acd84a45302cdd6616de8",
+      "size_bytes": 20976
+    }
+  ],
+  "scope": "Previously accepted cold helper images only; no measured worker",
+  "source_bindings": [
+    {
+      "path": "tools/stage17_archive_inverse_native_v1.cpp",
+      "sha256": "c7c8582c52ae4036b4d4cc07d852ee889404156ba45842770f7c9f207fcfa217"
+    },
+    {
+      "path": "tools/stage17_archive_inventory_native_v1.cpp",
+      "sha256": "3f1302ab7e1ab7ae463e28471b37d781e9ccd8eef7c58320e10615180d8d4825"
+    }
+  ]
+}

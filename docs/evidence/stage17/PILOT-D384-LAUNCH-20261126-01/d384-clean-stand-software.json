@@ -1,0 +1,23 @@
+{
+  "fixtures": [
+    {
+      "path": "/tmp/cpu-prefetch-d384-channel-fixture140",
+      "sha256": "8a9d8be9c437920faabc2c3f7e6fb362560c633ff55f3ee7ef6bec4ae7e6ee85",
+      "size_bytes": 2345760
+    },
+    {
+      "path": "/tmp/cpu-prefetch-d384-channel-fixture",
+      "sha256": "f44e57365d9d5b9e6aac63232c31923214165e9a607d140dae093342a96cb0e0",
+      "size_bytes": 2345760
+    }
+  ],
+  "inventory_sha256": "a6748900c88b8e9e16a81a66a776a313cfacbaf87d7eab59810c5425a1a97432",
+  "logical_bytes": 312646749,
+  "objects": 7926,
+  "observed_at_utc": "2026-11-26T20:26:20.574369+00:00",
+  "original_evidence_deleted": false,
+  "research_raw_deleted": false,
+  "software_root": "/tmp/cpu-prefetch-d384-software-1",
+  "source_revision": "f418e006f36580fc5d7c6650bed94ba8a8fb2298",
+  "status": "VERIFIED_TEMPORARY_SOFTWARE_REMOVED"
+}

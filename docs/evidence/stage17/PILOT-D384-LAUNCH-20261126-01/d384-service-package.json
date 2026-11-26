@@ -1,0 +1,11 @@
+{
+  "execution_authority": false,
+  "files": 92,
+  "operational_window_started": false,
+  "profile_sha256": "d7808d8f846a09fe925adb02adaf9ab394d2ad58c0b48f3ff6c0f73b8c6c3ee8",
+  "profile_size_bytes": 14548,
+  "source_clean_verified": true,
+  "source_revision": "04dff934913a09b029a5f68d834e598d316a8edb",
+  "transport_sha256": "bc4d86013b4a8d2100fd321604343d8e211216dcc4f842ad855a93a7d6e97022",
+  "transport_size_bytes": 14991360
+}

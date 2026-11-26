@@ -222,14 +222,14 @@ def analysis_budget(timing):
         'metadata measurement no longer fits its explicit60-second allowance')
     # D359 observed linear projections, not newly invented platform values.
     primary=4673412436309;pages=440992782339;context=19529296447
-    # Original31.016-second replay scaled for all9016 prospective extra records
-    # is below35 seconds. This is an estimate with the existing finite cap.
+    # Original31.016-second replay scaled for the recovered prefix and all
+    # 13,336 prospective records fits37 seconds inside the unchanged90-minute cap.
     old_replay=31016034928
-    require(old_replay*(79869+9016)<=35*NS*79869,'prospective ledger projection exceeds allowance')
-    total=primary+pages+context+35*NS+120*NS+60*NS
+    require(old_replay*(79950+13336)<=37*NS*79869,'prospective ledger projection exceeds allowance')
+    total=primary+pages+context+37*NS+120*NS+60*NS
     require(total<=5400*NS,'whole analysis estimate exceeds approved90-minute cap')
     return dict(primary_projection_ns=primary,page_projection_ns=pages,context_projection_ns=context,
-        prospective_ledger_allowance_ns=35*NS,final_environment_allowance_ns=120*NS,
+        prospective_ledger_allowance_ns=37*NS,final_environment_allowance_ns=120*NS,
         metadata_allowance_ns=60*NS,measured_metadata_ns=observed,estimated_analysis_ns=total,
         analysis_cap_ns=5400*NS,estimated_analysis_margin_ns=5400*NS-total,
         estimated_whole_run_ns=(12284+23004+5400+1800+1800+600)*NS,

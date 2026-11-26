@@ -84,6 +84,9 @@ insufficient; complete parent replay/receipt/ACK is the acceptance boundary.
 The full-path review also found three CODEC_RESULT ledger entries per artifact
 missing from prospective counting. Correct the bound to180*(2+9*8)+16=13336,
 including all six custody transitions and all three codec records per artifact.
+Scale the analysis replay estimate for the recovered 79,950-record prefix plus
+13,336 future records: its allowance becomes37seconds within the unchanged
+90-minute analysis cap, leaving49.065seconds of projected analysis margin.
 Increase the derived metadata reservation accordingly inside the existing fixed
 quota/workspace/record/inode limits; if it does not fit, stop. No limit, capture
 count, observation or scientific method is changed by correcting this accounting.

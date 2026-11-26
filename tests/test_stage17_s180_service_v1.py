@@ -25,8 +25,8 @@ class BudgetTests(unittest.TestCase):
 
     def test_whole_analysis_and_pilot_estimates_fit_original_caps(self):
         result=service.analysis_budget(self.timing())
-        self.assertEqual(result['estimated_analysis_ns'],5348934515095)
-        self.assertEqual(result['estimated_analysis_margin_ns'],51065484905)
+        self.assertEqual(result['estimated_analysis_ns'],5350934515095)
+        self.assertEqual(result['estimated_analysis_margin_ns'],49065484905)
         self.assertEqual(result['estimated_whole_run_ns'],44888*10**9)
         self.assertLess(result['estimated_whole_run_ns'],result['operational_cap_ns'])
         self.assertFalse(result['estimate_is_guarantee']);self.assertFalse(result['execution_authority'])

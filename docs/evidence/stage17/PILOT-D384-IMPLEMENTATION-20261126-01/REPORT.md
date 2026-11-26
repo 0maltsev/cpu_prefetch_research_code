@@ -20,7 +20,11 @@ A private accelerated parent formal base retains the unchanged S180 accounting
 wrapper through its class hierarchy; original modules/globals stay unchanged.
 Prospective ledger accounting now includes all three CODEC_RESULT records per
 artifact: 180*(2+9*8)+16 = 13,336. Its derived reservation fits the unchanged
-quota and workspace limits. No scientific setting or runtime cap is relaxed.
+quota and workspace limits. The final analysis projection also uses the
+recovered 79,950-record prefix plus 13,336 future records, increasing its replay
+allowance from35 to37seconds within the unchanged90-minute cap (49.065seconds
+projected margin). The affected service suite passed again after this estimate
+correction. No scientific setting or runtime cap is relaxed.
 
 The complete synthetic 2.365GB parent/broker path passed in 135.050 seconds.
 The final check used byte-exact reconstructed copies of all eight failed-capture

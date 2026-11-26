@@ -2,8 +2,8 @@
   "files": [
     {
       "path": "REPORT.md",
-      "sha256": "eb8a5d6de7fdb170f2b670f7b2443342c4a74e24b87518784d47d73c3bb44ffb",
-      "size_bytes": 4220
+      "sha256": "7e5afbb7587a52d3c9a9cc21ad5f803a5f0cc37d53e484d1f23ef110a8215c5d",
+      "size_bytes": 4514
     },
     {
       "path": "d384-assemble-stand-archive.py",
@@ -39,6 +39,11 @@
       "path": "d384-final-integration-tests.log",
       "sha256": "d2a1fd1ff246889836ce50f1c833a7cfe4bd36a14b715186c40dac1b540734b3",
       "size_bytes": 3979
+    },
+    {
+      "path": "d384-final-service-budget-tests.log",
+      "sha256": "ba338cc5cef1842018fd0072d16b44a69524606751ff0f288514ef3bebff9e44",
+      "size_bytes": 455
     },
     {
       "path": "d384-full-cold-exact-probe.json",

@@ -1,0 +1,8 @@
+{
+  "deleted_path": "build/stage17-s180-repair-prep/d381-service.tar",
+  "observed_at_utc": "2026-11-26T07:37:12.074132+00:00",
+  "original_payload_deleted": false,
+  "sha256": "0bbecccc41297ef26827bef96792938718b69d14e3dabb067d7a7222f4defa2c",
+  "size_bytes": 13557760,
+  "stand_package_authenticated": true
+}

@@ -1,0 +1,141 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "ed46a5acd235831c6ed6c456ff4aab0ee1471d66403ef36bdb36111acfb27397",
+      "size_bytes": 4868
+    },
+    {
+      "path": "d381-check-installed-units.py",
+      "sha256": "cb7ec046228e66ab363ab6fd1b302b0303d603ea4c76d7de3692fcdf76726c87",
+      "size_bytes": 2588
+    },
+    {
+      "path": "d381-direct-health.json",
+      "sha256": "1ecbcf7600edd3ff0caa0b5243dbae2576d3aa9af64e1dbbde7bd96f308088ae",
+      "size_bytes": 6531
+    },
+    {
+      "path": "d381-handoff-poll.json",
+      "sha256": "1c2dd4d3fd617ea8a59d3f6c0c125b212a6d8103fd8ab60d0a355e8d7eff2d20",
+      "size_bytes": 11973
+    },
+    {
+      "path": "d381-initial-poll.json",
+      "sha256": "6158ccbdb090f830a40817be897578d84117947d2e2c9001d9308847fe3f6546",
+      "size_bytes": 4839
+    },
+    {
+      "path": "d381-install-service.py",
+      "sha256": "90e9138903040ede52f96638a1d1b7e3f8c2e290e4dafcda90a716671f40ad66",
+      "size_bytes": 3362
+    },
+    {
+      "path": "d381-install-units.py",
+      "sha256": "ceaf19dab4db4159f26eebb504e362f53bd51170b63e2f2cc92b6a6f41e76e97",
+      "size_bytes": 3173
+    },
+    {
+      "path": "d381-installed-service.json",
+      "sha256": "f72f3e4a51444c6480bd8cdd08bd0482a44900a67f0a4fdcc390279bbbf2981b",
+      "size_bytes": 1439
+    },
+    {
+      "path": "d381-installed-units-readback.json",
+      "sha256": "524933827e324dfeff430e5042bba658c1301572f07cd8d9f2e9609fa5e57205",
+      "size_bytes": 4181
+    },
+    {
+      "path": "d381-live-detail-banner-timeout-empty.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "d381-live-detail-transport-note.txt",
+      "sha256": "7f446b8dbbbe38fd0e09ba5d11627c37fda89e419ff8a53fb25fded37fdc5589",
+      "size_bytes": 216
+    },
+    {
+      "path": "d381-live-detail.py",
+      "sha256": "56719f804e02935a9fe140bb2533dba950725b1250b4054023fc298e8736de32",
+      "size_bytes": 1416
+    },
+    {
+      "path": "d381-pc-transport-cleanup.json",
+      "sha256": "a1946cf1564bde80b881323a240a4c337d479f2dd51a3be41f287a32173b09bc",
+      "size_bytes": 311
+    },
+    {
+      "path": "d381-poll.py",
+      "sha256": "1f02be3218f138a28f385761e390f4ab43f0241838b361ce33fbd6261aaba7ec",
+      "size_bytes": 3251
+    },
+    {
+      "path": "d381-preflight-progress.json",
+      "sha256": "763f7189fd540fdea28abbc26012b2a1445c44ac64da9a9322cf24f22d33b718",
+      "size_bytes": 519
+    },
+    {
+      "path": "d381-preflight-progress.py",
+      "sha256": "1d237c7f4587561324403eacf5d6a954a79cc33c89a9e3ecad52869cb89babfc",
+      "size_bytes": 782
+    },
+    {
+      "path": "d381-resume-poll.json",
+      "sha256": "377b27a3dc47f44311a52b08d344d5a0db8090395bc1509330aa44d5b64def24",
+      "size_bytes": 4839
+    },
+    {
+      "path": "d381-running-poll.json",
+      "sha256": "185728980c1757e3afae281cb82316e9166801a9e633bc5d10d9fec004179b8d",
+      "size_bytes": 4901
+    },
+    {
+      "path": "d381-service-package.json",
+      "sha256": "4bfe7fced433930571be9d75fe20965afd312c6ef59ed23db75c178f94e36b62",
+      "size_bytes": 432
+    },
+    {
+      "path": "d381-service-profile.json",
+      "sha256": "649550f2cca7d4cee3a9038322c58700b4545eacac079925d18ec36aa5dfa9b5",
+      "size_bytes": 11571
+    },
+    {
+      "path": "d381-stand-preflight.json",
+      "sha256": "12be397bd0983d461c2dd0e3cf9152bcd9562a5c61a14f1be1b75a53903bb62c",
+      "size_bytes": 13489
+    },
+    {
+      "path": "d381-stand-preflight.py",
+      "sha256": "9868078b3a21ac0e4877adaded9c49b1308bf28cc9069d8859449fada469b9b9",
+      "size_bytes": 2867
+    },
+    {
+      "path": "d381-start-once.json",
+      "sha256": "1e42a2ec20637b9e6a154c3369a2e598f78edcb213c0685d2c81963b7675b666",
+      "size_bytes": 1744
+    },
+    {
+      "path": "d381-start-once.py",
+      "sha256": "acf0edcc52c4ea6a85a1a4525278ae3accf491924ac66d3f360e66a8208c346b",
+      "size_bytes": 2435
+    },
+    {
+      "path": "d381-start-transport-diagnostic.json",
+      "sha256": "f7099801d298d7890a646783b28424f07819197bf1458cea6658e83ba345fea5",
+      "size_bytes": 554
+    },
+    {
+      "path": "launch-summary.json",
+      "sha256": "c60204c80d8c087f2d2ab2a256dd34f059a5eaca1865f546970b1a713e155aec",
+      "size_bytes": 1454
+    },
+    {
+      "path": "ssh-transport-correction.txt",
+      "sha256": "e43318b7a6037d2474787394cc0823f2cf143548a3e2f173296321d7715136b6",
+      "size_bytes": 776
+    }
+  ],
+  "raw_payload_transferred": false,
+  "stage17_complete": false
+}

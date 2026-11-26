@@ -1,0 +1,1 @@
+Optional process-counter read failed during SSH banner exchange; it produced no process observation. The successful running-poll.json is the authoritative live status for this checkpoint. No second start was issued.

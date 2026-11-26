@@ -1,0 +1,25 @@
+{
+  "acknowledged_captures": 0,
+  "automatic_retry": false,
+  "clock_and_q15_passed": true,
+  "current_msr_values": {
+    "0": 0,
+    "1": 0,
+    "8": 0
+  },
+  "current_owned_compaction_matches_prestate": true,
+  "environment_restoration_verified_at_stop": true,
+  "ext008_through_ext010_admission_completed": true,
+  "failure": "broker cleanup incomplete/descendant/deadline failure",
+  "invocation_id": "395085a6f6eb4674ba9dbad6f81cdb01",
+  "native_captures_with_checkpoint": 1,
+  "observed_at_utc": "2026-11-26T18:29:39.394912+00:00",
+  "planned_captures": 180,
+  "previous_finish_estimate_withdrawn": true,
+  "raw_payload_transferred": false,
+  "source_verification_completed_moscow": "2026-11-26T21:01:24.559669+03:00",
+  "stage17_complete": false,
+  "stage18_authority": false,
+  "status": "STOPPED",
+  "underlying_cleanup_reason": "UNRESOLVED: no broker-specific cleanup proof in launch terminal"
+}

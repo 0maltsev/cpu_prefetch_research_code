@@ -21,7 +21,7 @@ import sys
 import tempfile
 import time
 
-PACKAGE=Path('/opt/cpu-prefetch-s180-service-10')
+PACKAGE=Path('/opt/cpu-prefetch-s180-service-10-sizing-1')
 COMMON=Path('/opt/cpu-prefetch-s180-common-0919b87-1')
 NATIVE_SOURCE=Path('/opt/cpu-prefetch-s180-native-sources-55f4065-1')
 NATIVE_RELEASE=Path('/opt/cpu-prefetch-s180-release-55f4065-1')

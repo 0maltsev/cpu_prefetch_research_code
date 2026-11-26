@@ -59,7 +59,19 @@ the managed sandbox, whose credential boundary rejects SO_PASSCRED. Native
 inverse/inventory ASan/UBSan cases and format/protocol/schema/canonical checks
 passed. Production native measurement code and its qualified image are unchanged.
 
-Next: assemble a clean-commit service10, authenticate/install it, pass actual
+The first immutable service10 candidate passed actual fresh history review
+(91,836 files, six exact originals, zero errors/collisions), then cold preflight
+caught a derived sizing mismatch before any operational start. Five monitored
+paths become one character longer at unit10. Existing decimal-byte JSON modeling
+therefore adds15bytes to each capture's metadata and output ceiling. Actual cold
+native layouts identified exactly360 changed fields; the corrected packet changes
+only those two derived fields per capture. All four affected source-author,
+resource-plan/admission and service suites passed. Preserve the never-started
+candidate unmodified; install the correction separately as service10-sizing-1.
+Scientific settings and global/time limits are unchanged. The still-unused
+runtime/operator/exit/recovery10 remain reserved for exactly one start.
+
+Next: assemble a clean-commit corrected service10-sizing-1, authenticate/install it, pass actual
 cold stand history/resource/codegen/layout preflight, install finite units and
 start exactly once under D384. Give the updated 12–14-hour estimate before
 start. Fresh retained-bank verification and clocks/Q15 remain required. Keep

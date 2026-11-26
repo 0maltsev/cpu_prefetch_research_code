@@ -29,7 +29,7 @@ class RequirementTests(unittest.TestCase):
     def setUp(self):
         self.sizing=json.loads((REPO/author.SIZING_PATH).read_bytes())
 
-    def test_retained_packet_changes_only_repaired_native_cold_profile_and_monitoring_locator(self):
+    def test_retained_packet_recomputes_metadata_for_longer_monitoring_locator(self):
         old=json.loads((REPO/'config/stage17/d362-s180-stand-sizing-v1.json').read_bytes())
         with self.assertRaisesRegex(author.AuthorError,'exact verified'):author.requirements(old)
         self.assertEqual(self.sizing['storage']['implementation_profile_sha256'],
@@ -39,6 +39,9 @@ class RequirementTests(unittest.TestCase):
         for c in old['captures']:
             for r in c['monitoring']['environment_sources']:
                 r['path']=r['path'].replace('/cpu-prefetch-recovery-s180-1.service/','/cpu-prefetch-recovery-s180-10.service/')
+            # Five longer paths, each represented by decimal JSON byte values.
+            c['execution_budget']['metadata_bytes']+=15
+            c['execution_budget']['max_output_bytes']+=15
         self.assertEqual(self.sizing,old)
 
     def test_actual_frozen_ceiling_packet_has36_streams_without_generation(self):

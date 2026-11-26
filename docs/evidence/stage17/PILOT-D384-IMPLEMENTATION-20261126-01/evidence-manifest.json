@@ -2,8 +2,8 @@
   "files": [
     {
       "path": "REPORT.md",
-      "sha256": "7e5afbb7587a52d3c9a9cc21ad5f803a5f0cc37d53e484d1f23ef110a8215c5d",
-      "size_bytes": 4514
+      "sha256": "70b549b3e230ec3e1f63137d774c62ab1700d04d483a8c5275fa4a2757988aaf",
+      "size_bytes": 5392
     },
     {
       "path": "d384-assemble-stand-archive.py",
@@ -26,6 +26,11 @@
       "size_bytes": 462
     },
     {
+      "path": "d384-derived-sizing-tests.log",
+      "sha256": "ed024efe50ddec0a9fd1234821841ed8e650f73c985c808dde36afe7763ec04c",
+      "size_bytes": 821
+    },
+    {
       "path": "d384-fast-store-tests.log",
       "sha256": "3f2046f95b4315019f647cfa159420eff67d6f9a03625b4d6003e811d9f32df1",
       "size_bytes": 101
@@ -44,6 +49,11 @@
       "path": "d384-final-service-budget-tests.log",
       "sha256": "ba338cc5cef1842018fd0072d16b44a69524606751ff0f288514ef3bebff9e44",
       "size_bytes": 455
+    },
+    {
+      "path": "d384-first-history-result.json",
+      "sha256": "dd7f368e725839e14f0fe925cb3c0e8555d4943fe1ee05f35750f9009a24c568",
+      "size_bytes": 519
     },
     {
       "path": "d384-full-cold-exact-probe.json",
@@ -99,6 +109,16 @@
       "path": "d384-probe-invalid-synthetic-rows.json",
       "sha256": "f954bd9cc6f7e8769613b2cce94f9f8b4d10a1ed6bbdc803a3cbfd1e7c0b85e4",
       "size_bytes": 14411
+    },
+    {
+      "path": "d384-sizing-diagnostic-summary.json",
+      "sha256": "53e12583857f556ed8414eec8a9f5023dcc0fecd24c057aa47e3f734ccc55b6c",
+      "size_bytes": 48505
+    },
+    {
+      "path": "d384-sizing-diagnostic.py",
+      "sha256": "261a97c8ea78c3749f5b7eba6aafdd1acd4393916a9b8b6ecc83472c3b200d6e",
+      "size_bytes": 1637
     },
     {
       "path": "d384-source-pack.json",

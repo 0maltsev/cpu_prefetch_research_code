@@ -99,8 +99,15 @@ checkpoint, archived custody receipt, recovery evidence and original plan.
 Version restart/history/reservation guards for this exact finite state only;
 unknown activity, changed evidence, new native attempts or incomplete custody
 block. Never adopt or relabel an old family. Use a fresh service/runtime/exit/
-recovery10 and s180-d384-1 root. The new sizing packet changes only those monitor
-locators and the explicitly bound cold implementation profile.
+recovery10 and s180-d384-1 root. The new sizing packet changes those monitor locators and the explicitly bound
+cold implementation profile, with derived byte bounds recalculated from the
+actual native cold layouts. Five paths become one character longer for unit10;
+the existing decimal-byte JSON metadata model adds15bytes to each capture's
+metadata/output ceiling. The overall quotas and time/measurement limits stay
+unchanged. The first immutable service10 candidate caught this missing derived
+update during cold preflight and was never started. Preserve it unmodified;
+the corrected candidate is service10-sizing-1, using the still-unused runtime/
+operator/exit/recovery10 and one new family/window only.
 
 Keep all180 settings, original order/seed/run identities, descriptive rates,
 5-second warmup,1-second measurement, D346 numerical conventions and stop-on-

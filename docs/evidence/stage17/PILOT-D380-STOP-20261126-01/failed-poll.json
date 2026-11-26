@@ -1,0 +1,350 @@
+{
+  "controller_intent": {
+    "automatic_retry": false,
+    "execution_authority": false,
+    "history_repair_restart": {
+      "approval_sha256": "c9b94d6e9e51e7e02f047588aed1c442f7b18d6e237ff050e3c0552138cd1313",
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "execution_authority": false,
+      "failed_metadata_charge_ns": 0,
+      "fresh_source_verification_required": true,
+      "old_failure_preserved": true,
+      "old_live_owners_reconstructed": false,
+      "old_restoration_verified": true,
+      "operational_window_started": false,
+      "original_bank_metadata_verified": true,
+      "phase18_authority": false,
+      "previous_window_binding": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "end_monotonic_ns": 2150817502073778,
+        "start_monotonic_ns": 2064417502073778
+      },
+      "remaining_declared_caps_ns": 71281000000000,
+      "remaining_metadata_ns": 600000000000,
+      "source_payload_bytes_read": 0,
+      "source_provenance_verified": false,
+      "status": "ELIGIBLE_D380_RESTART",
+      "stop_post_status_cleared_by_reload": true
+    },
+    "invocation_started_monotonic_ns": 2082388182912380,
+    "operator_profile_sha256": "ef7e2f8cab2cda7e6fadd92c57e1a9299ad23fea0f8d039a84c38c8bd1da2685",
+    "operator_revision": "8fb5bb7a2965ff282a7fcaba0a0c07f9bb8e482d",
+    "phase18_authority": false,
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2168788182912380,
+      "start_monotonic_ns": 2082388182912380
+    }
+  },
+  "deadline_estimated_utc_from_current_clock": "2026-11-26T22:30:53.886073+00:00",
+  "exists": {
+    "admission-complete.json": false,
+    "compaction/owner.json": true,
+    "controller-failure.json": true,
+    "controller-handoff.json": false,
+    "controller-intent.json": true,
+    "hardware-preparation-intent.json": true,
+    "isolation": true,
+    "namespace/failure.json": true,
+    "namespace/intent.json": true,
+    "namespace/ready.json": true,
+    "namespace/reuse-intent.json": true,
+    "namespace/source-binding.json": true,
+    "pre-hardware-state.json": true,
+    "source-author/completion.json": true,
+    "source-author/failure.json": true,
+    "source-author/intent.json": true,
+    "source-author/plan-preparation.json": true,
+    "source-author/plan.json": true
+  },
+  "failures": {
+    "controller-failure.json": {
+      "automatic_retry": false,
+      "error_type": "ResourceError",
+      "execution_authority": false,
+      "failure": "S180 resources: original resource deadline expired",
+      "phase18_authority": false,
+      "stage17_complete": false,
+      "window_binding": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "end_monotonic_ns": 2168788182912380,
+        "start_monotonic_ns": 2082388182912380
+      }
+    },
+    "namespace/failure.json": {
+      "execution_authority": false,
+      "failure": "S180 resources: original resource deadline expired",
+      "phase18_authority": false,
+      "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+      "source_generation_consumed": false,
+      "status": "FAILED_NO_RETRY"
+    },
+    "source-author/failure.json": {
+      "automatic_retry": false,
+      "execution_authority": false,
+      "failure": "S180 resources: original resource deadline expired",
+      "original_generation_repeated": false,
+      "partial_outputs_retained": true,
+      "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+      "source_reuse_consumed": true
+    }
+  },
+  "journal_tail": "2026-11-26T01:24:41+03:00 cpu-prefetch-v5 systemd[1]: Starting cpu-prefetch-s180-operator-7.service - Approved once-only descriptive S180 pilot...\n2026-11-26T01:24:48+03:00 cpu-prefetch-v5 systemd[1]: Started cpu-prefetch-s180-operator-7.service - Approved once-only descriptive S180 pilot.\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]: Traceback (most recent call last):\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:   File \"/opt/cpu-prefetch-s180-service-7/stage17_s180_service_v1.py\", line 434, in <module>\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     if __name__=='__main__':main()\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:                             ~~~~^^\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:   File \"/opt/cpu-prefetch-s180-service-7/stage17_s180_service_v1.py\", line 430, in main\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     result=execution.execute_once(execution.Inputs(**inputs,supervision=supervision,operator_profile_sha256=args.profile_sha256))\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:   File \"/opt/cpu-prefetch-s180-service-7/tools/stage17_s180_execution_v1.py\", line 402, in execute_once\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     return _run(inputs,base)\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:   File \"/opt/cpu-prefetch-s180-service-7/tools/stage17_s180_execution_v1.py\", line 338, in _run\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     collected=_collect(inputs,base,window,metadata,retained_bank)\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:   File \"/opt/cpu-prefetch-s180-service-7/tools/stage17_s180_execution_v1.py\", line 283, in _collect\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     resource=resources.verify_resources(plan=plan,environment_owner=env,source_owner=source_owner,\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:         worker=inputs.native_image,archive_profile=inputs.archive_profile,program_root=PROGRAM,native_limits=native,\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:         custody_limits=ledger,unrelated_reservations=inputs.unrelated_reservations,deadline_ns=deadline,\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:         programme_owner=owned_programme)\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:   File \"/opt/cpu-prefetch-s180-service-7/tools/stage17_s180_resource_admission_v1.py\", line 341, in verify_resources\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     initial=owner._observe();owner._last=archive.canonical(initial)\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:   File \"/opt/cpu-prefetch-s180-service-7/tools/stage17_s180_resource_admission_v1.py\", line 249, in _observe\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     _before(self._deadline)\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     ~~~~~~~^^^^^^^^^^^^^^^^\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:   File \"/opt/cpu-prefetch-s180-service-7/tools/stage17_s180_resource_admission_v1.py\", line 48, in _before\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     require(type(deadline) is int and time.monotonic_ns()<deadline,'original resource deadline expired')\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:   File \"/opt/cpu-prefetch-s180-service-7/tools/stage17_s180_resource_admission_v1.py\", line 44, in require\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:     if not value:raise ResourceError('S180 resources: '+message)\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-26T05:15:38+03:00 cpu-prefetch-v5 python3.14[441922]: stage17_s180_resource_admission_v1.ResourceError: S180 resources: original resource deadline expired\n2026-11-26T05:15:40+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-7.service: Main process exited, code=exited, status=1/FAILURE\n2026-11-26T05:15:41+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-7.service: Failed with result 'exit-code'.\n2026-11-26T05:15:41+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-7.service: Consumed 3h 46min 49.702s CPU time over 3h 51min 577ms wall clock time, 1.7G memory peak.\n",
+  "namespace_ready": {
+    "execution_authority": false,
+    "intent": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d380-1/namespace/intent.json",
+      "sha256": "21f5e2bbfaaee7dcb0b4ff2ee29e6df3fa30e85f988e7bb6151354ac0ffede7b",
+      "size_bytes": 4098
+    },
+    "local_history_sha256": "36b26846c28842645346d3e67959c8a0d7e1a00ea5dfbaeaf2b9bad0f6534311",
+    "namespace_reservation_verified": true,
+    "phase18_authority": false,
+    "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+    "selected_history_scope_only": true,
+    "stand_history": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d380-1/namespace/stand-history.json",
+      "sha256": "c119f88ec13c9d138a9484187c15c31de25500991337cc174bb35895c8966320",
+      "size_bytes": 21785487
+    }
+  },
+  "observed_at_utc": "2026-11-26T07:09:43.971764+00:00",
+  "observed_monotonic_ns": 2113518268595922,
+  "observed_realtime_ns": 1795676983971757000,
+  "retained_verification_intent": {
+    "automatic_retry": false,
+    "deadline_monotonic_ns": 2096788327185925,
+    "execution_authority": false,
+    "kind": "ONE_RETAINED_BANK_VERIFICATION_CONSUMED",
+    "phase18_authority": false,
+    "protected_remaining_ns": 56281000000000,
+    "retained_bank": {
+      "approval_sha256": "c9b94d6e9e51e7e02f047588aed1c442f7b18d6e237ff050e3c0552138cd1313",
+      "execution_authority": false,
+      "old_namespace_status": "FAILED_NO_RETRY",
+      "old_window_adopted": false,
+      "original_bank_sha256": "ac2e67a71a68c58522875ba8d8b6ec2e69c10f0946f72e1c3256e095cd145859",
+      "original_epochs_unchanged": true,
+      "original_generation_passes": 1,
+      "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+      "original_root": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1",
+      "phase18_authority": false,
+      "schema_version": "cpu-prefetch-stage17-s180-retained-bank/1",
+      "source_files": 108,
+      "source_generation_repeated": false,
+      "source_jobs": 36,
+      "source_provenance_verified": false
+    },
+    "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+    "started_monotonic_ns": 2082585563529963,
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2168788182912380,
+      "start_monotonic_ns": 2082388182912380
+    }
+  },
+  "root_exists": true,
+  "source_author_intent": {
+    "automatic_retry": false,
+    "execution_authority": false,
+    "original_generation_repeated": false,
+    "partial_source_admission": {
+      "complete_programme_quota_checked": false,
+      "execution_authority": false,
+      "free_filesystem_bytes": 6274840547328,
+      "free_filesystem_inodes": 233480884,
+      "full_resource_admission": false,
+      "observed_platform": {
+        "base_page_bytes": 4096,
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "highest_observed_fd": 7,
+        "memory_ancestors": [
+          {
+            "current_bytes": 630104064,
+            "maximum_bytes": null,
+            "path": "/sys/fs/cgroup/cpu-prefetch-s180-operator-7.service"
+          }
+        ],
+        "memory_available_bytes": 259802091520,
+        "observed_monotonic_ns": 2082583293561876,
+        "pid": 441922,
+        "rlimit_as": [
+          4294967296,
+          68719476736
+        ],
+        "rlimit_memlock": [
+          68719476736,
+          68719476736
+        ],
+        "rlimit_nofile": [
+          1024,
+          1024
+        ]
+      },
+      "protected_remaining_ns": 56281000000000,
+      "required_source_filesystem_bytes": 843487650176,
+      "source_commitments_checked": true,
+      "source_requirements": {
+        "execution_authority": false,
+        "full_resource_admission": false,
+        "maximum_source_bytes": 1443373440,
+        "maximum_vector_bytes": 1496831712,
+        "phase18_authority": false,
+        "source_bank_upper_bytes": 1518870912,
+        "source_bank_upper_inodes": 109,
+        "source_metadata_upper_bytes": 20971520,
+        "source_metadata_upper_inodes": 64,
+        "source_process_and_page_upper_bytes": 14328373248
+      }
+    },
+    "retained_bank": {
+      "approval_sha256": "c9b94d6e9e51e7e02f047588aed1c442f7b18d6e237ff050e3c0552138cd1313",
+      "execution_authority": false,
+      "old_namespace_status": "FAILED_NO_RETRY",
+      "old_window_adopted": false,
+      "original_bank_sha256": "ac2e67a71a68c58522875ba8d8b6ec2e69c10f0946f72e1c3256e095cd145859",
+      "original_epochs_unchanged": true,
+      "original_generation_passes": 1,
+      "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+      "original_root": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1",
+      "phase18_authority": false,
+      "schema_version": "cpu-prefetch-stage17-s180-retained-bank/1",
+      "source_files": 108,
+      "source_generation_repeated": false,
+      "source_jobs": 36,
+      "source_provenance_verified": false
+    },
+    "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+    "sizing_sha256": "0cd8531d53033f38296f492a6d4e0fe9ee9660fdbaa4943c5d2aaac0c58e444b",
+    "source_deadline_ns": 2096788327185925,
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2168788182912380,
+      "start_monotonic_ns": 2082388182912380
+    }
+  },
+  "source_completion": {
+    "completed_monotonic_ns": 2095211339261987,
+    "execution_authority": false,
+    "full_ext008_admission": false,
+    "independent_generation_verification_passes": 1,
+    "namespace_source_binding": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d380-1/namespace/source-binding.json",
+      "sha256": "c69670f5057f2b42524661e0addf0080c25705482e0ea1c7640c59fb822053fc",
+      "size_bytes": 14126
+    },
+    "original_generation_passes": 1,
+    "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+    "original_generation_repeated": false,
+    "plan_sha256": "5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d",
+    "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+    "source_verification_deadline_ns": 2096788327185925
+  },
+  "units": {
+    "cpu-prefetch-s180-exit-7.service": {
+      "ActiveEnterTimestampMonotonic": "0",
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "success",
+      "RuntimeMaxUSec": "30min",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-operator-1.service": {
+      "ActiveEnterTimestampMonotonic": "1943967742551",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "1943967721844",
+      "ExecMainStatus": "1",
+      "InvocationID": "b9e25b8ac2764d4b9922c9563de2af76",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "1d",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-2.service": {
+      "ActiveEnterTimestampMonotonic": "1962581016759",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "1962580997309",
+      "ExecMainStatus": "1",
+      "InvocationID": "6dafa31c04b8435493d91e73041e5b95",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "1d",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-3.service": {
+      "ActiveEnterTimestampMonotonic": "1971297343702",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "1971297326609",
+      "ExecMainStatus": "1",
+      "InvocationID": "6b3c908f6ea440d287ebee2a44a280fd",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "21h 32min 39s",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-4.service": {
+      "ActiveEnterTimestampMonotonic": "2018483925531",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2018483904851",
+      "ExecMainStatus": "1",
+      "InvocationID": "c886cbaa7e32478f85179ca41c2a5d74",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-5.service": {
+      "ActiveEnterTimestampMonotonic": "2045919224642",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2045919201679",
+      "ExecMainStatus": "1",
+      "InvocationID": "a978cf4d933345eea8c58904ceab7ce7",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-6.service": {
+      "ActiveEnterTimestampMonotonic": "2064054471261",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2064054447896",
+      "ExecMainStatus": "1",
+      "InvocationID": "717845f9e54d48e79699a0e3e7b01828",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-7.service": {
+      "ActiveEnterTimestampMonotonic": "2082022603236",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2082022583186",
+      "ExecMainStatus": "1",
+      "InvocationID": "76f87f17dd484e12a7a833075bc465c0",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    }
+  },
+  "verification_deadline_estimated_utc_from_current_clock": "2026-11-26T02:30:54.030347+00:00"
+}

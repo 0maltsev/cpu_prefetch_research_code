@@ -1,0 +1,264 @@
+{
+  "entries": {
+    "admission-complete.json": {
+      "exists": false
+    },
+    "clock-qualification/completion.json": {
+      "exists": true,
+      "modified_at_utc": "2026-11-26T02:10:43.633214+00:00",
+      "size_bytes": 1377
+    },
+    "controller-failure.json": {
+      "exists": true,
+      "modified_at_utc": "2026-11-26T02:15:38.894971+00:00",
+      "size_bytes": 338
+    },
+    "controller-handoff.json": {
+      "exists": false
+    },
+    "isolation/s180-restoration.json": {
+      "exists": true,
+      "modified_at_utc": "2026-11-26T02:15:38.428872+00:00",
+      "size_bytes": 960
+    },
+    "pilot-authorization.json": {
+      "exists": false
+    },
+    "plan-admission/compatibility.json": {
+      "exists": true,
+      "modified_at_utc": "2026-11-26T02:14:53.047095+00:00",
+      "size_bytes": 2611
+    },
+    "plan-admission/failure.json": {
+      "exists": false
+    },
+    "plan-admission/plan-evidence.json": {
+      "exists": true,
+      "modified_at_utc": "2026-11-26T02:14:53.048095+00:00",
+      "size_bytes": 4087
+    },
+    "q15-qualification/terminal.json": {
+      "exists": true,
+      "modified_at_utc": "2026-11-26T02:11:37.484892+00:00",
+      "size_bytes": 3073
+    },
+    "qualification-evidence/index.json": {
+      "exists": true,
+      "modified_at_utc": "2026-11-26T02:13:16.022473+00:00",
+      "size_bytes": 17210
+    },
+    "qualified-plan-admission.json": {
+      "exists": false
+    },
+    "resource-admission.json": {
+      "exists": false
+    },
+    "scoped-journal": {
+      "exists": false
+    },
+    "source-author/completion.json": {
+      "exists": true,
+      "modified_at_utc": "2026-11-26T02:04:37.041256+00:00",
+      "size_bytes": 759
+    }
+  },
+  "observed_at_utc": "2026-11-26T07:11:16.044847+00:00",
+  "plan_admission_reports": {
+    "plan-admission/compatibility.json": {
+      "base_resolutions": [
+        {
+          "input_id": "S17-EXT-001",
+          "resolution_id": "S17-EXT-001-RESOLUTION-001",
+          "sha256": "7a6119a95334f3526fd28bfe05e78b06ffadf2c9210e1203cfe19e4445db8668"
+        },
+        {
+          "input_id": "S17-EXT-002",
+          "resolution_id": "S17-EXT-002-RESOLUTION-002",
+          "sha256": "a260dc4464195902810cf9f30401a23afdd3c243db95042bc5db517139c5bad3"
+        },
+        {
+          "input_id": "S17-EXT-003",
+          "resolution_id": "S17-EXT-003-RESOLUTION-003",
+          "sha256": "b7b64d2be119b07c906718ca0811a71d26b44c22a2527b70727368f01d11040e"
+        },
+        {
+          "input_id": "S17-EXT-004",
+          "resolution_id": "S17-EXT-004-RESOLUTION-005",
+          "sha256": "df4bcac1985bab99716d91042f612ec1a59f7670706e6d1a354c2c34d56a16bf"
+        },
+        {
+          "input_id": "S17-EXT-005",
+          "resolution_id": "S17-EXT-005-RESOLUTION-006",
+          "sha256": "9e162cfefc240eefa15d3c28c7a80af2a00f5dd5586f58967593129163c5b5d3"
+        },
+        {
+          "input_id": "S17-EXT-006",
+          "resolution_id": "S17-EXT-006-RESOLUTION-004",
+          "sha256": "0c45b4f94cd6229adea3a76ff9735c414f951e9fd088a7edaae88c04e28ac115"
+        },
+        {
+          "input_id": "S17-EXT-007",
+          "resolution_id": "S17-EXT-007-RESOLUTION-007",
+          "sha256": "fd4a2b1a1c0c9cf0ab6ecf47fa838de81e67746c67caebad8b15779f4c70f104"
+        }
+      ],
+      "calibration_scope": "STAGE17_EXT007_DESCRIPTIVE_DATA_ONLY",
+      "calibration_strata_homogeneous_claim": false,
+      "current_scoped_regime_verified": true,
+      "execution_authority": false,
+      "final_matrix_feasibility": "NOT_EVALUATED",
+      "generic_pilot_readiness": false,
+      "legacy_statistical_freeze_satisfied": false,
+      "operator_profile_sha256": "ef7e2f8cab2cda7e6fadd92c57e1a9299ad23fea0f8d039a84c38c8bd1da2685",
+      "phase18_authority": false,
+      "plan_sha256": "5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d",
+      "platform_evidence_sha256": "bf039a6e20a6de20bec6fe91562155cfcfa0a58628d0fc690c9809be684e6c18",
+      "qualification_sha256": "a6e791611886e50cf48bad5f51199a11bd0984bc600c190290f815d99fa5c784",
+      "runtime_identity_bridge": {
+        "execution_authority": false,
+        "live_qualification_reconstructed": false,
+        "phase18_authority": false,
+        "pilot_runtime_binding": {
+          "profile": "STAGE17-S180-NATIVE-WORKER-v1",
+          "role": "STAGE17_S180_NATIVE_WORKER",
+          "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "size_bytes": 6152256
+        },
+        "qualification_runtime_binding": {
+          "profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+          "role": "STAGE17_FIXED_ACTION_WORKER",
+          "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "size_bytes": 6152256
+        },
+        "qualified_source_revision": "55f40650521ebe4e11378781437fccfcb3a29251",
+        "same_image_verified": true,
+        "schema_version": "cpu-prefetch-stage17-s180-runtime-identity-bridge/1"
+      },
+      "schema_version": "cpu-prefetch-stage17-s180-scoped-compatibility-evidence/2",
+      "software_compatibility_sha256": "b131e497ac04ac99e26e5eb3427d2faf4f8fa3d7c60e679ec630152c58dd562b"
+    },
+    "plan-admission/plan-evidence.json": {
+      "base_resolutions": [
+        {
+          "input_id": "S17-EXT-001",
+          "resolution_id": "S17-EXT-001-RESOLUTION-001",
+          "sha256": "7a6119a95334f3526fd28bfe05e78b06ffadf2c9210e1203cfe19e4445db8668"
+        },
+        {
+          "input_id": "S17-EXT-002",
+          "resolution_id": "S17-EXT-002-RESOLUTION-002",
+          "sha256": "a260dc4464195902810cf9f30401a23afdd3c243db95042bc5db517139c5bad3"
+        },
+        {
+          "input_id": "S17-EXT-003",
+          "resolution_id": "S17-EXT-003-RESOLUTION-003",
+          "sha256": "b7b64d2be119b07c906718ca0811a71d26b44c22a2527b70727368f01d11040e"
+        },
+        {
+          "input_id": "S17-EXT-004",
+          "resolution_id": "S17-EXT-004-RESOLUTION-005",
+          "sha256": "df4bcac1985bab99716d91042f612ec1a59f7670706e6d1a354c2c34d56a16bf"
+        },
+        {
+          "input_id": "S17-EXT-005",
+          "resolution_id": "S17-EXT-005-RESOLUTION-006",
+          "sha256": "9e162cfefc240eefa15d3c28c7a80af2a00f5dd5586f58967593129163c5b5d3"
+        },
+        {
+          "input_id": "S17-EXT-006",
+          "resolution_id": "S17-EXT-006-RESOLUTION-004",
+          "sha256": "0c45b4f94cd6229adea3a76ff9735c414f951e9fd088a7edaae88c04e28ac115"
+        },
+        {
+          "input_id": "S17-EXT-007",
+          "resolution_id": "S17-EXT-007-RESOLUTION-007",
+          "sha256": "fd4a2b1a1c0c9cf0ab6ecf47fa838de81e67746c67caebad8b15779f4c70f104"
+        }
+      ],
+      "compatibility_sha256": "ea455cc697749d074d55fc13381f86f9e50096831806dcd97a49ee0cc9360fb8",
+      "derived_scoped_context": {
+        "compatibility_sha256": "ea455cc697749d074d55fc13381f86f9e50096831806dcd97a49ee0cc9360fb8",
+        "evidence_root_binding": {
+          "absolute_path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/working/5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d",
+          "device": 2307,
+          "inode": 211814726
+        },
+        "phase18_authority": false,
+        "plan_sha256": "5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d",
+        "qualification_sha256": "a6e791611886e50cf48bad5f51199a11bd0984bc600c190290f815d99fa5c784",
+        "release_binding": {
+          "source_revision": "55f40650521ebe4e11378781437fccfcb3a29251",
+          "worker_sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1"
+        },
+        "runtime_binding": {
+          "profile": "STAGE17-S180-NATIVE-WORKER-v1",
+          "role": "STAGE17_S180_NATIVE_WORKER",
+          "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "size_bytes": 6152256
+        },
+        "runtime_profile_sha256": "ef7e2f8cab2cda7e6fadd92c57e1a9299ad23fea0f8d039a84c38c8bd1da2685",
+        "scope_id": "D310-S180-PILOT-INPUT-v1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2168788182912380,
+          "start_monotonic_ns": 2082388182912380
+        }
+      },
+      "execution_authority": false,
+      "full_programme_resource_admission": false,
+      "generic_pilot_readiness": false,
+      "namespace_source_binding": {
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d380-1/namespace/source-binding.json",
+        "sha256": "c69670f5057f2b42524661e0addf0080c25705482e0ea1c7640c59fb822053fc",
+        "size_bytes": 14126
+      },
+      "phase18_authority": false,
+      "plan_sha256": "5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d",
+      "reservation_sha256": "865e3b0223e9bb25913b4716b7fbe05321e599dabde8c4f4f12a5788e1250a9a",
+      "runtime_identity_bridge": {
+        "execution_authority": false,
+        "live_qualification_reconstructed": false,
+        "phase18_authority": false,
+        "pilot_runtime_binding": {
+          "profile": "STAGE17-S180-NATIVE-WORKER-v1",
+          "role": "STAGE17_S180_NATIVE_WORKER",
+          "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "size_bytes": 6152256
+        },
+        "qualification_runtime_binding": {
+          "profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+          "role": "STAGE17_FIXED_ACTION_WORKER",
+          "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "size_bytes": 6152256
+        },
+        "qualified_source_revision": "55f40650521ebe4e11378781437fccfcb3a29251",
+        "same_image_verified": true,
+        "schema_version": "cpu-prefetch-stage17-s180-runtime-identity-bridge/1"
+      },
+      "runtime_profile_qualification_performed_here": false,
+      "schema_version": "cpu-prefetch-stage17-s180-scoped-plan-evidence/2",
+      "scoped_ext008_semantics_verified": true,
+      "semantic_policy_sha256": "4f49c2b977a2de309638972ce4780bc33371fb6e2ba7a63c9204e75395a81d39",
+      "source_preparation_completion": {
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d380-1/source-author/completion.json",
+        "sha256": "8bc432d12cdac018088045883b7d0c1007215adec40ddad3476bc50413861d75",
+        "size_bytes": 759
+      }
+    }
+  },
+  "root_children": [
+    "clock-qualification",
+    "compaction",
+    "controller-failure.json",
+    "controller-intent.json",
+    "hardware-preparation-intent.json",
+    "isolation",
+    "namespace",
+    "plan-admission",
+    "pre-hardware-state.json",
+    "q15-qualification",
+    "qualification-evidence",
+    "source-author"
+  ],
+  "unit": "MainPID=0\nResult=exit-code\nNRestarts=0\nExecMainExitTimestamp=Thu 2026-11-26 05:15:40 MSK\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-7/stop_post.py ; ignore_errors=no ; start_time=[Thu 2026-11-26 05:15:40 MSK] ; stop_time=[Thu 2026-11-26 05:15:41 MSK] ; pid=444825 ; code=exited ; status=0 }\n"
+}

@@ -31,6 +31,7 @@ class ParentTests(unittest.TestCase):
 
     def setUp(self):
         self.f=fixtures.S180BrokerTests()
+        self.f.store_class=parent.stores.ProgramStore
         self.f.encoder=self.encoder;self.f.channel_fixture=self.channel_fixture
         self.f.reserve_before_admission=True
         self.f.setUp();self.addCleanup(self.f.doCleanups)

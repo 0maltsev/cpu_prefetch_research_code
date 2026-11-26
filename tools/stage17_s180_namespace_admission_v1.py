@@ -19,7 +19,7 @@ import stage17_formal_archive_v1 as archive
 import stage17_q16a_continuation_admission_v1 as readers
 import stage17_s180_authority_v1 as authority
 import stage17_s180_environment_v1 as environment
-import stage17_s180_namespace_audit_v1 as audit
+import stage17_s180_namespace_audit_v2 as audit
 import stage17_s180_verified_sources_v1 as sources
 
 ROOT=environment.EVIDENCE.parent/'namespace'

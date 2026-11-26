@@ -1,0 +1,33 @@
+{
+  "status": "D384_CLEAN_ACCELERATED_ARCHIVE_COMPONENT_VERIFIED",
+  "observed_at_utc": "2026-11-26T19:08:06.808927+00:00",
+  "source_revision": "f418e006f36580fc5d7c6650bed94ba8a8fb2298",
+  "source_clean_verified": true,
+  "source_checkout": "/tmp/cpu-prefetch-d384-software-1",
+  "component_root": "/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1",
+  "manifest_binding": {
+    "path": "S180_ARCHIVE_PACKAGE.json",
+    "size_bytes": 7669,
+    "sha256": "d0979e3054f73634722cc72327690f53243cfdc0a54d01570931bfe3d0312fc8"
+  },
+  "profile_binding": {
+    "path": "config/stage17/s180-archive-implementation-profile-v1.json",
+    "size_bytes": 8621,
+    "sha256": "78e5371b3487dc0d6c49366ffca1a3d4157c3f25ed061d69e22df7a80105f03f"
+  },
+  "files": 43,
+  "native_images": {
+    "stage17_archive_inverse_image_v1": {
+      "size_bytes": 15384,
+      "sha256": "3aff20a92b35eadb698cdb0bb28707d903952edbd2649f24f84edceacd8225d3"
+    },
+    "stage17_archive_inventory_image_v1": {
+      "size_bytes": 25104,
+      "sha256": "3187d8a5d86deecb440af4468f80e31149e7a4fa0c8c23f4a3decc3cf46d2071"
+    }
+  },
+  "tmp_free_bytes": 132595118080,
+  "measurements": 0,
+  "execution_authority": false,
+  "operational_window_started": false
+}

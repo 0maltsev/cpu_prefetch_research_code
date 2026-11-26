@@ -1,0 +1,143 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 689: runner.s180_source_author_v1
+    Start 690: runner.s180_retained_bank_v1
+1/7 Test #690: runner.s180_retained_bank_v1 .........   Passed   17.06 sec
+    Start 703: runner.s180_service_v1
+2/7 Test #689: runner.s180_source_author_v1 .........   Passed   18.90 sec
+    Start 705: runner.s180_plan_admission_v1
+3/7 Test #703: runner.s180_service_v1 ...............   Passed    2.62 sec
+    Start 688: runner.s180_namespace_admission_v1
+4/7 Test #688: runner.s180_namespace_admission_v1 ...   Passed    8.44 sec
+    Start 672: runner.s180_plan_prepare_v1
+5/7 Test #672: runner.s180_plan_prepare_v1 ..........   Passed    4.51 sec
+    Start 706: runner.s180_admission_custody_v1
+6/7 Test #706: runner.s180_admission_custody_v1 .....***Failed    1.22 sec
+EEEEEEEEEEEE
+======================================================================
+ERROR: test_closed_expired_and_forged_programme_handles_fail (__main__.ProgrammeTests.test_closed_expired_and_forged_programme_handles_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_complete_authorization_handoff_releases_once_without_consuming_native_attempt (__main__.ProgrammeTests.test_complete_authorization_handoff_releases_once_without_consuming_native_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_existing_research_uid_is_observed_preserved_and_never_chowned_to_controller (__main__.ProgrammeTests.test_existing_research_uid_is_observed_preserved_and_never_chowned_to_controller)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_expired_or_extended_preparation_budget_cannot_start_a_lease (__main__.ProgrammeTests.test_expired_or_extended_preparation_budget_cannot_start_a_lease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_new_unregistered_object_is_detected_and_never_deleted (__main__.ProgrammeTests.test_new_unregistered_object_is_detected_and_never_deleted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_one_real_replay_stays_locked_through_many_checked_metadata_uses (__main__.ProgrammeTests.test_one_real_replay_stays_locked_through_many_checked_metadata_uses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_ordinary_writes_are_forbidden_without_affecting_original_ledger (__main__.ProgrammeTests.test_ordinary_writes_are_forbidden_without_affecting_original_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_replaced_root_and_original_lock_are_rejected_without_unknown_writes (__main__.ProgrammeTests.test_replaced_root_and_original_lock_are_rejected_without_unknown_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_reused_lock_fd_is_not_closed_by_cleanup_or_python_stream_destructor (__main__.ProgrammeTests.test_reused_lock_fd_is_not_closed_by_cleanup_or_python_stream_destructor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_same_size_old_record_change_rejects_and_restored_bytes_cannot_revive_owner (__main__.ProgrammeTests.test_same_size_old_record_change_rejects_and_restored_bytes_cannot_revive_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_single_scoped_resource_binding_updates_only_exact_owned_file_and_directory (__main__.ProgrammeTests.test_single_scoped_resource_binding_updates_only_exact_owned_file_and_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+======================================================================
+ERROR: test_wrong_scoped_profile_output_window_and_incomplete_view_cannot_bind (__main__.ProgrammeTests.test_wrong_scoped_profile_output_window_and_incomplete_view_cannot_bind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_admission_custody_v1.py", line 29, in setUp
+    self.limits=custody.stores.base.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage17_s180_archive_custody_v2' has no attribute 'base'
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.874s
+
+FAILED (errors=12)
+
+7/7 Test #705: runner.s180_plan_admission_v1 ........   Passed   69.98 sec
+
+86% tests passed, 1 tests failed out of 7
+
+Label Time Summary:
+pilot        = 122.72 sec*proc (7 tests)
+python       = 122.72 sec*proc (7 tests)
+runner       = 122.72 sec*proc (7 tests)
+synthetic    = 122.72 sec*proc (7 tests)
+
+Total Test time (real) =  88.90 sec
+
+The following tests FAILED:
+	706 - runner.s180_admission_custody_v1 (Failed)         pilot python runner synthetic
+Errors while running CTest

@@ -75,6 +75,19 @@ to authenticate compatibility against the original component. Historical data
 continues to use its original provenance. Recovery above deliberately uses the
 old component, so no historical-profile compatibility substitution is needed.
 
+The same established metadata/inventory adapters also apply to a private formal
+base in the outer S180 parent. A deliberate subclass diamond retains the original
+S180 accounting wrapper and its complete additional charges. Original modules
+and globals remain unchanged. Full-size testing found broker-only acceleration
+insufficient; complete parent replay/receipt/ACK is the acceptance boundary.
+
+The full-path review also found three CODEC_RESULT ledger entries per artifact
+missing from prospective counting. Correct the bound to180*(2+9*8)+16=13336,
+including all six custody transitions and all three codec records per artifact.
+Increase the derived metadata reservation accordingly inside the existing fixed
+quota/workspace/record/inode limits; if it does not fit, stop. No limit, capture
+count, observation or scientific method is changed by correcting this accounting.
+
 ## One fresh family and supervisor
 
 Preserve the previous five families plus the now recovered, attempted, nonempty

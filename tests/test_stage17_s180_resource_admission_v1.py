@@ -186,7 +186,7 @@ class ResourceTests(unittest.TestCase):
         root,family=self.store_fixture();before={p.name:p.read_bytes() for p in (root/'ledger').iterdir()}
         result=self.storage(root)
         self.assertEqual(result['evidence_root_binding']['inode'],(root/'working'/family).stat().st_ino)
-        self.assertEqual(result['ledger_records'],1);self.assertEqual(result['prospective_ledger_records'],9016)
+        self.assertEqual(result['ledger_records'],1);self.assertEqual(result['prospective_ledger_records'],13336)
         self.assertEqual(before,{p.name:p.read_bytes() for p in (root/'ledger').iterdir()})
         self.assertFalse((root/'metadata'/('s180-admission-'+family+'.json')).exists())
 

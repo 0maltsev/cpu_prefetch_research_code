@@ -21,12 +21,12 @@ import sys
 import tempfile
 import time
 
-PACKAGE=Path('/opt/cpu-prefetch-s180-service-9')
+PACKAGE=Path('/opt/cpu-prefetch-s180-service-10')
 COMMON=Path('/opt/cpu-prefetch-s180-common-0919b87-1')
 NATIVE_SOURCE=Path('/opt/cpu-prefetch-s180-native-sources-55f4065-1')
 NATIVE_RELEASE=Path('/opt/cpu-prefetch-s180-release-55f4065-1')
-ARCHIVE=Path('/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1')
-RUN=Path('/run/cpu-prefetch-s180-operator-9')
+ARCHIVE=Path('/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1')
+RUN=Path('/run/cpu-prefetch-s180-operator-10')
 PYTHON=Path('/usr/bin/python3.14')
 PYTHON_SHA='52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41'
 COMMON_SHA='bccde38abc2d97181f20100e18a2f5e1e8e62e4d41683c8ec497fb4d63fbcd7d'
@@ -61,6 +61,15 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'tools/stage17_s180_q15_restart_v1.py',
     'tools/stage17_s180_history_restart_v1.py','tools/stage17_s180_schema_restart_v1.py','tools/stage17_s180_runtime_restart_v1.py',
     'tools/stage17_s180_restart_reservation_v1.py',
+    'tools/stage17_s180_runtime_restart_v2.py','tools/stage17_s180_restart_reservation_v2.py',
+    'tools/stage17_s180_archive_custody_v2.py','tools/stage17_s180_launcher_v1.py',
+    'tools/stage17_s180_parent_v1.py','tools/stage17_s180_admission_custody_v1.py',
+    'tools/stage17_archive_inventory_native_v1.py','tools/stage17_archive_inventory_image_v1.py',
+    'tools/stage17_archive_metadata_fast_v1.py','tools/stage17_archive_metadata_fast_v2.py',
+    'tools/stage17_archive_canonical_fast_v1.py',
+    'tools/stage17_s180_namespace_audit_v2.py','tools/stage17_s180_archive_bundle_profile_v2.py',
+    'docs/evidence/stage17/PILOT-D384-ACCEPTED-20261126-01/owner-acceptance.json',
+    'docs/evidence/stage17/PILOT-D384-PREPARATION-20261126-01/recovered-originals.json',
     'tools/stage17_s180_q15_session_v1.py',
     'config/schemas/stage17-s180-q15-authorization-v1.schema.json',
     'tools/stage17_recovery_isolation_core_v1.py',
@@ -71,7 +80,7 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'docs/evidence/stage17/DISCOVERY-RECOVERY-V19-20261103-01/frozen-preparation/preparation/footprint-stand-stdout.json',
     'tools/stage17_s180_plan_admission_v1.py',
     'tools/check_s180_codegen.py','tools/check_formal_codegen.py','tools/check_discovery_codegen.py',
-    'config/stage17/d383-s180-retained-sizing-v1.json',
+    'config/stage17/d384-s180-retained-sizing-v1.json',
     'config/stage17/s180-calibration-compatibility-review-v2.json','config/stage17/s180-scoped-semantic-policy-v2.json',
     'docs/evidence/stage17/PILOT-D367-ACCEPTED-20261124-01/owner-acceptance.json',
     'docs/evidence/stage17/PILOT-D369-ACCEPTED-20261124-01/owner-acceptance.json',
@@ -298,11 +307,11 @@ def preflight(execution,profile):
     arguments=dict(repository_root=e/'admission-root',evidence_root=e,latest_journal=e/'journal/stage17-state-journal-000010.json',
         journal_directory=e/'journal',pilot_archive=e.parent/name,pilot_sidecar=e.parent/(name+'.sha256'))
     base=execution.original.verify_original(base_replay_arguments=arguments,deadline_ns=deadline)
-    import stage17_s180_archive_bundle_profile_v1 as bundle
+    import stage17_s180_archive_bundle_profile_v2 as bundle
     bundle.verify_package(bundle_root=ARCHIVE,runtime_root=Path('/'),expected_manifest=dict(path=bundle.MANIFEST_PATH,
-        size_bytes=5941,sha256='5ac1524cc557d57d4d7216949812c875be8c8e5b3e7b976d7b9f4a33f688973c'))
+        size_bytes=7669,sha256='d0979e3054f73634722cc72327690f53243cfdc0a54d01570931bfe3d0312fc8'))
     archive_profile=bundle.load_profile(bundle_root=ARCHIVE,runtime_root=Path('/'),expected=execution.archive.PhysicalBinding(
-        7058,sizing['storage']['implementation_profile_sha256']),deadline_ns=deadline)
+        8621,sizing['storage']['implementation_profile_sha256']),deadline_ns=deadline)
     release=NATIVE_RELEASE
     def image(name,size,sha,root=release):return execution.runtime.ImageBinding(root/name,size,sha)
     native=image('cpu_prefetch_runner',execution.compaction.NATIVE_SIZE,execution.compaction.NATIVE_SHA)
@@ -407,13 +416,13 @@ def service_units(profile_sha256,*,runtime_max_seconds):
         'Restart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\n'
         'LimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStartSec=120\nTimeoutStopSec=120\n')
     operator=('[Unit]\nDescription=Approved once-only descriptive S180 pilot\n'
-        'OnSuccess=cpu-prefetch-s180-exit-9.service\n[Service]\nType=exec\n'+shared+
-        'RuntimeDirectory=cpu-prefetch-s180-operator-9\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
+        'OnSuccess=cpu-prefetch-s180-exit-10.service\n[Service]\nType=exec\n'+shared+
+        'RuntimeDirectory=cpu-prefetch-s180-operator-10\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
         f'RuntimeMaxSec={runtime_max_seconds}\nExecStartPre='+command+' prepare-runtime'+option+'\nExecStart='+command+' run'+option+
         f'\nExecStopPost={PYTHON} -B {RUN}/stop_post.py\n')
     observer=('[Unit]\nDescription=Independent S180 operational exit verification\n[Service]\nType=exec\n'+shared+
         'RuntimeMaxSec=1800\nExecStart='+command+' exit'+option+'\n')
-    return {'cpu-prefetch-s180-operator-9.service':operator,'cpu-prefetch-s180-exit-9.service':observer}
+    return {'cpu-prefetch-s180-operator-10.service':operator,'cpu-prefetch-s180-exit-10.service':observer}
 
 
 def main():

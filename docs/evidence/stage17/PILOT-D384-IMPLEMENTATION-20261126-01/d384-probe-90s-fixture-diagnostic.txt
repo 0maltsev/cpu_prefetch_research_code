@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<stdin>", line 80, in <module>
+  File "/tmp/cpu-prefetch-d384-software-1/tools/stage17_s180_parent_v1.py", line 132, in __init__
+    self._initialize(verified=verified,channel=channel,program_root=program_root,profile=profile,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        limits=limits,custody_limits=custody_limits,decoder_limits=decoder_limits,identity_model=identity_model)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cpu-prefetch-d384-software-1/tools/stage17_s180_parent_v1.py", line 176, in _initialize
+    channel.worker._alive()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid

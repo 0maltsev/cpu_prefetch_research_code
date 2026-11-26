@@ -1,0 +1,132 @@
+{
+  "hardware_writes": 0,
+  "measurements": 0,
+  "original_programme_changed": false,
+  "results": [
+    {
+      "acknowledged": 1,
+      "archive_cap_seconds": 140,
+      "broker_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": false,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 0,
+        "namespace_snapshot": {
+          "local_pgid": 460633,
+          "local_pid": 460633,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            460633
+          ],
+          "nspid": [
+            460633
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 460633,
+          "visible_pid": 460633
+        },
+        "process_group_gone": true,
+        "returncode": 0,
+        "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "elapsed_seconds": 121.083272027,
+      "fixture_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": false,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 0,
+        "namespace_snapshot": {
+          "local_pgid": 460633,
+          "local_pid": 460633,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            460633
+          ],
+          "nspid": [
+            460633
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 460633,
+          "visible_pid": 460633
+        },
+        "process_group_gone": true,
+        "returncode": 0,
+        "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "fixture_stderr": "",
+      "fixture_stdout": "{\"accepted\":true}\n",
+      "historical_header_profile_unchanged": true,
+      "input_hashes": [
+        {
+          "file_name": "s180-e0-warmup-producer.bin",
+          "sha256": "96d59de36dfd7e4a88af6a7b93a15f4dc0134562f7ea05bf191087c05017ecbd",
+          "size_bytes": 1051973328
+        },
+        {
+          "file_name": "s180-e0-warmup-consumer.bin",
+          "sha256": "fcf437e345c6521760bfcc16ef0eac20da74769f8239d29b84a328a6877fef9c",
+          "size_bytes": 799817984
+        },
+        {
+          "file_name": "s180-e0-measurement-producer.bin",
+          "sha256": "037456f71cce6d29d39bcfadb2f909c9cdfb4e3015069bc66300bf6a304007f2",
+          "size_bytes": 210345240
+        },
+        {
+          "file_name": "s180-e0-measurement-consumer.bin",
+          "sha256": "c8f6eab31cc23ff76490f58f56f35fb9fb623337c8e1a52c10858037c239d68a",
+          "size_bytes": 160263040
+        },
+        {
+          "file_name": "s180-e0-node-order.bin",
+          "sha256": "314560888cbd1d0ca9464cc91ae0f2d6ea710f6f2c64a93de1ebaa7b653d4a41",
+          "size_bytes": 4104
+        },
+        {
+          "file_name": "s180-e0-warmup-schedule.bin",
+          "sha256": "115042ad76bbbeb4f9fa49c652a6db0fb47f4922e4bdbb09eb063bd80130ed3f",
+          "size_bytes": 50093968
+        },
+        {
+          "file_name": "s180-e0-measurement-schedule.bin",
+          "sha256": "0c75e051822a8c6460d0be14477ebe1204fa0168635f1d5cf67f4dc4fd68ab6f",
+          "size_bytes": 10016440
+        },
+        {
+          "file_name": "s180-e0-control.json",
+          "sha256": "582187fcec26b17f097ae72a998437424b5a74f91fedd68f1ac86581f8714671",
+          "size_bytes": 82604420
+        }
+      ],
+      "inventory_baseline_files": 115622,
+      "measurements": 0,
+      "mode": "accelerated_exact_retained_bytes_future_density",
+      "outcome": {
+        "capture_ordinal": 0,
+        "continuation_allowed": true,
+        "execution_authority": false,
+        "parent_receipt": {
+          "file_name": "s180-parent-86cf909e3a46bd8c5dc2be68397af418e947e8080a3e702e04758e0aa10d6dfa-e0.json",
+          "sha256": "db657b56c8319fd26a2d7f6bf6d5e13293919fde7c8406fbfcc2fbbdd8e09c0c",
+          "size_bytes": 1374
+        },
+        "phase18_authority": false,
+        "scientific_validity": "NOT_ASSESSED",
+        "status": "ARCHIVED_AND_RELEASED"
+      },
+      "prefix_records": 93286,
+      "real_programme_writes": 0,
+      "setup_seconds": 30.1128486,
+      "software_only": true,
+      "source_kind": "EXACT_D383_RECONSTRUCTED_BYTES_SOFTWARE_ONLY_NO_MEASUREMENT_CREDIT",
+      "status": "COMPLETE_ARCHIVE_PARENT_RECEIPT_ACK",
+      "synthetic_admission": true,
+      "synthetic_source_bytes": 2365118524
+    }
+  ],
+  "software_only": true
+}

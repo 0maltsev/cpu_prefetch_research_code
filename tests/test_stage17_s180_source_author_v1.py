@@ -29,15 +29,16 @@ class RequirementTests(unittest.TestCase):
     def setUp(self):
         self.sizing=json.loads((REPO/author.SIZING_PATH).read_bytes())
 
-    def test_retained_packet_changes_only_repaired_native_and_fresh_monitoring_locator(self):
+    def test_retained_packet_changes_only_repaired_native_cold_profile_and_monitoring_locator(self):
         old=json.loads((REPO/'config/stage17/d362-s180-stand-sizing-v1.json').read_bytes())
         with self.assertRaisesRegex(author.AuthorError,'exact verified'):author.requirements(old)
         self.assertEqual(self.sizing['storage']['implementation_profile_sha256'],
-            '23fac285def38a913d4fbb2727eebdb4cda0a18a8f9352bfa9aafa6bee3ca9f6')
+            '78e5371b3487dc0d6c49366ffca1a3d4157c3f25ed061d69e22df7a80105f03f')
         old['source_revision']=self.sizing['source_revision']
+        old['storage']['implementation_profile_sha256']=self.sizing['storage']['implementation_profile_sha256']
         for c in old['captures']:
             for r in c['monitoring']['environment_sources']:
-                r['path']=r['path'].replace('/cpu-prefetch-recovery-s180-1.service/','/cpu-prefetch-recovery-s180-9.service/')
+                r['path']=r['path'].replace('/cpu-prefetch-recovery-s180-1.service/','/cpu-prefetch-recovery-s180-10.service/')
         self.assertEqual(self.sizing,old)
 
     def test_actual_frozen_ceiling_packet_has36_streams_without_generation(self):

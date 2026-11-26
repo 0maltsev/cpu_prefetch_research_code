@@ -15,7 +15,7 @@ import stat
 import time
 
 import stage17_formal_archive_v1 as archive
-import stage17_s180_archive_custody_v1 as stores
+import stage17_s180_archive_custody_v2 as stores
 import stage17_s180_authority_v1 as authority
 
 SCHEMA='cpu-prefetch-stage17-s180-owned-admission-programme/1'

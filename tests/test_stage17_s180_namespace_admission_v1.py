@@ -19,8 +19,9 @@ import test_stage17_s180_namespace_audit_v1 as histories
 
 class NamespaceAdmissionTests(unittest.TestCase):
     def setUp(self):
-        self.history=histories.NamespaceTests();self.history.setUp();self.addCleanup(self.history.doCleanups)
         self.stack=admission.contextlib.ExitStack();self.addCleanup(self.stack.close)
+        self.stack.enter_context(mock.patch.object(histories,'audit',admission.audit))
+        self.history=histories.NamespaceTests();self.history.setUp();self.addCleanup(self.history.doCleanups)
         self.blueprint=self.history.bp
         if getattr(self,'software_namespaces',False):
             self.blueprint=json.loads(json.dumps(self.blueprint).replace('CPU-PREFETCH-V5-D310-S180-1','SOFTWARE-NAMESPACE-SOURCE'))

@@ -22,7 +22,7 @@ import stage17_formal_archive_custody_v1 as custody
 import stage17_formal_archive_runtime_v1 as runtime
 import stage17_s180_admission_custody_v1 as programme
 import stage17_s180_analysis_phase_v1 as phase
-import stage17_s180_archive_custody_v1 as stores
+import stage17_s180_archive_custody_v2 as stores
 import stage17_s180_authority_v1 as authority
 import stage17_s180_calibration_compatibility_v1 as compatibility
 import stage17_s180_clock_qualification_v1 as clocks
@@ -41,8 +41,8 @@ import stage17_s180_resource_admission_v1 as resources
 import stage17_s180_resource_plan_v1 as budgets
 import stage17_s180_source_author_v1 as author
 import stage17_s180_retained_bank_v1 as retained
-import stage17_s180_runtime_restart_v1 as restart
-import stage17_s180_restart_reservation_v1 as retired
+import stage17_s180_runtime_restart_v2 as restart
+import stage17_s180_restart_reservation_v2 as retired
 
 ROOT=environment.EVIDENCE.parent
 PROGRAM=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1')

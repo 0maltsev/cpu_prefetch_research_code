@@ -13,7 +13,7 @@ import stat
 from pathlib import Path
 
 import stage17_s180_analysis_pool_v1 as pool
-import stage17_s180_archive_custody_v1 as stores
+import stage17_s180_archive_custody_v2 as stores
 import stage17_s180_archive_registry_v1 as registry
 import stage17_s180_archive_broker_v1 as broker
 import stage17_s180_parent_v1 as parent

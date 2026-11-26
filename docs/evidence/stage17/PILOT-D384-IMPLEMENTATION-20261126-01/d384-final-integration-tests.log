@@ -1,0 +1,68 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 684: runner.s180_q15_session_v1
+      Start 705: runner.s180_plan_admission_v1
+ 1/28 Test #684: runner.s180_q15_session_v1 ...............   Passed   29.79 sec
+      Start 658: runner.s180_archive_bundle_profile_v2
+ 2/28 Test #658: runner.s180_archive_bundle_profile_v2 ....   Passed   16.88 sec
+      Start 715: runner.s180_family_analysis_v1
+ 3/28 Test #705: runner.s180_plan_admission_v1 ............   Passed   66.87 sec
+      Start 687: runner.s180_platform_v1
+ 4/28 Test #687: runner.s180_platform_v1 ..................   Passed   15.05 sec
+      Start 702: runner.s180_exit_v1
+ 5/28 Test #715: runner.s180_family_analysis_v1 ...........   Passed   40.65 sec
+      Start 696: runner.s180_restart_reservation_v2
+ 6/28 Test #696: runner.s180_restart_reservation_v2 .......   Passed   12.59 sec
+      Start 718: runner.s180_resource_admission_v1
+ 7/28 Test #702: runner.s180_exit_v1 ......................   Passed   28.39 sec
+      Start 661: runner.s180_launcher_v1
+ 8/28 Test #718: runner.s180_resource_admission_v1 ........   Passed   32.68 sec
+      Start 720: runner.s180_resource_plan_v1
+ 9/28 Test #661: runner.s180_launcher_v1 ..................   Passed   39.22 sec
+      Start 690: runner.s180_retained_bank_v1
+10/28 Test #690: runner.s180_retained_bank_v1 .............   Passed   13.38 sec
+      Start 681: runner.s180_compaction_v1
+11/28 Test #720: runner.s180_resource_plan_v1 .............   Passed   33.57 sec
+      Start 701: runner.s180_execution_v1
+12/28 Test #681: runner.s180_compaction_v1 ................   Passed   18.65 sec
+      Start 657: runner.s180_archive_broker_v1
+13/28 Test #701: runner.s180_execution_v1 .................   Passed   16.71 sec
+      Start 717: runner.s180_archive_bundle_profile_v1
+14/28 Test #717: runner.s180_archive_bundle_profile_v1 ....   Passed   17.47 sec
+      Start 659: runner.s180_failed_archive_recovery_v1
+15/28 Test #659: runner.s180_failed_archive_recovery_v1 ...   Passed    5.83 sec
+      Start 689: runner.s180_source_author_v1
+16/28 Test #689: runner.s180_source_author_v1 .............   Passed   15.07 sec
+      Start 719: runner.s180_namespace_audit_v1
+17/28 Test #719: runner.s180_namespace_audit_v1 ...........   Passed    9.21 sec
+      Start 688: runner.s180_namespace_admission_v1
+18/28 Test #657: runner.s180_archive_broker_v1 ............   Passed   55.53 sec
+      Start 660: runner.s180_parent_v1
+19/28 Test #688: runner.s180_namespace_admission_v1 .......   Passed    7.35 sec
+      Start 700: runner.s180_restart_reservation_v1
+20/28 Test #700: runner.s180_restart_reservation_v1 .......   Passed    1.77 sec
+      Start 703: runner.s180_service_v1
+21/28 Test #703: runner.s180_service_v1 ...................   Passed    2.42 sec
+      Start 672: runner.s180_plan_prepare_v1
+22/28 Test #672: runner.s180_plan_prepare_v1 ..............   Passed    3.78 sec
+      Start 706: runner.s180_admission_custody_v1
+23/28 Test #706: runner.s180_admission_custody_v1 .........   Passed    2.52 sec
+      Start 697: runner.s180_runtime_restart_v1
+24/28 Test #697: runner.s180_runtime_restart_v1 ...........   Passed    0.60 sec
+      Start 694: runner.s180_runtime_restart_v2
+25/28 Test #694: runner.s180_runtime_restart_v2 ...........   Passed    0.48 sec
+      Start 693: runner.s180_archive_custody_v2
+26/28 Test #693: runner.s180_archive_custody_v2 ...........   Passed    0.21 sec
+      Start 695: runner.s180_namespace_audit_v2
+27/28 Test #695: runner.s180_namespace_audit_v2 ...........   Passed    0.07 sec
+28/28 Test #660: runner.s180_parent_v1 ....................   Passed   25.41 sec
+
+100% tests passed out of 28
+
+Label Time Summary:
+archive      = 213.77 sec*proc (9 tests)
+pilot        = 512.13 sec*proc (28 tests)
+python       = 512.13 sec*proc (28 tests)
+runner       = 512.13 sec*proc (28 tests)
+synthetic    = 512.13 sec*proc (28 tests)
+
+Total Test time (real) = 262.50 sec

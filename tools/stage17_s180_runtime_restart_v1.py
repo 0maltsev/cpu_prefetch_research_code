@@ -1,4 +1,4 @@
-"""D381: one finite restart after the exact restored resource-admission deadline."""
+"""D383: one finite restart after the exact restored resource-admission deadline."""
 from __future__ import annotations
 import hashlib
 import json
@@ -11,26 +11,21 @@ import stage17_s180_compaction_v1 as compaction
 import stage17_s180_retained_bank_v1 as retained
 
 archive=compaction.archive
-ROOT=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d380-1')
-UNIT='cpu-prefetch-s180-operator-7.service'
-INVOCATION='76f87f17dd484e12a7a833075bc465c0'
-FAMILY='5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d'
+ROOT=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d381-1')
+UNIT='cpu-prefetch-s180-operator-8.service'
+INVOCATION='dbafbc8cb41e4ca894d7abcfe88c4a67'
+FAMILY='3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae'
+ADMISSION_PATH=ROOT.parents[1]/'local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata'/('s180-admission-'+FAMILY+'.json')
 OLD_WINDOW=dict(boot_id='4c08cd05-b362-49dd-b37f-629e9c7ad79a',
-    start_monotonic_ns=2082388182912380,end_monotonic_ns=2168788182912380)
-APPROVAL='docs/evidence/stage17/PILOT-D381-ACCEPTED-20261126-01/owner-acceptance.json'
-APPROVAL_SHA='8976af58f9f8daae12744fb31ff0f861a1d48cf2b90e5c639feeda480cc807c4'
-HISTORY='docs/evidence/stage17/PILOT-D381-PREPARATION-20261126-01/failed-originals.json'
-HISTORY_SHA='df3cac0dcd8b11857e02eb533ca4d02d816adc1ca3d5b3174486d721adc5a394'
-FILES=('controller-intent.json','controller-failure.json','pre-hardware-state.json','hardware-preparation-intent.json',
-    'source-author/completion.json','source-author/failure.json','namespace/failure.json','namespace/source-binding.json',
-    'clock-qualification/completion.json','isolation/restoration.json','isolation/s180-restoration.json',
-    'compaction/guard/intent.json','compaction/guard/restoration.json','compaction/normal-platform.json',
-    'q15-qualification/terminal.json','q15-qualification/stage17-q15-r-result-v4.json',
-    'q15-qualification/stage17-q15-w-result-v4.json','qualification-evidence/index.json','plan-admission/plan-evidence.json','plan-admission/compatibility.json',
-    'plan-admission/platform.json','plan-admission/software-compatibility.json')
+    start_monotonic_ns=2116528680672067,end_monotonic_ns=2202928680672067)
+APPROVAL='docs/evidence/stage17/PILOT-D383-ACCEPTED-20261126-01/owner-acceptance.json'
+APPROVAL_SHA='30c22e39e90b13fefb1b4ba0e8a44f0f5da6aaefcec1ca558067e15438ed37be'
+HISTORY='docs/evidence/stage17/PILOT-D383-PREPARATION-20261126-01/failed-originals.json'
+HISTORY_SHA='9a39c45b4d4d771cd03fae8e8725d9571a0aed14f78156651474be327fce2620'
+FILES=('S17-EXT-010-resolution-draft.json', 'S17-EXT-010-resolution-draft.json.sig', 'clock-qualification/completion.json', 'compaction/guard/intent.json', 'compaction/guard/restoration.json', 'compaction/normal-platform.json', 'controller-failure.json', 'controller-intent.json', 'hardware-preparation-intent.json', 'isolation/restoration.json', 'isolation/s180-restoration.json', 'namespace/failure.json', 'namespace/source-binding.json', 'pilot-authorization.json', 'pilot-authorization.json.sig', 'plan-admission/compatibility.json', 'plan-admission/plan-evidence.json', 'plan-admission/platform.json', 'plan-admission/software-compatibility.json', 'pre-hardware-state.json', 'q15-qualification/stage17-q15-r-result-v4.json', 'q15-qualification/stage17-q15-w-result-v4.json', 'q15-qualification/terminal.json', 'qualification-evidence/index.json', 'qualified-plan-admission.json', 'resource-admission.json', 'scoped-journal/journal-0.json', 'scoped-journal/journal-1.json', 'scoped-journal/journal-2.json', 'scoped-journal/record-008.json', 'scoped-journal/record-008.sig', 'scoped-journal/record-009.json', 'scoped-journal/record-009.sig', 'source-author/completion.json', 'source-author/failure.json')
 FOREIGN_REPORTS=frozenset(('isolation/restoration.json','isolation/s180-restoration.json'))
-OWNER=(3288718,'a708f606bb5ac5017d7a22b656889a7bdfc3ec4d540ac59c812e563c811afc75')
-FORBIDDEN=('qualified-plan-admission.json','resource-admission.json','scoped-journal','pilot-authorization.json','admission-complete.json','controller-handoff.json','analysis')
+OWNER=(3288718,'a216b43146c65fee65219f560b080ff4d9c2a8b60d3cfc06c02319b4bec70491')
+FORBIDDEN=('scoped-journal/record-010.json','scoped-journal/journal-3.json','admission-complete.json','controller-handoff.json','analysis')
 FAILED_METADATA_NS=0
 REMAINING_CAPS_NS=71281*10**9
 DAY_NS=86400*10**9
@@ -45,19 +40,20 @@ def require(ok,message):
 
 
 def _frozen(relative,digest):
-    raw=compaction._root_file(Path(__file__).resolve().parents[1]/relative,512*1024)
+    raw=compaction._root_file(Path(__file__).resolve().parents[1]/relative,1024*1024)
     require(hashlib.sha256(raw).hexdigest()==digest,'accepted/historical metadata changed')
     return json.loads(raw)
 
 
 def approval():
     value=_frozen(APPROVAL,APPROVAL_SHA)
-    require(value['approved'] is True and value['decision']=='D381' and value['additional_invocations']==1
+    require(value['approved'] is True and value['decision']=='D383' and value['additional_invocations']==1
         and value['new_window_authorized'] is True and value['operational_cap_seconds']==86400
         and value['verification_and_sealing_cap_seconds']==14400
         and value['fresh_verification_and_qualification_authorized'] is True
         and value['source_generation_authorized'] is False and value['automatic_retry'] is False
-        and value['measurement_captures']==180,'exact D381 restart scope required')
+        and value['measurement_captures']==180 and value['admission_transaction_cap_seconds']==360
+        and value['cumulative_public_metadata_cap_seconds']==600 and value['deadline_renewal_authorized'] is False,'exact D383 restart scope required')
     return APPROVAL_SHA
 
 
@@ -92,6 +88,12 @@ def assess(*,documents,unit,historical_stop_post,present_stages,observed,boot_id
         and bridge['pilot_runtime_binding']==dict(role='STAGE17_S180_NATIVE_WORKER',
             profile='STAGE17-S180-NATIVE-WORKER-v1',sha256=compaction.NATIVE_SHA,size_bytes=compaction.NATIVE_SIZE),
         'original completed plan bridge differs')
+    require(documents['scoped-journal/journal-2.json']['generation']==2
+        and documents['scoped-journal/record-008.json']['input_id']=='S17-EXT-008'
+        and documents['scoped-journal/record-009.json']['input_id']=='S17-EXT-009'
+        and documents['resource-admission.json']['plan_sha256']==FAMILY
+        and documents['pilot-authorization.json']['plan_sha256']==FAMILY,
+        'original advanced admission state differs')
     require(documents['namespace/failure.json']['status']=='FAILED_NO_RETRY'
         and documents['source-author/failure.json']['source_reuse_consumed'] is True,'original failure latches differ')
     restoration=documents['isolation/s180-restoration.json'];isolation=documents['isolation/restoration.json']
@@ -114,7 +116,7 @@ def assess(*,documents,unit,historical_stop_post,present_stages,observed,boot_id
         require(unit.get(key)==value,'original invocation is not stopped/unchanged: '+key)
     def fixed(value):
         return (value.count('argv[]=')==1 and value.split('argv[]=',1)[1].split(' ;',1)[0]
-            =='/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-7/stop_post.py')
+            =='/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-8/stop_post.py')
     require(fixed(historical_stop_post) and re.search(r' ; code=exited ; status=0 }$',historical_stop_post),
         'durable original successful stop-post required')
     command=unit.get('ExecStopPost','')
@@ -124,7 +126,7 @@ def assess(*,documents,unit,historical_stop_post,present_stages,observed,boot_id
     require(not present_stages,'old attempt progressed beyond pre-admission failure')
     require(archive.canonical(observed)==archive.canonical(documents['pre-hardware-state.json']['observation']),
         'current controls differ from original prestate')
-    return dict(status='ELIGIBLE_D381_RESTART',approval_sha256=APPROVAL_SHA,boot_id=boot_id,
+    return dict(status='ELIGIBLE_D383_RESTART',approval_sha256=APPROVAL_SHA,boot_id=boot_id,
         previous_window_binding=dict(OLD_WINDOW),failed_metadata_charge_ns=0,remaining_metadata_ns=600*10**9,
         remaining_declared_caps_ns=REMAINING_CAPS_NS,old_failure_preserved=True,old_live_owners_reconstructed=False,
         old_restoration_verified=True,operational_window_started=False,fresh_source_verification_required=True,
@@ -137,12 +139,14 @@ def verify_previous(*,hardware_prestate,deadline_ns):
     historical=_frozen(HISTORY,HISTORY_SHA);bindings=historical['files']
     require(set(bindings)==set(FILES),'exact failed evidence inventory required');documents={}
     for name,row in bindings.items():
-        path=ROOT/name;raw=compaction._read(path,128*1024 if name=='plan-admission/software-compatibility.json' else 65536);st=path.stat(follow_symlinks=False)
+        path=ROOT/name;raw=compaction._read(path,256*1024 if name in ('plan-admission/software-compatibility.json','resource-admission.json') else 65536);st=path.stat(follow_symlinks=False)
         require(st.st_uid==row['uid'] and st.st_gid==row['gid'] and st.st_nlink==1 and not st.st_mode&0o022
             and (st.st_uid==0 or (name in FOREIGN_REPORTS and st.st_uid==st.st_gid==1000 and st.st_mode&0o777==0o400)),
             'original report protection differs: '+name)
         require(len(raw)==row['size_bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256'],'original failed evidence changed: '+name)
-        documents[name]=json.loads(raw)
+        documents[name]=raw.decode('ascii') if name.endswith('.sig') else json.loads(raw)
+    require({str(p.relative_to(ROOT)) for p in (ROOT/'scoped-journal').iterdir() if p.name!='journal.lock'}
+        =={name for name in FILES if name.startswith('scoped-journal/')},'original partial journal inventory changed')
     require({str(p.relative_to(ROOT)) for p in (ROOT/'plan-admission').iterdir()}
         =={name for name in FILES if name.startswith('plan-admission/')},'original plan-support inventory changed')
     qualified_files=historical['qualified_files']
@@ -152,6 +156,15 @@ def verify_previous(*,hardware_prestate,deadline_ns):
         raw=compaction._root_file(ROOT/name,65536)
         require(len(raw)==row['size_bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256'],
             'original Q15/export evidence changed: '+name)
+    row=historical['admission'];raw=compaction._root_file(ADMISSION_PATH,65536)
+    require(len(raw)==row['size_bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256'],
+        'original bound admission bytes changed')
+    bound=json.loads(raw)
+    require(bound['family_id']==FAMILY and bound['ext009_resolution_sha256']==
+        bindings['scoped-journal/record-009.json']['sha256'],'old EXT009 admission lineage differs')
+    from stage17_s180_parent_v1 import _attempt_name
+    require(not os.path.lexists(ADMISSION_PATH.parent/_attempt_name(FAMILY)),
+        'old native attempt was consumed')
     prestate=documents['pre-hardware-state.json']
     require(bindings['pre-hardware-state.json']['sha256']==documents['hardware-preparation-intent.json']['original_pre_hardware_sha256'],
         'original hardware intent/prestate binding differs')
@@ -166,8 +179,8 @@ def verify_previous(*,hardware_prestate,deadline_ns):
     require(len(seen)==4,'both original clock pairs required')
     unit=dict(row.split('=',1) for row in compaction._systemctl('show',UNIT,
         '--property=MainPID,ControlPID,NRestarts,ActiveState,SubState,Result,NeedDaemonReload,InvocationID,ExecStopPost',deadline=deadline_ns).splitlines())
-    for path in (Path('/sys/fs/cgroup')/UNIT,Path('/sys/fs/cgroup/cpu-prefetch-recovery-s180-7.service'),
-            Path('/run/systemd/system/cpu-prefetch-recovery-s180-7.service')):
+    for path in (Path('/sys/fs/cgroup')/UNIT,Path('/sys/fs/cgroup/cpu-prefetch-recovery-s180-8.service'),
+            Path('/run/systemd/system/cpu-prefetch-recovery-s180-8.service')):
         require(not os.path.lexists(path),'old owner/recovery cgroup or unit remains')
     try:live=compaction._ticks(prestate['owner_pid'])==int(prestate['owner_start_ticks'])
     except FileNotFoundError:live=False
@@ -193,8 +206,8 @@ def verify_previous(*,hardware_prestate,deadline_ns):
 def new_window(*,proof,started_ns):
     global _WINDOW_CREATED
     require(not _WINDOW_CREATED,'one new window already consumed')
-    require(proof['status']=='ELIGIBLE_D381_RESTART' and proof['approval_sha256']==APPROVAL_SHA
-        and proof['boot_id']==compaction.environment._boot(),'actual D381 eligibility required')
+    require(proof['status']=='ELIGIBLE_D383_RESTART' and proof['approval_sha256']==APPROVAL_SHA
+        and proof['boot_id']==compaction.environment._boot(),'actual D383 eligibility required')
     now=time.monotonic_ns()
     require(type(started_ns) is int and 0<started_ns<=now<=started_ns+120*10**9,'fresh bounded invocation start required')
     _WINDOW_CREATED=True

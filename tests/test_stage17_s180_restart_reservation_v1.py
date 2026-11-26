@@ -51,12 +51,31 @@ class RestartReservationTests(unittest.TestCase):
                 family_record=asdict(store.ledger_binding()),evidence_root_binding=primitive._root(store),
                 admission_bound=False,execution_authority=False,phase18_authority=False)
             bound=store.retain_metadata(primitive._names(store)[1],retired.archive.canonical(doc));fourth=dict(document=doc,binding=asdict(bound))
+        self.fifth='3'*64
+        with self.f.store('4'*64,family_id=self.fifth) as store:
+            primitive=retired.reservation
+            store._extension_binding=store.retain_metadata(primitive._names(store)[0],retired.archive.canonical(primitive._extension(store)))
+            store._reserving_directory=True
+            try:retired.base.ProgramStore.prepare_family(store,store.family_id)
+            finally:store._reserving_directory=False
+            doc=dict(schema_version=primitive.RESERVATION_SCHEMA,family_id=store.family_id,
+                program_scope_sha256=store.scope_sha256,storage_extension=asdict(store._extension_binding),
+                family_record=asdict(store.ledger_binding()),evidence_root_binding=primitive._root(store),
+                admission_bound=False,execution_authority=False,phase18_authority=False)
+            bound=store.retain_metadata(primitive._names(store)[1],retired.archive.canonical(doc));fifth=dict(document=doc,binding=asdict(bound))
+            fifth_admission=store.bind_admission()
         self.before={p:p.read_bytes() for p in self.f.root.rglob('*') if p.is_file()}
         self.stack=contextlib.ExitStack();self.addCleanup(self.stack.close)
         self.stack.enter_context(mock.patch.object(retired,'THIRD_FAMILY',self.third))
         self.stack.enter_context(mock.patch.object(retired,'THIRD_EXTENSION',retired.base.BoundFile(**third['document']['storage_extension'])))
         self.stack.enter_context(mock.patch.object(retired,'THIRD_RECORD',retired.base.BoundFile(**third['document']['family_record'])))
         self.stack.enter_context(mock.patch.object(retired,'THIRD_RESERVATION',retired.base.BoundFile(**third['binding'])))
+        self.stack.enter_context(mock.patch.object(retired,'FIFTH_FAMILY',self.fifth))
+        self.stack.enter_context(mock.patch.object(retired,'FIFTH_EXTENSION',retired.base.BoundFile(**fifth['document']['storage_extension'])))
+        self.stack.enter_context(mock.patch.object(retired,'FIFTH_RECORD',retired.base.BoundFile(**fifth['document']['family_record'])))
+        self.stack.enter_context(mock.patch.object(retired,'FIFTH_RESERVATION',retired.base.BoundFile(**fifth['binding'])))
+        self.stack.enter_context(mock.patch.object(retired,'FIFTH_ADMISSION',fifth_admission))
+        self.stack.enter_context(mock.patch.object(retired,'FIFTH_EXT009_SHA','4'*64))
         self.stack.enter_context(mock.patch.object(retired,'FOURTH_FAMILY',self.fourth))
         self.stack.enter_context(mock.patch.object(retired,'FOURTH_EXTENSION',retired.base.BoundFile(**fourth['document']['storage_extension'])))
         self.stack.enter_context(mock.patch.object(retired,'FOURTH_RECORD',retired.base.BoundFile(**fourth['document']['family_record'])))
@@ -82,7 +101,7 @@ class RestartReservationTests(unittest.TestCase):
             self.assertFalse(result['document']['admission_bound'])
             self.assertFalse(result['document']['execution_authority'])
             self.assertEqual(store.scope['shared_program_quota_bytes'],6000000000000)
-            self.assertEqual(set(store._families),{self.f.prior,self.old,self.second,self.third,self.fourth,self.new})
+            self.assertEqual(set(store._families),{self.f.prior,self.old,self.second,self.third,self.fourth,self.fifth,self.new})
             with self.assertRaises(retired.base.CustodyError):store.prepare_family(self.new)
         self.assertEqual(self.before,{p:p.read_bytes() for p in self.before})
         with self.store('e'*64) as store:
@@ -91,7 +110,7 @@ class RestartReservationTests(unittest.TestCase):
 
     def test_repeated_third_and_old_family_reservations_cannot_be_adopted(self):
         self.reserve()
-        for family in (self.old,self.second,self.third,self.fourth,self.new,'f'*64):
+        for family in (self.old,self.second,self.third,self.fourth,self.fifth,self.new,'f'*64):
             with self.subTest(family=family),self.store(family_id=family) as store:
                 before=store._sequence
                 with self.assertRaises(retired.base.CustodyError):retired.reserve_family(store)
@@ -141,6 +160,11 @@ class RestartReservationTests(unittest.TestCase):
         p.write_bytes(p.read_bytes()+b' ')
         with self.assertRaises(retired.base.CustodyError):self.reserve()
         self.assertFalse((self.f.root/'working'/self.new).exists())
+    def test_preserved_bound_fifth_family_with_attempt_marker_is_never_eligible(self):
+        p=self.f.root/'metadata'/retired.parent._attempt_name(self.fifth);p.write_bytes(b'RETAINED ATTEMPT')
+        with self.assertRaisesRegex(retired.base.CustodyError,'attempt was already consumed'):self.reserve()
+        self.assertEqual(p.read_bytes(),b'RETAINED ATTEMPT')
+
 
 
 if __name__=='__main__':unittest.main()

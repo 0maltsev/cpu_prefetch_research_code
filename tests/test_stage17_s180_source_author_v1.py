@@ -37,7 +37,7 @@ class RequirementTests(unittest.TestCase):
         old['source_revision']=self.sizing['source_revision']
         for c in old['captures']:
             for r in c['monitoring']['environment_sources']:
-                r['path']=r['path'].replace('/cpu-prefetch-recovery-s180-1.service/','/cpu-prefetch-recovery-s180-8.service/')
+                r['path']=r['path'].replace('/cpu-prefetch-recovery-s180-1.service/','/cpu-prefetch-recovery-s180-9.service/')
         self.assertEqual(self.sizing,old)
 
     def test_actual_frozen_ceiling_packet_has36_streams_without_generation(self):

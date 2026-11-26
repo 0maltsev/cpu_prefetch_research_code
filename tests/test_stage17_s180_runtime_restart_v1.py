@@ -19,7 +19,7 @@ class RestartTests(unittest.TestCase):
     def setUp(self):
         self.stack=contextlib.ExitStack();self.addCleanup(self.stack.close)
         self.historical=json.loads((REPO/restart.HISTORY).read_bytes())
-        self.documents={k:copy.deepcopy(v['document']) for k,v in self.historical['files'].items()}
+        self.documents={k:copy.deepcopy(v.get('document','SOFTWARE_SIGNATURE_BYTES')) for k,v in self.historical['files'].items()}
         self.unit=copy.deepcopy(self.historical['unit'])
         self.expected=copy.deepcopy(self.documents['pre-hardware-state.json']['observation'])
         self.now=restart.OLD_WINDOW['end_monotonic_ns']+123456789
@@ -107,6 +107,13 @@ class RestartTests(unittest.TestCase):
             path=old/name;path.parent.mkdir(parents=True,exist_ok=True)
             if not path.exists():path.write_bytes(b'SOFTWARE')
             raw=path.read_bytes();qualified[name]=dict(size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+        admission=root/'old-admission.json';admission.write_bytes(restart.archive.canonical(self.historical['admission']['document']))
+        self.stack.enter_context(mock.patch.object(restart,'ADMISSION_PATH',admission))
+        # Synthetic record bytes differ from the production receipt; bind the
+        # isolated software admission to that exact synthetic EXT009 record.
+        doc=restart.archive.parse_json(admission.read_bytes());doc['ext009_resolution_sha256']=bindings['scoped-journal/record-009.json']['sha256']
+        admission.write_bytes(restart.archive.canonical(doc));admission_row=dict(self.historical['admission'],
+            size_bytes=admission.stat().st_size,sha256=hashlib.sha256(admission.read_bytes()).hexdigest())
         bank=root/'bank';source=bank/'namespace/sources';source.mkdir(parents=True);(bank/'source-author').mkdir();rows=[]
         for i in range(36):
             record={}
@@ -117,7 +124,7 @@ class RestartTests(unittest.TestCase):
         self.stack.enter_context(mock.patch.object(restart.retained,'ROOT',bank))
         self.stack.enter_context(mock.patch.object(restart.retained,'ORIGINALS',{'source-author/bank.json':(len(raw),hashlib.sha256(raw).hexdigest())}))
         original=restart._frozen
-        self.stack.enter_context(mock.patch.object(restart,'_frozen',side_effect=lambda p,d:dict(self.historical,files=bindings,qualified_files=qualified)
+        self.stack.enter_context(mock.patch.object(restart,'_frozen',side_effect=lambda p,d:dict(self.historical,files=bindings,qualified_files=qualified,admission=admission_row)
             if p==restart.HISTORY else original(p,d)))
         self.stack.enter_context(mock.patch.object(restart,'ROOT',old))
         self.stack.enter_context(mock.patch.object(restart.compaction,'_systemctl',side_effect=lambda *args,**kw:'\n'.join(k+'='+v for k,v in self.unit.items())))

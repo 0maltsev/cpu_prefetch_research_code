@@ -331,6 +331,7 @@ def _run(inputs,base):
     _save('controller-intent.json',dict(operator_revision=inputs.operator_revision,
         operator_profile_sha256=inputs.operator_profile_sha256,window_binding=window,
         invocation_started_monotonic_ns=started,history_repair_restart=previous,
+        admission_transaction_cap_ns=journal.METADATA_NS,cumulative_metadata_cap_ns=budgets.EXTERNAL_TIME['public_preflight_ns'],
         automatic_retry=False,execution_authority=False,phase18_authority=False))
     try:
         compaction.record_pre_hardware(window_binding=window,hardware_prestate=inputs.sizing['hardware']['prestate'])

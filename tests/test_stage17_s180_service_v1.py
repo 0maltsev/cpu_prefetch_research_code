@@ -44,9 +44,18 @@ class BudgetTests(unittest.TestCase):
 
 
 class ProfileTests(unittest.TestCase):
+    def test_complete_transaction_is_fixed_inside_unchanged_total_and_collector_caps(self):
+        import stage17_s180_journal_v1 as journal
+        import stage17_s180_platform_v1 as platform
+        self.assertEqual(journal.METADATA_NS,360*10**9)
+        self.assertEqual(platform.METADATA_NS,journal.METADATA_NS)
+        self.assertEqual(platform.OBSERVATION_NS,120*10**9)
+        self.assertIn('tools/stage17_s180_platform_v1.py',service.MEMBERS)
+        self.assertIn(platform.REQUEST,service.MEMBERS);self.assertIn(platform.FOOTPRINT,service.MEMBERS)
+
     def test_units_require_explicit_stand_runtime_and_keep_start_stop_reserves(self):
         units=service.service_units('f'*64,runtime_max_seconds=70000)
-        operator=units['cpu-prefetch-s180-operator-8.service']
+        operator=units['cpu-prefetch-s180-operator-9.service']
         self.assertIn('RuntimeMaxSec=70000\n',operator)
         self.assertIn('TimeoutStartSec=120\n',operator);self.assertIn('TimeoutStopSec=120\n',operator)
         self.assertIn('Restart=no\n',operator)

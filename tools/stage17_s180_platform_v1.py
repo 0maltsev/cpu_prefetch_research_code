@@ -23,7 +23,8 @@ REQUEST='config/stage17/d310-s180-platform-request-v1.json'
 REQUEST_SHA='03e6b510a138b2a45aa19bd22512f3959f8dd5c5ba974e9f2733f6512b15590f'
 CPUS=(0,1,2,8)
 MAX_REPORT_BYTES=128*1024
-METADATA_NS=120*10**9
+METADATA_NS=360*10**9
+OBSERVATION_NS=120*10**9
 FOOTPRINT_LIBRARIES={
     'libcpu_prefetch_queue.a':(51162,'dddd26e8788f362f3b68494aaf66b6c37d18f2cbcb288a3cc0ef93771164ddf6'),
     'libcpu_prefetch_workload.a':(102946,'24ffc94864ce4c373b2262dd3cd862aeeb9c97d68d998e15fb229813ed42f04c')}
@@ -78,7 +79,7 @@ def _selected(value):
 
 def observe(*,deadline_ns):
     """Bounded read-only kernel collector; intentionally has no fixture backend."""
-    _before(deadline_ns);require(deadline_ns-time.monotonic_ns()<=METADATA_NS,'short metadata lease required')
+    _before(deadline_ns);require(deadline_ns-time.monotonic_ns()<=OBSERVATION_NS,'short metadata lease required')
     started=time.monotonic_ns();bindings=[]
     def read(path,maximum=4096):
         _before(deadline_ns)
@@ -294,7 +295,7 @@ class _VerifiedPlatform:
             and 0<request['observed_completed_monotonic_ns']<before['window_binding']['start_monotonic_ns']
             and self.deadline<=before['window_binding']['end_monotonic_ns'],
             'prospective request or short metadata lease crosses original window boundary')
-        observed=observe(deadline_ns=self.deadline)
+        observed=observe(deadline_ns=min(self.deadline,time.monotonic_ns()+OBSERVATION_NS))
         derived=assess(observed,blueprint=plan['blueprint'],platform_request=request)
         after=self.environment.admission_observation(plan_sha256=family)
         require(observed['boot_id']==before['boot_id']==after['boot_id']

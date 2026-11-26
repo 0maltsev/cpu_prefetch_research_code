@@ -1,4 +1,4 @@
-"""D381: retain four exact empty failed reservations, create one fresh directory.
+"""D383: retain four unadmitted and one bound, unattempted reservation, create one fresh directory.
 
 The original broker, ledger, quota, reservation/admission formats and capture
 checks are unchanged. This qualified parent-only helper grants no capture.
@@ -10,6 +10,7 @@ import stat
 import stage17_s180_archive_custody_v1 as stores
 import stage17_s180_archive_reservation_v1 as reservation
 import stage17_s180_runtime_restart_v1 as restart
+import stage17_s180_parent_v1 as parent
 
 archive=reservation.archive
 base=reservation.base
@@ -33,12 +34,19 @@ FOURTH_RECORD=base.BoundFile('0000000000079872.json',767,'d528b169d7a1408ed89d57
 FOURTH_EXTENSION=base.BoundFile('s180-extension-5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d.json',938,'bf84c669d721eb3781f66e0a5fff97e8ceaa334e0209f4e796e0c932e0865651')
 FOURTH_RESERVATION=base.BoundFile('s180-reservation-5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d.json',923,'865e3b0223e9bb25913b4716b7fbe05321e599dabde8c4f4f12a5788e1250a9a')
 
+FIFTH_FAMILY='3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae'
+FIFTH_RECORD=base.BoundFile('0000000000079873.json',767,'9f1c87bccd10413b42c760c07e0c624b2a85331139778621e4313caa8b0fc84c')
+FIFTH_EXTENSION=base.BoundFile('s180-extension-3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae.json',938,'1542a1cc622e26e4303d0ce7081ea432c9e864022117735a6b2f8f68c8fff76f')
+FIFTH_RESERVATION=base.BoundFile('s180-reservation-3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae.json',923,'c9564e37eeaa6f74e60b24a2955b8c5733faeef4325af2735e2f75f3f6d74ea3')
+FIFTH_ADMISSION=base.BoundFile('s180-admission-3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae.json',601,'6cc40a6034040a0234e1eb6def35a76440d693bafe2e673f30de5a5fca73fca9')
+FIFTH_EXT009_SHA='c62759b3075a116797c6338878deef061a4937394c1ac8fa258fc02c75b501b0'
+
 
 def require(ok,message):
     if not ok:raise base.CustodyError('S180 restart reservation: '+message)
 
 
-def _verify_empty(store,family,record,extension,reservation_binding):
+def _verify_empty(store,family,record,extension,reservation_binding,admitted=None):
     old=store._families[family]
     require(old['storage_extension']==asdict(extension),'old extension binding changed')
     original=store.read_verified_record(record)
@@ -54,16 +62,26 @@ def _verify_empty(store,family,record,extension,reservation_binding):
     require(prior['family_id']==family and prior['family_record']==asdict(record)
         and prior['evidence_root_binding']==dict(absolute_path=str(directory),device=st.st_dev,inode=st.st_ino)
         and prior['admission_bound'] is False,'original unadmitted reservation differs')
-    require(not any(directory.iterdir()) and not os.path.lexists(store.root/'metadata'/('s180-admission-'+family+'.json'))
-        and not any(key.startswith(family+':') for key in store._states),'old reservation is not empty/unadmitted')
+    require(not any(directory.iterdir()) and not any(key.startswith(family+':') for key in store._states),
+        'old reservation is not empty/unadmitted')
+    require(not os.path.lexists(store.root/'metadata'/parent._attempt_name(family)),
+        'old family attempt was already consumed')
+    path=store.root/'metadata'/('s180-admission-'+family+'.json')
+    if admitted is None:
+        require(not os.path.lexists(path),'old reservation is not empty/unadmitted')
+    else:
+        raw=store._read_bound(path,admitted.binding(),store.limits.max_record_bytes);doc=archive.parse_json(raw)
+        require(doc['family_id']==FIFTH_FAMILY==family and doc['ext009_resolution_sha256']==FIFTH_EXT009_SHA
+            and doc['reservation']==asdict(reservation_binding) and doc['execution_authority'] is False,
+            'original bound but unattempted admission differs')
     return original
 
 
 def verify_old_empty(store,*,before_new_family=True):
     restart.approval();store._check()
-    old_families={OLD_FAMILY,SECOND_FAMILY,THIRD_FAMILY,FOURTH_FAMILY}
+    old_families={OLD_FAMILY,SECOND_FAMILY,THIRD_FAMILY,FOURTH_FAMILY,FIFTH_FAMILY}
     extensions={key for key,row in store._families.items() if row.get('storage_extension') is not None}
-    require(len(old_families)==4 and old_families<=extensions and (extensions==old_families if before_new_family else
+    require(len(old_families)==5 and old_families<=extensions and (extensions==old_families if before_new_family else
         extensions<=old_families|{store.family_id}),'only the exact old empty reservations may coexist')
     require(store.family_id not in old_families,'failed directory cannot be adopted')
     first=_verify_empty(store,OLD_FAMILY,OLD_RECORD,OLD_EXTENSION,OLD_RESERVATION)
@@ -76,14 +94,17 @@ def verify_old_empty(store,*,before_new_family=True):
     fourth=_verify_empty(store,FOURTH_FAMILY,FOURTH_RECORD,FOURTH_EXTENSION,FOURTH_RESERVATION)
     require(fourth['sequence']==third['sequence']+1 and fourth['previous_sha256']==THIRD_RECORD.sha256,
         'original retained fourth ledger chain differs')
+    fifth=_verify_empty(store,FIFTH_FAMILY,FIFTH_RECORD,FIFTH_EXTENSION,FIFTH_RESERVATION,FIFTH_ADMISSION)
+    require(fifth['sequence']==fourth['sequence']+1 and fifth['previous_sha256']==FOURTH_RECORD.sha256,
+        'original retained fifth ledger chain differs')
     if before_new_family:
-        require(store._sequence==fourth['sequence']+1 and store._previous==FOURTH_RECORD.sha256,
+        require(store._sequence==fifth['sequence']+1 and store._previous==FIFTH_RECORD.sha256,
             'later ledger activity forbids another reservation')
     require(not store._capture_pending and all(s['kind']=='RELEASED' for s in store._states.values()),
         'prior custody is incomplete')
-    return dict(old_family_id=OLD_FAMILY,old_family_ids=[OLD_FAMILY,SECOND_FAMILY,THIRD_FAMILY,FOURTH_FAMILY],
+    return dict(old_family_id=OLD_FAMILY,old_family_ids=[OLD_FAMILY,SECOND_FAMILY,THIRD_FAMILY,FOURTH_FAMILY,FIFTH_FAMILY],
         original_reservation_preserved=True,old_directory_empty=True,
-        old_admission_absent=True,old_family_adopted=False,execution_authority=False)
+        old_admission_absent=False,old_bound_admission_preserved=True,old_family_adopted=False,execution_authority=False)
 
 
 def reserve_family(store):

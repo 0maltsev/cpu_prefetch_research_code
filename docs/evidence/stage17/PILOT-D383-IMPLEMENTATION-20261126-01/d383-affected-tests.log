@@ -1,0 +1,112 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 683: runner.s180_qualification_evidence_v1
+      Start 682: runner.s180_q15_session_v1
+ 1/25 Test #683: runner.s180_qualification_evidence_v1 ...   Passed   29.21 sec
+      Start 680: runner.s180_clock_qualification_v1
+ 2/25 Test #682: runner.s180_q15_session_v1 ..............   Passed   31.75 sec
+      Start 685: runner.s180_platform_v1
+ 3/25 Test #685: runner.s180_platform_v1 .................***Failed   15.02 sec
+........F.............
+======================================================================
+FAIL: test_collector_rejects_changed_boot_and_expired_or_unbounded_lease (__main__.PlatformTests.test_collector_rejects_changed_boot_and_expired_or_unbounded_lease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_platform_v1.py", line 169, in test_collector_rejects_changed_boot_and_expired_or_unbounded_lease
+    with self.assertRaises(platform.PlatformError):platform.observe(deadline_ns=deadline)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: PlatformError not raised
+
+----------------------------------------------------------------------
+Ran 22 tests in 14.631s
+
+FAILED (failures=1)
+
+      Start 699: runner.s180_plan_admission_v1
+ 4/25 Test #680: runner.s180_clock_qualification_v1 ......   Passed   19.88 sec
+      Start 677: runner.s180_final_environment_v1
+ 5/25 Test #677: runner.s180_final_environment_v1 ........   Passed   14.85 sec
+      Start 696: runner.s180_exit_v1
+ 6/25 Test #696: runner.s180_exit_v1 .....................   Passed   29.10 sec
+      Start 712: runner.s180_resource_admission_v1
+ 7/25 Test #699: runner.s180_plan_admission_v1 ...........   Passed   65.08 sec
+      Start 659: runner.s180_launcher_v1
+ 8/25 Test #712: runner.s180_resource_admission_v1 .......   Passed   31.98 sec
+      Start 688: runner.s180_retained_bank_v1
+ 9/25 Test #688: runner.s180_retained_bank_v1 ............   Passed   13.33 sec
+      Start 679: runner.s180_compaction_v1
+10/25 Test #659: runner.s180_launcher_v1 .................   Passed   39.14 sec
+      Start 714: runner.s180_resource_plan_v1
+11/25 Test #679: runner.s180_compaction_v1 ...............   Passed   18.19 sec
+      Start 695: runner.s180_execution_v1
+12/25 Test #695: runner.s180_execution_v1 ................   Passed   16.42 sec
+      Start 687: runner.s180_source_author_v1
+13/25 Test #714: runner.s180_resource_plan_v1 ............   Passed   33.97 sec
+      Start 686: runner.s180_namespace_admission_v1
+14/25 Test #687: runner.s180_source_author_v1 ............   Passed   14.84 sec
+      Start 673: runner.s180_journal_v1
+15/25 Test #686: runner.s180_namespace_admission_v1 ......   Passed    7.14 sec
+      Start 713: runner.s180_namespace_audit_v1
+16/25 Test #673: runner.s180_journal_v1 ..................   Passed   12.79 sec
+      Start 671: runner.s180_authority_v1
+17/25 Test #713: runner.s180_namespace_audit_v1 ..........   Passed    9.11 sec
+      Start 676: runner.s180_environment_v1
+18/25 Test #676: runner.s180_environment_v1 ..............   Passed    3.46 sec
+      Start 697: runner.s180_service_v1
+19/25 Test #697: runner.s180_service_v1 ..................***Failed    2.83 sec
+..E...........E....
+======================================================================
+ERROR: test_history_failure_precedes_restart_and_preserves_actual_collision_report (__main__.HistoryPreflightTests.test_history_failure_precedes_restart_and_preserves_actual_collision_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py", line 143, in test_history_failure_precedes_restart_and_preserves_actual_collision_report
+    service.preflight(self.execution,dict(source_revision='a'*40))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_service_v1.py", line 282, in preflight
+    require(execution.journal.METADATA_NS==execution.platform.METADATA_NS==360*NS
+            ^^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'journal'
+
+======================================================================
+ERROR: test_missing_package_dependencies_precede_restart_inspection (__main__.Q15PackagingTests.test_missing_package_dependencies_precede_restart_inspection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py", line 227, in test_missing_package_dependencies_precede_restart_inspection
+    with self.assertRaises(FileNotFoundError):service.preflight(execution,{'source_revision':'a'*40})
+                                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_service_v1.py", line 282, in preflight
+    require(execution.journal.METADATA_NS==execution.platform.METADATA_NS==360*NS
+            ^^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'journal'
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.620s
+
+FAILED (errors=2)
+
+      Start 694: runner.s180_restart_reservation_v1
+20/25 Test #694: runner.s180_restart_reservation_v1 ......   Passed    1.93 sec
+      Start 691: runner.s180_runtime_restart_v1
+21/25 Test #691: runner.s180_runtime_restart_v1 ..........   Passed    0.66 sec
+      Start 692: runner.s180_schema_restart_v1
+22/25 Test #692: runner.s180_schema_restart_v1 ...........   Passed    0.38 sec
+      Start 693: runner.s180_history_restart_v1
+23/25 Test #693: runner.s180_history_restart_v1 ..........   Passed    0.37 sec
+      Start 681: runner.s180_q15_authority_v1
+24/25 Test #671: runner.s180_authority_v1 ................   Passed   10.72 sec
+25/25 Test #681: runner.s180_q15_authority_v1 ............   Passed    0.95 sec
+
+92% tests passed, 2 tests failed out of 25
+
+Label Time Summary:
+archive      =  39.14 sec*proc (1 test)
+pilot        = 423.10 sec*proc (25 tests)
+python       = 423.10 sec*proc (25 tests)
+runner       = 423.10 sec*proc (25 tests)
+synthetic    = 423.10 sec*proc (25 tests)
+
+Total Test time (real) = 211.82 sec
+
+The following tests FAILED:
+	685 - runner.s180_platform_v1 (Failed)                  pilot python runner synthetic
+	697 - runner.s180_service_v1 (Failed)                   pilot python runner synthetic
+Errors while running CTest

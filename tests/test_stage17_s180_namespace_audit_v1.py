@@ -368,4 +368,43 @@ class FourRetainedPlanTests(ThreeRetainedPlanTests):
         self.assertEqual(self.run_audit()['status'],'FAIL')
 
 
+class FiveRetainedPlanTests(FourRetainedPlanTests):
+    def setUp(self):
+        super().setUp()
+        plan=dict(self.plan,software_monitor='fifth preserved empty reservation');self.fifth=audit.sha(plan)
+        directory=self.program/'working'/self.fifth;directory.mkdir()
+        self.fifth_path=self.f.stand/audit.FIFTH_PLAN;self.fifth_path.parent.mkdir(parents=True);self.f.save(self.fifth_path,plan)
+        ext=self.write('metadata/fifth-extension.json',dict(schema_version='cpu-prefetch-stage17-s180-storage-extension/2',family_id=self.fifth))
+        st=directory.stat();rec=self.write('ledger/0000000000000004.json',dict(schema_version=audit.LEDGER_SCHEMA,kind='FAMILY',artifact_id=None,sequence=4,
+            previous_sha256=audit.FOURTH_RECORD['sha256'],payload=dict(family_id=self.fifth,device=st.st_dev,inode=st.st_ino,storage_extension=ext)))
+        res=self.write('metadata/fifth-reservation.json',dict(family_id=self.fifth,family_record=rec,storage_extension=ext,admission_bound=False,
+            evidence_root_binding=dict(absolute_path=str(directory),device=st.st_dev,inode=st.st_ino)))
+        admission=self.write('metadata/s180-admission-'+self.fifth+'.json',dict(family_id=self.fifth,
+            ext009_resolution_sha256='4'*64,reservation=res,execution_authority=False))
+        for name,value in dict(FIFTH_ADMISSION=admission,FIFTH_EXT009_SHA='4'*64).items():
+            patch=mock.patch.object(audit,name,value);patch.start();self.addCleanup(patch.stop)
+        for key,value in dict(FIFTH_PLAN_SHA=self.fifth,FIFTH_PLAN_SIZE=self.fifth_path.stat().st_size,
+                FIFTH_RECORD=rec,FIFTH_EXTENSION=ext,FIFTH_RESERVATION=res).items():
+            patch=mock.patch.object(audit,key,value);patch.start();self.addCleanup(patch.stop)
+
+    def test_both_exact_originals_are_reviewed_and_preserved(self):
+        result=self.run_audit();self.assertEqual(result['status'],'PASS_SCOPED_HISTORY_AUDIT',result['errors'])
+        self.assertEqual(len(result['retained_s180_history_reviews']),5)
+        self.assertTrue({self.family,self.second,self.third,self.fourth,self.fifth}<=set(result['historical_plan_sha256']))
+
+    def test_fifth_original_data_receipts_and_admission_are_never_ignored(self):
+        for p in (self.fifth_path,self.program/'metadata/fifth-reservation.json'):
+            raw=p.read_bytes();p.write_bytes(raw+b' ');self.assertEqual(self.run_audit()['status'],'FAIL');p.write_bytes(raw)
+        p=self.program/'working'/self.fifth/'old-data';p.write_bytes(b'SOFTWARE')
+        self.assertEqual(self.run_audit()['status'],'FAIL');p.unlink()
+        (self.program/'metadata'/('s180-admission-'+self.fifth+'.json')).write_bytes(b'{}')
+        self.assertEqual(self.run_audit()['status'],'FAIL')
+    def test_bound_fifth_native_attempt_marker_blocks_history_reuse(self):
+        from stage17_s180_parent_v1 import _attempt_name
+        p=self.program/'metadata'/_attempt_name(self.fifth);p.write_bytes(b'RETAINED')
+        self.assertEqual(self.run_audit()['status'],'FAIL')
+        self.assertEqual(p.read_bytes(),b'RETAINED')
+
+
+
 if __name__=='__main__':unittest.main()

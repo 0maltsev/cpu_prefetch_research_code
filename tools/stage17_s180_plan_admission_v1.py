@@ -261,4 +261,7 @@ class ScopedSemantics:
         return owner(input_id,payload,view,for_execution=for_execution)
 
     def release_for_launch(self,*,view,verified):
+        deadline=min(self.plan.deadline,self.resources._deadline)
+        _before(deadline)
         self.plan.programme.release_for_launch(view=view,verified=verified)
+        _before(deadline)

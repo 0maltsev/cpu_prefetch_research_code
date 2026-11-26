@@ -1,0 +1,31 @@
+{
+  "hardware_writes": 0,
+  "inventory_objects": 100316,
+  "ledger_records": 79874,
+  "native_launched": false,
+  "observed_at_utc": "2026-11-26T13:13:42.662570+00:00",
+  "original_programme_changed": false,
+  "software_only": true,
+  "source_payload_bytes_read": 0,
+  "timings": [
+    {
+      "operation": "original_replay_and_snapshot",
+      "seconds": 36.328486715
+    },
+    {
+      "operation": "complete_stamp_check",
+      "profile": "         1563381 function calls in 1.107 seconds\n\n   Ordered by: cumulative time\n   List reduced from 54 to 12 due to restriction <12>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    1.106    1.106 <stdin>:18(<lambda>)\n        1    0.000    0.000    1.106    1.106 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_admission_custody_v1.py:117(check)\n        1    0.183    0.183    1.106    1.106 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_admission_custody_v1.py:100(_check)\n   100316    0.172    0.000    0.737    0.000 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_admission_custody_v1.py:35(_stamp)\n   100326    0.028    0.000    0.511    0.000 /usr/lib/python3.14/pathlib/__init__.py:650(stat)\n   100326    0.416    0.000    0.483    0.000 {built-in method posix.stat}\n    79877    0.065    0.000    0.168    0.000 {method 'get' of 'dict' objects}\n    79878    0.050    0.000    0.089    0.000 /usr/lib/python3.14/pathlib/__init__.py:216(__eq__)\n   100327    0.049    0.000    0.067    0.000 /usr/lib/python3.14/pathlib/__init__.py:189(__fspath__)\n   159756    0.030    0.000    0.030    0.000 /usr/lib/python3.14/pathlib/__init__.py:197(_str_normcase)\n   280907    0.029    0.000    0.029    0.000 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_admission_custody_v1.py:31(require)\n   100328    0.018    0.000    0.018    0.000 /usr/lib/python3.14/pathlib/__init__.py:250(__str__)\n\n\n",
+      "seconds": 1.107104755
+    },
+    {
+      "operation": "full_physical_accounting",
+      "profile": "         5005187 function calls in 3.217 seconds\n\n   Ordered by: cumulative time\n   List reduced from 65 to 12 due to restriction <12>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    3.217    3.217 <stdin>:18(<lambda>)\n        1    0.013    0.013    3.217    3.217 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_archive_custody_v1.py:19(physical_accounting)\n        1    0.136    0.136    3.177    3.177 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_formal_archive_custody_v1.py:372(physical_accounting)\n   102340    0.309    0.000    2.308    0.000 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_formal_archive_custody_v1.py:376(account)\n   300858    0.228    0.000    1.019    0.000 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_formal_archive_v1.py:59(checked_sum)\n   103274    0.033    0.000    0.729    0.000 /usr/lib/python3.14/pathlib/__init__.py:650(stat)\n   103274    0.583    0.000    0.696    0.000 {built-in method posix.stat}\n   300858    0.229    0.000    0.669    0.000 {built-in method builtins.sum}\n   100326    0.051    0.000    0.627    0.000 /usr/lib/python3.14/pathlib/__init__.py:842(<genexpr>)\n   100307    0.090    0.000    0.576    0.000 /usr/lib/python3.14/pathlib/__init__.py:824(_from_dir_entry)\n  1203432    0.474    0.000    0.474    0.000 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_formal_archive_v1.py:53(uint)\n   902574    0.211    0.000    0.441    0.000 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_formal_archive_v1.py:60(<genexpr>)\n\n\n",
+      "seconds": 3.217432243
+    },
+    {
+      "operation": "complete_resource_storage_replay",
+      "profile": "         10375075 function calls (9802810 primitive calls) in 6.602 seconds\n\n   Ordered by: cumulative time\n   List reduced from 176 to 12 due to restriction <12>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    6.602    6.602 <stdin>:18(<lambda>)\n        1    0.001    0.001    6.602    6.602 /opt/cpu-prefetch-s180-service-8/tools/stage17_s180_resource_admission_v1.py:134(_storage)\n        1    0.014    0.014    3.233    3.233 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_archive_custody_v1.py:19(physical_accounting)\n        1    0.136    0.136    3.192    3.192 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_formal_archive_custody_v1.py:372(physical_accounting)\n   102340    0.315    0.000    2.322    0.000 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_formal_archive_custody_v1.py:376(account)\n        2    0.000    0.000    2.239    1.120 {built-in method builtins.next}\n        2    0.000    0.000    2.239    1.120 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_admission_custody_v1.py:128(inspect)\n        2    0.000    0.000    2.239    1.120 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_admission_custody_v1.py:117(check)\n        2    0.373    0.186    2.239    1.120 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_admission_custody_v1.py:100(_check)\n   303975    0.089    0.000    1.767    0.000 /usr/lib/python3.14/pathlib/__init__.py:650(stat)\n   303976    1.427    0.000    1.678    0.000 {built-in method posix.stat}\n   200640    0.348    0.000    1.492    0.000 /opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_admission_custody_v1.py:35(_stamp)\n\n\n",
+      "seconds": 6.602991378
+    }
+  ]
+}

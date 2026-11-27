@@ -10,6 +10,10 @@
 #include <string_view>
 #include <vector>
 
+namespace cpu_prefetch::platform {
+struct Q15ProbePassObservation;
+}
+
 namespace cpu_prefetch::runner::stage17 {
 struct FormalScheduleSourceContext;
 
@@ -38,6 +42,14 @@ enum class FixedAction : std::uint8_t {
 [[nodiscard]] auto parse_fixed_action(std::string_view value)
     -> protocol::Result<FixedAction>;
 [[nodiscard]] auto self_executable_sha256() -> protocol::Result<std::string>;
+
+// Cold validation only: retain the exact rejection reason outside counted probes.
+[[nodiscard]] auto
+validate_q15_r_probe_evidence(const platform::Q15ProbePassObservation& regular,
+                              const platform::Q15ProbePassObservation& pointer,
+                              std::uint32_t expected_cpu, std::uint32_t expected_node,
+                              std::size_t expected_pages, std::size_t line_count)
+    -> protocol::Result<bool>;
 
 struct ArtifactPayload final {
   std::string role;

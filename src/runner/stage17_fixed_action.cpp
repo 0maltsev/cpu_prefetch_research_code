@@ -691,21 +691,12 @@ struct Q15PhaseSession final {
   }
   const auto& regular_observation = session.h0_regular.value();
   const auto& pointer_observation = session.h0_pointer.value();
-  const auto observation_passes = [&session](const auto& observation) {
-    return observation.counted.minor_faults == 0U &&
-           observation.counted.major_faults == 0U &&
-           observation.cpu_passes(session.memory->cpu()) &&
-           observation.residency_passes(session.memory->numa_node(),
-                                        session.memory->page_count()) &&
-           observation.integrity.content_unchanged() &&
-           (observation.kind == platform::Q15ProbeKind::regular_stream ||
-            observation.integrity.passes_pointer_cycle(session.memory->line_count()));
-  };
-  if (!observation_passes(regular_observation) ||
-      !observation_passes(pointer_observation)) {
-    return failure<ActionOutcome>(
-        "$/action_inputs/probe_platform_binding", "S17-Q15R-PROBE-EVIDENCE",
-        "H0 probe affinity, residency, fault, or integrity evidence failed");
+  const auto evidence = validate_q15_r_probe_evidence(
+      regular_observation, pointer_observation, session.memory->cpu(),
+      session.memory->numa_node(), session.memory->page_count(),
+      session.memory->line_count());
+  if (!evidence) {
+    return protocol::Result<ActionOutcome>::failure(evidence.errors());
   }
   JsonArray values;
   for (const auto& value : session.prestate) {
@@ -4742,6 +4733,44 @@ struct PilotRunEntry final {
 
 } // namespace
 
+auto validate_q15_r_probe_evidence(const platform::Q15ProbePassObservation& regular,
+                                   const platform::Q15ProbePassObservation& pointer,
+                                   std::uint32_t expected_cpu,
+                                   std::uint32_t expected_node,
+                                   std::size_t expected_pages, std::size_t line_count)
+    -> protocol::Result<bool> {
+  const auto passes = [&](const auto& observation) {
+    return observation.counted.minor_faults == 0U &&
+           observation.counted.major_faults == 0U &&
+           observation.cpu_passes(expected_cpu) &&
+           observation.residency_passes(expected_node, expected_pages) &&
+           observation.integrity.content_unchanged() &&
+           (observation.kind == platform::Q15ProbeKind::regular_stream ||
+            observation.integrity.passes_pointer_cycle(line_count));
+  };
+  if (passes(regular) && passes(pointer)) {
+    return protocol::Result<bool>::success(true);
+  }
+  std::ostringstream details;
+  details << "H0 probe evidence rejected; expected_cpu=" << expected_cpu
+          << " expected_node=" << expected_node << " expected_pages=" << expected_pages;
+  const auto describe = [&](std::string_view name, const auto& observation) {
+    details << "; " << name << " minor_faults=" << observation.counted.minor_faults
+            << " major_faults=" << observation.counted.major_faults
+            << " singleton_affinity=" << observation.singleton_affinity
+            << " entry_cpu=" << observation.entry_cpu
+            << " exit_cpu=" << observation.exit_cpu << " residency_passed="
+            << observation.residency_passes(expected_node, expected_pages)
+            << " content_unchanged=" << observation.integrity.content_unchanged()
+            << " pointer_cycle_passed="
+            << observation.integrity.passes_pointer_cycle(line_count);
+  };
+  describe("regular_stream", regular);
+  describe("pointer_dependent", pointer);
+  return failure<bool>("$/action_inputs/probe_platform_binding",
+                       "S17-Q15R-PROBE-EVIDENCE", details.str());
+}
+
 auto self_executable_sha256() -> protocol::Result<std::string> {
   const int descriptor = ::open("/proc/self/exe", O_RDONLY | O_CLOEXEC);
   if (descriptor < 0) {
@@ -5210,7 +5239,9 @@ auto run_q15_phase_session_worker(int argc, char** argv) -> int {
   DirectoryArtifactSink sink(*output_fd);
   const auto q15_r_outcome = publish_q15_r(q15_r_bound_inputs, *session.value(), sink);
   if (!q15_r_outcome) {
-    throw std::runtime_error("Q15-R evidence publication failed");
+    throw std::runtime_error(
+        "Q15-R evidence publication failed: " + q15_r_outcome.errors().front().rule_id +
+        ": " + q15_r_outcome.errors().front().message);
   }
   const auto q15_r_result_sha = emit_action_result(
       *output_fd, "stage17-q15-r-result-v4.json", *q15_r_request,

@@ -1,3 +1,4 @@
+#include "cpu_prefetch/platform/q15_runtime.hpp"
 #include "cpu_prefetch/protocol/json.hpp"
 #include "cpu_prefetch/runner/stage17_fixed_action.hpp"
 
@@ -135,3 +136,87 @@ TEST(Stage17FixedAction, Q15OneShotDispatcherIsUnconditionallyRejected) {
 }
 
 } // namespace
+
+TEST(Stage17FixedAction, Q15ProbeRejectionRetainsOriginalGatesAndMeasuredReasons) {
+  using cpu_prefetch::platform::Q15ProbeKind;
+  using cpu_prefetch::platform::Q15ProbePassObservation;
+  using cpu_prefetch::runner::stage17::validate_q15_r_probe_evidence;
+  const auto hash = cpu_prefetch::workload::sha256({});
+  Q15ProbePassObservation regular{Q15ProbeKind::regular_stream,
+                                  {},
+                                  {hash, hash, 0, 0, 0, false},
+                                  {},
+                                  {},
+                                  {},
+                                  0,
+                                  0,
+                                  false,
+                                  0,
+                                  0,
+                                  0};
+  regular.kind = Q15ProbeKind::regular_stream;
+  regular.before_residency.page_nodes = {0};
+  regular.during_residency.page_nodes = {0};
+  regular.after_residency.page_nodes = {0};
+  regular.entry_cpu = regular.exit_cpu = 1;
+  regular.singleton_affinity = true;
+  auto pointer = regular;
+  pointer.kind = Q15ProbeKind::pointer_dependent;
+  pointer.integrity.exact_cycle_before_counted_pass = true;
+  pointer.integrity.counted_load_count = 64;
+  EXPECT_TRUE(validate_q15_r_probe_evidence(regular, pointer, 1, 0, 1, 64));
+  // Each mutation violates a distinct existing acceptance condition.
+  for (unsigned mutation = 0; mutation < 10; ++mutation) {
+    auto rejected = pointer;
+    switch (mutation) {
+    case 0:
+      rejected.counted.minor_faults = 3;
+      break;
+    case 1:
+      rejected.counted.major_faults = 1;
+      break;
+    case 2:
+      rejected.singleton_affinity = false;
+      break;
+    case 3:
+      rejected.exit_cpu = 8;
+      break;
+    case 4:
+      rejected.before_residency.page_nodes = {-1};
+      break;
+    case 5:
+      rejected.during_residency.page_nodes = {1};
+      break;
+    case 6:
+      rejected.after_residency.page_nodes.clear();
+      break;
+    case 7:
+      rejected.integrity.final_index = 1;
+      break;
+    case 8:
+      rejected.integrity.post_sha256 =
+          cpu_prefetch::workload::sha256(std::as_bytes(std::span("changed", 7)));
+      break;
+    case 9:
+      rejected.integrity.counted_load_count = 63;
+      break;
+    default:
+      FAIL();
+    }
+    const auto result = validate_q15_r_probe_evidence(regular, rejected, 1, 0, 1, 64);
+    ASSERT_FALSE(result) << mutation;
+    EXPECT_EQ(result.errors().front().rule_id, "S17-Q15R-PROBE-EVIDENCE");
+    const auto& message = result.errors().front().message;
+    EXPECT_NE(message.find("regular_stream"), std::string::npos);
+    EXPECT_NE(message.find("pointer_dependent"), std::string::npos);
+    EXPECT_NE(message.find("residency_passed="), std::string::npos);
+    if (mutation == 0) {
+      EXPECT_NE(message.find("minor_faults=3"), std::string::npos);
+    }
+    if (mutation == 1) {
+      EXPECT_NE(message.find("major_faults=1"), std::string::npos);
+    }
+  }
+  regular.counted.minor_faults = 2;
+  EXPECT_FALSE(validate_q15_r_probe_evidence(regular, pointer, 1, 0, 1, 64));
+}

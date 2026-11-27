@@ -1,0 +1,22 @@
+{
+  "automatic_retry": false,
+  "clock_pairs_qualified": true,
+  "clocks_completed_moscow": "2026-11-27T03:17:25.545432+03:00",
+  "current_restoration_verified": true,
+  "invocation_id": "a9540fe87f7b47d2b5d57e56da7ea4d6",
+  "native_console": "S17-Q15R-CPU-DIAG identity_present=1 family=6 model=0x3e mapping_registered=1 cpu_set_accepted=1\nrunner: FAIL: Q15-R evidence publication failed\n",
+  "native_returncode": 1,
+  "observed_at_utc": "2026-11-27T07:49:17.304166+00:00",
+  "outer_error": "worker exited or pidfd is invalid",
+  "pilot_captures": 0,
+  "planned_captures": 180,
+  "previous_finish_estimate_withdrawn": true,
+  "q15_terminal_moscow": "2026-11-27T03:17:29.631924+03:00",
+  "restarts": 0,
+  "source_completed_moscow": "2026-11-27T03:12:28.099683+03:00",
+  "source_verification_complete": true,
+  "stage17_complete": false,
+  "stage18_authority": false,
+  "status": "STOPPED_AT_Q15_R_PUBLICATION",
+  "unit": "cpu-prefetch-s180-operator-10.service"
+}

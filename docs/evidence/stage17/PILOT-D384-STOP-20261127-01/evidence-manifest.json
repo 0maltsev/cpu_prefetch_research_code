@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "2988dd46b6f491735cb34fbb5760f1a7a860b77a486b9b2827e0c75d24c1ceaf",
+      "size_bytes": 2149
+    },
+    {
+      "path": "read-only-inspector.py",
+      "sha256": "5482ad6e1c3eeac5ff1105c2778b278ccee885027a6e289012c2c9c2818b7df5",
+      "size_bytes": 3939
+    },
+    {
+      "path": "restoration-and-terminal.json",
+      "sha256": "48edfdf1e2816d03afa175b7ec92418a8d6aeae6e83ece4171f3c7c56987442b",
+      "size_bytes": 20363
+    },
+    {
+      "path": "status-readback.json",
+      "sha256": "134627353035bb8fd531a9953edd6f285a41037328f34753e16bae09e1a102cf",
+      "size_bytes": 20321
+    },
+    {
+      "path": "summary.json",
+      "sha256": "96ced73a7c81e44c5411ae6a8062e5c6adcf097e2ea7fa8f5f45c6738b3e829b",
+      "size_bytes": 965
+    }
+  ]
+}

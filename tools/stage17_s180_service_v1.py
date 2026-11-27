@@ -21,16 +21,16 @@ import sys
 import tempfile
 import time
 
-PACKAGE=Path('/opt/cpu-prefetch-s180-service-10-sizing-1')
+PACKAGE=Path('/opt/cpu-prefetch-s180-service-11')
 COMMON=Path('/opt/cpu-prefetch-s180-common-0919b87-1')
-NATIVE_SOURCE=Path('/opt/cpu-prefetch-s180-native-sources-55f4065-1')
-NATIVE_RELEASE=Path('/opt/cpu-prefetch-s180-release-55f4065-1')
+NATIVE_SOURCE=Path('/opt/cpu-prefetch-s180-native-sources-ae22104-1')
+NATIVE_RELEASE=Path('/opt/cpu-prefetch-s180-release-ae22104-1')
 ARCHIVE=Path('/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1')
-RUN=Path('/run/cpu-prefetch-s180-operator-10')
+RUN=Path('/run/cpu-prefetch-s180-operator-11')
 PYTHON=Path('/usr/bin/python3.14')
 PYTHON_SHA='52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41'
 COMMON_SHA='bccde38abc2d97181f20100e18a2f5e1e8e62e4d41683c8ec497fb4d63fbcd7d'
-SOURCE_SHA='89db548833f00e5575b196f0f7540ef10376c4fe117f2d440a5400446bbd4945'
+SOURCE_SHA='2cc7eb2bad014839716518324d7e0b4f8dbcf35a7924ef6311d64d7a55d5f855'
 PROFILE_SCHEMA='cpu-prefetch-stage17-s180-service-source-profile/1'
 SUPPORT=('clean-support-build.json','gcc-clean-software_prefetch_t0_mapping_codegen_report.json',
     'clang-clean-software_prefetch_t0_mapping_codegen_report.json','gcc-probe','gcc-mutant','clang-probe','clang-mutant')
@@ -62,6 +62,10 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'tools/stage17_s180_history_restart_v1.py','tools/stage17_s180_schema_restart_v1.py','tools/stage17_s180_runtime_restart_v1.py',
     'tools/stage17_s180_restart_reservation_v1.py',
     'tools/stage17_s180_runtime_restart_v2.py','tools/stage17_s180_restart_reservation_v2.py',
+    'tools/stage17_s180_runtime_restart_v3.py','tools/stage17_s180_restart_reservation_v3.py',
+    'tools/stage17_s180_namespace_audit_v3.py',
+    'docs/evidence/stage17/PILOT-D385-ACCEPTED-20261127-01/owner-acceptance.json',
+    'docs/evidence/stage17/PILOT-D385-PREPARATION-20261127-01/failed-originals.json',
     'tools/stage17_s180_archive_custody_v2.py','tools/stage17_s180_launcher_v1.py',
     'tools/stage17_s180_parent_v1.py','tools/stage17_s180_admission_custody_v1.py',
     'tools/stage17_archive_inventory_native_v1.py','tools/stage17_archive_inventory_image_v1.py',
@@ -80,8 +84,8 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'docs/evidence/stage17/DISCOVERY-RECOVERY-V19-20261103-01/frozen-preparation/preparation/footprint-stand-stdout.json',
     'tools/stage17_s180_plan_admission_v1.py',
     'tools/check_s180_codegen.py','tools/check_formal_codegen.py','tools/check_discovery_codegen.py',
-    'config/stage17/d384-s180-retained-sizing-v1.json',
-    'config/stage17/s180-calibration-compatibility-review-v2.json','config/stage17/s180-scoped-semantic-policy-v2.json',
+    'config/stage17/d385-s180-retained-sizing-v1.json',
+    'config/stage17/s180-calibration-compatibility-review-v3.json','config/stage17/s180-scoped-semantic-policy-v2.json',
     'docs/evidence/stage17/PILOT-D367-ACCEPTED-20261124-01/owner-acceptance.json',
     'docs/evidence/stage17/PILOT-D369-ACCEPTED-20261124-01/owner-acceptance.json',
     'docs/evidence/stage17/PILOT-D372-ACCEPTED-20261125-01/owner-acceptance.json',
@@ -200,15 +204,30 @@ def qualification_dependencies(execution):
 
 
 def runtime_bridge_dependencies(execution):
-    # The retained report supplies only a cold software fixture. The actual
-    # run still requires all original live owners and fresh qualification.
-    historical=execution.restart._frozen(execution.restart.HISTORY,execution.restart.HISTORY_SHA)
-    report=historical['files']['qualification-evidence/index.json']['document']
-    bridge=execution.admission.runtime_identity_bridge(report['measurement_runtime_binding'],
-        source_revision=report['qualified_measurement_source_revision'])
-    return dict(status='RETAINED_ACTUAL_RUNTIME_BRIDGE_VERIFIED',bridge=bridge,
-        historical_report_sha256=historical['files']['qualification-evidence/index.json']['sha256'],
-        qualification_performed=False,execution_authority=False,phase18_authority=False)
+    # Inspect this release's cold identity. Historical Q15 never qualifies a new image.
+    identity=_qualification_identity(execution)
+    legacy=execution.admission.qualification.q15.authority
+    require(identity['source_dirty'] is False and identity['source_revision']==execution.environment.NATIVE_REVISION
+        and identity['binary_sha256']==execution.compaction.NATIVE_SHA
+        and identity['role']==legacy.ROLE and identity['runtime_profile']==legacy.PROFILE,
+        'actual prospective qualification identity differs')
+    binding=dict(role=identity['role'],profile=identity['runtime_profile'],sha256=identity['binary_sha256'],
+        size_bytes=execution.compaction.NATIVE_SIZE)
+    bridge=execution.admission.runtime_identity_bridge(binding,source_revision=identity['source_revision'])
+    return dict(status='ACTUAL_COLD_RUNTIME_BRIDGE_VERIFIED_FRESH_QUALIFICATION_REQUIRED',bridge=bridge,
+        actual_identity=identity,qualification_performed=False,fresh_qualification_required=True,
+        execution_authority=False,phase18_authority=False)
+
+
+def _qualification_identity(execution):
+    import contextlib
+    image=execution.runtime.ImageBinding(NATIVE_RELEASE/'cpu_prefetch_runner',execution.compaction.NATIVE_SIZE,execution.compaction.NATIVE_SHA)
+    with contextlib.ExitStack() as stack:
+        fd=execution.runtime._pin_image(image,time.monotonic_ns()+60*NS,stack)
+        result=subprocess.run([f'/proc/self/fd/{fd}','--stage17-runtime-identity-v4'],pass_fds=(fd,),
+            capture_output=True,check=True,timeout=30)
+        require(len(result.stdout)<=16384 and len(result.stderr)<=16384,'cold identity byte bound')
+        return json.loads(result.stdout)
 
 
 def analysis_budget(timing):
@@ -225,7 +244,7 @@ def analysis_budget(timing):
     # Original31.016-second replay scaled for the recovered prefix and all
     # 13,336 prospective records fits37 seconds inside the unchanged90-minute cap.
     old_replay=31016034928
-    require(old_replay*(79950+13336)<=37*NS*79869,'prospective ledger projection exceeds allowance')
+    require(old_replay*(79951+13336)<=37*NS*79869,'prospective ledger projection exceeds allowance')
     total=primary+pages+context+37*NS+120*NS+60*NS
     require(total<=5400*NS,'whole analysis estimate exceeds approved90-minute cap')
     return dict(primary_projection_ns=primary,page_projection_ns=pages,context_projection_ns=context,
@@ -416,13 +435,13 @@ def service_units(profile_sha256,*,runtime_max_seconds):
         'Restart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\n'
         'LimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStartSec=120\nTimeoutStopSec=120\n')
     operator=('[Unit]\nDescription=Approved once-only descriptive S180 pilot\n'
-        'OnSuccess=cpu-prefetch-s180-exit-10.service\n[Service]\nType=exec\n'+shared+
-        'RuntimeDirectory=cpu-prefetch-s180-operator-10\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
+        'OnSuccess=cpu-prefetch-s180-exit-11.service\n[Service]\nType=exec\n'+shared+
+        'RuntimeDirectory=cpu-prefetch-s180-operator-11\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
         f'RuntimeMaxSec={runtime_max_seconds}\nExecStartPre='+command+' prepare-runtime'+option+'\nExecStart='+command+' run'+option+
         f'\nExecStopPost={PYTHON} -B {RUN}/stop_post.py\n')
     observer=('[Unit]\nDescription=Independent S180 operational exit verification\n[Service]\nType=exec\n'+shared+
         'RuntimeMaxSec=1800\nExecStart='+command+' exit'+option+'\n')
-    return {'cpu-prefetch-s180-operator-10.service':operator,'cpu-prefetch-s180-exit-10.service':observer}
+    return {'cpu-prefetch-s180-operator-11.service':operator,'cpu-prefetch-s180-exit-11.service':observer}
 
 
 def main():

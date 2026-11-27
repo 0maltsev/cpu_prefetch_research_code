@@ -86,7 +86,7 @@ def assess(*,documents,unit,historical_stop_post,present_stages,observed,boot_id
         and plan['full_programme_resource_admission'] is False and bridge['same_image_verified'] is True
         and bridge['qualification_runtime_binding']==qualified['measurement_runtime_binding']
         and bridge['pilot_runtime_binding']==dict(role='STAGE17_S180_NATIVE_WORKER',
-            profile='STAGE17-S180-NATIVE-WORKER-v1',sha256=compaction.NATIVE_SHA,size_bytes=compaction.NATIVE_SIZE),
+            profile='STAGE17-S180-NATIVE-WORKER-v1',sha256='ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1',size_bytes=6152256),
         'original completed plan bridge differs')
     require(documents['scoped-journal/journal-2.json']['generation']==2
         and documents['scoped-journal/record-008.json']['input_id']=='S17-EXT-008'

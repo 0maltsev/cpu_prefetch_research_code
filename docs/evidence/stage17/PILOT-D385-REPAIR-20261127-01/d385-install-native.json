@@ -1,0 +1,67 @@
+{
+  "hardware_writes": 0,
+  "identities": {
+    "--stage17-runtime-identity-v4": {
+      "binary_sha256": "e7caeb22079ad82e686953ea7cccd52e192be94bdc4b6f32b3b0b2e5dfacd7eb",
+      "protocol_version": "2.0.0-pre.3",
+      "role": "STAGE17_FIXED_ACTION_WORKER",
+      "runtime_profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+      "source_dirty": false,
+      "source_revision": "ae221043cdfa04804e41c103a9abe76513142355",
+      "supported_actions": [
+        "Q15-R",
+        "Q15-W",
+        "Q16a",
+        "Q16b",
+        "Q16c",
+        "STAGE17-BLINDED-PILOT",
+        "Q16A-DURATION-DISCOVERY"
+      ],
+      "synthetic_test_only": false
+    },
+    "--stage17-s180-runtime-identity-v1": {
+      "execution_authority": false,
+      "phase18_authority": false,
+      "profile": "STAGE17-S180-NATIVE-WORKER-v1",
+      "role": "STAGE17_S180_NATIVE_WORKER",
+      "schema_version": "cpu-prefetch-stage17-s180-runtime-identity/1",
+      "sha256": "e7caeb22079ad82e686953ea7cccd52e192be94bdc4b6f32b3b0b2e5dfacd7eb",
+      "size_bytes": 6148496,
+      "source_dirty": false,
+      "source_revision": "ae221043cdfa04804e41c103a9abe76513142355",
+      "synthetic_test_only": false
+    }
+  },
+  "observed_at_utc": "2026-11-27T10:38:44.698766+00:00",
+  "operational_window_started": false,
+  "package": {
+    "files": 1081,
+    "operational_window_started": false,
+    "release_files": 22,
+    "release_manifest": {
+      "path": "D385_NATIVE_RELEASE_MANIFEST.json",
+      "sha256": "3a6bee4eb5492a0d116de8e0d0267dab1f5a879bade85255cf0bdf86ac840907",
+      "size_bytes": 3127
+    },
+    "release_root": "/opt/cpu-prefetch-s180-release-ae22104-1",
+    "source_files": 1057,
+    "source_manifest": {
+      "path": "FROZEN_SOURCE_MANIFEST.json",
+      "sha256": "2cc7eb2bad014839716518324d7e0b4f8dbcf35a7924ef6311d64d7a55d5f855",
+      "size_bytes": 156364
+    },
+    "source_revision": "ae221043cdfa04804e41c103a9abe76513142355",
+    "source_root": "/opt/cpu-prefetch-s180-native-sources-ae22104-1",
+    "transport": {
+      "path": "d385-native.tar.gz",
+      "sha256": "4970a8de0dc0170faa1366b3718101135f1cf51df2e40dd8cc56ff477e308f2c",
+      "size_bytes": 8710382
+    },
+    "worker": {
+      "path": "cpu_prefetch_runner",
+      "sha256": "e7caeb22079ad82e686953ea7cccd52e192be94bdc4b6f32b3b0b2e5dfacd7eb",
+      "size_bytes": 6148496
+    }
+  },
+  "status": "D385_CLEAN_NATIVE_INSTALLED_AND_BOTH_IDENTITIES_VERIFIED"
+}

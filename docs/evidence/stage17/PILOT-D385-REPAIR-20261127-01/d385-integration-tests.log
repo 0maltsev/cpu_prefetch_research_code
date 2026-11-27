@@ -1,0 +1,127 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 686: runner.s180_qualification_evidence_v1
+      Start 685: runner.s180_q15_session_v1
+ 1/15 Test #686: runner.s180_qualification_evidence_v1 ......   Passed   27.20 sec
+      Start 709: runner.s180_plan_admission_v1
+ 2/15 Test #685: runner.s180_q15_session_v1 .................   Passed   29.66 sec
+      Start 700: runner.s180_restart_reservation_v3
+ 3/15 Test #700: runner.s180_restart_reservation_v3 .........   Passed   13.11 sec
+      Start 682: runner.s180_compaction_v1
+ 4/15 Test #682: runner.s180_compaction_v1 ..................   Passed   18.49 sec
+      Start 705: runner.s180_execution_v1
+ 5/15 Test #705: runner.s180_execution_v1 ...................   Passed   16.56 sec
+      Start 689: runner.s180_namespace_admission_v1
+ 6/15 Test #689: runner.s180_namespace_admission_v1 .........   Passed    7.54 sec
+      Start 679: runner.s180_environment_v1
+ 7/15 Test #679: runner.s180_environment_v1 .................   Passed    3.50 sec
+      Start 673: runner.s180_plan_prepare_v1
+ 8/15 Test #673: runner.s180_plan_prepare_v1 ................   Passed    3.79 sec
+      Start 722: runner.s180_resource_admission_v1
+ 9/15 Test #709: runner.s180_plan_admission_v1 ..............***Failed   68.82 sec
+..........E.......
+======================================================================
+ERROR: test_launcher_checks_actual_frozen_identity_then_releases_programme_before_relocking (__main__.PlanAdmissionTests.test_launcher_checks_actual_frozen_identity_then_releases_programme_before_relocking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 365, in test_launcher_checks_actual_frozen_identity_then_releases_programme_before_relocking
+    result=launch._launch_in_environment(journal=journal,authorization_bytes=raw,signature_path=Path('/SOFTWARE-SIGNATURE'),
+        source_owner=self.authored.source_owner,native_image=self.fixture.image,archive_profile=None,
+        program_root=self.program,broker_limits=None,custody_limits=self.limits,decoder_limits=None,
+        limits=limits,restore_environment=restorer)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 405, in _launch_in_environment
+    _check_identity(identity,request)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 360, in _check_identity
+    require(all(identity[k]==request['runtime_binding'][k] for k in ('role','profile','sha256','size_bytes'))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        and identity['source_revision']==request['plan']['source_revision']
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        and identity['source_dirty'] is False and identity['synthetic_test_only'] is False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        and identity['execution_authority'] is False and identity['phase18_authority'] is False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'exact clean production native identity required')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 41, in require
+    if not value:raise LaunchError('S180 launcher: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_launcher_v1.LaunchError: S180 launcher: exact clean production native identity required
+
+----------------------------------------------------------------------
+Ran 18 tests in 68.360s
+
+FAILED (errors=1)
+
+      Start 690: runner.s180_source_author_v1
+10/15 Test #690: runner.s180_source_author_v1 ...............   Passed   14.97 sec
+      Start 696: runner.s180_runtime_restart_v3
+11/15 Test #696: runner.s180_runtime_restart_v3 .............   Passed    0.29 sec
+      Start 707: runner.s180_service_v1
+12/15 Test #707: runner.s180_service_v1 .....................***Failed    2.43 sec
+...................E
+======================================================================
+ERROR: test_actual_retained_native_binding_is_exercised_without_live_qualification (__main__.RuntimeBridgePreflightTests.test_actual_retained_native_binding_is_exercised_without_live_qualification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_service_v1.py", line 119, in test_actual_retained_native_binding_is_exercised_without_live_qualification
+    report=service.runtime_bridge_dependencies(execution)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_service_v1.py", line 216, in runtime_bridge_dependencies
+    bridge=execution.admission.runtime_identity_bridge(binding,source_revision=identity['source_revision'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 51, in runtime_identity_bridge
+    _same(binding,dict(role=legacy.ROLE,profile=legacy.PROFILE,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        sha256=resources.NATIVE_SHA,size_bytes=resources.NATIVE_SIZE),'qualified Q15 runtime differs')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 42, in _same
+    def _same(value,expected,message):require(archive.canonical(value)==archive.canonical(expected),message)
+                                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 39, in require
+    if not value:raise PlanAdmissionError('S180 plan admission: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_plan_admission_v1.PlanAdmissionError: S180 plan admission: qualified Q15 runtime differs
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.208s
+
+FAILED (errors=1)
+
+      Start 687: runner.s180_calibration_compatibility_v1
+13/15 Test #687: runner.s180_calibration_compatibility_v1 ...***Failed    0.35 sec
+.................F.
+======================================================================
+FAIL: test_actual_review_bytes_are_pinned_and_preserve_scope (__main__.FixedReviewTests.test_actual_review_bytes_are_pinned_and_preserve_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_calibration_compatibility_v1.py", line 203, in test_actual_review_bytes_are_pinned_and_preserve_scope
+    self.assertEqual(rules['current_source_revision'],'55f40650521ebe4e11378781437fccfcb3a29251')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ae221043cdfa04804e41c103a9abe76513142355' != '55f40650521ebe4e11378781437fccfcb3a29251'
+- ae221043cdfa04804e41c103a9abe76513142355
++ 55f40650521ebe4e11378781437fccfcb3a29251
+
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.102s
+
+FAILED (failures=1)
+
+      Start 698: runner.s180_namespace_audit_v3
+14/15 Test #698: runner.s180_namespace_audit_v3 .............   Passed    0.07 sec
+15/15 Test #722: runner.s180_resource_admission_v1 ..........   Passed   32.21 sec
+
+80% tests passed, 3 tests failed out of 15
+
+Label Time Summary:
+archive      =  13.11 sec*proc (1 test)
+pilot        = 239.00 sec*proc (15 tests)
+python       = 239.00 sec*proc (15 tests)
+runner       = 239.00 sec*proc (15 tests)
+synthetic    = 239.00 sec*proc (15 tests)
+
+Total Test time (real) = 124.91 sec
+
+The following tests FAILED:
+	687 - runner.s180_calibration_compatibility_v1 (Failed) pilot python runner synthetic
+	707 - runner.s180_service_v1 (Failed)                   pilot python runner synthetic
+	709 - runner.s180_plan_admission_v1 (Failed)            pilot python runner synthetic
+Errors while running CTest

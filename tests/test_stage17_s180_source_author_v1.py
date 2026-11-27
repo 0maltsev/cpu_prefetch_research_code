@@ -38,7 +38,7 @@ class RequirementTests(unittest.TestCase):
         old['storage']['implementation_profile_sha256']=self.sizing['storage']['implementation_profile_sha256']
         for c in old['captures']:
             for r in c['monitoring']['environment_sources']:
-                r['path']=r['path'].replace('/cpu-prefetch-recovery-s180-1.service/','/cpu-prefetch-recovery-s180-10.service/')
+                r['path']=r['path'].replace('/cpu-prefetch-recovery-s180-1.service/','/cpu-prefetch-recovery-s180-11.service/')
             # Five longer paths, each represented by decimal JSON byte values.
             c['execution_budget']['metadata_bytes']+=15
             c['execution_budget']['max_output_bytes']+=15
@@ -109,7 +109,7 @@ class AuthorTests(unittest.TestCase):
                     expected_layout=dict(region_bytes=[4096]*9,total_mapping_bytes=9*4096)) for r in sizing['captures']],
                 execution_authority=False,phase18_authority=False,session_admission_performed=False)
         self.stack.enter_context(mock.patch.object(author.planning,'native_layouts',side_effect=software_layouts))
-        path=REPO/'build/stage17-s180-repair-release-55f4065/cpu_prefetch_runner'
+        path=REPO/'build/stage17-s180-repair-release-d385/cpu_prefetch_runner'
         self.image=author.runtime.ImageBinding(path,author.resources.NATIVE_SIZE,author.resources.NATIVE_SHA)
         self.protected=4*3600*10**9
 

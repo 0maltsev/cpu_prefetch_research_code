@@ -26,12 +26,12 @@ import stage17_s180_environment_v1 as environment
 APPROVAL_PATH='docs/evidence/stage17/PILOT-D333-ACCEPTED-20261123-01/owner-acceptance.json'
 APPROVAL_SHA='5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019'
 ROOT=environment.EVIDENCE.parent/'compaction'
-UNIT='cpu-prefetch-s180-operator-10.service'
-RECOVERY_SCRIPT=Path('/run/cpu-prefetch-s180-operator-10/stop_post.py')
+UNIT='cpu-prefetch-s180-operator-11.service'
+RECOVERY_SCRIPT=Path('/run/cpu-prefetch-s180-operator-11/stop_post.py')
 OPERATOR_CGROUP=Path('/sys/fs/cgroup')/UNIT
 PYTHON=Path('/usr/bin/python3.14')
-NATIVE_SHA='ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1'
-NATIVE_SIZE=6152256
+NATIVE_SHA='e7caeb22079ad82e686953ea7cccd52e192be94bdc4b6f32b3b0b2e5dfacd7eb'
+NATIVE_SIZE=6148496
 CLOCK_SHA='cb6422db0be2c3ff3b20897bc58ff4b892ba04e34e9f16f93a8b6d5a04caad69'
 CLOCK_SIZE=478632
 OWNER_LIMIT=16*1024**2

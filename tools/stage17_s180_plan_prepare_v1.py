@@ -128,7 +128,7 @@ def verify_source_identity_compatibility(sizing, *, worker, deadline_ns):
     Counts remain explicitly prospective. The fixed diagnostic hash stands for
     no observed source bytes; it cannot establish source provenance/admission.
     """
-    import stage17_s180_namespace_audit_v2 as identities
+    import stage17_s180_namespace_audit_v3 as identities
     require(sizing['source_count_basis']=='PROSPECTIVE_UPPER_CEILINGS',
         'identity preview requires explicit prospective ceilings')
     source_groups(sizing)

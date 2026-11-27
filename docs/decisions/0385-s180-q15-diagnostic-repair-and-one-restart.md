@@ -36,6 +36,10 @@ strict generated-code gates under both disassemblers, regression tests and
 relevant sanitizers. Extend the exact reviewed calibration software edge only
 for these cold diagnostic source changes and actual resulting build bindings;
 measurement kernels, calibration data/method and admission gates stay unchanged.
+Use both actual cold runtime identity queries for the new image, explicitly
+requiring fresh qualification; historical Q15 evidence cannot qualify a new
+image. Historical restart parsers keep their old55f4065 image binding instead
+of comparing preserved evidence to the new current image.
 Do not modify or reuse the historical native packages in place.
 
 ## One fresh family/window and exact retained history

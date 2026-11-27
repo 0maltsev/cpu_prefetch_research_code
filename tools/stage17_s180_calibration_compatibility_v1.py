@@ -18,8 +18,8 @@ import stage17_q16a_continuation_admission_v1 as readers
 import stage17_s180_authority_v1 as authority
 
 ROOT=Path(__file__).resolve().parents[1]
-REVIEW=ROOT/'config/stage17/s180-calibration-compatibility-review-v2.json'
-REVIEW_SHA='5f0f119e7b5a122991a708677d89ce7cf5ce7fbcb7be1b14ba44ce5cc6cb87d1'
+REVIEW=ROOT/'config/stage17/s180-calibration-compatibility-review-v3.json'
+REVIEW_SHA='4d6b4cacc65d902ca3cf0fbd146cbdd1e873d13da276c0eb8fadf66cb7096ea1'
 REVIEW_SCHEMA='cpu-prefetch-stage17-s180-calibration-compatibility-review/1'
 SCHEMA='cpu-prefetch-stage17-s180-calibration-software-compatibility/1'
 CALIBRATION_SCOPE='STAGE17_EXT007_DESCRIPTIVE_DATA_ONLY'

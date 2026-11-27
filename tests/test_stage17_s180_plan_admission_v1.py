@@ -101,20 +101,13 @@ class PlanAdmissionTests(unittest.TestCase):
         self.assertEqual(before,{p.name:p.read_bytes() for p in (self.program/'ledger').iterdir()})
         self.assertFalse(any(self.working.iterdir()));self.assertEqual(len(list(self.root.iterdir())),4)
 
-    def test_actual_retained_qualification_carrier_is_bridged_without_relabeling(self):
+    def test_historical_qualification_cannot_qualify_the_new_diagnostic_image(self):
         path=Path(__file__).resolve().parents[1]/'docs/evidence/stage17/PILOT-D378-STOP-20261126-01/failure-restoration.json'
         original=json.loads(path.read_bytes())['reports']['qualification-evidence/index.json']['document']
-        binding=copy.deepcopy(original['measurement_runtime_binding'])
+        binding=copy.deepcopy(original['measurement_runtime_binding']);before=copy.deepcopy(binding)
         self.qualified_proof['measurement_runtime_binding']=binding
-        before=copy.deepcopy(binding);owner=self.verify();context=self.replay(owner)
-        self.assertEqual(binding,before)
-        self.assertEqual(context['runtime_binding'],dict(role=gate.authority.ROLE,profile=gate.authority.PROFILE,
-            sha256=binding['sha256'],size_bytes=binding['size_bytes']))
-        bridge=json.loads(owner.report())['runtime_identity_bridge']
-        self.assertEqual(bridge['qualification_runtime_binding'],before)
-        self.assertEqual(bridge['pilot_runtime_binding'],context['runtime_binding'])
-        self.assertFalse(bridge['execution_authority'])
-        self.assertEqual(json.loads(owner.compatibility_report())['runtime_identity_bridge'],bridge)
+        with self.assertRaisesRegex(gate.PlanAdmissionError,'qualified Q15 runtime differs'):self.verify()
+        self.assertEqual(binding,before);self.assertFalse(self.root.exists())
 
     def test_exact_carrier_image_revision_and_no_extra_fields_required(self):
         original=copy.deepcopy(self.qualified_proof['measurement_runtime_binding'])
@@ -250,9 +243,9 @@ class PlanAdmissionTests(unittest.TestCase):
 
     def test_bridged_carrier_reaches_signed_ext008_ext009_ext010_without_dispatch(self):
         import stage17_s180_execution_v1 as execution
-        retained=Path(__file__).resolve().parents[1]/'docs/evidence/stage17/PILOT-D378-STOP-20261126-01/failure-restoration.json'
-        report=json.loads(retained.read_bytes())['reports']['qualification-evidence/index.json']['document']
-        self.qualified_proof['measurement_runtime_binding']=copy.deepcopy(report['measurement_runtime_binding'])
+        # The typed qualification producer is a software boundary double for
+        # the current image; no historical qualification is relabeled.
+        self.assertEqual(self.qualified_proof['measurement_runtime_binding']['sha256'],gate.resources.NATIVE_SHA)
         key=self.fixture.root/'chain-owner'
         subprocess.run(['/usr/bin/ssh-keygen','-q','-t','ed25519','-N','','-f',str(key)],check=True,capture_output=True,timeout=10)
         allowed=self.fixture.root/'chain-signers';allowed.write_text('software-owner namespaces="cpu-prefetch-stage17" '+key.with_suffix('.pub').read_text())

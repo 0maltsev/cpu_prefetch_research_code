@@ -1,0 +1,47 @@
+{
+  "attempts_started": 121,
+  "checkpoint_count": 120,
+  "clock-qualification/completion.json": {
+    "clock_pairs_qualified": true,
+    "completed_monotonic_ns": 2227040627671682
+  },
+  "durable_custody_receipts": 120,
+  "durable_parent_receipts": 120,
+  "latest_attempt": {
+    "cell_ordinal": 160,
+    "deadline_monotonic_ns": 2243611902553985,
+    "execution_ordinal": 120,
+    "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+    "retry_allowed": false,
+    "run_id": "CPU-PREFETCH-V5-D310-S180-1:C160:R000",
+    "schema_version": "cpu-prefetch-stage17-s180-run-attempt/1",
+    "session_id": "S180-D369-1-SESSION"
+  },
+  "latest_checkpoint_native_complete": true,
+  "latest_custody_bytes": 7316,
+  "latest_custody_seconds_ago": 36.803539209,
+  "latest_custody_summary": {
+    "execution_ordinal": 119,
+    "scientific_validity": "NOT_ASSESSED"
+  },
+  "latest_setting": {
+    "cell_ordinal": 160,
+    "execution_ordinal": 120,
+    "load_level": "L050",
+    "package": "L1",
+    "placement": "FAR",
+    "requested_hardware_state": "H0",
+    "working_set_class": "BEYOND_LLC"
+  },
+  "native_acknowledged_lower_bound": 120,
+  "observed_at_utc": "2026-11-27T19:13:56.828795+00:00",
+  "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+  "planned_captures": 180,
+  "q15-qualification/terminal.json": {
+    "automatic_retries": 0,
+    "clock_and_q15_evidence_complete": true,
+    "completed_monotonic_ns": 2227046392915523,
+    "failure": null,
+    "status": "Q15_RW_VERIFIED"
+  }
+}

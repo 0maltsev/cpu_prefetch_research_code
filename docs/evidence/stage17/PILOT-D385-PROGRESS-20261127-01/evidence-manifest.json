@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "e1d676a62d39d653f85297290abda4d23075dfb7acfb54281fe2419a5aa0add2",
+      "size_bytes": 1618
+    },
+    {
+      "path": "capture-progress.json",
+      "sha256": "d9663aef9b746c6ea3cd11c6a39120ecadd81f5b976d30ac6e3e2f972b1839d3",
+      "size_bytes": 1548
+    },
+    {
+      "path": "operator-status.json",
+      "sha256": "d197a295ae27213c8a60e3ad58faf671596ba9c2e5eb1ae4276c1b8b663455e4",
+      "size_bytes": 15065
+    },
+    {
+      "path": "read-only-capture-inspector.py",
+      "sha256": "ae3021bb67c478ae1c983a7c2453121b4357588d3b26b7a851988b6c7b827714",
+      "size_bytes": 2766
+    }
+  ]
+}

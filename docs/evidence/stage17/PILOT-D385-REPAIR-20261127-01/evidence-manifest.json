@@ -102,8 +102,8 @@
     },
     {
       "path": "native-source-diff.patch",
-      "sha256": "138653874147e1d15476eef8e372f9b40374709b42943bde032106dc9e964b8a",
-      "size_bytes": 5924
+      "sha256": "45080a092f062641a6736621896eca68a0d2b7df0a5433fafee3e99aae179df9",
+      "size_bytes": 4911
     },
     {
       "path": "native-transport-cleanup.json",

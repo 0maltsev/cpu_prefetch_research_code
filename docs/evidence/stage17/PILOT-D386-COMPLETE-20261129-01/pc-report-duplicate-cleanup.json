@@ -1,0 +1,37 @@
+{
+  "bytes_released": 962607,
+  "files": [
+    {
+      "path": "build/stage17-s180-repair-prep/d386-status-20261129-check.json",
+      "preserved_as": "docs/evidence/stage17/PILOT-D386-COMPLETE-20261129-01/service-status.json",
+      "sha256": "57c6dc36eee6b9df3f449b283b906a676233554b69075cada0ccd8548480bdcf",
+      "size_bytes": 15836
+    },
+    {
+      "path": "build/stage17-s180-repair-prep/d386-analysis-20261129-check.json",
+      "preserved_as": "docs/evidence/stage17/PILOT-D386-COMPLETE-20261129-01/analysis-completion-status.json",
+      "sha256": "7b3e8bde9ef52ac76c1d6a7f84051deb2a26e8811802912c04bed8abdf71e6a5",
+      "size_bytes": 3502
+    },
+    {
+      "path": "build/stage17-s180-repair-prep/d386-exit-signature-verification.json",
+      "preserved_as": "docs/evidence/stage17/PILOT-D386-COMPLETE-20261129-01/independent-signature-and-exit-verification.json",
+      "sha256": "4b9f29f8054a905690026b7bf0a4f6d1f062b66f3eebff426be4993dfabfa5a0",
+      "size_bytes": 1796
+    },
+    {
+      "path": "build/stage17-s180-repair-prep/d386-family-validation-final.json",
+      "preserved_as": "docs/evidence/stage17/PILOT-D386-COMPLETE-20261129-01/family-validation.json",
+      "sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+      "size_bytes": 540507
+    },
+    {
+      "path": "build/stage17-s180-repair-prep/d386-final-metadata-check.json",
+      "preserved_as": "docs/evidence/stage17/PILOT-D386-COMPLETE-20261129-01/final-metadata-snapshot.json",
+      "sha256": "f282cb16a05fa3c2c6cb0229d7fdb5a1feb713b3c08ae21533c070f15161d3ec",
+      "size_bytes": 400966
+    }
+  ],
+  "raw_data_deleted": false,
+  "status": "VERIFIED_DUPLICATE_REPORTS_RELEASED"
+}

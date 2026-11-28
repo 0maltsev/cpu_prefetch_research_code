@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "c57ff3cdb0417d01bb7012d50d96cb4cc2a140d3460d3d7541e38e3cbe190e79",
+      "size_bytes": 4199
+    },
+    {
+      "path": "analysis-completion-status.json",
+      "sha256": "7b3e8bde9ef52ac76c1d6a7f84051deb2a26e8811802912c04bed8abdf71e6a5",
+      "size_bytes": 3502
+    },
+    {
+      "path": "controller-handoff.json",
+      "sha256": "38a6eb27704e3f03733b0d9e6488cc64da14741e87bed072667ef48cd122f570",
+      "size_bytes": 4129
+    },
+    {
+      "path": "controller-handoff.json.sig",
+      "sha256": "5d51c5e6314c9219a28a73de2071b9f2b3919404c823e93c1db35fd61a76ca42",
+      "size_bytes": 322
+    },
+    {
+      "path": "family-validation.json",
+      "sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+      "size_bytes": 540507
+    },
+    {
+      "path": "final-metadata-snapshot.json",
+      "sha256": "f282cb16a05fa3c2c6cb0229d7fdb5a1feb713b3c08ae21533c070f15161d3ec",
+      "size_bytes": 400966
+    },
+    {
+      "path": "independent-signature-and-exit-verification.json",
+      "sha256": "4b9f29f8054a905690026b7bf0a4f6d1f062b66f3eebff426be4993dfabfa5a0",
+      "size_bytes": 1796
+    },
+    {
+      "path": "pc-report-duplicate-cleanup.json",
+      "sha256": "a788422c30a021ac09591d5813986af8e0389c5abfc7ca962731932dcb7d1be4",
+      "size_bytes": 1700
+    },
+    {
+      "path": "scoped-stage17-exit.json",
+      "sha256": "0105fa41e338a75bd52ed7b975c29334bce64689c7785db0ff62fb52836f259a",
+      "size_bytes": 3339
+    },
+    {
+      "path": "scoped-stage17-exit.json.sig",
+      "sha256": "f6fa9deb811efe84bd14f111b176c811e466234b04cbf034ea966bb55b41c78b",
+      "size_bytes": 322
+    },
+    {
+      "path": "service-status.json",
+      "sha256": "57c6dc36eee6b9df3f449b283b906a676233554b69075cada0ccd8548480bdcf",
+      "size_bytes": 15836
+    },
+    {
+      "path": "summary.json",
+      "sha256": "51b628c8018c7f8c1330d489d891ed2d9316439b43eaec53b3f16a11ad4204b3",
+      "size_bytes": 1698
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Next Stage17 steps after completed EXT007
 
+**Current completion checkpoint (29 November2026,00:08:00 Moscow): approved D310-S180 descriptive Stage17 scope OPERATIONALLY COMPLETE.** All180 captures and independent analyses passed integrity/consistency validation; all1,440 original archives were inversely verified, restoration passed and both services exited successfully. Fresh original-trust verification confirms the signed final exit and observer termination. [Completion report and exact scientific caveats](evidence/stage17/PILOT-D386-COMPLETE-20261129-01/REPORT.md). Scoped EXT008–010 and pilot/exit gates are complete for family `5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190`. One measurement's zero-loss gate failed (215 FULL),39 warmup gates failed, all180 primary effective-count gates are non-PASS and secondary p99.99 is withheld; all outcomes remain retained. No inferential freeze or Stage18 authority is claimed.
+
+Remaining work belongs to separate Stage18 scientific planning/freezes and authorization. No further Stage17 capture, automatic retry, completed-data revalidation or experiment is required by this completion record.
+
+**Earlier preparation/checkpoint notes below are historical; their pending claims apply to their recorded dates.**
+
 Current state: **S180_AND_STORAGE_EXTENSION_APPROVED; SCOPED_PILOT_IMPLEMENTATION_IN_PROGRESS**.
 EXT007 remains complete for its signed descriptive data scope. The new owner
 instruction to continue initiates preparation of the remaining Stage17 work;

@@ -98,5 +98,26 @@ class RestartTests(unittest.TestCase):
             with self.subTest(mutation=mutate),mock.patch.object(restart,'_frozen',return_value=self.history), \
                     self.assertRaises(restart.RestartError):restart.verify_preserved_programme(store)
 
+    def test_historical_scope_uses_original_reader_and_pinned_hash_without_root_report_assumption(self):
+        import tempfile
+        import stage17_formal_archive_custody_v1 as custody
+        with tempfile.TemporaryDirectory(dir=ROOT/'build') as tmp:
+            program=Path(tmp)/'program'
+            digest=custody.ProgramStore.initialize(program,program_id='software-scope-reader',
+                storage_domain_id='software-disk',prospective_admission_sha256='a'*64)
+            def inspected(store):
+                self.assertEqual(store.scope_sha256,digest)
+                self.assertEqual(store._sequence,0)
+                self.assertEqual(store._families,{})
+                return 'READ_ONLY_SOFTWARE_INSPECTION'
+            with mock.patch.object(restart,'PROGRAM_SCOPE_SHA256',digest), \
+                    mock.patch.object(restart,'verify_preserved_programme',side_effect=inspected), \
+                    mock.patch.object(restart.compaction,'_root_file',side_effect=AssertionError('not a root controller report')):
+                self.assertEqual(restart._inspect_preserved_programme(program,restart.time.monotonic_ns()+10**9),
+                    'READ_ONLY_SOFTWARE_INSPECTION')
+                scope=program/'scope.json';scope.chmod(0o600);scope.write_bytes(scope.read_bytes()+b' ')
+                with self.assertRaisesRegex(custody.CustodyError,'program scope changed'):
+                    restart._inspect_preserved_programme(program,restart.time.monotonic_ns()+10**9)
+
 
 if __name__=='__main__':unittest.main()

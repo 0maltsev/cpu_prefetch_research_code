@@ -26,6 +26,7 @@ APPROVAL='docs/evidence/stage17/PILOT-D386-ACCEPTED-20261128-01/owner-acceptance
 APPROVAL_SHA='4ea8c55a83f7242b09707c1f77f0812a50fcefd989825d825dc20bf233553648'
 HISTORY='docs/evidence/stage17/PILOT-D386-PREPARATION-20261128-01/failed-originals.json'
 HISTORY_SHA='f4f9e58d1131cf25a92dbef678a8f03b2e592259e7f175f55db15f3c3efaf3ba'
+PROGRAM_SCOPE_SHA256='4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2'
 DAY_NS=prior.DAY_NS
 FAILED_METADATA_NS=0
 REMAINING_CAPS_NS=prior.REMAINING_CAPS_NS
@@ -164,6 +165,19 @@ def assess(history,unit,observed,boot_id):
         stop_post_status_cleared_by_reload=cleared,execution_authority=False,phase18_authority=False)
 
 
+def _inspect_preserved_programme(program,deadline_ns):
+    """The original custody reader authenticates the admitted scope bytes.
+
+    The historical scope is research-user-owned; it is not a new root-owned
+    controller report. Never change its owner or derive a new trusted digest.
+    """
+    import stage17_s180_archive_custody_v2 as stores
+    limits=stores.base.CustodyLimits(16*1024**2,500000,500000,2*1024**2,deadline_ns)
+    with stores.ProgramStore(program,scope_sha256=PROGRAM_SCOPE_SHA256,family_id='0'*64,
+            ext009_resolution_sha256=None,limits=limits) as store:
+        return verify_preserved_programme(store)
+
+
 def verify_previous(*,hardware_prestate,deadline_ns):
     approval();require(os.getresuid()==(0,0,0) and time.monotonic_ns()<deadline_ns,'root/finite inspection required')
     history=_frozen(HISTORY,HISTORY_SHA)
@@ -180,13 +194,8 @@ def verify_previous(*,hardware_prestate,deadline_ns):
         try:live=compaction._ticks(pid)==int(ticks)
         except FileNotFoundError:live=False
         require(not live,'original owner or native worker is live')
-    import stage17_s180_archive_custody_v2 as stores
     program=prior.prior.ADMISSION_PATH.parent.parent
-    limits=stores.base.CustodyLimits(16*1024**2,500000,500000,2*1024**2,deadline_ns)
-    scope=hashlib.sha256(compaction._root_file(program/'scope.json',65536)).hexdigest()
-    # This prospective ID is only an inspector argument; no family is reserved.
-    with stores.ProgramStore(program,scope_sha256=scope,family_id='0'*64,ext009_resolution_sha256=None,limits=limits) as store:
-        verify_preserved_programme(store)
+    _inspect_preserved_programme(program,deadline_ns)
     unit=dict(line.split('=',1) for line in compaction._systemctl('show',UNIT,
         '--property=MainPID,ControlPID,NRestarts,ActiveState,SubState,Result,NeedDaemonReload,InvocationID,ExecStopPost',deadline=deadline_ns).splitlines())
     proof=assess(history,unit,compaction._pre_hardware_observation(hardware_prestate,deadline_ns),compaction.environment._boot())

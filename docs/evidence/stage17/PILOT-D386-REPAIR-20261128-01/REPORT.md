@@ -40,3 +40,17 @@ No experiment has been launched by this evidence record. The stand's original
 D385 service/package and research/failure evidence remain unchanged. Stage17 is
 incomplete; Stage18 is deferred. Whole-run ETA and actual launch evidence must
 be recorded separately before/after the one start.
+
+
+The initial immutable af5e2ce service12 candidate authenticated but its read-only
+eligibility inspection rejected the research-user-owned historical scope as if
+it were a new root-owned report. Actual readbacks show uid/gid1000,mode0600,
+543bytes and the unchanged admitted4d0ddac9... scope digest. The repaired reader
+passes that externally pinned digest directly to the original custody reader;
+it neither computes a replacement trusted digest nor changes historical owners
+or permissions. A real software-store regression rejects scope-byte tampering.
+Seven restart cases and all20 service cases pass after this fix. The failed
+candidate stays immutable; the corrected12-scope-1 candidate uses the still
+unused operator/runtime/recovery12 and has consumed no operational invocation.
+The fresh Q15 schema/session suite passes27 cases, with its optional separately
+supplied sanitized endpoint case skipped. Actual clocks/Q15 remain prospective.

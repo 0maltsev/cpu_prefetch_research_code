@@ -2,8 +2,8 @@
   "files": [
     {
       "path": "REPORT.md",
-      "sha256": "f8e1433d4ffecdb39f86b44308ae76e511e4051af5807e30fddb46d2cde89bed",
-      "size_bytes": 2861
+      "sha256": "0c8a1890e6ed44cabfd5625cba16ae5564dc5cc0fac1b0ccc7744b37958a471f",
+      "size_bytes": 3809
     },
     {
       "path": "d386-asan-channel-tests.log",
@@ -56,9 +56,24 @@
       "size_bytes": 100
     },
     {
+      "path": "d386-q15-session-tests.log",
+      "sha256": "13634a22cb09c56099b090a367cf91fbd20a8808806b7948dae1e9e0be9f5944",
+      "size_bytes": 140
+    },
+    {
+      "path": "d386-restart-tests-scope.log",
+      "sha256": "feaeae78b43b3e57227bebdbeb188cdae2ded2094c87eb6d9e1ccb5cae68c7da",
+      "size_bytes": 105
+    },
+    {
       "path": "d386-restart-tests.log",
       "sha256": "f06ec5d0b9df2bcfad638cb167c080994ccaebb3515edb100d3781e7343e4bc3",
       "size_bytes": 104
+    },
+    {
+      "path": "d386-service-tests-scope.log",
+      "sha256": "aeafccd8cbeae55c786ceca24bdc3a6e19e03e6f5a5cb27959799124b56f8d06",
+      "size_bytes": 119
     },
     {
       "path": "d386-service-tests.log",
@@ -74,6 +89,11 @@
       "path": "d386-source-requirement-tests.log",
       "sha256": "241a508d4fdda69901f052db6235f14c57e4297f0acc5276b8f0159b001e9387",
       "size_bytes": 101
+    },
+    {
+      "path": "scope-candidate-repair.json",
+      "sha256": "7a8172d4dfc29416bcfc1c328a95fee0f97254e9d216b1bdb25fe8297c7e3946",
+      "size_bytes": 777
     }
   ]
 }

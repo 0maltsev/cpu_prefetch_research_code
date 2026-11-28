@@ -1,0 +1,20 @@
+{
+  "error": "S180 compaction: root-owned protected record required",
+  "failed_candidate": "/opt/cpu-prefetch-s180-service-12",
+  "failed_profile_sha256": "0a09dd2f5470ddba5689a505b77ea3d681ab8d1a8d982c73a616bcdf1f24f8c1",
+  "failed_source_revision": "af5e2ce2e1b50534c995957f2b3a0690d42dbdb8",
+  "historical_permissions_changed": false,
+  "historical_scope": {
+    "gid": 1000,
+    "mode": "0o600",
+    "nlink": 1,
+    "sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+    "size_bytes": 543,
+    "uid": 1000
+  },
+  "measurements_added": 0,
+  "new_candidate": "/opt/cpu-prefetch-s180-service-12-scope-1",
+  "operational_window_started": false,
+  "same_unused_operator_runtime": 12,
+  "status": "PREWINDOW_CANDIDATE_OWNERSHIP_ASSUMPTION_REPAIRED"
+}

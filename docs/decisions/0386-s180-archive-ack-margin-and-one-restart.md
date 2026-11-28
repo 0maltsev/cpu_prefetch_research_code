@@ -63,3 +63,10 @@ updated scalar validator. Retained programme growth raises the projected
 analysis ledger allowance to43seconds inside the unchanged90-minute cap.
 Exact software evidence: PILOT-D386-REPAIR-20261128-01. Read-only preservation
 snapshot: PILOT-D386-PREPARATION-20261128-01. No old family receives credit.
+
+The first immutable service12 candidate was never invoked: its read-only scope
+inspection incorrectly required uid0 for the historical uid1000 scope. Keep it
+unchanged. The corrected12-scope-1 package uses the original custody reader with
+the exact admitted scope digest, without changing historical permissions, and
+the same still-unused operator/runtime/recovery12. This software preparation
+failure consumes no measurement or operational-window authority.

@@ -1,0 +1,35 @@
+{
+  "automatic_retry": false,
+  "clock_ticks_per_second": 100,
+  "cpu_ticks_advanced": 50,
+  "estimate_conditional_on_remaining_gates": true,
+  "estimated_finish_moscow": [
+    "2026-11-29T00:30:00+03:00",
+    "2026-11-29T03:30:00+03:00"
+  ],
+  "failure_records": {},
+  "hardware_changes": 0,
+  "invocation_id": "f0b5811219b940bc88739fec2a276cbf",
+  "observed_at_moscow": "2026-11-28T15:16:32.105487+03:00",
+  "observed_at_utc": "2026-11-28T12:16:32.105487+00:00",
+  "open_source_file_names": [
+    "source-27.u64be"
+  ],
+  "original_generation_repeated": false,
+  "pid": 486508,
+  "pilot_captures_collected": 0,
+  "pilot_captures_planned": 180,
+  "qualification_started": false,
+  "raw_payload_bytes_read_by_inspector": 0,
+  "restarts": 0,
+  "sample_interval_ns": 500252448,
+  "source_files": 108,
+  "source_jobs": 36,
+  "source_verification_complete": false,
+  "stage17_complete": false,
+  "stage18_authority": false,
+  "status": "RUNNING_RETAINED_INPUT_VERIFICATION",
+  "unit": "cpu-prefetch-s180-operator-12.service",
+  "verification_deadline_moscow": "2026-11-28T16:36:51.241652+03:00",
+  "verification_elapsed_seconds": 9271
+}

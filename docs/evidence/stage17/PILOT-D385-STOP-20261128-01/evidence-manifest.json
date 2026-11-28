@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "410cefe123778cb3a3db78f9f3247f5d015e359b086551bbb5a3ac59ebe90f4e",
+      "size_bytes": 2858
+    },
+    {
+      "path": "capture-and-launch-terminal.json",
+      "sha256": "9495bf7e1405d806ed23c9a7419fe9b3a69ee5b6aec19518f809ec47650f12b1",
+      "size_bytes": 4303
+    },
+    {
+      "path": "current-restoration.json",
+      "sha256": "80418ab015ff9e1ff5da102cb4d760b82c01a5c5cb2651cc98a6fd5b29480484",
+      "size_bytes": 59628
+    },
+    {
+      "path": "final-capture-custody.json",
+      "sha256": "bd120a8a86747ee4cc6e401aa80d95da6c17d5ab0e56af4640b1053a44d18cd1",
+      "size_bytes": 46861
+    },
+    {
+      "path": "operator-status.json",
+      "sha256": "104f4cfc112a73be1ea838a46b37856f4eefa36a82bdf1caee54ba2c8b75ba7d",
+      "size_bytes": 20088
+    },
+    {
+      "path": "read-only-final-custody-inspector.py",
+      "sha256": "728b4d828d983e7d04dc1091c09117accdfc93596f496257091901fb970a6708",
+      "size_bytes": 734
+    },
+    {
+      "path": "read-only-restoration-inspector.py",
+      "sha256": "f717117abd2c6d4efab9f85d347be1f160214bf0487ec742a190d99cba1ca594",
+      "size_bytes": 3930
+    },
+    {
+      "path": "summary.json",
+      "sha256": "26043c42c30bab91a76322577f65cde2964f6fcc3b9f630d15f446a243b8c6d9",
+      "size_bytes": 948
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "all_baseline_frames_identical": true,
+  "all_canonical_roundtrips_passed": true,
+  "archive_codec_deployed": false,
+  "conditional_uniform_200s_minimum_20blocks_uncompressed_joined_bytes": 147920079724800,
+  "new_scientific_measurement_started": false,
+  "original_compressed_bytes": 1539557,
+  "phase18_authority": false,
+  "predictor_profile": "STAGE18-PRIMARY-CLOCK-RESIDUAL-PREDICTOR-v1",
+  "retained_pilot_joined_bytes": 216445449840,
+  "sample_frames": 8,
+  "source_sha256": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+  "variants": [
+    {
+      "bytes_including_origin_metadata": 1539557,
+      "level": 3,
+      "variant": "baseline"
+    },
+    {
+      "bytes_including_origin_metadata": 745612,
+      "level": 3,
+      "variant": "clock_residual"
+    },
+    {
+      "bytes_including_origin_metadata": 675966,
+      "level": 9,
+      "variant": "clock_residual"
+    },
+    {
+      "bytes_including_origin_metadata": 583809,
+      "level": 19,
+      "variant": "clock_residual"
+    }
+  ],
+  "whole_capture_qualification_performed": false
+}

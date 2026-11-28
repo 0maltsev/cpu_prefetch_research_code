@@ -1,0 +1,113 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/REPORT.md",
+      "sha256": "91627964401ec8cbf6ce245249298775453c3cbddd79498b7129be1789bed061",
+      "size_bytes": 5282
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/baseline-storage-probe.json",
+      "sha256": "b8fabbbfa75a4f266271abf443e91470cb5893219e79056bcfb8fbdb7b91feeb",
+      "size_bytes": 11708
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/baseline-storage-probe.py",
+      "sha256": "2dda0c8c0c7ef633d9caee821fa3302b3c8ecb0e8cc50b881d673a885e878823",
+      "size_bytes": 6796
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/ctest.log",
+      "sha256": "47b1fc028fd650b3e067199a5f5090739c11cd8fa1ed1532e91e6f61dcd189d6",
+      "size_bytes": 676
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/document-baseline-check.log",
+      "sha256": "8abb3ea334df8a6726a02e24d87926715ba25e81a06bb044f7bc1f0f437d36cd",
+      "size_bytes": 167
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/pc-duplicate-cleanup.json",
+      "sha256": "23e864c6630d2e19d297317e2a1752e604899bf375c5a9904d7989b7a32772f9",
+      "size_bytes": 1782
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/post-probe-stand-state.json",
+      "sha256": "88336d47687f75c18e5c372c336f6ea65316ec692bbe0efbc98fc00195445c75",
+      "size_bytes": 956
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/predictor-probe-launcher.py",
+      "sha256": "3c5992459969588b36313e1bf2cc0331c6422bdc648cf1a88e012fd99b9e030b",
+      "size_bytes": 12678
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/predictor-storage-probe.json",
+      "sha256": "7dd712c113607c5c1fc993cd642de3475bad078325abb01665155d8bfee49c43",
+      "size_bytes": 14823
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/registered-checks.log",
+      "sha256": "0538c1af619d1e4f0af6ddf3cfd7d25d4fc81fbfe5616781fc4362520d7fc984",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/summary.json",
+      "sha256": "5d92e294e6badb333577857684d93716e83621763caddaa77abff4d80aa11be5",
+      "size_bytes": 1077
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "afac7360c43934fb580731a14a7f1c2ccb8ae8367b3a129b1ee7552eff59b7e0",
+      "size_bytes": 211754
+    },
+    {
+      "path": "README.md",
+      "sha256": "dff2bf8b4a83557e7cc583c668f8de2c1eacb611220a9bf382e329068203c75e",
+      "size_bytes": 168408
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "1c8a9e5d1f9ac5b0172b5c5eca4e652560a05f3e2b5a3e9e6afef5ff6cb3b6a2",
+      "size_bytes": 187325
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "191def44e4adf2d1fd505de0ad8447ef06bc2d894520a39fe7c3af121b8d0013",
+      "size_bytes": 161496
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "05db8658e3f9a53e0f76cd26ad21d3bac9f20948b3b48f8d247e429cf5703c4e",
+      "size_bytes": 6441
+    },
+    {
+      "path": "docs/decisions/0390-stage18-experimental-lossless-clock-predictor.md",
+      "sha256": "ce9a2b87426b5716c870b67ed3f1dc79cb018ab7706dd66df10b14520875c4c1",
+      "size_bytes": 4296
+    },
+    {
+      "path": "tools/stage18_archive_predictor_v1.py",
+      "sha256": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+      "size_bytes": 2865
+    },
+    {
+      "path": "tests/test_stage18_archive_predictor_v1.py",
+      "sha256": "53548d584dd1a5f24e333b5c68f7128228942e24939bb34d0862fd08c8d86743",
+      "size_bytes": 4080
+    },
+    {
+      "path": "docs/evidence/stage17/PILOT-D386-COMPLETE-20261129-01/family-validation.json",
+      "sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+      "size_bytes": 540507
+    }
+  ],
+  "base_repository_commit": "68f03c81141287232e2fb233e8c2a5af7967d29f",
+  "phase18_authority": false,
+  "schema_version": "cpu-prefetch-stage18-storage-prototype-evidence/1",
+  "status": "EXPERIMENTAL_COMPONENT_NOT_ADMITTED_OR_DEPLOYED"
+}

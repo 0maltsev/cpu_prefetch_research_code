@@ -1959,6 +1959,10 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_audit_v1.py")
   set_tests_properties(analysis.stage18_pilot_metadata_audit_v1 PROPERTIES
     LABELS "analysis;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_archive_predictor_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_archive_predictor_v1.py")
+  set_tests_properties(analysis.stage18_archive_predictor_v1 PROPERTIES
+    LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
   add_test(NAME runner.s180_namespace_audit_v2
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_namespace_audit_v2.py")
   set_tests_properties(runner.s180_namespace_audit_v2 PROPERTIES

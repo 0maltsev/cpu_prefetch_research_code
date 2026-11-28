@@ -1,0 +1,14 @@
+{
+  "duplicate_transport_sha256": "12e20f163bd8f75a941472afa2888c753962cb7bd6d2ba65bc8752e81c20d7b6",
+  "duplicate_transport_size_bytes": 18104320,
+  "failed_candidate_preserved": true,
+  "inventory_sha256": "8938ccc6478df4cde4791abfa755651e2c2031f3eb7fef042f130b94c64a3bd7",
+  "logical_bytes": 17939233,
+  "objects": 1202,
+  "observed_at_utc": "2026-11-28T09:27:06.917678+00:00",
+  "original_evidence_deleted": false,
+  "research_raw_deleted": false,
+  "software_fixture_build_empty_verified": true,
+  "software_root": "/tmp/cpu-prefetch-d386-software-1",
+  "status": "VERIFIED_TEMPORARY_SOFTWARE_REMOVED"
+}

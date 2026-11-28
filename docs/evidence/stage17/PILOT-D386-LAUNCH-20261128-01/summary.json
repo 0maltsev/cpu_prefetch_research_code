@@ -1,0 +1,36 @@
+{
+  "archive_cap_seconds": 180,
+  "automatic_retry": false,
+  "capture_watchdog_seconds": 260,
+  "estimated_elapsed_hours": [
+    12,
+    15
+  ],
+  "expected_finish_moscow": [
+    "2026-11-29T00:29:37.402542+03:00",
+    "2026-11-29T03:29:37.402542+03:00"
+  ],
+  "external_supervisor_cutoff_moscow": "2026-11-29T12:24:44.579763+03:00",
+  "fresh_operational_window_binding": null,
+  "invocation_id": "f0b5811219b940bc88739fec2a276cbf",
+  "native_source_revision": "ae221043cdfa04804e41c103a9abe76513142355",
+  "observed_at_utc": "2026-11-28T09:30:30.044094+00:00",
+  "old_acknowledged_captures": 178,
+  "old_archived_captures_preserved": 179,
+  "operational_root_created": false,
+  "operator_runtime_seconds": 86100,
+  "pid": 486508,
+  "planned_captures": 180,
+  "profile_files": 102,
+  "profile_sha256": "aa3e77d1680d011e97fa3017c262d972679faf25fb81822e9c37eb8c47ca5243",
+  "requested_at_moscow": "2026-11-28T12:29:37.402542+03:00",
+  "requested_at_utc": "2026-11-28T09:29:37.402542+00:00",
+  "restarts": 0,
+  "scientific_captures_collected": 0,
+  "source_generation_authorized": false,
+  "source_revision": "cfdcffb54afa4976df7ce151604bfddf69d349ca",
+  "stage17_complete": false,
+  "stage18_authority": false,
+  "status": "RUNNING_INITIAL_PUBLIC_PREFLIGHT",
+  "unit": "cpu-prefetch-s180-operator-12.service"
+}

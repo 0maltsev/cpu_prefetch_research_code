@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "29f2d657ce6ebf09fd1f40ec6cc74ad22c1716f843f10f9e460214a397f76ea8",
+      "size_bytes": 3428
+    },
+    {
+      "path": "installed-candidate.json",
+      "sha256": "254e0b6ddc5656f46dec25e865f82bdde8bafe7f9176103ccd3582b218789674",
+      "size_bytes": 1458
+    },
+    {
+      "path": "installed-units.json",
+      "sha256": "0d23d75d2c7cd90a0d364f67189fc9a16e5e2a5b58b4b9029a386ae0e8e259ad",
+      "size_bytes": 4207
+    },
+    {
+      "path": "pc-transport-cleanup.json",
+      "sha256": "9194bfc52762958ac72771443204d65fec43d3dc8bd73abab86f14507e5a8dd8",
+      "size_bytes": 540
+    },
+    {
+      "path": "read-only-status-inspector.py",
+      "sha256": "eeab0c4515933c811dd64fa48f730e406636f94d0cddbdd94ce07f27bc8d4fd4",
+      "size_bytes": 3520
+    },
+    {
+      "path": "service-package.json",
+      "sha256": "b146eabac4e2ce73ea64c0394db3ee24cf6402df9dbca0c8de89db1fab250814",
+      "size_bytes": 433
+    },
+    {
+      "path": "service-profile.json",
+      "sha256": "aa3e77d1680d011e97fa3017c262d972679faf25fb81822e9c37eb8c47ca5243",
+      "size_bytes": 16168
+    },
+    {
+      "path": "stand-preflight.json",
+      "sha256": "3b98e936c5986e9032b05532ec7d7c9267556d3aa56176212db8efe03d6cbae8",
+      "size_bytes": 4586385
+    },
+    {
+      "path": "stand-software-cleanup.json",
+      "sha256": "77dcf37771aba30aeb93d410aa0d38d90c78785efa3684e619b0a99977b1b8e0",
+      "size_bytes": 609
+    },
+    {
+      "path": "start-once.json",
+      "sha256": "deedeb993573b8d57e5557e9ecba2f96b6b18ee21eb19fceb75ba33ee17be02e",
+      "size_bytes": 1744
+    },
+    {
+      "path": "start-once.py",
+      "sha256": "c4dbf51e19bc9474bd4a8fe62412a7fc3d93abcb90df26096c3d797dd49494fa",
+      "size_bytes": 2446
+    },
+    {
+      "path": "startup-status.json",
+      "sha256": "fd52ce9a6f72f999d515a18da38aecd1911acfeec3dcd4e2f31a7e3b8108aaa5",
+      "size_bytes": 7852
+    },
+    {
+      "path": "summary.json",
+      "sha256": "463584243ca98c94deac70fa4fb112b2b0c2f6376e47ae84bda40ed96491b65d",
+      "size_bytes": 1310
+    }
+  ]
+}

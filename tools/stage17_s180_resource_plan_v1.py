@@ -25,7 +25,9 @@ ANALYSIS_WORKERS=12
 ANALYSIS_CHILD_AS=16*GIB
 ANALYSIS_FAMILY_METADATA=4*MIB
 CAPTURE_NS=260*NS
-ARCHIVE_NS=140*NS
+# D386: prospective cold-custody allowance inside the unchanged 260s watchdog.
+# Native windows and both 30s drain ceilings still fit: 6 + 60 + 180 < 260.
+ARCHIVE_NS=180*NS
 EXTERNAL_TIME=dict(public_preflight_ns=600*NS,qualification_ns=1800*NS,
     source_generation_and_verification_ns=14400*NS,independent_validation_ns=5400*NS,
     restoration_and_exit_ns=1800*NS)

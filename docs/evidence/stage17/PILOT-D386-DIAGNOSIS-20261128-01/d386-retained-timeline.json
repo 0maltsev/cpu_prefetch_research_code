@@ -1,0 +1,1717 @@
+{
+  "captures": [
+    {
+      "attempt": {
+        "document": {
+          "cell_ordinal": 137,
+          "deadline_monotonic_ns": 2227492671139532,
+          "execution_ordinal": 0,
+          "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+          "retry_allowed": false,
+          "run_id": "CPU-PREFETCH-V5-D310-S180-1:C137:R000",
+          "schema_version": "cpu-prefetch-stage17-s180-run-attempt/1",
+          "session_id": "S180-D369-1-SESSION"
+        },
+        "file_name": "s180-e0-attempt.json",
+        "mtime_ns": 1795790698374078297,
+        "sha256": "ba4b9b8fd45633d84ec8f5c424fbfac8c507b72cc0170345e101753a580f1ce4",
+        "size_bytes": 329
+      },
+      "checkpoint": {
+        "file_name": "s180-e0-checkpoint.json",
+        "mtime_ns": 1795790725412422352,
+        "native_complete": true,
+        "raw_artifacts": [
+          {
+            "file_name": "s180-e0-warmup-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "e3cb9927e0de86f9f77cfed6128a8704ee3ef94f8f6e2e79a681c334a038414e",
+            "size_bytes": 1051973328
+          },
+          {
+            "file_name": "s180-e0-warmup-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "0dd7501ae43b773677bcb187da557a533a080e4a2d5c27c201266707a18eb126",
+            "size_bytes": 799797760
+          },
+          {
+            "file_name": "s180-e0-measurement-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "e389467663192a877ba7ede914c34cf4064302367df888cc6fd6e17a52542b00",
+            "size_bytes": 210345240
+          },
+          {
+            "file_name": "s180-e0-measurement-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "092fe99ad9af79ff197014366c046007c117c77d34815b47a3de7e2fc9c4c99a",
+            "size_bytes": 160263040
+          },
+          {
+            "file_name": "s180-e0-node-order.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_NODE_ORDER",
+            "schema_identity": "NODEORDER-U64LE-v1",
+            "sha256": "314560888cbd1d0ca9464cc91ae0f2d6ea710f6f2c64a93de1ebaa7b653d4a41",
+            "size_bytes": 4104
+          },
+          {
+            "file_name": "s180-e0-warmup-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "115042ad76bbbeb4f9fa49c652a6db0fb47f4922e4bdbb09eb063bd80130ed3f",
+            "size_bytes": 50093968
+          },
+          {
+            "file_name": "s180-e0-measurement-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "0c75e051822a8c6460d0be14477ebe1204fa0168635f1d5cf67f4dc4fd68ab6f",
+            "size_bytes": 10016440
+          },
+          {
+            "file_name": "s180-e0-control.json",
+            "media_type": "application/json",
+            "role": "S180_CAPTURE_CONTROL",
+            "schema_identity": "cpu-prefetch-stage17-s180-capture-control/1",
+            "sha256": "880db1fc15d9d36ef5704ef87b7ba823b5c9f7661cc12ef036492d7c99d29b14",
+            "size_bytes": 82589233
+          }
+        ],
+        "sha256": "fa6bda8cfab1d95e96fe5bb69bbbe8f133c0e167ec7d734b85fdf2b6980b92be",
+        "size_bytes": 15464
+      },
+      "custody": {
+        "file_name": "s180-e0-archive-custody.json",
+        "mtime_ns": 1795790837248709557,
+        "sha256": "96dc02ef9386a85a2585396617214d87a565ab11e25e66ef0d0d498da4308b17",
+        "size_bytes": 7268
+      },
+      "ordinal": 0,
+      "parent": {
+        "file_name": "s180-parent-bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6-e0.json",
+        "mtime_ns": 1795790853983303670,
+        "platform_guard": {
+          "after_capture": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "AFTER_CAPTURE",
+            "execution_authority": false,
+            "execution_ordinal": 0,
+            "observed_monotonic_ns": 2227259864742716,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          },
+          "before_release": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "BEFORE_RELEASE",
+            "execution_authority": false,
+            "execution_ordinal": 0,
+            "observed_monotonic_ns": 2227388035022713,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          }
+        },
+        "sha256": "f972fae9b4ecf428c33513c8f01b5caeeb5498d7a383dcf01021ab6ccd92fb23",
+        "size_bytes": 2210
+      }
+    },
+    {
+      "attempt": {
+        "document": {
+          "cell_ordinal": 117,
+          "deadline_monotonic_ns": 2250813368658360,
+          "execution_ordinal": 175,
+          "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+          "retry_allowed": false,
+          "run_id": "CPU-PREFETCH-V5-D310-S180-1:C117:R000",
+          "schema_version": "cpu-prefetch-stage17-s180-run-attempt/1",
+          "session_id": "S180-D369-1-SESSION"
+        },
+        "file_name": "s180-e175-attempt.json",
+        "mtime_ns": 1795814019070199246,
+        "sha256": "ce346ca7e2664a5a6ec83442f450a824a68412e62243a4a0a272781e8b7d79dd",
+        "size_bytes": 331
+      },
+      "checkpoint": {
+        "file_name": "s180-e175-checkpoint.json",
+        "mtime_ns": 1795814032360887897,
+        "native_complete": true,
+        "raw_artifacts": [
+          {
+            "file_name": "s180-e175-warmup-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "3386adb3d347d69162aed48ee7ec9276cb1e6d295b7149bd521d3343e052a3f2",
+            "size_bytes": 350490000
+          },
+          {
+            "file_name": "s180-e175-warmup-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "f55ea9c94382fa8482eaabf73b69f55e2c70c3f1bd374ddc63524eb37324616e",
+            "size_bytes": 267040000
+          },
+          {
+            "file_name": "s180-e175-measurement-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "7f254514aa543b3d01ee86f1d4c688d1bbdb6ecf6a8e88014dec66ab4a49c38a",
+            "size_bytes": 70007784
+          },
+          {
+            "file_name": "s180-e175-measurement-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "a6612451c733fdea673d027ddf3a06f67751d71350e3333fd96504707a5f5bd4",
+            "size_bytes": 53339264
+          },
+          {
+            "file_name": "s180-e175-node-order.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_NODE_ORDER",
+            "schema_identity": "NODEORDER-U64LE-v1",
+            "sha256": "314560888cbd1d0ca9464cc91ae0f2d6ea710f6f2c64a93de1ebaa7b653d4a41",
+            "size_bytes": 4104
+          },
+          {
+            "file_name": "s180-e175-warmup-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "3ef7e68cefd8efcb8959b63481eb3e900d930dd5da0c7fc47751c954221af57d",
+            "size_bytes": 16690000
+          },
+          {
+            "file_name": "s180-e175-measurement-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "f1bb34c072b62f8e89ad2c65a3e66ef2a00970f60fb5e6db82a7fd1ac7445c46",
+            "size_bytes": 3333704
+          },
+          {
+            "file_name": "s180-e175-control.json",
+            "media_type": "application/json",
+            "role": "S180_CAPTURE_CONTROL",
+            "schema_identity": "cpu-prefetch-stage17-s180-capture-control/1",
+            "sha256": "06b036ab8e33a28fa4d0f724599f56c2ed159ecb59b193d921277eaa864de283",
+            "size_bytes": 29773879
+          }
+        ],
+        "sha256": "39021e004fe55a9cbf309cc8e26fefe20a293d40cd5ece56b469851ec6ef0208",
+        "size_bytes": 15461
+      },
+      "custody": {
+        "file_name": "s180-e175-archive-custody.json",
+        "mtime_ns": 1795814106152157931,
+        "sha256": "e1c120994647971c4cf9737b96165f99f3abc9120183b8951d6e6b7a67c32939",
+        "size_bytes": 7309
+      },
+      "ordinal": 175,
+      "parent": {
+        "file_name": "s180-parent-bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6-e175.json",
+        "mtime_ns": 1795814124447728686,
+        "platform_guard": {
+          "after_capture": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "AFTER_CAPTURE",
+            "execution_authority": false,
+            "execution_ordinal": 175,
+            "observed_monotonic_ns": 2250566826832375,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          },
+          "before_release": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "BEFORE_RELEASE",
+            "execution_authority": false,
+            "execution_ordinal": 175,
+            "observed_monotonic_ns": 2250658466938956,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          }
+        },
+        "sha256": "7f97d6461894ac0fef4669e7a05ca57397bb8b7f0087d70c1d1bda43ace41006",
+        "size_bytes": 2220
+      }
+    },
+    {
+      "attempt": {
+        "document": {
+          "cell_ordinal": 86,
+          "deadline_monotonic_ns": 2250918847750553,
+          "execution_ordinal": 176,
+          "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+          "retry_allowed": false,
+          "run_id": "CPU-PREFETCH-V5-D310-S180-1:C086:R000",
+          "schema_version": "cpu-prefetch-stage17-s180-run-attempt/1",
+          "session_id": "S180-D369-1-SESSION"
+        },
+        "file_name": "s180-e176-attempt.json",
+        "mtime_ns": 1795814124549726292,
+        "sha256": "99eada1deac5905af3445f57989cdbb6a2e3bae6f790d72cacb8f2fbf4c3470b",
+        "size_bytes": 330
+      },
+      "checkpoint": {
+        "file_name": "s180-e176-checkpoint.json",
+        "mtime_ns": 1795814153553045582,
+        "native_complete": true,
+        "raw_artifacts": [
+          {
+            "file_name": "s180-e176-warmup-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "59bcaf1d54dfc98459b0660b1dbc3d0122b5c9e566a297d297582d037b215ac4",
+            "size_bytes": 1052485392
+          },
+          {
+            "file_name": "s180-e176-warmup-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "1249635979844452c0901da09dc7324f6a497e52ecb82c08dec12694c20dbd9c",
+            "size_bytes": 801893632
+          },
+          {
+            "file_name": "s180-e176-measurement-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "517be1274b14c93268e271ad4b4be75cfb6fb4962c8c84042fee470a0edbbd3d",
+            "size_bytes": 210455952
+          },
+          {
+            "file_name": "s180-e176-measurement-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "6c9a71b534739191de826acfafbbc76a96d226c20b1081682fe29a03f657a361",
+            "size_bytes": 160347392
+          },
+          {
+            "file_name": "s180-e176-node-order.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_NODE_ORDER",
+            "schema_identity": "NODEORDER-U64LE-v1",
+            "sha256": "f30d2be1ceda8e51cfb6bbd80629d4fcbd7bd0c063fb459eb1903a0b1ba83313",
+            "size_bytes": 524296
+          },
+          {
+            "file_name": "s180-e176-warmup-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "84f45136369664c39c00ddcd50e987becc8fd0f434a735962a8a4a86024a35d7",
+            "size_bytes": 50118352
+          },
+          {
+            "file_name": "s180-e176-measurement-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "659106465a17b8646f1f1f6e24e69da3f65efc41bc93aef8a010bb804b64c418",
+            "size_bytes": 10021712
+          },
+          {
+            "file_name": "s180-e176-control.json",
+            "media_type": "application/json",
+            "role": "S180_CAPTURE_CONTROL",
+            "schema_identity": "cpu-prefetch-stage17-s180-capture-control/1",
+            "sha256": "4b12a336bd38122eaba87da6c984bec41f45daecfcda95474be2415cc2308d43",
+            "size_bytes": 82825588
+          }
+        ],
+        "sha256": "0f942f166dbbab12f758737d4ca8e6ca4fb0d3fd6f5b6eb65126583aa88aba68",
+        "size_bytes": 15479
+      },
+      "custody": {
+        "file_name": "s180-e176-archive-custody.json",
+        "mtime_ns": 1795814273791220713,
+        "sha256": "3c35a82a23d50b5434ed9feabd46d8aabc1fd35b3ed0092022059c1e2378b035",
+        "size_bytes": 7327
+      },
+      "ordinal": 176,
+      "parent": {
+        "file_name": "s180-parent-bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6-e176.json",
+        "mtime_ns": 1795814292404783038,
+        "platform_guard": {
+          "after_capture": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "AFTER_CAPTURE",
+            "execution_authority": false,
+            "execution_ordinal": 176,
+            "observed_monotonic_ns": 2250688005949431,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          },
+          "before_release": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "BEFORE_RELEASE",
+            "execution_authority": false,
+            "execution_ordinal": 176,
+            "observed_monotonic_ns": 2250826408072522,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          }
+        },
+        "sha256": "3fdaf805721b74b8958b16bf80934fa14de43ff291420a4537fbfb7045d9f60f",
+        "size_bytes": 2220
+      }
+    },
+    {
+      "attempt": {
+        "document": {
+          "cell_ordinal": 50,
+          "deadline_monotonic_ns": 2251086804827284,
+          "execution_ordinal": 177,
+          "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+          "retry_allowed": false,
+          "run_id": "CPU-PREFETCH-V5-D310-S180-1:C050:R000",
+          "schema_version": "cpu-prefetch-stage17-s180-run-attempt/1",
+          "session_id": "S180-D369-1-SESSION"
+        },
+        "file_name": "s180-e177-attempt.json",
+        "mtime_ns": 1795814292506780640,
+        "sha256": "b141b4edc8a37959e6cb4f2d0ab8c301eee8606b52dcc43d6aabf59fea7aaaa3",
+        "size_bytes": 330
+      },
+      "checkpoint": {
+        "file_name": "s180-e177-checkpoint.json",
+        "mtime_ns": 1795814320751116334,
+        "native_complete": true,
+        "raw_artifacts": [
+          {
+            "file_name": "s180-e177-warmup-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "7c61fbec94849a98c03f6ce0e2afefe530cde6ae5ed4b160aadcb91b6985b0cb",
+            "size_bytes": 1052485392
+          },
+          {
+            "file_name": "s180-e177-warmup-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "4e0dd941053181d6e833ee9b34192b93ade25b48449e708001fc883d76c9c3ae",
+            "size_bytes": 801893632
+          },
+          {
+            "file_name": "s180-e177-measurement-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "c14241f1cac4c1fec3ad37895411d6f7bc74511c3bb790393e35a1db8d1d45ba",
+            "size_bytes": 210455952
+          },
+          {
+            "file_name": "s180-e177-measurement-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "1a1644a564a3c9e6a761975f0fb175cd60b4e4af4b8af2f999e151de5092c101",
+            "size_bytes": 160347392
+          },
+          {
+            "file_name": "s180-e177-node-order.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_NODE_ORDER",
+            "schema_identity": "NODEORDER-U64LE-v1",
+            "sha256": "f30d2be1ceda8e51cfb6bbd80629d4fcbd7bd0c063fb459eb1903a0b1ba83313",
+            "size_bytes": 524296
+          },
+          {
+            "file_name": "s180-e177-warmup-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "84f45136369664c39c00ddcd50e987becc8fd0f434a735962a8a4a86024a35d7",
+            "size_bytes": 50118352
+          },
+          {
+            "file_name": "s180-e177-measurement-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "659106465a17b8646f1f1f6e24e69da3f65efc41bc93aef8a010bb804b64c418",
+            "size_bytes": 10021712
+          },
+          {
+            "file_name": "s180-e177-control.json",
+            "media_type": "application/json",
+            "role": "S180_CAPTURE_CONTROL",
+            "schema_identity": "cpu-prefetch-stage17-s180-capture-control/1",
+            "sha256": "cfb687b447560ec81c53f6cffcbd6304b27e11e10d994912d58307a20ce40759",
+            "size_bytes": 82825537
+          }
+        ],
+        "sha256": "34c725c3ae1c2bfed1c7e1795e19e3d10fd637c7e427be7b0737bd6405950907",
+        "size_bytes": 15479
+      },
+      "custody": {
+        "file_name": "s180-e177-archive-custody.json",
+        "mtime_ns": 1795814441451275426,
+        "sha256": "445110057cbd0b03f7329fa3afa3a1e65995307b0c828ed01433ef0845922dca",
+        "size_bytes": 7327
+      },
+      "ordinal": 177,
+      "parent": {
+        "file_name": "s180-parent-bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6-e177.json",
+        "mtime_ns": 1795814460414828811,
+        "platform_guard": {
+          "after_capture": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "AFTER_CAPTURE",
+            "execution_authority": false,
+            "execution_ordinal": 177,
+            "observed_monotonic_ns": 2250855203154358,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          },
+          "before_release": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "BEFORE_RELEASE",
+            "execution_authority": false,
+            "execution_ordinal": 177,
+            "observed_monotonic_ns": 2250994433132099,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          }
+        },
+        "sha256": "b310d71858e0de9ed8061bbe296b6c1e0a6b1af4132f11d7f5a514a9ed118ffe",
+        "size_bytes": 2220
+      }
+    },
+    {
+      "attempt": {
+        "document": {
+          "cell_ordinal": 80,
+          "deadline_monotonic_ns": 2251254814287838,
+          "execution_ordinal": 178,
+          "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+          "retry_allowed": false,
+          "run_id": "CPU-PREFETCH-V5-D310-S180-1:C080:R000",
+          "schema_version": "cpu-prefetch-stage17-s180-run-attempt/1",
+          "session_id": "S180-D369-1-SESSION"
+        },
+        "file_name": "s180-e178-attempt.json",
+        "mtime_ns": 1795814460516826408,
+        "sha256": "e011e828de3857d3cf055ecde8c6fb352719cd12a898c3902add5abb74cdb675",
+        "size_bytes": 330
+      },
+      "checkpoint": {
+        "file_name": "s180-e178-checkpoint.json",
+        "mtime_ns": 1795814490339123918,
+        "native_complete": true,
+        "raw_artifacts": [
+          {
+            "file_name": "s180-e178-warmup-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "e6a229a8a6e32dc09ee5ce9ccc1e9814225a5681c5b4cfc3df9b036b12d17ac8",
+            "size_bytes": 1052184840
+          },
+          {
+            "file_name": "s180-e178-warmup-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "12ffa937b87729c290f1c76f903bfaab7a81988386ee1e1daf05f018b732177a",
+            "size_bytes": 801664640
+          },
+          {
+            "file_name": "s180-e178-measurement-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "be792393b4bb4dcb86fc43a2d2f062b68ea197784e41ae9f4f7a62b4d0a3aaed",
+            "size_bytes": 210533568
+          },
+          {
+            "file_name": "s180-e178-measurement-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "0699789740e1c1a11105ca25db09b42eaeb584b59b9ed3be9d91f5fa418f84c3",
+            "size_bytes": 160406528
+          },
+          {
+            "file_name": "s180-e178-node-order.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_NODE_ORDER",
+            "schema_identity": "NODEORDER-U64LE-v1",
+            "sha256": "53290fe76e131d79ae612584cb73dc68394667ba39430494f57e4986447a87f2",
+            "size_bytes": 8388616
+          },
+          {
+            "file_name": "s180-e178-warmup-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "79068a0a070ffa797f40a477d5f457e3d71dfba98e566d3f879c5da6a10eb655",
+            "size_bytes": 50104040
+          },
+          {
+            "file_name": "s180-e178-measurement-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "56d699750967e1045a8204afde77d0fa06bc064dc8e83114d0cad2960e235f3f",
+            "size_bytes": 10025408
+          },
+          {
+            "file_name": "s180-e178-control.json",
+            "media_type": "application/json",
+            "role": "S180_CAPTURE_CONTROL",
+            "schema_identity": "cpu-prefetch-stage17-s180-capture-control/1",
+            "sha256": "4d34f0ac422810bc3eebc04760950f4941011b234efb0142069e5020c8d68ebe",
+            "size_bytes": 85745834
+          }
+        ],
+        "sha256": "b31986c0a17e2c413327716f624abd4517f305f2ebc467db589a3b376b57ba5f",
+        "size_bytes": 15490
+      },
+      "custody": {
+        "file_name": "s180-e178-archive-custody.json",
+        "mtime_ns": 1795814611533267589,
+        "sha256": "de8305f30e4df40060dfb1adb6c0ab35da77b6fa34e76c19bb9577d33367db0d",
+        "size_bytes": 7330
+      },
+      "ordinal": 178,
+      "parent": {
+        "file_name": "s180-parent-bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6-e178.json",
+        "mtime_ns": 1795814630267825855,
+        "platform_guard": {
+          "after_capture": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "AFTER_CAPTURE",
+            "execution_authority": false,
+            "execution_ordinal": 178,
+            "observed_monotonic_ns": 2251024791770482,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          },
+          "before_release": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "BEFORE_RELEASE",
+            "execution_authority": false,
+            "execution_ordinal": 178,
+            "observed_monotonic_ns": 2251164285657205,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          }
+        },
+        "sha256": "a7af533de42a54c4789e0d184f9014286096d1e32b954441f8a3991f60dc5fcd",
+        "size_bytes": 2220
+      }
+    }
+  ],
+  "codec_records": [
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-producer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479653,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "c34056b6059c3936499fca3156b981ecfe7903b80153a917f76e9193987988ea",
+        "kind": "encode",
+        "request_sha256": "003f2c620d86928da33aa8bea2e2143944c4af4a6572ad87d06050e704621631",
+        "result_sha256": "45929c24476ef57a4aa08c4c4a4ca1ae456bf840f0ca40725a475f70c07b4ae9"
+      },
+      "previous_sha256": "a95e0c59325c0be561121bf4603d39e969b4f87e9fe7333b72d74ae0fb18030d",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93134,
+      "timestamp_unix_ns": 1795814534220519501
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-producer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479654,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "3dff3ebb47a3022553b5eef7f76c2d9a016669f55d7e513a6578a89b4f19481d",
+        "result_sha256": "92ef258fbe11eb9d420649957f8838fe4997815ba7bfccd9207d171a4d5da04d"
+      },
+      "previous_sha256": "b7d9617f2072b076b6d1562770a338ddf5cb2dc87efad039c81a324fdda22cc0",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93137,
+      "timestamp_unix_ns": 1795814540968499313
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-producer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479655,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "74e5d76fe51ab822bfea61a1795e8c558c3e2ab0ed108fc4131fe3ea4bf72852",
+        "result_sha256": "d0e42af482617a772e6013332ca63f000f17da4d73d62ffa7b670ed2f05d68e5"
+      },
+      "previous_sha256": "bd0b866df4a92bf1f1a22db54535f0617a0e3129fff81bdd2bc1cf90a6df97ce",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93140,
+      "timestamp_unix_ns": 1795814553038134371
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-consumer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479658,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "c34056b6059c3936499fca3156b981ecfe7903b80153a917f76e9193987988ea",
+        "kind": "encode",
+        "request_sha256": "48c6c3e3155decf71c1b31d0c58cae362c5734638e31aca3f761f94df41ecd5c",
+        "result_sha256": "7bc333d154a66261a5c14a9c410a199d58d38ead68da8653e400a52e1a6c4c6c"
+      },
+      "previous_sha256": "0e124b9692e67d446c9ccd8c06af65a51a77c632d1df3ee058d54627874b1b7d",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93142,
+      "timestamp_unix_ns": 1795814560865498533
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-consumer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479659,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "18241046f08d2501d5615d36d696bea378f6a37dea0f774c2beca9f17a0f544a",
+        "result_sha256": "15380b33cb73138953f9183961f28d4fcc7d47c0d39b97debadba10ece406644"
+      },
+      "previous_sha256": "0413f6ff70942a070fabada6149fa3406c2c006071682a08e657109c7e78381b",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93145,
+      "timestamp_unix_ns": 1795814566269013299
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-consumer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479660,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "7afd7271d00f0829854fa26975801706ce17c638ad5bf55813118cb233d4a407",
+        "result_sha256": "4911b50a51aa96c4854b872e502a6ee136c7b0bd9899062947ee3f0cb1e9c81f"
+      },
+      "previous_sha256": "745214f245c3597222b04e5a5d2c32cd0554deab35267f93c4bd3782b2082edb",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93148,
+      "timestamp_unix_ns": 1795814575770942559
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-producer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479661,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "c34056b6059c3936499fca3156b981ecfe7903b80153a917f76e9193987988ea",
+        "kind": "encode",
+        "request_sha256": "2543d4a1585e4be8c0e5034396a61fc3b52e27079ab268850d4dd3958afbe596",
+        "result_sha256": "c872f48d9013239bace774bd68a9d341a2f047cd66b9a17eb82b5c6367ccbc38"
+      },
+      "previous_sha256": "e8693fa0466b17e167cc1038d3c392d06da75583bbc8d434496e97ca7f640a08",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93150,
+      "timestamp_unix_ns": 1795814578770947893
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-producer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479662,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "59d1c17fb834e69f43b4d53632bcb0df39a0eb1cb087f3943f44c2b462ebc0a1",
+        "result_sha256": "cd0a43f25d2b4f1e580eca3b2318825724d377cc35e63c22d99b56960a947421"
+      },
+      "previous_sha256": "355ab2ce130bb13bab86571574d9ef1a0f88e1f8fc723381034752db55224855",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93153,
+      "timestamp_unix_ns": 1795814581080896356
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-producer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479663,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "5930507d66242696342573e5c6a8416d997c1df8f4c5dc474f297a09eae1eca3",
+        "result_sha256": "4216a10bd1211dddb53c6999e51284aac60a9be525f3f12c5798d868ad0ada47"
+      },
+      "previous_sha256": "902a72992d72bd6bb4b3272df9ebfce0c086bf5c24befed6e1412db81b4333e6",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93156,
+      "timestamp_unix_ns": 1795814584461954363
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-consumer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479665,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "c34056b6059c3936499fca3156b981ecfe7903b80153a917f76e9193987988ea",
+        "kind": "encode",
+        "request_sha256": "cc04b5bb617365f007bcda2de87ab5f2f5cbb44acaa032d58c2c1c8d4ae0feb7",
+        "result_sha256": "d5f0f56c86610a9b4f12b6d516bbe7e1e8ec5b8271818437c531e12c13d6950e"
+      },
+      "previous_sha256": "9377cec27b67b2e7d27ca90f84f6c28271990179691164401baadf3a8635c28a",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93158,
+      "timestamp_unix_ns": 1795814587060576325
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-consumer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479666,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "3c2f232112604421c098e09876996b61ae568c7e0f84b4a1f78aa5af34dcaa21",
+        "result_sha256": "43ac6d6668908030eecbe6b7e6b7ae8f48384ed89a7989d484a2be2f12f429cf"
+      },
+      "previous_sha256": "22e9c60d1aece1c0cac372db479f6dc5c57777111dfbf59dd7416cd00f197c41",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93161,
+      "timestamp_unix_ns": 1795814589106333918
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-consumer.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479675,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "d482647a87f63f9fc2a109c5b5e2f09047c0c2b62e2a0c19400c6d61d86f0e9c",
+        "result_sha256": "29b8dcfd578d9fa2a4400cecf2abd2719ec436bbe62a22c52768bb26dc56ad70"
+      },
+      "previous_sha256": "b549eade99b4c91bed2feec0f1677107986bb36453ce092af80e20a296a5bcef",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93164,
+      "timestamp_unix_ns": 1795814591971590185
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-node-order.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479676,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "c34056b6059c3936499fca3156b981ecfe7903b80153a917f76e9193987988ea",
+        "kind": "encode",
+        "request_sha256": "4352db34a78060c194a42f03d5201b624008bc6ab5ebe455cb54b3da9bb06816",
+        "result_sha256": "bd76ee286e7eceb8e352187d78008af6453a447226bb9f827f89f57f25545725"
+      },
+      "previous_sha256": "6aa25923dc38e88c36a632287e80092026855357b1953e3523259371f8c9bcf8",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93166,
+      "timestamp_unix_ns": 1795814593376111015
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-node-order.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479677,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "a262442e7e0ae9df33aa7ec00a3c2fbc9dfadae0bfd30455768c02803a464a5f",
+        "result_sha256": "e33107f5b004fb994a89badd43003078c1bb9dd5053b124a744ebbd33ab1bdb8"
+      },
+      "previous_sha256": "8ae725d72aed09d13c8fade709f26ca3afac5379c5beeedbaf3ce63527fd17ab",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93169,
+      "timestamp_unix_ns": 1795814594656479607
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-node-order.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479678,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "97cb4540ba5f55c0c3cbd662a9d867794cc2b8bc2ad3b9d33158b3e37c95a005",
+        "result_sha256": "faadfbe9fdd94b8be7d3d5acea0a017f44f2b0041d17593f166bcd95d5045b5a"
+      },
+      "previous_sha256": "0f1d4b38f87911566663ec0ab375ccd2e104e1ad934eaddb8458c23e7dc2c47e",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93172,
+      "timestamp_unix_ns": 1795814595973598136
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-schedule.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479679,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "c34056b6059c3936499fca3156b981ecfe7903b80153a917f76e9193987988ea",
+        "kind": "encode",
+        "request_sha256": "14f92148983cc651d65903d0fced344b431ad97337087fb30afca9718350b00a",
+        "result_sha256": "acc802817208bf75c9404cc7c82cdd759d5a7780b409f890457cb39622d48276"
+      },
+      "previous_sha256": "64400697f3c2b97d493498ee439c9ef21c2700e63ec2d7cb02d1a28d9a7e6f07",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93174,
+      "timestamp_unix_ns": 1795814597930976147
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-schedule.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479680,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "4380fad31e4adfd0f4fb34518be7200ca5c0ae239a13ce89acbdab94102f5e60",
+        "result_sha256": "7f9817f1c40b25968d9d3e865a00478df48c1d77fd1ed384e45cef89e5fb88f8"
+      },
+      "previous_sha256": "e41d0f4faab1b169b9b85b0daed9d64a7882adeae972a2ac4dc6da3e85669914",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93177,
+      "timestamp_unix_ns": 1795814599588174516
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-schedule.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479681,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "9538728609f1243f27b26c4fbd9376ed275f55d227ebbe3d8cad4a4c0b1f3069",
+        "result_sha256": "21128124e6480bbc328ce9281ae4ace9e0ad047fd8a78a38de5ca73e025fbd88"
+      },
+      "previous_sha256": "df9fb4c019b0441465067a60f222ca4de97bbb14eaf50b98dda3caff01fdf8b0",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93180,
+      "timestamp_unix_ns": 1795814601464285292
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-schedule.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479682,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "c34056b6059c3936499fca3156b981ecfe7903b80153a917f76e9193987988ea",
+        "kind": "encode",
+        "request_sha256": "b3adecb9df97e09ecedd46e3ba13b88ce43dccc8ab741130d9fd8904672f9d85",
+        "result_sha256": "5f4053738e70ea650597b158f0e8b2b833eca9a419bd56db585fa2d04c0039d5"
+      },
+      "previous_sha256": "26896d2f13a11fc222f8f6a0375055b3bac519d4e132ce36bdf10b973aa720f6",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93182,
+      "timestamp_unix_ns": 1795814602886283128
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-schedule.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479683,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "3c04507cb4888d6784dcbde4273e9b58a1a225696d524329ee7fd93169548bee",
+        "result_sha256": "34a2a0ab8d0e7856e055cae5da052fc17f40fb6fcd6c170661a5b7233a967936"
+      },
+      "previous_sha256": "b583610f3f11fff0d5eac4bff1de5beae95afc526d24dcc96b04c200d10b4e50",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93185,
+      "timestamp_unix_ns": 1795814604182990920
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-schedule.bin",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479684,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "0c5024e85af6d748a42222dfece491f40e897bfa9ce574488444293fef52e90d",
+        "result_sha256": "49123badda2a15b9486f02e705ec947f60d966155d6ab6a6287c10f541857297"
+      },
+      "previous_sha256": "be733dbed0ab7be2c7936be29f70a893210c23041722eb9cd89cf584b7021599",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93188,
+      "timestamp_unix_ns": 1795814605520751246
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-control.json",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479685,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "c34056b6059c3936499fca3156b981ecfe7903b80153a917f76e9193987988ea",
+        "kind": "encode",
+        "request_sha256": "f2568367da06eea2b244c800f58e34d57d8a67f732040420d93b35939ccebaf8",
+        "result_sha256": "7f6f33edf602b2b86e0978f91c6f4b0682b36ea0681cd1bf7a4b9cc0764a40ed"
+      },
+      "previous_sha256": "6d1c09b2c7d9449688d2c57c3578fd3224a87bc50201595d4c9adc10ce72bf2c",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93190,
+      "timestamp_unix_ns": 1795814607342718464
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-control.json",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479686,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "e09457b02e1d89d9952827511877ac25d248bfe79663d83073af24309394621d",
+        "result_sha256": "7ed491b32c963f3f95ede637a9987a2ae139a85bc895d6fb555ae6028ea05a5c"
+      },
+      "previous_sha256": "c1c91a73b842c270c3d918fec8bc108d863f0c0f1d316516a7172e7aedcfdde2",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93193,
+      "timestamp_unix_ns": 1795814608931816188
+    },
+    {
+      "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-control.json",
+      "kind": "CODEC_RESULT",
+      "payload": {
+        "child_pid": 479687,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 479652,
+            "local_pid": 479652,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              479652
+            ],
+            "nspid": [
+              479652
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 479652,
+            "visible_pid": 479652
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "codec_address_space_bytes": 2147483648,
+        "console_hex": "",
+        "deadline_monotonic_ns": 2251164634088397,
+        "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "kind": "decode",
+        "request_sha256": "5f7dd09ff85dae3484ae2c2c665e8a89357a700f2303476367c0bf72c8cbad76",
+        "result_sha256": "e28e367c33f4b4c46cd800633d55b706db62b1ad0150c4fb348df7d35e344ed4"
+      },
+      "previous_sha256": "150daa1490ec637643fdb8f3372898a49b9fe859e88815a9080d9ae5f61bb60b",
+      "schema_version": "cpu-prefetch-stage17-formal-representation-ledger/1",
+      "scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+      "sequence": 93196,
+      "timestamp_unix_ns": 1795814610985000509
+    }
+  ],
+  "family_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+  "last_ledger_name": "0000000000093197.json",
+  "ledger_count": 93198,
+  "observed_at_utc": "2026-11-28T08:34:52.371595+00:00",
+  "raw_payload_read": false
+}

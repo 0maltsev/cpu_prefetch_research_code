@@ -261,6 +261,7 @@ class CheckpointParent:
             require(time.monotonic_ns()<deadline,'custody replay/publication exceeded original archive deadline')
             if self.platform_guard is not None:
                 self.platform_guard.check(boundary='BEFORE_RELEASE',ordinal=pending.ordinal)
+            require(time.monotonic_ns()<deadline,'final platform guard exceeded original archive deadline')
             self.channel.acknowledge(asdict(outcome.receipt),deadline_ns=deadline)
             self.stopped=not proof['continuation_allowed']
             return dict(parent_receipt=asdict(parent_receipt),status=outcome.status,

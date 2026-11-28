@@ -72,6 +72,16 @@ class ResourceTests(unittest.TestCase):
         with self.assertRaises(resource_plan.planning.PlanError):
             resource_plan.planning.prepare(self.bounded,worker=self.image,deadline_ns=time.monotonic_ns()+10**9)
 
+    def test_cold_archive_margin_fits_original_capture_watchdog_and_windows(self):
+        for entry in self.packet['captures']:
+            self.assertEqual(entry['execution_budget']['archive_ns'],180*10**9)
+            self.assertEqual(entry['execution_budget']['watchdog_ns'],260*10**9)
+            self.assertEqual(entry['phases'][0]['source_horizon_ticks'],5*10**12)
+            self.assertEqual(entry['phases'][1]['source_horizon_ticks'],10**12)
+            drains=sum((phase['drain_duration_ticks']+999)//1000 for phase in entry['phases'])
+            self.assertLess(6*10**9+drains+entry['execution_budget']['archive_ns'],
+                entry['execution_budget']['watchdog_ns'])
+
     def test_shared_geometry_bounds_match_independent_uncached_evaluation_for_every_capture(self):
         original=resource_plan.metadata_envelope
         with mock.patch.object(resource_plan,'metadata_envelope',wraps=original) as calls:

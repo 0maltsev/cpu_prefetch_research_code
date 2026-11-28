@@ -1,0 +1,204 @@
+{
+  "archive_format_admitted": false,
+  "artifacts": [
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/REPORT.md",
+      "sha256": "5bd77d334388286b8b7e2907b7fac8ef85b975623bd50a700a744bc90c42b6f4",
+      "size_bytes": 6185
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/asan-final.log",
+      "sha256": "e18a6300d179932e649383e9dd7c8b2208dae3f8edfc59b0c91d2eca9bfdc7c0",
+      "size_bytes": 450
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/ctest-final.log",
+      "sha256": "4bea42ac91785e24c937cdc14d9a71dc0864bc8e103c3480ebd9cdfc93010002",
+      "size_bytes": 1080
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/document-baseline-check.log",
+      "sha256": "2c1e59d8f256f96479f00610c897c0fda38759e470ba97ec9459dacc0e6ece94",
+      "size_bytes": 142
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/full-capture-probe-body.py",
+      "sha256": "828ef3adf8fa66f6fb4565c608130daf49db512185c7d832662de57e7bfd093f",
+      "size_bytes": 9357
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/full-capture-probe-launcher.py",
+      "sha256": "76a20dbe99ff9fbd5d41a99a08dffe9fe458f377071ac6b4e6f1e3d84c00d3a5",
+      "size_bytes": 102971
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/full-capture-probe.json",
+      "sha256": "e09bb82eeff1201d15a8ebe617fc7e496d9db4731e5188d206f8d53f81a250a7",
+      "size_bytes": 4699
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/native-frame-probe-launcher.py",
+      "sha256": "d902e894488d3f3e3189a1a979ad00c620a4c08937bb2b27fefe53a04bbb7550",
+      "size_bytes": 76586
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/native-frame-probe.json",
+      "sha256": "8aed031dac6e30f72d469500014d79dcdcb6e9fe37410b9e30e6a2f3cb3de258",
+      "size_bytes": 36698
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/native-image-binding.json",
+      "sha256": "dac1242760068df7f8ef1e0941bffcce656f33eb522b623a27a75035ad4467ed",
+      "size_bytes": 331
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/native-image-build-commands.json",
+      "sha256": "32a08f0eca890ce0f7e66af672cc6ca32143d8b99c43eaa4a3042fb38ad6306e",
+      "size_bytes": 1883
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/native-image-dependencies.log",
+      "sha256": "58b8e0361acf1d0acb2e36598c3e50dae87ffb346731b16577e41f888650ebf5",
+      "size_bytes": 1390
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/pc-duplicate-cleanup.json",
+      "sha256": "0acc48be6d7a88c8fabf131ac8e03d88688ee1cef42998c0c7d9fe1b715b920d",
+      "size_bytes": 3458
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/post-proof-stand-state.json",
+      "sha256": "ff6d9ff942fe79fa59983f051540a4d557a69f2524246bbdef8a6e8df3420965",
+      "size_bytes": 956
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/python-development-checks.log",
+      "sha256": "052fa785d4fa81a77ab5fe29027a5183bef75352bfa71cd212044a1e5916d74b",
+      "size_bytes": 103
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/registered-checks.log",
+      "sha256": "70ef6f11144bebda6002f706cb7167928e2ba6cd1fde1452d53f49c2f21f6cf1",
+      "size_bytes": 873
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/static-analysis-correction.log",
+      "sha256": "ece9eb85cf3aee5acfc465dacff01f2abcadd5dee21773ad4c15b87a90299c34",
+      "size_bytes": 1487
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/static-analysis-initial.log",
+      "sha256": "0468bf66534abaf5ef235bdbcfc4daaee4e75787f972075720bc83c7cd2babbb",
+      "size_bytes": 2773
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/static-analysis-verified.log",
+      "sha256": "c248aac8f72fcd41bfb48ef6e2d7ff3f2a6cd1ae9c786821ce05c189ea4f3875",
+      "size_bytes": 503
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/strict-sanitizer-check.log",
+      "sha256": "68a63af4e54ea34aff923a992eb72da34476b8db71a63eac1990590b86339857",
+      "size_bytes": 44
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D391-20261129-01/summary.json",
+      "sha256": "62d3071e5bdfbaefa8853f07f84ddf22a3af7c83032f2f6fef3296fda2d93b22",
+      "size_bytes": 718
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "ec7cfff380f2d2678ce236ccf8d9e324b41f1dddcac5eeea138c92c7a2788345",
+      "size_bytes": 213927
+    },
+    {
+      "path": "README.md",
+      "sha256": "3142fb034b70537e3e67c52c639697507309fb42f40f2e2f0c08bab0b33d9f7b",
+      "size_bytes": 169135
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "eb5929ffb2f82bafa11817a6a15c700f9820e6833cf698d9075b35bdd4bb38de",
+      "size_bytes": 188052
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "fd2af4e4b87740749c5934ed185fd6196bf6eb9a4942e3ace92c98e7c4c68ae5",
+      "size_bytes": 162223
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "5e7c05fcbb520c0561f9e65f753460a68ff5ffe2c5967a05724d2aebbba2a73c",
+      "size_bytes": 6553
+    },
+    {
+      "path": "docs/decisions/0391-stage18-native-storage-and-joined-reconstruction-proof.md",
+      "sha256": "0d8ee9d68bf74cfdd582f49319c3893c914b45a73f979aac896a9b8b52bde5ba",
+      "size_bytes": 4453
+    },
+    {
+      "path": "tools/stage18_archive_predictor_native_v1.cpp",
+      "sha256": "dc5c0f9bc802c5ef92a3385f6cdda2134c543d8b6b60fff85cedcaed0b757891",
+      "size_bytes": 5189
+    },
+    {
+      "path": "tools/stage18_archive_predictor_native_v1.py",
+      "sha256": "80fb7a1294a422a6fb6d89776e20246ae1b59779f256eb7c74902adeb2b96522",
+      "size_bytes": 3472
+    },
+    {
+      "path": "tools/stage18_archive_predictor_v1.py",
+      "sha256": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+      "size_bytes": 2865
+    },
+    {
+      "path": "tools/stage18_join_reconstruction_v1.py",
+      "sha256": "8b1eff2a4566e1dba9c1f39f9fc379be4bc42d9964080aae33301e60f1f62f5c",
+      "size_bytes": 4197
+    },
+    {
+      "path": "tests/stage18_archive_predictor_native_test.cpp",
+      "sha256": "45962f7e5375ad86f2256b7ccca13eba8171f24466835d3e5c210b6c2021df30",
+      "size_bytes": 8907
+    },
+    {
+      "path": "tests/test_stage18_archive_predictor_native_v1.py",
+      "sha256": "ea8dfc1bcec4320e1de4cae14bf4cef869c537945407f41fd3a6de0c4e79e2ed",
+      "size_bytes": 4792
+    },
+    {
+      "path": "tests/test_stage18_join_reconstruction_v1.py",
+      "sha256": "378962030ac4ef18502a34cae425b872e9db05c79217a42198d997650071d3ce",
+      "size_bytes": 3973
+    },
+    {
+      "path": "tools/stage17_archive_inverse_native_v1.cpp",
+      "sha256": "c7c8582c52ae4036b4d4cc07d852ee889404156ba45842770f7c9f207fcfa217",
+      "size_bytes": 4401
+    },
+    {
+      "path": "tools/stage17_archive_inverse_native_v1.py",
+      "sha256": "5a5e42072355d3db5261258a27e4c654b50bc4497b89ca5652b2aecc6a7b49e0",
+      "size_bytes": 3737
+    },
+    {
+      "path": "tools/stage17_raw_stream_decoder_v1.py",
+      "sha256": "6a393bbd7c6721f715cd7b23c5a5c59368365ad3e77d950f2337d52089bfcab3",
+      "size_bytes": 15706
+    },
+    {
+      "path": "docs/evidence/stage17/PILOT-D386-COMPLETE-20261129-01/family-validation.json",
+      "sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+      "size_bytes": 540507
+    }
+  ],
+  "base_repository_commit": "996aa66e5a1e7472f59ceb63480a48b46e20c29c",
+  "phase18_authority": false,
+  "schema_version": "cpu-prefetch-stage18-native-storage-evidence/1",
+  "scope": "FULL_PRIMARY_AND_JOINED_BYTE_RECONSTRUCTION_PROOF_NO_STORAGE_RELEASE"
+}

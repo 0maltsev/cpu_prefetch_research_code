@@ -1,0 +1,86 @@
+{
+  "only_verified_local_metadata_and_code_duplicates_removed": true,
+  "raw_or_joined_data_deleted": false,
+  "removed": [
+    {
+      "path": "build/stage18-native-storage/native-frame-probe.json",
+      "size_bytes": 36698,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/native-frame-probe.json"
+    },
+    {
+      "path": "build/stage18-native-storage/native-probe-launcher.py",
+      "size_bytes": 76586,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/native-frame-probe-launcher.py"
+    },
+    {
+      "path": "build/stage18-native-storage/full-capture-probe.json",
+      "size_bytes": 4699,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/full-capture-probe.json"
+    },
+    {
+      "path": "build/stage18-native-storage/full-capture-probe-launcher.py",
+      "size_bytes": 102971,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/full-capture-probe-launcher.py"
+    },
+    {
+      "path": "build/stage18-native-storage/full_capture_probe_body.py",
+      "size_bytes": 9357,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/full-capture-probe-body.py"
+    },
+    {
+      "path": "build/stage18-native-storage/ctest-final.log",
+      "size_bytes": 1080,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/ctest-final.log"
+    },
+    {
+      "path": "build/stage18-native-storage/asan-final.log",
+      "size_bytes": 450,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/asan-final.log"
+    },
+    {
+      "path": "build/stage18-native-storage/python-development-current.log",
+      "size_bytes": 103,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/python-development-checks.log"
+    },
+    {
+      "path": "build/stage18-native-storage/static-analysis-initial.log",
+      "size_bytes": 2773,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/static-analysis-initial.log"
+    },
+    {
+      "path": "build/stage18-native-storage/static-analysis-correction.log",
+      "size_bytes": 1487,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/static-analysis-correction.log"
+    },
+    {
+      "path": "build/stage18-native-storage/static-analysis-current.log",
+      "size_bytes": 503,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/static-analysis-verified.log"
+    },
+    {
+      "path": "build/stage18-native-storage/final-normal-checks.log",
+      "size_bytes": 873,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/registered-checks.log"
+    },
+    {
+      "path": "build/stage18-native-storage/native-image-dependencies.log",
+      "size_bytes": 1390,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/native-image-dependencies.log"
+    },
+    {
+      "path": "build/stage18-native-storage/strict-sanitizer-check.log",
+      "size_bytes": 44,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/strict-sanitizer-check.log"
+    },
+    {
+      "path": "build/stage18-native-storage/post-proof-stand-state.json",
+      "size_bytes": 956,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/post-proof-stand-state.json"
+    },
+    {
+      "path": "build/stage18-native-storage/document-check.log",
+      "size_bytes": 2663,
+      "verified_copy": "docs/evidence/stage18/STORAGE-D391-20261129-01/document-check.log"
+    }
+  ]
+}

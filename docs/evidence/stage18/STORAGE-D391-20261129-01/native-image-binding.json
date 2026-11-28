@@ -1,0 +1,11 @@
+{
+  "archive_admission": false,
+  "dependency_needed": [
+    "libc.so.6"
+  ],
+  "embedded_snapshot": "full-capture-probe-launcher.py",
+  "image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+  "image_size_bytes": 43544,
+  "linked_into_measurement_worker": false,
+  "standalone_cold_component": true
+}

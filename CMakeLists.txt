@@ -270,6 +270,17 @@ add_library(cpu_prefetch_stage17_archive_inverse SHARED
   tools/stage17_archive_inverse_native_v1.cpp)
 target_link_libraries(cpu_prefetch_stage17_archive_inverse PRIVATE cpu_prefetch_project_options)
 
+# Stage18 cold-only prototype; never linked into the qualified measurement worker.
+add_library(cpu_prefetch_stage18_predictor_native SHARED
+  tools/stage18_archive_predictor_native_v1.cpp
+  tools/stage17_archive_inverse_native_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_predictor_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_predictor_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_predictor_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_predictor_native PRIVATE c)
+endif()
+
 # D253 cold-only complete fresh inventory; never linked into the measured worker.
 add_library(cpu_prefetch_stage17_archive_inventory SHARED
   tools/stage17_archive_inventory_native_v1.cpp)
@@ -1610,6 +1621,22 @@ if(BUILD_TESTING)
     LABELS "runner;archive;synthetic;python" TIMEOUT 180)
   add_executable(cpu_prefetch_stage17_archive_inverse_tests
     tests/stage17_archive_inverse_native_tests.cpp)
+  add_executable(cpu_prefetch_stage18_predictor_native_tests
+    tests/stage18_archive_predictor_native_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_predictor_native_tests PRIVATE
+    cpu_prefetch_stage18_predictor_native cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_predictor_native
+    COMMAND cpu_prefetch_stage18_predictor_native_tests)
+  set_tests_properties(analysis.stage18_predictor_native PROPERTIES
+    LABELS "analysis;archive;synthetic" TIMEOUT 120)
+  if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+    add_test(NAME analysis.stage18_predictor_native_python
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_archive_predictor_native_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>")
+    set_tests_properties(analysis.stage18_predictor_native_python PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
+  endif()
   target_link_libraries(cpu_prefetch_stage17_archive_inverse_tests PRIVATE
     cpu_prefetch_stage17_archive_inverse cpu_prefetch_project_options)
   add_test(NAME runner.archive_inverse_native
@@ -1962,6 +1989,10 @@ if(BUILD_TESTING)
   add_test(NAME analysis.stage18_archive_predictor_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_archive_predictor_v1.py")
   set_tests_properties(analysis.stage18_archive_predictor_v1 PROPERTIES
+    LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_join_reconstruction_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_join_reconstruction_v1.py")
+  set_tests_properties(analysis.stage18_join_reconstruction_v1 PROPERTIES
     LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
   add_test(NAME runner.s180_namespace_audit_v2
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_namespace_audit_v2.py")
@@ -2543,6 +2574,8 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/tools/stage18_archive_predictor_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_archive_predictor_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/analysis/analysis.hpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/orchestration/access.hpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/orchestration/block_planning.hpp"
@@ -2870,6 +2903,8 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/tools/stage18_archive_predictor_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_archive_predictor_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/repository_info.cpp"
   "${PROJECT_SOURCE_DIR}/src/analysis/analysis.cpp"
   "${PROJECT_SOURCE_DIR}/src/orchestration/access.cpp"

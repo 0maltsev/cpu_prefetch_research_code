@@ -53,3 +53,13 @@ lossless storage,6TB quota,512GiB workspace,256GiB scratch and16GiB reserve rema
 Give a measured whole-run estimate before the one start. Stop on first failure.
 Stage17 remains incomplete until actual collection, validation, restoration and
 the independent signed exit succeed.
+
+
+Verification: the guarded full-size stand checkpoint-to-ACK path completed in
+135.039seconds with44.961seconds remaining,106,534 projected ledger records,
+132,099 inventory files and a3.34MB owner. The archive component remains the
+original D384 accelerated component; only the outer private parent uses the
+updated scalar validator. Retained programme growth raises the projected
+analysis ledger allowance to43seconds inside the unchanged90-minute cap.
+Exact software evidence: PILOT-D386-REPAIR-20261128-01. Read-only preservation
+snapshot: PILOT-D386-PREPARATION-20261128-01. No old family receives credit.

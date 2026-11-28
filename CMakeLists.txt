@@ -1951,6 +1951,10 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_runtime_restart_v3.py")
   set_tests_properties(runner.s180_runtime_restart_v3 PROPERTIES
     LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_runtime_restart_v4
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_runtime_restart_v4.py")
+  set_tests_properties(runner.s180_runtime_restart_v4 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
   add_test(NAME runner.s180_namespace_audit_v2
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_namespace_audit_v2.py")
   set_tests_properties(runner.s180_namespace_audit_v2 PROPERTIES
@@ -1958,6 +1962,10 @@ if(BUILD_TESTING)
   add_test(NAME runner.s180_namespace_audit_v3
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_namespace_audit_v3.py")
   set_tests_properties(runner.s180_namespace_audit_v3 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_namespace_audit_v4
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_namespace_audit_v4.py")
+  set_tests_properties(runner.s180_namespace_audit_v4 PROPERTIES
     LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
   add_test(NAME runner.s180_restart_reservation_v2
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_restart_reservation_v2.py"

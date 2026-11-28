@@ -41,8 +41,8 @@ import stage17_s180_resource_admission_v1 as resources
 import stage17_s180_resource_plan_v1 as budgets
 import stage17_s180_source_author_v1 as author
 import stage17_s180_retained_bank_v1 as retained
-import stage17_s180_runtime_restart_v3 as restart
-import stage17_s180_restart_reservation_v3 as retired
+import stage17_s180_runtime_restart_v4 as restart
+import stage17_s180_restart_reservation_v4 as retired
 
 ROOT=environment.EVIDENCE.parent
 PROGRAM=Path('/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1')

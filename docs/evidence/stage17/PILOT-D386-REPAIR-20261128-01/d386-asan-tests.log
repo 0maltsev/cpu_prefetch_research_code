@@ -1,0 +1,12 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = S180Session.*:Stage17FixedAction.Q15ProbeRejectionRetainsOriginalGatesAndMeasuredReasons
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stage17FixedAction
+[ RUN      ] Stage17FixedAction.Q15ProbeRejectionRetainsOriginalGatesAndMeasuredReasons
+[       OK ] Stage17FixedAction.Q15ProbeRejectionRetainsOriginalGatesAndMeasuredReasons (7 ms)
+[----------] 1 test from Stage17FixedAction (7 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (7 ms total)
+[  PASSED  ] 1 test.

@@ -21,12 +21,12 @@ import sys
 import tempfile
 import time
 
-PACKAGE=Path('/opt/cpu-prefetch-s180-service-11')
+PACKAGE=Path('/opt/cpu-prefetch-s180-service-12')
 COMMON=Path('/opt/cpu-prefetch-s180-common-0919b87-1')
 NATIVE_SOURCE=Path('/opt/cpu-prefetch-s180-native-sources-ae22104-1')
 NATIVE_RELEASE=Path('/opt/cpu-prefetch-s180-release-ae22104-1')
 ARCHIVE=Path('/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1')
-RUN=Path('/run/cpu-prefetch-s180-operator-11')
+RUN=Path('/run/cpu-prefetch-s180-operator-12')
 PYTHON=Path('/usr/bin/python3.14')
 PYTHON_SHA='52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41'
 COMMON_SHA='bccde38abc2d97181f20100e18a2f5e1e8e62e4d41683c8ec497fb4d63fbcd7d'
@@ -64,6 +64,10 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'tools/stage17_s180_runtime_restart_v2.py','tools/stage17_s180_restart_reservation_v2.py',
     'tools/stage17_s180_runtime_restart_v3.py','tools/stage17_s180_restart_reservation_v3.py',
     'tools/stage17_s180_namespace_audit_v3.py',
+    'tools/stage17_s180_namespace_audit_v4.py','tools/stage17_s180_runtime_restart_v4.py',
+    'tools/stage17_s180_restart_reservation_v4.py',
+    'docs/evidence/stage17/PILOT-D386-ACCEPTED-20261128-01/owner-acceptance.json',
+    'docs/evidence/stage17/PILOT-D386-PREPARATION-20261128-01/failed-originals.json',
     'docs/evidence/stage17/PILOT-D385-ACCEPTED-20261127-01/owner-acceptance.json',
     'docs/evidence/stage17/PILOT-D385-PREPARATION-20261127-01/failed-originals.json',
     'tools/stage17_s180_archive_custody_v2.py','tools/stage17_s180_launcher_v1.py',
@@ -84,7 +88,7 @@ MEMBERS=frozenset(('stage17_s180_service_v1.py','tools/stage17_s180_execution_v1
     'docs/evidence/stage17/DISCOVERY-RECOVERY-V19-20261103-01/frozen-preparation/preparation/footprint-stand-stdout.json',
     'tools/stage17_s180_plan_admission_v1.py',
     'tools/check_s180_codegen.py','tools/check_formal_codegen.py','tools/check_discovery_codegen.py',
-    'config/stage17/d385-s180-retained-sizing-v1.json',
+    'config/stage17/d386-s180-retained-sizing-v1.json',
     'config/stage17/s180-calibration-compatibility-review-v3.json','config/stage17/s180-scoped-semantic-policy-v2.json',
     'docs/evidence/stage17/PILOT-D367-ACCEPTED-20261124-01/owner-acceptance.json',
     'docs/evidence/stage17/PILOT-D369-ACCEPTED-20261124-01/owner-acceptance.json',
@@ -241,14 +245,14 @@ def analysis_budget(timing):
         'metadata measurement no longer fits its explicit60-second allowance')
     # D359 observed linear projections, not newly invented platform values.
     primary=4673412436309;pages=440992782339;context=19529296447
-    # Original31.016-second replay scaled for the recovered prefix and all
-    # 13,336 prospective records fits37 seconds inside the unchanged90-minute cap.
+    # Original31.016-second replay scaled for the retained prefix and all
+    # 13,336 prospective records fits43 seconds inside the unchanged90-minute cap.
     old_replay=31016034928
-    require(old_replay*(79951+13336)<=37*NS*79869,'prospective ledger projection exceeds allowance')
-    total=primary+pages+context+37*NS+120*NS+60*NS
+    require(old_replay*(93198+13336)<=43*NS*79869,'prospective ledger projection exceeds allowance')
+    total=primary+pages+context+43*NS+120*NS+60*NS
     require(total<=5400*NS,'whole analysis estimate exceeds approved90-minute cap')
     return dict(primary_projection_ns=primary,page_projection_ns=pages,context_projection_ns=context,
-        prospective_ledger_allowance_ns=37*NS,final_environment_allowance_ns=120*NS,
+        prospective_ledger_allowance_ns=43*NS,final_environment_allowance_ns=120*NS,
         metadata_allowance_ns=60*NS,measured_metadata_ns=observed,estimated_analysis_ns=total,
         analysis_cap_ns=5400*NS,estimated_analysis_margin_ns=5400*NS-total,
         estimated_whole_run_ns=(12284+23004+5400+1800+1800+600)*NS,
@@ -435,13 +439,13 @@ def service_units(profile_sha256,*,runtime_max_seconds):
         'Restart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\n'
         'LimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStartSec=120\nTimeoutStopSec=120\n')
     operator=('[Unit]\nDescription=Approved once-only descriptive S180 pilot\n'
-        'OnSuccess=cpu-prefetch-s180-exit-11.service\n[Service]\nType=exec\n'+shared+
-        'RuntimeDirectory=cpu-prefetch-s180-operator-11\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
+        'OnSuccess=cpu-prefetch-s180-exit-12.service\n[Service]\nType=exec\n'+shared+
+        'RuntimeDirectory=cpu-prefetch-s180-operator-12\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\n'
         f'RuntimeMaxSec={runtime_max_seconds}\nExecStartPre='+command+' prepare-runtime'+option+'\nExecStart='+command+' run'+option+
         f'\nExecStopPost={PYTHON} -B {RUN}/stop_post.py\n')
     observer=('[Unit]\nDescription=Independent S180 operational exit verification\n[Service]\nType=exec\n'+shared+
         'RuntimeMaxSec=1800\nExecStart='+command+' exit'+option+'\n')
-    return {'cpu-prefetch-s180-operator-11.service':operator,'cpu-prefetch-s180-exit-11.service':observer}
+    return {'cpu-prefetch-s180-operator-12.service':operator,'cpu-prefetch-s180-exit-12.service':observer}
 
 
 def main():

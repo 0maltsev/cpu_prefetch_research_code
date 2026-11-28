@@ -37,8 +37,9 @@ class RequirementTests(unittest.TestCase):
         old['source_revision']=self.sizing['source_revision']
         old['storage']['implementation_profile_sha256']=self.sizing['storage']['implementation_profile_sha256']
         for c in old['captures']:
+            c['execution_budget']['archive_ns']=180*10**9
             for r in c['monitoring']['environment_sources']:
-                r['path']=r['path'].replace('/cpu-prefetch-recovery-s180-1.service/','/cpu-prefetch-recovery-s180-11.service/')
+                r['path']=r['path'].replace('/cpu-prefetch-recovery-s180-1.service/','/cpu-prefetch-recovery-s180-12.service/')
             # Five longer paths, each represented by decimal JSON byte values.
             c['execution_budget']['metadata_bytes']+=15
             c['execution_budget']['max_output_bytes']+=15

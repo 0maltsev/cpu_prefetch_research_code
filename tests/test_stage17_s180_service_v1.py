@@ -25,8 +25,8 @@ class BudgetTests(unittest.TestCase):
 
     def test_whole_analysis_and_pilot_estimates_fit_original_caps(self):
         result=service.analysis_budget(self.timing())
-        self.assertEqual(result['estimated_analysis_ns'],5350934515095)
-        self.assertEqual(result['estimated_analysis_margin_ns'],49065484905)
+        self.assertEqual(result['estimated_analysis_ns'],5356934515095)
+        self.assertEqual(result['estimated_analysis_margin_ns'],43065484905)
         self.assertEqual(result['estimated_whole_run_ns'],44888*10**9)
         self.assertLess(result['estimated_whole_run_ns'],result['operational_cap_ns'])
         self.assertFalse(result['estimate_is_guarantee']);self.assertFalse(result['execution_authority'])
@@ -55,10 +55,12 @@ class ProfileTests(unittest.TestCase):
 
     def test_units_require_explicit_stand_runtime_and_keep_start_stop_reserves(self):
         units=service.service_units('f'*64,runtime_max_seconds=70000)
-        operator=units['cpu-prefetch-s180-operator-11.service']
+        operator=units['cpu-prefetch-s180-operator-12.service']
         self.assertIn('RuntimeMaxSec=70000\n',operator)
         self.assertIn('TimeoutStartSec=120\n',operator);self.assertIn('TimeoutStopSec=120\n',operator)
         self.assertIn('Restart=no\n',operator)
+        self.assertIn('RuntimeDirectory=cpu-prefetch-s180-operator-12\n',operator)
+        self.assertIn('ExecStopPost=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-12/stop_post.py\n',operator)
         for cap in (0,-1,86401,True,None):
             with self.subTest(cap=cap),self.assertRaises(RuntimeError):service.service_units('f'*64,runtime_max_seconds=cap)
 

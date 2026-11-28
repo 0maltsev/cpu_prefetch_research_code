@@ -1,0 +1,54 @@
+{
+  "analysis_root_exists": true,
+  "capture_manifests_published": 12,
+  "capture_ordinals_with_manifests": [
+    16,
+    64,
+    75,
+    79,
+    87,
+    89,
+    101,
+    102,
+    118,
+    129,
+    140,
+    164
+  ],
+  "deadline_projected_utc": "2026-11-28T21:54:51.137898+00:00",
+  "elapsed_seconds": 721.847466614,
+  "observed_at_utc": "2026-11-28T20:36:52.985380+00:00",
+  "phase": {
+    "deadline_monotonic_ns": 2339425434738079,
+    "native_environment_restored": true,
+    "physical_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "started_monotonic_ns": 2334025434738079,
+    "worker_count": 12
+  },
+  "raw_payload_bytes_read": 0,
+  "read_only": true,
+  "root_files": [
+    "analysis-intent.json",
+    "analysis.lock",
+    "captures",
+    "scratch",
+    "workers"
+  ],
+  "started_without_manifest": [
+    20
+  ],
+  "worker_evidence_files": []
+}

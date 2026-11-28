@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "b456a332d9be1049dd5d43789f3c55b3582f81b0d9878aa899eccc63b1cb0e20",
+      "size_bytes": 2178
+    },
+    {
+      "path": "analysis-status.json",
+      "sha256": "ccf8ccdffd728c886d038060cc35f482875e38f23d19a262a41b9e80681a6dc7",
+      "size_bytes": 932
+    },
+    {
+      "path": "capture-and-native-completion.json",
+      "sha256": "93944b5037b2609a58d4a50c47facd76b8c30bff84134bf89ed7c7dda2d0960d",
+      "size_bytes": 696732
+    },
+    {
+      "path": "operator-status.json",
+      "sha256": "f3e8f59b23a3c1d9f39a7bf8cb9f68a127c1aa9ae9a93b3a985b9f05c0f5760e",
+      "size_bytes": 15899
+    },
+    {
+      "path": "summary.json",
+      "sha256": "cbfd15db81baa150a899486282f03527ff618e029095bec0fb482cb23426a375",
+      "size_bytes": 1514
+    }
+  ]
+}

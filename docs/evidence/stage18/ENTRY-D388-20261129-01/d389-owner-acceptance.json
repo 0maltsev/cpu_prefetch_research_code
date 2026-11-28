@@ -1,0 +1,23 @@
+{
+  "amendment_id": "AMEND-2.0.0-pre.3-STAGE18-FIXED-LOAD-OBSERVED-LOSS-v1",
+  "approval_basis": "Explicit response to the exact SHA256-bound D389 question in this conversation; no signature or full freeze is inferred",
+  "authority_role": "repository owner, explicit conversation reply",
+  "contract_approved": true,
+  "implementation_authorized": true,
+  "measurement_authority": false,
+  "owner_answer": "Approve D389\u2019s revised contract",
+  "phase18_execution_authority": false,
+  "primary_effective_count_threshold": 200000,
+  "prior_whole_matrix_loss_free_guarantee_established": false,
+  "proposal": {
+    "path": "docs/decisions/0389-stage18-descriptive-load-and-observed-zero-loss-proposal.md",
+    "sha256": "c5dbe82b2279939ca99012e23bc95c242d9473c266035517b8a4f9eec77e5cf4",
+    "size_bytes": 4632
+  },
+  "record_id": "STAGE18-D389-OWNER-ACCEPTANCE-1",
+  "recorded_at_utc": "2026-11-28T22:09:12.641168+00:00",
+  "schema_version": "cpu-prefetch-stage18-d389-owner-acceptance/1",
+  "scientific_freeze_established": false,
+  "source_commit": "86a22109b2956c529d5b903a6e658a26530c4a4b",
+  "strict_observed_zero_loss_required": true
+}

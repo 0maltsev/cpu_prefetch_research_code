@@ -1,0 +1,31 @@
+{
+  "amendment_id": "AMEND-2.0.0-pre.3-STAGE18-RESEARCH-MARGIN-v1",
+  "application_latency_budget": null,
+  "approval_basis": "Direct response to the exact SHA256-bound D388 question in this conversation; no signature or independent review is inferred",
+  "authority_role": "repository owner, explicit conversation reply",
+  "delta_star_symbolic": "ln(21/20)",
+  "measurement_authority": false,
+  "owner_answer": "Approve D388: factor-1.05 research margin",
+  "phase18_execution_authority": false,
+  "profile_id": "STAGE18-RESEARCH-MARGIN-D388-v1",
+  "proposal": {
+    "path": "docs/decisions/0388-stage18-application-independent-research-margin-proposal.md",
+    "sha256": "42ca534ecdc84dd1ec34b9243ba32b7787c5f8230c62145bfa5a25bdfe3dde5d",
+    "size_bytes": 5330
+  },
+  "ratio_lower": {
+    "denominator": 21,
+    "numerator": 20
+  },
+  "ratio_upper": {
+    "denominator": 20,
+    "numerator": 21
+  },
+  "record_id": "STAGE18-D388-OWNER-ACCEPTANCE-1",
+  "recorded_at_utc": "2026-11-28T22:00:36.708210+00:00",
+  "schema_version": "cpu-prefetch-stage18-d388-owner-acceptance/1",
+  "scientific_freeze_established": false,
+  "selection_approved": true,
+  "source_commit": "86a22109b2956c529d5b903a6e658a26530c4a4b",
+  "treatment_blind_review_verified": false
+}

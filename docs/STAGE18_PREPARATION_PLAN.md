@@ -6,13 +6,26 @@ separate authority. This plan introduces no new experiment or rerun. The
 [D387 audit](evidence/stage18/PILOT-PREPARATION-D387-20261129-01/REPORT.md)
 uses the existing signed D386 results; original data remains on the stand.
 
+**D388 entry update:** the owner approved `delta_star=ln(21/20)` as an
+application-independent research criterion. The
+[accepted amendment](protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-RESEARCH-MARGIN-v1.md)
+records this selection; final treatment-blind review remains pending. The
+[entry report](evidence/stage18/ENTRY-D388-20261129-01/REPORT.md) also verifies
+a design-level obstacle in the old whole-matrix zero-loss probability bound
+and documents conditional runtime/storage scenarios. The owner separately
+approved D389's [fixed-load/observed-loss amendment](protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-FIXED-LOAD-OBSERVED-LOSS-v1.md).
+Both selected scientific changes are recorded; final freeze and measured
+resource feasibility remain pending. No experiment has begun. The owner selected the shortest feasible multi-day
+campaign using existing storage, with a measured total estimate before launch.
+
 | Step | Work and completion evidence | Current status |
 | --- | --- | --- |
 | 1 | Preserve the180 captures,1440 verified originals, final restoration and signed exit. | DONE: [Stage17 completion](evidence/stage17/PILOT-D386-COMPLETE-20261129-01/REPORT.md). |
-| 2 | Check the current paper and repository decisions for an application budget/approved practical margin; audit all180 numerical summaries against the signed source graph. | DONE: budget none found, margin unresolved;180 defined effective counts all FAIL, one measurement zero-loss failure retained. |
-| 3 | Resolve the scientific practical margin without treatment effects. Under the present protocol this needs an application budget and treatment-blind engineering review. If no application exists, propose and approve a versioned amendment defining the research objective and its precision criterion first. | BLOCKED: no application requirement or approved replacement objective. The paper's5% sensitivity value is not a default. |
+| 2 | Check the current paper and repository decisions for an application budget/approved practical margin; audit all180 numerical summaries against the signed source graph. | DONE: at D387, budget none found and margin unresolved;180 defined effective counts all FAIL and one measurement zero-loss failure retained. D388 later selected the research margin. |
+| 3 | Resolve the scientific practical margin with explicit application-independent scope, then complete the treatment-blind final review. | SELECTION APPROVED: D388 sets `ln(21/20)` under its explicit amendment; review/access-history proof and final freeze remain pending. |
+| 3a | Resolve the service/load and prospective matrix-feasibility contract without relabelling completed descriptive calibration. | CONTRACT APPROVED: D389 keeps fixed descriptive rates and strict observed zero-loss gates under its explicit amendment. Original D035/D036 remain unsatisfied for unamended studies. Final risk/exposure and profile-admission records still required. |
 | 4 | Establish a prospective measurement horizon, quantile stability, half/double event-block sensitivity, warmup and recovery; obtain legitimate repeated-block covariance for prospective sizing. Any additional pilot must have an approved finite design and measured budget before launch. | PENDING: candidate2500-event block length only; S180 has one observation per setting, no repeated-block covariance. No additional collection authorized by this plan. |
-| 5 | Freeze the full matrix and compute separate H1/H2 and H3 precision/counts using the chosen margin and blinded covariance. Freeze bootstrap settings, disjoint roles/seeds, replacement policy and a full stand/storage/time budget. | BLOCKED by steps3–4.20blocks/3600captures per platform is a protocol minimum, not a selected run count or runtime estimate. |
+| 5 | Freeze the full matrix and compute separate H1/H2 and H3 precision/counts using the chosen margin and blinded covariance. Freeze bootstrap settings, disjoint roles/seeds, replacement policy and a full stand/storage/time budget. | BLOCKED by final review, step3a final records and step4.20blocks/3600captures per platform is a protocol minimum. A hypothetical uniform200s window already needs205h in windows alone and has a30.198TB archive analogy; no selected count, fitting budget or total ETA exists. |
 | 6 | Name the authorities, establish independent trust and technically enforce training/validation sealing. Bind the scoped descriptive exit explicitly without treating it as the incompatible legacy completion schema. | PENDING; no issued Stage18 readiness/authorization record. |
 | 7 | Qualify/admit the exact frozen release and plan, give the measured total runtime, obtain separate execution authority, then collect the common block pool and follow the frozen access chronology. | PROHIBITED until all preceding requirements pass. No run is active. |
 

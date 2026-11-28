@@ -1,0 +1,82 @@
+{
+  "amendments": [
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-RESEARCH-MARGIN-v1.md",
+      "sha256": "4835b97d513129e3e716391682a0525f6c7f9815520a984182d681924ee12a0b",
+      "size_bytes": 3278
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-FIXED-LOAD-OBSERVED-LOSS-v1.md",
+      "sha256": "38ebe41a1272dd86c175476ad92b431af31e9a04da89b4b9b5774c58ad579f30",
+      "size_bytes": 3541
+    }
+  ],
+  "application_latency_budget": null,
+  "application_suitability_claimed": false,
+  "base_protocol_version": "2.0.0-pre.3",
+  "budget_planning_preference": {
+    "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/budget-planning-preference.json",
+    "sha256": "1ad7070219fc22843c281eac7a1c9a60c3697aa02d7d118c7a36f42ab4ba7adc",
+    "size_bytes": 545
+  },
+  "captures_per_complete_block": 180,
+  "delta_star_symbolic": "ln(21/20)",
+  "exact_operational_budget_frozen": false,
+  "execution_authority": false,
+  "final_repetitions": null,
+  "independent_review_verified": false,
+  "load_reference": {
+    "global_scale": {
+      "denominator": 1,
+      "numerator": 1
+    },
+    "method_id": "STAGE18-DESCRIPTIVE-FIXED-Q16B-RATES-v1",
+    "observed_minimum_events_per_second": {
+      "denominator": 1,
+      "numerator": 1670571
+    },
+    "offered_rates": {
+      "L025": {
+        "denominator": 4,
+        "numerator": 1670571
+      },
+      "L050": {
+        "denominator": 2,
+        "numerator": 1670571
+      },
+      "L075": {
+        "denominator": 4,
+        "numerator": 5011713
+      }
+    },
+    "qualified_mu_ref": false,
+    "sustainable_capacity_guaranteed": false
+  },
+  "loss_contract": {
+    "final_observed_risk_record_required": true,
+    "full_is_valid_retained_data": true,
+    "full_or_low_effective_count_authorizes_repetition": false,
+    "prior_whole_matrix_loss_free_guarantee_established": false,
+    "strict_observed_zero_loss_required": true
+  },
+  "measurement_horizon_ns": null,
+  "owner_acceptances": [
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/owner-acceptance.json",
+      "sha256": "79f0c912547c2ca75f051e0ced14a5b57659a005c9bd714a3354b8c14ae0f37a",
+      "size_bytes": 1259
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/d389-owner-acceptance.json",
+      "sha256": "7d8c002de678084eada1839c81b1f52816a92c6b777027261dc52d417f0d4fb2",
+      "size_bytes": 1145
+    }
+  ],
+  "phase18_authority": false,
+  "precision_half_width_symbolic": "ln(21/20)/2",
+  "primary_effective_count_threshold": 200000,
+  "profile_id": "STAGE18-RESEARCH-D388-D389-v1",
+  "schema_version": "cpu-prefetch-stage18-selected-science/1",
+  "scientific_freeze_established": false,
+  "state": "OWNER_APPROVED_SELECTIONS_FINAL_FREEZE_PENDING"
+}

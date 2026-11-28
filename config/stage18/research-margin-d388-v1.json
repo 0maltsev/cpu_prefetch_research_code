@@ -1,0 +1,31 @@
+{
+  "amendment": {
+    "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-RESEARCH-MARGIN-v1.md",
+    "sha256": "4835b97d513129e3e716391682a0525f6c7f9815520a984182d681924ee12a0b"
+  },
+  "amendment_id": "AMEND-2.0.0-pre.3-STAGE18-RESEARCH-MARGIN-v1",
+  "application_latency_budget": null,
+  "application_suitability_claimed": false,
+  "base_protocol_version": "2.0.0-pre.3",
+  "delta_star_symbolic": "ln(21/20)",
+  "execution_authority": false,
+  "owner_acceptance": {
+    "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/owner-acceptance.json",
+    "sha256": "79f0c912547c2ca75f051e0ced14a5b57659a005c9bd714a3354b8c14ae0f37a"
+  },
+  "phase18_authority": false,
+  "precision_half_width_symbolic": "ln(21/20)/2",
+  "profile_id": "STAGE18-RESEARCH-MARGIN-D388-v1",
+  "ratio_lower": {
+    "denominator": 21,
+    "numerator": 20
+  },
+  "ratio_upper": {
+    "denominator": 20,
+    "numerator": 21
+  },
+  "schema_version": "cpu-prefetch-stage18-research-margin-selection/1",
+  "scientific_freeze_established": false,
+  "state": "OWNER_APPROVED_FREEZE_PENDING",
+  "treatment_blind_review_verified": false
+}

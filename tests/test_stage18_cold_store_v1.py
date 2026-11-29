@@ -23,6 +23,7 @@ import stage18_archive_predictor_native_v1 as native
 import stage18_cold_archive_v1 as a
 import stage18_cold_store_v1 as c
 import stage18_join_reconstruction_v1 as j
+import stage18_source_recipe_v1 as sources
 
 
 def sha(data):return hashlib.sha256(data).hexdigest()
@@ -62,6 +63,149 @@ class ColdTests(unittest.TestCase):
         ref=store.publish_recipe(artifact_id='joined',run_id='r',phase='measurement',size_bytes=len(expected),sha256=sha(expected),
             producer=pr,consumer=cr,prior_validation=dict(record_id='original-validation',size_bytes=100,sha256=sha(b'prior')))
         return ref,pr,cr,expected
+
+    def source_identity(self,data,aid='schedule',**changes):
+        value=dict(artifact_id=aid,canonical_format='SCHEDULE-DEADLINES-U64LE-v1',
+            size_bytes=len(data),sha256=sha(data),run_id='source-run',phase='measurement',
+            context_id='NEAR_L2_L050',parent_plan_sha256=sha(b'parent-plan'))
+        value.update(changes);return value
+
+    def source_recipe(self,store,data,payload,aid='schedule',**changes):
+        return store.publish_source_recipe(identity=self.source_identity(data,aid,**changes),payload=payload,
+            prior_validation=dict(record_id='independent-original-validation',size_bytes=100,sha256=sha(b'validation')))
+
+    def test_shared_source_payload_preserves_distinct_original_identities_after_reopen(self):
+        data=struct.pack('<4Q',0,7,19,33)
+        with self.store() as store:
+            payload=self.publish(store,data,'shared-payload',canonical_format='SCHEDULE-DEADLINES-U64LE-v1')
+            first=self.source_recipe(store,data,payload,'original-1')
+            second=self.source_recipe(store,data,payload,'original-2',run_id='paired-source-run')
+        with self.store() as store:
+            for ref in (first,second):
+                for backend in ('native','reference'):self.assertEqual(b''.join(store.read_recipe(ref,backend=backend)),data)
+            self.assertEqual(first['identity']['artifact_id'],'original-1')
+            self.assertEqual(second['identity']['artifact_id'],'original-2')
+            self.assertEqual(second['identity']['run_id'],'paired-source-run')
+            self.assertEqual(len(list((self.root/'objects').iterdir())),1)
+            self.assertEqual(len(list((self.root/'recipes').iterdir())),2)
+            self.assertFalse(store.scope['release_authority'])
+
+    def test_shared_node_order_can_retain_distinct_contexts_without_identity_loss(self):
+        data=struct.pack('<3Q',2,0,1)
+        with self.store() as store:
+            payload=self.publish(store,data,'node-payload',canonical_format='NODEORDER-U64LE-v1')
+            refs=[self.source_recipe(store,data,payload,'nodes-'+ctx,canonical_format='NODEORDER-U64LE-v1',
+                run_id=None,phase=None,context_id=ctx) for ctx in ('NEAR_L2_L025','NEAR_L2_L075')]
+        with self.store() as store:
+            for ref in refs:self.assertEqual(b''.join(store.read_recipe(ref,backend='reference')),data)
+            self.assertNotEqual(refs[0]['identity']['context_id'],refs[1]['identity']['context_id'])
+            self.assertEqual(len(list((self.root/'objects').iterdir())),1)
+
+    def test_source_recipe_rejects_mismatched_or_incomplete_bindings_before_intent(self):
+        data=bytes(16)
+        with self.store() as store:
+            payload=self.publish(store,data,'payload',canonical_format='SCHEDULE-DEADLINES-U64LE-v1')
+            changes=[dict(size_bytes=8),dict(sha256='0'*64),dict(canonical_format='NODEORDER-U64LE-v1',run_id=None,phase=None),
+                dict(canonical_format='UNKNOWN'),dict(context_id='NEAR_L2_UNKNOWN'),dict(parent_plan_sha256='bad'),
+                dict(run_id=None),dict(phase=None),dict(size_bytes=True),dict(unknown=True)]
+            for fields in changes:
+                with self.subTest(fields=fields),self.assertRaises(a.Error):
+                    self.source_recipe(store,data,payload,**fields)
+            self.assertEqual(len(list((self.root/'intents').iterdir())),1)
+            self.assertEqual(b''.join(store.read_archive(payload,backend='reference')),data)
+
+    def test_source_dependencies_cannot_be_chained_or_cross_scope(self):
+        data=bytes(8)
+        with self.store() as store:
+            payload=self.publish(store,data,'payload',canonical_format='SCHEDULE-DEADLINES-U64LE-v1')
+            alias=self.source_recipe(store,data,payload)
+            with self.assertRaisesRegex(a.Error,'direct archive'):self.source_recipe(store,data,alias,'chain')
+            foreign=dict(payload,scope_sha256='f'*64)
+            with self.assertRaises(a.Error):self.source_recipe(store,data,foreign,'foreign')
+            self.assertEqual(len(list((self.root/'recipes').iterdir())),1)
+
+    def test_missing_source_payload_prevents_alias_read_and_fresh_owner_replay(self):
+        data=bytes(8)
+        with self.store() as store:
+            payload=self.publish(store,data,'payload',canonical_format='SCHEDULE-DEADLINES-U64LE-v1')
+            alias=self.source_recipe(store,data,payload)
+            (self.root/'objects'/payload['file_name']).unlink()
+            with self.assertRaises((a.Error,OSError)):list(store.read_recipe(alias,backend='native'))
+        with self.assertRaises((a.Error,OSError)):
+            with self.store():pass
+
+    def test_source_publication_failure_retains_payload_and_incomplete_intent(self):
+        data=bytes(8)
+        with self.store() as store:
+            payload=self.publish(store,data,'payload',canonical_format='SCHEDULE-DEADLINES-U64LE-v1')
+            original=store.read_archive
+            def broken(*args,**kw):
+                if kw['backend']=='reference':raise a.Error('source readback interrupted')
+                yield from original(*args,**kw)
+            with patch.object(store,'read_archive',side_effect=broken),self.assertRaisesRegex(a.Error,'interrupted'):
+                self.source_recipe(store,data,payload)
+        self.assertEqual(len(list((self.root/'objects').iterdir())),1)
+        self.assertEqual(len(list((self.root/'commits').iterdir())),1)
+        self.assertEqual(len(list((self.root/'intents').iterdir())),2)
+        with self.assertRaises(a.Error):
+            with self.store():pass
+
+    def test_source_recipe_durability_failure_cannot_publish_a_commit(self):
+        data=bytes(8);real=c._sync
+        with self.store() as store:
+            payload=self.publish(store,data,'payload',canonical_format='SCHEDULE-DEADLINES-U64LE-v1')
+            def fail(fd):
+                if fd==store.fds['recipes']:raise OSError('source recipe durability failed')
+                return real(fd)
+            with patch.object(c,'_sync',side_effect=fail),self.assertRaisesRegex(OSError,'durability'):
+                self.source_recipe(store,data,payload)
+        self.assertTrue(list((self.root/'pending').iterdir()))
+        self.assertEqual(len(list((self.root/'commits').iterdir())),1)
+        with self.assertRaises(a.Error):
+            with self.store():pass
+
+    def test_source_stream_is_provisional_until_full_eof_hash_checks(self):
+        data=bytes(8);value=dict(identity=self.source_identity(data))
+        blocks=sources.reconstruct(value,[data,b'x'],deadline_ns=self.limits.deadline_ns)
+        self.assertEqual(next(blocks),data)
+        with self.assertRaises(a.Error):list(blocks)
+        with self.assertRaises(a.Error):list(sources.reconstruct(value,[b'y'*8],deadline_ns=self.limits.deadline_ns))
+
+    def test_source_recipe_profile_or_bytes_cannot_be_changed_after_publication(self):
+        data=bytes(8)
+        with self.store() as store:
+            payload=self.publish(store,data,'payload',canonical_format='SCHEDULE-DEADLINES-U64LE-v1')
+            alias=self.source_recipe(store,data,payload)
+            path=self.root/'recipes'/alias['file_name'];value=a.parse(path.read_bytes())
+            value['identity']['context_id']='FAR_L2_L050'
+            path.chmod(0o600);path.write_bytes(a.canonical(value))
+            with self.assertRaises(a.Error):list(store.read_recipe(alias,backend='reference'))
+        with self.assertRaises(a.Error):
+            with self.store():pass
+
+    def test_source_partial_evidence_cannot_be_aliased_as_a_whole_word_source(self):
+        data=b'partial'
+        with self.store() as store:
+            payload=self.publish(store,data,'partial',canonical_format='SCHEDULE-DEADLINES-U64LE-v1')
+            with self.assertRaisesRegex(a.Error,'whole uint64'):self.source_recipe(store,data,payload)
+            self.assertEqual(b''.join(store.read_archive(payload,backend='reference')),data)
+
+    def test_source_recipe_metadata_quota_is_reserved_before_reconstruction(self):
+        data=bytes(8)
+        with self.store() as store:
+            payload=self.publish(store,data,'payload',canonical_format='SCHEDULE-DEADLINES-U64LE-v1')
+        with self.store(max_object_bytes=16384) as store,patch.object(store,'_reconstruct') as reconstruct:
+            with self.assertRaises(a.Error):self.source_recipe(store,data,payload)
+            reconstruct.assert_not_called()
+        with self.store() as store:self.assertEqual(b''.join(store.read_archive(payload,backend='native')),data)
+
+    def test_scope_version_one_is_not_silently_adopted_by_new_recipe_reader(self):
+        path=self.root/'scope.json';value=a.parse(path.read_bytes())
+        value['schema_version']='cpu-prefetch-stage18-software-custody/1'
+        raw=a.canonical(value);path.write_bytes(raw)
+        legacy=c.Store(self.root,scope_sha256=sha(raw),codec=self.codec,limits=self.limits)
+        with self.assertRaisesRegex(a.Error,'scope/profile'):
+            with legacy:pass
 
     def test_primary_bytes_and_empty_objects_survive_both_backends_and_reopen(self):
         rng=random.Random(392)

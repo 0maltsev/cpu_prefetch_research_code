@@ -1,0 +1,110 @@
+{
+  "files": [
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/REPORT.md",
+      "sha256": "dd7e6fd3232f5ff5925595726d7cdae0be8ef0f1c6e5fe8b54fe29b6c09f5657",
+      "size_bytes": 6905
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/ctest.log",
+      "sha256": "3ea6c1f023ac95265229a4fbc9ebc69a4218fd68b9fa31f820d3abc606fa8c14",
+      "size_bytes": 1207
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/document-baseline-check.log",
+      "sha256": "94add4adde21c432330bb8a5203504f336cdbbadae178d6ae9b91034c2fcf271",
+      "size_bytes": 122
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/missing-feature.log",
+      "sha256": "d18f300eb9fa10b0542fef8548d1e149630c4041f7e4db8478243062e5d93b73",
+      "size_bytes": 1067
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/post-proof-stand-state.json",
+      "sha256": "639660218ae6846b57aa35c3d4f9025bf556fdf7044233f642315ccd188420ac",
+      "size_bytes": 956
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/probe-body.py",
+      "sha256": "7e6c02b99534c90a8e52bfacb6a54a9fd7be828525904f0ef1008580c4bd26cc",
+      "size_bytes": 12050
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/probe-launcher.py",
+      "sha256": "96eb9b617e6c6669fba2a3e8a5b0c5613657079775d7a689e33a13fd24ba570b",
+      "size_bytes": 197844
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/python-development-checks.log",
+      "sha256": "a20a777b08b3c2db06732a68a94f1f438e114c2d1872bea6abd6d386e1408973",
+      "size_bytes": 133
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/repository-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/source-bindings.json",
+      "sha256": "6772934e627edeba9afa557f01102ffb2906fc5b2d62ed8ecd729492a7f53e3d",
+      "size_bytes": 1372
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/source-selection.json",
+      "sha256": "01858e1b3132acb6f4f4aa9afe1cbf2157eb326e6c2bc26cadf8c7f33fb06a3f",
+      "size_bytes": 25920
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/stand-progress.log",
+      "sha256": "8158701fa80d6ebe4174258bc89a34a688509a0d4b6a015e53d4d81a84f65c5a",
+      "size_bytes": 250
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/stand-proof.json",
+      "sha256": "ffe197c73fdd8c1ef1e0e96cb7d3831533ed4a32c303e1c05c7d7e67bbbbdc0f",
+      "size_bytes": 104181
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-D395-20261129-01/summary.json",
+      "sha256": "921173e6abc522b1d54c6f7f5a7ae26dd5e06e4a761e3b8992cde890d69569ee",
+      "size_bytes": 986
+    },
+    {
+      "path": "tools/stage18_source_recipe_v1.py",
+      "sha256": "21f67f0c4d9e9498ea8fb467d9b1f59dec89b72850e7ff516efb4de5c08d92cf",
+      "size_bytes": 3903
+    },
+    {
+      "path": "tools/stage18_cold_store_v1.py",
+      "sha256": "fbd6f67b0c384826e66be7cf077fa711b133f07e11f0e3b3484b8c713fc8ff22",
+      "size_bytes": 24369
+    },
+    {
+      "path": "tests/test_stage18_cold_store_v1.py",
+      "sha256": "1d7b2e119c791e79e15cae3ea6d1670a9f9919037f9bcde65d3093ae98c8c0c8",
+      "size_bytes": 24833
+    },
+    {
+      "path": "docs/decisions/0395-stage18-shared-source-software-custody.md",
+      "sha256": "8587c8ed98591a760f1d645efb0d3e351635297a131e7bbf973b711966e93fbd",
+      "size_bytes": 4071
+    },
+    {
+      "path": "docs/STAGE18_COLD_STORAGE_FORMAT.md",
+      "sha256": "81395331ebfffbf8dac26781a590f6cfd9f6c8a3bf6895e94f550a3cd95262f0",
+      "size_bytes": 6809
+    }
+  ],
+  "new_research_measurements": 0,
+  "phase18_authority": false,
+  "release_authority": false,
+  "schema_version": "cpu-prefetch-stage18-source-software-evidence/1",
+  "scientific_design_changed": false,
+  "source_revision": "c9c23e8"
+}

@@ -72,3 +72,35 @@ There is no deletion, garbage collection, original-copy release or production
 adoption API. Loss of the stand filesystem can still lose every stand-only
 copy. The software qualification adds no independent backup, scientific access
 trust, final Stage18 plan, execution authority or total resource budget.
+
+D395 adds source recipes under software-store scope version2
+(`cpu-prefetch-stage18-software-custody/2`). It explicitly rejects version1
+roots; the original D392 root/readers/evidence remain available under their
+original versions. CP18AR01 payload framing and zstd/native profiles are
+unchanged. There is no migration or automatic adoption.
+
+A `cpu-prefetch-stage18-source-recipe/1` record points directly to one committed
+opaque archive of `SCHEDULE-DEADLINES-U64LE-v1` or `NODEORDER-U64LE-v1` bytes.
+It retains the distinct original artifact ID, exact canonical size/hash/format,
+run/phase, registered context and parent-plan digest, plus prior-validation
+binding. Prepared schedules retain their actual run/phase; node order retains
+null run/phase. Whole uint64 byte lengths are required for this representation.
+Partial evidence remains retainable in ordinary opaque archives and cannot be
+promoted into a valid source by aliasing.
+
+Every dependency must be a direct committed archive in the same store, with
+matching canonical format/size/hash. Recipe chains, primary-worker dependencies
+and cross-store references are rejected. The caller explicitly provides each
+reference; the store does not discover matching content or silently deduplicate.
+Both reader backends exhaust and hash the payload before recipe publication;
+every later read is provisional until complete archive/target EOF validation.
+Opaque payloads share one pinned zstd implementation between the two reader
+backends; no independent-zstd claim is made. Original-byte reconstruction
+qualification provides the separate authenticated source reference.
+
+Source sharing preserves logical identities and introduces no new independent
+scientific observations. Correct schedule generation, seed/role/block membership,
+source pairing and all scientific gates remain independent-validator obligations.
+There is no new permission to release sources, remove historical duplicates,
+reuse a source with an incompatible plan, or admit production sharing.
+See [D395's actual two-content stand proof](evidence/stage18/SOURCE-D395-20261129-01/REPORT.md).

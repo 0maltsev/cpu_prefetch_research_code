@@ -16,9 +16,10 @@ import stat
 
 import stage18_cold_archive_v1 as archive
 import stage18_join_reconstruction_v1 as joined
+import stage18_source_recipe_v1 as source
 
 DIRECTORIES=('objects','recipes','receipts','intents','commits','pending')
-SCOPE='cpu-prefetch-stage18-software-custody/1'
+SCOPE='cpu-prefetch-stage18-software-custody/2'
 Error=archive.Error
 
 
@@ -132,7 +133,7 @@ class Store:
             for name in referenced['recipes']:
                 ref=archive.parse(self.known[name[:-5]])
                 value=archive.parse(self._metadata('recipes',name,dict(file_name=name,**ref['physical'])))
-                for ref in (value['producer'],value['consumer']):self._admitted_ref(ref)
+                for ref in self._recipe_dependencies(value):self._admitted_ref(ref)
             self.inventory=None;self.active=set()
             self._usage();return self
         except BaseException:
@@ -312,7 +313,19 @@ class Store:
             yield from self.codec.read(f,ref['physical'],ref['identity'],backend=backend,
                 max_bytes=self.limits.max_object_bytes,deadline=self.limits.deadline_ns)
 
+    def _recipe_dependencies(self,value):
+        if value.get('schema_version') == source.SCHEMA:
+            return (source.dependency(value,self.codec.profile()),)
+        need(value.get('schema_version') == 'cpu-prefetch-stage18-joined-recipe/1',
+             'unknown recipe schema')
+        return (value['producer'],value['consumer'])
+
     def _reconstruct(self,value,backend):
+        if value.get('schema_version') == source.SCHEMA:
+            payload=source.dependency(value,self.codec.profile())
+            yield from source.reconstruct(value,self.read_archive(payload,backend=backend),
+                deadline_ns=self.limits.deadline_ns)
+            return
         need(set(value)=={'schema_version','profile','reconstruction_profile','identity','producer','consumer','prior_validation','release_authority','phase18_authority'}
              and value['schema_version']=='cpu-prefetch-stage18-joined-recipe/1'
              and value['reconstruction_profile']==joined.PROFILE
@@ -340,6 +353,16 @@ class Store:
         value=archive.parse(archive.canonical(dict(schema_version='cpu-prefetch-stage18-joined-recipe/1',profile=self.codec.profile(),
             reconstruction_profile=joined.PROFILE,identity=dict(artifact_id=artifact_id,run_id=run_id,phase=phase,size_bytes=size_bytes,sha256=sha256),
             producer=producer,consumer=consumer,prior_validation=prior_validation,release_authority=False,phase18_authority=False)))
+        return self._publish_recipe_value(value)
+
+    def publish_source_recipe(self,*,identity,payload,prior_validation):
+        value=archive.parse(archive.canonical(dict(schema_version=source.SCHEMA,profile=self.codec.profile(),
+            reconstruction_profile=source.PROFILE,identity=identity,payload=payload,prior_validation=prior_validation,
+            release_authority=False,phase18_authority=False)))
+        self._admitted_ref(source.dependency(value,self.codec.profile()))
+        return self._publish_recipe_value(value)
+
+    def _publish_recipe_value(self,value):
         try:
             transaction,intent=self._begin('recipes',value['identity'],archive.MAX_HEADER)
             for backend in ('native','reference'):

@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/REPORT.md",
+      "sha256": "395bbfdd8786bc5b876eca4eea66fd95e5c7b7b3d932c5d484e3cf2957dc51bc",
+      "size_bytes": 5302
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/build.log",
+      "sha256": "0780023b64cd1ebdf255c25f37a4a92f95e015366097117b897f7a29f3f9ca64",
+      "size_bytes": 225
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/ctest.log",
+      "sha256": "65c8e3f5d6e179bee914b2a6c06a43b183085349a1fa26cf63aa1d275901a426",
+      "size_bytes": 1207
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/document-baseline-check.log",
+      "sha256": "0942552cf974dbcdd596e39336060940de93883289e505fdce9d32c32c046a6f",
+      "size_bytes": 142
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/pc-transfer-and-cleanup.json",
+      "sha256": "5a13b51416c6913cd15800cf8a1a9a98fc9bffe9e317e543d10cbe6726ceabd9",
+      "size_bytes": 660
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/post-proof-readback.py",
+      "sha256": "b0191d8e4a0edf219a393a2d7d6349cb9c34b2fe2069e18a832e1b8511358a2f",
+      "size_bytes": 1149
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/post-proof-stand-state.json",
+      "sha256": "a1e0e99c39f2dd171f229918f53266dc04e60a609395a247bf5c8c0837cd9f73",
+      "size_bytes": 956
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/probe-body.py",
+      "sha256": "15b053db244a0933daba9518bb702b34f9ff5c12cdffff2b70b434b99357b948",
+      "size_bytes": 10967
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/probe-launcher.py",
+      "sha256": "1393485c5d4dfd37120781395376dcbe86fc6620af1894fb95250507b88285fa",
+      "size_bytes": 186924
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/python-development-checks.log",
+      "sha256": "895b6fb7f2df36ff3d445603338b67ece244ff0e6af6a8e337ddb5898e777f01",
+      "size_bytes": 121
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/repository-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/source-bindings.json",
+      "sha256": "3b9e36e6a60a794caf78e2c5a08a3836014b392e55c987fef7c8a4e6e0ac0285",
+      "size_bytes": 1169
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/stand-progress.log",
+      "sha256": "ad3b05d5806e17ea66269f0515e0188ed5450635b01dfc56282c2d48514c5c76",
+      "size_bytes": 708
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/stand-proof.json",
+      "sha256": "30125d0888db8c1f528e851cdd1be32504642a7d9107162c65c9f34d2cc73377",
+      "size_bytes": 14493
+    },
+    {
+      "path": "docs/evidence/stage18/STORAGE-D392-20261129-01/summary.json",
+      "sha256": "ad46822aaf579a0df13fd06154d7959f9fc247097995fd85c59c1e9bbff41204",
+      "size_bytes": 948
+    },
+    {
+      "path": "tools/stage18_cold_archive_v1.py",
+      "sha256": "bc44ed36d010cfdf3f2222daa7035b04a8c22b994c37fff86460653ab194102a",
+      "size_bytes": 14889
+    },
+    {
+      "path": "tools/stage18_cold_store_v1.py",
+      "sha256": "58537c14f77776cfd99d9941ad8292f0c9e01d6f4d3bfe544e5f4b21fc6b5875",
+      "size_bytes": 23120
+    },
+    {
+      "path": "tests/test_stage18_cold_store_v1.py",
+      "sha256": "0d417fa5e182f1c71e1d17f6657f90cf0d80e3eb3f2df194e372c85bdc4bc264",
+      "size_bytes": 15795
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "76d5df138edad7c89eada683e637464e524a945d6b063602f4dcc4b506d67a76",
+      "size_bytes": 214341
+    },
+    {
+      "path": "docs/STAGE18_COLD_STORAGE_FORMAT.md",
+      "sha256": "3326df4f4d334cf15ec078d8c242a3ef7caaa02fb6da215dfb0e8bb781da1518",
+      "size_bytes": 4695
+    },
+    {
+      "path": "docs/decisions/0392-stage18-durable-software-custody.md",
+      "sha256": "0875d8f368b076bbe3125923db541301e4140e04c13551a423c797fda31dd42a",
+      "size_bytes": 3813
+    }
+  ],
+  "new_research_measurements": 0,
+  "phase18_authority": false,
+  "release_authority": false,
+  "schema_version": "cpu-prefetch-stage18-software-evidence/1",
+  "source_revision": "ab531de"
+}

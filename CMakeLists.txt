@@ -1636,6 +1636,13 @@ if(BUILD_TESTING)
         --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>")
     set_tests_properties(analysis.stage18_predictor_native_python PROPERTIES
       LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
+    add_test(NAME analysis.stage18_cold_store_v1
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_cold_store_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_cold_store_v1 PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
   endif()
   target_link_libraries(cpu_prefetch_stage17_archive_inverse_tests PRIVATE
     cpu_prefetch_stage17_archive_inverse cpu_prefetch_project_options)

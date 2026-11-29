@@ -1,0 +1,18 @@
+{
+  "qualification_copies_remain_on_stand": true,
+  "raw_or_joined_payload_transferred": false,
+  "removed_verified_duplicate_logs": [
+    {
+      "path": "build/stage18-custody/repository-checks.log",
+      "retained": "docs/evidence/stage18/STORAGE-D392-20261129-01/repository-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "build/stage18-custody/build.log",
+      "retained": "docs/evidence/stage18/STORAGE-D392-20261129-01/build.log",
+      "sha256": "0780023b64cd1ebdf255c25f37a4a92f95e015366097117b897f7a29f3f9ca64",
+      "size_bytes": 225
+    }
+  ]
+}

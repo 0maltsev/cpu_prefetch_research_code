@@ -1,0 +1,60 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 15 tests from 8 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from AnalysisQuantile
+[ RUN      ] AnalysisQuantile.UsesExactInverseEcdfAndRetainsTies
+[       OK ] AnalysisQuantile.UsesExactInverseEcdfAndRetainsTies (0 ms)
+[----------] 1 test from AnalysisQuantile (0 ms total)
+
+[----------] 3 tests from AnalysisDesign
+[ RUN      ] AnalysisDesign.FrozenModelIsFullRankAndContrastRegistriesAreExact
+[       OK ] AnalysisDesign.FrozenModelIsFullRankAndContrastRegistriesAreExact (2 ms)
+[ RUN      ] AnalysisDesign.EveryCellCoefficientMatchesTheProtocolContrastDefinitions
+[       OK ] AnalysisDesign.EveryCellCoefficientMatchesTheProtocolContrastDefinitions (375 ms)
+[ RUN      ] AnalysisDesign.MissingOrDuplicatedCellCannotRenormalizeAContrast
+[       OK ] AnalysisDesign.MissingOrDuplicatedCellCannotRenormalizeAContrast (2 ms)
+[----------] 3 tests from AnalysisDesign (380 ms total)
+
+[----------] 1 test from AnalysisPrecision
+[ RUN      ] AnalysisPrecision.SelectsOnlyFromCompleteProspectiveFamilies
+[       OK ] AnalysisPrecision.SelectsOnlyFromCompleteProspectiveFamilies (2261 ms)
+[----------] 1 test from AnalysisPrecision (2261 ms total)
+
+[----------] 1 test from AnalysisMaxT
+[ RUN      ] AnalysisMaxT.SeparatesNullAndKnownShiftFamiliesByCompleteBlock
+[       OK ] AnalysisMaxT.SeparatesNullAndKnownShiftFamiliesByCompleteBlock (3 ms)
+[----------] 1 test from AnalysisMaxT (3 ms total)
+
+[----------] 1 test from AnalysisH3
+[ RUN      ] AnalysisH3.ExactTrainingTiesUseRegisteredCandidateOrder
+[       OK ] AnalysisH3.ExactTrainingTiesUseRegisteredCandidateOrder (162 ms)
+[----------] 1 test from AnalysisH3 (163 ms total)
+
+[----------] 6 tests from AnalysisPipeline
+[ RUN      ] AnalysisPipeline.CompleteSyntheticKnownShiftIsDeterministicAndByteStable
+[       OK ] AnalysisPipeline.CompleteSyntheticKnownShiftIsDeterministicAndByteStable (7738 ms)
+[ RUN      ] AnalysisPipeline.RejectsMixedVersionsAndFailedChecksums
+[       OK ] AnalysisPipeline.RejectsMixedVersionsAndFailedChecksums (628 ms)
+[ RUN      ] AnalysisPipeline.RejectsMissingCellsCellRepairAndInvalidJoinEvidence
+[       OK ] AnalysisPipeline.RejectsMissingCellsCellRepairAndInvalidJoinEvidence (3492 ms)
+[ RUN      ] AnalysisPipeline.ValidFullAndLowEffectiveTailAreRetainedButBlockInference
+[       OK ] AnalysisPipeline.ValidFullAndLowEffectiveTailAreRetainedButBlockInference (6730 ms)
+[ RUN      ] AnalysisPipeline.IncompleteActiveBlockIsRefused
+[       OK ] AnalysisPipeline.IncompleteActiveBlockIsRefused (2875 ms)
+[ RUN      ] AnalysisPipeline.CompleteReplacementIsAcceptedAndBudgetFailureIsRefused
+[       OK ] AnalysisPipeline.CompleteReplacementIsAcceptedAndBudgetFailureIsRefused (6793 ms)
+[----------] 6 tests from AnalysisPipeline (28260 ms total)
+
+[----------] 1 test from AnalysisAccess
+[ RUN      ] AnalysisAccess.SealedOrIncompleteStage14LedgerCannotMintAReadGrant
+[       OK ] AnalysisAccess.SealedOrIncompleteStage14LedgerCannotMintAReadGrant (1 ms)
+[----------] 1 test from AnalysisAccess (10 ms total)
+
+[----------] 1 test from AnalysisRun
+[ RUN      ] AnalysisRun.RawRowsAreReconciledAndDerivedIntervalsCheckedExactly
+[       OK ] AnalysisRun.RawRowsAreReconciledAndDerivedIntervalsCheckedExactly (1 ms)
+[----------] 1 test from AnalysisRun (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 15 tests from 8 test suites ran. (31081 ms total)
+[  PASSED  ] 15 tests.

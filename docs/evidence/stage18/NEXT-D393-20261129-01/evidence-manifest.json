@@ -1,0 +1,105 @@
+{
+  "baseline_revision": "2424687",
+  "files": [
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/REPORT.md",
+      "sha256": "943b10a283cce99b2e4467f1090d51f12edaca6da5da0ce4963276410f407b79",
+      "size_bytes": 6169
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/analysis-asan.log",
+      "sha256": "5836b1865a3c7b86fb3566df368f9dd4df531b1f074929b361f017d731129322",
+      "size_bytes": 3540
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/analysis-normal.log",
+      "sha256": "28446def94682b1eea9c220a1ff2003d438c16d973ec0a73a0ba694a828eec5f",
+      "size_bytes": 3521
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/asan-build.log",
+      "sha256": "730f53a00a4a2b9744f7ab24d9c71cc659540113c76d3453a730188aacdceb34",
+      "size_bytes": 890
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/contrast-normal.log",
+      "sha256": "a339e7691b9bf6993cf69764846691e14e87a74cbc1c138e7c9a82033bdb66d2",
+      "size_bytes": 960
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/document-baseline-check.log",
+      "sha256": "d14a0da612fc9727931b9319c13d9a1f07cd66d93cd07286d3953124e325ccc4",
+      "size_bytes": 127
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/format-initial.log",
+      "sha256": "1617ab326e1b91c1354c2f8e2dd6e9a4ba37dca9aeae868b85b65a793647e5a0",
+      "size_bytes": 5623
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/native-build.log",
+      "sha256": "2569e520be097e57bf3a02384f658f361e4c50920f751e3cbb218a8774a59c68",
+      "size_bytes": 682
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/pending-decision.json",
+      "sha256": "ae913d47358f23c5e9d9839a7a171658e4e36d911140c10864bf70e99f4081ec",
+      "size_bytes": 1000
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/registered-checks.log",
+      "sha256": "3e057ff637d1021c9dbb3b682d2c87238eb22ae9bae09fabd1f2b40eeff770ab",
+      "size_bytes": 620
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/resource-worksheet.json",
+      "sha256": "ee98aede1531694d4a952b906db74b43431b4de8b93c893f3f6131770dc35af8",
+      "size_bytes": 12672
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/stand-state.json",
+      "sha256": "3a448cfba12b2efdd0631f800d5581b543b14f6abcd18545f7ede467399d7303",
+      "size_bytes": 956
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/static-analysis.log",
+      "sha256": "7542aa45639efc2be9b6cd5a40b47b1378119e6e17d33bcfc9e09fd287e95402",
+      "size_bytes": 238
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/summary.json",
+      "sha256": "d360fcffc66f451e17907aab3bdfde6e3c2f254196ec26e4a710be47e898bfcf",
+      "size_bytes": 903
+    },
+    {
+      "path": "docs/evidence/stage18/NEXT-D393-20261129-01/verify_constraints.py",
+      "sha256": "d09af0f68c8fb1075f42a3532dd1b7af6bd4b2910b71446c8b45cbddb7da5b0a",
+      "size_bytes": 4852
+    },
+    {
+      "path": "tests/analysis_model_test.cpp",
+      "sha256": "5a874a888a7402d22792960f4f401aa58bfc8269b34cc6ffde7ac3b734956c63",
+      "size_bytes": 38485
+    },
+    {
+      "path": "docs/decisions/0393-stage18-analysis-reuse-and-resource-audit.md",
+      "sha256": "0f37d4542a12acfa877a99da611ab5c74676716fa96f2dac3b73a7ef6313fa2e",
+      "size_bytes": 2515
+    },
+    {
+      "path": "docs/decisions/0394-stage18-context-specific-horizons-proposal.md",
+      "sha256": "a829e4fee0ed10983adee7d1b64e68a7c1f46dd89eed015a8a5176e3e0347e24",
+      "size_bytes": 5115
+    }
+  ],
+  "new_research_measurements": 0,
+  "phase18_authority": false,
+  "proposal_status": "PENDING_OWNER_DECISION",
+  "schema_version": "cpu-prefetch-stage18-software-planning-evidence/1",
+  "source_experiments_rerun": false
+}

@@ -1,0 +1,8 @@
+[1/8] Building CXX object CMakeFiles/cpu_prefetch_orchestration.dir/src/orchestration/precision.cpp.o
+[2/8] Building CXX object CMakeFiles/cpu_prefetch_orchestration.dir/src/orchestration/block_planning.cpp.o
+[3/8] Building CXX object CMakeFiles/cpu_prefetch_orchestration.dir/src/orchestration/access.cpp.o
+[4/8] Linking CXX static library libcpu_prefetch_orchestration.a
+[5/8] Building CXX object CMakeFiles/cpu_prefetch_analysis_tests.dir/tests/analysis_model_test.cpp.o
+[6/8] Building CXX object CMakeFiles/cpu_prefetch_analysis.dir/src/analysis/analysis.cpp.o
+[7/8] Linking CXX static library libcpu_prefetch_analysis.a
+[8/8] Linking CXX executable cpu_prefetch_analysis_tests

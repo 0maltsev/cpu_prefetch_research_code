@@ -1,0 +1,18 @@
+{
+  "affinity_requested": 2,
+  "affinity_verified": [
+    2
+  ],
+  "archive_files_read": 0,
+  "cases": 12,
+  "data_files_written": 0,
+  "elapsed_ns": 3201733609,
+  "native_image_sha256": "6e993d374490dce8f571a845a083b7cb0024d6b3141c94e27c343e6b96b254b9",
+  "python_source_sha256": "03cd0c0e766609433494b665a6596fdc339e03b67589cae3d00b2b2bf330f535",
+  "research_measurements": 0,
+  "status": "PASSED",
+  "units": [
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n",
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n"
+  ]
+}

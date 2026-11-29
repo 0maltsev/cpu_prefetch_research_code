@@ -1,0 +1,6 @@
+[1/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_byteplanes_native_v1.cpp.
+15 warnings generated.
+[2/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_byteplanes_native_test.cpp.
+44 warnings generated.
+Suppressed 46 warnings (44 in non-user code, 2 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

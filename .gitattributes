@@ -10,3 +10,6 @@ docs/evidence/stage17/PILOT-D335-CLOCK-QUALIFICATION-20261123-01/repository-chec
 # Preserve the two original D337 diagnostic transcripts' trailing spaces.
 docs/evidence/stage17/PILOT-D337-Q15-SESSION-20261123-01/initial-build-failure.txt whitespace=-blank-at-eol
 docs/evidence/stage17/PILOT-D337-Q15-SESSION-20261123-01/initial-sanitizer-harness-failure.txt whitespace=-blank-at-eol
+# Preserve the exact original D403 compiler diagnostics, including Ninja's trailing space.
+docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-normal.log whitespace=-blank-at-eol
+docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-asan-ubsan.log whitespace=-blank-at-eol

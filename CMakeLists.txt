@@ -281,6 +281,17 @@ if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
   target_link_libraries(cpu_prefetch_stage18_predictor_native PRIVATE c)
 endif()
 
+# D403 byte-plane prototype; isolated from the unchanged predictor/worker.
+add_library(cpu_prefetch_stage18_byteplane_native SHARED
+  tools/stage18_byteplanes_native_v1.cpp
+  tools/stage17_archive_inverse_native_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_byteplane_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_byteplane_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_byteplane_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_byteplane_native PRIVATE c)
+endif()
+
 # D253 cold-only complete fresh inventory; never linked into the measured worker.
 add_library(cpu_prefetch_stage17_archive_inventory SHARED
   tools/stage17_archive_inventory_native_v1.cpp)
@@ -1629,7 +1640,21 @@ if(BUILD_TESTING)
     COMMAND cpu_prefetch_stage18_predictor_native_tests)
   set_tests_properties(analysis.stage18_predictor_native PROPERTIES
     LABELS "analysis;archive;synthetic" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_byteplane_native_tests
+    tests/stage18_byteplanes_native_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_byteplane_native_tests PRIVATE
+    cpu_prefetch_stage18_byteplane_native cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_byteplanes_native
+    COMMAND cpu_prefetch_stage18_byteplane_native_tests)
+  set_tests_properties(analysis.stage18_byteplanes_native PROPERTIES
+    LABELS "analysis;archive;synthetic" TIMEOUT 120)
   if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+    add_test(NAME analysis.stage18_byteplanes_python
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_byteplanes_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_byteplane_native>")
+    set_tests_properties(analysis.stage18_byteplanes_python PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
     add_test(NAME analysis.stage18_predictor_native_python
       COMMAND "${Python3_EXECUTABLE}" -B
         "${PROJECT_SOURCE_DIR}/tests/test_stage18_archive_predictor_native_v1.py"
@@ -2598,6 +2623,8 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/tools/stage18_byteplanes_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_byteplanes_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_archive_predictor_native_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_archive_predictor_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/analysis/analysis.hpp"
@@ -2927,6 +2954,8 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/tools/stage18_byteplanes_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_byteplanes_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_archive_predictor_native_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_archive_predictor_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/repository_info.cpp"

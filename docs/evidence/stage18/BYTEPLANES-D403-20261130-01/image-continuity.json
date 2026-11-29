@@ -1,0 +1,145 @@
+{
+  "allocated_sections": {
+    ".bss": {
+      "flags": 3,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 8,
+      "virtual_address": 16400
+    },
+    ".data": {
+      "flags": 3,
+      "sha256": "18b7ce3ed9a6310702e4e410577ee0e11c62bd441a533a9664a016e1e932309b",
+      "size": 8,
+      "virtual_address": 16392
+    },
+    ".dynamic": {
+      "flags": 3,
+      "sha256": "ae32bfa4bc5d46362239931ac17af4a50596cf868a250dfed484bb56fb9185a6",
+      "size": 464,
+      "virtual_address": 15864
+    },
+    ".dynstr": {
+      "flags": 2,
+      "sha256": "c8a5d4ef55f3c0dce9e6ec4389d9c8e9ca2d7ea222f3b75c3f200466bcf0f814",
+      "size": 236,
+      "virtual_address": 952
+    },
+    ".dynsym": {
+      "flags": 2,
+      "sha256": "b7637dd486106183f36113d45f503f572a9af5feb7169ffa0eb63b85b756d71c",
+      "size": 192,
+      "virtual_address": 760
+    },
+    ".eh_frame": {
+      "flags": 2,
+      "sha256": "3430a4a6e31b82029be925ae19ec2fb9235f29185b1344a472c0a79b81043697",
+      "size": 248,
+      "virtual_address": 8240
+    },
+    ".eh_frame_hdr": {
+      "flags": 2,
+      "sha256": "2eab06aff09aeaf6a8b08bfe73a80658a157f69c8282fd2f831d3024b29f214f",
+      "size": 36,
+      "virtual_address": 8200
+    },
+    ".fini": {
+      "flags": 6,
+      "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8",
+      "size": 13,
+      "virtual_address": 7528
+    },
+    ".fini_array": {
+      "flags": 3,
+      "sha256": "ce38aad636f75657af540e7b51cc9fdc0f078b88335ea6e2c0b8996860c4972d",
+      "size": 8,
+      "virtual_address": 15856
+    },
+    ".gnu.hash": {
+      "flags": 2,
+      "sha256": "ef63312d8f3498aa42f29fb5b29b065b6be4c928d05b9695e01964ca68fe8773",
+      "size": 40,
+      "virtual_address": 720
+    },
+    ".gnu.version": {
+      "flags": 2,
+      "sha256": "8e439c5c7f5d4d44300fe609c5f7acf81beca10ce153a67598ce1d4fa16bd858",
+      "size": 16,
+      "virtual_address": 1188
+    },
+    ".gnu.version_r": {
+      "flags": 2,
+      "sha256": "b766bbf7f74f59511e5e5c798b81b7fdace238b9852a63affaee5457965ec183",
+      "size": 48,
+      "virtual_address": 1208
+    },
+    ".got": {
+      "flags": 3,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "size": 32,
+      "virtual_address": 16328
+    },
+    ".got.plt": {
+      "flags": 3,
+      "sha256": "6c15724fb724fc9ec7459b53f67e8127f5f04961d8176f73cc78a602b0dc36bb",
+      "size": 32,
+      "virtual_address": 16360
+    },
+    ".init": {
+      "flags": 6,
+      "sha256": "bbd2703f82b6669b00bfda1a3f715d3a69943d3fff09395274be3d3ccd81bded",
+      "size": 27,
+      "virtual_address": 4096
+    },
+    ".init_array": {
+      "flags": 3,
+      "sha256": "28537b7a9443e32d47c17819a933b9e3004afd3d9cd140def1cdc360e0bcc858",
+      "size": 8,
+      "virtual_address": 15848
+    },
+    ".note.gnu.property": {
+      "flags": 2,
+      "sha256": "2b98a283f95329d00ea9963e92ac5235797880be825947fdd8c285c0994a9e1d",
+      "size": 48,
+      "virtual_address": 8488
+    },
+    ".plt": {
+      "flags": 6,
+      "sha256": "f9879baedd22e4ac4fb95434921c03200c62ad5d2b7bb333e77cf6ca050f29e8",
+      "size": 32,
+      "virtual_address": 4128
+    },
+    ".rela.dyn": {
+      "flags": 2,
+      "sha256": "8a6ac426a125d368d89c56868ba8f3e379c94723e319457a96a9f5b4a74b0fcd",
+      "size": 168,
+      "virtual_address": 1256
+    },
+    ".rela.plt": {
+      "flags": 66,
+      "sha256": "e662f83be79c0e7e476a4b1dcd4a966375b4ea54ac37c99999ec98374620929d",
+      "size": 24,
+      "virtual_address": 1424
+    },
+    ".rodata": {
+      "flags": 18,
+      "sha256": "e2cfc77ad4cf3961435d11f523d3dfede302f828cc4f1edb6ab5557f6e6e81bc",
+      "size": 8,
+      "virtual_address": 8192
+    },
+    ".text": {
+      "flags": 6,
+      "sha256": "42606391cca1dddaf17dc3c6c8fd7c719fa21b5c01fdf9227a3ec93e04e524c6",
+      "size": 3366,
+      "virtual_address": 4160
+    }
+  },
+  "allocated_sections_except_build_id_identical": true,
+  "entire_images_identical": false,
+  "final_cpp_sha256": "c4864beaa33331bdea173882eafbc926034f87734545d273fef174d2930783ea",
+  "final_image_sha256": "6e993d374490dce8f571a845a083b7cb0024d6b3141c94e27c343e6b96b254b9",
+  "new_measurements": 0,
+  "source_change": "compile-time size_t multiplication only; identical 4194304 byte bound; no operation/ABI changes",
+  "stand_cpp_sha256": "e18e1b7f89e2c80671324b454c6f1d754b26407640b0b93c88ca414f23736c6f",
+  "stand_image_sha256": "a42a56b359890a1a2ec0fd81236278dbb59af5ee4f6b8a3816ddd115deee8e2a",
+  "status": "PASSED"
+}

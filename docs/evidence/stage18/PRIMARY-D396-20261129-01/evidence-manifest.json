@@ -1,0 +1,114 @@
+{
+  "files": [
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/REPORT.md",
+      "sha256": "a65357eda3d6fdc6952630b2fe7e0c6afbb40c4d97ec4bb4ba3e122e3743c59b",
+      "size_bytes": 7432
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/budget-sensitivity.json",
+      "sha256": "150b7d6e1b97b751daffbe082dc257a20d9acb0ccb7accae08931a063149ad01",
+      "size_bytes": 42677
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/control-source-inspection.json",
+      "sha256": "ce5e97d091883f8853ee877f1fb9cb5d0740250f46e4ad58aa865946a8183f0e",
+      "size_bytes": 750
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/ctest.log",
+      "sha256": "937aada59c3ee0f0e7478743db4b91497683f08922449d508aa7525cd2b12df3",
+      "size_bytes": 1207
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/document-baseline-check.log",
+      "sha256": "595828938155ce19103c4c00a114b0433392624257cb21e9ba23a7d97b7e0b67",
+      "size_bytes": 133
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/missing-profile.log",
+      "sha256": "befe1856a22706665b93a8f167f37bf1767b8b8fb43dc410a07ac00d6e423a17",
+      "size_bytes": 3012
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/post-comparison-stand-state.json",
+      "sha256": "3591ae9273c420c8a382205d97250592afce1c578e13cef6415b1ba936644a38",
+      "size_bytes": 956
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/probe-body.py",
+      "sha256": "a70317a19609d4cd9a6cd380b50d3de8513cfc2ac7977afeca5368ff0e768f7c",
+      "size_bytes": 9984
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/probe-launcher.py",
+      "sha256": "d5624e914e7c1c69949b75afdcddf205b1351132041cedd6b281a0807530d144",
+      "size_bytes": 151832
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/python-development-checks.log",
+      "sha256": "05f01bb2026da09e46c3f3debe741745b1c557873ba92f0e7edd13e0bbe6b20f",
+      "size_bytes": 137
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/repository-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/source-bindings.json",
+      "sha256": "e5a22b5a9cec66309f7c2b0838583188716cd8bf7072392d518e63a525e194b8",
+      "size_bytes": 966
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/stand-comparison.json",
+      "sha256": "1dd786e5c50a3477a66212ad895f9c0f5a5430ea80e2a4a3294b9ded03f326d0",
+      "size_bytes": 22834
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/stand-progress.log",
+      "sha256": "330cea88bda0751aebfcf5c34f310893da5c33d7b73ad531762cb257663bf112",
+      "size_bytes": 302
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/summary.json",
+      "sha256": "cc301dce1734dd1d63a0522641352c6556136957c31909349beffef4460bbbd8",
+      "size_bytes": 1880
+    },
+    {
+      "path": "docs/evidence/stage18/PRIMARY-D396-20261129-01/verify_budget.py",
+      "sha256": "804913bddbb9f29befafe2e302e1378ca43b10f07ac2b5fe1a20bb735f2d0d52",
+      "size_bytes": 7091
+    },
+    {
+      "path": "tools/stage18_cold_archive_v1.py",
+      "sha256": "9d9ea8fac850a9319a6dfd8b361f556f8ed6fe4f96765c834bf1b70d1f9700f5",
+      "size_bytes": 15454
+    },
+    {
+      "path": "tests/test_stage18_cold_store_v1.py",
+      "sha256": "ebdb4021605364379c81eeae26aad9356ec8ef0c19644c55a5eb6d4e1caa4902",
+      "size_bytes": 28372
+    },
+    {
+      "path": "docs/decisions/0396-stage18-bounded-primary-compression-profiles.md",
+      "sha256": "2ae967d45c72eb475aec13d4695292d150e127716b6d48484e06f20a0f381237",
+      "size_bytes": 3639
+    },
+    {
+      "path": "docs/STAGE18_COLD_STORAGE_FORMAT.md",
+      "sha256": "73f4dec65a0e36dc47f0f3d93234d7f01ca599b96416d06fed249a3f4e7ca5db",
+      "size_bytes": 7819
+    }
+  ],
+  "new_research_measurements": 0,
+  "phase18_authority": false,
+  "production_default_changed": false,
+  "schema_version": "cpu-prefetch-stage18-primary-compression-evidence/1",
+  "source_revision": "663d6c9"
+}

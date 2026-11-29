@@ -22,6 +22,13 @@ MAX_BLOCK = 4*1024**2
 MAX_HEADER = 65536
 FRAME = struct.Struct('<5Q')
 PROFILE = 'CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L3-W22-v1'
+COMPRESSION_LEVELS = (3, 5, 7, 9)
+
+
+def _checked_compression_level(value):
+    need(type(value) is int and value in COMPRESSION_LEVELS,
+         'explicit supported compression level required')
+    return value
 
 
 def need(value, message):
@@ -133,11 +140,12 @@ class PinnedZstd:
         need(not self.lib.ZSTD_isError(value), 'zstd error: '+self.lib.ZSTD_getErrorName(value).decode())
         return value
 
-    def compress(self, data, deadline):
+    def compress(self, data, deadline, *, level=3):
         before(deadline);need(type(data) is bytes and 0 < len(data) <= MAX_BLOCK, 'compression bound')
+        level = _checked_compression_level(level)
         context = self.lib.ZSTD_createCCtx();need(context, 'compression context')
         try:
-            for key,value in ((100,3),(101,22),(400,0),(200,1),(201,1),(202,0)):
+            for key,value in ((100,level),(101,22),(400,0),(200,1),(201,1),(202,0)):
                 self.checked(self.lib.ZSTD_CCtx_setParameter(context,key,value))
             capacity = self.lib.ZSTD_compressBound(len(data));out = ctypes.create_string_buffer(capacity)
             size = self.checked(self.lib.ZSTD_compress2(context,out,capacity,data,len(data)))
@@ -167,14 +175,19 @@ class PinnedZstd:
 
 
 class Codec:
-    def __init__(self, native, zstd, implementation_sha256):
+    def __init__(self, native, zstd, implementation_sha256, *, compression_level=3):
         need(type(native) is NativePredictor and type(zstd) is PinnedZstd, 'explicit codec contexts')
         self.native,self.zstd,self.implementation = native,zstd,sha(implementation_sha256)
+        self._compression_level = _checked_compression_level(compression_level)
+
+    @property
+    def compression_level(self):
+        return self._compression_level
 
     def profile(self):
-        return dict(codec_id=PROFILE,native_image_sha256=self.native.image.image_sha256,
+        return dict(codec_id=PROFILE.replace('-L3-',f'-L{self.compression_level}-'),native_image_sha256=self.native.image.image_sha256,
                     zstd_image_sha256=self.zstd.sha256,implementation_sha256=self.implementation,
-                    zstd_version='1.5.7',level=3,window_log=22,checksum=1,content_size=1,
+                    zstd_version='1.5.7',level=self.compression_level,window_log=22,checksum=1,content_size=1,
                     dictionary_id=0,worker_threads=1)
 
     def header(self, ident):
@@ -207,7 +220,7 @@ class Codec:
             if ident['encoding']=='primary':
                 payload,origin=self.native.forward(data,row_bytes=ident['row_bytes'],worker=ident['worker'],deadline_ns=deadline)
                 payload=self.native.columns(payload,row_bytes=ident['row_bytes'],inverse=False,deadline_ns=deadline)
-            encoded=self.zstd.compress(payload,deadline)
+            encoded=self.zstd.compress(payload,deadline,level=self.compression_level)
             prefix=FRAME.pack(index,position,len(data),len(encoded),origin)
             emit(prefix+hashlib.sha256(prefix+encoded).digest()+hashlib.sha256(data).digest()+encoded)
             content.update(data);position+=len(data);index+=1

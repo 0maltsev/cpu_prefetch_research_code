@@ -90,6 +90,52 @@ class ColdTests(unittest.TestCase):
             self.assertEqual(len(list((self.root/'recipes').iterdir())),2)
             self.assertFalse(store.scope['release_authority'])
 
+    def test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level(self):
+        data=random.Random(396).randbytes(128*128)
+        ident=self.ident(data,worker='producer',run_id='r',phase='measurement')
+        for level in (3,5,7,9):
+            with self.subTest(level=level):
+                codec=a.Codec(self.codec.native,self.codec.zstd,self.codec.implementation,compression_level=level)
+                self.assertEqual(codec.profile()['level'],level)
+                self.assertIn(f'-L{level}-',codec.profile()['codec_id'])
+                out=io.BytesIO();physical=codec.write(out,[data],ident,max_bytes=2**20,deadline=self.limits.deadline_ns)
+                for backend in ('native','reference'):
+                    self.assertEqual(b''.join(codec.read(io.BytesIO(out.getvalue()),physical,ident,backend=backend,
+                        max_bytes=2**20,deadline=self.limits.deadline_ns)),data)
+
+    def test_compression_level_three_keeps_the_original_profile_and_known_frame(self):
+        data=struct.pack('<8Q',0,1,2,(1<<64)-1,1234567890,0,7,999999999)*128
+        expected=bytes.fromhex('28b52ffd64001f45010098000001000200ffd2029649000700ffc99a3b000800b53f840e40d40063601464064603a30da00dfa866407')
+        self.assertEqual(self.codec.zstd.compress(data,self.limits.deadline_ns),expected)
+        self.assertEqual(self.codec.zstd.compress(data,self.limits.deadline_ns,level=3),expected)
+        self.assertEqual(self.codec.profile()['codec_id'],a.PROFILE)
+        self.assertEqual(self.codec.compression_level,3)
+        with self.assertRaises(AttributeError):self.codec.compression_level=9
+
+    def test_invalid_compression_choices_and_cross_profile_archive_reads_fail(self):
+        for level in (True,False,0,1,4,10,19,3.0,'9',None):
+            with self.subTest(level=level):
+                with self.assertRaises(a.Error):a.Codec(self.codec.native,self.codec.zstd,self.codec.implementation,compression_level=level)
+                with self.assertRaises(a.Error):self.codec.zstd.compress(b'data',self.limits.deadline_ns,level=level)
+        data=bytes(128);ident=self.ident(data,worker='producer',run_id='r',phase='measurement')
+        codec=a.Codec(self.codec.native,self.codec.zstd,self.codec.implementation,compression_level=9)
+        out=io.BytesIO();physical=codec.write(out,[data],ident,max_bytes=2**20,deadline=self.limits.deadline_ns)
+        with self.assertRaisesRegex(a.Error,'header/profile'):
+            list(self.codec.read(io.BytesIO(out.getvalue()),physical,ident,backend='native',max_bytes=2**20,deadline=self.limits.deadline_ns))
+
+    def test_nondefault_profile_publishes_sources_and_reopens_with_its_exact_binding(self):
+        codec=a.Codec(self.codec.native,self.codec.zstd,self.codec.implementation,compression_level=7)
+        path=Path(self.temp.name)/'level-seven'
+        scope=c.Store.initialize(path,store_id='level-seven',codec=codec,limits=self.limits)
+        data=struct.pack('<3Q',0,5,17)
+        with c.Store(path,scope_sha256=scope,codec=codec,limits=self.limits) as store:
+            payload=self.publish(store,data,'payload',canonical_format='SCHEDULE-DEADLINES-U64LE-v1')
+            alias=self.source_recipe(store,data,payload)
+        with c.Store(path,scope_sha256=scope,codec=codec,limits=self.limits) as store:
+            self.assertEqual(b''.join(store.read_recipe(alias,backend='reference')),data)
+        with self.assertRaisesRegex(a.Error,'scope/profile'):
+            with c.Store(path,scope_sha256=scope,codec=self.codec,limits=self.limits):pass
+
     def test_shared_node_order_can_retain_distinct_contexts_without_identity_loss(self):
         data=struct.pack('<3Q',2,0,1)
         with self.store() as store:

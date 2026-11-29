@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "finding": "residency serializes complete page_addresses/page_status arrays; s180 capture publication includes observation/layout/control evidence",
+      "path": "src/runner/stage17_discovery_publication.cpp",
+      "sha256": "27faf8bf3d16d7566f4d10e266a4a6a46ddf638691dba747a0a4c9cc57d11413",
+      "size_bytes": 96220
+    },
+    {
+      "finding": "existing S180 MAX_CONTROL_BYTES is256MiB; no limit relaxation performed",
+      "path": "tools/stage17_s180_capture_validation_v1.py",
+      "sha256": "cfd9c0dc75b673c85fd3ce999e0f1db83af2d2055c90d1c46cd1e4304b42b1b7",
+      "size_bytes": 33107
+    }
+  ],
+  "production_source_changed": false,
+  "scope": "READ_ONLY_SOURCE_INSPECTION_NOT_MEASURED_FUTURE_CONTROL_SIZES"
+}

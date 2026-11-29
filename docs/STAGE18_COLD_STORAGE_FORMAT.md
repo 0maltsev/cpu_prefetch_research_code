@@ -104,3 +104,18 @@ source pairing and all scientific gates remain independent-validator obligations
 There is no new permission to release sources, remove historical duplicates,
 reuse a source with an incompatible plan, or admit production sharing.
 See [D395's actual two-content stand proof](evidence/stage18/SOURCE-D395-20261129-01/REPORT.md).
+
+D396 adds bounded explicit compression choices3/5/7/9 to the cold codec.
+The default remains3 and retains its original profile ID/known bitstream.
+An explicit choice is fixed through the constructor/public read-only property;
+profile IDs use `-L3-`, `-L5-`, `-L7-` or `-L9-` and record that exact level.
+Window, checksum, content size, dictionary, synchronous worker, image binding,
+framing and canonical bytes remain unchanged. Unsupported types/levels fail.
+A wrong-level reader/store profile is rejected even if zstd could decode it.
+No per-block adaptive level selection or production default change is added.
+
+The [D396 stand comparison](evidence/stage18/PRIMARY-D396-20261129-01/REPORT.md)
+roundtrips a complete retained capture at each level. Its new sizes account for
+encoded bytes plus framing; they are not new durable file publications.
+Scientific counts, all-context/long-window ratio coverage, control-layout costs,
+complete workflow timing and final production profile/admission remain pending.

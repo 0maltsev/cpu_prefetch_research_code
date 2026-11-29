@@ -1,0 +1,37 @@
+EEEE
+======================================================================
+ERROR: test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level (__main__.ColdTests.test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level) (level=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_store_v1.py", line 98, in test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level
+    codec=a.Codec(self.codec.native,self.codec.zstd,self.codec.implementation,compression_level=level)
+TypeError: Codec.__init__() got an unexpected keyword argument 'compression_level'
+
+======================================================================
+ERROR: test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level (__main__.ColdTests.test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level) (level=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_store_v1.py", line 98, in test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level
+    codec=a.Codec(self.codec.native,self.codec.zstd,self.codec.implementation,compression_level=level)
+TypeError: Codec.__init__() got an unexpected keyword argument 'compression_level'
+
+======================================================================
+ERROR: test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level (__main__.ColdTests.test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level) (level=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_store_v1.py", line 98, in test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level
+    codec=a.Codec(self.codec.native,self.codec.zstd,self.codec.implementation,compression_level=level)
+TypeError: Codec.__init__() got an unexpected keyword argument 'compression_level'
+
+======================================================================
+ERROR: test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level (__main__.ColdTests.test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level) (level=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_store_v1.py", line 98, in test_explicit_compression_profiles_roundtrip_and_bind_the_frozen_level
+    codec=a.Codec(self.codec.native,self.codec.zstd,self.codec.implementation,compression_level=level)
+TypeError: Codec.__init__() got an unexpected keyword argument 'compression_level'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.029s
+
+FAILED (errors=4)

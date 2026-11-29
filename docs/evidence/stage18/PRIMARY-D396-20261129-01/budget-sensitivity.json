@@ -1,0 +1,1104 @@
+{
+  "all_context_or_long_window_codec_ratio_qualified": false,
+  "all_context_source_sharing_costs_qualified": false,
+  "assumptions": [
+    "S180 linear effective-rate projections are not validated horizons",
+    "one-capture phase-specific primary ratios extrapolated to all contexts",
+    "future shared schedule/node sizes use historical representative codec sizes",
+    "new wrapper/index/recipe/custody costs and failed/replacement retention not fully budgeted",
+    "fixed-control baseline holds old controls constant",
+    "proportional-control sensitivity scales old control sizes by total proposed-window time; actual growth unknown",
+    "single-core call-time proxy excludes all other work and is not a campaign runtime estimate"
+  ],
+  "captures_per_block": 180,
+  "conditional_shared_source_bytes_per_block": {
+    "denominator": 250000000,
+    "numerator": 995974249624369237
+  },
+  "contexts": 18,
+  "evidence_scope": "EXACT_ARITHMETIC_ON_ONE_CAPTURE_CODEC_OBSERVATIONS_AND_UNVALIDATED_PLANNING_PROJECTIONS",
+  "fixed_control_bytes_per_block": {
+    "denominator": 1,
+    "numerator": 435825866
+  },
+  "four_extra_blocks_selected_as_pilot_count": false,
+  "illustrative_archive_capacity_bytes": 5127115063296,
+  "illustrative_workspace_scratch_reserve_bytes": 841813590016,
+  "input_bindings": {
+    "docs/evidence/stage18/ENTRY-D388-20261129-01/planning-diagnostic.json": "9e7ce1bd6613562056407e7ac316a27934f8ea79e879677328474fca15462334",
+    "docs/evidence/stage18/ENTRY-D394-20261129-01/archive-census.json": "6cd3d7a352c552455b5473a88cbf3440c03a0633e306dce6d7eb6c95fb49cb52",
+    "docs/evidence/stage18/ENTRY-D394-20261129-01/role-budget-diagnostic.json": "d1008d1f70b90ba5a64314beca22510b7642e1375fa44e46825523633e89d908",
+    "docs/evidence/stage18/PRIMARY-D396-20261129-01/stand-comparison.json": "1dd786e5c50a3477a66212ad895f9c0f5a5430ea80e2a4a3294b9ded03f326d0",
+    "docs/evidence/stage18/SOURCE-D395-20261129-01/post-proof-stand-state.json": "639660218ae6846b57aa35c3d4f9025bf556fdf7044233f642315ccd188420ac"
+  },
+  "lowest_tested_level_crossing_four_extra_blocks_fixed_controls": 7,
+  "models": [
+    {
+      "conditional_primary_bytes_per_complete_block": {
+        "denominator": 14850835721353000000000,
+        "numerator": 3358760412059245515793512318181643
+      },
+      "conditional_primary_compression_call_ns_per_complete_block": {
+        "denominator": 113209010336433593750,
+        "numerator": 719865127598951071218650840054529
+      },
+      "level": 3,
+      "phases": [
+        {
+          "canonical_bytes": 1851772112,
+          "component_accounted_candidate_bytes": 105450155,
+          "observed_call_ns_per_canonical_byte": {
+            "denominator": 925886056,
+            "numerator": 1709630461
+          },
+          "observed_compression_call_ns": 3419260922,
+          "observed_container_ratio": {
+            "denominator": 2468152,
+            "numerator": 1087115
+          },
+          "original_container_bytes": 239410744,
+          "phase": "warmup"
+        },
+        {
+          "canonical_bytes": 370608280,
+          "component_accounted_candidate_bytes": 21204093,
+          "observed_call_ns_per_canonical_byte": {
+            "denominator": 370608280,
+            "numerator": 687513591
+          },
+          "observed_compression_call_ns": 687513591,
+          "observed_container_ratio": {
+            "denominator": 48135887,
+            "numerator": 21204093
+          },
+          "original_container_bytes": 48135887,
+          "phase": "measurement"
+        }
+      ]
+    },
+    {
+      "conditional_primary_bytes_per_complete_block": {
+        "denominator": 1440531064971241000000000,
+        "numerator": 317281000851961392194041859119069883
+      },
+      "conditional_primary_compression_call_ns_per_complete_block": {
+        "denominator": 113209010336433593750,
+        "numerator": 1245895009603263383203467817498331
+      },
+      "level": 5,
+      "phases": [
+        {
+          "canonical_bytes": 1851772112,
+          "component_accounted_candidate_bytes": 101239142,
+          "observed_call_ns_per_canonical_byte": {
+            "denominator": 1851772112,
+            "numerator": 5740958409
+          },
+          "observed_compression_call_ns": 5740958409,
+          "observed_container_ratio": {
+            "denominator": 119705372,
+            "numerator": 50619571
+          },
+          "original_container_bytes": 239410744,
+          "phase": "warmup"
+        },
+        {
+          "canonical_bytes": 370608280,
+          "component_accounted_candidate_bytes": 20670189,
+          "observed_call_ns_per_canonical_byte": {
+            "denominator": 370608280,
+            "numerator": 1192359349
+          },
+          "observed_compression_call_ns": 1192359349,
+          "observed_container_ratio": {
+            "denominator": 48135887,
+            "numerator": 20670189
+          },
+          "original_container_bytes": 48135887,
+          "phase": "measurement"
+        }
+      ]
+    },
+    {
+      "conditional_primary_bytes_per_complete_block": {
+        "denominator": 180066383121405125000000,
+        "numerator": 37443668546815371333267281972724209
+      },
+      "conditional_primary_compression_call_ns_per_complete_block": {
+        "denominator": 22641802067286718750,
+        "numerator": 436805427973515410330209246349559
+      },
+      "level": 7,
+      "phases": [
+        {
+          "canonical_bytes": 1851772112,
+          "component_accounted_candidate_bytes": 96901105,
+          "observed_call_ns_per_canonical_byte": {
+            "denominator": 925886056,
+            "numerator": 5159542013
+          },
+          "observed_compression_call_ns": 10319084026,
+          "observed_container_ratio": {
+            "denominator": 239410744,
+            "numerator": 96901105
+          },
+          "original_container_bytes": 239410744,
+          "phase": "warmup"
+        },
+        {
+          "canonical_bytes": 370608280,
+          "component_accounted_candidate_bytes": 19496376,
+          "observed_call_ns_per_canonical_byte": {
+            "denominator": 74121656,
+            "numerator": 417326961
+          },
+          "observed_compression_call_ns": 2086634805,
+          "observed_container_ratio": {
+            "denominator": 48135887,
+            "numerator": 19496376
+          },
+          "original_container_bytes": 48135887,
+          "phase": "measurement"
+        }
+      ]
+    },
+    {
+      "conditional_primary_bytes_per_complete_block": {
+        "denominator": 1440531064971241000000000,
+        "numerator": 295971115920876407880087057051910699
+      },
+      "conditional_primary_compression_call_ns_per_complete_block": {
+        "denominator": 113209010336433593750,
+        "numerator": 2991872217407664326104713359706259
+      },
+      "level": 9,
+      "phases": [
+        {
+          "canonical_bytes": 1851772112,
+          "component_accounted_candidate_bytes": 95797932,
+          "observed_call_ns_per_canonical_byte": {
+            "denominator": 925886056,
+            "numerator": 7053929745
+          },
+          "observed_compression_call_ns": 14107859490,
+          "observed_container_ratio": {
+            "denominator": 59852686,
+            "numerator": 23949483
+          },
+          "original_container_bytes": 239410744,
+          "phase": "warmup"
+        },
+        {
+          "canonical_bytes": 370608280,
+          "component_accounted_candidate_bytes": 19262717,
+          "observed_call_ns_per_canonical_byte": {
+            "denominator": 370608280,
+            "numerator": 2858846261
+          },
+          "observed_compression_call_ns": 2858846261,
+          "observed_container_ratio": {
+            "denominator": 48135887,
+            "numerator": 19262717
+          },
+          "original_container_bytes": 48135887,
+          "phase": "measurement"
+        }
+      ]
+    }
+  ],
+  "new_durable_candidate_container_publication_verified": false,
+  "observed_compression_source_captures": 1,
+  "observed_free_bytes": 5968928653312,
+  "phase18_authority": false,
+  "production_profile_selected": false,
+  "proportional_control_bytes_per_block": {
+    "denominator": 3000000000,
+    "numerator": 16635289031651281373
+  },
+  "proportional_control_model_is_not_a_measured_forecast_or_upper_bound": true,
+  "scenarios": [
+    {
+      "arithmetic_fits": true,
+      "captures": 3600,
+      "conditional_archive_bytes": {
+        "denominator": 742541786067650000000,
+        "numerator": 3424396990253805251338412387052287
+      },
+      "conditional_archive_ceiling_bytes": 4611722942070,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 1439730255197902142437301680109058
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 0,
+      "illustrative_archive_capacity_difference_bytes": 515392121226,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 3,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 20
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3960,
+      "conditional_archive_bytes": {
+        "denominator": 7425417860676500000000,
+        "numerator": 37668366892791857764722536257575157
+      },
+      "conditional_archive_ceiling_bytes": 5072895236277,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 7918516403588461783405159240599819
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 2,
+      "illustrative_archive_capacity_difference_bytes": 54219827019,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 3,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 22
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 4320,
+      "conditional_archive_bytes": {
+        "denominator": 1856354465169125000000,
+        "numerator": 10273190970761415754015237161156861
+      },
+      "conditional_archive_ceiling_bytes": 5534067530484,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 8638381531187412854623810080654348
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 4,
+      "illustrative_archive_capacity_difference_bytes": -406952467188,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 3,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 24
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5040,
+      "conditional_archive_bytes": {
+        "denominator": 3712708930338250000000,
+        "numerator": 23970778931776636759368886709366009
+      },
+      "conditional_archive_ceiling_bytes": 6456412118898,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 8086357881173828125,
+        "numerator": 1439730255197902142437301680109058
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 8,
+      "illustrative_archive_capacity_difference_bytes": -1329297055602,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 3,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 28
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5760,
+      "conditional_archive_bytes": {
+        "denominator": 464088616292281250000,
+        "numerator": 3424396990253805251338412387052287
+      },
+      "conditional_archive_ceiling_bytes": 7378756707312,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 11517842041583217139498413440872464
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 12,
+      "illustrative_archive_capacity_difference_bytes": -2251641644016,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 3,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 32
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3600,
+      "conditional_archive_bytes": {
+        "denominator": 222762535820295000000,
+        "numerator": 1050082178033044714232288638841453
+      },
+      "conditional_archive_ceiling_bytes": 4713908351628,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 1439730255197902142437301680109058
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 0,
+      "illustrative_archive_capacity_difference_bytes": 413206711668,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 3,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 20
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 3960,
+      "conditional_archive_bytes": {
+        "denominator": 2227625358202950000000,
+        "numerator": 11550903958363491856555175027255983
+      },
+      "conditional_archive_ceiling_bytes": 5185299186791,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 7918516403588461783405159240599819
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 2,
+      "illustrative_archive_capacity_difference_bytes": -58184123495,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 3,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 22
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 4320,
+      "conditional_archive_bytes": {
+        "denominator": 185635446516912500000,
+        "numerator": 1050082178033044714232288638841453
+      },
+      "conditional_archive_ceiling_bytes": 5656690021954,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 8638381531187412854623810080654348
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 4,
+      "illustrative_archive_capacity_difference_bytes": -529574958658,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 3,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 24
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5040,
+      "conditional_archive_bytes": {
+        "denominator": 1113812679101475000000,
+        "numerator": 7350575246231312999626020471890171
+      },
+      "conditional_archive_ceiling_bytes": 6599471692279,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 8086357881173828125,
+        "numerator": 1439730255197902142437301680109058
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 8,
+      "illustrative_archive_capacity_difference_bytes": -1472356628983,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 3,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 28
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5760,
+      "conditional_archive_bytes": {
+        "denominator": 139226584887684375000,
+        "numerator": 1050082178033044714232288638841453
+      },
+      "conditional_archive_ceiling_bytes": 7542253362605,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 11517842041583217139498413440872464
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 12,
+      "illustrative_archive_capacity_difference_bytes": -2415138299309,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 3,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 32
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3600,
+      "conditional_archive_bytes": {
+        "denominator": 72026553248562050000000,
+        "numerator": 323647748936833686541897165799522351
+      },
+      "conditional_archive_ceiling_bytes": 4493450461526,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 2491790019206526766406935634996662
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 0,
+      "illustrative_archive_capacity_difference_bytes": 633664601770,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 5,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 20
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3960,
+      "conditional_archive_bytes": {
+        "denominator": 720265532485620500000000,
+        "numerator": 3560125238305170551960868823794745861
+      },
+      "conditional_archive_ceiling_bytes": 4942795507678,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 13704845105635897215238145992481641
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 2,
+      "illustrative_archive_capacity_difference_bytes": 184319555618,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 5,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 22
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 4320,
+      "conditional_archive_bytes": {
+        "denominator": 180066383121405125000000,
+        "numerator": 970943246810501059625691497398567053
+      },
+      "conditional_archive_ceiling_bytes": 5392140553831,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 14950740115239160598441613809979972
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 4,
+      "illustrative_archive_capacity_difference_bytes": -265025490535,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 5,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 24
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5040,
+      "conditional_archive_bytes": {
+        "denominator": 360132766242810250000000,
+        "numerator": 2265534242557835805793280160596656457
+      },
+      "conditional_archive_ceiling_bytes": 6290830646136,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 8086357881173828125,
+        "numerator": 2491790019206526766406935634996662
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 8,
+      "illustrative_archive_capacity_difference_bytes": -1163715582840,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 5,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 28
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5760,
+      "conditional_archive_bytes": {
+        "denominator": 45016595780351281250000,
+        "numerator": 323647748936833686541897165799522351
+      },
+      "conditional_archive_ceiling_bytes": 7189520738441,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 19934320153652214131255485079973296
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 12,
+      "illustrative_archive_capacity_difference_bytes": -2062405675145,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 5,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 32
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3600,
+      "conditional_archive_bytes": {
+        "denominator": 108039829872843075000000,
+        "numerator": 496511717669348552145766736221280473
+      },
+      "conditional_archive_ceiling_bytes": 4595635871084,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 2491790019206526766406935634996662
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 0,
+      "illustrative_archive_capacity_difference_bytes": 531479192212,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 5,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 20
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3960,
+      "conditional_archive_bytes": {
+        "denominator": 1080398298728430750000000,
+        "numerator": 5461628894362834073603434098434085203
+      },
+      "conditional_archive_ceiling_bytes": 5055199458192,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 13704845105635897215238145992481641
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 2,
+      "illustrative_archive_capacity_difference_bytes": 71915605104,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 5,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 22
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 4320,
+      "conditional_archive_bytes": {
+        "denominator": 90033191560702562500000,
+        "numerator": 496511717669348552145766736221280473
+      },
+      "conditional_archive_ceiling_bytes": 5514763045300,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 14950740115239160598441613809979972
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 4,
+      "illustrative_archive_capacity_difference_bytes": -387647982004,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 5,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 24
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5040,
+      "conditional_archive_bytes": {
+        "denominator": 540199149364215375000000,
+        "numerator": 3475582023685439865020367153548963311
+      },
+      "conditional_archive_ceiling_bytes": 6433890219517,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 8086357881173828125,
+        "numerator": 2491790019206526766406935634996662
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 8,
+      "illustrative_archive_capacity_difference_bytes": -1306775156221,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 5,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 28
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5760,
+      "conditional_archive_bytes": {
+        "denominator": 67524893670526921875000,
+        "numerator": 496511717669348552145766736221280473
+      },
+      "conditional_archive_ceiling_bytes": 7353017393733,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 19934320153652214131255485079973296
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 12,
+      "illustrative_archive_capacity_difference_bytes": -2225902330437,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 5,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 32
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3600,
+      "conditional_archive_bytes": {
+        "denominator": 3601327662428102500000,
+        "numerator": 15295804822969763250699678123112307
+      },
+      "conditional_archive_ceiling_bytes": 4247268301229,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 2264180206728671875,
+        "numerator": 873610855947030820660418492699118
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 0,
+      "illustrative_archive_capacity_difference_bytes": 879846762067,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 7,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 20
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3960,
+      "conditional_archive_bytes": {
+        "denominator": 36013276624281025000000,
+        "numerator": 168253853052667395757696459354235377
+      },
+      "conditional_archive_ceiling_bytes": 4671995131352,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 4804859707708669513632301709845149
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 2,
+      "illustrative_archive_capacity_difference_bytes": 455119931944,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 7,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 22
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 4320,
+      "conditional_archive_bytes": {
+        "denominator": 9003319156070256250000,
+        "numerator": 45887414468909289752099034369336921
+      },
+      "conditional_archive_ceiling_bytes": 5096721961475,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 5241665135682184923962510956194708
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 4,
+      "illustrative_archive_capacity_difference_bytes": 30393101821,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 7,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 24
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5040,
+      "conditional_archive_bytes": {
+        "denominator": 18006638312140512500000,
+        "numerator": 107070633760788342754897746861786149
+      },
+      "conditional_archive_ceiling_bytes": 5946175621721,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 1617271576234765625,
+        "numerator": 873610855947030820660418492699118
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 8,
+      "illustrative_archive_capacity_difference_bytes": -819060558425,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 7,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 28
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5760,
+      "conditional_archive_bytes": {
+        "denominator": 2250829789017564062500,
+        "numerator": 15295804822969763250699678123112307
+      },
+      "conditional_archive_ceiling_bytes": 6795629281967,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 6988886847576246565283347941592944
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 12,
+      "illustrative_archive_capacity_difference_bytes": -1668514218671,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 7,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 32
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3600,
+      "conditional_archive_bytes": {
+        "denominator": 216079659745686150000000,
+        "numerator": 939828477906381839707822662430732313
+      },
+      "conditional_archive_ceiling_bytes": 4349453710787,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 2264180206728671875,
+        "numerator": 873610855947030820660418492699118
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 0,
+      "illustrative_archive_capacity_difference_bytes": 777661352509,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 7,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 20
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3960,
+      "conditional_archive_bytes": {
+        "denominator": 2160796597456861500000000,
+        "numerator": 10338113256970200236786049286738055443
+      },
+      "conditional_archive_ceiling_bytes": 4784399081866,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 4804859707708669513632301709845149
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 2,
+      "illustrative_archive_capacity_difference_bytes": 342715981430,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 7,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 22
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 4320,
+      "conditional_archive_bytes": {
+        "denominator": 180066383121405125000000,
+        "numerator": 939828477906381839707822662430732313
+      },
+      "conditional_archive_ceiling_bytes": 5219344452944,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 5241665135682184923962510956194708
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 4,
+      "illustrative_archive_capacity_difference_bytes": -92229389648,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 7,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 24
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5040,
+      "conditional_archive_bytes": {
+        "denominator": 1080398298728430750000000,
+        "numerator": 6578799345344672877954758637015126191
+      },
+      "conditional_archive_ceiling_bytes": 6089235195102,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 1617271576234765625,
+        "numerator": 873610855947030820660418492699118
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 8,
+      "illustrative_archive_capacity_difference_bytes": -962120131806,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 7,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 28
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5760,
+      "conditional_archive_bytes": {
+        "denominator": 135049787341053843750000,
+        "numerator": 939828477906381839707822662430732313
+      },
+      "conditional_archive_ceiling_bytes": 6959125937259,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 6988886847576246565283347941592944
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 12,
+      "illustrative_archive_capacity_difference_bytes": -1832010873963,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 7,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 32
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3600,
+      "conditional_archive_bytes": {
+        "denominator": 72026553248562050000000,
+        "numerator": 302337864005748702227942363732363167
+      },
+      "conditional_archive_ceiling_bytes": 4197588949764,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 5983744434815328652209426719412518
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 0,
+      "illustrative_archive_capacity_difference_bytes": 929526113532,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 9,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 20
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3960,
+      "conditional_archive_bytes": {
+        "denominator": 720265532485620500000000,
+        "numerator": 3325716504063235724507366001055994837
+      },
+      "conditional_archive_ceiling_bytes": 4617347844741,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 32910594391484307587151846956768849
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 2,
+      "illustrative_archive_capacity_difference_bytes": 509767218555,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 9,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 22
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 4320,
+      "conditional_archive_bytes": {
+        "denominator": 180066383121405125000000,
+        "numerator": 907013592017246106683827091197089501
+      },
+      "conditional_archive_ceiling_bytes": 5037106739717,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 35902466608891971913256560316475108
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 4,
+      "illustrative_archive_capacity_difference_bytes": 90008323579,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 9,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 24
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5040,
+      "conditional_archive_bytes": {
+        "denominator": 360132766242810250000000,
+        "numerator": 2116365048040240915595596546126542169
+      },
+      "conditional_archive_ceiling_bytes": 5876624529670,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 8086357881173828125,
+        "numerator": 5983744434815328652209426719412518
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 8,
+      "illustrative_archive_capacity_difference_bytes": -749509466374,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 9,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 28
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5760,
+      "conditional_archive_bytes": {
+        "denominator": 45016595780351281250000,
+        "numerator": 302337864005748702227942363732363167
+      },
+      "conditional_archive_ceiling_bytes": 6716142319623,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 47869955478522629217675413755300144
+      },
+      "control_model": "FIXED_CONTROL_SIZE_DIAGNOSTIC",
+      "illustrative_additional_pilot_blocks": 12,
+      "illustrative_archive_capacity_difference_bytes": -1589027256327,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 9,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 32
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3600,
+      "conditional_archive_bytes": {
+        "denominator": 108039829872843075000000,
+        "numerator": 464546890272721075674834533120541697
+      },
+      "conditional_archive_ceiling_bytes": 4299774359322,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 11320901033643359375,
+        "numerator": 5983744434815328652209426719412518
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 0,
+      "illustrative_archive_capacity_difference_bytes": 827340703974,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 9,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 20
+    },
+    {
+      "arithmetic_fits": true,
+      "captures": 3960,
+      "conditional_archive_bytes": {
+        "denominator": 1080398298728430750000000,
+        "numerator": 5110015792999931832423179864325958667
+      },
+      "conditional_archive_ceiling_bytes": 4729751795254,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 32910594391484307587151846956768849
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 2,
+      "illustrative_archive_capacity_difference_bytes": 397363268042,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 9,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 22
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 4320,
+      "conditional_archive_bytes": {
+        "denominator": 90033191560702562500000,
+        "numerator": 464546890272721075674834533120541697
+      },
+      "conditional_archive_ceiling_bytes": 5159729231186,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 35902466608891971913256560316475108
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 4,
+      "illustrative_archive_capacity_difference_bytes": -32614167890,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 9,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 24
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5040,
+      "conditional_archive_bytes": {
+        "denominator": 540199149364215375000000,
+        "numerator": 3251828231909047529723841731843791879
+      },
+      "conditional_archive_ceiling_bytes": 6019684103051,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 8086357881173828125,
+        "numerator": 5983744434815328652209426719412518
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 8,
+      "illustrative_archive_capacity_difference_bytes": -892569039755,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 9,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 28
+    },
+    {
+      "arithmetic_fits": false,
+      "captures": 5760,
+      "conditional_archive_bytes": {
+        "denominator": 67524893670526921875000,
+        "numerator": 464546890272721075674834533120541697
+      },
+      "conditional_archive_ceiling_bytes": 6879638974915,
+      "conditional_primary_compression_call_ns": {
+        "denominator": 56604505168216796875,
+        "numerator": 47869955478522629217675413755300144
+      },
+      "control_model": "PROPORTIONAL_CONTROL_GROWTH_SENSITIVITY",
+      "illustrative_additional_pilot_blocks": 12,
+      "illustrative_archive_capacity_difference_bytes": -1752523911619,
+      "illustrative_confirmatory_blocks": 20,
+      "is_admission_budget": false,
+      "is_total_elapsed_time_estimate": false,
+      "level": 9,
+      "pilot_count_scientifically_justified": false,
+      "total_complete_blocks": 32
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-d396-profile-budget-sensitivity/1",
+  "scientific_count_or_horizon_selected": false,
+  "source_sharing_software_verified_contents": 2
+}

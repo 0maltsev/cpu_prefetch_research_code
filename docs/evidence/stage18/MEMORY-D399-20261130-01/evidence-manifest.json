@@ -1,0 +1,222 @@
+{
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "dd55ed8eca6da8bc2c269b2db975ea616f697cd56412aa915ecaa02b0b62e635",
+      "size_bytes": 215192
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "e430e1c5ca93c8cd2574cac7cfdcd4025a5dde3b7cbc2f82f50a11870700bdb5",
+      "size_bytes": 168004
+    },
+    {
+      "path": "README.md",
+      "sha256": "2181505b726e20357609ddfc75eb965ec6309e4142d0d43ec8558d347d459c4c",
+      "size_bytes": 174916
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "1e1a72be352b1456ce38c449d78d4ac4a30f7bbc8e032109787ea9925ce05851",
+      "size_bytes": 193833
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+      "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+      "size_bytes": 8722
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "08545d8acb7238d7c4d08d3008369e687ae963f1eb20219b352c6e6192fac134",
+      "size_bytes": 9319
+    },
+    {
+      "path": "docs/decisions/0399-stage18-exact-source-raw-capacity-candidate.md",
+      "sha256": "4fae30034792d6ac88d4e9790bf4bc41e0741307b5f8347c37aa5bfc48fae532",
+      "size_bytes": 4742
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/REPORT.md",
+      "sha256": "bc54a9bee4015ca6f57715c56dc76808bc9caf393a376283c4dde2ede9619cae",
+      "size_bytes": 7456
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/ctest.log",
+      "sha256": "7780d5bc62330bce9304fd1b1393ff690a4f4eb9cf469c3f2a6c3ed7cb5e854d",
+      "size_bytes": 1680
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/document-baseline-check.log",
+      "sha256": "2d906cb5eff600a1c0cd735f5f4c93ca76d8d92f208945565bb953b3314c6020",
+      "size_bytes": 170
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/initial-fixture-error.log",
+      "sha256": "e842557bfd638ebe2e6ccaad11c940498a34a90f094f28dde172a23f017f748e",
+      "size_bytes": 1617
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/memory-ledger.json",
+      "sha256": "e8eccbf0ea028fae33536eebe4dcb95726ba50ef89f919a9fd740cc2a8e1a451",
+      "size_bytes": 29133
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/missing-memory-helper.log",
+      "sha256": "fd5fb7eebf1a7f751331f7fa18be5fca24df14401366d605a772e29187d45a4f",
+      "size_bytes": 260
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/native-all.log",
+      "sha256": "24efcf4cc2fb30fd94fb1be7479c64450565cb742bf05539563be412c959f6d9",
+      "size_bytes": 5189
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/native-asan-ubsan.log",
+      "sha256": "22f9402c529292229b59a0513dec15c89db6addfebf625ae7426907b437b13be",
+      "size_bytes": 5199
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/native-build.log",
+      "sha256": "3317123d65216cab34d1bb5d51ea7858595dbd834c1bf09a3275ced451292180",
+      "size_bytes": 186
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/native-focused.log",
+      "sha256": "a4b9f144d6160d508b93d2f892df7d86a69a3578d75fca2d9f91d019561ae7f4",
+      "size_bytes": 1095
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/native-original-guard.log",
+      "sha256": "6529212914eaced05933f7fe8f8f46a4baf7fdfe8bce99d67fc7d27d8b619f22",
+      "size_bytes": 1623
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/post-study-stand-state.json",
+      "sha256": "e8f201ce47471d694f740dffa55847f4d01b13ab92c4af524f922153b8508779",
+      "size_bytes": 956
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/probe-body.py",
+      "sha256": "960e37bb5965b0a8f49dccef37b00a7d7625b35be48350e9ad359a97eceeaa5e",
+      "size_bytes": 8709
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/probe-launcher.py",
+      "sha256": "8774f5a8f28529b4f1464855ec915b7fa773a722559b153d7d5996e91d07f1d3",
+      "size_bytes": 115534
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/python-development-checks.log",
+      "sha256": "c6b9b1f09add0403cc07e90bfdf272129b1ddfa2f8f7675ea8218862f2516371",
+      "size_bytes": 104
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/repository-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/sanitizer-build.log",
+      "sha256": "822e9d513d0ec363aa340b110f2090868595332a1e35e74f964151b9693dd9ec",
+      "size_bytes": 394
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/source-bindings.json",
+      "sha256": "cc544b81de563c29bc3326ae27cc23f31efc2dfa40e996bdf81d4d1bc53a5fa0",
+      "size_bytes": 1024
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/source-selection.json",
+      "sha256": "0fc87fee3a712e29b2c3e8731a2f633dd1ee9526cb4b977092704b82b03478fc",
+      "size_bytes": 10674
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/stand-inputs.json",
+      "sha256": "d0b4b0be59ed75f85e3032f099c71772614d1888663245fcc86286abf2b02f1f",
+      "size_bytes": 743319
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/stand-progress.log",
+      "sha256": "acc42a6e26ace41be990e0c583ba895acdf15d4e9ecc0dcadd02afd446d77f05",
+      "size_bytes": 1371
+    },
+    {
+      "path": "docs/evidence/stage18/MEMORY-D399-20261130-01/verify_memory.py",
+      "sha256": "4d6e73b56d4a3e25095b8d62f2904858f3253040ab403bc4b829011a90c59859",
+      "size_bytes": 5933
+    },
+    {
+      "path": "include/cpu_prefetch/calibration/mapped_formal_service_preparation.hpp",
+      "sha256": "c8ef8c1f96141437ddd76fc9fc21bcccb9f794f6caa7c3b980e5384141b451c2",
+      "size_bytes": 20950
+    },
+    {
+      "path": "include/cpu_prefetch/calibration/mapped_pilot_capture.hpp",
+      "sha256": "19da86114085b1958032f4b04c42873728dbaaf6baf23eec9116df0fe6c4e395",
+      "size_bytes": 15982
+    },
+    {
+      "path": "src/calibration/native_pilot_capture.cpp",
+      "sha256": "e20cc30087ff0203e545270982db6f326f0fd6d0b729307acd2750bcf1c3be9d",
+      "size_bytes": 7784
+    },
+    {
+      "path": "src/runner/stage17_discovery_publication.cpp",
+      "sha256": "27faf8bf3d16d7566f4d10e266a4a6a46ddf638691dba747a0a4c9cc57d11413",
+      "size_bytes": 96220
+    },
+    {
+      "path": "src/runner/stage17_s180_session.cpp",
+      "sha256": "e21d2bd2a02e7716d7319125b22f60b38126131ab88119f6baf935752f12c1c7",
+      "size_bytes": 25711
+    },
+    {
+      "path": "src/runner/stage17_s180_worker.cpp",
+      "sha256": "bdfb20eb443c03db24389fd8df71738a83bc398c4d86683b58612a7f21f9fdf4",
+      "size_bytes": 23788
+    },
+    {
+      "path": "tests/calibration_mapped_pilot_capture_test.cpp",
+      "sha256": "f74cb3061bdbf78a8a8968e24001dff1c807b4a9e51a9b9e06a079e148a9e7c8",
+      "size_bytes": 18325
+    },
+    {
+      "path": "tests/test_stage18_native_memory_v1.py",
+      "sha256": "49b578cdb0ae902684df965c7efb52bbb273865cf450d90aac8b37bfbebc4fdb",
+      "size_bytes": 5368
+    },
+    {
+      "path": "tools/stage17_observation_metadata_model_v1.py",
+      "sha256": "7d2c4eee695032b21996476eaa5ad45dc24664e6aef3a18e0401cb4c0a1f4876",
+      "size_bytes": 11980
+    },
+    {
+      "path": "tools/stage17_q16c_resource_bounds_v1.py",
+      "sha256": "9079d005cbc3f72839062ef8622dbb3901e1c2df292daa37b821a714879958db",
+      "size_bytes": 4102
+    },
+    {
+      "path": "tools/stage17_s180_resource_plan_v1.py",
+      "sha256": "683d10bd25298daec26d1c7823d556b2211fd8df9781c72019684431bafcbcf7",
+      "size_bytes": 21243
+    },
+    {
+      "path": "tools/stage17_s180_source_author_v1.py",
+      "sha256": "cdc892b5f80ff71d92a6794766e853b7e86b2e2d05d4250d9afb99ca86a1ae71",
+      "size_bytes": 32309
+    },
+    {
+      "path": "tools/stage18_native_memory_v1.py",
+      "sha256": "a34f03fbdd7f4e187d4b2f8b04302296776efd661cc7fa6793c75c6dd98a58b8",
+      "size_bytes": 6500
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-engineering-evidence-manifest/1",
+  "self_excluded": true,
+  "source_base_revision": "8c8fef09f4471b19ecb10294ecec402e84b42a9c"
+}

@@ -123,14 +123,21 @@ auto data_plan(const c::MappedFormalServicePlan& service, std::uint32_t cpu)
 // protection, pthread stacks, TLS discovery, queues and primary streams.
 // No native capture, residency, timing or qualification claim is made.
 template <protocol::QueuePackage Kind>
-void check_mapped(c::MappedPilotData<Memory>& data, bool fail_measurement = false) {
+void check_mapped(c::MappedPilotData<Memory>& data, bool fail_measurement = false,
+                  bool exact_source_capacity = false) {
   using Modules = std::array<platform::ThreadTlsModule, 128U>;
   std::array<Modules, 4U> tls{};
   alignas(64) std::array<std::byte, 128U> termination{};
   Clock clock;
   test_support::DiscoveryTestRelax relax;
   Source source;
-  const auto input = c::MappedPilotCapturePlan{source.input(Kind), data.view()};
+  auto input = c::MappedPilotCapturePlan{source.input(Kind), data.view()};
+  if (exact_source_capacity)
+    for (std::size_t i = 0U; i < 2U; ++i) {
+      const auto count = input.scheduled.phases[i].offered_count;
+      input.scheduled.service.capacity[i] = {count, count};
+      input.scheduled.service.session.phases[i].producer_attempt_limit = count;
+    }
   using Runtime = c::MappedServiceRuntime<Clock, test_support::DiscoveryTestRelax,
                                           c::PilotRuntimePolicy<Kind, Emitter>, Memory,
                                           test::SoftwareStackOperations>;
@@ -207,6 +214,18 @@ TEST(MappedPilotCapture, FailedMeasurementRetainsOriginalWarmupAndSharedData) {
   check_mapped<protocol::QueuePackage::l1>(data, true);
   EXPECT_TRUE(data.release());
 }
+TEST(MappedPilotCapture, ExactSourceCapacitiesRetainBothPhasesInAllPackages) {
+  c::MappedPilotData<Memory> data(data_plan(plan(protocol::QueuePackage::r0),
+                                            test::software_stack_plan().owner_cpu));
+  ASSERT_TRUE(data.prepare());
+  check_mapped<protocol::QueuePackage::r0>(data, false, true);
+  check_mapped<protocol::QueuePackage::r1>(data, false, true);
+  check_mapped<protocol::QueuePackage::r2>(data, false, true);
+  check_mapped<protocol::QueuePackage::l0>(data, false, true);
+  check_mapped<protocol::QueuePackage::l1>(data, false, true);
+  check_mapped<protocol::QueuePackage::l1>(data, true, true);
+  EXPECT_TRUE(data.release());
+}
 TEST(MappedPilotCapture, ChangedSeedLayoutOrReleasedDataRejectCold) {
   Source source;
   c::MappedPilotData<Memory> data(
@@ -274,6 +293,51 @@ auto native_plan(c::PreparedPilotDataView data, const Source& source)
   return {{std::move(scheduled), data},
           std::move(controls),
           std::string(runner::kSoftwarePrefetchMappingIdT0Only)};
+}
+TEST(NativePilotCapture,
+     ProspectiveExactCountsReduceRawAndMonitorStorageWithoutAllocatingSources) {
+  const auto shared = data_plan(plan(protocol::QueuePackage::r0), 0U);
+  c::MappedPilotData<Memory> data(shared);
+  ASSERT_TRUE(data.prepare());
+  Source source;
+  auto native = native_plan(data.view(), source);
+  native.capture.shared = {};
+  native.capture.scheduled.deadlines = {};
+  auto& scheduled = native.capture.scheduled;
+  auto& service = scheduled.service;
+  constexpr std::array<std::uint64_t, 2U> counts{1'200'000U, 100'000'000U};
+  service.session.phases[1U].duration_ticks = 200'000'000'000'000U;
+  for (std::size_t i = 0U; i < 2U; ++i) {
+    scheduled.phases[i].offered_count = counts[i];
+    scheduled.phases[i].source_horizon_ticks = scheduled.phases[i].source_origin_ticks +
+                                               service.session.phases[i].duration_ticks;
+    service.session.phases[i].producer_attempt_limit = 2U * counts[i];
+    service.session.phases[i].consumer_poll_limit = 4U * counts[i];
+    service.capacity[i] = {2U * counts[i], 2U * counts[i]};
+  }
+  const auto larger = c::prospective_native_pilot_layout(native, shared);
+  for (std::size_t i = 0U; i < 2U; ++i) {
+    service.capacity[i] = {counts[i], counts[i]};
+    service.session.phases[i].producer_attempt_limit = counts[i];
+  }
+  const auto exact = c::prospective_native_pilot_layout(native, shared);
+  for (std::size_t i = 0U; i < 2U; ++i) {
+    const auto wire = storage::make_row_layout(service.run_ids[i].value());
+    EXPECT_EQ(exact.workers.phases[i].raw.producer_bytes,
+              counts[i] * wire.producer_row_bytes);
+    EXPECT_EQ(exact.workers.phases[i].raw.consumer_bytes,
+              counts[i] * wire.consumer_row_bytes);
+    EXPECT_EQ(larger.workers.phases[i].raw.producer_bytes,
+              2U * exact.workers.phases[i].raw.producer_bytes);
+  }
+  EXPECT_EQ(exact.workers.records_bytes, larger.workers.records_bytes);
+  EXPECT_LT(exact.monitor_bytes, larger.monitor_bytes);
+  EXPECT_LT(exact.total_mapping_bytes, larger.total_mapping_bytes);
+  EXPECT_EQ(exact.total_mapping_bytes,
+            std::accumulate(exact.region_bytes.begin(), exact.region_bytes.end(),
+                            std::size_t{0U}) +
+                exact.monitor_bytes + 3U * shared.arena.base_page_bytes);
+  EXPECT_TRUE(data.release());
 }
 TEST(NativePilotCapture,
      LayoutIncludesBothPersistentMappingsAndRejectsMissingCoverage) {

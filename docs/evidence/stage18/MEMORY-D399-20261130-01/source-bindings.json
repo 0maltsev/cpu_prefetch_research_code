@@ -1,0 +1,15 @@
+{
+  "inputs_sha256": {
+    "docs/evidence/stage18/MEMORY-D399-20261130-01/source-selection.json": "0fc87fee3a712e29b2c3e8731a2f633dd1ee9526cb4b977092704b82b03478fc"
+  },
+  "source_modules_sha256": {
+    "check_canonical": "68a914c321d6a5f03e5e1aca687eb9bf09c4245dc074adb5fe116341b0b8b044",
+    "stage17_archive_inverse_native_v1": "5a5e42072355d3db5261258a27e4c654b50bc4497b89ca5652b2aecc6a7b49e0",
+    "stage17_formal_archive_v1": "31cd041dba72d185e63d73fa6b28af0816d944328745e57217f4e14d5568457a",
+    "stage17_raw_stream_decoder_v1": "6a393bbd7c6721f715cd7b23c5a5c59368365ad3e77d950f2337d52089bfcab3",
+    "stage18_archive_predictor_native_v1": "80fb7a1294a422a6fb6d89776e20246ae1b59779f256eb7c74902adeb2b96522",
+    "stage18_archive_predictor_v1": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+    "stage18_cold_archive_v1": "9d9ea8fac850a9319a6dfd8b361f556f8ed6fe4f96765c834bf1b70d1f9700f5",
+    "stage18_native_memory_v1": "a34f03fbdd7f4e187d4b2f8b04302296776efd661cc7fa6793c75c6dd98a58b8"
+  }
+}

@@ -1,0 +1,627 @@
+{
+  "actual_stage18_generated_source_counts_available": false,
+  "candidate_native_layouts_recomputed_for_retained_records": false,
+  "execution_authority": false,
+  "historical_maximum_collection_model_bytes": 30158738768,
+  "historical_maximum_native_control_model_bytes": 12257211728,
+  "historical_requested_native_cap_bytes": 68719476736,
+  "historical_retained_source_vector_bytes": 721593808,
+  "historical_sealed_source_page_bytes": 721657856,
+  "ledger_model_sources_sha256": {
+    "tools/stage17_observation_metadata_model_v1.py": "7d2c4eee695032b21996476eaa5ad45dc24664e6aef3a18e0401cb4c0a1f4876",
+    "tools/stage17_q16c_resource_bounds_v1.py": "9079d005cbc3f72839062ef8622dbb3901e1c2df292daa37b821a714879958db",
+    "tools/stage17_s180_resource_plan_v1.py": "683d10bd25298daec26d1c7823d556b2211fd8df9781c72019684431bafcbcf7"
+  },
+  "ledgers": [
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 741572648,
+      "context_id": "FAR_BEYOND_LLC_L025",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 5628051840,
+        "control_bytes": 135256558,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 8275269456,
+        "native_family_mapping_bytes": 1925623808,
+        "native_mapping_plus_source_vector_bytes": 2647217616,
+        "native_raw_publication_logical_bytes": 2997989520,
+        "raw_publication_logical_floor_bytes": 2997989520,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 26176796496,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 1483556736,
+      "context_id": "FAR_BEYOND_LLC_L050",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6097897600,
+        "control_bytes": 183709402,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 10266242640,
+        "native_family_mapping_bytes": 3446751232,
+        "native_mapping_plus_source_vector_bytes": 4168345040,
+        "native_raw_publication_logical_bytes": 4870026272,
+        "raw_publication_logical_floor_bytes": 4870026272,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 28167769680,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 2225572792,
+      "context_id": "FAR_BEYOND_LLC_L075",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6567743360,
+        "control_bytes": 232162246,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 12257211728,
+        "native_family_mapping_bytes": 4967874560,
+        "native_mapping_plus_source_vector_bytes": 5689468368,
+        "native_raw_publication_logical_bytes": 6741870600,
+        "raw_publication_logical_floor_bytes": 6741870600,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 30158738768,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 742590296,
+      "context_id": "FAR_L2_L025",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 5572429696,
+        "control_bytes": 129547558,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 8217541968,
+        "native_family_mapping_bytes": 1923518464,
+        "native_mapping_plus_source_vector_bytes": 2645112272,
+        "native_raw_publication_logical_bytes": 2995602272,
+        "raw_publication_logical_floor_bytes": 2995602272,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 26119069008,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 1482302584,
+      "context_id": "FAR_L2_L050",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6042295936,
+        "control_bytes": 178002514,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 10208601168,
+        "native_family_mapping_bytes": 3444711424,
+        "native_mapping_plus_source_vector_bytes": 4166305232,
+        "native_raw_publication_logical_bytes": 4868486600,
+        "raw_publication_logical_floor_bytes": 4868486600,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 28110128208,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 2226316344,
+      "context_id": "FAR_L2_L075",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6512123776,
+        "control_bytes": 226453510,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 12199494992,
+        "native_family_mapping_bytes": 4965777408,
+        "native_mapping_plus_source_vector_bytes": 5687371216,
+        "native_raw_publication_logical_bytes": 6739344544,
+        "raw_publication_logical_floor_bytes": 6739344544,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 30101022032,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 741313648,
+      "context_id": "FAR_LLC_L025",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 5575875456,
+        "control_bytes": 129902902,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 8221155664,
+        "native_family_mapping_bytes": 1923686400,
+        "native_mapping_plus_source_vector_bytes": 2645280208,
+        "native_raw_publication_logical_bytes": 2996276728,
+        "raw_publication_logical_floor_bytes": 2996276728,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 26122682704,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 1483582192,
+      "context_id": "FAR_LLC_L050",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6045718656,
+        "control_bytes": 178355482,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 10212114000,
+        "native_family_mapping_bytes": 3444801536,
+        "native_mapping_plus_source_vector_bytes": 4166395344,
+        "native_raw_publication_logical_bytes": 4867711008,
+        "raw_publication_logical_floor_bytes": 4867711008,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 28113641040,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 2225219072,
+      "context_id": "FAR_LLC_L075",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6515566976,
+        "control_bytes": 226808590,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 12203097936,
+        "native_family_mapping_bytes": 4965937152,
+        "native_mapping_plus_source_vector_bytes": 5687530960,
+        "native_raw_publication_logical_bytes": 6740016352,
+        "raw_publication_logical_floor_bytes": 6740016352,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 30104624976,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 741307728,
+      "context_id": "NEAR_BEYOND_LLC_L025",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 5628054400,
+        "control_bytes": 135256822,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 8275280208,
+        "native_family_mapping_bytes": 1925632000,
+        "native_mapping_plus_source_vector_bytes": 2647225808,
+        "native_raw_publication_logical_bytes": 2998336568,
+        "raw_publication_logical_floor_bytes": 2998336568,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 26176807248,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 1483889736,
+      "context_id": "NEAR_BEYOND_LLC_L050",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6097895040,
+        "control_bytes": 183709138,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 10266231888,
+        "native_family_mapping_bytes": 3446743040,
+        "native_mapping_plus_source_vector_bytes": 4168336848,
+        "native_raw_publication_logical_bytes": 4869654696,
+        "raw_publication_logical_floor_bytes": 4869654696,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 28167758928,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 2225611864,
+      "context_id": "NEAR_BEYOND_LLC_L075",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6567743360,
+        "control_bytes": 232162246,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 12257211728,
+        "native_family_mapping_bytes": 4967874560,
+        "native_mapping_plus_source_vector_bytes": 5689468368,
+        "native_raw_publication_logical_bytes": 6741653208,
+        "raw_publication_logical_floor_bytes": 6741653208,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 30158738768,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 741421984,
+      "context_id": "NEAR_L2_L025",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 5572439936,
+        "control_bytes": 129548614,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 8217584976,
+        "native_family_mapping_bytes": 1923551232,
+        "native_mapping_plus_source_vector_bytes": 2645145040,
+        "native_raw_publication_logical_bytes": 2996294776,
+        "raw_publication_logical_floor_bytes": 2996294776,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 26119112016,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 1483755648,
+      "context_id": "NEAR_L2_L050",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6042283136,
+        "control_bytes": 178001194,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 10208547408,
+        "native_family_mapping_bytes": 3444670464,
+        "native_mapping_plus_source_vector_bytes": 4166264272,
+        "native_raw_publication_logical_bytes": 4868072512,
+        "raw_publication_logical_floor_bytes": 4868072512,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 28110074448,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 2225737072,
+      "context_id": "NEAR_L2_L075",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6512128896,
+        "control_bytes": 226454038,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 12199516496,
+        "native_family_mapping_bytes": 4965793792,
+        "native_mapping_plus_source_vector_bytes": 5687387600,
+        "native_raw_publication_logical_bytes": 6739393184,
+        "raw_publication_logical_floor_bytes": 6739393184,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 30101043536,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 742050392,
+      "context_id": "NEAR_LLC_L025",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 5575869056,
+        "control_bytes": 129902242,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 8221128784,
+        "native_family_mapping_bytes": 1923665920,
+        "native_mapping_plus_source_vector_bytes": 2645259728,
+        "native_raw_publication_logical_bytes": 2995896392,
+        "raw_publication_logical_floor_bytes": 2995896392,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 26122655824,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 1483796200,
+      "context_id": "NEAR_LLC_L050",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6045717376,
+        "control_bytes": 178355350,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 10212108624,
+        "native_family_mapping_bytes": 3444797440,
+        "native_mapping_plus_source_vector_bytes": 4166391248,
+        "native_raw_publication_logical_bytes": 4868062400,
+        "raw_publication_logical_floor_bytes": 4868062400,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 28113635664,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    },
+    {
+      "candidate_native_layout": null,
+      "candidate_raw_buffer_saving_bytes": 2226249448,
+      "context_id": "NEAR_LLC_L075",
+      "historical_metadata_model": {
+        "cold_heap_model_bytes": 6515558016,
+        "control_bytes": 226807666,
+        "fixed_pilot_metadata_allowance_bytes": 4194304,
+        "model_caveat": "Symbolic type-width/allocation envelope, not allocator/RSS certification",
+        "region_count": 9
+      },
+      "historical_publication_ledger": {
+        "allocator_rss_certified": false,
+        "execution_authority": false,
+        "external_requested_caps_bytes": {
+          "archive_broker_requested": 2147483648,
+          "archive_codec_requested": 2147483648,
+          "parent_requested": 4294967296,
+          "sealed_source_pages": 721657856,
+          "source_child_requested": 8589934592
+        },
+        "native_control_model_bytes": 12203060304,
+        "native_family_mapping_bytes": 4965908480,
+        "native_mapping_plus_source_vector_bytes": 5687502288,
+        "native_raw_publication_logical_bytes": 6739313328,
+        "raw_publication_logical_floor_bytes": 6739313328,
+        "schema_version": "cpu-prefetch-stage18-publication-memory-ledger/1",
+        "whole_collection_model_bytes": 30104587344,
+        "whole_memory_upper_bound_bytes": null,
+        "whole_resource_profile_qualified": false
+      },
+      "sink_retention_assumption": "Synchronous directory sink retains no payload after return; OS file cache/external admission not certified"
+    }
+  ],
+  "persistent_six_context_mapping_bytes": 376791040,
+  "production_profile_qualified": false,
+  "scientific_design_changed": false,
+  "selected_captures_candidate_raw_capacity_sum_bytes": 26698970896,
+  "selected_captures_original_raw_capacity_sum_bytes": 53404817280,
+  "selected_captures_raw_capacity_saving_bytes": 26705846384,
+  "selected_captures_saving_fraction": {
+    "denominator": 53404817280,
+    "numerator": 26705846384
+  },
+  "source_bindings_sha256": "cc544b81de563c29bc3326ae27cc23f31efc2dfa40e996bdf81d4d1bc53a5fa0",
+  "source_inputs_sha256": "d0b4b0be59ed75f85e3032f099c71772614d1888663245fcc86286abf2b02f1f",
+  "source_study_elapsed_ns": 16505843641,
+  "status": "PASSED",
+  "verified_contexts": 18,
+  "whole_capture_memory_upper_bound_bytes": null
+}

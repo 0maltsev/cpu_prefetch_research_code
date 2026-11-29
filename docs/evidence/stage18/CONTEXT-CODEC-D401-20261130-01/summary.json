@@ -1,0 +1,37 @@
+{
+  "all_contexts_or_long_windows_production_qualified": false,
+  "canonical_bytes": 26696930576,
+  "contexts": 18,
+  "elapsed_ns": 761163131245,
+  "execution_authority": false,
+  "new_container_publication_verified": false,
+  "new_research_measurements": 0,
+  "original_physical_bytes": 4073968377,
+  "phase18_authority": false,
+  "profiles": [
+    {
+      "component_accounted_container_bytes": 1806172565,
+      "compression_call_ns": 173784945847,
+      "level": 7,
+      "ratio_to_original": {
+        "denominator": 4073968377,
+        "numerator": 1806172565
+      }
+    },
+    {
+      "component_accounted_container_bytes": 1760041030,
+      "compression_call_ns": 234635590612,
+      "level": 9,
+      "ratio_to_original": {
+        "denominator": 4073968377,
+        "numerator": 1760041030
+      }
+    }
+  ],
+  "source_archives": 72,
+  "source_bindings_sha256": "882094b43854de8a1ab2d3bbdf725bb823082269f9b5c47a92df1bd32ece69fb",
+  "source_comparison_sha256": "0fa11fedfc97e388080080549748f89bdb550914fd2791d9f85de70dc71db357",
+  "source_physical_and_canonical_hashes_verified": true,
+  "status": "PASSED",
+  "whole_campaign_estimate_qualified": false
+}

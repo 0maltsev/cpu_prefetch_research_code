@@ -1,0 +1,20 @@
+{
+  "active_profile_changed": false,
+  "draft_amendment": {
+    "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-QHCB8-v1.md",
+    "sha256": "6bf5d106bd1c339c8414bd2811121b2d739d57fce6571431a2d135012304e7f0",
+    "size_bytes": 1851
+  },
+  "execution_authority": false,
+  "proposed_content": {
+    "config/stage18/proposals/d402-qhcb8-v1.json": {
+      "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+      "size_bytes": 18224
+    },
+    "docs/decisions/0402-stage18-eight-block-pilot-design-proposal.md": {
+      "sha256": "88e151b6069ed509f2daf5338784550497ab68ff3f1948b132f0c09bfa411d59",
+      "size_bytes": 11699
+    }
+  },
+  "status": "PROPOSED_NOT_ACTIVE"
+}

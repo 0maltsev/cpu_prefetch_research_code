@@ -1,0 +1,240 @@
+{
+  "archives": [
+    {
+      "archive_name": "cd8de7217dd6bb2c2481bec98073b5d4df5eccc9a0824d499e37a83180462e65.cpfa",
+      "canonical_sha256": "5371f3ad66ebb7a4cace149ff857f2da8498fbffaae5e81a21f38209c4ce9160",
+      "canonical_size_bytes": 33028399,
+      "context_id": "FAR_BEYOND_LLC_L025",
+      "header_sha256": "8857e5f77d2a8414168bf82a38ebf96256d894bc5d6deda975e29731ac627076",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "65dc17e8e9ddb78e50579809178f3631cf2a43ff0840391af644416911fe427f",
+        "size_bytes": 1353532
+      }
+    },
+    {
+      "archive_name": "baa6c3bd5cc578f360074e52ebad46540a190021fc3d9b17786407d4874b7372.cpfa",
+      "canonical_sha256": "f68cfad150d8177bfdd1eaeadbaad8c209f45835fb1c8a1ddaf7b706471ab269",
+      "canonical_size_bytes": 59457404,
+      "context_id": "FAR_BEYOND_LLC_L050",
+      "header_sha256": "1eed1a402ddb6d4b74889a98b759bf3214793cc1951a4ed201d12f18cab09cc8",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "58fba9c7485db0159d5241ae947bee06d52c43661fea621cddb4344fbfa9a977",
+        "size_bytes": 2491887
+      }
+    },
+    {
+      "archive_name": "52bd80ccbcb40798173fade194e3cf55cb485f5da90c8405e127186a8f015d38.cpfa",
+      "canonical_sha256": "6c9a4296f38bde57de431d3bef833fee6bffe5f72f1f60045ce4cdced962525a",
+      "canonical_size_bytes": 85886343,
+      "context_id": "FAR_BEYOND_LLC_L075",
+      "header_sha256": "531b5be4b36e2472d1820f4d145a2ac9bb29b8585b52a7b8d634a63924d52873",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "a31cdbe5067a6901cf24b17a7057e1648ffa6f1009141a8a4dd4caf2326ee60d",
+        "size_bytes": 3633285
+      }
+    },
+    {
+      "archive_name": "702aa362ad82854d1d201f2e4b0aa607ac96dd8c210acef543df5f9e51108a28.cpfa",
+      "canonical_sha256": "7609b5194a0dad1019be48e32ac7f7f96ab6f59cdd9d578612a500faffa936c0",
+      "canonical_size_bytes": 29914309,
+      "context_id": "FAR_L2_L025",
+      "header_sha256": "5d23124acafa1e5411bdb9377be61de8513a5dde5d58e3b80c4a66bb2a660680",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "1cd1fce2ceab0a1da3f7f66c9f6075a64581aa9114ced5ad6e0656a2bdb9c75e",
+        "size_bytes": 1222168
+      }
+    },
+    {
+      "archive_name": "25ffb97f4b4937190545a63ef723aad69601d3c8496b1ef6b35914cca661fa82.cpfa",
+      "canonical_sha256": "09cec4728ebe41d40f7419548923679229ffe71413ee00ef3d26eab39c125d81",
+      "canonical_size_bytes": 56344454,
+      "context_id": "FAR_L2_L050",
+      "header_sha256": "0cb5f43a362df06f954e5679e6188572b829667d0dfab4512edc677c7db8767f",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "46851415b34a83b23d19f0d34f58f34ff6cfe0c28bb7b07b5979451b85142771",
+        "size_bytes": 2365878
+      }
+    },
+    {
+      "archive_name": "2f17c51b174c8cf1db8f2d66bd882da541b8a6890d9ab796c82764ba9935d525.cpfa",
+      "canonical_sha256": "8647cf413685e7cdc37fd6800cccf7dde6e378f3a24b1b803b318ac8eb09491c",
+      "canonical_size_bytes": 82772321,
+      "context_id": "FAR_L2_L075",
+      "header_sha256": "79bbd7c0c708b8e4d0ac87232441a55f9ca31293d25bbe78bd620cecc8fd8805",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "ae5567b4e7d19b3a98f0a241b8d5d5bc9249ad398b9d2f60a282adfd848061f7",
+        "size_bytes": 3528027
+      }
+    },
+    {
+      "archive_name": "b4d5bcf1ff8849f77a697ebfd4da0424ca1b476b13b49ac7c5e03db2bc5a2e92.cpfa",
+      "canonical_sha256": "484b3964d5f593d7150e741cc6fd6db06d97586de90c96ddd26464eeb060b7d0",
+      "canonical_size_bytes": 30108188,
+      "context_id": "FAR_LLC_L025",
+      "header_sha256": "801d33c48c6790f0ad2e9dde7ca4753ecea4e4bafe4bc0e8fccd43bbc1e15b07",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "8ce867ad1bbbea3476b111b4334a385584e4e03957cf554d8887bf8312cbd04e",
+        "size_bytes": 1248658
+      }
+    },
+    {
+      "archive_name": "81b237f7529c933482a594b3540938fcd2ad93fbe90647bbd94b419b3fba55a5.cpfa",
+      "canonical_sha256": "4582fde95270a9c92b9038dbb584b42d9f2e1a35fe9d80e3098dc8de10c272ad",
+      "canonical_size_bytes": 56537024,
+      "context_id": "FAR_LLC_L050",
+      "header_sha256": "1d875e1753df3fc05e791c28a06a586ec6990e0806fd729eca71265e4f1efb51",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "3dd5095360fae2febafa8184b701ac43f05b1ded5993c47ce707ce83582ebad1",
+        "size_bytes": 2377308
+      }
+    },
+    {
+      "archive_name": "7732d0980841c6fca04573d6a296624000b7d2a57e13e709b22abd1c4974534f.cpfa",
+      "canonical_sha256": "7e5975298bf5317ca37584bae1768c9ecb6da6fc2a18e421e065d8268008e4ec",
+      "canonical_size_bytes": 82966188,
+      "context_id": "FAR_LLC_L075",
+      "header_sha256": "d2b8801d9cce7df4997d3a83ff5ee3fc7541681995664531d2c259bd6ba4af5b",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "b8cd63705e0421466e8f2b49a39e56531d3516065f00e5bcb453ed34d02f8b26",
+        "size_bytes": 3549104
+      }
+    },
+    {
+      "archive_name": "2c12bf57e3e8be36c7de5bb8563b63629f24d24d861ff94b99d2b3065786532d.cpfa",
+      "canonical_sha256": "960b0e6a52457b545937d442b199924c74c836287114bb3f2c72665630d4d440",
+      "canonical_size_bytes": 33014292,
+      "context_id": "NEAR_BEYOND_LLC_L025",
+      "header_sha256": "90643a447715dd23ce62736eaffaa67dbba2611ef60853aafe3bf6eebe1770b8",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "b6ad680515a901cf28881e79eeb1611d48a41f619250bf89f0dc8e761d9a14f6",
+        "size_bytes": 1342857
+      }
+    },
+    {
+      "archive_name": "a59d51faae453341d4a10150864b4ebc7214d0a65df845439df820d9fa794fc5.cpfa",
+      "canonical_sha256": "3ef1103d68bd2e0ee72f4c7dbe70f8c6a8a4b56e234d49eaf9b926acbf56a28b",
+      "canonical_size_bytes": 59442966,
+      "context_id": "NEAR_BEYOND_LLC_L050",
+      "header_sha256": "47c9f01abcf8532e44e0e8f4a12bfa97bf82050d5c4e7d23d74d2982d42667ab",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "dc9a0e2afca6b205bfe8d26682fe495cd211afbec258b18647bb30fe16de9bb0",
+        "size_bytes": 2474201
+      }
+    },
+    {
+      "archive_name": "5d735fe1ab8df3150ec1b69c5efd832a57d00fe58cf22b2c9b7d67aeaec3dfc1.cpfa",
+      "canonical_sha256": "c52022bcbf2b59a0751d5de7992acbf57aa0d3b805576797c386ae41d4c0fa46",
+      "canonical_size_bytes": 85886307,
+      "context_id": "NEAR_BEYOND_LLC_L075",
+      "header_sha256": "5b815c35157d3f8beadd3699e30b55619cecce5541324c7c78dea65a79a9a9b3",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "5d23e3e15ed807ce08f53fa7bbd1842e23c6397cc20566f554ce07d23da8b93b",
+        "size_bytes": 3624191
+      }
+    },
+    {
+      "archive_name": "af0ae071c41880b08366e8049c3bde0e13d5738cd9189765209ece86b6d9b416.cpfa",
+      "canonical_sha256": "a9ffdd5c1b077d72400f1375a9b6bbbac5d2526984ce0373eabef53496226efc",
+      "canonical_size_bytes": 29900651,
+      "context_id": "NEAR_L2_L025",
+      "header_sha256": "7cd99c81a9431cc9edd240b658aec9ba7bc769200d86bde391d4bb6e93d62971",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "898c099c7963e4165753cfb9e2d20692c0d3a4f4dd89920358517a2d2d5d64b6",
+        "size_bytes": 1226840
+      }
+    },
+    {
+      "archive_name": "95dd6f3a28d55f1ec7fb7eb3cddfe19807816ed902fa546030d445b1ef968acc.cpfa",
+      "canonical_sha256": "944e119337ba2912164d5a624d9dcdcff4e9d9cb204dff9794e50839966927c6",
+      "canonical_size_bytes": 56329543,
+      "context_id": "NEAR_L2_L050",
+      "header_sha256": "84af193dff3d095045b23716fefd6537c3aecaf193690cd7f8111eeb280d0fed",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "cf24135961dadbdc2d6e34c54a1d16b1fcb1f3b3a98aa9ff3c1e8d30d469d071",
+        "size_bytes": 2374322
+      }
+    },
+    {
+      "archive_name": "e9a57884b3bff7e3bedc474728358d35ae615a6bcb402618a0ea9ea6006185a7.cpfa",
+      "canonical_sha256": "702a99991ff1f519a9d2a06efd9931a1600d92ef0b2e7ebc2b4658b76e317d6b",
+      "canonical_size_bytes": 82772688,
+      "context_id": "NEAR_L2_L075",
+      "header_sha256": "2809852e1e16c42d09c12424929c1e588969dcb4911c3dab8032fadb89e88f06",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "2cf58cbb39b9d001b2de316d6593507544d1f243aed31c6f90a610778489f300",
+        "size_bytes": 3534916
+      }
+    },
+    {
+      "archive_name": "4cdff9b870a625fdde861a6a3dbe3048f24a05dba8e0115ad187eac6d11bbe45.cpfa",
+      "canonical_sha256": "7a17435ba4996c9ba10c0603b48ec0dd1550d6f36b05cabfd0e1057416b74334",
+      "canonical_size_bytes": 30093577,
+      "context_id": "NEAR_LLC_L025",
+      "header_sha256": "69f1f43fd5c9400b614cfe916c397b828d5a070079bad1bab82cfeb35cbc1ff5",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "337524bb321f49ac1606c7fd9c4e167e7ed4c325b935f9bac3fe37ccadf7d158",
+        "size_bytes": 1255439
+      }
+    },
+    {
+      "archive_name": "ba1cb4131a3bc83014911a7fead5551298db347d76dede10a2b808b73fbe60de.cpfa",
+      "canonical_sha256": "dcecf2d12a3a77344265050be4c815b40a12c1bfd432f779cfe116c8516f8707",
+      "canonical_size_bytes": 56522740,
+      "context_id": "NEAR_LLC_L050",
+      "header_sha256": "1d112a31fd31f5bff17f14ccc75ed5077f3e76b529f819af9f19005d810a3e78",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "fd68d2273e49540855697659d5b30b8777c24b3e5b70385582e2dd5ec3f81e2f",
+        "size_bytes": 2367050
+      }
+    },
+    {
+      "archive_name": "7727599e21cfb1adfad154f56c9372a0d7ebe81c04048798433f30da0409699f.cpfa",
+      "canonical_sha256": "cf07e4000388b4560b1e28f61246304efd657b4f3eb725dc2dc5b98b4d855c74",
+      "canonical_size_bytes": 82965678,
+      "context_id": "NEAR_LLC_L075",
+      "header_sha256": "6f6b82d9cd1cf21d3a857573d4222533f53e55b117365ec941e222a7eabd36fd",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "0a7daa7c42b96422339bbbff7eb2bd317caad9d0038363a71b59ab0dc62549d2",
+        "size_bytes": 3573857
+      }
+    }
+  ],
+  "selection_rule": "MAX_RETAINED_CONTROL_CANONICAL_BYTES_PER_CONTEXT_THEN_ARCHIVE_NAME",
+  "source_census_sha256": "6cd3d7a352c552455b5473a88cbf3440c03a0633e306dce6d7eb6c95fb49cb52"
+}

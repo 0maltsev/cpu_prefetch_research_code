@@ -1,0 +1,152 @@
+{
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "d65de88d96f77ec9f98e957782e220d6e5f537916be5e9b8165f71267344e05c",
+      "size_bytes": 214626
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "2fbb8f2b930485fe66f53d7dd499f03c5b6adcb4ec3fdee8b21462ffaf18efe5",
+      "size_bytes": 166704
+    },
+    {
+      "path": "README.md",
+      "sha256": "700cd22f2e6be7dc4770ffdada27c6f3ebae46d5ad9205bc9665753e0c9fdbfa",
+      "size_bytes": 173616
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "463f334f3aab0499d2c13aacdc6618205fc16c23369656ec5acb23315f5885cd",
+      "size_bytes": 192533
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+      "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+      "size_bytes": 8722
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "dcf657bf187dd67eb0e8e150bad5372c49dcba602a6352f3355c7f4a8f2e184b",
+      "size_bytes": 8756
+    },
+    {
+      "path": "docs/decisions/0397-stage18-control-array-resource-bounds.md",
+      "sha256": "f99c21aecc0f6fef37c055dc16887f879ebf2874e63c78e81a9d1cf7ff229bec",
+      "size_bytes": 3494
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/REPORT.md",
+      "sha256": "c3026cfb3a6ca8318f6f36e399a1f9edc96b039a9038fc888f8817f28c053004",
+      "size_bytes": 6797
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/ctest.log",
+      "sha256": "3992684dfb41464887f0d41df58128362e4abcd65da259cf93da27dca4146177",
+      "size_bytes": 1378
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/document-baseline-check.log",
+      "sha256": "4bb5cbdc722081bb3f38797ff8cc9590da82f8f32f1ead3f590c2db3813ea9d9",
+      "size_bytes": 170
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/post-study-stand-state.json",
+      "sha256": "5b60ddce7113141a8cefd6612afc80d67df9921dc547f47cf64f8a9866aad418",
+      "size_bytes": 956
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/probe-body.py",
+      "sha256": "9402e4acbc9c3bc3c09eea1ca0b6f5bb9e12bc96e376f0e8deeeda5a4377dda9",
+      "size_bytes": 11347
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/probe-launcher.py",
+      "sha256": "97b5b60087fe62311e94a5f90ce33446ea79512c094914e79ef1576680a84580",
+      "size_bytes": 117080
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/python-development-checks.log",
+      "sha256": "9ec9e3c52e7908b746c625587944c7e1eb71f90fc834fbb4527d510523684dd2",
+      "size_bytes": 105
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/repository-checks.log",
+      "sha256": "c18b4352492ef85d7144d508f420ff0aa477f823d332da570f4d7bebca5cd44d",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/source-bindings.json",
+      "sha256": "d7eec5080d131e5a99cb4f3b3e143357755731c202cb32306d70ec3eca272d2e",
+      "size_bytes": 1171
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/source-selection.json",
+      "sha256": "0fc87fee3a712e29b2c3e8731a2f633dd1ee9526cb4b977092704b82b03478fc",
+      "size_bytes": 10674
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/stand-progress.log",
+      "sha256": "787fb091f5f2ed71a6e8e7a14cb15581301c0222df46e8b3d3cb8af0898753d6",
+      "size_bytes": 1133
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/stand-study.json",
+      "sha256": "232298b6a678a80247eae05d6cb3eee3aa1fd27832d31085452c516d6c379c70",
+      "size_bytes": 60963
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/summary.json",
+      "sha256": "dfbf04607435990fb4c3a804c42ba414d74d3059d3777c8aa378bbda6260db54",
+      "size_bytes": 1309
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D397-20261130-01/verify_study.py",
+      "sha256": "f44aaa0cb67772de679386ddf8147052620071f433dfa85c45a91945424c5c30",
+      "size_bytes": 5112
+    },
+    {
+      "path": "src/runner/stage17_discovery_publication.cpp",
+      "sha256": "27faf8bf3d16d7566f4d10e266a4a6a46ddf638691dba747a0a4c9cc57d11413",
+      "size_bytes": 96220
+    },
+    {
+      "path": "tests/test_stage18_control_budget_v1.py",
+      "sha256": "bfe097497f571f7733ad1d0a3d47a22983ef06461ba5034fe928c7d88594fd23",
+      "size_bytes": 4902
+    },
+    {
+      "path": "tools/stage17_discovery_validation_v3.py",
+      "sha256": "0a8c3f066b035c9ce38cfe405ad5bcf4d14272eaa71fcebc0de36d4147b7b12f",
+      "size_bytes": 70322
+    },
+    {
+      "path": "tools/stage17_s180_capture_controls_v1.py",
+      "sha256": "3e18e7a81f2a7c7965c4802669c06aaa48dec053b295a744b8c24e426b3e3afa",
+      "size_bytes": 18618
+    },
+    {
+      "path": "tools/stage17_s180_capture_validation_v1.py",
+      "sha256": "cfd9c0dc75b673c85fd3ce999e0f1db83af2d2055c90d1c46cd1e4304b42b1b7",
+      "size_bytes": 33107
+    },
+    {
+      "path": "tools/stage17_s180_resource_plan_v1.py",
+      "sha256": "683d10bd25298daec26d1c7823d556b2211fd8df9781c72019684431bafcbcf7",
+      "size_bytes": 21243
+    },
+    {
+      "path": "tools/stage18_control_budget_v1.py",
+      "sha256": "e7b4fcc4bc6f55d6399fff1e9393b907e9709ec1a1c4062f4abdc4ee174e88fb",
+      "size_bytes": 5041
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-engineering-evidence-manifest/1",
+  "self_excluded": true,
+  "source_base_revision": "aff7077"
+}

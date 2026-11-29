@@ -1,0 +1,1772 @@
+{
+  "address_space_cap_bytes": 2147483648,
+  "affinity_cpu_requested": 2,
+  "affinity_cpus_verified": [
+    2
+  ],
+  "controls": [
+    {
+      "archive_name": "cd8de7217dd6bb2c2481bec98073b5d4df5eccc9a0824d499e37a83180462e65.cpfa",
+      "canonical_control_bytes": 33028399,
+      "canonical_sha256": "5371f3ad66ebb7a4cace149ff857f2da8498fbffaae5e81a21f38209c4ce9160",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 4176428,
+          "producer_row_bytes": 168,
+          "producer_rows": 4176428
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 8442057,
+          "producer_row_bytes": 168,
+          "producer_rows": 8442057
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 14590144,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 58360576,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 3735071560,
+        "raw_mapping_pages_lower_bound": 911884,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 10106791930,
+      "context_id": "FAR_BEYOND_LLC_L025",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 29655648,
+      "execution_authority": false,
+      "execution_ordinal": 83,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3372751,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 5794816,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 23179264,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 1483467344,
+        "raw_mapping_pages_lower_bound": 362176,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "65dc17e8e9ddb78e50579809178f3631cf2a43ff0840391af644416911fe427f",
+        "size_bytes": 1353532
+      },
+      "packed_heap_bytes_required": 32768000,
+      "queried_page_pairs": 1647530,
+      "region_bytes": [
+        20054016,
+        841969664,
+        641503232,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        75497472,
+        101720064
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 6590228,
+        "array_json_upper_bound_bytes": 69196368,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 32768000,
+        "queried_page_pairs": 1647530,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "baa6c3bd5cc578f360074e52ebad46540a190021fc3d9b17786407d4874b7372.cpfa",
+      "canonical_control_bytes": 59457404,
+      "canonical_sha256": "f68cfad150d8177bfdd1eaeadbaad8c209f45835fb1c8a1ddaf7b706471ab269",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 8352855,
+          "producer_row_bytes": 168,
+          "producer_rows": 8352855
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 333484854,
+          "producer_row_bytes": 168,
+          "producer_rows": 333484854
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 395249872,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": true,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 1580999488,
+        "packed_heap_provably_exceeds_limit": true,
+        "raw_buffer_bytes": 101183961864,
+        "raw_mapping_pages_lower_bound": 24703117,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 199623274728,
+      "context_id": "FAR_BEYOND_LLC_L050",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 56084472,
+      "execution_authority": false,
+      "execution_ordinal": 106,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3372932,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 11589616,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 46358464,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 2966934096,
+        "raw_mapping_pages_lower_bound": 724351,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "58fba9c7485db0159d5241ae947bee06d52c43661fea621cddb4344fbfa9a977",
+        "size_bytes": 2491887
+      },
+      "packed_heap_bytes_required": 56360960,
+      "queried_page_pairs": 3115798,
+      "region_bytes": [
+        40091648,
+        1683939328,
+        1283002368,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        75497472,
+        101720064
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 12463300,
+        "array_json_upper_bound_bytes": 130863624,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 56360960,
+        "queried_page_pairs": 3115798,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "52bd80ccbcb40798173fade194e3cf55cb485f5da90c8405e127186a8f015d38.cpfa",
+      "canonical_control_bytes": 85886343,
+      "canonical_sha256": "6c9a4296f38bde57de431d3bef833fee6bffe5f72f1f60045ce4cdced962525a",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 12529283,
+          "producer_row_bytes": 168,
+          "producer_rows": 12529283
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 207542528,
+          "producer_row_bytes": 168,
+          "producer_rows": 207542528
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 254458048,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 1017832192,
+        "packed_heap_provably_exceeds_limit": true,
+        "raw_buffer_bytes": 65141256056,
+        "raw_mapping_pages_lower_bound": 15903628,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 82822989898,
+      "context_id": "FAR_BEYOND_LLC_L075",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 82513296,
+      "execution_authority": false,
+      "execution_ordinal": 87,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3373047,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 17384400,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 69537600,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 4450401440,
+        "raw_mapping_pages_lower_bound": 1086525,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "a31cdbe5067a6901cf24b17a7057e1648ffa6f1009141a8a4dd4caf2326ee60d",
+        "size_bytes": 3633285
+      },
+      "packed_heap_bytes_required": 79429632,
+      "queried_page_pairs": 4584066,
+      "region_bytes": [
+        60133376,
+        2525904896,
+        1924501504,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        75497472,
+        101720064
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 18336372,
+        "array_json_upper_bound_bytes": 192530880,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 79429632,
+        "queried_page_pairs": 4584066,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "702aa362ad82854d1d201f2e4b0aa607ac96dd8c210acef543df5f9e51108a28.cpfa",
+      "canonical_control_bytes": 29914309,
+      "canonical_sha256": "7609b5194a0dad1019be48e32ac7f7f96ab6f59cdd9d578612a500faffa936c0",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 4176428,
+          "producer_row_bytes": 168,
+          "producer_rows": 4176428
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 6050627,
+          "producer_row_bytes": 168,
+          "producer_rows": 6050627
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 11825056,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 47300224,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 3027208280,
+        "raw_mapping_pages_lower_bound": 739066,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 7243782121,
+      "context_id": "FAR_L2_L025",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 26541648,
+      "execution_authority": false,
+      "execution_ordinal": 175,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3372661,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 5794816,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 23179264,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 1483467344,
+        "raw_mapping_pages_lower_bound": 362176,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "1cd1fce2ceab0a1da3f7f66c9f6075a64581aa9114ced5ad6e0656a2bdb9c75e",
+        "size_bytes": 1222168
+      },
+      "packed_heap_bytes_required": 30146560,
+      "queried_page_pairs": 1474530,
+      "region_bytes": [
+        20025344,
+        841969664,
+        641503232,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        36864,
+        57344
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 5898228,
+        "array_json_upper_bound_bytes": 61930368,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 30146560,
+        "queried_page_pairs": 1474530,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "25ffb97f4b4937190545a63ef723aad69601d3c8496b1ef6b35914cca661fa82.cpfa",
+      "canonical_control_bytes": 56344454,
+      "canonical_sha256": "09cec4728ebe41d40f7419548923679229ffe71413ee00ef3d26eab39c125d81",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 8352855,
+          "producer_row_bytes": 168,
+          "producer_rows": 8352855
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 284707118,
+          "producer_row_bytes": 168,
+          "producer_rows": 284707118
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 338850608,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": true,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 1355402432,
+        "packed_heap_provably_exceeds_limit": true,
+        "raw_buffer_bytes": 86745752008,
+        "raw_mapping_pages_lower_bound": 21178163,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 170425032705,
+      "context_id": "FAR_L2_L050",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 52971624,
+      "execution_authority": false,
+      "execution_ordinal": 48,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3372830,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 11589616,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 46358464,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 2966934096,
+        "raw_mapping_pages_lower_bound": 724351,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "46851415b34a83b23d19f0d34f58f34ff6cfe0c28bb7b07b5979451b85142771",
+        "size_bytes": 2365878
+      },
+      "packed_heap_bytes_required": 53739520,
+      "queried_page_pairs": 2942862,
+      "region_bytes": [
+        40128512,
+        1683939328,
+        1283002368,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        36864,
+        57344
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 11771556,
+        "array_json_upper_bound_bytes": 123600312,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 53739520,
+        "queried_page_pairs": 2942862,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "2f17c51b174c8cf1db8f2d66bd882da541b8a6890d9ab796c82764ba9935d525.cpfa",
+      "canonical_control_bytes": 82772321,
+      "canonical_sha256": "8647cf413685e7cdc37fd6800cccf7dde6e378f3a24b1b803b318ac8eb09491c",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 12529283,
+          "producer_row_bytes": 168,
+          "producer_rows": 12529283
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 81220778,
+          "producer_row_bytes": 168,
+          "producer_rows": 81220778
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 108398528,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 433594112,
+        "packed_heap_provably_exceeds_limit": true,
+        "raw_buffer_bytes": 27750018056,
+        "raw_mapping_pages_lower_bound": 6774908,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 32412381644,
+      "context_id": "FAR_L2_L075",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 79399440,
+      "execution_authority": false,
+      "execution_ordinal": 159,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3372881,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 17384400,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 69537600,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 4450401440,
+        "raw_mapping_pages_lower_bound": 1086525,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "ae5567b4e7d19b3a98f0a241b8d5d5bc9249ad398b9d2f60a282adfd848061f7",
+        "size_bytes": 3528027
+      },
+      "packed_heap_bytes_required": 76808192,
+      "queried_page_pairs": 4411074,
+      "region_bytes": [
+        60112896,
+        2525904896,
+        1924501504,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        36864,
+        57344
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 17644404,
+        "array_json_upper_bound_bytes": 185265216,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 76808192,
+        "queried_page_pairs": 4411074,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "b4d5bcf1ff8849f77a697ebfd4da0424ca1b476b13b49ac7c5e03db2bc5a2e92.cpfa",
+      "canonical_control_bytes": 30108188,
+      "canonical_sha256": "484b3964d5f593d7150e741cc6fd6db06d97586de90c96ddd26464eeb060b7d0",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 4176428,
+          "producer_row_bytes": 168,
+          "producer_rows": 4176428
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 4411344,
+          "producer_row_bytes": 168,
+          "producer_rows": 4411344
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 9929616,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 39718464,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 2541980512,
+        "raw_mapping_pages_lower_bound": 620601,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 5281240784,
+      "context_id": "FAR_LLC_L025",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 26735472,
+      "execution_authority": false,
+      "execution_ordinal": 153,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3372716,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 5794816,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 23179264,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 1483467344,
+        "raw_mapping_pages_lower_bound": 362176,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "8ce867ad1bbbea3476b111b4334a385584e4e03957cf554d8887bf8312cbd04e",
+        "size_bytes": 1248658
+      },
+      "packed_heap_bytes_required": 30146560,
+      "queried_page_pairs": 1485298,
+      "region_bytes": [
+        20062208,
+        841969664,
+        641503232,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        4718592,
+        6365184
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 5941300,
+        "array_json_upper_bound_bytes": 62382624,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 30146560,
+        "queried_page_pairs": 1485298,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "81b237f7529c933482a594b3540938fcd2ad93fbe90647bbd94b419b3fba55a5.cpfa",
+      "canonical_control_bytes": 56537024,
+      "canonical_sha256": "4582fde95270a9c92b9038dbb584b42d9f2e1a35fe9d80e3098dc8de10c272ad",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 8352855,
+          "producer_row_bytes": 168,
+          "producer_rows": 8352855
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 10606536,
+          "producer_row_bytes": 168,
+          "producer_rows": 10606536
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 21921808,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 87687232,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 5611979736,
+        "raw_mapping_pages_lower_bound": 1370113,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 6349047868,
+      "context_id": "FAR_LLC_L050",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 53164152,
+      "execution_authority": false,
+      "execution_ordinal": 149,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3372872,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 11589616,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 46358464,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 2966934096,
+        "raw_mapping_pages_lower_bound": 724351,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "3dd5095360fae2febafa8184b701ac43f05b1ded5993c47ce707ce83582ebad1",
+        "size_bytes": 2377308
+      },
+      "packed_heap_bytes_required": 53739520,
+      "queried_page_pairs": 2953558,
+      "region_bytes": [
+        40091648,
+        1683939328,
+        1283002368,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        4718592,
+        6365184
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 11814340,
+        "array_json_upper_bound_bytes": 124049544,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 53739520,
+        "queried_page_pairs": 2953558,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "7732d0980841c6fca04573d6a296624000b7d2a57e13e709b22abd1c4974534f.cpfa",
+      "canonical_control_bytes": 82966188,
+      "canonical_sha256": "7e5975298bf5317ca37584bae1768c9ecb6da6fc2a18e421e065d8268008e4ec",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 12529283,
+          "producer_row_bytes": 168,
+          "producer_rows": 12529283
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 333087120,
+          "producer_row_bytes": 168,
+          "producer_rows": 333087120
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 399618976,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": true,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 1598475904,
+        "packed_heap_provably_exceeds_limit": true,
+        "raw_buffer_bytes": 102302455288,
+        "raw_mapping_pages_lower_bound": 24976186,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 132923461339,
+      "context_id": "FAR_LLC_L075",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 79593120,
+      "execution_authority": false,
+      "execution_ordinal": 89,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3373068,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 17384400,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 69537600,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 4450401440,
+        "raw_mapping_pages_lower_bound": 1086525,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "b8cd63705e0421466e8f2b49a39e56531d3516065f00e5bcb453ed34d02f8b26",
+        "size_bytes": 3549104
+      },
+      "packed_heap_bytes_required": 76808192,
+      "queried_page_pairs": 4421834,
+      "region_bytes": [
+        60141568,
+        2525904896,
+        1924501504,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        4718592,
+        6365184
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 17687444,
+        "array_json_upper_bound_bytes": 185717136,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 76808192,
+        "queried_page_pairs": 4421834,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "2c12bf57e3e8be36c7de5bb8563b63629f24d24d861ff94b99d2b3065786532d.cpfa",
+      "canonical_control_bytes": 33014292,
+      "canonical_sha256": "960b0e6a52457b545937d442b199924c74c836287114bb3f2c72665630d4d440",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 4176428,
+          "producer_row_bytes": 168,
+          "producer_rows": 4176428
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 6385482,
+          "producer_row_bytes": 168,
+          "producer_rows": 6385482
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 12212224,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 48848896,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 3126325360,
+        "raw_mapping_pages_lower_bound": 763264,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 7644669099,
+      "context_id": "NEAR_BEYOND_LLC_L025",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 29655792,
+      "execution_authority": false,
+      "execution_ordinal": 58,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3358500,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 5794816,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 23179264,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 1483467344,
+        "raw_mapping_pages_lower_bound": 362176,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "b6ad680515a901cf28881e79eeb1611d48a41f619250bf89f0dc8e761d9a14f6",
+        "size_bytes": 1342857
+      },
+      "packed_heap_bytes_required": 32768000,
+      "queried_page_pairs": 1647538,
+      "region_bytes": [
+        20062208,
+        841969664,
+        641503232,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        75497472,
+        101720064
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 6590260,
+        "array_json_upper_bound_bytes": 69196704,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 32768000,
+        "queried_page_pairs": 1647538,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "a59d51faae453341d4a10150864b4ebc7214d0a65df845439df820d9fa794fc5.cpfa",
+      "canonical_control_bytes": 59442966,
+      "canonical_sha256": "3ef1103d68bd2e0ee72f4c7dbe70f8c6a8a4b56e234d49eaf9b926acbf56a28b",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 8352855,
+          "producer_row_bytes": 168,
+          "producer_rows": 8352855
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 7887437,
+          "producer_row_bytes": 168,
+          "producer_rows": 7887437
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 18777856,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 75111424,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 4807126432,
+        "raw_mapping_pages_lower_bound": 1173616,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 4721401628,
+      "context_id": "NEAR_BEYOND_LLC_L050",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 56084328,
+      "execution_authority": false,
+      "execution_ordinal": 78,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3358638,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 11589616,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 46358464,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 2966934096,
+        "raw_mapping_pages_lower_bound": 724351,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "dc9a0e2afca6b205bfe8d26682fe495cd211afbec258b18647bb30fe16de9bb0",
+        "size_bytes": 2474201
+      },
+      "packed_heap_bytes_required": 56360960,
+      "queried_page_pairs": 3115790,
+      "region_bytes": [
+        40083456,
+        1683939328,
+        1283002368,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        75497472,
+        101720064
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 12463268,
+        "array_json_upper_bound_bytes": 130863288,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 56360960,
+        "queried_page_pairs": 3115790,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "5d735fe1ab8df3150ec1b69c5efd832a57d00fe58cf22b2c9b7d67aeaec3dfc1.cpfa",
+      "canonical_control_bytes": 85886307,
+      "canonical_sha256": "c52022bcbf2b59a0751d5de7992acbf57aa0d3b805576797c386ae41d4c0fa46",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 12529283,
+          "producer_row_bytes": 168,
+          "producer_rows": 12529283
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 15524043,
+          "producer_row_bytes": 168,
+          "producer_rows": 15524043
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 32436672,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 129746688,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 8303784496,
+        "raw_mapping_pages_lower_bound": 2027292,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 6195104358,
+      "context_id": "NEAR_BEYOND_LLC_L075",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 82513296,
+      "execution_authority": false,
+      "execution_ordinal": 164,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3373011,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 17384400,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 69537600,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 4450401440,
+        "raw_mapping_pages_lower_bound": 1086525,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "5d23e3e15ed807ce08f53fa7bbd1842e23c6397cc20566f554ce07d23da8b93b",
+        "size_bytes": 3624191
+      },
+      "packed_heap_bytes_required": 79429632,
+      "queried_page_pairs": 4584066,
+      "region_bytes": [
+        60133376,
+        2525904896,
+        1924501504,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        75497472,
+        101720064
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 18336372,
+        "array_json_upper_bound_bytes": 192530880,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 79429632,
+        "queried_page_pairs": 4584066,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "af0ae071c41880b08366e8049c3bde0e13d5738cd9189765209ece86b6d9b416.cpfa",
+      "canonical_control_bytes": 29900651,
+      "canonical_sha256": "a9ffdd5c1b077d72400f1375a9b6bbbac5d2526984ce0373eabef53496226efc",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 4176428,
+          "producer_row_bytes": 168,
+          "producer_rows": 4176428
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 4356757,
+          "producer_row_bytes": 168,
+          "producer_rows": 4356757
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 9866512,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 39466048,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 2525822760,
+        "raw_mapping_pages_lower_bound": 616657,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 5215888614,
+      "context_id": "NEAR_L2_L025",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 26542224,
+      "execution_authority": false,
+      "execution_ordinal": 84,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3358427,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 5794816,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 23179264,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 1483467344,
+        "raw_mapping_pages_lower_bound": 362176,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "898c099c7963e4165753cfb9e2d20692c0d3a4f4dd89920358517a2d2d5d64b6",
+        "size_bytes": 1226840
+      },
+      "packed_heap_bytes_required": 30146560,
+      "queried_page_pairs": 1474562,
+      "region_bytes": [
+        20058112,
+        841969664,
+        641503232,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        36864,
+        57344
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 5898356,
+        "array_json_upper_bound_bytes": 61931712,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 30146560,
+        "queried_page_pairs": 1474562,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "95dd6f3a28d55f1ec7fb7eb3cddfe19807816ed902fa546030d445b1ef968acc.cpfa",
+      "canonical_control_bytes": 56329543,
+      "canonical_sha256": "944e119337ba2912164d5a624d9dcdcff4e9d9cb204dff9794e50839966927c6",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 8352855,
+          "producer_row_bytes": 168,
+          "producer_rows": 8352855
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 333656414,
+          "producer_row_bytes": 168,
+          "producer_rows": 333656414
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 395448224,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": true,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 1581792896,
+        "packed_heap_provably_exceeds_limit": true,
+        "raw_buffer_bytes": 101234743624,
+        "raw_mapping_pages_lower_bound": 24715514,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 199725969985,
+      "context_id": "NEAR_L2_L050",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 52970904,
+      "execution_authority": false,
+      "execution_ordinal": 174,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3358639,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 11589616,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 46358464,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 2966934096,
+        "raw_mapping_pages_lower_bound": 724351,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "cf24135961dadbdc2d6e34c54a1d16b1fcb1f3b3a98aa9ff3c1e8d30d469d071",
+        "size_bytes": 2374322
+      },
+      "packed_heap_bytes_required": 53739520,
+      "queried_page_pairs": 2942822,
+      "region_bytes": [
+        40087552,
+        1683939328,
+        1283002368,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        36864,
+        57344
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 11771396,
+        "array_json_upper_bound_bytes": 123598632,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 53739520,
+        "queried_page_pairs": 2942822,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "e9a57884b3bff7e3bedc474728358d35ae615a6bcb402618a0ea9ea6006185a7.cpfa",
+      "canonical_control_bytes": 82772688,
+      "canonical_sha256": "702a99991ff1f519a9d2a06efd9931a1600d92ef0b2e7ebc2b4658b76e317d6b",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 12529283,
+          "producer_row_bytes": 168,
+          "producer_rows": 12529283
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 12836059,
+          "producer_row_bytes": 168,
+          "producer_rows": 12836059
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 29328688,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 117314752,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 7508141232,
+        "raw_mapping_pages_lower_bound": 1833043,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 5122423511,
+      "context_id": "NEAR_L2_L075",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 79399728,
+      "execution_authority": false,
+      "execution_ordinal": 70,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3372960,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 17384400,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 69537600,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 4450401440,
+        "raw_mapping_pages_lower_bound": 1086525,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "2cf58cbb39b9d001b2de316d6593507544d1f243aed31c6f90a610778489f300",
+        "size_bytes": 3534916
+      },
+      "packed_heap_bytes_required": 76808192,
+      "queried_page_pairs": 4411090,
+      "region_bytes": [
+        60129280,
+        2525904896,
+        1924501504,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        36864,
+        57344
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 17644468,
+        "array_json_upper_bound_bytes": 185265888,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 76808192,
+        "queried_page_pairs": 4411090,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "4cdff9b870a625fdde861a6a3dbe3048f24a05dba8e0115ad187eac6d11bbe45.cpfa",
+      "canonical_control_bytes": 30093577,
+      "canonical_sha256": "7a17435ba4996c9ba10c0603b48ec0dd1550d6f36b05cabfd0e1057416b74334",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 4176428,
+          "producer_row_bytes": 168,
+          "producer_rows": 4176428
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 6254546,
+          "producer_row_bytes": 168,
+          "producer_rows": 6254546
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 12060816,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 48243264,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 3087568304,
+        "raw_mapping_pages_lower_bound": 753801,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 7487912994,
+      "context_id": "NEAR_LLC_L025",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 26735112,
+      "execution_authority": false,
+      "execution_ordinal": 53,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3358465,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 5794816,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 23179264,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 1483467344,
+        "raw_mapping_pages_lower_bound": 362176,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "337524bb321f49ac1606c7fd9c4e167e7ed4c325b935f9bac3fe37ccadf7d158",
+        "size_bytes": 1255439
+      },
+      "packed_heap_bytes_required": 30146560,
+      "queried_page_pairs": 1485278,
+      "region_bytes": [
+        20041728,
+        841969664,
+        641503232,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        4718592,
+        6365184
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 5941220,
+        "array_json_upper_bound_bytes": 62381784,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 30146560,
+        "queried_page_pairs": 1485278,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "ba1cb4131a3bc83014911a7fead5551298db347d76dede10a2b808b73fbe60de.cpfa",
+      "canonical_control_bytes": 56522740,
+      "canonical_sha256": "dcecf2d12a3a77344265050be4c815b40a12c1bfd432f779cfe116c8516f8707",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 8352855,
+          "producer_row_bytes": 168,
+          "producer_rows": 8352855
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 10265470,
+          "producer_row_bytes": 168,
+          "producer_rows": 10265470
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 21527456,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 86109824,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 5511024200,
+        "raw_mapping_pages_lower_bound": 1345466,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 6144886909,
+      "context_id": "NEAR_LLC_L050",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 53164080,
+      "execution_authority": false,
+      "execution_ordinal": 50,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3358660,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 11589616,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 46358464,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 2966934096,
+        "raw_mapping_pages_lower_bound": 724351,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "fd68d2273e49540855697659d5b30b8777c24b3e5b70385582e2dd5ec3f81e2f",
+        "size_bytes": 2367050
+      },
+      "packed_heap_bytes_required": 53739520,
+      "queried_page_pairs": 2953554,
+      "region_bytes": [
+        40087552,
+        1683939328,
+        1283002368,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        4718592,
+        6365184
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 11814324,
+        "array_json_upper_bound_bytes": 124049376,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 53739520,
+        "queried_page_pairs": 2953554,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    },
+    {
+      "archive_name": "7727599e21cfb1adfad154f56c9372a0d7ebe81c04048798433f30da0409699f.cpfa",
+      "canonical_control_bytes": 82965678,
+      "canonical_sha256": "cf07e4000388b4560b1e28f61246304efd657b4f3eb725dc2dc5b98b4d855c74",
+      "conditional_d326_phases": [
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 12529283,
+          "producer_row_bytes": 168,
+          "producer_rows": 12529283
+        },
+        {
+          "consumer_row_bytes": 128,
+          "consumer_rows": 500571112,
+          "producer_row_bytes": 168,
+          "producer_rows": 500571112
+        }
+      ],
+      "conditional_raw_floor": {
+        "array_json_lower_bound_bytes": 593272352,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": true,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 2373089408,
+        "packed_heap_provably_exceeds_limit": true,
+        "raw_buffer_bytes": 151877716920,
+        "raw_mapping_pages_lower_bound": 37079522,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "conditional_unselected_horizon_ns": 199760485695,
+      "context_id": "NEAR_LLC_L075",
+      "during_page_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_page_array_json_bytes": 79592616,
+      "execution_authority": false,
+      "execution_ordinal": 118,
+      "full_original_hashes_and_epochs_verified": true,
+      "historical_page_bytes_requested": 4096,
+      "historical_page_observation": {
+        "error_number": 0,
+        "return_value": 4096
+      },
+      "largest_array_pair_serialization_matches": true,
+      "nonarray_residual_bytes": 3373062,
+      "old_capacity_raw_floor": {
+        "array_json_lower_bound_bytes": 17384400,
+        "complete_existing_success_schema_only": true,
+        "control_extent_provably_exceeds_limit": false,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "packed_heap_lower_bound_bytes": 69537600,
+        "packed_heap_provably_exceeds_limit": false,
+        "raw_buffer_bytes": 4450401440,
+        "raw_mapping_pages_lower_bound": 1086525,
+        "total_capture_memory_upper_bound_bytes": null
+      },
+      "original_physical": {
+        "sha256": "0a7daa7c42b96422339bbbff7eb2bd317caad9d0038363a71b59ab0dc62549d2",
+        "size_bytes": 3573857
+      },
+      "packed_heap_bytes_required": 76808192,
+      "queried_page_pairs": 4421806,
+      "region_bytes": [
+        60112896,
+        2525904896,
+        1924501504,
+        2097152,
+        2097152,
+        16384,
+        2097152,
+        4718592,
+        6365184
+      ],
+      "residency_bounds": {
+        "array_json_lower_bound_bytes": 17687332,
+        "array_json_upper_bound_bytes": 185715960,
+        "execution_authority": false,
+        "hardware_verified_by_this_tool": false,
+        "observations": 54,
+        "packed_heap_bytes_required": 76808192,
+        "queried_page_pairs": 4421806,
+        "total_control_upper_bound_bytes": null
+      },
+      "whole_capture_memory_upper_bound_bytes": null,
+      "whole_control_upper_bound_bytes": null
+    }
+  ],
+  "cpu_cap_seconds": [
+    150,
+    160
+  ],
+  "current_os_page_bytes_observed": 4096,
+  "elapsed_ns": 38069871107,
+  "execution_authority": false,
+  "input_bindings": {
+    "docs/evidence/stage18/CONTROL-D397-20261130-01/source-selection.json": "0fc87fee3a712e29b2c3e8731a2f633dd1ee9526cb4b977092704b82b03478fc",
+    "docs/evidence/stage18/ENTRY-D388-20261129-01/planning-diagnostic.json": "9e7ce1bd6613562056407e7ac316a27934f8ea79e879677328474fca15462334"
+  },
+  "legacy_control_limit_bytes": 268435456,
+  "legacy_packed_limit_bytes": 268435456,
+  "new_research_measurements": 0,
+  "observed_at_utc": "2026-11-29T21:11:54.222835+00:00",
+  "old_files_changed": false,
+  "peak_rss_bytes": 452501504,
+  "raw_payload_transferred_to_pc": false,
+  "schema_version": "cpu-prefetch-stage18-retained-control-bounds/1",
+  "source_family_report_sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+  "source_modules_sha256": {
+    "check_canonical": "68a914c321d6a5f03e5e1aca687eb9bf09c4245dc074adb5fe116341b0b8b044",
+    "stage17_archive_inverse_native_v1": "5a5e42072355d3db5261258a27e4c654b50bc4497b89ca5652b2aecc6a7b49e0",
+    "stage17_formal_archive_v1": "31cd041dba72d185e63d73fa6b28af0816d944328745e57217f4e14d5568457a",
+    "stage17_raw_stream_decoder_v1": "6a393bbd7c6721f715cd7b23c5a5c59368365ad3e77d950f2337d52089bfcab3",
+    "stage18_archive_predictor_native_v1": "80fb7a1294a422a6fb6d89776e20246ae1b59779f256eb7c74902adeb2b96522",
+    "stage18_archive_predictor_v1": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+    "stage18_cold_archive_v1": "9d9ea8fac850a9319a6dfd8b361f556f8ed6fe4f96765c834bf1b70d1f9700f5",
+    "stage18_control_budget_v1": "e7b4fcc4bc6f55d6399fff1e9393b907e9709ec1a1c4062f4abdc4ee174e88fb"
+  },
+  "source_plan_sha256": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190",
+  "status": "PASSED",
+  "total_canonical_control_bytes": 1033943072,
+  "wall_cap_seconds": 180,
+  "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80"
+}

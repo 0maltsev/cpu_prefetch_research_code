@@ -2005,6 +2005,10 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_control_budget_v1.py")
   set_tests_properties(analysis.stage18_control_budget_v1 PROPERTIES
     LABELS "analysis;planning;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_control_reader_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_control_reader_v1.py")
+  set_tests_properties(analysis.stage18_control_reader_v1 PROPERTIES
+    LABELS "analysis;control;synthetic;python" TIMEOUT 120)
   add_test(NAME runner.s180_namespace_audit_v2
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_namespace_audit_v2.py")
   set_tests_properties(runner.s180_namespace_audit_v2 PROPERTIES

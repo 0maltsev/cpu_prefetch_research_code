@@ -1,0 +1,109 @@
+{
+  "address_space_cap_bytes": 1073741824,
+  "affinity_cpu_requested": 2,
+  "affinity_cpus_verified": [
+    2
+  ],
+  "cpu_cap_seconds": [
+    540,
+    550
+  ],
+  "elapsed_ns": 211213848561,
+  "execution_authority": false,
+  "input_bindings": {
+    "docs/evidence/stage18/CONTROL-D398-20261130-01/source-selection.json": "da7c34294b2a248416be5aa0b06cbc379b4b36bfa3d852e0693898f5aa4ddc10"
+  },
+  "new_research_measurements": 0,
+  "observed_at_utc": "2026-11-29T21:37:33.225017+00:00",
+  "original_data_changed": false,
+  "peak_rss_bytes": 454672384,
+  "retained_controls": [
+    {
+      "all_metadata_and_values_equal_independent_standard_json": true,
+      "archive_name": "52bd80ccbcb40798173fade194e3cf55cb485f5da90c8405e127186a8f015d38.cpfa",
+      "canonical_bytes": 85886343,
+      "canonical_sha256": "6c9a4296f38bde57de431d3bef833fee6bffe5f72f1f60045ce4cdced962525a",
+      "compared_nodes": 10149477,
+      "context_id": "FAR_BEYOND_LLC_L075",
+      "execution_ordinal": 87,
+      "full_original_hashes_and_epochs_verified": true,
+      "original_physical": {
+        "sha256": "a31cdbe5067a6901cf24b17a7057e1648ffa6f1009141a8a4dd4caf2326ee60d",
+        "size_bytes": 3633285
+      },
+      "reader_and_comparison_ns": 40387286989,
+      "usage": {
+        "execution_authority": false,
+        "input_bytes": 85886343,
+        "original_hash_verified": true,
+        "page_arrays": 108,
+        "scratch_allocated_bytes_observed": 73351168,
+        "scratch_bytes": 73345056,
+        "scratch_payload_quota_bytes": 536870912
+      }
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-control-reader-software-proof/1",
+  "scientific_schema_admission": false,
+  "scratch_cleaned": true,
+  "scratch_payload_quota_max_bytes": 536870912,
+  "scratch_payload_transferred_to_pc": false,
+  "source_family_report_sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+  "source_modules_sha256": {
+    "check_canonical": "68a914c321d6a5f03e5e1aca687eb9bf09c4245dc074adb5fe116341b0b8b044",
+    "stage17_archive_inverse_native_v1": "5a5e42072355d3db5261258a27e4c654b50bc4497b89ca5652b2aecc6a7b49e0",
+    "stage17_formal_archive_v1": "31cd041dba72d185e63d73fa6b28af0816d944328745e57217f4e14d5568457a",
+    "stage17_raw_stream_decoder_v1": "6a393bbd7c6721f715cd7b23c5a5c59368365ad3e77d950f2337d52089bfcab3",
+    "stage18_archive_predictor_native_v1": "80fb7a1294a422a6fb6d89776e20246ae1b59779f256eb7c74902adeb2b96522",
+    "stage18_archive_predictor_v1": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+    "stage18_cold_archive_v1": "9d9ea8fac850a9319a6dfd8b361f556f8ed6fe4f96765c834bf1b70d1f9700f5",
+    "stage18_control_reader_v1": "434c6629b448a3435411608b9868773be309cd6ba7f0e1ca2f473c14948e96a5"
+  },
+  "source_plan_sha256": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190",
+  "status": "PASSED",
+  "synthetic_boundary_cases": [
+    {
+      "case": "CANONICAL_EXTENT_ABOVE_256MIB",
+      "elapsed_ns": 52038223501,
+      "every_value_exact": true,
+      "input_bytes": 268435481,
+      "input_sha256": "1894047c082bb8ba7c29c6ef47a754642516b31e5d44f4e068bbb260727d065a",
+      "old_limit_bytes": 268435456,
+      "old_profile_failure_proven_by_extent_or_payload_floor": true,
+      "original_scientific_observations": false,
+      "usage": {
+        "execution_authority": false,
+        "input_bytes": 268435481,
+        "original_hash_verified": true,
+        "page_arrays": 1,
+        "scratch_allocated_bytes_observed": 102268928,
+        "scratch_bytes": 102261128,
+        "scratch_payload_quota_bytes": 102261128
+      },
+      "values_checked": 12782641
+    },
+    {
+      "case": "PACKED_PAYLOAD_ABOVE_256MIB",
+      "elapsed_ns": 116253905885,
+      "every_value_exact": true,
+      "input_bytes": 67108883,
+      "input_sha256": "a3b5e63e7f26c4869de03557990e90fe52c0373e1cc4c9b473db7b774ed4d7b2",
+      "old_limit_bytes": 268435456,
+      "old_profile_failure_proven_by_extent_or_payload_floor": true,
+      "original_scientific_observations": false,
+      "usage": {
+        "execution_authority": false,
+        "input_bytes": 67108883,
+        "original_hash_verified": true,
+        "page_arrays": 1,
+        "scratch_allocated_bytes_observed": 268443648,
+        "scratch_bytes": 268435464,
+        "scratch_payload_quota_bytes": 268435464
+      },
+      "values_checked": 33554433
+    }
+  ],
+  "wall_cap_seconds": 600,
+  "writer_qualified": false,
+  "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80"
+}

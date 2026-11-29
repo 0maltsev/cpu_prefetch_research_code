@@ -1,0 +1,172 @@
+{
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "9a124a3e863375992e2f1c899887c7aa751460461c80979989d43ede650096c1",
+      "size_bytes": 214910
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "a9537dc342e597e212e03ea8653377266188a3340b0726f91e81f823feeb8993",
+      "size_bytes": 167340
+    },
+    {
+      "path": "README.md",
+      "sha256": "cb354fd7f41c2d714ea1a394c1b28f065765d6d24722ee8f7fd35842ca694acb",
+      "size_bytes": 174252
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "8a302bb936900925b3056b2784a3447a2f6483bb53c7397cd5bcc784ae6243e9",
+      "size_bytes": 193169
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+      "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+      "size_bytes": 8722
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "c6efed0ffb8bc4d14cae2b5195959cdc04ab6c83b1e8006bb2be685f04f24a92",
+      "size_bytes": 9020
+    },
+    {
+      "path": "docs/decisions/0398-stage18-disk-backed-control-reader.md",
+      "sha256": "7acadb28125678d5f6b25260fb5a57a4211c2b773297b7cf8c866e046d7ed8de",
+      "size_bytes": 4541
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/REPORT.md",
+      "sha256": "f0d7ad513edab263fd98038009bbaa0bb225c8ae1920683dd3af17b4ff9bac14",
+      "size_bytes": 7368
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/ctest-initial-environment.log",
+      "sha256": "a8cb5f9721e2f2d698ffc7793247858693bd011b4a5316b2d5ce5ec801dc06c4",
+      "size_bytes": 2477
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/ctest.log",
+      "sha256": "6ed463772afbe55acf18b19cb707cc55ae8ced837679935642a9922d030ca62c",
+      "size_bytes": 2043
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/document-baseline-check.log",
+      "sha256": "b5e1b71659974eacfcad26187ca69f987a9178e7e04af19632d88d0188a2f524",
+      "size_bytes": 170
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/legacy-capture-regression.log",
+      "sha256": "14d21751feb1a3bccf053a2f57ee64dfe817f34c078d57e004f824b713c43fbf",
+      "size_bytes": 485
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/missing-reader.log",
+      "sha256": "fc725743b92b86afe54e8ade4835f9d37fe65eb34c021e584a84c620bfabb891",
+      "size_bytes": 269
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/post-proof-stand-state.json",
+      "sha256": "080b219cb47cba6455d62d8526a1b4db640d4236ae6ce1201091a815250da95c",
+      "size_bytes": 956
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/probe-body.py",
+      "sha256": "e067fb5383549f4bc4b2f47bf9a691d5ceb56f772a5b26037e82854260959cb3",
+      "size_bytes": 11282
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/probe-launcher.py",
+      "sha256": "93069a66e03fd792a6a4a42d782e7659724de1275172d5fbee1bc7873083ee09",
+      "size_bytes": 114424
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/python-development-checks.log",
+      "sha256": "052bd8d6b69360179ee6e76d506c3d451f3bec6dd6488b28ebbf21880b298223",
+      "size_bytes": 107
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/reader-final-regression.log",
+      "sha256": "a4073e1fdab592f1f2687b319c9ad8c093fddac8139c04685d0b344a05b0552d",
+      "size_bytes": 487
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/repository-checks.log",
+      "sha256": "0538c1af619d1e4f0af6ddf3cfd7d25d4fc81fbfe5616781fc4362520d7fc984",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/source-bindings.json",
+      "sha256": "27cc33a90b6c2d1da88deefc528d30a2c94a129973f0c5151e7373ab98d88071",
+      "size_bytes": 1026
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/source-selection.json",
+      "sha256": "da7c34294b2a248416be5aa0b06cbc379b4b36bfa3d852e0693898f5aa4ddc10",
+      "size_bytes": 839
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/stand-progress.log",
+      "sha256": "460134b8b29f2e6b99779210500f86df183e9ece5a04f4a59fe1a5ebc33425c6",
+      "size_bytes": 256
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/stand-proof.json",
+      "sha256": "e95a67838c0b554d20f6769f3ca091da74f48d44c29d17aecdd6f07befaf4360",
+      "size_bytes": 4517
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/summary.json",
+      "sha256": "1564440b72ecd7cf75c86ed011862172f70844137eec2a0630820803812f8576",
+      "size_bytes": 815
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-D398-20261130-01/verify_proof.py",
+      "sha256": "7ccfff7b3089bd62f4eda084bbd1820fcdbccbaf3c9acbe2c0b6fa516ff3f674",
+      "size_bytes": 4847
+    },
+    {
+      "path": "src/runner/stage17_discovery_publication.cpp",
+      "sha256": "27faf8bf3d16d7566f4d10e266a4a6a46ddf638691dba747a0a4c9cc57d11413",
+      "size_bytes": 96220
+    },
+    {
+      "path": "tests/test_stage18_control_reader_v1.py",
+      "sha256": "6859b955ba2d70972c21774dd4b3cd8efb219d19f603c472fd04b7367ea1a145",
+      "size_bytes": 7873
+    },
+    {
+      "path": "tools/stage17_discovery_validation_v3.py",
+      "sha256": "0a8c3f066b035c9ce38cfe405ad5bcf4d14272eaa71fcebc0de36d4147b7b12f",
+      "size_bytes": 70322
+    },
+    {
+      "path": "tools/stage17_s180_capture_controls_v1.py",
+      "sha256": "3e18e7a81f2a7c7965c4802669c06aaa48dec053b295a744b8c24e426b3e3afa",
+      "size_bytes": 18618
+    },
+    {
+      "path": "tools/stage17_s180_capture_validation_v1.py",
+      "sha256": "cfd9c0dc75b673c85fd3ce999e0f1db83af2d2055c90d1c46cd1e4304b42b1b7",
+      "size_bytes": 33107
+    },
+    {
+      "path": "tools/stage17_s180_resource_plan_v1.py",
+      "sha256": "683d10bd25298daec26d1c7823d556b2211fd8df9781c72019684431bafcbcf7",
+      "size_bytes": 21243
+    },
+    {
+      "path": "tools/stage18_control_reader_v1.py",
+      "sha256": "434c6629b448a3435411608b9868773be309cd6ba7f0e1ca2f473c14948e96a5",
+      "size_bytes": 11593
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-engineering-evidence-manifest/1",
+  "self_excluded": true,
+  "source_base_revision": "bf5c3aaff33f87041c0dbd57f7b2eb9fcf1695a0"
+}

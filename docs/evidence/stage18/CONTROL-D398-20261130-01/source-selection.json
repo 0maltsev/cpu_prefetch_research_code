@@ -1,0 +1,19 @@
+{
+  "archives": [
+    {
+      "archive_name": "52bd80ccbcb40798173fade194e3cf55cb485f5da90c8405e127186a8f015d38.cpfa",
+      "canonical_sha256": "6c9a4296f38bde57de431d3bef833fee6bffe5f72f1f60045ce4cdced962525a",
+      "canonical_size_bytes": 85886343,
+      "context_id": "FAR_BEYOND_LLC_L075",
+      "header_sha256": "531b5be4b36e2472d1820f4d145a2ac9bb29b8585b52a7b8d634a63924d52873",
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "source_physical": {
+        "sha256": "a31cdbe5067a6901cf24b17a7057e1648ffa6f1009141a8a4dd4caf2326ee60d",
+        "size_bytes": 3633285
+      }
+    }
+  ],
+  "selection_rule": "Largest canonical control among all180 original controls, ties by archive name; no scientific outcome selection.",
+  "source_census_sha256": "6cd3d7a352c552455b5473a88cbf3440c03a0633e306dce6d7eb6c95fb49cb52"
+}

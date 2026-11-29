@@ -1,0 +1,31 @@
+{
+  "actual_measurement_horizons_selected": false,
+  "amendment_id": "AMEND-2.0.0-pre.3-STAGE18-MATCHED-CONTEXT-HORIZONS-v1",
+  "approval_basis": "Direct reply to the exact SHA256-bound D394 question; no signature, independent review, numerical freeze or experiment authority is inferred",
+  "architecture_approved": true,
+  "authority_role": "repository owner, explicit conversation reply",
+  "captures_per_complete_block": 180,
+  "context_count": 18,
+  "deletion_authority": false,
+  "final_repetitions_selected": false,
+  "h2_interpretation": "CONTEXT_SPECIFIC_FINITE_WINDOW_RESPONSES_DURATION_INCLUDED",
+  "independent_review_verified": false,
+  "measurement_authority": false,
+  "owner_answer": "allow",
+  "phase18_execution_authority": false,
+  "pilot_count_selected": false,
+  "planning_implementation_authorized": true,
+  "proposal": {
+    "path": "docs/decisions/0394-stage18-context-specific-horizons-proposal.md",
+    "sha256": "a829e4fee0ed10983adee7d1b64e68a7c1f46dd89eed015a8a5176e3e0347e24",
+    "size_bytes": 5115
+  },
+  "qualification_authority": false,
+  "record_id": "STAGE18-D394-OWNER-ACCEPTANCE-1",
+  "recorded_at_utc": "2026-11-29T19:47:49.022753+00:00",
+  "schema_version": "cpu-prefetch-stage18-d394-owner-acceptance/1",
+  "scientific_freeze_established": false,
+  "settings_per_context": 10,
+  "source_commit": "ae8c6fbe14744396eae1cc95f42d8ab9d5e3fbcb",
+  "storage_release_authority": false
+}

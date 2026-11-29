@@ -1,0 +1,911 @@
+{
+  "actual_durations_selected": false,
+  "assumptions": [
+    "unchanged per-context bytes per measurement second",
+    "five-second warmup retained for analogy only",
+    "single-capture primary compression ratio extrapolated to every primary stream",
+    "existing schedule codec ratio unchanged",
+    "controls and node orders held at prior sizes; control growth unbudgeted",
+    "source sharing is an unqualified future representation, not permission to delete historical files",
+    "new wrapper/index/receipt/integrity costs and new representation effects not budgeted",
+    "retained original one-second schedule sharing does not prove sharing for ungenerated long sources"
+  ],
+  "captures_per_block": 180,
+  "contexts": 18,
+  "covariance_estimated": false,
+  "execution_authority": false,
+  "illustrative_archive_capacity_bytes": 5127123337216,
+  "illustrative_reserved_bytes": 841813590016,
+  "input_bindings": {
+    "docs/evidence/stage18/ENTRY-D388-20261129-01/planning-diagnostic.json": "9e7ce1bd6613562056407e7ac316a27934f8ea79e879677328474fca15462334",
+    "docs/evidence/stage18/ENTRY-D394-20261129-01/archive-census.json": "6cd3d7a352c552455b5473a88cbf3440c03a0633e306dce6d7eb6c95fb49cb52",
+    "docs/evidence/stage18/NEXT-D393-20261129-01/stand-state.json": "3a448cfba12b2efdd0631f800d5581b543b14f6abcd18545f7ede467399d7303",
+    "docs/evidence/stage18/STORAGE-D392-20261129-01/summary.json": "ad46822aaf579a0df13fd06154d7959f9fc247097995fd85c59c1e9bbff41204"
+  },
+  "observed_free_bytes": 5968936927232,
+  "observed_hash_identity_is_not_new_byte_reconstruction_qualification": true,
+  "observed_primary_ratio": {
+    "denominator": 287546631,
+    "numerator": 126654248
+  },
+  "old_files_changed": false,
+  "original_schedule_and_node_archives": 540,
+  "phase18_authority": false,
+  "phase_role_weighted_conditional_per_block": {
+    "controls_fixed_at_old_sizes": {
+      "denominator": 1,
+      "numerator": 435825866
+    },
+    "node_orders_at_old_codec": {
+      "denominator": 1,
+      "numerator": 240911560
+    },
+    "primary_at_old_codec": {
+      "denominator": 1000000000,
+      "numerator": 513429127056130745729
+    },
+    "primary_at_sampled_codec": {
+      "denominator": 35943328875000000,
+      "numerator": 8128497498573836673748213349
+    },
+    "schedules_at_old_codec": {
+      "denominator": 250000000,
+      "numerator": 9939664817694681353
+    },
+    "unqualified_shared_sources_at_old_representative_sizes": {
+      "denominator": 250000000,
+      "numerator": 995974249624369237
+    }
+  },
+  "pilot_count_selected": false,
+  "raw_payload_transferred": false,
+  "scenarios": [
+    {
+      "arithmetic_fits_illustrative_capacity": false,
+      "conditional_archive_bytes": {
+        "denominator": 3594332887500000,
+        "numerator": 19163760520474486108670098441
+      },
+      "conditional_archive_ceiling_bytes": 5331659899149,
+      "illustrative_additional_pilot_blocks": 0,
+      "illustrative_capacity_difference_bytes": -204536561933,
+      "illustrative_confirmatory_floor": 20,
+      "is_admission_budget": false,
+      "mode": "NO_NEW_SOURCE_SHARING",
+      "pilot_count_scientifically_justified": false,
+      "required_primary_container_ratio_at_capacity": {
+        "denominator": 513429127056130745729,
+        "numerator": 215920770164021274588
+      },
+      "source_sharing_policy_approved": false,
+      "total_complete_blocks": 20
+    },
+    {
+      "arithmetic_fits_illustrative_capacity": false,
+      "conditional_archive_bytes": {
+        "denominator": 35943328875000000,
+        "numerator": 210801365725219347195371082851
+      },
+      "conditional_archive_ceiling_bytes": 5864825889064,
+      "illustrative_additional_pilot_blocks": 2,
+      "illustrative_capacity_difference_bytes": -737702551848,
+      "illustrative_confirmatory_floor": 20,
+      "is_admission_budget": false,
+      "mode": "NO_NEW_SOURCE_SHARING",
+      "pilot_count_scientifically_justified": false,
+      "required_primary_container_ratio_at_capacity": {
+        "denominator": 5647720397617438203019,
+        "numerator": 2118772304943434020468
+      },
+      "source_sharing_policy_approved": false,
+      "total_complete_blocks": 22
+    },
+    {
+      "arithmetic_fits_illustrative_capacity": false,
+      "conditional_archive_bytes": {
+        "denominator": 2995277406250000,
+        "numerator": 19163760520474486108670098441
+      },
+      "conditional_archive_ceiling_bytes": 6397991878979,
+      "illustrative_additional_pilot_blocks": 4,
+      "illustrative_capacity_difference_bytes": -1270868541763,
+      "illustrative_confirmatory_floor": 20,
+      "is_admission_budget": false,
+      "mode": "NO_NEW_SOURCE_SHARING",
+      "pilot_count_scientifically_justified": false,
+      "required_primary_container_ratio_at_capacity": {
+        "denominator": 1540287381168392237187,
+        "numerator": 519584227061663823764
+      },
+      "source_sharing_policy_approved": false,
+      "total_complete_blocks": 24
+    },
+    {
+      "arithmetic_fits_illustrative_capacity": false,
+      "conditional_archive_bytes": {
+        "denominator": 17971664437500000,
+        "numerator": 134146323643321402760690689087
+      },
+      "conditional_archive_ceiling_bytes": 7464323858808,
+      "illustrative_additional_pilot_blocks": 8,
+      "illustrative_capacity_difference_bytes": -2337200521592,
+      "illustrative_confirmatory_floor": 20,
+      "is_admission_budget": false,
+      "mode": "NO_NEW_SOURCE_SHARING",
+      "pilot_count_scientifically_justified": false,
+      "required_primary_container_ratio_at_capacity": {
+        "denominator": 3594003889392915220103,
+        "numerator": 998733057426548922116
+      },
+      "source_sharing_policy_approved": false,
+      "total_complete_blocks": 28
+    },
+    {
+      "arithmetic_fits_illustrative_capacity": false,
+      "conditional_archive_bytes": {
+        "denominator": 2246458054687500,
+        "numerator": 19163760520474486108670098441
+      },
+      "conditional_archive_ceiling_bytes": 8530655838638,
+      "illustrative_additional_pilot_blocks": 12,
+      "illustrative_capacity_difference_bytes": -3403532501422,
+      "illustrative_confirmatory_floor": 20,
+      "is_admission_budget": false,
+      "mode": "NO_NEW_SOURCE_SHARING",
+      "pilot_count_scientifically_justified": false,
+      "required_primary_container_ratio_at_capacity": {
+        "denominator": 513429127056130745729,
+        "numerator": 119787207591221274588
+      },
+      "source_sharing_policy_approved": false,
+      "total_complete_blocks": 32
+    },
+    {
+      "arithmetic_fits_illustrative_capacity": true,
+      "conditional_archive_bytes": {
+        "denominator": 718866577500000,
+        "numerator": 3314942820411530619719163449
+      },
+      "conditional_archive_ceiling_bytes": 4611346422503,
+      "illustrative_additional_pilot_blocks": 0,
+      "illustrative_capacity_difference_bytes": 515776914713,
+      "illustrative_confirmatory_floor": 20,
+      "is_admission_budget": false,
+      "mode": "UNQUALIFIED_PROSPECTIVE_SOURCE_SHARING",
+      "pilot_count_scientifically_justified": false,
+      "required_primary_container_ratio_at_capacity": {
+        "denominator": 513429127056130745729,
+        "numerator": 251936443996302523052
+      },
+      "source_sharing_policy_approved": false,
+      "total_complete_blocks": 20
+    },
+    {
+      "arithmetic_fits_illustrative_capacity": true,
+      "conditional_archive_bytes": {
+        "denominator": 7188665775000000,
+        "numerator": 36464371024526836816910797939
+      },
+      "conditional_archive_ceiling_bytes": 5072481064754,
+      "illustrative_additional_pilot_blocks": 2,
+      "illustrative_capacity_difference_bytes": 54642272462,
+      "illustrative_confirmatory_floor": 20,
+      "is_admission_budget": false,
+      "mode": "UNQUALIFIED_PROSPECTIVE_SOURCE_SHARING",
+      "pilot_count_scientifically_justified": false,
+      "required_primary_container_ratio_at_capacity": {
+        "denominator": 5647720397617438203019,
+        "numerator": 2514944717098527753572
+      },
+      "source_sharing_policy_approved": false,
+      "total_complete_blocks": 22
+    },
+    {
+      "arithmetic_fits_illustrative_capacity": false,
+      "conditional_archive_bytes": {
+        "denominator": 599055481250000,
+        "numerator": 3314942820411530619719163449
+      },
+      "conditional_archive_ceiling_bytes": 5533615707004,
+      "illustrative_additional_pilot_blocks": 4,
+      "illustrative_capacity_difference_bytes": -406492369788,
+      "illustrative_confirmatory_floor": 20,
+      "is_admission_budget": false,
+      "mode": "UNQUALIFIED_PROSPECTIVE_SOURCE_SHARING",
+      "pilot_count_scientifically_justified": false,
+      "required_primary_container_ratio_at_capacity": {
+        "denominator": 1540287381168392237187,
+        "numerator": 627631248558507569156
+      },
+      "source_sharing_policy_approved": false,
+      "total_complete_blocks": 24
+    },
+    {
+      "arithmetic_fits_illustrative_capacity": false,
+      "conditional_archive_bytes": {
+        "denominator": 3594332887500000,
+        "numerator": 23204599742880714338034144143
+      },
+      "conditional_archive_ceiling_bytes": 6455884991505,
+      "illustrative_additional_pilot_blocks": 8,
+      "illustrative_capacity_difference_bytes": -1328761654289,
+      "illustrative_confirmatory_floor": 20,
+      "is_admission_budget": false,
+      "mode": "UNQUALIFIED_PROSPECTIVE_SOURCE_SHARING",
+      "pilot_count_scientifically_justified": false,
+      "required_primary_container_ratio_at_capacity": {
+        "denominator": 3594003889392915220103,
+        "numerator": 1250842774252517661364
+      },
+      "source_sharing_policy_approved": false,
+      "total_complete_blocks": 28
+    },
+    {
+      "arithmetic_fits_illustrative_capacity": false,
+      "conditional_archive_bytes": {
+        "denominator": 449291610937500,
+        "numerator": 3314942820411530619719163449
+      },
+      "conditional_archive_ceiling_bytes": 7378154276005,
+      "illustrative_additional_pilot_blocks": 12,
+      "illustrative_capacity_difference_bytes": -2251030938789,
+      "illustrative_confirmatory_floor": 20,
+      "is_admission_budget": false,
+      "mode": "UNQUALIFIED_PROSPECTIVE_SOURCE_SHARING",
+      "pilot_count_scientifically_justified": false,
+      "required_primary_container_ratio_at_capacity": {
+        "denominator": 513429127056130745729,
+        "numerator": 155802881423502523052
+      },
+      "source_sharing_policy_approved": false,
+      "total_complete_blocks": 32
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-d394-phase-role-storage-diagnostic/1",
+  "source_content_groups": [
+    {
+      "canonical_sha256": "314560888cbd1d0ca9464cc91ae0f2d6ea710f6f2c64a93de1ebaa7b653d4a41",
+      "canonical_size_bytes": 4104,
+      "contexts": [
+        "FAR_L2_L025",
+        "FAR_L2_L050",
+        "FAR_L2_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 2428,
+      "phase": null,
+      "retained_original_copies": 30,
+      "role": "S180_NODE_ORDER"
+    },
+    {
+      "canonical_sha256": "53290fe76e131d79ae612584cb73dc68394667ba39430494f57e4986447a87f2",
+      "canonical_size_bytes": 8388616,
+      "contexts": [
+        "NEAR_BEYOND_LLC_L025",
+        "NEAR_BEYOND_LLC_L050",
+        "NEAR_BEYOND_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 3823146,
+      "phase": null,
+      "retained_original_copies": 30,
+      "role": "S180_NODE_ORDER"
+    },
+    {
+      "canonical_sha256": "8139fff0af684fd8ed39fa6982e7d383db17e9f99a1155cce07f548d84aab6f8",
+      "canonical_size_bytes": 524296,
+      "contexts": [
+        "NEAR_LLC_L025",
+        "NEAR_LLC_L050",
+        "NEAR_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 188585,
+      "phase": null,
+      "retained_original_copies": 30,
+      "role": "S180_NODE_ORDER"
+    },
+    {
+      "canonical_sha256": "d62d6aba739c3ef6f51e9d45ea02fc6e195a4d7d6b132beddbb1a0348e56fcf2",
+      "canonical_size_bytes": 4104,
+      "contexts": [
+        "NEAR_L2_L025",
+        "NEAR_L2_L050",
+        "NEAR_L2_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 2413,
+      "phase": null,
+      "retained_original_copies": 30,
+      "role": "S180_NODE_ORDER"
+    },
+    {
+      "canonical_sha256": "e2581f6e67718286f29b1b46cfd71b9b2119f7ea39502d045666d96d07aae9ac",
+      "canonical_size_bytes": 8388616,
+      "contexts": [
+        "FAR_BEYOND_LLC_L025",
+        "FAR_BEYOND_LLC_L050",
+        "FAR_BEYOND_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 3825062,
+      "phase": null,
+      "retained_original_copies": 30,
+      "role": "S180_NODE_ORDER"
+    },
+    {
+      "canonical_sha256": "f30d2be1ceda8e51cfb6bbd80629d4fcbd7bd0c063fb459eb1903a0b1ba83313",
+      "canonical_size_bytes": 524296,
+      "contexts": [
+        "FAR_LLC_L025",
+        "FAR_LLC_L050",
+        "FAR_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 188755,
+      "phase": null,
+      "retained_original_copies": 30,
+      "role": "S180_NODE_ORDER"
+    },
+    {
+      "canonical_sha256": "01dfa552e248d667617e077fbbdf0df8a907fbf3290155a251e4bcc2f4aaead5",
+      "canonical_size_bytes": 10016112,
+      "contexts": [
+        "FAR_BEYOND_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 500000000,
+        "numerator": 41411494949
+      },
+      "original_representative_physical_bytes": 4287879,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "0c75e051822a8c6460d0be14477ebe1204fa0168635f1d5cf67f4dc4fd68ab6f",
+      "canonical_size_bytes": 10016440,
+      "contexts": [
+        "FAR_L2_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 250000000,
+        "numerator": 8103095411
+      },
+      "original_representative_physical_bytes": 4286284,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "1523f007bbe3ece7dc28e36380639f093bda76a8873974d348e47169ff621e49",
+      "canonical_size_bytes": 6687968,
+      "contexts": [
+        "FAR_L2_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 200000000,
+        "numerator": 34085006541
+      },
+      "original_representative_physical_bytes": 2877487,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "188691f14fb1f95813974b878f8b5e72551b11008592beeaabe897a0b28fa262",
+      "canonical_size_bytes": 6666464,
+      "contexts": [
+        "NEAR_L2_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 200000000,
+        "numerator": 39945193997
+      },
+      "original_representative_physical_bytes": 2868099,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "1fa554761c425f739715a54043bc5d5c04912f629a352766b678cc1fc29eb39e",
+      "canonical_size_bytes": 10025976,
+      "contexts": [
+        "NEAR_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 200000000,
+        "numerator": 39952097139
+      },
+      "original_representative_physical_bytes": 4290901,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "217189bd03ce4fce302077206ba862c41c6d3afa158c88c9950f7ec908e23af9",
+      "canonical_size_bytes": 3344088,
+      "contexts": [
+        "FAR_LLC_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 62500000,
+        "numerator": 330077549
+      },
+      "original_representative_physical_bytes": 1443722,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "27d222e9f5464ab0a7e107bf57344e91d058b197b4fbd68c650d65cf146c519c",
+      "canonical_size_bytes": 3333864,
+      "contexts": [
+        "NEAR_L2_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 500000000,
+        "numerator": 2607944307
+      },
+      "original_representative_physical_bytes": 1437339,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "34fe7ccda7ac1ae696b58084defa2970db782b531fba5ffe0317f75d1061b480",
+      "canonical_size_bytes": 10030560,
+      "contexts": [
+        "NEAR_L2_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1000000000,
+        "numerator": 5122423511
+      },
+      "original_representative_physical_bytes": 4293513,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "3da0bf7028ac207c1497de668cf6d384fc5e3dd26ece2f4d6e8ab3deb03581f7",
+      "canonical_size_bytes": 6694608,
+      "contexts": [
+        "FAR_LLC_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 250000000,
+        "numerator": 1587261967
+      },
+      "original_representative_physical_bytes": 2879113,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "56d699750967e1045a8204afde77d0fa06bc064dc8e83114d0cad2960e235f3f",
+      "canonical_size_bytes": 10025408,
+      "contexts": [
+        "NEAR_BEYOND_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 500000000,
+        "numerator": 3097552179
+      },
+      "original_representative_physical_bytes": 4294979,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "659106465a17b8646f1f1f6e24e69da3f65efc41bc93aef8a010bb804b64c418",
+      "canonical_size_bytes": 10021712,
+      "contexts": [
+        "FAR_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1000000000,
+        "numerator": 132923461339
+      },
+      "original_representative_physical_bytes": 4290298,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "6d60e1aabcae565cd6dd3293b96227de0380fb3fca15ec6f1b054dd64db27f87",
+      "canonical_size_bytes": 6686192,
+      "contexts": [
+        "NEAR_BEYOND_LLC_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 250000000,
+        "numerator": 1180350407
+      },
+      "original_representative_physical_bytes": 2872102,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "7176687f349ecdccbf1ec467bf065bc4e930b0279888a9361d7197d72d31c3a0",
+      "canonical_size_bytes": 3341312,
+      "contexts": [
+        "NEAR_LLC_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 500000000,
+        "numerator": 3743956497
+      },
+      "original_representative_physical_bytes": 1442737,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "778e4a396a33340555eb9ba265e3715e92e7c1cf8eaa62167c955385e2212534",
+      "canonical_size_bytes": 6677888,
+      "contexts": [
+        "FAR_BEYOND_LLC_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 125000000,
+        "numerator": 24952909341
+      },
+      "original_representative_physical_bytes": 2870362,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "8d398da5c3c927b4be1466fb05ddf7745e0953f8792bc89277fcf717c6697b1b",
+      "canonical_size_bytes": 3347784,
+      "contexts": [
+        "FAR_BEYOND_LLC_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 100000000,
+        "numerator": 1010679193
+      },
+      "original_representative_physical_bytes": 1445865,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "d406425ba54919fe03541599e51b5e115805a74819a7d89647f160a4199b2c75",
+      "canonical_size_bytes": 3338808,
+      "contexts": [
+        "NEAR_BEYOND_LLC_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1000000000,
+        "numerator": 7644669099
+      },
+      "original_representative_physical_bytes": 1442367,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "e8dc74e18783e14e44df945d2b707dffd614bfdc98e0db805f93bf55fbca63dc",
+      "canonical_size_bytes": 6671896,
+      "contexts": [
+        "NEAR_LLC_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1000000000,
+        "numerator": 6144886909
+      },
+      "original_representative_physical_bytes": 2867969,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "f1bb34c072b62f8e89ad2c65a3e66ef2a00970f60fb5e6db82a7fd1ac7445c46",
+      "canonical_size_bytes": 3333704,
+      "contexts": [
+        "FAR_L2_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1000000000,
+        "numerator": 7243782121
+      },
+      "original_representative_physical_bytes": 1440446,
+      "phase": "measurement",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "115042ad76bbbeb4f9fa49c652a6db0fb47f4922e4bdbb09eb063bd80130ed3f",
+      "canonical_size_bytes": 50093968,
+      "contexts": [
+        "FAR_L2_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 21434063,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "2dc57668eefa9572a052a779865be338258b641a67762d3146a47b0087e5ec33",
+      "canonical_size_bytes": 16719560,
+      "contexts": [
+        "NEAR_BEYOND_LLC_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 7218402,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "343e17cb8707840f4fff1c21ea50a25c288fb47cffb77d1eb0960a825cc76a35",
+      "canonical_size_bytes": 50114392,
+      "contexts": [
+        "FAR_BEYOND_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 21443017,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "3ef7e68cefd8efcb8959b63481eb3e900d930dd5da0c7fc47751c954221af57d",
+      "canonical_size_bytes": 16690000,
+      "contexts": [
+        "FAR_L2_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 7205141,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "43fe8d6520a7061cfa8873daccfd862ec3b7760c8fbd27121e80608ddc9c83bd",
+      "canonical_size_bytes": 33419440,
+      "contexts": [
+        "NEAR_L2_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 14362071,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "488fc780fb2cd2a3482327245db0551ad04181056099f4a9996007ae6bd8350c",
+      "canonical_size_bytes": 50086240,
+      "contexts": [
+        "NEAR_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 21437287,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "6be7671549f742665d4fad7834bd49de8eef8329f8c4ca4a9664725b5f382d83",
+      "canonical_size_bytes": 33413392,
+      "contexts": [
+        "FAR_BEYOND_LLC_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 14362022,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "74f385ae5bf42f902f0e1c49c21fd88a914aed9d5c9584e2253931356d6ac4da",
+      "canonical_size_bytes": 33412912,
+      "contexts": [
+        "NEAR_LLC_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 14363414,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "79068a0a070ffa797f40a477d5f457e3d71dfba98e566d3f879c5da6a10eb655",
+      "canonical_size_bytes": 50104040,
+      "contexts": [
+        "NEAR_BEYOND_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 21439298,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "7a954fd1c0bbe19e94d52fccc76834dcf93308ee0183d0ef1a03353b8bad529c",
+      "canonical_size_bytes": 33396088,
+      "contexts": [
+        "NEAR_BEYOND_LLC_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 14355560,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "7d40eeaa919e02439b9f999d58907549a993ea2faeb95e261c9b983e2768feb7",
+      "canonical_size_bytes": 16714120,
+      "contexts": [
+        "FAR_LLC_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 7213312,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "84f45136369664c39c00ddcd50e987becc8fd0f434a735962a8a4a86024a35d7",
+      "canonical_size_bytes": 50118352,
+      "contexts": [
+        "FAR_LLC_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 21446409,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "a2e64b3f483f684b693ce487684f030ff1b3692d2c10c61eb40d4ac9f51c4247",
+      "canonical_size_bytes": 50095504,
+      "contexts": [
+        "NEAR_L2_L075"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 21439442,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "c06938112bf6cf1de6a9e1f151d201feade6d4c13ac5d845aa5398448a1e17a9",
+      "canonical_size_bytes": 33437208,
+      "contexts": [
+        "FAR_L2_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 14370596,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "d9c3536db409b83d33bbc4fe5fe7000db2119d8b9a9fe2d0210b56ee14002d77",
+      "canonical_size_bytes": 16703424,
+      "contexts": [
+        "FAR_BEYOND_LLC_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 7213313,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "dd91d4a0f1ad95079ada54df66a067c84b928fc78929d66f5f86c24ed57725ee",
+      "canonical_size_bytes": 16721416,
+      "contexts": [
+        "NEAR_L2_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 7221226,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "e49f69d40d359f80ff35fd23eecf5e5e7229694bba9214ecb0d57dde63fc9bb7",
+      "canonical_size_bytes": 16696984,
+      "contexts": [
+        "NEAR_LLC_L025"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 7209188,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    },
+    {
+      "canonical_sha256": "e5d599b1a2014831888b8f894a01a0a3326aa77e07e4a7bf857ced6560ec6d0b",
+      "canonical_size_bytes": 33395984,
+      "contexts": [
+        "FAR_LLC_L050"
+      ],
+      "future_scale_conditional": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "original_representative_physical_bytes": 14351917,
+      "phase": "warmup",
+      "retained_original_copies": 10,
+      "role": "S180_PREPARED_SCHEDULE"
+    }
+  ],
+  "source_family_report_sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+  "unique_canonical_source_contents": 42
+}

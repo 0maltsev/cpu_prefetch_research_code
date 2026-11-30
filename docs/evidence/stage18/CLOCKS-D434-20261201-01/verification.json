@@ -1,0 +1,166 @@
+{
+  "acceptance": [
+    {
+      "criterion": "Actual ordered raw boundary observations with retained failures",
+      "evidence": "19 cases per mode; six new clock-fault cases and3072 samples across the full scripted matrix",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "No evidence relabeling, cleanup withholding or automatic resampling",
+      "evidence": "Worker-begin/end faults preserve actual result identity; cleanup faults unmap96 mappings and cached release adds no reads",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Existing worker/capture compatibility",
+      "evidence": "10 native worker cases,5 native capture cases and cross-language checkpoint/join check per mode",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Recovery order, physical clock/capture, durability and complete admission",
+      "evidence": "D433 unselected; cold in-memory observations and software fixtures only; no stand or operational window",
+      "status": "Unverified"
+    }
+  ],
+  "accepted_checks": [
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_contexts_v1$"
+      ],
+      "elapsed_seconds": 18.78053647499837,
+      "exit_code": 0,
+      "name": "final-normal-tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_contexts_v1$"
+      ],
+      "elapsed_seconds": 79.91262522300167,
+      "exit_code": 0,
+      "name": "final-sanitizer-tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_(contexts|worker)_v1$|^analysis.stage18_capture[.]|^analysis.stage18_worker[.]"
+      ],
+      "elapsed_seconds": 17.602801010001713,
+      "exit_code": 0,
+      "name": "normal-tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_(contexts|worker)_v1$|^analysis.stage18_capture[.]|^analysis.stage18_worker[.]"
+      ],
+      "elapsed_seconds": 81.46717298699878,
+      "exit_code": 0,
+      "name": "sanitizer-tests"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tools/run_clang_tidy.py",
+        "--clang-tidy",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/clang-tidy",
+        "--build-directory",
+        "build/stage17-s180-native/dev-gcc16",
+        "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_contexts.cpp",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_contexts_test.cpp"
+      ],
+      "elapsed_seconds": 70.75639778899858,
+      "exit_code": 0,
+      "name": "final-static-analysis"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "format-check",
+        "protocol-check",
+        "schema-fixture-check",
+        "canonical-check"
+      ],
+      "elapsed_seconds": 10.042382363000797,
+      "exit_code": 0,
+      "name": "final-repository-checks"
+    }
+  ],
+  "asan_ubsan_qualification_performed": true,
+  "base_revision": "b0d8d44",
+  "capture_compatibility_cases_per_mode": 5,
+  "clock_fault_cases": 6,
+  "compatibility_registered_checks_per_mode": 17,
+  "d433_selected_profile": null,
+  "environment": {
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools"
+  },
+  "execution_authority": false,
+  "independent_agent_review_performed": false,
+  "native_images": {
+    "normal": {
+      "asan_instrumentation_present": false,
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_contexts_tests",
+      "sha256": "2c9c09896fe2442447b69e2e17cc3b7acd5b6e7c943f58895547d258db0a19b7",
+      "size_bytes": 22756584,
+      "ubsan_instrumentation_present": false
+    },
+    "sanitizer": {
+      "asan_instrumentation_present": true,
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_contexts_tests",
+      "sha256": "4fa302848921a87c7661dfaa486cfa103a62f8353648cb9bf097186d51453fc5",
+      "size_bytes": 78174392,
+      "ubsan_instrumentation_present": true
+    }
+  },
+  "new_native_source_changed": true,
+  "operational_window_started": false,
+  "owner_cases_per_mode": 19,
+  "physical_clock_or_capture_qualification_performed": false,
+  "raw_boundary_samples_in_full_script": 3072,
+  "research_measurements": 0,
+  "review": {
+    "findings": [
+      "Retain actual raw-clock status/value, including successful regression; enforce order without rewriting observations",
+      "Distinguish mapping preparation/cleanup facts from ordered timing; do not time unentered cold contexts",
+      "Associate retained actual worker results with their ordinal, separately from a later failed pre-dispatch interval",
+      "Stop dispatch on clock failure but always perform necessary cleanup, retaining all samples without retry",
+      "Require retained-result presence explicitly after the clock helper before dereferencing",
+      "Keep original native windows, timing primitive source and D433 unselected proposal unchanged"
+    ],
+    "reviewer": "Coordinator source/diff, failure-mechanism and integrated evidence review",
+    "unresolved_implementation_findings": []
+  },
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "stand_commands": 0,
+  "tsan_qualification_performed": false,
+  "worker_compatibility_cases_per_mode": 10
+}

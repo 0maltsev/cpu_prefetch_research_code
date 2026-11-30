@@ -71,3 +71,12 @@ docs/evidence/stage18/CONTEXTS-D432-20261130-01/normal-tests.log whitespace=-bla
 docs/evidence/stage18/CONTEXTS-D432-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol
 docs/evidence/stage18/CONTEXTS-D432-20261130-01/worker-native-normal.log whitespace=-blank-at-eol
 docs/evidence/stage18/CONTEXTS-D432-20261130-01/worker-native-sanitizer.log whitespace=-blank-at-eol
+
+# Preserve exact D434 compiler and CTest evidence output.
+docs/evidence/stage18/CLOCKS-D434-20261201-01/final-normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/final-sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/initial-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/initial-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/second-build.log whitespace=-blank-at-eol

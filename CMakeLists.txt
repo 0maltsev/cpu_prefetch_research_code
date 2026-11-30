@@ -2226,6 +2226,7 @@ if(BUILD_TESTING)
   target_link_libraries(cpu_prefetch_stage18_pilot_contexts_tests PRIVATE
     cpu_prefetch_stage18_pilot_contexts cpu_prefetch_project_options GTest::gtest_main)
   target_link_options(cpu_prefetch_stage18_pilot_contexts_tests PRIVATE
+    "-Wl,--wrap=clock_gettime"
     "-Wl,--wrap=_ZN12cpu_prefetch6runner7stage1823run_native_pilot_workerERNS0_7stage1712ArtifactSinkERKNS1_17BoundPilotCaptureERKNS1_23PilotPublicationBindingENS1_17PilotWorkerLimitsE"
     "-Wl,--wrap=_ZN12cpu_prefetch11calibration24run_native_pilot_captureERKNS0_22NativePilotCapturePlanENS0_22NativePilotPublicationE")
   add_test(NAME analysis.stage18_native_contexts_v1

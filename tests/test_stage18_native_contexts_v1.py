@@ -44,12 +44,12 @@ def main():
     sys.stderr.buffer.write(result.stdout + result.stderr)
     if result.returncode:
         raise RuntimeError('native SOFTWARE context checks failed')
-    assert b'[  PASSED  ] 13 tests.' in result.stdout
+    assert b'[  PASSED  ] 19 tests.' in result.stdout
     print(json.dumps(dict(data_kind='REAL_SHARED_MAPPINGS_AND_SEALED_TWO_EVENT_SOURCES_WITH_SCRIPTED_WORKERS',
         native_image_sha256=hashlib.sha256(args.native.read_bytes()).hexdigest(),
-        request_sha256=hashlib.sha256(encoded).hexdigest(), native_cases=13,
+        request_sha256=hashlib.sha256(encoded).hexdigest(), native_cases=19,
         captures_in_complete_script=1440, plots_in_complete_script=16,
-        exact_native_definitions_checked=True, memory_placement_observations_constructed=True, worker_successes_scripted=True, real_worker_failed_checkpoint_exercised=True,
+        exact_native_definitions_checked=True, memory_placement_observations_constructed=True, worker_successes_scripted=True, real_worker_failed_checkpoint_exercised=True, raw_boundary_clock_observations_per_full_matrix=3072, raw_clock_fault_cases=6,
         accepted_generation_verified=False, constructed_original_source_payloads_loaded=True,
         native_capture_envelope_executed=False, durable_archive_custody_verified=False,
         physical_restoration_verified=False, whole_process_memory_qualified=False,

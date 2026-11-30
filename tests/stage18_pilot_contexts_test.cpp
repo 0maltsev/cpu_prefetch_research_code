@@ -171,8 +171,9 @@ auto limits() -> e::PilotWorkerLimits {
           now + 510000000000U};
 }
 struct Script final {
-  std::size_t workers{0U}, envelopes{0U};
-  std::string mode;
+  std::size_t workers{0U}, envelopes{0U}, raw_calls{0U}, raw_fault_at{0U};
+  bool scripted_raw{false};
+  std::string mode, raw_fault;
   std::function<void()> during;
   std::map<std::size_t, c::PilotSharedData*> identities;
 };
@@ -202,6 +203,40 @@ protected:
   }
 };
 } // namespace
+extern "C" auto actual_clock_gettime(clockid_t, timespec*) noexcept
+    -> int asm("__real_clock_gettime");
+extern "C" auto software_clock_gettime(clockid_t, timespec*) noexcept
+    -> int asm("__wrap_clock_gettime");
+extern "C" auto software_clock_gettime(clockid_t id, timespec* value) noexcept -> int {
+  auto* script = active();
+  if (id != CLOCK_MONOTONIC_RAW || !script)
+    return actual_clock_gettime(id, value);
+  ++script->raw_calls;
+  if (!script->scripted_raw)
+    return actual_clock_gettime(id, value);
+  if (script->raw_calls == script->raw_fault_at) {
+    if (script->raw_fault == "call") {
+      errno = EIO;
+      return -1;
+    }
+    if (script->raw_fault == "invalid") {
+      value->tv_sec = 0;
+      value->tv_nsec = 1000000000L;
+      return 0;
+    }
+    if (script->raw_fault == "overflow") {
+      value->tv_sec = std::numeric_limits<time_t>::max();
+      value->tv_nsec = 0;
+      return 0;
+    }
+  }
+  auto ns = 1000000000ULL + static_cast<std::uint64_t>(script->raw_calls) * 1000ULL;
+  if (script->raw_calls == script->raw_fault_at && script->raw_fault == "regress")
+    ns = 1000000000ULL;
+  value->tv_sec = static_cast<time_t>(ns / 1000000000ULL);
+  value->tv_nsec = static_cast<long>(ns % 1000000000ULL);
+  return 0;
+}
 auto original_worker(cpu_prefetch::runner::stage17::ArtifactSink&,
                      const e::BoundPilotCapture&, const e::PilotPublicationBinding&,
                      e::PilotWorkerLimits)
@@ -275,6 +310,7 @@ TEST_F(ContextTest, ColdFactoryAndExactMappingBudgetPrecedeAllMappings) {
   EXPECT_FALSE(Bank::create(family(), 0U));
   EXPECT_TRUE(Bank::create(family(), bank->mapping_bytes()));
   EXPECT_EQ(calls().maps, 0U);
+  EXPECT_EQ(script.raw_calls, 0U);
 }
 TEST_F(ContextTest, PreparesFortyEightRealMappingsPairsAndRetainsRequestedEvidence) {
   ASSERT_TRUE(bank->prepare());
@@ -301,6 +337,14 @@ TEST_F(ContextTest,
   for (std::size_t i = 0U; i < 1440U; ++i) {
     ASSERT_TRUE(run(i)) << i;
     ASSERT_FALSE(bank->failed());
+    const auto& interval = bank->last_worker_interval();
+    ASSERT_TRUE(interval.has_value());
+    if (interval) {
+      EXPECT_EQ(interval->execution_ordinal, i);
+      EXPECT_TRUE(interval->worker_entered);
+      EXPECT_TRUE(interval->timing_verified);
+      EXPECT_EQ(bank->last_worker_ordinal(), i);
+    }
   }
   EXPECT_EQ(script.workers, 1440U);
   EXPECT_EQ(script.identities.size(), 48U);
@@ -309,6 +353,25 @@ TEST_F(ContextTest,
     EXPECT_EQ(r.worker_calls, 30U);
   EXPECT_TRUE(bank->release());
   EXPECT_EQ(calls().unmaps, 96U);
+  EXPECT_EQ(script.raw_calls, 3072U);
+  EXPECT_FALSE(bank->raw_clock_failed());
+  for (const auto& record : bank->records()) {
+    EXPECT_TRUE(record.preparation_timing_verified);
+    EXPECT_TRUE(record.release_timing_verified);
+    ASSERT_TRUE(record.preparation_begin.has_value());
+    ASSERT_TRUE(record.preparation_end.has_value());
+    ASSERT_TRUE(record.release_begin.has_value());
+    ASSERT_TRUE(record.release_end.has_value());
+    if (record.preparation_begin && record.preparation_end && record.release_begin &&
+        record.release_end) {
+      EXPECT_LE(record.preparation_begin->absolute_nanoseconds,
+                record.preparation_end->absolute_nanoseconds);
+      EXPECT_LE(record.preparation_end->absolute_nanoseconds,
+                record.release_begin->absolute_nanoseconds);
+      EXPECT_LE(record.release_begin->absolute_nanoseconds,
+                record.release_end->absolute_nanoseconds);
+    }
+  }
 }
 TEST_F(ContextTest, ReleaseDuringWorkerCannotInvalidateMappingsAndPoisonsHandoff) {
   ASSERT_TRUE(bank->prepare());
@@ -443,5 +506,142 @@ TEST_F(ContextTest, ReleasedOrUnpreparedOwnerCannotDispatchOrRecreateMappings) {
   EXPECT_FALSE(bank->prepare());
   EXPECT_EQ(calls().maps, maps);
   EXPECT_EQ(script.workers, 0U);
+}
+} // namespace
+
+namespace {
+TEST_F(ContextTest, FailedMalformedOrOverflowingPreparationBeginNeverMaps) {
+  for (const auto* fault : {"call", "invalid", "overflow"}) {
+    bank.reset();
+    calls() = {};
+    script = Script{};
+    script.scripted_raw = true;
+    script.raw_fault = fault;
+    script.raw_fault_at = 1U;
+    bank = Bank::create(family(), kMappingBudget).value();
+    EXPECT_FALSE(bank->prepare());
+    EXPECT_EQ(calls().maps, 0U);
+    const auto& record = bank->records()[0U];
+    ASSERT_TRUE(record.preparation_begin.has_value());
+    EXPECT_FALSE(record.preparation_entered);
+    EXPECT_FALSE(record.preparation_end.has_value());
+    EXPECT_TRUE(bank->raw_clock_failed());
+    EXPECT_TRUE(bank->failed());
+    EXPECT_TRUE(bank->release());
+    const auto count = script.raw_calls;
+    EXPECT_FALSE(bank->prepare());
+    EXPECT_TRUE(bank->release());
+    EXPECT_EQ(script.raw_calls, count);
+  }
+}
+TEST_F(ContextTest, PreparationEndClockFailureRetainsMappingsAndStopsDispatch) {
+  script.scripted_raw = true;
+  script.raw_fault = "call";
+  script.raw_fault_at = 2U;
+  EXPECT_FALSE(bank->prepare());
+  EXPECT_EQ(calls().maps, 2U);
+  const auto& record = bank->records()[0U];
+  EXPECT_TRUE(record.preparation_succeeded);
+  EXPECT_FALSE(record.preparation_timing_verified);
+  EXPECT_FALSE(run(0U));
+  EXPECT_EQ(script.workers, 0U);
+  EXPECT_TRUE(bank->release());
+  EXPECT_EQ(calls().unmaps, 2U);
+}
+TEST_F(ContextTest, WorkerBeginFailureDoesNotDispatchOrRelabelPreviousResult) {
+  script.scripted_raw = true;
+  ASSERT_TRUE(bank->prepare());
+  ASSERT_TRUE(run(0U));
+  script.raw_fault = "call";
+  script.raw_fault_at = script.raw_calls + 1U;
+  EXPECT_FALSE(run(1U));
+  EXPECT_EQ(script.workers, 1U);
+  EXPECT_EQ(bank->attempted_workers(), 1U);
+  EXPECT_EQ(bank->last_worker_ordinal(), 0U);
+  const auto& interval = bank->last_worker_interval();
+  ASSERT_TRUE(interval.has_value());
+  if (interval) {
+    EXPECT_EQ(interval->execution_ordinal, 1U);
+    EXPECT_FALSE(interval->worker_entered);
+    EXPECT_FALSE(interval->end.has_value());
+  }
+  const auto& retained = bank->last_worker_result();
+  ASSERT_TRUE(retained.has_value());
+  if (retained) {
+    ASSERT_TRUE(retained.value());
+    EXPECT_TRUE(retained.value().value().native_complete);
+  }
+  EXPECT_TRUE(bank->release());
+}
+TEST_F(ContextTest, WorkerEndFailureRetainsActualResultWithoutSuccessfulHandoff) {
+  script.scripted_raw = true;
+  ASSERT_TRUE(bank->prepare());
+  script.raw_fault = "call";
+  script.raw_fault_at = script.raw_calls + 2U;
+  EXPECT_FALSE(run(0U));
+  EXPECT_EQ(script.workers, 1U);
+  EXPECT_EQ(bank->last_worker_ordinal(), 0U);
+  const auto& interval = bank->last_worker_interval();
+  ASSERT_TRUE(interval.has_value());
+  if (interval) {
+    EXPECT_TRUE(interval->worker_entered);
+    EXPECT_FALSE(interval->timing_verified);
+    ASSERT_TRUE(interval->end.has_value());
+    if (interval->end) {
+      EXPECT_EQ(interval->end->status,
+                cpu_prefetch::timing::ClockReadStatus::call_failed);
+    }
+  }
+  const auto& retained = bank->last_worker_result();
+  ASSERT_TRUE(retained.has_value());
+  if (retained) {
+    ASSERT_TRUE(retained.value());
+    EXPECT_TRUE(retained.value().value().native_complete);
+  }
+  EXPECT_FALSE(run(1U));
+  EXPECT_EQ(script.workers, 1U);
+  EXPECT_TRUE(bank->release());
+}
+TEST_F(ContextTest, CleanupClockFailuresStillUnmapEveryContextAndNeverResample) {
+  for (const auto offset : {1U, 2U}) {
+    bank.reset();
+    calls() = {};
+    script = Script{};
+    script.scripted_raw = true;
+    bank = Bank::create(family(), kMappingBudget).value();
+    ASSERT_TRUE(bank->prepare());
+    script.raw_fault = "call";
+    script.raw_fault_at = script.raw_calls + offset;
+    EXPECT_FALSE(bank->release());
+    EXPECT_EQ(calls().unmaps, 96U);
+    EXPECT_FALSE(bank->records()[0U].release_timing_verified);
+    for (const auto& record : bank->records())
+      EXPECT_TRUE(record.release_succeeded);
+    const auto reads = script.raw_calls;
+    EXPECT_FALSE(bank->release());
+    bank.reset();
+    EXPECT_EQ(script.raw_calls, reads);
+  }
+}
+TEST_F(ContextTest, RegressingSuccessfulSampleStaysVisibleAndCannotAdvance) {
+  script.scripted_raw = true;
+  script.raw_fault = "regress";
+  script.raw_fault_at = 2U;
+  EXPECT_FALSE(bank->prepare());
+  const auto& record = bank->records()[0U];
+  ASSERT_TRUE(record.preparation_begin.has_value());
+  ASSERT_TRUE(record.preparation_end.has_value());
+  if (record.preparation_begin && record.preparation_end) {
+    EXPECT_EQ(record.preparation_end->status,
+              cpu_prefetch::timing::ClockReadStatus::ok);
+    EXPECT_LT(record.preparation_end->absolute_nanoseconds,
+              record.preparation_begin->absolute_nanoseconds);
+  }
+  EXPECT_FALSE(record.preparation_timing_verified);
+  EXPECT_TRUE(record.preparation_succeeded);
+  EXPECT_TRUE(bank->raw_clock_failed());
+  EXPECT_FALSE(run(0U));
+  EXPECT_EQ(script.workers, 0U);
+  EXPECT_TRUE(bank->release());
 }
 } // namespace

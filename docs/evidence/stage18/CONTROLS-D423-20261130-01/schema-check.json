@@ -1,0 +1,7 @@
+{
+  "execution_authority": false,
+  "positive_failure_receipts": 1,
+  "positive_reports": 3,
+  "rejected_mutants": 46,
+  "status": "PASS"
+}

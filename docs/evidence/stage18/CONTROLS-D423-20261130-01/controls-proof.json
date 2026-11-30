@@ -1,0 +1,357 @@
+{
+  "approved_rate_research_sources_generated": false,
+  "constructed_native_observations": true,
+  "data_kind": "SOFTWARE_ORIGINAL_CONTROL_FILES_AND_TINY_SOURCE_BANK_ONLY",
+  "execution_authority": false,
+  "expected_rate_mapper_explicitly_substituted": true,
+  "implementation_sha256": "d2183bad8e7fc15159bf57e5a8915eca8e7780854493d679f2470d40d31576d8",
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "reports": {
+    "h0": {
+      "complete_family_lineage_verified": false,
+      "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+      "execution_authority": false,
+      "execution_ordinal": 0,
+      "hardware_cpu_selection_scope": "CALLER_AUTHENTICATES_TOPOLOGY_AND_PREFLIGHT",
+      "hardware_state_verified": false,
+      "immutable_arena_verified": false,
+      "layout_selection_scope": "CALLER_AUTHENTICATES_D415_CAPTURE_LAYOUT_AND_INPUTS",
+      "native_control_projection_only": true,
+      "native_layout_binding_verified": false,
+      "native_publisher_qualified": false,
+      "operational_window_started": false,
+      "original_control_artifact": {
+        "file_name": "control.json",
+        "role": "STAGE18_CAPTURE_CONTROL",
+        "schema_identity": "cpu-prefetch-stage18-pilot-capture-control/1",
+        "sha256": "fee2e2453abe80247a115a3f7399966bfc7670ed1d3464a02d18cb0f1e4e0b96",
+        "size_bytes": 124370
+      },
+      "original_native_artifact_custody_verified": false,
+      "phase18_authority": false,
+      "phase_windows": [
+        {
+          "clock_origin_absolute_nanoseconds": 1000000,
+          "duration_ticks": 5000000000000,
+          "phase_origin": {
+            "absolute_nanoseconds": 1001000,
+            "relative_picoseconds": 1000000
+          }
+        },
+        {
+          "clock_origin_absolute_nanoseconds": 1000000,
+          "duration_ticks": 6000000000000,
+          "phase_origin": {
+            "absolute_nanoseconds": 5002001000,
+            "relative_picoseconds": 5001001000000
+          }
+        }
+      ],
+      "prospective_inputs_sha256": "3ca1f100da2e0072f129d209a4910b74b4f2c67869756a87ffdeb7c52c782a62",
+      "raw_reconciliation_performed": false,
+      "reader_usage": {
+        "execution_authority": false,
+        "input_bytes": 124370,
+        "original_hash_verified": true,
+        "page_arrays": 108,
+        "scratch_allocated_bytes_observed": 4096,
+        "scratch_bytes": 3680,
+        "scratch_payload_quota_bytes": 8388608
+      },
+      "recorded_environment_groups_checked": 6,
+      "recorded_environment_page_policy_verified": true,
+      "recorded_hardware_readbacks_verified": true,
+      "recorded_mapping_and_cleanup_evidence_verified": true,
+      "recorded_readback_state": "H0",
+      "recorded_residency_queries_checked": 54,
+      "recovery_verified": false,
+      "regions": [
+        {
+          "address": 1048576,
+          "bytes": 40960,
+          "expected_node": 0
+        },
+        {
+          "address": 2097152,
+          "bytes": 20480,
+          "expected_node": 0
+        },
+        {
+          "address": 3145728,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 4194304,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 5242880,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 6291456,
+          "bytes": 4096,
+          "expected_node": 0
+        },
+        {
+          "address": 7340032,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 10485760,
+          "bytes": 36864,
+          "expected_node": 0
+        },
+        {
+          "address": 12582912,
+          "bytes": 49152,
+          "expected_node": 0
+        }
+      ],
+      "requested_hardware_state": "H0",
+      "resource_admission_performed": false,
+      "restoration_verified": false,
+      "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+      "run_validity_assessed": false,
+      "schema_version": "cpu-prefetch-stage18-pilot-controls/1",
+      "source_bank_report_sha256": "0833fd2723cda8c9261fa5dea8ade0e2d507f2be5dcf70000ed03b5311c08d53",
+      "whole_process_memory_qualified": false
+    },
+    "h1": {
+      "complete_family_lineage_verified": false,
+      "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+      "execution_authority": false,
+      "execution_ordinal": 90,
+      "hardware_cpu_selection_scope": "CALLER_AUTHENTICATES_TOPOLOGY_AND_PREFLIGHT",
+      "hardware_state_verified": false,
+      "immutable_arena_verified": false,
+      "layout_selection_scope": "CALLER_AUTHENTICATES_D415_CAPTURE_LAYOUT_AND_INPUTS",
+      "native_control_projection_only": true,
+      "native_layout_binding_verified": false,
+      "native_publisher_qualified": false,
+      "operational_window_started": false,
+      "original_control_artifact": {
+        "file_name": "control.json",
+        "role": "STAGE18_CAPTURE_CONTROL",
+        "schema_identity": "cpu-prefetch-stage18-pilot-capture-control/1",
+        "sha256": "40ab1ea99f8ee41436a9075ca0231bc6632e982a36e9c37fa5b08eb1d673643f",
+        "size_bytes": 124427
+      },
+      "original_native_artifact_custody_verified": false,
+      "phase18_authority": false,
+      "phase_windows": [
+        {
+          "clock_origin_absolute_nanoseconds": 1000000,
+          "duration_ticks": 5000000000000,
+          "phase_origin": {
+            "absolute_nanoseconds": 1001000,
+            "relative_picoseconds": 1000000
+          }
+        },
+        {
+          "clock_origin_absolute_nanoseconds": 1000000,
+          "duration_ticks": 6000000000000,
+          "phase_origin": {
+            "absolute_nanoseconds": 5002001000,
+            "relative_picoseconds": 5001001000000
+          }
+        }
+      ],
+      "prospective_inputs_sha256": "3ca1f100da2e0072f129d209a4910b74b4f2c67869756a87ffdeb7c52c782a62",
+      "raw_reconciliation_performed": false,
+      "reader_usage": {
+        "execution_authority": false,
+        "input_bytes": 124427,
+        "original_hash_verified": true,
+        "page_arrays": 108,
+        "scratch_allocated_bytes_observed": 4096,
+        "scratch_bytes": 3680,
+        "scratch_payload_quota_bytes": 8388608
+      },
+      "recorded_environment_groups_checked": 6,
+      "recorded_environment_page_policy_verified": true,
+      "recorded_hardware_readbacks_verified": true,
+      "recorded_mapping_and_cleanup_evidence_verified": true,
+      "recorded_readback_state": "H1",
+      "recorded_residency_queries_checked": 54,
+      "recovery_verified": false,
+      "regions": [
+        {
+          "address": 1048576,
+          "bytes": 40960,
+          "expected_node": 0
+        },
+        {
+          "address": 2097152,
+          "bytes": 20480,
+          "expected_node": 0
+        },
+        {
+          "address": 3145728,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 4194304,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 5242880,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 6291456,
+          "bytes": 4096,
+          "expected_node": 0
+        },
+        {
+          "address": 7340032,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 10485760,
+          "bytes": 36864,
+          "expected_node": 0
+        },
+        {
+          "address": 12582912,
+          "bytes": 49152,
+          "expected_node": 0
+        }
+      ],
+      "requested_hardware_state": "H1",
+      "resource_admission_performed": false,
+      "restoration_verified": false,
+      "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H1/R0/NEAR/L2_RESIDENT/L025/RUN000",
+      "run_validity_assessed": false,
+      "schema_version": "cpu-prefetch-stage18-pilot-controls/1",
+      "source_bank_report_sha256": "0833fd2723cda8c9261fa5dea8ade0e2d507f2be5dcf70000ed03b5311c08d53",
+      "whole_process_memory_qualified": false
+    },
+    "long_window": {
+      "complete_family_lineage_verified": false,
+      "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+      "execution_authority": false,
+      "execution_ordinal": 1,
+      "hardware_cpu_selection_scope": "CALLER_AUTHENTICATES_TOPOLOGY_AND_PREFLIGHT",
+      "hardware_state_verified": false,
+      "immutable_arena_verified": false,
+      "layout_selection_scope": "CALLER_AUTHENTICATES_D415_CAPTURE_LAYOUT_AND_INPUTS",
+      "native_control_projection_only": true,
+      "native_layout_binding_verified": false,
+      "native_publisher_qualified": false,
+      "operational_window_started": false,
+      "original_control_artifact": {
+        "file_name": "control.json",
+        "role": "STAGE18_CAPTURE_CONTROL",
+        "schema_identity": "cpu-prefetch-stage18-pilot-capture-control/1",
+        "sha256": "5fce1b7d62fd4a7833c72be0dced54e95b5ea2c85d107634d7b0e27169cd4211",
+        "size_bytes": 129886
+      },
+      "original_native_artifact_custody_verified": false,
+      "phase18_authority": false,
+      "phase_windows": [
+        {
+          "clock_origin_absolute_nanoseconds": 1000000,
+          "duration_ticks": 5000000000000,
+          "phase_origin": {
+            "absolute_nanoseconds": 1001000,
+            "relative_picoseconds": 1000000
+          }
+        },
+        {
+          "clock_origin_absolute_nanoseconds": 1000000,
+          "duration_ticks": 200000000000000,
+          "phase_origin": {
+            "absolute_nanoseconds": 5002001000,
+            "relative_picoseconds": 5001001000000
+          }
+        }
+      ],
+      "prospective_inputs_sha256": "cf96ab2aafb86a1c32a0af03ac40dfab34a29a8fb34622c72d4ac84d611ff31c",
+      "raw_reconciliation_performed": false,
+      "reader_usage": {
+        "execution_authority": false,
+        "input_bytes": 129886,
+        "original_hash_verified": true,
+        "page_arrays": 108,
+        "scratch_allocated_bytes_observed": 12288,
+        "scratch_bytes": 12256,
+        "scratch_payload_quota_bytes": 8388608
+      },
+      "recorded_environment_groups_checked": 6,
+      "recorded_environment_page_policy_verified": true,
+      "recorded_hardware_readbacks_verified": true,
+      "recorded_mapping_and_cleanup_evidence_verified": true,
+      "recorded_readback_state": "H0",
+      "recorded_residency_queries_checked": 54,
+      "recovery_verified": false,
+      "regions": [
+        {
+          "address": 1048576,
+          "bytes": 40960,
+          "expected_node": 0
+        },
+        {
+          "address": 2097152,
+          "bytes": 315392,
+          "expected_node": 0
+        },
+        {
+          "address": 3145728,
+          "bytes": 270336,
+          "expected_node": 0
+        },
+        {
+          "address": 4194304,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 5242880,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 6291456,
+          "bytes": 4096,
+          "expected_node": 0
+        },
+        {
+          "address": 7340032,
+          "bytes": 16384,
+          "expected_node": 0
+        },
+        {
+          "address": 10485760,
+          "bytes": 36864,
+          "expected_node": 0
+        },
+        {
+          "address": 12582912,
+          "bytes": 49152,
+          "expected_node": 0
+        }
+      ],
+      "requested_hardware_state": "H0",
+      "resource_admission_performed": false,
+      "restoration_verified": false,
+      "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L050/RUN000",
+      "run_validity_assessed": false,
+      "schema_version": "cpu-prefetch-stage18-pilot-controls/1",
+      "source_bank_report_sha256": "0833fd2723cda8c9261fa5dea8ade0e2d507f2be5dcf70000ed03b5311c08d53",
+      "whole_process_memory_qualified": false
+    }
+  },
+  "research_measurements": 0,
+  "software_rate_events_per_second": 6,
+  "stand_commands": 0
+}

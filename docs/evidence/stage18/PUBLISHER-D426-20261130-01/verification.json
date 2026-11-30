@@ -1,0 +1,159 @@
+{
+  "base_revision": "34aeaaa",
+  "dependency_prefix": "build/ext007-runtime-20261101/root",
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "execution_authority": false,
+  "final_checks": [
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "cpu_prefetch_stage18_pilot_publication_tests",
+        "cpu_prefetch_stage18_pilot_capture_tests",
+        "cpu_prefetch_s180_io_tests",
+        "-j2"
+      ],
+      "configuration": "normal",
+      "exit_code": 0,
+      "name": "build"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_publication\\.|analysis.stage18_capture\\.|runner.s180.S180Publication\\.)"
+      ],
+      "configuration": "normal",
+      "exit_code": 0,
+      "name": "tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "--target",
+        "cpu_prefetch_stage18_pilot_publication_tests",
+        "cpu_prefetch_stage18_pilot_capture_tests",
+        "cpu_prefetch_s180_io_tests",
+        "-j2"
+      ],
+      "configuration": "sanitizer",
+      "exit_code": 0,
+      "name": "build"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_publication\\.|analysis.stage18_capture\\.|runner.s180.S180Publication\\.)"
+      ],
+      "configuration": "sanitizer",
+      "exit_code": 0,
+      "name": "tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_publication_v1$"
+      ],
+      "elapsed_seconds": 0.5164238950001163,
+      "exit_code": 0,
+      "name": "normal"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_publication_v1$"
+      ],
+      "elapsed_seconds": 0.7160317809994012,
+      "exit_code": 0,
+      "name": "sanitizer"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/test_stage18_native_publication_v1.py",
+        "--native",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_publication_tests"
+      ],
+      "exit_code": 0,
+      "name": "final-native-proof"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tools/run_clang_tidy.py",
+        "--clang-tidy",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/clang-tidy",
+        "--build-directory",
+        "build/stage17-s180-native/dev-gcc16",
+        "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp",
+        "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage17_discovery_publication.cpp",
+        "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_capture.cpp",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp"
+      ],
+      "elapsed_seconds": 125.21266104400001,
+      "exit_code": 0,
+      "name": "static-analysis"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "format-check",
+        "protocol-check",
+        "schema-fixture-check",
+        "canonical-check"
+      ],
+      "elapsed_seconds": 9.379326109999965,
+      "exit_code": 0,
+      "name": "repository-checks"
+    }
+  ],
+  "independent_agent_review_performed": false,
+  "native_cases_per_build": 17,
+  "new_native_cases": 8,
+  "operational_window_started": false,
+  "registered_cross_language_suites": 2,
+  "research_measurements": 0,
+  "reviewed_boundaries": [
+    "Borrowed typed observations remain caller-quiesced; prospective binding is owned before callbacks",
+    "Returned sink metadata checked against actual emitted bytes",
+    "Whole-process RSS/durable custody/native envelope explicitly unqualified",
+    "Legacy S180 publisher prefix identical to base"
+  ],
+  "reviewer": "Coordinator source/diff and output review",
+  "scope": "Cold publication only. No timing/performance or release qualification; no shared-state concurrency behavior changed.",
+  "stand_commands": 0,
+  "toolchain_prefix": "build/ext007-toolchain-20261101/root"
+}

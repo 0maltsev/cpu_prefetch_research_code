@@ -29,3 +29,5 @@ docs/evidence/stage18/SIZING-D418-20261130-01/native-test-build.log whitespace=-
 docs/evidence/stage18/SIZING-D418-20261130-01/native-test-build-fixed.log whitespace=-blank-at-eol
 docs/evidence/stage18/SIZING-D418-20261130-01/sanitizer-build.log whitespace=-blank-at-eol
 docs/evidence/stage18/SIZING-D418-20261130-01/sanitizer-build-fixed.log whitespace=-blank-at-eol
+# Preserve the exact D426 initial compiler diagnostic, including Ninja spacing.
+docs/evidence/stage18/PUBLISHER-D426-20261130-01/build-initial.log whitespace=-blank-at-eol

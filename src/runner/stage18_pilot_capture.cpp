@@ -203,4 +203,8 @@ auto BoundPilotCapture::plan() const -> c::NativePilotCapturePlan {
   need(definition_ && sources_, "moved-from or empty Stage18 bound capture");
   return checked_plan(*definition_, *sources_, shared_);
 }
+auto BoundPilotCapture::definition() const -> const PilotCaptureDefinition& {
+  need(definition_ && sources_, "moved-from or empty Stage18 bound capture");
+  return *definition_;
+}
 } // namespace cpu_prefetch::runner::stage18

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tools/run_clang_tidy.py",
+    "--clang-tidy",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/clang-tidy",
+    "--build-directory",
+    "build/stage17-s180-native/dev-gcc16",
+    "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp",
+    "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage17_discovery_publication.cpp",
+    "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_capture.cpp",
+    "/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 125.21266104400001
+}

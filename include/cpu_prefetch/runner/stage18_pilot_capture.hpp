@@ -39,6 +39,7 @@ public:
   // The shared arena is borrowed and must outlive this handle and returned plans.
   // Returned plans also borrow this handle's definition and owned source vectors.
   [[nodiscard]] auto plan() const -> calibration::NativePilotCapturePlan;
+  [[nodiscard]] auto definition() const -> const PilotCaptureDefinition&;
 
 private:
   friend class OwnedPilotCapture;

@@ -1,0 +1,12 @@
+{
+  "base_revision": "34aeaaa",
+  "evidence_kind": "SOURCE_API_ABSENCE_NOT_A_CLAIMED_FAILING_TEST",
+  "exit_code": 128,
+  "native_stage18_publisher_absent_at_base": true,
+  "source_inspection_command": [
+    "git",
+    "cat-file",
+    "-e",
+    "34aeaaa:include/cpu_prefetch/runner/stage18_pilot_publication.hpp"
+  ]
+}

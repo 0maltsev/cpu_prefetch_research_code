@@ -403,6 +403,11 @@ add_executable(cpu_prefetch_stage18_pilot_sources_tool tools/stage18_pilot_sourc
 target_link_libraries(cpu_prefetch_stage18_pilot_sources_tool PRIVATE
   cpu_prefetch_stage18_pilot_sources cpu_prefetch::workload cpu_prefetch_project_options)
 target_link_libraries(cpu_prefetch_stage18_pilot_layout PUBLIC cpu_prefetch_stage18_pilot_sources)
+
+# D426 cold publication only; no Stage18 dispatch/measurement entry.
+add_library(cpu_prefetch_stage18_pilot_publication STATIC src/runner/stage18_pilot_publication.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_publication PUBLIC
+  cpu_prefetch_stage18_pilot_layout cpu_prefetch::runner PRIVATE cpu_prefetch_project_options)
 add_executable(cpu_prefetch_stage18_pilot_exact_tool tools/stage18_pilot_exact_main.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_exact_tool PRIVATE
   cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
@@ -2176,6 +2181,17 @@ if(BUILD_TESTING)
     cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options GTest::gtest_main)
   gtest_discover_tests(cpu_prefetch_stage18_pilot_capture_tests TEST_PREFIX "analysis.stage18_capture."
     PROPERTIES LABELS "analysis\\;pilot\\;synthetic" TIMEOUT 60)
+  add_executable(cpu_prefetch_stage18_pilot_publication_tests tests/stage18_pilot_publication_test.cpp)
+  target_compile_definitions(cpu_prefetch_stage18_pilot_publication_tests PRIVATE CPU_PREFETCH_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+  target_link_libraries(cpu_prefetch_stage18_pilot_publication_tests PRIVATE
+    cpu_prefetch_stage18_pilot_publication cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_pilot_publication_tests TEST_PREFIX "analysis.stage18_publication."
+    PROPERTIES LABELS "analysis\\;pilot\\;publication\\;synthetic" TIMEOUT 60)
+  add_test(NAME analysis.stage18_native_publication_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_publication_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_publication_tests>")
+  set_tests_properties(analysis.stage18_native_publication_v1 PROPERTIES
+    LABELS "analysis;pilot;publication;synthetic;python" TIMEOUT 120)
   add_test(NAME analysis.stage18_pilot_exact_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_exact_v1.py"
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>")
@@ -2858,6 +2874,10 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_publication.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication_detail.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_publication_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/analysis/stage18_pilot_sizing.hpp"
   "${PROJECT_SOURCE_DIR}/src/analysis/stage18_pilot_sizing.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sizing_main.cpp"
@@ -3212,6 +3232,8 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_publication_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/analysis/stage18_pilot_sizing.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sizing_main.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_sizing_test.cpp"

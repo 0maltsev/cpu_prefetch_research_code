@@ -1,0 +1,77 @@
+[1/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp.
+38 warnings generated.
+[2/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage17_discovery_publication.cpp.
+69 warnings generated.
+[3/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_capture.cpp.
+100 warnings generated.
+[4/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp.
+176 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp:113:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  113 |           item(group.workers[i]->affinity_mask.size());
+      |                ^~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp:213:40: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  213 |            text(row, "placement") == (*key < 3U ? "NEAR" : "FAR") &&
+      |                                        ^~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp:214:55: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  214 |            text(row, "working_set_class") == classes[*key % 3U] &&
+      |                                                       ^~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp:239:29: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  239 |       const auto& actual = *v.schedules[i];
+      |                             ^~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp:325:16: error: local copy 'frozen' of the variable 'binding' of type 'const PilotPublicationBinding' is never modified; consider avoiding the copy [performance-unnecessary-copy-initialization,-warnings-as-errors]
+  325 |     const auto frozen = binding;
+      |                ^
+      |               &
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp:372:9: error: passing result of std::move() as a const reference argument; no move will actually happen [performance-move-const-arg,-warnings-as-errors]
+  372 |         std::move(checked.bindings));
+      |         ^~~~~~~~~~                ~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:304:41: error: passing result of std::move() as a const reference argument; no move will actually happen [performance-move-const-arg,-warnings-as-errors]
+  304 |     return protocol::Result<r>::success(std::move(b));
+      |                                         ^~~~~~~~~~ ~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:317:11: error: performing an implicit widening conversion to type 'std::uint64_t' (aka 'unsigned long') of a multiplication performed in type 'unsigned int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  317 |   return {64U * 1024U * 1024U, 16U * 1024U * 1024U, 4U * 1024U * 1024U,
+      |           ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:317:11: note: make conversion explicit to silence this warning
+    9 |   return {64U * 1024U * 1024U, 16U * 1024U * 1024U, 4U * 1024U * 1024U,
+      |           ^~~~~~~~~~~~~~~~~~~
+      |           static_cast<std::uint64_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:317:11: note: perform multiplication in a wider type
+  317 |   return {64U * 1024U * 1024U, 16U * 1024U * 1024U, 4U * 1024U * 1024U,
+      |           ^~~~~~~~~~~
+      |           static_cast<std::uint64_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:317:32: error: performing an implicit widening conversion to type 'std::uint64_t' (aka 'unsigned long') of a multiplication performed in type 'unsigned int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  317 |   return {64U * 1024U * 1024U, 16U * 1024U * 1024U, 4U * 1024U * 1024U,
+      |                                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:317:32: note: make conversion explicit to silence this warning
+  317 |   return {64U * 1024U * 1024U, 16U * 1024U * 1024U, 4U * 1024U * 1024U,
+      |                                ^~~~~~~~~~~~~~~~~~~
+      |                                static_cast<std::uint64_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:317:32: note: perform multiplication in a wider type
+  317 |   return {64U * 1024U * 1024U, 16U * 1024U * 1024U, 4U * 1024U * 1024U,
+      |                                ^~~~~~~~~~~
+      |                                static_cast<std::uint64_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:317:53: error: performing an implicit widening conversion to type 'std::uint64_t' (aka 'unsigned long') of a multiplication performed in type 'unsigned int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  317 |   return {64U * 1024U * 1024U, 16U * 1024U * 1024U, 4U * 1024U * 1024U,
+      |                                                     ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:317:53: note: make conversion explicit to silence this warning
+  317 |   return {64U * 1024U * 1024U, 16U * 1024U * 1024U, 4U * 1024U * 1024U,
+      |                                                     ^~~~~~~~~~~~~~~~~~
+      |                                                     static_cast<std::uint64_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:317:53: note: perform multiplication in a wider type
+  317 |   return {64U * 1024U * 1024U, 16U * 1024U * 1024U, 4U * 1024U * 1024U,
+      |                                                     ^~~~~~~~~~
+      |                                                     static_cast<std::uint64_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:318:11: error: performing an implicit widening conversion to type 'std::uint64_t' (aka 'unsigned long') of a multiplication performed in type 'unsigned int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  318 |           4U * 1024U * 1024U, static_cast<std::uint64_t>(current) + 30000000000U};
+      |           ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:318:11: note: make conversion explicit to silence this warning
+  318 |           4U * 1024U * 1024U, static_cast<std::uint64_t>(current) + 30000000000U};
+      |           ^~~~~~~~~~~~~~~~~~
+      |           static_cast<std::uint64_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp:318:11: note: perform multiplication in a wider type
+  318 |           4U * 1024U * 1024U, static_cast<std::uint64_t>(current) + 30000000000U};
+      |           ^~~~~~~~~~
+      |           static_cast<std::uint64_t>( )
+Suppressed 164 warnings (164 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+11 warnings treated as errors

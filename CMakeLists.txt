@@ -2199,6 +2199,10 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_tail_v1.py")
   set_tests_properties(analysis.stage18_pilot_tail_v1 PROPERTIES
     LABELS "analysis;pilot;synthetic;python" TIMEOUT 300)
+  add_test(NAME analysis.stage18_pilot_warmup_order_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_warmup_order_v1.py")
+  set_tests_properties(analysis.stage18_pilot_warmup_order_v1 PROPERTIES
+    LABELS "analysis;pilot;synthetic;python" TIMEOUT 300)
   add_test(NAME analysis.stage18_pilot_metadata_audit_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_audit_v1.py")
   set_tests_properties(analysis.stage18_pilot_metadata_audit_v1 PROPERTIES

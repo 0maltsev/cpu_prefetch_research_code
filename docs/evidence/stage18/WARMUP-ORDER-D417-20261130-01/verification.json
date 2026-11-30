@@ -1,0 +1,50 @@
+{
+  "base_revision": "a854ff5",
+  "new_cases": 11,
+  "affected_suites": 5,
+  "implementation_schemas": 468,
+  "native_source_changes": 0,
+  "native_sanitizer_rerun": false,
+  "native_sanitizer_reason": "Pure Python exact diagnostics; no native source or dispatch changes; Python debug allocator/development mode checked",
+  "research_measurements": 0,
+  "stand_commands": 0,
+  "execution_authority": false,
+  "final": {
+    "command_argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+      "--test-dir",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+      "--output-on-failure",
+      "-j2",
+      "-R",
+      "^(analysis\\.stage18_pilot_(warmup_order_v1|tail_v1|stability_v1|input_v1)|runner\\.s180_tail_numerics_v1)$"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 92.65010521496879,
+    "environment": {
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:/home/omaltsev/research/cpu_prefetch_research_code/tools"
+    },
+    "scope": "SOFTWARE_ONLY",
+    "measurements": 0,
+    "stand_commands": 0
+  },
+  "debug": {
+    "command_argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_pilot_warmup_order_v1.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 74.05650571000297,
+    "environment": {
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:/home/omaltsev/research/cpu_prefetch_research_code/tools",
+      "PYTHONMALLOC": "debug",
+      "PYTHONDEVMODE": "1"
+    },
+    "scope": "SOFTWARE_ONLY",
+    "measurements": 0,
+    "stand_commands": 0
+  }
+}

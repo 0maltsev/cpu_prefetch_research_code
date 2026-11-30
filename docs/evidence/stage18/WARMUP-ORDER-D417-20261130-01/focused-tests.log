@@ -1,0 +1,51 @@
+F........
+======================================================================
+FAIL: test_complete1440_population_and_all90_order_diagnostics_remain_present (__main__.DiagnosticTests.test_complete1440_population_and_all90_order_diagnostics_remain_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_warmup_order_v1.py", line 43, in test_complete1440_population_and_all90_order_diagnostics_remain_present
+    self.assertEqual([g['block_ids'] for g in r['order']['groups']],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        [['S18-D402-PILOT-001','S18-D402-PILOT-004','S18-D402-PILOT-005','S18-D402-PILOT-008'],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         ['S18-D402-PILOT-002','S18-D402-PILOT-003','S18-D402-PILOT-006','S18-D402-PILOT-007']])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [['S1[54 chars]OT-006', 'S18-D402-PILOT-007'], ['S18-D402-PIL[70 chars]08']] != [['S1[54 chars]OT-005', 'S18-D402-PILOT-008'], ['S18-D402-PIL[70 chars]07']]
+
+First differing element 0:
+['S18[20 chars]18-D402-PILOT-004', 'S18-D402-PILOT-006', 'S18-D402-PILOT-007']
+['S18[20 chars]18-D402-PILOT-004', 'S18-D402-PILOT-005', 'S18-D402-PILOT-008']
+
+  [['S18-D402-PILOT-001',
+    'S18-D402-PILOT-004',
+-   'S18-D402-PILOT-006',
+?                     ^
+
++   'S18-D402-PILOT-005',
+?                     ^
+
+-   'S18-D402-PILOT-007'],
+?                     ^
+
++   'S18-D402-PILOT-008'],
+?                     ^
+
+   ['S18-D402-PILOT-002',
+    'S18-D402-PILOT-003',
+-   'S18-D402-PILOT-005',
+?                     ^
+
++   'S18-D402-PILOT-006',
+?                     ^
+
+-   'S18-D402-PILOT-008']]
+?                     ^
+
++   'S18-D402-PILOT-007']]
+?                     ^
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 42.838s
+
+FAILED (failures=1)

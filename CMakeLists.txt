@@ -414,6 +414,9 @@ target_link_libraries(cpu_prefetch_stage18_pilot_session PUBLIC
 add_library(cpu_prefetch_stage18_pilot_worker STATIC src/runner/stage18_pilot_worker.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_worker PUBLIC
   cpu_prefetch_stage18_pilot_publication PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_pilot_contexts STATIC src/runner/stage18_pilot_contexts.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_contexts PUBLIC
+  cpu_prefetch_stage18_pilot_worker PRIVATE cpu_prefetch_project_options)
 add_library(cpu_prefetch_stage18_pilot_hardware STATIC src/runner/stage18_pilot_hardware.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_hardware PUBLIC
   cpu_prefetch_stage18_pilot_layout cpu_prefetch::platform PRIVATE cpu_prefetch_project_options)
@@ -2219,6 +2222,17 @@ if(BUILD_TESTING)
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_publication_tests>")
   set_tests_properties(analysis.stage18_native_publication_v1 PROPERTIES
     LABELS "analysis;pilot;publication;synthetic;python" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_pilot_contexts_tests tests/stage18_pilot_contexts_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_contexts_tests PRIVATE
+    cpu_prefetch_stage18_pilot_contexts cpu_prefetch_project_options GTest::gtest_main)
+  target_link_options(cpu_prefetch_stage18_pilot_contexts_tests PRIVATE
+    "-Wl,--wrap=_ZN12cpu_prefetch6runner7stage1823run_native_pilot_workerERNS0_7stage1712ArtifactSinkERKNS1_17BoundPilotCaptureERKNS1_23PilotPublicationBindingENS1_17PilotWorkerLimitsE"
+    "-Wl,--wrap=_ZN12cpu_prefetch11calibration24run_native_pilot_captureERKNS0_22NativePilotCapturePlanENS0_22NativePilotPublicationE")
+  add_test(NAME analysis.stage18_native_contexts_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_contexts_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_contexts_tests>")
+  set_tests_properties(analysis.stage18_native_contexts_v1 PROPERTIES
+    LABELS "analysis;pilot;memory;control;synthetic;python" TIMEOUT 360)
   add_executable(cpu_prefetch_stage18_pilot_hardware_tests tests/stage18_pilot_hardware_test.cpp)
   target_link_libraries(cpu_prefetch_stage18_pilot_hardware_tests PRIVATE
     cpu_prefetch_stage18_pilot_hardware cpu_prefetch_project_options GTest::gtest_main)
@@ -2934,6 +2948,9 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_contexts.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_contexts_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_hardware.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_hardware.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_hardware_test.cpp"
@@ -3302,6 +3319,8 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_contexts.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_contexts_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_hardware.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_hardware_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_worker.cpp"

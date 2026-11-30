@@ -1,0 +1,12 @@
+{
+  "base_revision": "a283f25",
+  "shared_context_owner_absent_at_base": true,
+  "evidence_kind": "SOURCE_API_ABSENCE_NOT_A_CLAIMED_FAILING_TEST",
+  "command": [
+    "git",
+    "cat-file",
+    "-e",
+    "a283f25:include/cpu_prefetch/runner/stage18_pilot_contexts.hpp"
+  ],
+  "exit_code": 128
+}

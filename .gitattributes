@@ -61,3 +61,13 @@ docs/evidence/stage18/HARDWARE-D431-20261130-01/platform-sanitizer.log whitespac
 docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-normal-tests.log whitespace=-blank-at-eol
 docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-sanitizer-tests.log whitespace=-blank-at-eol
 docs/evidence/stage18/HARDWARE-D431-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol
+
+# Preserve exact D432 compiler and CTest evidence output.
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/initial-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/initial-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/worker-native-normal.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/worker-native-sanitizer.log whitespace=-blank-at-eol

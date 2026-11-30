@@ -1,0 +1,67 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 528
+    Start 528: analysis.stage18_native_contexts_v1
+
+528: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_contexts_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_contexts_tests"
+528: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+528: Test timeout computed to be: 360
+528: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+528: [==========] Running 13 tests from 1 test suite.
+528: [----------] Global test environment set-up.
+528: [----------] 13 tests from ContextTest
+528: [ RUN      ] ContextTest.ColdFactoryAndExactMappingBudgetPrecedeAllMappings
+528: [       OK ] ContextTest.ColdFactoryAndExactMappingBudgetPrecedeAllMappings (38547 ms)
+528: [ RUN      ] ContextTest.PreparesFortyEightRealMappingsPairsAndRetainsRequestedEvidence
+528: [       OK ] ContextTest.PreparesFortyEightRealMappingsPairsAndRetainsRequestedEvidence (536 ms)
+528: [ RUN      ] ContextTest.All1440DefinitionsShareExactlyThirtyUsesPerContextWithoutExportingViews
+528: [       OK ] ContextTest.All1440DefinitionsShareExactlyThirtyUsesPerContextWithoutExportingViews (1549 ms)
+528: [ RUN      ] ContextTest.ReleaseDuringWorkerCannotInvalidateMappingsAndPoisonsHandoff
+528: [       OK ] ContextTest.ReleaseDuringWorkerCannotInvalidateMappingsAndPoisonsHandoff (542 ms)
+528: [ RUN      ] ContextTest.ReentrantWorkerIsRejectedWithoutSecondDispatch
+528: [       OK ] ContextTest.ReentrantWorkerIsRejectedWithoutSecondDispatch (553 ms)
+528: [ RUN      ] ContextTest.CallerCanDropLastHandleWhileSynchronousWorkerKeepsMappingsAlive
+528: [       OK ] ContextTest.CallerCanDropLastHandleWhileSynchronousWorkerKeepsMappingsAlive (503 ms)
+528: [ RUN      ] ContextTest.DuplicatePreparationNeverRemapsOrAllowsDispatch
+528: [       OK ] ContextTest.DuplicatePreparationNeverRemapsOrAllowsDispatch (500 ms)
+528: [ RUN      ] ContextTest.PartialPreparationFailureRetainsEvidenceAndReleasesEveryCreatedMapping
+528: [       OK ] ContextTest.PartialPreparationFailureRetainsEvidenceAndReleasesEveryCreatedMapping (504 ms)
+528: [ RUN      ] ContextTest.FailedUnmapObservationDoesNotSkipOtherContextsOrAuthorizeRetry
+528: [       OK ] ContextTest.FailedUnmapObservationDoesNotSkipOtherContextsOrAuthorizeRetry (506 ms)
+528: [ RUN      ] ContextTest.ForeignFamilyDefinitionAndWrongOrderRejectBeforeWorker
+528: [       OK ] ContextTest.ForeignFamilyDefinitionAndWrongOrderRejectBeforeWorker (24593 ms)
+528: [ RUN      ] ContextTest.WorkerFailuresAndExceptionsRetainTheirFirstResultAndStop
+528: [       OK ] ContextTest.WorkerFailuresAndExceptionsRetainTheirFirstResultAndStop (1678 ms)
+528: [ RUN      ] ContextTest.RealD428WorkerRetainsFailedNativeCheckpointInsideOwnedArenaLifetime
+528: [       OK ] ContextTest.RealD428WorkerRetainsFailedNativeCheckpointInsideOwnedArenaLifetime (570 ms)
+528: [ RUN      ] ContextTest.ReleasedOrUnpreparedOwnerCannotDispatchOrRecreateMappings
+528: [       OK ] ContextTest.ReleasedOrUnpreparedOwnerCannotDispatchOrRecreateMappings (555 ms)
+528: [----------] 13 tests from ContextTest (71144 ms total)
+528: 
+528: [----------] Global test environment tear-down
+528: [==========] 13 tests from 1 test suite ran. (71144 ms total)
+528: [  PASSED  ] 13 tests.
+528: {"accepted_generation_verified": false, "captures_in_complete_script": 1440, "constructed_original_source_payloads_loaded": true, "data_kind": "REAL_SHARED_MAPPINGS_AND_SEALED_TWO_EVENT_SOURCES_WITH_SCRIPTED_WORKERS", "durable_archive_custody_verified": false, "exact_native_definitions_checked": true, "execution_authority": false, "memory_placement_observations_constructed": true, "native_capture_envelope_executed": false, "native_cases": 13, "native_image_sha256": "20a18ca2eac96fdbbe77c9e61153586eff68c89c8be193295211150cb32e1154", "operational_window_started": false, "phase18_authority": false, "physical_restoration_verified": false, "plots_in_complete_script": 16, "real_worker_failed_checkpoint_exercised": true, "request_sha256": "3f18bcb710aba80c4f9ca747f45ebd6409f12527cbaca84bf48889791364d76b", "research_measurements": 0, "stand_commands": 0, "whole_process_memory_qualified": false, "worker_successes_scripted": true}
+1/1 Test #528: analysis.stage18_native_contexts_v1 ...   Passed   76.38 sec
+
+The following tests passed:
+	analysis.stage18_native_contexts_v1
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+analysis     =  76.38 sec*proc (1 test)
+control      =  76.38 sec*proc (1 test)
+memory       =  76.38 sec*proc (1 test)
+pilot        =  76.38 sec*proc (1 test)
+python       =  76.38 sec*proc (1 test)
+synthetic    =  76.38 sec*proc (1 test)
+
+Total Test time (real) =  76.39 sec

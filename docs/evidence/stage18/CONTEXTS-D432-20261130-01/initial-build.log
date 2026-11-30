@@ -1,0 +1,205 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+[1/7] Building CXX object CMakeFiles/cpu_prefetch_foundation.dir/src/repository_info.cpp.o
+[2/7] Linking CXX static library libcpu_prefetch_foundation.a
+[3/7] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_contexts.dir/src/runner/stage18_pilot_contexts.cpp.o
+FAILED: [code=1] CMakeFiles/cpu_prefetch_stage18_pilot_contexts.dir/src/runner/stage18_pilot_contexts.cpp.o 
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++  -I/home/omaltsev/research/cpu_prefetch_research_code/include -I/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/generated/include -g -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -MD -MT CMakeFiles/cpu_prefetch_stage18_pilot_contexts.dir/src/runner/stage18_pilot_contexts.cpp.o -MF CMakeFiles/cpu_prefetch_stage18_pilot_contexts.dir/src/runner/stage18_pilot_contexts.cpp.o.d -o CMakeFiles/cpu_prefetch_stage18_pilot_contexts.dir/src/runner/stage18_pilot_contexts.cpp.o -c /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_contexts.cpp
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_contexts.cpp:1:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:86:34: error: expected ‘;’ at end of member declaration [-Wtemplate-body]
+   86 |   auto operator=(const Bank&) -> Bank &= delete;
+      |                                  ^~~~
+      |                                      ;
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:86:39: error: expected unqualified-id before ‘&=’ token [-Wtemplate-body]
+   86 |   auto operator=(const Bank&) -> Bank &= delete;
+      |                                       ^~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:207:51: error: ‘Error’ in namespace ‘cpu_prefetch::protocol’ does not name a type [-Wtemplate-body]
+  207 |   static auto error(std::string why) -> protocol::Error {
+      |                                                   ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp: In static member function ‘static cpu_prefetch::protocol::Result<std::shared_ptr<cpu_prefetch::runner::stage18::PilotSharedContexts<Operations> > > cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::create(std::shared_ptr<const cpu_prefetch::runner::stage18::ExactPilotFamily>, uint64_t)’:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:81:63: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+   81 |       return protocol::Result<std::shared_ptr<Bank>>::failure(error(e.what()));
+      |                                                               ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:81:63: note: (if you use ‘-fpermissive’, G++ will accept your code, but allowing the use of an undeclared name is deprecated)
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp: In member function ‘cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::WorkerResult cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::run_worker(std::size_t, const cpu_prefetch::runner::stage18::OwnedPilotCapture&, cpu_prefetch::runner::stage17::ArtifactSink&, const cpu_prefetch::runner::stage18::PilotPublicationBinding&, cpu_prefetch::runner::stage18::PilotWorkerLimits)’:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:117:11: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  117 |           error("context owner not ready or capture order differs"));
+      |           ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:127:13: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  127 |             error("original family capture/source definition differs"));
+      |             ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:132:36: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  132 |       return WorkerResult::failure(error(e.what()));
+      |                                    ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:144:44: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  144 |       last_worker_ = WorkerResult::failure(error(e.what()));
+      |                                            ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:147:33: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  147 |           WorkerResult::failure(error("unknown worker exception; evidence retained"));
+      |                                 ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:160:11: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  160 |           error("context lifetime violation; original worker result retained"));
+      |           ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp: In instantiation of ‘static cpu_prefetch::protocol::Result<std::shared_ptr<cpu_prefetch::runner::stage18::PilotSharedContexts<Operations> > > cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::create(std::shared_ptr<const cpu_prefetch::runner::stage18::ExactPilotFamily>, uint64_t) [with Operations = cpu_prefetch::platform::LinuxOwnerMemoryOperations; uint64_t = long unsigned int]’:
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_contexts.cpp:3:16:   required from here
+    3 | template class PilotSharedContexts<>;
+      |                ^~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:81:68: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+   81 |       return protocol::Result<std::shared_ptr<Bank>>::failure(error(e.what()));
+      |                                                               ~~~~~^~~~~~~~~~
+      |                                                               perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp: In instantiation of ‘cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::WorkerResult cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::run_worker(std::size_t, const cpu_prefetch::runner::stage18::OwnedPilotCapture&, cpu_prefetch::runner::stage17::ArtifactSink&, const cpu_prefetch::runner::stage18::PilotPublicationBinding&, cpu_prefetch::runner::stage18::PilotWorkerLimits) [with Operations = cpu_prefetch::platform::LinuxOwnerMemoryOperations; WorkerResult = cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage18::PilotWorkerResult>; std::size_t = long unsigned int]’:
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_contexts.cpp:3:16:   required from here
+    3 | template class PilotSharedContexts<>;
+      |                ^~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:117:16: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  117 |           error("context owner not ready or capture order differs"));
+      |           ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |           perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:127:18: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  127 |             error("original family capture/source definition differs"));
+      |             ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:132:41: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  132 |       return WorkerResult::failure(error(e.what()));
+      |                                    ~~~~~^~~~~~~~~~
+      |                                    perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:144:49: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  144 |       last_worker_ = WorkerResult::failure(error(e.what()));
+      |                                            ~~~~~^~~~~~~~~~
+      |                                            perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:147:38: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  147 |           WorkerResult::failure(error("unknown worker exception; evidence retained"));
+      |                                 ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:160:16: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  160 |           error("context lifetime violation; original worker result retained"));
+      |           ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |           perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:161:12: error: use of deleted function ‘cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage18::PilotWorkerResult>::Result(const cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage18::PilotWorkerResult>&)’
+  161 |     return observed;
+      |            ^~~~~~~~
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/json.hpp:12,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_layout.hpp:3,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:3:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:42:29: note: ‘cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage18::PilotWorkerResult>::Result(const cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage18::PilotWorkerResult>&)’ is implicitly deleted because the default definition would be ill-formed:
+   42 | template <typename T> class Result {
+      |                             ^~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:42:29: error: use of deleted function ‘std::unique_ptr<_Tp, _Dp>::unique_ptr(const std::unique_ptr<_Tp, _Dp>&) [with _Tp = cpu_prefetch::runner::stage18::PilotWorkerResult; _Dp = std::default_delete<cpu_prefetch::runner::stage18::PilotWorkerResult>]’
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/memory:80,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:5:
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/unique_ptr.h:524:7: note: declared here
+  524 |       unique_ptr(const unique_ptr&) = delete;
+      |       ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:42:29: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+   42 | template <typename T> class Result {
+      |                             ^~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:161:12: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+  161 |     return observed;
+      |            ^~~~~~~~
+[4/7] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_contexts_tests.dir/tests/stage18_pilot_contexts_test.cpp.o
+FAILED: [code=1] CMakeFiles/cpu_prefetch_stage18_pilot_contexts_tests.dir/tests/stage18_pilot_contexts_test.cpp.o 
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++ -DGTEST_LINKED_AS_SHARED_LIBRARY=1 -I/home/omaltsev/research/cpu_prefetch_research_code/include -I/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/generated/include -isystem /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include -g -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -MD -MT CMakeFiles/cpu_prefetch_stage18_pilot_contexts_tests.dir/tests/stage18_pilot_contexts_test.cpp.o -MF CMakeFiles/cpu_prefetch_stage18_pilot_contexts_tests.dir/tests/stage18_pilot_contexts_test.cpp.o.d -o CMakeFiles/cpu_prefetch_stage18_pilot_contexts_tests.dir/tests/stage18_pilot_contexts_test.cpp.o -c /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_contexts_test.cpp
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_contexts_test.cpp:1:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:86:34: error: expected ‘;’ at end of member declaration [-Wtemplate-body]
+   86 |   auto operator=(const Bank&) -> Bank &= delete;
+      |                                  ^~~~
+      |                                      ;
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:86:39: error: expected unqualified-id before ‘&=’ token [-Wtemplate-body]
+   86 |   auto operator=(const Bank&) -> Bank &= delete;
+      |                                       ^~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:207:51: error: ‘Error’ in namespace ‘cpu_prefetch::protocol’ does not name a type [-Wtemplate-body]
+  207 |   static auto error(std::string why) -> protocol::Error {
+      |                                                   ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp: In static member function ‘static cpu_prefetch::protocol::Result<std::shared_ptr<cpu_prefetch::runner::stage18::PilotSharedContexts<Operations> > > cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::create(std::shared_ptr<const cpu_prefetch::runner::stage18::ExactPilotFamily>, uint64_t)’:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:81:63: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+   81 |       return protocol::Result<std::shared_ptr<Bank>>::failure(error(e.what()));
+      |                                                               ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:81:63: note: (if you use ‘-fpermissive’, G++ will accept your code, but allowing the use of an undeclared name is deprecated)
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp: In member function ‘cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::WorkerResult cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::run_worker(std::size_t, const cpu_prefetch::runner::stage18::OwnedPilotCapture&, cpu_prefetch::runner::stage17::ArtifactSink&, const cpu_prefetch::runner::stage18::PilotPublicationBinding&, cpu_prefetch::runner::stage18::PilotWorkerLimits)’:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:117:11: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  117 |           error("context owner not ready or capture order differs"));
+      |           ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:127:13: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  127 |             error("original family capture/source definition differs"));
+      |             ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:132:36: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  132 |       return WorkerResult::failure(error(e.what()));
+      |                                    ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:144:44: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  144 |       last_worker_ = WorkerResult::failure(error(e.what()));
+      |                                            ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:147:33: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  147 |           WorkerResult::failure(error("unknown worker exception; evidence retained"));
+      |                                 ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:160:11: error: there are no arguments to ‘error’ that depend on a template parameter, so a declaration of ‘error’ must be available [-Wtemplate-body]
+  160 |           error("context lifetime violation; original worker result retained"));
+      |           ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_contexts_test.cpp: At global scope:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_contexts_test.cpp:117:35: error: expected ‘;’ at end of member declaration
+  117 |   auto operator=(const Memfd&) -> Memfd &= delete;
+      |                                   ^~~~~
+      |                                        ;
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_contexts_test.cpp:117:41: error: expected unqualified-id before ‘&=’ token
+  117 |   auto operator=(const Memfd&) -> Memfd &= delete;
+      |                                         ^~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp: In instantiation of ‘static cpu_prefetch::protocol::Result<std::shared_ptr<cpu_prefetch::runner::stage18::PilotSharedContexts<Operations> > > cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::create(std::shared_ptr<const cpu_prefetch::runner::stage18::ExactPilotFamily>, uint64_t) [with Operations = {anonymous}::Memory; uint64_t = long unsigned int]’:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_contexts_test.cpp:190:31:   required from here
+  190 |     auto result = Bank::create(family(), 64U * 1024U * 1024U);
+      |                   ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:81:68: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+   81 |       return protocol::Result<std::shared_ptr<Bank>>::failure(error(e.what()));
+      |                                                               ~~~~~^~~~~~~~~~
+      |                                                               perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp: In instantiation of ‘cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::WorkerResult cpu_prefetch::runner::stage18::PilotSharedContexts<Operations>::run_worker(std::size_t, const cpu_prefetch::runner::stage18::OwnedPilotCapture&, cpu_prefetch::runner::stage17::ArtifactSink&, const cpu_prefetch::runner::stage18::PilotPublicationBinding&, cpu_prefetch::runner::stage18::PilotWorkerLimits) [with Operations = {anonymous}::Memory; WorkerResult = cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage18::PilotWorkerResult>; std::size_t = long unsigned int]’:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_contexts_test.cpp:200:28:   required from here
+  200 |     return bank->run_worker(i, owned, sink, binding(i), limits());
+      |            ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:117:16: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  117 |           error("context owner not ready or capture order differs"));
+      |           ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |           perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:127:18: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  127 |             error("original family capture/source definition differs"));
+      |             ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:132:41: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  132 |       return WorkerResult::failure(error(e.what()));
+      |                                    ~~~~~^~~~~~~~~~
+      |                                    perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:144:49: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  144 |       last_worker_ = WorkerResult::failure(error(e.what()));
+      |                                            ~~~~~^~~~~~~~~~
+      |                                            perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:147:38: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  147 |           WorkerResult::failure(error("unknown worker exception; evidence retained"));
+      |                                 ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:160:16: error: ‘error’ was not declared in this scope; did you mean ‘perror’?
+  160 |           error("context lifetime violation; original worker result retained"));
+      |           ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |           perror
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:161:12: error: use of deleted function ‘cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage18::PilotWorkerResult>::Result(const cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage18::PilotWorkerResult>&)’
+  161 |     return observed;
+      |            ^~~~~~~~
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/json.hpp:12,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_layout.hpp:3,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:3:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:42:29: note: ‘cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage18::PilotWorkerResult>::Result(const cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage18::PilotWorkerResult>&)’ is implicitly deleted because the default definition would be ill-formed:
+   42 | template <typename T> class Result {
+      |                             ^~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:42:29: error: use of deleted function ‘std::unique_ptr<_Tp, _Dp>::unique_ptr(const std::unique_ptr<_Tp, _Dp>&) [with _Tp = cpu_prefetch::runner::stage18::PilotWorkerResult; _Dp = std::default_delete<cpu_prefetch::runner::stage18::PilotWorkerResult>]’
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/memory:80,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:5:
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/unique_ptr.h:524:7: note: declared here
+  524 |       unique_ptr(const unique_ptr&) = delete;
+      |       ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:42:29: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+   42 | template <typename T> class Result {
+      |                             ^~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp:161:12: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+  161 |     return observed;
+      |            ^~~~~~~~
+ninja: build stopped: subcommand failed.

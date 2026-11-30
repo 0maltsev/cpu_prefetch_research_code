@@ -1,0 +1,52 @@
+..........FFF..F
+======================================================================
+FAIL: test_coincident_ecdf_ranks_cannot_have_distinct_quantiles (__main__.ReviewTests.test_coincident_ecdf_ranks_cannot_have_distinct_quantiles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/d416_review_regressions.py", line 20, in test_coincident_ecdf_ranks_cannot_have_distinct_quantiles
+    with self.assertRaises(tail.Error):tail.validate_tail(r,deadline_ns=deadline())
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_encoding_is_not_reached_with_oversized_string_or_key (__main__.ReviewTests.test_encoding_is_not_reached_with_oversized_string_or_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/d416_review_regressions.py", line 13, in test_encoding_is_not_reached_with_oversized_string_or_key
+    with self.assertRaises(tail.Error):tail._check_schema('tail',r,deadline())
+                                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_tail_v1.py", line 62, in _check_schema
+    need(len(inputs.archive.canonical(value))<=(2*1024**2 if kind=='candidate' else 32768),'bounded individual numerical report required')
+             ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+AssertionError: encoding reached
+
+======================================================================
+FAIL: test_reported_secondary_quantile_cannot_exceed_maximum (__main__.ReviewTests.test_reported_secondary_quantile_cannot_exceed_maximum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/d416_review_regressions.py", line 28, in test_reported_secondary_quantile_cannot_exceed_maximum
+    with self.assertRaises(tail.Error):tail.validate_tail(r,deadline_ns=deadline())
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_zero_positive_ips_pairs_cannot_claim_positive_raw_tau (__main__.ReviewTests.test_zero_positive_ips_pairs_cannot_claim_positive_raw_tau)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/d416_review_regressions.py", line 17, in test_zero_positive_ips_pairs_cannot_claim_positive_raw_tau
+    with self.assertRaises(tail.Error):tail.validate_tail(r,deadline_ns=deadline())
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Error not raised
+
+----------------------------------------------------------------------
+Ran 16 tests in 46.351s
+
+FAILED (failures=4)

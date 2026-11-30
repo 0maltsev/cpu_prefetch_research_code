@@ -1,0 +1,1041 @@
+{
+  "$defs": {
+    "stability": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sample_count": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "full_p999_ticks": {
+                "type": "null"
+              },
+              "strict_exceedance_count": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "global_ell_events": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "all_dispersion_positive": {
+                "type": "null"
+              },
+              "all_minimum_counts_met": {
+                "type": "null"
+              },
+              "all_split_quantiles_positive": {
+                "enum": [
+                  false,
+                  null
+                ]
+              },
+              "all_split_ratios_met": {
+                "type": "null"
+              },
+              "blocks": {
+                "items": {
+                  "properties": {
+                    "block_events": {
+                      "type": "null"
+                    }
+                  }
+                }
+              },
+              "dispersion_sensitivity_ratio": {
+                "type": "null"
+              },
+              "dispersion_sensitivity_ratio_met": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "dispersion_sensitivity_ratio": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dispersion_sensitivity_ratio_met": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "additional_measurements_authorized": {
+          "const": false
+        },
+        "aggregate_block_length_selected": {
+          "const": false
+        },
+        "all_dispersion_positive": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "all_minimum_counts_met": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "all_split_quantiles_positive": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "all_split_ratios_met": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "approved_method_contract_sha256": {
+          "const": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6"
+        },
+        "approved_selector_sha256": {
+          "const": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd"
+        },
+        "blocks": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/stability_block"
+                },
+                {
+                  "properties": {
+                    "length_role": {
+                      "const": "HALF"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/stability_block"
+                },
+                {
+                  "properties": {
+                    "length_role": {
+                      "const": "BASE"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/stability_block"
+                },
+                {
+                  "properties": {
+                    "length_role": {
+                      "const": "DOUBLE"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "type": "array"
+        },
+        "declared_maximum_samples": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "diagnostic_not_confidence_interval": {
+          "const": true
+        },
+        "dispersion_ratio_limit": {
+          "const": {
+            "denominator_decimal": "4",
+            "numerator_decimal": "5"
+          }
+        },
+        "dispersion_sensitivity_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/stability_fraction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dispersion_sensitivity_ratio_met": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "event_blocks_are_independent_repetitions": {
+          "const": false
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "full_p999_ticks": {
+          "anyOf": [
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "global_ell_events": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775806,
+              "minimum": 2,
+              "multipleOf": 2,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "global_horizon_population_verified": {
+          "const": false
+        },
+        "ips_effective_count_computed": {
+          "const": false
+        },
+        "long_window_resources_qualified": {
+          "const": false
+        },
+        "method_id": {
+          "const": "D402-QHCB8-STABILITY-EXACT-v1"
+        },
+        "minimum_blocks_required": {
+          "const": 20
+        },
+        "ordered_integer_latency_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "prospective_horizon_qualified": {
+          "const": false
+        },
+        "raw_reconciliation_performed": {
+          "const": false
+        },
+        "repeated_block_covariance_estimated": {
+          "const": false
+        },
+        "run_validity_assessed": {
+          "const": false
+        },
+        "sample_count": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-pilot-stability/1"
+        },
+        "source_provenance_verified": {
+          "const": false
+        },
+        "split_ratio_limit": {
+          "const": {
+            "denominator_decimal": "20",
+            "numerator_decimal": "21"
+          }
+        },
+        "strict_exceedance_count": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "method_id",
+        "approved_selector_sha256",
+        "approved_method_contract_sha256",
+        "ordered_integer_latency_sha256",
+        "sample_count",
+        "declared_maximum_samples",
+        "global_ell_events",
+        "full_p999_ticks",
+        "strict_exceedance_count",
+        "blocks",
+        "minimum_blocks_required",
+        "dispersion_ratio_limit",
+        "split_ratio_limit",
+        "all_minimum_counts_met",
+        "all_dispersion_positive",
+        "dispersion_sensitivity_ratio",
+        "dispersion_sensitivity_ratio_met",
+        "all_split_quantiles_positive",
+        "all_split_ratios_met",
+        "diagnostic_not_confidence_interval",
+        "event_blocks_are_independent_repetitions",
+        "global_horizon_population_verified",
+        "aggregate_block_length_selected",
+        "ips_effective_count_computed",
+        "repeated_block_covariance_estimated",
+        "raw_reconciliation_performed",
+        "source_provenance_verified",
+        "run_validity_assessed",
+        "prospective_horizon_qualified",
+        "long_window_resources_qualified",
+        "additional_measurements_authorized",
+        "execution_authority",
+        "phase18_authority"
+      ],
+      "title": "D402 exact pilot stability diagnostics; no raw validity, resource qualification or execution authority",
+      "type": "object"
+    },
+    "stability_block": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "block_events": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dispersion": {
+                "properties": {
+                  "status": {
+                    "const": "UNRESOLVED_GLOBAL_ELL"
+                  }
+                }
+              },
+              "minimum_count_met": {
+                "type": "null"
+              },
+              "minimum_required_samples_decimal": {
+                "type": "null"
+              },
+              "split": {
+                "properties": {
+                  "status": {
+                    "const": "UNRESOLVED_GLOBAL_ELL"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "block_events": {
+          "anyOf": [
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dispersion": {
+          "$ref": "#/$defs/stability_dispersion"
+        },
+        "length_role": {
+          "enum": [
+            "HALF",
+            "BASE",
+            "DOUBLE"
+          ]
+        },
+        "minimum_count_met": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "minimum_required_samples_decimal": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "split": {
+          "$ref": "#/$defs/stability_split"
+        }
+      },
+      "required": [
+        "length_role",
+        "block_events",
+        "minimum_required_samples_decimal",
+        "minimum_count_met",
+        "dispersion",
+        "split"
+      ],
+      "type": "object"
+    },
+    "stability_dispersion": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "DEFINED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "normalizer_decimal": {
+                "pattern": "^[1-9][0-9]*$",
+                "type": "string"
+              },
+              "positive": {
+                "type": "boolean"
+              },
+              "sum_squared_centered_counts_decimal": {
+                "pattern": "^(0|[1-9][0-9]*)$",
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/stability_fraction"
+              },
+              "window_count": {
+                "maximum": 9223372036854775807,
+                "minimum": 1,
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNDEFINED_EMPTY_WINDOW"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "normalizer_decimal": {
+                "type": "null"
+              },
+              "positive": {
+                "type": "null"
+              },
+              "sum_squared_centered_counts_decimal": {
+                "type": "null"
+              },
+              "value": {
+                "type": "null"
+              },
+              "window_count": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNDEFINED_ZERO_TAIL_VARIANCE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "normalizer_decimal": {
+                "const": "0"
+              },
+              "positive": {
+                "type": "null"
+              },
+              "sum_squared_centered_counts_decimal": {
+                "const": "0"
+              },
+              "value": {
+                "type": "null"
+              },
+              "window_count": {
+                "maximum": 9223372036854775807,
+                "minimum": 1,
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNRESOLVED_GLOBAL_ELL"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "normalizer_decimal": {
+                "type": "null"
+              },
+              "positive": {
+                "type": "null"
+              },
+              "sum_squared_centered_counts_decimal": {
+                "type": "null"
+              },
+              "value": {
+                "type": "null"
+              },
+              "window_count": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "positive": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": {
+                  "denominator_decimal": "1",
+                  "numerator_decimal": "0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "normalizer_decimal": {
+          "anyOf": [
+            {
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "positive": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "DEFINED",
+            "UNDEFINED_EMPTY_WINDOW",
+            "UNDEFINED_ZERO_TAIL_VARIANCE",
+            "UNRESOLVED_GLOBAL_ELL"
+          ]
+        },
+        "sum_squared_centered_counts_decimal": {
+          "anyOf": [
+            {
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/stability_fraction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "window_count": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "window_count",
+        "value",
+        "positive",
+        "sum_squared_centered_counts_decimal",
+        "normalizer_decimal"
+      ],
+      "type": "object"
+    },
+    "stability_fraction": {
+      "additionalProperties": false,
+      "properties": {
+        "denominator_decimal": {
+          "pattern": "^[1-9][0-9]*$",
+          "type": "string"
+        },
+        "numerator_decimal": {
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "numerator_decimal",
+        "denominator_decimal"
+      ],
+      "type": "object"
+    },
+    "stability_split": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "DEFINED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "first_count": {
+                "maximum": 9223372036854775807,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "first_p999_ticks": {
+                "maximum": 18446744073709551615,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "index": {
+                "maximum": 9223372036854775807,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "quantiles_positive": {
+                "const": true
+              },
+              "ratio": {
+                "$ref": "#/$defs/stability_fraction"
+              },
+              "ratio_met": {
+                "type": "boolean"
+              },
+              "remaining_count": {
+                "maximum": 9223372036854775807,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "remaining_p999_ticks": {
+                "maximum": 18446744073709551615,
+                "minimum": 1,
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNDEFINED_EMPTY_PART"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "first_count": {
+                "const": 0
+              },
+              "first_p999_ticks": {
+                "type": "null"
+              },
+              "index": {
+                "const": 0
+              },
+              "quantiles_positive": {
+                "enum": [
+                  false,
+                  null
+                ]
+              },
+              "ratio": {
+                "type": "null"
+              },
+              "ratio_met": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNDEFINED_ZERO_QUANTILE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "first_count": {
+                "maximum": 9223372036854775807,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "first_p999_ticks": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "index": {
+                "maximum": 9223372036854775807,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "quantiles_positive": {
+                "const": false
+              },
+              "ratio": {
+                "type": "null"
+              },
+              "ratio_met": {
+                "type": "null"
+              },
+              "remaining_count": {
+                "maximum": 9223372036854775807,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "remaining_p999_ticks": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNRESOLVED_GLOBAL_ELL"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "first_count": {
+                "type": "null"
+              },
+              "first_p999_ticks": {
+                "type": "null"
+              },
+              "index": {
+                "type": "null"
+              },
+              "quantiles_positive": {
+                "enum": [
+                  false,
+                  null
+                ]
+              },
+              "ratio": {
+                "type": "null"
+              },
+              "ratio_met": {
+                "type": "null"
+              },
+              "remaining_count": {
+                "type": "null"
+              },
+              "remaining_p999_ticks": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "first_count": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_p999_ticks": {
+          "anyOf": [
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "index": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantiles_positive": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/stability_fraction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ratio_met": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "remaining_count": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remaining_p999_ticks": {
+          "anyOf": [
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "DEFINED",
+            "UNDEFINED_EMPTY_PART",
+            "UNDEFINED_ZERO_QUANTILE",
+            "UNRESOLVED_GLOBAL_ELL"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "index",
+        "first_count",
+        "remaining_count",
+        "first_p999_ticks",
+        "remaining_p999_ticks",
+        "quantiles_positive",
+        "ratio",
+        "ratio_met"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:cpu-prefetch:stage18:run-stability:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "additional_measurements_authorized": {
+      "const": false,
+      "type": "boolean"
+    },
+    "candidate_report_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "chronological_tail_stability_binding_verified": {
+      "const": true,
+      "type": "boolean"
+    },
+    "complete_declared_numerical_population_bound": {
+      "const": true,
+      "type": "boolean"
+    },
+    "confirmatory_horizon_frozen": {
+      "const": false,
+      "type": "boolean"
+    },
+    "declaration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "execution_authority": {
+      "const": false,
+      "type": "boolean"
+    },
+    "execution_ordinal": {
+      "maximum": 1439,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "long_window_resources_qualified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "measurement_zero_loss_verified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "phase18_authority": {
+      "const": false,
+      "type": "boolean"
+    },
+    "prospective_horizon_qualified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "raw_reconciliation_performed": {
+      "const": false,
+      "type": "boolean"
+    },
+    "repeated_block_covariance_estimated": {
+      "const": false,
+      "type": "boolean"
+    },
+    "run_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+      "type": "string"
+    },
+    "run_validity_assessed": {
+      "const": false,
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-pilot-run-stability/1"
+    },
+    "source_provenance_verified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "stability": {
+      "$ref": "#/$defs/stability"
+    },
+    "tail_report_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "warmup_frozen": {
+      "const": false,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "declaration_sha256",
+    "execution_ordinal",
+    "run_id",
+    "tail_report_sha256",
+    "candidate_report_sha256",
+    "complete_declared_numerical_population_bound",
+    "chronological_tail_stability_binding_verified",
+    "stability",
+    "raw_reconciliation_performed",
+    "source_provenance_verified",
+    "measurement_zero_loss_verified",
+    "run_validity_assessed",
+    "prospective_horizon_qualified",
+    "warmup_frozen",
+    "confirmatory_horizon_frozen",
+    "repeated_block_covariance_estimated",
+    "long_window_resources_qualified",
+    "additional_measurements_authorized",
+    "execution_authority",
+    "phase18_authority"
+  ],
+  "type": "object"
+}

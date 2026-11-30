@@ -1,0 +1,34 @@
+{
+  "review_kind": "INDEPENDENT_READ_ONLY_SOURCE_REVIEW_PLUS_COORDINATOR_VERIFICATION",
+  "reviewer": "Huygens",
+  "kernel_review": "Matches D346 fixed-N exact arithmetic and independent stopping states",
+  "findings": [
+    {
+      "priority": "P2",
+      "finding": "Metadata encoding occurred before scalar-byte admission",
+      "resolution": "Charge all keys/scalars/structure before encoding, bound integer width, enforce actual bytes afterward; preserve scalar types while snapshotting",
+      "regression": "Oversized key/value refuses with encoder forbidden"
+    },
+    {
+      "priority": "P2",
+      "finding": "Impossible IPS raw-time and stop-pair metadata could validate",
+      "resolution": "Positive-pair sum integer/lower/upper bounds, zero-pair raw=-1, stop pair[-2,0] and exact numerator lattice",
+      "regression": "Zero positive pairs with raw=1, stop=-3, off-lattice stop and two positive pairs with numerator sum1 refuse"
+    },
+    {
+      "priority": "P2",
+      "finding": "Quantile and tail cross-field contradictions could validate",
+      "resolution": "Coincident and terminal ECDF ranks, primary/secondary ordering/count/maximum relations",
+      "regression": "Single-event unequal ranks, maximum7to8 with no exceedances and secondary above maximum refuse"
+    },
+    {
+      "priority": "P3",
+      "finding": "Final population/candidate construction followed last deadline check",
+      "resolution": "Construct locally then check original deadline immediately before return",
+      "regression": "Expiry injected inside each constructor refuses"
+    }
+  ],
+  "unresolved_findings": [],
+  "final_reviewer_status": "No outstanding findings in focused review; raw/scientific qualification remains false",
+  "execution_authority": false
+}

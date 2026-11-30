@@ -1,0 +1,15 @@
+{
+  "scope": "PRE_REVIEW_19_CASE_IMPLEMENTATION",
+  "files": [
+    {
+      "path": "tools/stage18_pilot_tail_v1.py",
+      "size_bytes": 18408,
+      "sha256": "c19c175ced88b155029bdd2f5de9c204e79a7380a2b49ce137316b7eafb40dbf"
+    },
+    {
+      "path": "tests/test_stage18_pilot_tail_v1.py",
+      "size_bytes": 17584,
+      "sha256": "cd4035b72c49700b0e8eff5ff57078411326a7d35c0fc8253da1bb9a262a78cc"
+    }
+  ]
+}

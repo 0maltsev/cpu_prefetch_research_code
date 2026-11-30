@@ -1,0 +1,110 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 745: analysis.stage18_pilot_exact_v1
+      Start 744: analysis.stage18_pilot_layout_v1
+ 1/47 Test #744: analysis.stage18_pilot_layout_v1 ..................................................................................   Passed  120.02 sec
+      Start 746: analysis.stage18_pilot_owned_sources_v1
+ 2/47 Test #745: analysis.stage18_pilot_exact_v1 ...................................................................................   Passed  130.93 sec
+      Start 747: analysis.stage18_pilot_sources_v1
+ 3/47 Test #747: analysis.stage18_pilot_sources_v1 .................................................................................   Passed   40.42 sec
+      Start 748: analysis.stage18_pilot_input_v1
+ 4/47 Test #746: analysis.stage18_pilot_owned_sources_v1 ...........................................................................   Passed   66.18 sec
+      Start 757: analysis.stage18_retained_layout_replay_v1
+ 5/47 Test #748: analysis.stage18_pilot_input_v1 ...................................................................................   Passed   24.14 sec
+      Start 723: runner.s180_verified_sources_v1
+ 6/47 Test #723: runner.s180_verified_sources_v1 ...................................................................................   Passed    9.75 sec
+      Start 609: analysis.stage18_zigzag_python
+ 7/47 Test #609: analysis.stage18_zigzag_python ....................................................................................   Passed    9.43 sec
+      Start 722: runner.s180_source_provenance_v1
+ 8/47 Test #722: runner.s180_source_provenance_v1 ..................................................................................   Passed    6.24 sec
+      Start 749: analysis.stage18_pilot_stability_v1
+ 9/47 Test #749: analysis.stage18_pilot_stability_v1 ...............................................................................   Passed    2.73 sec
+      Start 610: analysis.stage18_byteplanes_python
+10/47 Test #757: analysis.stage18_retained_layout_replay_v1 ........................................................................   Passed   42.31 sec
+      Start 617: analysis.stage18_cold_qualification_pool
+11/47 Test #610: analysis.stage18_byteplanes_python ................................................................................   Passed    6.30 sec
+      Start 616: analysis.stage18_capture_cold_lifecycle
+12/47 Test #616: analysis.stage18_capture_cold_lifecycle ...........................................................................   Passed    2.75 sec
+      Start 615: analysis.stage18_cold_store_v4
+13/47 Test #617: analysis.stage18_cold_qualification_pool ..........................................................................   Passed    4.52 sec
+      Start 613: analysis.stage18_cold_store_v2
+14/47 Test #615: analysis.stage18_cold_store_v4 ....................................................................................   Passed    2.20 sec
+      Start 614: analysis.stage18_cold_store_v3
+15/47 Test #613: analysis.stage18_cold_store_v2 ....................................................................................   Passed    2.10 sec
+      Start 608: analysis.stage18_reference_python
+16/47 Test #608: analysis.stage18_reference_python .................................................................................   Passed    0.82 sec
+      Start 612: analysis.stage18_cold_store_v1
+17/47 Test #614: analysis.stage18_cold_store_v3 ....................................................................................   Passed    1.97 sec
+      Start 773: runner.s180_tail_numerics_v1
+18/47 Test #612: analysis.stage18_cold_store_v1 ....................................................................................   Passed    1.35 sec
+      Start 607: analysis.stage18_join_native_python
+19/47 Test #607: analysis.stage18_join_native_python ...............................................................................   Passed    0.42 sec
+      Start 743: analysis.stage18_pilot_layout_bounds
+20/47 Test #743: analysis.stage18_pilot_layout_bounds ..............................................................................   Passed    0.13 sec
+      Start 751: analysis.stage18_pilot_metadata_audit_v1
+21/47 Test #751: analysis.stage18_pilot_metadata_audit_v1 ..........................................................................   Passed    0.69 sec
+      Start 605: analysis.stage18_reference_native
+22/47 Test #605: analysis.stage18_reference_native .................................................................................   Passed    0.19 sec
+      Start 755: analysis.stage18_control_reader_v1
+23/47 Test #755: analysis.stage18_control_reader_v1 ................................................................................   Passed    0.31 sec
+      Start 611: analysis.stage18_predictor_native_python
+24/47 Test #773: runner.s180_tail_numerics_v1 ......................................................................................   Passed    2.28 sec
+      Start 604: analysis.stage18_zigzag_native
+25/47 Test #604: analysis.stage18_zigzag_native ....................................................................................   Passed    0.12 sec
+      Start 603: analysis.stage18_byteplanes_native
+26/47 Test #611: analysis.stage18_predictor_native_python ..........................................................................   Passed    0.31 sec
+      Start 602: analysis.stage18_predictor_native
+27/47 Test #603: analysis.stage18_byteplanes_native ................................................................................   Passed    0.14 sec
+      Start 606: analysis.stage18_join_native
+28/47 Test #606: analysis.stage18_join_native ......................................................................................   Passed    0.07 sec
+      Start 756: analysis.stage18_native_memory_v1
+29/47 Test #602: analysis.stage18_predictor_native .................................................................................   Passed    0.18 sec
+      Start 753: analysis.stage18_join_reconstruction_v1
+30/47 Test #756: analysis.stage18_native_memory_v1 .................................................................................   Passed    0.08 sec
+      Start 752: analysis.stage18_archive_predictor_v1
+31/47 Test #753: analysis.stage18_join_reconstruction_v1 ...........................................................................   Passed    0.09 sec
+      Start 754: analysis.stage18_control_budget_v1
+32/47 Test #752: analysis.stage18_archive_predictor_v1 .............................................................................   Passed    0.10 sec
+      Start 213: analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution
+33/47 Test #213: analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution ....   Passed    0.01 sec
+      Start 215: analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages
+34/47 Test #215: analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages ......................   Passed    0.01 sec
+      Start 216: analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation
+35/47 Test #216: analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation ...............   Passed    0.02 sec
+      Start 217: analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement
+36/47 Test #754: analysis.stage18_control_budget_v1 ................................................................................   Passed    0.07 sec
+      Start 214: analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles
+37/47 Test #217: analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement .....   Passed    0.01 sec
+      Start 218: analysis.stage18_owned_sources.Stage18PilotSources.AllEighteenWindowsAndEightBlocksLoadGoldenAndPreserveOffsets
+38/47 Test #218: analysis.stage18_owned_sources.Stage18PilotSources.AllEighteenWindowsAndEightBlocksLoadGoldenAndPreserveOffsets ...   Passed    0.01 sec
+      Start 222: analysis.stage18_owned_sources.Stage18PilotSources.AggregateTransientBudgetRejectsOneByteBelowExactBoundary
+39/47 Test #214: analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles ........   Passed    0.01 sec
+      Start 220: analysis.stage18_owned_sources.Stage18PilotSources.BothOriginalEmptyArtifactsRemainEmpty
+40/47 Test #222: analysis.stage18_owned_sources.Stage18PilotSources.AggregateTransientBudgetRejectsOneByteBelowExactBoundary .......   Passed    0.01 sec
+      Start 219: analysis.stage18_owned_sources.Stage18PilotSources.SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy
+41/47 Test #220: analysis.stage18_owned_sources.Stage18PilotSources.BothOriginalEmptyArtifactsRemainEmpty ..........................   Passed    0.00 sec
+      Start 224: analysis.stage18_owned_sources.Stage18PilotSources.WritableSourceAndInvalidContextOrWindowRefuse
+42/47 Test #219: analysis.stage18_owned_sources.Stage18PilotSources.SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy ...   Passed    0.01 sec
+      Start 223: analysis.stage18_owned_sources.Stage18PilotSources.ReservedPhysicalAliasesAndPhaseAliasesRefuse
+43/47 Test #224: analysis.stage18_owned_sources.Stage18PilotSources.WritableSourceAndInvalidContextOrWindowRefuse ..................   Passed    0.01 sec
+      Start 225: analysis.stage18_owned_sources.Stage18PilotSources.HashExtentOriginAndExpiredDeadlineRefuse
+44/47 Test #223: analysis.stage18_owned_sources.Stage18PilotSources.ReservedPhysicalAliasesAndPhaseAliasesRefuse ...................   Passed    0.00 sec
+      Start 221: analysis.stage18_owned_sources.Stage18PilotSources.ChecksSecondDescriptorBeforeReadingFirstSource
+45/47 Test #225: analysis.stage18_owned_sources.Stage18PilotSources.HashExtentOriginAndExpiredDeadlineRefuse .......................   Passed    0.00 sec
+      Start 750: analysis.stage18_pilot_tail_v1
+46/47 Test #221: analysis.stage18_owned_sources.Stage18PilotSources.ChecksSecondDescriptorBeforeReadingFirstSource .................   Passed    0.00 sec
+47/47 Test #750: analysis.stage18_pilot_tail_v1 ....................................................................................   Passed   43.10 sec
+
+100% tests passed, 0 tests failed out of 47
+
+Label Time Summary:
+analysis     = 504.27 sec*proc (44 tests)
+archive      =  33.05 sec*proc (18 tests)
+control      =   0.31 sec*proc (1 test)
+pilot        = 446.72 sec*proc (25 tests)
+planning     = 186.74 sec*proc (6 tests)
+python       = 521.59 sec*proc (28 tests)
+runner       =  18.27 sec*proc (3 tests)
+schedule     = 106.64 sec*proc (10 tests)
+synthetic    = 522.54 sec*proc (47 tests)
+
+Total Test time (real) = 282.84 sec

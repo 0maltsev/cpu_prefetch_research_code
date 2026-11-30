@@ -1,0 +1,245 @@
+{
+  "$id": "urn:cpu-prefetch:stage18:horizon-candidate:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "properties": {
+          "candidate_ell_events": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maximum_observed_horizon_events": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "unresolved_run_ids": {
+            "items": {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            "maxItems": 0,
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "UNRESOLVED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "candidate_ell_events": {
+            "type": "null"
+          },
+          "maximum_observed_horizon_events": {
+            "type": "null"
+          },
+          "unresolved_run_ids": {
+            "items": {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            "maxItems": 1440,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "additional_measurements_authorized": {
+      "const": false,
+      "type": "boolean"
+    },
+    "approved_selector_sha256": {
+      "const": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd"
+    },
+    "candidate_ell_events": {
+      "anyOf": [
+        {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "complete_declared_numerical_population_bound": {
+      "const": true,
+      "type": "boolean"
+    },
+    "confirmatory_horizon_frozen": {
+      "const": false,
+      "type": "boolean"
+    },
+    "declaration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "execution_authority": {
+      "const": false,
+      "type": "boolean"
+    },
+    "long_window_resources_qualified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "maximum_observed_horizon_events": {
+      "anyOf": [
+        {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "measurement_zero_loss_verified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "method_id": {
+      "const": "D402-QHCB8-TAIL-EXACT-v1"
+    },
+    "numerical_report_bindings_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "phase18_authority": {
+      "const": false,
+      "type": "boolean"
+    },
+    "primary_effective_count_failed_run_ids": {
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+        "type": "string"
+      },
+      "maxItems": 1440,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "primary_effective_count_population_gate": {
+      "enum": [
+        "FAIL",
+        "UNRESOLVED",
+        "PASS"
+      ]
+    },
+    "primary_effective_count_unresolved_run_ids": {
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+        "type": "string"
+      },
+      "maxItems": 1440,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "prospective_horizon_qualified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "raw_reconciliation_performed": {
+      "const": false,
+      "type": "boolean"
+    },
+    "repeated_block_covariance_estimated": {
+      "const": false,
+      "type": "boolean"
+    },
+    "required_captures": {
+      "const": 1440
+    },
+    "required_run_ids_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "run_validity_assessed": {
+      "const": false,
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-pilot-horizon-candidate/1"
+    },
+    "source_provenance_verified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "UNRESOLVED",
+        "NUMERICAL_CANDIDATE_ONLY"
+      ]
+    },
+    "unresolved_run_ids": {
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+        "type": "string"
+      },
+      "maxItems": 1440,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "warmup_frozen": {
+      "const": false,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "method_id",
+    "approved_selector_sha256",
+    "declaration_sha256",
+    "required_captures",
+    "required_run_ids_sha256",
+    "numerical_report_bindings_sha256",
+    "complete_declared_numerical_population_bound",
+    "status",
+    "unresolved_run_ids",
+    "maximum_observed_horizon_events",
+    "candidate_ell_events",
+    "primary_effective_count_failed_run_ids",
+    "primary_effective_count_unresolved_run_ids",
+    "primary_effective_count_population_gate",
+    "raw_reconciliation_performed",
+    "source_provenance_verified",
+    "measurement_zero_loss_verified",
+    "run_validity_assessed",
+    "prospective_horizon_qualified",
+    "warmup_frozen",
+    "confirmatory_horizon_frozen",
+    "repeated_block_covariance_estimated",
+    "long_window_resources_qualified",
+    "additional_measurements_authorized",
+    "execution_authority",
+    "phase18_authority"
+  ],
+  "type": "object"
+}

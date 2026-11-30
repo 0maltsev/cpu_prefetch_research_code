@@ -1,0 +1,21 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 750: analysis.stage18_pilot_tail_v1
+    Start 748: analysis.stage18_pilot_input_v1
+1/4 Test #748: analysis.stage18_pilot_input_v1 .......   Passed   27.80 sec
+    Start 749: analysis.stage18_pilot_stability_v1
+2/4 Test #749: analysis.stage18_pilot_stability_v1 ...   Passed    3.06 sec
+    Start 773: runner.s180_tail_numerics_v1
+3/4 Test #773: runner.s180_tail_numerics_v1 ..........   Passed    2.55 sec
+4/4 Test #750: analysis.stage18_pilot_tail_v1 ........   Passed   44.55 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Label Time Summary:
+analysis     =  75.41 sec*proc (3 tests)
+pilot        =  77.96 sec*proc (4 tests)
+planning     =  27.80 sec*proc (1 test)
+python       =  77.96 sec*proc (4 tests)
+runner       =   2.55 sec*proc (1 test)
+synthetic    =  77.96 sec*proc (4 tests)
+
+Total Test time (real) =  44.56 sec

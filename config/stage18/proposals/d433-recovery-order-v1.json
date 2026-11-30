@@ -1,0 +1,365 @@
+{
+  "clock_q15_qualification_authority": false,
+  "common": {
+    "application_and_recovery_evidence_use_same_raw_clock": true,
+    "application_begin_end_observations_required": true,
+    "baseline_readback_records_required": true,
+    "clock_domains_must_not_be_subtracted": true,
+    "complete_cpu_prestate_required": true,
+    "including_first_plot": true,
+    "intentional_experiment_work_during_recovery": false,
+    "minimum_observed_recovery_ns": 60000000000,
+    "no_automatic_retry": true,
+    "one_profile_for_all_plots": true,
+    "operational_window_clock": "CLOCK_MONOTONIC",
+    "profile_id_bound_to_every_plot": true,
+    "profile_label_alone_establishes_observed_chronology": false,
+    "recovery_applications": 16,
+    "recovery_evidence_clock": "CLOCK_MONOTONIC_RAW",
+    "scheduler_overshoot_retained": true,
+    "target_recovery_ns": 60000000000,
+    "unknown_or_failed_readback_prohibits_capture": true
+  },
+  "deletion_authority": false,
+  "empirical_qualification_authority": false,
+  "execution_authority": false,
+  "implementation_authority": false,
+  "independent_review_verified": false,
+  "main_study_recovery_selected": false,
+  "measurement_authority": false,
+  "native_qualification_authority": false,
+  "operational_window_reset_authority": false,
+  "operational_window_start_authority": false,
+  "owner_approved": false,
+  "phase18_authority": false,
+  "profiles": [
+    {
+      "chronology": [
+        "VERIFY_COMPLETE_H0_BASELINE",
+        "RECOVER_60S_AT_H0",
+        "RECHECK_H0_AND_ORIGINAL_WINDOW",
+        "APPLY_AND_VERIFY_DECLARED_NEXT_STATE",
+        "EXISTING_WARMUP_DRAIN_RESET_AND_CAPTURE"
+      ],
+      "profile_id": "BASELINE_H0_THEN_APPLY",
+      "recovery_hardware_state": "ORIGINAL_COMPLETE_H0_PRESTATE"
+    },
+    {
+      "chronology": [
+        "VERIFY_COMPLETE_H0_BASELINE",
+        "APPLY_AND_VERIFY_DECLARED_NEXT_STATE",
+        "RECOVER_60S_AT_TARGET",
+        "RECHECK_TARGET_AND_ORIGINAL_WINDOW",
+        "EXISTING_WARMUP_DRAIN_RESET_AND_CAPTURE"
+      ],
+      "profile_id": "APPLY_THEN_RECOVER_TARGET",
+      "recovery_hardware_state": "VERIFIED_DECLARED_NEXT_H0_OR_H1"
+    }
+  ],
+  "proposal_id": "D433-STAGE18-RECOVERY-ORDER-v1",
+  "readiness_state": "BLOCKED",
+  "recommended_profile": "BASELINE_H0_THEN_APPLY",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d68993fe8c87e173b181114518c6a402b138bebc30e5796f3af3a6396251000",
+      "size_bytes": 4287
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/main.pdf",
+      "sha256": "f7dccf3db2a4809c8d703d294f1407f91322cbc918cb2083b689c1c755b8d60e",
+      "size_bytes": 511984
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md",
+      "sha256": "a32a518d146d76ce81165db049c72d4bf7367841b1b6d59e1ad031888a816cb7",
+      "size_bytes": 78625
+    },
+    {
+      "path": "config/stage18/approved-method-d402-v1.json",
+      "sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+      "size_bytes": 3076
+    },
+    {
+      "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+      "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+      "size_bytes": 18224
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-QHCB8-IMPLEMENTATION-v1.md",
+      "sha256": "d616e789bb1e6079a17d782a09048e5cb72a18aee041c956a28aa69897bda094",
+      "size_bytes": 4413
+    },
+    {
+      "path": "docs/decisions/0425-stage18-recorded-family-lifetimes-and-restoration.md",
+      "sha256": "b108bf69bf3ad4d03946797fadfd34103306b39691599a2de3538ab657421324",
+      "size_bytes": 4588
+    },
+    {
+      "path": "docs/decisions/0427-stage18-bounded-cold-session-controller.md",
+      "sha256": "e5cf56059e04fa5cc4b2e7862b81a502e079a0f9f3002446c6aa51df72c58039",
+      "size_bytes": 4603
+    },
+    {
+      "path": "docs/decisions/0431-stage18-fixed-native-whole-plot-hardware-adapter.md",
+      "sha256": "23aa41a9b478833696906e4e9401af2b6c2bbd193e5f8a8f51566e56f04f05e9",
+      "size_bytes": 4119
+    },
+    {
+      "path": "docs/decisions/0432-stage18-owned-shared-context-worker-route.md",
+      "sha256": "e3486e6846988e1f8b2a1f2fa21d06852063237a30f9887cbacdd39354cc0928",
+      "size_bytes": 4565
+    },
+    {
+      "path": "src/runner/stage17_s180_session.cpp",
+      "sha256": "e21d2bd2a02e7716d7319125b22f60b38126131ab88119f6baf935752f12c1c7",
+      "size_bytes": 25711
+    }
+  ],
+  "review_documents": [
+    {
+      "path": "docs/decisions/0433-stage18-prospective-recovery-order-proposal.md",
+      "sha256": "a8e80350c568f901f51c194b7a7aa4a1dce4946e3398e15b3cae85fc90c4de9f",
+      "size_bytes": 6466
+    },
+    {
+      "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-RECOVERY-ORDER-v1.md",
+      "sha256": "371471dbdb2a521283072002191f3e945ebae323fae05f1e7e466cc267b81451",
+      "size_bytes": 2986
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-recovery-order-proposal/1",
+  "scope": "D402_EIGHT_BLOCK_NONCONFIRMATORY_PILOT_ONLY",
+  "selected_profile": null,
+  "software_qualification_authority": false,
+  "source_generation_authority": false,
+  "state": "PROPOSED_REQUIRES_OWNER_PROFILE_SELECTION",
+  "storage_release_authority": false,
+  "unchanged_method": {
+    "all_other_terms_bound_by_original_contract": true,
+    "blocks": [
+      {
+        "block_id": "S18-D402-PILOT-001",
+        "hardware_first": "H0",
+        "hardware_second": "H1"
+      },
+      {
+        "block_id": "S18-D402-PILOT-002",
+        "hardware_first": "H1",
+        "hardware_second": "H0"
+      },
+      {
+        "block_id": "S18-D402-PILOT-003",
+        "hardware_first": "H1",
+        "hardware_second": "H0"
+      },
+      {
+        "block_id": "S18-D402-PILOT-004",
+        "hardware_first": "H0",
+        "hardware_second": "H1"
+      },
+      {
+        "block_id": "S18-D402-PILOT-005",
+        "hardware_first": "H1",
+        "hardware_second": "H0"
+      },
+      {
+        "block_id": "S18-D402-PILOT-006",
+        "hardware_first": "H0",
+        "hardware_second": "H1"
+      },
+      {
+        "block_id": "S18-D402-PILOT-007",
+        "hardware_first": "H0",
+        "hardware_second": "H1"
+      },
+      {
+        "block_id": "S18-D402-PILOT-008",
+        "hardware_first": "H1",
+        "hardware_second": "H0"
+      }
+    ],
+    "captures_per_block": 180,
+    "complete_blocks": 8,
+    "contexts": [
+      {
+        "context_id": "NEAR_L2_L025",
+        "load_level": "L025",
+        "measurement_horizon_ns": 6000000000,
+        "placement": "NEAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 5215888614,
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "context_id": "NEAR_L2_L050",
+        "load_level": "L050",
+        "measurement_horizon_ns": 200000000000,
+        "placement": "NEAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 199725969985,
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "context_id": "NEAR_L2_L075",
+        "load_level": "L075",
+        "measurement_horizon_ns": 6000000000,
+        "placement": "NEAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 5122423511,
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "context_id": "NEAR_LLC_L025",
+        "load_level": "L025",
+        "measurement_horizon_ns": 8000000000,
+        "placement": "NEAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 7487912994,
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "context_id": "NEAR_LLC_L050",
+        "load_level": "L050",
+        "measurement_horizon_ns": 7000000000,
+        "placement": "NEAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 6144886909,
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "context_id": "NEAR_LLC_L075",
+        "load_level": "L075",
+        "measurement_horizon_ns": 200000000000,
+        "placement": "NEAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 199760485695,
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "context_id": "NEAR_BEYOND_LLC_L025",
+        "load_level": "L025",
+        "measurement_horizon_ns": 8000000000,
+        "placement": "NEAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 7644669099,
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "context_id": "NEAR_BEYOND_LLC_L050",
+        "load_level": "L050",
+        "measurement_horizon_ns": 5000000000,
+        "placement": "NEAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 4721401628,
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "context_id": "NEAR_BEYOND_LLC_L075",
+        "load_level": "L075",
+        "measurement_horizon_ns": 7000000000,
+        "placement": "NEAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 6195104358,
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "context_id": "FAR_L2_L025",
+        "load_level": "L025",
+        "measurement_horizon_ns": 8000000000,
+        "placement": "FAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 7243782121,
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "context_id": "FAR_L2_L050",
+        "load_level": "L050",
+        "measurement_horizon_ns": 171000000000,
+        "placement": "FAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 170425032705,
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "context_id": "FAR_L2_L075",
+        "load_level": "L075",
+        "measurement_horizon_ns": 33000000000,
+        "placement": "FAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 32412381644,
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "context_id": "FAR_LLC_L025",
+        "load_level": "L025",
+        "measurement_horizon_ns": 6000000000,
+        "placement": "FAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 5281240784,
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "context_id": "FAR_LLC_L050",
+        "load_level": "L050",
+        "measurement_horizon_ns": 7000000000,
+        "placement": "FAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 6349047868,
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "context_id": "FAR_LLC_L075",
+        "load_level": "L075",
+        "measurement_horizon_ns": 133000000000,
+        "placement": "FAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 132923461339,
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "context_id": "FAR_BEYOND_LLC_L025",
+        "load_level": "L025",
+        "measurement_horizon_ns": 11000000000,
+        "placement": "FAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 10106791930,
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "context_id": "FAR_BEYOND_LLC_L050",
+        "load_level": "L050",
+        "measurement_horizon_ns": 200000000000,
+        "placement": "FAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 199623274728,
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "context_id": "FAR_BEYOND_LLC_L075",
+        "load_level": "L075",
+        "measurement_horizon_ns": 83000000000,
+        "placement": "FAR",
+        "settings_per_complete_block": 10,
+        "source_projection_ns": 82822989898,
+        "working_set_class": "BEYOND_LLC"
+      }
+    ],
+    "maximum_captures": 1440,
+    "primary_effective_count_threshold": 200000,
+    "prospective_operational_cap_seconds": 604800,
+    "secondary_effective_count_threshold": 2000000,
+    "warmup": {
+      "duration_ns": 5000000000,
+      "final_rule": "ceil_tick(max(5 seconds, 10*h_max/rho_min))",
+      "regime": "PRE_FREEZE_BOOTSTRAP",
+      "require_final_warmup_ns_equal_to_bootstrap": true
+    },
+    "zero_loss": {
+      "measurement_full_must_equal_zero": true,
+      "phase_scope_is_explicit_proposed_clarification": true,
+      "warmup_full_invalidates_measurement_only_if_lifecycle_integrity_or_reset_fails": true,
+      "warmup_full_retained_and_reported_separately": true
+    }
+  }
+}

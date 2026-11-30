@@ -1,0 +1,5 @@
+Hardware-prefetch and cache history are
+not explicitly cleared: this is a controlled warm-start with deterministic logical reset. Whole-plot
+counterbalancing, persistent paired mappings, identical reset logic, and a separately frozen recovery
+interval control carryover. Measurement address/checksum reports begin at this origin and exclude
+warm-up activity.

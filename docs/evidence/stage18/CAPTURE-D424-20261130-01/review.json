@@ -1,0 +1,16 @@
+{
+  "execution_authority": false,
+  "findings": [
+    {
+      "id": "combined-raw-reconciliation-flag",
+      "problem": "Merged control-only flags described complete combined raw reconciliation as not performed.",
+      "regression": "test_original_control_derives_both_raw_phases_and_node_replay",
+      "repair": "Combined success explicitly true; nested D423 and failures false; schema updated.",
+      "severity": "P2"
+    }
+  ],
+  "review_execution_performed": false,
+  "review_kind": "INDEPENDENT_READ_ONLY_REVIEW_AND_COORDINATOR_REGRESSION",
+  "reviewer": "Huygens",
+  "unresolved_findings": []
+}

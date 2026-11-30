@@ -1,0 +1,114 @@
+E
+======================================================================
+ERROR: test_original_control_derives_both_raw_phases_and_node_replay (__main__.CaptureTests.test_original_control_derives_both_raw_phases_and_node_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 168, in validate_phase
+    audit,latencies=kernel._derive(kernel_root,contract,order,values,schedule,candidate,deadline_ns,pb,cb,jb)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_raw_join_v1.py", line 144, in _derive
+    _clocks(p,(3,5,7,11),origin)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_raw_join_v1.py", line 109, in _clocks
+    require(absolute>=origin and (absolute-origin)*1000==words[offset+1],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'clock-domain conversion mismatch/overflow or timestamp before origin')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_raw_join_v1.py", line 42, in require
+    if not condition:raise JoinError(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_raw_join_v1.JoinError: S180 raw join: clock-domain conversion mismatch/overflow or timestamp before origin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_lifecycle_v1.py", line 213, in validate_capture
+    report=phase.validate_phase(root,declaration=verified,population=population,owner=owner,pair=pair,
+        execution_ordinal=ordinal,phase=('WARMUP','MEASUREMENT')[i],observation=observation,
+        record_order=order,payloads=values,maximum_record_count=maximum_record_count,
+        maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,candidate=candidate,deadline_ns=deadline_ns,primary_root_fd=root_fd)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 191, in validate_phase
+    raise Error(str(error)) from error
+stage18_pilot_raw_phase_v1.Error: Stage18 raw phase: S180 raw join: clock-domain conversion mismatch/overflow or timestamp before origin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_publication_v1.py", line 138, in validate_capture
+    report=lifecycle.validate_capture(root,declaration=verified,population=population,owner=owner,pair=pair,execution_ordinal=ordinal,
+        native_before=before,native_final=final,phase_bounds=bounds,phase_observations=observations,native_phase_checksums=checksums,
+        initial_consumer_state=initial,record_order=record_order,payloads=payloads,maximum_record_count=maximum_record_count,
+        maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,candidates=candidates,deadline_ns=deadline_ns,primary_root_fd=fd)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_lifecycle_v1.py", line 251, in validate_capture
+    except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_lifecycle_v1.Error: Stage18 lifecycle: Stage18 raw phase: S180 raw join: clock-domain conversion mismatch/overflow or timestamp before origin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_arena_v1.py", line 243, in validate_capture
+    report=publication.validate_capture(root,declaration=verified,population=population,owner=owner,pair=pair,execution_ordinal=ordinal,
+        native_before=pre,native_final=final,phase_bounds=bounds,phase_publications=pubs,phase_capacities=caps,capacity_policy=capacity_policy,
+        initial_consumer_state=initial_consumer_state,record_order=replay._order,payloads=replay._payload,
+        maximum_record_count=replay._meta['geometry']['capacity'],maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,
+        candidates=candidates,deadline_ns=deadline_ns,primary_root_fd=fd)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_publication_v1.py", line 170, in validate_capture
+    except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_publication_v1.Error: Stage18 publication: Stage18 lifecycle: Stage18 raw phase: S180 raw join: clock-domain conversion mismatch/overflow or timestamp before origin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 251, in _validated_control_file
+    yield SimpleNamespace(report=result,document=document,control=control,parameters=parameters,root_fd=fd)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_capture_v1.py", line 89, in validate_capture
+    report=arena.validate_capture(root,declaration=declaration,population=population,owner=owner,pair=pair,execution_ordinal=ordinal,
+        replay=replay,native_before=native,native_final=p['final'],phase_bounds=bounds,phase_publications=selected['phases'],phase_capacities=caps,
+        capacity_policy=capacity_policy,initial_consumer_state=initial,arena_publication=selected['arena'],shared_publication=c['shared_data'],
+        declared_shared_regions=evidence.report['regions'][7:],node_order_artifact=selected['node_order'],node_order_count=selected['node_order_count'],
+        maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,candidates=candidates,deadline_ns=deadline_ns,primary_root_fd=fd)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_arena_v1.py", line 265, in validate_capture
+    except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_arena_v1.Error: Stage18 arena: Stage18 publication: Stage18 lifecycle: Stage18 raw phase: S180 raw join: clock-domain conversion mismatch/overflow or timestamp before origin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_capture_v1.py", line 61, in validate_capture
+    with controls._validated_control_file(root,declaration=declaration,owner=owner,pair=pair,execution_ordinal=execution_ordinal,
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            control_artifact=artifact,final=final,requested_geometry=requested_geometry,resources=resources,monitoring=monitoring,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+            scratch_parent=scratch_parent,maximum_metadata_bytes=maximum_metadata_bytes,maximum_metadata_nodes=maximum_metadata_nodes,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            maximum_record_count=maximum_record_count,deadline_ns=deadline_ns) as evidence:
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 262, in _validated_control_file
+    except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_controls_v1.Error: Stage18 controls: Stage18 arena: Stage18 publication: Stage18 lifecycle: Stage18 raw phase: S180 raw join: clock-domain conversion mismatch/overflow or timestamp before origin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_capture_v1.py", line 92, in test_original_control_derives_both_raw_phases_and_node_replay
+    r=self.run_case();capture._validator().validate(r)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_capture_v1.py", line 89, in run_case
+    args.update(changes);return capture.validate_capture(self.root,**args)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_capture_v1.py", line 112, in validate_capture
+    except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_capture_v1.Error: Stage18 capture: Stage18 controls: Stage18 arena: Stage18 publication: Stage18 lifecycle: Stage18 raw phase: S180 raw join: clock-domain conversion mismatch/overflow or timestamp before origin
+
+----------------------------------------------------------------------
+Ran 1 test in 24.433s
+
+FAILED (errors=1)

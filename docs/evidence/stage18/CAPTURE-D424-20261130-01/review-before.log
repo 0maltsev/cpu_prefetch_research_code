@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_original_control_derives_both_raw_phases_and_node_replay (__main__.CaptureTests.test_original_control_derives_both_raw_phases_and_node_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_capture_v1.py", line 100, in test_original_control_derives_both_raw_phases_and_node_replay
+    self.assertTrue(r['raw_reconciliation_performed'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 25.908s
+
+FAILED (failures=1)

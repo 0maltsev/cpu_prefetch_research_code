@@ -3,7 +3,7 @@
 Original publisher/custody, layout selection, recovery/restoration, raw/arena and
 whole-family qualification remain separate. No hardware access or execution.
 """
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from functools import lru_cache
 import hashlib
 import json
@@ -165,7 +165,8 @@ def _resource_view(capture,g,resources,monitoring,hardware,layout,bounds,sources
     return dict(resources,**{k:layout[k] for k in ('core_bytes','monitor_bytes','total_mapping_bytes','region_bytes')}),dict(monitoring,hardware_identity=hardware['identity']),dict(mapping_id='INTEL-06_3EH-MSR-1A4-DISABLE-0_3-v1',prestate=prestate)
 
 
-def validate_control_file(root,*,declaration,owner,pair,execution_ordinal,control_artifact,final,requested_geometry,resources,
+@contextmanager
+def _validated_control_file(root,*,declaration,owner,pair,execution_ordinal,control_artifact,final,requested_geometry,resources,
                           monitoring,hardware_control,expected_layout,phase_bounds,family_context_cleanup,expected_hardware_cpus,
                           capacity_policy,reader_limits,scratch_parent,maximum_metadata_bytes,maximum_metadata_nodes,maximum_record_count,deadline_ns):
     try:
@@ -246,6 +247,8 @@ def validate_control_file(root,*,declaration,owner,pair,execution_ordinal,contro
                     recorded_mapping_and_cleanup_evidence_verified=True,recorded_hardware_readbacks_verified=True,recorded_environment_page_policy_verified=True,
                     native_control_projection_only=True,regions=regions,phase_windows=windows,reader_usage=dict(parsed.usage),**{k:False for k in FALSE_FLAGS})
                 phase.tail._preencode('candidate',result,deadline_ns);need(next(_validator().iter_errors(result),None) is None,'controls output schema differs')
+                # D424 composes original raw/node evidence before releasing reader scratch.
+                yield SimpleNamespace(report=result,document=document,control=control,parameters=parameters,root_fd=fd)
                 for p in pages:p._store.check()
                 pair._check();before(deadline_ns)
                 lifecycle._originals_unchanged(root,fd,dirs,[source],epochs,deadline_ns)
@@ -254,6 +257,10 @@ def validate_control_file(root,*,declaration,owner,pair,execution_ordinal,contro
                 need((current.st_dev,current.st_ino)==lifecycle._fd_epoch(fd)[:2]
                      and phase._stamp(source.file)==epochs[0] and all(lifecycle._fd_epoch(d)==epoch for d,epoch in dirs),'original control epoch changed through final scratch check')
                 need(tuple(os.lseek(f,0,os.SEEK_CUR) for f in fds)==offsets,'borrowed original source offsets changed')
-                before(deadline_ns);return result
+                before(deadline_ns)
     except Error:raise
     except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error
+
+
+def validate_control_file(root,**arguments):
+    with _validated_control_file(root,**arguments) as evidence:return evidence.report

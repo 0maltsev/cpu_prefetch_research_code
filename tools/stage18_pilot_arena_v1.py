@@ -196,7 +196,7 @@ def _metadata(replay,arena,shared,regions):
 def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,replay,native_before,native_final,
                      phase_bounds,phase_publications,phase_capacities,capacity_policy,initial_consumer_state,
                      arena_publication,shared_publication,declared_shared_regions,node_order_artifact,node_order_count,
-                     maximum_schedule_payload_bytes,candidates,deadline_ns):
+                     maximum_schedule_payload_bytes,candidates,deadline_ns,primary_root_fd=None):
     try:
         before(deadline_ns);need(type(replay) is _Replay,'owned deterministic replay required');replay.check(deadline_ns)
         verified=phase.tail.inputs.verify(declaration,deadline_ns=deadline_ns);ordinal=phase.tail.inputs._u(execution_ordinal,'capture ordinal',maximum=1439)
@@ -220,7 +220,12 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
         info=root.stat(follow_symlinks=False);need(stat.S_ISDIR(info.st_mode) and info.st_uid==os.geteuid() and not info.st_mode&0o022,'private owned raw root required')
         need(type(candidates) is list and len(candidates)==2,'two private output candidates required')
         with ExitStack() as stack:
-            fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC);stack.callback(os.close,fd)
+            if primary_root_fd is None:fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+            else:
+                need(type(primary_root_fd) is int and primary_root_fd>=0,'explicit original primary-root descriptor required')
+                fd=os.dup(primary_root_fd)
+            stack.callback(os.close,fd);pinned=os.fstat(fd)
+            need(stat.S_ISDIR(pinned.st_mode) and (pinned.st_dev,pinned.st_ino)==(info.st_dev,info.st_ino),'primary root descriptor identity differs')
             streams=[phase.kernel.raw._open_stream(stack,fd,b,'arena original') for b in [*raw_bindings,binding]]
             epochs=[phase._stamp(s.file) for s in streams];directories=publication.lifecycle._directories(stack,fd,streams)
             ids={e[:2] for e in epochs};need(len(ids)==5,'five original artifact identities must be distinct')

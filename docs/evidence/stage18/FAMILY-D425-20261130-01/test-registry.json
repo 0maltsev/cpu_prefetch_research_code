@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/usr/bin/python3.14",
+    "-B",
+    "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_family_v1.py"
+  ],
+  "labels": [
+    "analysis",
+    "control",
+    "pilot",
+    "python",
+    "synthetic"
+  ],
+  "name": "analysis.stage18_pilot_family_v1",
+  "timeout_seconds": 900.0
+}

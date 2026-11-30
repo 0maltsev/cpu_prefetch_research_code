@@ -3,12 +3,13 @@
 Offline only. Native publisher/layout/custody, whole-family validity,
 restoration/recovery and all execution/resource admission remain unqualified.
 """
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from functools import lru_cache
 import json
 import os
 from pathlib import Path
 import stat
+from types import SimpleNamespace
 
 from jsonschema import Draft202012Validator
 import stage18_pilot_arena_v1 as arena
@@ -39,7 +40,8 @@ def _validator():
     schema=json.loads(raw);Draft202012Validator.check_schema(schema);return Draft202012Validator(schema)
 
 
-def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,replay,control_artifact,final,
+@contextmanager
+def _validated_capture(root,*,declaration,population,owner,pair,execution_ordinal,replay,control_artifact,final,
                      requested_geometry,resources,monitoring,hardware_control,expected_layout,phase_bounds,capacity_policy,
                      family_context_cleanup,expected_hardware_cpus,reader_limits,scratch_parent,maximum_metadata_bytes,
                      maximum_metadata_nodes,maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns):
@@ -101,12 +103,17 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
                     **{k:False for k in FALSE_FLAGS})
                 phase.tail._preencode('candidate',result,deadline_ns)
                 need(next(_validator().iter_errors(result),None) is None,'combined capture output schema differs')
+                yield SimpleNamespace(report=result,control=c,parameters=p,selected=selected,capture=prospective)
             # Reader final guards run before this outer original/candidate verification.
             replay.check(deadline_ns);pair._check();population._check(deadline_ns)
             phases=report['publication_report']['lifecycle_report']['phase_reports']
             for i,out in enumerate(candidates):phase._verified_candidate_epoch(out,phases[i]['reconciliation'],joined[i],deadline_ns)
             lifecycle._originals_unchanged(root,fd,directories,streams,epochs,deadline_ns)
             need([phase._stamp(out) for out in candidates]==joined and [phase._stamp(s.file) for s in streams]==epochs,'final original/candidate epochs changed')
-            controls.before(deadline_ns);return result
+            controls.before(deadline_ns)
     except Error:raise
     except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error
+
+
+def validate_capture(root,**arguments):
+    with _validated_capture(root,**arguments) as evidence:return evidence.report

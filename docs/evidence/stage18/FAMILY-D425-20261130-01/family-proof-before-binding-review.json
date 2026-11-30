@@ -1,0 +1,790 @@
+{
+  "actual_1440_raw_validations_performed": false,
+  "actual_combined_capture_validation_successes": 1,
+  "approved_rate_research_sources_generated": false,
+  "constructed_native_observations": true,
+  "data_kind": "SOFTWARE_ONE_ORIGINAL_CAPTURE_AND_EXPANDED_FAMILY_METADATA_ONLY",
+  "execution_authority": false,
+  "expected_rate_mapper_explicitly_substituted": true,
+  "implementation_sha256": {
+    "stage18_pilot_capture_v1.py": "26448c3d07cffa9dd41ef23c4106bc7ce67f30810a6593e0fc7e64866e44dffb",
+    "stage18_pilot_family_v1.py": "6d346529094c092c12344003c3793777ff43cfd420b3ee8307548244af1da7ce"
+  },
+  "injected_original_guard_failure_rejected": true,
+  "matrix_frame_expansion_only": true,
+  "operational_window_started": false,
+  "original_software_frame": {
+    "boot_id": "SOFTWARE-NO-STAND-BOOT",
+    "capture_binding": {
+      "arena_namespace": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/ARENA/NEAR/L2_RESIDENT",
+      "block_id": "S18-D402-PILOT-001",
+      "cell_ordinal": 0,
+      "context_id": "NEAR_L2_L025",
+      "load_level": "L025",
+      "measurement_ns": 6000000000,
+      "node_order_namespace": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/NODE_ORDER/NEAR/L2_RESIDENT",
+      "placement": "NEAR",
+      "requested_hardware_state": "H0",
+      "shared_context_ordinal": 0,
+      "temporal_block_ordinal": 0,
+      "warmup_ns": 5000000000,
+      "whole_plot_ordinal": 0,
+      "working_set_class": "L2_RESIDENT"
+    },
+    "combined_capture_report_sha256": "096f7a9b03219ac09448a4264381e8f5de71d7953dcaa3d438207d729f8f62b1",
+    "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+    "execution_authority": false,
+    "execution_ordinal": 0,
+    "family_context_cleanup": {
+      "binding": {
+        "arena_namespace": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/ARENA/NEAR/L2_RESIDENT",
+        "block_id": "S18-D402-PILOT-001",
+        "node_order_namespace": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/NODE_ORDER/NEAR/L2_RESIDENT",
+        "shared_context_ordinal": 0
+      },
+      "mappings": {
+        "queues": {
+          "affinity_request": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "after_touch": {
+            "affinity": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "affinity_cpu_count": 1,
+            "current_cpu": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "faults": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "major_faults": 0,
+            "minor_faults": 0,
+            "requested_cpu_in_affinity": true,
+            "thread_id": {
+              "error_number": 0,
+              "return_value": 201
+            }
+          },
+          "base_page_bytes": {
+            "error_number": 0,
+            "return_value": 4096
+          },
+          "before_touch": {
+            "affinity": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "affinity_cpu_count": 1,
+            "current_cpu": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "faults": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "major_faults": 0,
+            "minor_faults": 0,
+            "requested_cpu_in_affinity": true,
+            "thread_id": {
+              "error_number": 0,
+              "return_value": 201
+            }
+          },
+          "binding": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "cleanup_attempted": true,
+          "lock": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "mapping": {
+            "address": 12582912,
+            "error_number": 0
+          },
+          "no_huge_pages": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "prefaulted_pages": 66,
+          "read_only": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "requested": {
+            "bytes": 270336,
+            "owner_cpu": 0,
+            "requested_node": 0,
+            "verified_base_page_bytes": 4096
+          },
+          "stop": 10,
+          "unlock": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "unmap": {
+            "error_number": 0,
+            "return_value": 0
+          }
+        },
+        "records": {
+          "affinity_request": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "after_touch": {
+            "affinity": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "affinity_cpu_count": 1,
+            "current_cpu": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "faults": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "major_faults": 0,
+            "minor_faults": 0,
+            "requested_cpu_in_affinity": true,
+            "thread_id": {
+              "error_number": 0,
+              "return_value": 201
+            }
+          },
+          "base_page_bytes": {
+            "error_number": 0,
+            "return_value": 4096
+          },
+          "before_touch": {
+            "affinity": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "affinity_cpu_count": 1,
+            "current_cpu": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "faults": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "major_faults": 0,
+            "minor_faults": 0,
+            "requested_cpu_in_affinity": true,
+            "thread_id": {
+              "error_number": 0,
+              "return_value": 201
+            }
+          },
+          "binding": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "cleanup_attempted": true,
+          "lock": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "mapping": {
+            "address": 10485760,
+            "error_number": 0
+          },
+          "no_huge_pages": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "prefaulted_pages": 72,
+          "read_only": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "requested": {
+            "bytes": 294912,
+            "owner_cpu": 0,
+            "requested_node": 0,
+            "verified_base_page_bytes": 4096
+          },
+          "stop": 10,
+          "unlock": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "unmap": {
+            "error_number": 0,
+            "return_value": 0
+          }
+        }
+      }
+    },
+    "family_id": "SOFTWARE-D425",
+    "hardware_control": {
+      "identity": {
+        "family": 6,
+        "model": 62
+      },
+      "prestate": [
+        {
+          "cpu": 0,
+          "value": 0
+        },
+        {
+          "cpu": 1,
+          "value": 0
+        },
+        {
+          "cpu": 8,
+          "value": 0
+        }
+      ],
+      "software_prefetch_mapping_id": "X86-64-PREFETCHT0-ONLY-v1"
+    },
+    "measurement_estimability_gate": "UNRESOLVED",
+    "node_order_sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+    "observation_binding_scope": "CALLER_AUTHENTICATES_ORIGINAL_CAPTURE_HOST_FAMILY_AND_BOOT",
+    "observed_begin_absolute_nanoseconds": 1000970,
+    "observed_end_absolute_nanoseconds": 11002003000,
+    "original_control_artifact": {
+      "file_name": "control.json",
+      "role": "STAGE18_CAPTURE_CONTROL",
+      "schema_identity": "cpu-prefetch-stage18-pilot-capture-control/1",
+      "sha256": "4ad0cb8c4e3d40cbe8c12a373d094f666af7131a56d000ef1d472e6cbd91787d",
+      "size_bytes": 130460
+    },
+    "original_control_derived": true,
+    "phase18_authority": false,
+    "phase_counts": [
+      {
+        "accepted": 26,
+        "full": 0,
+        "offered": 26
+      },
+      {
+        "accepted": 42,
+        "full": 0,
+        "offered": 42
+      }
+    ],
+    "phase_sources": [
+      {
+        "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/SCHEDULE/NEAR/L2_RESIDENT/L025/WARMUP:deadlines",
+        "canonical_sha256": "0c1e5c0cc8299dac392d068814335b8a0c83f6a23a4eec6e13420a01026d2a98",
+        "horizon_ticks": 5000000000000,
+        "offered_count": 26,
+        "origin_ticks": 0,
+        "phase": "warmup",
+        "source_ordinal": 0
+      },
+      {
+        "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/SCHEDULE/NEAR/L2_RESIDENT/L025/MEASUREMENT:deadlines",
+        "canonical_sha256": "202e8c7cdfcc0b937344553984fd9322c93dac40c610ce53f91293ad94dec792",
+        "horizon_ticks": 6000000000017,
+        "offered_count": 42,
+        "origin_ticks": 17,
+        "phase": "measurement",
+        "source_ordinal": 1
+      }
+    ],
+    "phase_windows": [
+      {
+        "begin_absolute_nanoseconds": 1001000,
+        "checkpoint_absolute_nanoseconds": 5001003000,
+        "duration_ticks": 5000000000000
+      },
+      {
+        "begin_absolute_nanoseconds": 5002001000,
+        "checkpoint_absolute_nanoseconds": 11002003000,
+        "duration_ticks": 6000000000000
+      }
+    ],
+    "private_intervals": [
+      {
+        "address": 1048576,
+        "bytes": 40960
+      },
+      {
+        "address": 2097152,
+        "bytes": 20480
+      },
+      {
+        "address": 3145728,
+        "bytes": 16384
+      },
+      {
+        "address": 4190208,
+        "bytes": 20480
+      },
+      {
+        "address": 5238784,
+        "bytes": 20480
+      },
+      {
+        "address": 6291456,
+        "bytes": 4096
+      },
+      {
+        "address": 7335936,
+        "bytes": 20480
+      },
+      {
+        "address": 8388608,
+        "bytes": 131072
+      }
+    ],
+    "prospective_capture_sha256": "7b22e558c17adff3a3e9b8cdd71d3493fa03f1bcd3743bee2fb1d43f0c830a82",
+    "recorded_readback_state": "H0",
+    "recorded_residency_queries_checked": 54,
+    "replay_binding_sha256": "b2906c121dd55c3cab26cce94c185eddf73ce88cc0473a05d54dd601c969eba6",
+    "requested_geometry": {
+      "base_page_bytes": 4096,
+      "cache_line_bytes": 64,
+      "capacity": 4096,
+      "consumer_cpu": 1,
+      "consumer_node": 0,
+      "producer_cpu": 0,
+      "producer_node": 0,
+      "shared_node": 0
+    },
+    "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+    "schema_version": "cpu-prefetch-stage18-pilot-family-capture/1",
+    "shared_data": {
+      "arena_namespace": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/ARENA/NEAR/L2_RESIDENT",
+      "arena_object": 12582912,
+      "available": true,
+      "final_family_cleanup_observed": false,
+      "lifetime": "ENTIRE_FAMILY_NOT_PER_CAPTURE",
+      "linked_object": 12583040,
+      "mappings": [
+        {
+          "affinity_request": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "after_touch": {
+            "affinity": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "affinity_cpu_count": 1,
+            "current_cpu": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "faults": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "major_faults": 0,
+            "minor_faults": 0,
+            "requested_cpu_in_affinity": true,
+            "thread_id": {
+              "error_number": 0,
+              "return_value": 201
+            }
+          },
+          "base_page_bytes": {
+            "error_number": 0,
+            "return_value": 4096
+          },
+          "before_touch": {
+            "affinity": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "affinity_cpu_count": 1,
+            "current_cpu": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "faults": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "major_faults": 0,
+            "minor_faults": 0,
+            "requested_cpu_in_affinity": true,
+            "thread_id": {
+              "error_number": 0,
+              "return_value": 201
+            }
+          },
+          "binding": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "cleanup_attempted": false,
+          "lock": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "mapping": {
+            "address": 10485760,
+            "error_number": 0
+          },
+          "no_huge_pages": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "prefaulted_pages": 72,
+          "read_only": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "requested": {
+            "bytes": 294912,
+            "owner_cpu": 0,
+            "requested_node": 0,
+            "verified_base_page_bytes": 4096
+          },
+          "stop": 10,
+          "unlock": null,
+          "unmap": null
+        },
+        {
+          "affinity_request": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "after_touch": {
+            "affinity": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "affinity_cpu_count": 1,
+            "current_cpu": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "faults": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "major_faults": 0,
+            "minor_faults": 0,
+            "requested_cpu_in_affinity": true,
+            "thread_id": {
+              "error_number": 0,
+              "return_value": 201
+            }
+          },
+          "base_page_bytes": {
+            "error_number": 0,
+            "return_value": 4096
+          },
+          "before_touch": {
+            "affinity": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "affinity_cpu_count": 1,
+            "current_cpu": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "faults": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "major_faults": 0,
+            "minor_faults": 0,
+            "requested_cpu_in_affinity": true,
+            "thread_id": {
+              "error_number": 0,
+              "return_value": 201
+            }
+          },
+          "binding": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "cleanup_attempted": false,
+          "lock": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "mapping": {
+            "address": 12582912,
+            "error_number": 0
+          },
+          "no_huge_pages": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "prefaulted_pages": 66,
+          "read_only": {
+            "error_number": 0,
+            "return_value": 0
+          },
+          "requested": {
+            "bytes": 270336,
+            "owner_cpu": 0,
+            "requested_node": 0,
+            "verified_base_page_bytes": 4096
+          },
+          "stop": 10,
+          "unlock": null,
+          "unmap": null
+        }
+      ],
+      "node_bytes": 12587008,
+      "node_order_namespace": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/NODE_ORDER/NEAR/L2_RESIDENT",
+      "node_pattern": {
+        "adjacent_fraction_at_most_one_percent": true,
+        "adjacent_line_transition_count": 0,
+        "distinct_line_count": 4097,
+        "distinct_page_count": 65,
+        "modal_fraction_at_most_one_percent": true,
+        "modal_nonzero_delta": -19072,
+        "modal_nonzero_delta_count": 6,
+        "shortest_period": 4097,
+        "transition_count": 4097
+      },
+      "placement": "NEAR",
+      "ring_object": 12582976,
+      "stable_identity": true,
+      "working_set_class": "L2_RESIDENT"
+    },
+    "shared_identity_sha256": "574c677eca759633ac5b85824871e20869528ec50fed8d698f60a5468b9702cb",
+    "shared_regions": [
+      {
+        "address": 10485760,
+        "bytes": 294912,
+        "expected_node": 0
+      },
+      {
+        "address": 12582912,
+        "bytes": 270336,
+        "expected_node": 0
+      }
+    ],
+    "source_bank_report_sha256": "2d4856598c85f99d744347478795f140ea9c411ef4d740b3dc75a45c355766fb"
+  },
+  "phase18_authority": false,
+  "reports": {
+    "complete_unresolved": {
+      "all_actual_captures_revalidated": false,
+      "boot_id": "SOFTWARE-NO-STAND-BOOT",
+      "capture_frame_bytes": 14438030,
+      "capture_frame_stream_sha256": "434ef44deca9a021a48e008410fa01297718758bb6d8ef322fa97ac3c5f41e6d",
+      "captures_checked": 1440,
+      "complete_runtime_qualified": false,
+      "contexts_checked": 48,
+      "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+      "execution_authority": false,
+      "family_id": "SOFTWARE-D425",
+      "family_observations_sha256": "c0a18ccc4f92b0c2fcf2d99c509f2baab4bed30fdb8dbd2bfd1480dcfc8cddc3",
+      "first_failed_gate_ordinal": null,
+      "hardware_state_verified": false,
+      "live_environment_restoration_verified": false,
+      "native_layout_binding_verified": false,
+      "native_publisher_qualified": false,
+      "operational_exit_verified": false,
+      "operational_window_started": false,
+      "original_capture_frame_custody_verified": false,
+      "paired_sources_checked": 288,
+      "phase18_authority": false,
+      "phase_count_totals": [
+        {
+          "accepted": 37440,
+          "full": 0,
+          "offered": 37440
+        },
+        {
+          "accepted": 60480,
+          "full": 0,
+          "offered": 60480
+        }
+      ],
+      "physical_geometry_verified": false,
+      "physical_shared_lifetime_verified": false,
+      "recorded_context_lifetime_consistency_verified": true,
+      "recorded_family_consistency_verified": true,
+      "recorded_recovery_intervals_verified": true,
+      "recorded_restore_readbacks_verified": true,
+      "recovery_order_effect_qualified": false,
+      "resource_admission_performed": false,
+      "retry_authorized": false,
+      "schema_version": "cpu-prefetch-stage18-pilot-family/1",
+      "scientific_family_qualified": false,
+      "status": "COMPLETE",
+      "storage_release_authorized": false,
+      "unobserved_prepared_context_cleanup_qualified": false,
+      "unresolved_estimability_count": 1440,
+      "warmup_full_capture_count": 0,
+      "whole_plots_checked": 16,
+      "whole_process_memory_qualified": false
+    },
+    "stopped_full": {
+      "all_actual_captures_revalidated": false,
+      "boot_id": "SOFTWARE-NO-STAND-BOOT",
+      "capture_frame_bytes": 100161,
+      "capture_frame_stream_sha256": "f81a2c9886f32d153ac4b8bff7f9e77f01605e9a90452297eac0c2dae1928c48",
+      "captures_checked": 10,
+      "complete_runtime_qualified": false,
+      "contexts_checked": 4,
+      "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+      "execution_authority": false,
+      "family_id": "SOFTWARE-D425",
+      "family_observations_sha256": "87f7f5d3c906fb18c17168bcbe1c477bfb356078ef49560c8ef2362a098abed0",
+      "first_failed_gate_ordinal": 9,
+      "hardware_state_verified": false,
+      "live_environment_restoration_verified": false,
+      "native_layout_binding_verified": false,
+      "native_publisher_qualified": false,
+      "operational_exit_verified": false,
+      "operational_window_started": false,
+      "original_capture_frame_custody_verified": false,
+      "paired_sources_checked": 20,
+      "phase18_authority": false,
+      "phase_count_totals": [
+        {
+          "accepted": 260,
+          "full": 0,
+          "offered": 260
+        },
+        {
+          "accepted": 419,
+          "full": 1,
+          "offered": 420
+        }
+      ],
+      "physical_geometry_verified": false,
+      "physical_shared_lifetime_verified": false,
+      "recorded_context_lifetime_consistency_verified": true,
+      "recorded_family_consistency_verified": true,
+      "recorded_recovery_intervals_verified": true,
+      "recorded_restore_readbacks_verified": true,
+      "recovery_order_effect_qualified": false,
+      "resource_admission_performed": false,
+      "retry_authorized": false,
+      "schema_version": "cpu-prefetch-stage18-pilot-family/1",
+      "scientific_family_qualified": false,
+      "status": "STOPPED",
+      "storage_release_authorized": false,
+      "unobserved_prepared_context_cleanup_qualified": false,
+      "unresolved_estimability_count": 9,
+      "warmup_full_capture_count": 0,
+      "whole_plots_checked": 1,
+      "whole_process_memory_qualified": false
+    },
+    "stopped_low": {
+      "all_actual_captures_revalidated": false,
+      "boot_id": "SOFTWARE-NO-STAND-BOOT",
+      "capture_frame_bytes": 100161,
+      "capture_frame_stream_sha256": "2dbc02eb7f54744ee2d5d4ab89f3eb7c984a0a12a540fafcb95367cb27105eca",
+      "captures_checked": 10,
+      "complete_runtime_qualified": false,
+      "contexts_checked": 4,
+      "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+      "execution_authority": false,
+      "family_id": "SOFTWARE-D425",
+      "family_observations_sha256": "87f7f5d3c906fb18c17168bcbe1c477bfb356078ef49560c8ef2362a098abed0",
+      "first_failed_gate_ordinal": 9,
+      "hardware_state_verified": false,
+      "live_environment_restoration_verified": false,
+      "native_layout_binding_verified": false,
+      "native_publisher_qualified": false,
+      "operational_exit_verified": false,
+      "operational_window_started": false,
+      "original_capture_frame_custody_verified": false,
+      "paired_sources_checked": 20,
+      "phase18_authority": false,
+      "phase_count_totals": [
+        {
+          "accepted": 260,
+          "full": 0,
+          "offered": 260
+        },
+        {
+          "accepted": 420,
+          "full": 0,
+          "offered": 420
+        }
+      ],
+      "physical_geometry_verified": false,
+      "physical_shared_lifetime_verified": false,
+      "recorded_context_lifetime_consistency_verified": true,
+      "recorded_family_consistency_verified": true,
+      "recorded_recovery_intervals_verified": true,
+      "recorded_restore_readbacks_verified": true,
+      "recovery_order_effect_qualified": false,
+      "resource_admission_performed": false,
+      "retry_authorized": false,
+      "schema_version": "cpu-prefetch-stage18-pilot-family/1",
+      "scientific_family_qualified": false,
+      "status": "STOPPED",
+      "storage_release_authorized": false,
+      "unobserved_prepared_context_cleanup_qualified": false,
+      "unresolved_estimability_count": 9,
+      "warmup_full_capture_count": 0,
+      "whole_plots_checked": 1,
+      "whole_process_memory_qualified": false
+    },
+    "warmup_full_only": {
+      "all_actual_captures_revalidated": false,
+      "boot_id": "SOFTWARE-NO-STAND-BOOT",
+      "capture_frame_bytes": 14438030,
+      "capture_frame_stream_sha256": "d2b3dba328629eb8b1f20aa3d117a8843aaf0bd80d8b8cadc71e5b97b061c5ac",
+      "captures_checked": 1440,
+      "complete_runtime_qualified": false,
+      "contexts_checked": 48,
+      "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+      "execution_authority": false,
+      "family_id": "SOFTWARE-D425",
+      "family_observations_sha256": "c0a18ccc4f92b0c2fcf2d99c509f2baab4bed30fdb8dbd2bfd1480dcfc8cddc3",
+      "first_failed_gate_ordinal": null,
+      "hardware_state_verified": false,
+      "live_environment_restoration_verified": false,
+      "native_layout_binding_verified": false,
+      "native_publisher_qualified": false,
+      "operational_exit_verified": false,
+      "operational_window_started": false,
+      "original_capture_frame_custody_verified": false,
+      "paired_sources_checked": 288,
+      "phase18_authority": false,
+      "phase_count_totals": [
+        {
+          "accepted": 37439,
+          "full": 1,
+          "offered": 37440
+        },
+        {
+          "accepted": 60480,
+          "full": 0,
+          "offered": 60480
+        }
+      ],
+      "physical_geometry_verified": false,
+      "physical_shared_lifetime_verified": false,
+      "recorded_context_lifetime_consistency_verified": true,
+      "recorded_family_consistency_verified": true,
+      "recorded_recovery_intervals_verified": true,
+      "recorded_restore_readbacks_verified": true,
+      "recovery_order_effect_qualified": false,
+      "resource_admission_performed": false,
+      "retry_authorized": false,
+      "schema_version": "cpu-prefetch-stage18-pilot-family/1",
+      "scientific_family_qualified": false,
+      "status": "COMPLETE",
+      "storage_release_authorized": false,
+      "unobserved_prepared_context_cleanup_qualified": false,
+      "unresolved_estimability_count": 1440,
+      "warmup_full_capture_count": 1,
+      "whole_plots_checked": 16,
+      "whole_process_memory_qualified": false
+    }
+  },
+  "research_measurements": 0,
+  "software_rate_events_per_second": 6,
+  "stand_commands": 0
+}

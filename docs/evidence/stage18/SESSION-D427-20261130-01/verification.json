@@ -1,0 +1,146 @@
+{
+  "acceptance": [
+    {
+      "criterion": "Full1440/16/48 control order and paired context count",
+      "evidence": "Full1440AndSixteenWholePlotsPreserveBothBlockOrders; EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "First known measurement failure stops after single retention",
+      "evidence": "FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry; PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Exceptions/expiry preserve retention and exit attempts",
+      "evidence": "CaptureExceptionsArchiveUnknownOnceThenRestore; DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Source payload/hardware/archive/readiness admission",
+      "evidence": "No production backend or dispatch path introduced",
+      "status": "Unverified"
+    }
+  ],
+  "base_revision": "a977b39",
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "execution_authority": false,
+  "final_checks": [
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "cpu_prefetch_stage18_pilot_session_tests",
+        "cpu_prefetch_stage18_pilot_publication_tests",
+        "cpu_prefetch_stage18_pilot_capture_tests",
+        "cpu_prefetch_s180_io_tests",
+        "-j2"
+      ],
+      "configuration": "normal",
+      "elapsed_seconds": 5.424073553999733,
+      "exit_code": 0,
+      "name": "build"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_native_(session|publication)_v1$|analysis.stage18_publication\\.|analysis.stage18_capture\\.|runner.s180.(S180Publication|S180Session)\\.)"
+      ],
+      "configuration": "normal",
+      "elapsed_seconds": 19.398829380999814,
+      "exit_code": 0,
+      "name": "tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "--target",
+        "cpu_prefetch_stage18_pilot_session_tests",
+        "cpu_prefetch_stage18_pilot_publication_tests",
+        "cpu_prefetch_stage18_pilot_capture_tests",
+        "cpu_prefetch_s180_io_tests",
+        "-j2"
+      ],
+      "configuration": "sanitizer",
+      "elapsed_seconds": 8.980326765999962,
+      "exit_code": 0,
+      "name": "build"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_native_(session|publication)_v1$|analysis.stage18_publication\\.|analysis.stage18_capture\\.|runner.s180.(S180Publication|S180Session)\\.)"
+      ],
+      "configuration": "sanitizer",
+      "elapsed_seconds": 95.10518954799954,
+      "exit_code": 0,
+      "name": "tests"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tools/run_clang_tidy.py",
+        "--clang-tidy",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/clang-tidy",
+        "--build-directory",
+        "build/stage17-s180-native/dev-gcc16",
+        "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_session.cpp",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp"
+      ],
+      "elapsed_seconds": 70.61361585800023,
+      "exit_code": 0,
+      "name": "static-analysis"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "format-check",
+        "protocol-check",
+        "schema-fixture-check",
+        "canonical-check"
+      ],
+      "elapsed_seconds": 8.732022887000312,
+      "exit_code": 0,
+      "name": "repository-checks"
+    }
+  ],
+  "independent_agent_review_performed": false,
+  "native_session_cases": 17,
+  "operational_window_started": false,
+  "registered_checks_per_build": 30,
+  "research_measurements": 0,
+  "review": {
+    "limitations": [
+      "No live backend or native envelope executed",
+      "Original source payloads, full D424/D425 controls/custody not exercised",
+      "Callback boolean success is not independently qualified physical restoration",
+      "Synchronous callbacks need external watchdog and exact per-phase budgets",
+      "Prospective hashes/window require external authentication/admission"
+    ],
+    "reviewer": "Coordinator source, diff and fresh integrated checks",
+    "unresolved_implementation_findings": []
+  },
+  "stand_commands": 0
+}

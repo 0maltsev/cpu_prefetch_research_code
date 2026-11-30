@@ -408,6 +408,9 @@ target_link_libraries(cpu_prefetch_stage18_pilot_layout PUBLIC cpu_prefetch_stag
 add_library(cpu_prefetch_stage18_pilot_publication STATIC src/runner/stage18_pilot_publication.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_publication PUBLIC
   cpu_prefetch_stage18_pilot_layout cpu_prefetch::runner PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_pilot_session STATIC src/runner/stage18_pilot_session.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_session PUBLIC
+  cpu_prefetch_stage18_pilot_layout PRIVATE cpu_prefetch_project_options)
 add_executable(cpu_prefetch_stage18_pilot_exact_tool tools/stage18_pilot_exact_main.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_exact_tool PRIVATE
   cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
@@ -2192,6 +2195,14 @@ if(BUILD_TESTING)
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_publication_tests>")
   set_tests_properties(analysis.stage18_native_publication_v1 PROPERTIES
     LABELS "analysis;pilot;publication;synthetic;python" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_pilot_session_tests tests/stage18_pilot_session_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_session_tests PRIVATE
+    cpu_prefetch_stage18_pilot_session cpu_prefetch_project_options GTest::gtest_main)
+  add_test(NAME analysis.stage18_native_session_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_session_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_session_tests>")
+  set_tests_properties(analysis.stage18_native_session_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 180)
   add_test(NAME analysis.stage18_pilot_exact_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_exact_v1.py"
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>")
@@ -2874,6 +2885,9 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_session.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_session_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_publication.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication_detail.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication.cpp"
@@ -3232,6 +3246,8 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_session_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_publication_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/analysis/stage18_pilot_sizing.cpp"

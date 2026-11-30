@@ -1,0 +1,27 @@
+[1/4] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_session.dir/src/runner/stage18_pilot_session.cpp.o
+[2/4] Linking CXX static library libcpu_prefetch_stage18_pilot_session.a
+[3/4] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_session_tests.dir/tests/stage18_pilot_session_test.cpp.o
+FAILED: [code=1] CMakeFiles/cpu_prefetch_stage18_pilot_session_tests.dir/tests/stage18_pilot_session_test.cpp.o 
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++ -DGTEST_LINKED_AS_SHARED_LIBRARY=1 -I/home/omaltsev/research/cpu_prefetch_research_code/include -isystem /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include -g -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -MD -MT CMakeFiles/cpu_prefetch_stage18_pilot_session_tests.dir/tests/stage18_pilot_session_test.cpp.o -MF CMakeFiles/cpu_prefetch_stage18_pilot_session_tests.dir/tests/stage18_pilot_session_test.cpp.o.d -o CMakeFiles/cpu_prefetch_stage18_pilot_session_tests.dir/tests/stage18_pilot_session_test.cpp.o -c /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp: In member function ‘virtual void {anonymous}::Stage18Session_EmptyRequiredMeasurementRejectsBeforeAnySessionCallback_Test::TestBody()’:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp:420:69: error: could not convert ‘0’ from ‘unsigned int’ to ‘std::variant<long int, long unsigned int, double>’
+  420 |       p::json::Number{p::json::Number::Kind::unsigned_integer, "0", 0U});
+      |                                                                     ^~
+      |                                                                     |
+      |                                                                     unsigned int
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp:421:29: error: passing ‘const std::map<std::__cxx11::basic_string<char>, cpu_prefetch::protocol::json::Value, std::less<void> >::mapped_type’ {aka ‘const cpu_prefetch::protocol::json::Value’} as ‘this’ argument discards qualifiers [-fpermissive]
+  421 |   row.at("offered_count") = zero;
+      |                             ^~~~
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_layout.hpp:3,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_pilot_session.hpp:3,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp:1:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/json.hpp:26:7: note:   in call to ‘constexpr cpu_prefetch::protocol::json::Value& cpu_prefetch::protocol::json::Value::operator=(const cpu_prefetch::protocol::json::Value&)’
+   26 | class Value {
+      |       ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp:422:26: error: passing ‘const std::map<std::__cxx11::basic_string<char>, cpu_prefetch::protocol::json::Value, std::less<void> >::mapped_type’ {aka ‘const cpu_prefetch::protocol::json::Value’} as ‘this’ argument discards qualifiers [-fpermissive]
+  422 |   row.at("size_bytes") = zero;
+      |                          ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/json.hpp:26:7: note:   in call to ‘constexpr cpu_prefetch::protocol::json::Value& cpu_prefetch::protocol::json::Value::operator=(const cpu_prefetch::protocol::json::Value&)’
+   26 | class Value {
+      |       ^~~~~
+ninja: build stopped: subcommand failed.

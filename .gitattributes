@@ -31,3 +31,8 @@ docs/evidence/stage18/SIZING-D418-20261130-01/sanitizer-build.log whitespace=-bl
 docs/evidence/stage18/SIZING-D418-20261130-01/sanitizer-build-fixed.log whitespace=-blank-at-eol
 # Preserve the exact D426 initial compiler diagnostic, including Ninja spacing.
 docs/evidence/stage18/PUBLISHER-D426-20261130-01/build-initial.log whitespace=-blank-at-eol
+# Preserve exact D427 compiler/verbose CTest diagnostics, including tool spacing.
+docs/evidence/stage18/SESSION-D427-20261130-01/initial-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/SESSION-D427-20261130-01/first-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/SESSION-D427-20261130-01/normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/SESSION-D427-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol

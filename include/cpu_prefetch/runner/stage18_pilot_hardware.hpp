@@ -9,6 +9,10 @@ struct PilotRestoreObservation final {
   std::uint64_t requested_prestate;
   std::optional<std::uint64_t> observed_value;
 };
+struct PilotBaselineObservation final {
+  std::vector<PilotRestoreObservation> cpus;
+  bool identity_verified{false}, verified{false};
+};
 struct PilotPlotHardwareRecord final {
   std::size_t ordinal{0U};
   protocol::RequestedHardwareState requested_state{
@@ -31,6 +35,9 @@ public:
   PilotHardwareControl(const PilotHardwareControl&) = delete;
   auto operator=(const PilotHardwareControl&) -> PilotHardwareControl& = delete;
   [[nodiscard]] auto enter(std::size_t whole_plot_ordinal) noexcept -> bool;
+  // Read-only independent complete H0 check before application. Unknown or
+  // mismatched observations latch failure. Never write to repair the baseline.
+  [[nodiscard]] auto observe_h0() noexcept -> PilotBaselineObservation;
   // Attempts every independent CPU read even when the underlying restore fails.
   // Cached after the first attempt: no automatic retry, including destruction.
   [[nodiscard]] auto restore() noexcept -> bool;

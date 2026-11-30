@@ -1,0 +1,8 @@
+[1/3] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_hardware.cpp.
+31 warnings generated.
+[2/3] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_recovery.cpp.
+62 warnings generated.
+[3/3] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp.
+165 warnings generated.
+Suppressed 165 warnings (162 in non-user code, 3 with check filters).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

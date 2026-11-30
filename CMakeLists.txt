@@ -420,6 +420,10 @@ target_link_libraries(cpu_prefetch_stage18_pilot_contexts PUBLIC
 add_library(cpu_prefetch_stage18_pilot_hardware STATIC src/runner/stage18_pilot_hardware.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_hardware PUBLIC
   cpu_prefetch_stage18_pilot_layout cpu_prefetch::platform PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_pilot_recovery STATIC src/runner/stage18_pilot_recovery.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_recovery PUBLIC
+  cpu_prefetch_stage18_pilot_hardware cpu_prefetch_stage18_pilot_session
+  cpu_prefetch::timing PRIVATE cpu_prefetch_project_options)
 add_executable(cpu_prefetch_stage18_pilot_exact_tool tools/stage18_pilot_exact_main.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_exact_tool PRIVATE
   cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
@@ -2236,9 +2240,10 @@ if(BUILD_TESTING)
     LABELS "analysis;pilot;memory;control;synthetic;python" TIMEOUT 360)
   add_executable(cpu_prefetch_stage18_pilot_hardware_tests tests/stage18_pilot_hardware_test.cpp)
   target_link_libraries(cpu_prefetch_stage18_pilot_hardware_tests PRIVATE
-    cpu_prefetch_stage18_pilot_hardware cpu_prefetch_project_options GTest::gtest_main)
+    cpu_prefetch_stage18_pilot_recovery cpu_prefetch_project_options GTest::gtest_main)
   target_link_options(cpu_prefetch_stage18_pilot_hardware_tests PRIVATE
     "-Wl,--wrap=open" "-Wl,--wrap=pread" "-Wl,--wrap=pwrite" "-Wl,--wrap=close"
+    "-Wl,--wrap=clock_gettime" "-Wl,--wrap=clock_nanosleep"
     "-Wl,--wrap=_ZN12cpu_prefetch8platform21read_x86_family_modelEv")
   add_test(NAME analysis.stage18_native_hardware_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_hardware_v1.py"
@@ -2954,6 +2959,8 @@ set(
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_contexts_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_hardware.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_hardware.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_recovery.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_recovery.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_hardware_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_worker.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_worker.cpp"
@@ -3324,6 +3331,7 @@ set(
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_contexts_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_hardware.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_hardware_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_recovery.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_worker.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_worker_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"

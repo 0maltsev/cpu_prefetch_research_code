@@ -1,0 +1,65 @@
+{
+  "accepted_checks": [
+    {
+      "exit_code": 0,
+      "log": "final-normal-tests.log",
+      "name": "normal 38-case native suite"
+    },
+    {
+      "exit_code": 0,
+      "log": "final-sanitizer-tests.log",
+      "name": "ASan/UBSan 38-case native suite"
+    },
+    {
+      "exit_code": 0,
+      "log": "final-static-analysis.log",
+      "name": "clang-tidy changed translation units"
+    },
+    {
+      "exit_code": 0,
+      "log": "final-repository-checks.log",
+      "name": "format/protocol/schema/canonical"
+    }
+  ],
+  "asan_ubsan_qualification_performed": true,
+  "base_revision": "44d942b39400e1ac6d078343ca1be51a0ea9e224",
+  "execution_authority": false,
+  "hardware_cases_per_mode": 19,
+  "native_cases_per_mode": 38,
+  "native_images": {
+    "normal": {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_hardware_tests",
+      "sha256": "9ceb912acda6d0e0983c594d354fa3e4a7232ae07b128a8922211739bc9bc804",
+      "size_bytes": 20430896
+    },
+    "sanitizer": {
+      "asan_instrumentation_present": true,
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_hardware_tests",
+      "sha256": "943fa9125ae2f464bfedb52c213cce4184cbc431aa902a4bdbedf99ad184bd9c",
+      "size_bytes": 67823200,
+      "ubsan_instrumentation_present": true
+    }
+  },
+  "operational_window_started": false,
+  "readiness_state": "BLOCKED",
+  "recorded_at_utc": "2026-11-30T22:06:35.235661+00:00",
+  "recovery_cases_per_mode": 19,
+  "remote_commands_executed": 0,
+  "research_measurements": 0,
+  "review": {
+    "findings_repaired": [
+      "fresh full idle allowance after initial H0 reads",
+      "conservative interval for internal failed-application restoration"
+    ],
+    "kind": "independent coding-agent source review, not scientific treatment-blind review",
+    "unresolved_implementation_findings": []
+  },
+  "review_completed": false,
+  "reviewer_assignment_approved": true,
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "selected_profile": "BASELINE_H0_THEN_APPLY",
+  "ssh_exit_code": 255
+}

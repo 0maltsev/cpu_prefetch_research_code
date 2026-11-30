@@ -1,0 +1,110 @@
+{
+  "base_revision": "44d942b39400e1ac6d078343ca1be51a0ea9e224",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "2d121fc261a4e940447d06ef9057cc44baa1e7d41f258663d882d05c507f4e53",
+      "size_bytes": 245954
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_hardware.hpp",
+      "sha256": "a495942b2b114a856381882aa5b63976f4e154e152afb6a90b6770dbc4285b24",
+      "size_bytes": 2787
+    },
+    {
+      "path": "src/runner/stage18_pilot_hardware.cpp",
+      "sha256": "154d1a683f66f797639a872153fd9e09f7488a3c55e93a479c9ae8a24eb06718",
+      "size_bytes": 9388
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_recovery.hpp",
+      "sha256": "57390bd04009ac42cbfed8b22636d2e415be39efe21c8cdf6b7d8161174ab389",
+      "size_bytes": 2938
+    },
+    {
+      "path": "src/runner/stage18_pilot_recovery.cpp",
+      "sha256": "d17735f7928e12a365c800ab387b048365b7bb9ded970afefcb350748c345e93",
+      "size_bytes": 8068
+    },
+    {
+      "path": "tests/stage18_pilot_hardware_test.cpp",
+      "sha256": "256314885e41a94d679a75e6437b60258eecdd0f83e8ab787d4edbd9a4755f71",
+      "size_bytes": 30640
+    },
+    {
+      "path": "tests/test_stage18_native_hardware_v1.py",
+      "sha256": "a253059d4b4c70a8302054485584062bc3a968a24789414e7ea2912cb65c7900",
+      "size_bytes": 3498
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d68993fe8c87e173b181114518c6a402b138bebc30e5796f3af3a6396251000",
+      "size_bytes": 4287
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/main.pdf",
+      "sha256": "f7dccf3db2a4809c8d703d294f1407f91322cbc918cb2083b689c1c755b8d60e",
+      "size_bytes": 511984
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md",
+      "sha256": "a32a518d146d76ce81165db049c72d4bf7367841b1b6d59e1ad031888a816cb7",
+      "size_bytes": 78625
+    },
+    {
+      "path": "config/stage18/approved-method-d402-v1.json",
+      "sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+      "size_bytes": 3076
+    },
+    {
+      "path": "config/stage18/proposals/d433-recovery-order-v1.json",
+      "sha256": "f84fa7356ae8e73dd851602b028f3e829161966e6218bc15d928a7e589052fd8",
+      "size_bytes": 12339
+    },
+    {
+      "path": "docs/decisions/0433-stage18-prospective-recovery-order-proposal.md",
+      "sha256": "a8e80350c568f901f51c194b7a7aa4a1dce4946e3398e15b3cae85fc90c4de9f",
+      "size_bytes": 6466
+    },
+    {
+      "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-RECOVERY-ORDER-v1.md",
+      "sha256": "371471dbdb2a521283072002191f3e945ebae323fae05f1e7e466cc267b81451",
+      "size_bytes": 2986
+    },
+    {
+      "path": "config/stage18/approved-method-d402-d433-a-v1.json",
+      "sha256": "54fa1ffdc816c291fcd63d50a2d9a800fd713407d1ab20cc45ba855eef0c537c",
+      "size_bytes": 1997
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-RECOVERY-ORDER-A-v1.md",
+      "sha256": "bc10a5ad26ab6ba5a357ecdd117cd183b049e15537d7805c7c0820977363d3da",
+      "size_bytes": 2291
+    },
+    {
+      "path": "docs/decisions/0435-stage18-recovery-a-acceptance-and-reviewer-designation.md",
+      "sha256": "e4d65c2db99ed63810ae0f04a1a4091d5ff39751e4cb293840df14ca94fa049f",
+      "size_bytes": 3350
+    },
+    {
+      "path": "README.md",
+      "sha256": "be9d81ebe408d9461ee5052c46aea6f86a9ff07f7ba7074e9e7749cbcfb0c10f",
+      "size_bytes": 205990
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "348d2f316f57c0d0aeaadf478354a6e970822a1c107cbe2e21a16941a5689bbd",
+      "size_bytes": 224907
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "b277c1300135bd843c9520738c9b510f6f8bb60d31998a56338900be187678f2",
+      "size_bytes": 199078
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "533e84eb65f7d2502313ea7892984ce83fb282e9d27e2f5c6888119e0d57f534",
+      "size_bytes": 29916
+    }
+  ]
+}

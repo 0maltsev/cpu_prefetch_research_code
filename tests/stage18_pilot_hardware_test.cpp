@@ -1,4 +1,5 @@
 #include "cpu_prefetch/runner/stage18_pilot_hardware.hpp"
+#include "cpu_prefetch/runner/stage18_pilot_recovery.hpp"
 #include <algorithm>
 #include <cerrno>
 #include <cstdarg>
@@ -56,6 +57,13 @@ struct Software final {
   std::size_t opens{0U}, reads{0U}, writes{0U}, closes{0U}, cpuid{0U};
   std::size_t fail_write{0U}, fail_read{0U}, wrong_read{0U}, fail_close{0U};
   bool wrong_identity{false}, identity_failure{false}, apply_on_failed_write{false};
+  bool scripted_clocks{false}, drift_during_idle{false}, short_first_wait{false};
+  std::uint64_t raw_ns{1'000'000'000'000U}, mono_ns{5'000'000'000'000U};
+  std::size_t raw_calls{0U}, mono_calls{0U}, sleeps{0U}, fail_raw{0U}, regress_raw{0U},
+      fail_mono{0U}, expire_mono{0U};
+  int sleep_error{0};
+  std::uint64_t mono_advance_per_read{0U};
+  bool advance_mono_only_after_sleep{false};
   Software() {
     for (const auto& v : original())
       memory[v.cpu] = v.value;
@@ -134,6 +142,8 @@ extern "C" auto software_pread(int fd, void* out, std::size_t size, off_t offset
   EXPECT_EQ(size, 8U);
   EXPECT_EQ(offset, 0x1a4);
   ++s->reads;
+  if (!s->advance_mono_only_after_sleep || s->sleeps > 0U)
+    s->mono_ns += s->mono_advance_per_read;
   const auto cpu = s->descriptors.at(fd);
   auto value = s->memory.at(cpu);
   if (s->reads == s->wrong_read)
@@ -196,6 +206,51 @@ auto software_identity() -> p::Result<p::CpuFamilyModel> {
                                                   "$software", "SOFTWARE-CPUID",
                                                   "constructed CPUID failure"});
   return p::Result<p::CpuFamilyModel>::success({6U, s.wrong_identity ? 85U : 62U});
+}
+extern "C" auto actual_clock(clockid_t, timespec*) -> int asm("__real_clock_gettime");
+extern "C" auto software_clock(clockid_t, timespec*) -> int asm("__wrap_clock_gettime");
+extern "C" auto software_clock(clockid_t id, timespec* out) -> int {
+  auto* s = active();
+  if (!s || !s->scripted_clocks || (id != CLOCK_MONOTONIC_RAW && id != CLOCK_MONOTONIC))
+    return actual_clock(id, out);
+  const bool raw = id == CLOCK_MONOTONIC_RAW;
+  auto& calls = raw ? s->raw_calls : s->mono_calls;
+  ++calls;
+  if (calls == (raw ? s->fail_raw : s->fail_mono)) {
+    errno = EIO;
+    return -1;
+  }
+  auto& saved = raw ? s->raw_ns : s->mono_ns;
+  auto value = saved++;
+  if (raw && calls == s->regress_raw)
+    value = 1U;
+  if (!raw && calls == s->expire_mono)
+    value += e::kPilotOperationalCapNs;
+  out->tv_sec = static_cast<time_t>(value / 1'000'000'000U);
+  out->tv_nsec = static_cast<long>(value % 1'000'000'000U);
+  return 0;
+}
+extern "C" auto software_sleep(clockid_t, int, const timespec*, timespec*)
+    -> int asm("__wrap_clock_nanosleep");
+extern "C" auto software_sleep(clockid_t id, int flags, const timespec* requested,
+                               timespec*) -> int {
+  auto* s = active();
+  if (!s || !s->scripted_clocks) {
+    ADD_FAILURE() << "physical recovery sleep forbidden in SOFTWARE check";
+    return ENOTSUP;
+  }
+  EXPECT_EQ(id, CLOCK_MONOTONIC);
+  EXPECT_EQ(flags, 0);
+  EXPECT_TRUE(s->restored()); // Recovery always occurs at complete original H0.
+  const auto ns = static_cast<std::uint64_t>(requested->tv_sec) * 1'000'000'000U +
+                  static_cast<std::uint64_t>(requested->tv_nsec);
+  ++s->sleeps;
+  s->events.push_back({'s', 0U, ns});
+  s->raw_ns += s->short_first_wait && s->sleeps == 1U ? ns - 1'000'000U : ns + 7U;
+  s->mono_ns += ns + 7U;
+  if (s->drift_during_idle)
+    s->memory.begin()->second ^= 0x100000U;
+  return s->sleep_error;
 }
 TEST_F(HardwareTest, CreationBindsFullFamilyWithoutHardwareIO) {
   EXPECT_EQ(software.opens, 0U);
@@ -444,4 +499,282 @@ TEST_F(HardwareTest, DisabledH0BaselineRejectsBeforeHardwareIO) {
   EXPECT_FALSE(e::PilotHardwareControl::create(*altered.value()));
   EXPECT_EQ(software.opens, 0U);
   EXPECT_EQ(software.cpuid, 0U);
+}
+
+namespace {
+auto recorded(const std::optional<cpu_prefetch::timing::AbsoluteClockReadResult>& value)
+    -> const cpu_prefetch::timing::AbsoluteClockReadResult& {
+  if (!value.has_value())
+    throw std::logic_error("required recorded clock is absent");
+  return value.value();
+}
+class RecoveryTest : public HardwareTest {
+protected:
+  std::shared_ptr<e::PilotRecoveryControl> recovery;
+  void SetUp() override {
+    HardwareTest::SetUp();
+    software.scripted_clocks = true;
+    e::PilotSessionWindow window{
+        "SOFTWARE-RECOVERY-A",
+        *family().report().at("declaration_sha256").as_string(),
+        *family().report().at("native_request_sha256").as_string(),
+        software.mono_ns - 1U,
+        software.mono_ns - 1U + e::kPilotOperationalCapNs,
+        e::kPilotOperationalCapNs - 1U};
+    auto c = e::PilotRecoveryControl::create(family(), window);
+    ASSERT_TRUE(c);
+    recovery = std::move(c.value());
+  }
+  void TearDown() override {
+    recovery.reset();
+    HardwareTest::TearDown();
+  }
+  void h1_recovery() {
+    ASSERT_TRUE(recovery->begin_plot(0U));
+    ASSERT_TRUE(recovery->restore_plot());
+    ASSERT_TRUE(recovery->begin_plot(1U));
+  }
+};
+} // namespace
+TEST_F(RecoveryTest, ColdCreationHasNoClockOrHardwareIO) {
+  EXPECT_EQ(software.opens, 0U);
+  EXPECT_EQ(software.raw_calls, 0U);
+  EXPECT_EQ(software.mono_calls, 0U);
+  EXPECT_EQ(software.sleeps, 0U);
+  EXPECT_TRUE(recovery->records().empty());
+}
+TEST_F(RecoveryTest, AllPlotsIncludingFirstRecoverAtH0BeforeApplyingTarget) {
+  for (std::size_t i = 0U; i < 16U; ++i) {
+    ASSERT_TRUE(recovery->begin_plot(i));
+    const auto& r = recovery->records().back();
+    EXPECT_EQ(r.ordinal, i);
+    EXPECT_EQ(r.profile, "BASELINE_H0_THEN_APPLY");
+    EXPECT_TRUE(r.before_idle.verified);
+    EXPECT_TRUE(r.after_idle.verified);
+    ASSERT_EQ(r.before_idle.cpus.size(), 3U);
+    ASSERT_EQ(r.after_idle.cpus.size(), 3U);
+    ASSERT_EQ(r.waits.size(), 1U);
+    ASSERT_TRUE(r.recovery_begin.has_value());
+    ASSERT_TRUE(r.application_begin.has_value());
+    ASSERT_TRUE(r.application_end.has_value());
+    EXPECT_GE(r.waits.back().raw_after.absolute_nanoseconds -
+                  recorded(r.recovery_begin).absolute_nanoseconds,
+              60'000'000'000U);
+    EXPECT_GT(r.waits.back().raw_after.absolute_nanoseconds -
+                  recorded(r.recovery_begin).absolute_nanoseconds,
+              r.waits.back().requested_ns); // Keep actual scheduler overshoot.
+    EXPECT_LE(r.waits.back().raw_after.absolute_nanoseconds,
+              recorded(r.application_begin).absolute_nanoseconds);
+    EXPECT_LE(recorded(r.application_begin).absolute_nanoseconds,
+              recorded(r.application_end).absolute_nanoseconds);
+    EXPECT_TRUE(r.application_verified);
+    ASSERT_TRUE(recovery->restore_plot());
+    EXPECT_TRUE(r.hardware_restored);
+    EXPECT_TRUE(r.restoration_timing_verified);
+    EXPECT_TRUE(software.restored());
+  }
+  EXPECT_EQ(software.sleeps, 16U);
+  EXPECT_TRUE(recovery->complete());
+  EXPECT_FALSE(recovery->failed());
+  ASSERT_EQ(recovery->hardware_records().size(), 16U);
+  // Every physical write follows that plot's observed idle interval.
+  std::size_t sleeps = 0U;
+  for (const auto& event : software.events) {
+    if (event.kind == 's')
+      ++sleeps;
+    if (event.kind == 'w') {
+      EXPECT_GT(sleeps, 0U);
+    }
+  }
+}
+TEST_F(RecoveryTest, BaselineMismatchIsObservedWithoutRepairOrSleep) {
+  software.memory.begin()->second ^= 0x100000U;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  const auto& r = recovery->records().back();
+  ASSERT_EQ(r.before_idle.cpus.size(), 3U);
+  EXPECT_EQ(r.before_idle.cpus[0U].observed_value, original()[0U].value ^ 0x100000U);
+  EXPECT_FALSE(r.before_idle.verified);
+  EXPECT_EQ(software.writes, 0U);
+  EXPECT_EQ(software.sleeps, 0U);
+  EXPECT_FALSE(recovery->begin_plot(0U));
+}
+TEST_F(RecoveryTest, BaselineReadFailureRetainsUnknownAndChecksAllCpus) {
+  software.fail_read = 2U;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  const auto& r = recovery->records().back();
+  ASSERT_EQ(r.before_idle.cpus.size(), 3U);
+  EXPECT_FALSE(r.before_idle.cpus[1U].observed_value);
+  EXPECT_TRUE(r.before_idle.cpus[2U].observed_value);
+  EXPECT_EQ(software.reads, 3U);
+  EXPECT_EQ(software.writes, 0U);
+}
+TEST_F(RecoveryTest, WrongCpuIdentityNeverReadsMsrsOrSleeps) {
+  software.wrong_identity = true;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  EXPECT_EQ(software.opens, 0U);
+  EXPECT_EQ(software.sleeps, 0U);
+}
+TEST_F(RecoveryTest, PostIdleDriftBlocksApplicationWithoutRepair) {
+  software.drift_during_idle = true;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  const auto& r = recovery->records().back();
+  EXPECT_TRUE(r.before_idle.verified);
+  EXPECT_TRUE(r.recovery_verified);
+  EXPECT_FALSE(r.after_idle.verified);
+  EXPECT_EQ(software.writes, 0U);
+  EXPECT_FALSE(r.application_begin);
+}
+TEST_F(RecoveryTest, RawBeginFailureIsRetainedAndDoesNotSleep) {
+  software.fail_raw = 1U;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  const auto& begin = recovery->records().back().recovery_begin;
+  ASSERT_TRUE(begin.has_value());
+  EXPECT_EQ(recorded(begin).status, cpu_prefetch::timing::ClockReadStatus::call_failed);
+  EXPECT_EQ(software.sleeps, 0U);
+}
+TEST_F(RecoveryTest, RawEndFailureIsRetainedAndCannotApply) {
+  software.fail_raw = 2U;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  ASSERT_EQ(recovery->records().back().waits.size(), 1U);
+  EXPECT_EQ(recovery->records().back().waits[0U].raw_after.status,
+            cpu_prefetch::timing::ClockReadStatus::call_failed);
+  EXPECT_EQ(software.sleeps, 1U);
+  EXPECT_EQ(software.writes, 0U);
+}
+TEST_F(RecoveryTest, ShortRawAdvanceCompletesSameIdleAndRetainsBothWaits) {
+  software.short_first_wait = true;
+  ASSERT_TRUE(recovery->begin_plot(0U));
+  const auto& r = recovery->records().back();
+  ASSERT_EQ(r.waits.size(), 2U);
+  ASSERT_TRUE(r.recovery_begin.has_value());
+  EXPECT_LT(r.waits[0U].raw_after.absolute_nanoseconds -
+                recorded(r.recovery_begin).absolute_nanoseconds,
+            60'000'000'000U);
+  EXPECT_LT(r.waits[1U].requested_ns, 1'000'000U);
+  EXPECT_GE(r.waits[1U].raw_after.absolute_nanoseconds -
+                recorded(r.recovery_begin).absolute_nanoseconds,
+            60'000'000'000U);
+  EXPECT_TRUE(r.recovery_verified);
+}
+TEST_F(RecoveryTest, InterruptedSleepStopsWithoutAutomaticRetry) {
+  software.sleep_error = EINTR;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  ASSERT_EQ(recovery->records().back().waits.size(), 1U);
+  EXPECT_EQ(recovery->records().back().waits[0U].syscall_status, EINTR);
+  EXPECT_EQ(software.sleeps, 1U);
+  EXPECT_EQ(software.writes, 0U);
+  EXPECT_FALSE(recovery->begin_plot(0U));
+}
+TEST_F(RecoveryTest, OperationalClockFailureBlocksBeforeHardwareIO) {
+  software.fail_mono = 1U;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  const auto& before = recovery->records().back().monotonic_before;
+  ASSERT_TRUE(before.has_value());
+  EXPECT_EQ(recorded(before).status,
+            cpu_prefetch::timing::ClockReadStatus::call_failed);
+  EXPECT_EQ(software.opens, 0U);
+}
+TEST_F(RecoveryTest, ExpiredOriginalWindowCannotBeResetOrStartSleep) {
+  software.expire_mono = 1U;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  EXPECT_EQ(software.sleeps, 0U);
+  EXPECT_EQ(software.opens, 0U);
+  EXPECT_FALSE(recovery->begin_plot(0U));
+}
+TEST_F(RecoveryTest, ExpiryDuringIdleRetainsWaitAndBlocksApplication) {
+  software.expire_mono = 3U;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  ASSERT_EQ(recovery->records().back().waits.size(), 1U);
+  EXPECT_EQ(software.sleeps, 1U);
+  EXPECT_EQ(software.writes, 0U);
+  EXPECT_FALSE(recovery->records().back().application_begin);
+}
+TEST_F(RecoveryTest, BaselineReadsCannotSpendTheAllowanceThenStartRecovery) {
+  software.mono_advance_per_read = e::kPilotOperationalCapNs / 3U;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  EXPECT_TRUE(recovery->records().back().before_idle.verified);
+  EXPECT_TRUE(recovery->records().back().monotonic_before_idle.has_value());
+  EXPECT_EQ(software.sleeps, 0U);
+  EXPECT_EQ(software.writes, 0U);
+}
+TEST_F(RecoveryTest, PostIdleBaselineExpiryBlocksApplication) {
+  software.mono_advance_per_read = e::kPilotOperationalCapNs / 3U;
+  software.advance_mono_only_after_sleep = true;
+  EXPECT_FALSE(recovery->begin_plot(0U));
+  EXPECT_TRUE(recovery->records().back().after_idle.verified);
+  EXPECT_EQ(software.sleeps, 1U);
+  EXPECT_EQ(software.writes, 0U);
+}
+TEST_F(RecoveryTest, ExpiryAfterH1ApplicationStillRestoresOriginalState) {
+  ASSERT_TRUE(recovery->begin_plot(0U));
+  ASSERT_TRUE(recovery->restore_plot());
+  software.expire_mono = software.mono_calls + 5U;
+  EXPECT_FALSE(recovery->begin_plot(1U));
+  EXPECT_FALSE(software.restored());
+  EXPECT_TRUE(recovery->restore_plot());
+  EXPECT_TRUE(software.restored());
+  EXPECT_FALSE(recovery->begin_plot(2U));
+}
+TEST_F(RecoveryTest, FailedPartialApplyRetainsConservativeRestorationBounds) {
+  ASSERT_TRUE(recovery->begin_plot(0U));
+  ASSERT_TRUE(recovery->restore_plot());
+  software.fail_write = software.writes + 1U;
+  software.apply_on_failed_write = true;
+  EXPECT_FALSE(recovery->begin_plot(1U));
+  EXPECT_TRUE(software.restored()); // enter() already restored the touched CPU.
+  const auto writes = software.writes;
+  EXPECT_TRUE(recovery->restore_plot());
+  EXPECT_EQ(software.writes, writes); // Explicit restore never repeats the writes.
+  const auto& r = recovery->records().back();
+  EXPECT_TRUE(r.restoration_interval_conservative);
+  const auto& lower = r.restore_begin;
+  const auto& application = r.application_begin;
+  const auto& application_end = r.application_end;
+  const auto& call_begin = r.restore_call_begin;
+  ASSERT_TRUE(lower.has_value() && application.has_value() &&
+              application_end.has_value() && call_begin.has_value());
+  EXPECT_EQ(recorded(lower).absolute_nanoseconds,
+            recorded(application).absolute_nanoseconds);
+  EXPECT_GT(recorded(call_begin).absolute_nanoseconds,
+            recorded(application_end).absolute_nanoseconds);
+  EXPECT_TRUE(r.hardware_restored);
+  EXPECT_TRUE(r.restoration_timing_verified);
+}
+TEST_F(RecoveryTest, ApplicationClockRegressionStillRestoresH1WithoutRetry) {
+  ASSERT_TRUE(recovery->begin_plot(0U));
+  ASSERT_TRUE(recovery->restore_plot());
+  software.regress_raw = software.raw_calls + 4U;
+  EXPECT_FALSE(recovery->begin_plot(1U));
+  EXPECT_FALSE(software.restored());
+  const auto& end = recovery->records().back().application_end;
+  ASSERT_TRUE(end.has_value());
+  EXPECT_EQ(recorded(end).absolute_nanoseconds, 1U);
+  EXPECT_TRUE(recovery->restore_plot());
+  EXPECT_TRUE(software.restored());
+  EXPECT_TRUE(recovery->failed());
+  const auto io = software.opens, samples = software.raw_calls;
+  EXPECT_FALSE(recovery->begin_plot(2U));
+  EXPECT_TRUE(recovery->restore_plot());
+  recovery.reset();
+  EXPECT_EQ(software.opens, io);
+  EXPECT_EQ(software.raw_calls, samples);
+}
+TEST_F(RecoveryTest, CleanupClockFailureCannotSuppressAnyHardwareRestore) {
+  h1_recovery();
+  software.fail_raw = software.raw_calls + 1U;
+  const auto writes = software.writes;
+  EXPECT_FALSE(recovery->restore_plot());
+  EXPECT_TRUE(software.restored());
+  EXPECT_EQ(software.writes - writes, 3U);
+  const auto& r = recovery->records().back();
+  EXPECT_TRUE(r.hardware_restored);
+  EXPECT_FALSE(r.restoration_timing_verified);
+  ASSERT_TRUE(r.restore_begin.has_value());
+  EXPECT_EQ(recorded(r.restore_begin).status,
+            cpu_prefetch::timing::ClockReadStatus::call_failed);
+  const auto calls = software.opens, samples = software.raw_calls;
+  EXPECT_FALSE(recovery->restore_plot());
+  recovery.reset();
+  EXPECT_EQ(software.opens, calls);
+  EXPECT_EQ(software.raw_calls, samples);
 }

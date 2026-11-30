@@ -132,6 +132,41 @@ auto PilotHardwareControl::enter(std::size_t ordinal) noexcept -> bool {
     return false;
   }
 }
+auto PilotHardwareControl::observe_h0() noexcept -> PilotBaselineObservation {
+  auto& s = *state_;
+  PilotBaselineObservation out;
+  if (s.active || s.failed) {
+    s.failed = true;
+    return out;
+  }
+  try {
+    out.cpus.reserve(s.prestate.size());
+    const auto identity = platform::read_x86_family_model();
+    out.identity_verified = identity && identity.value() == s.identity;
+    if (!out.identity_verified) {
+      s.failed = true;
+      return out;
+    }
+    bool ok = true;
+    for (const auto& expected : s.prestate) {
+      std::optional<std::uint64_t> value;
+      try {
+        const auto actual = s.verifier.read(expected.cpu);
+        if (actual)
+          value = actual.value();
+      } catch (...) {
+        value.reset();
+      }
+      ok = ok && value && *value == expected.value;
+      out.cpus.push_back({expected.cpu, expected.value, value});
+    }
+    out.verified = ok;
+  } catch (...) {
+    out.verified = false;
+  }
+  s.failed = s.failed || !out.verified;
+  return out;
+}
 auto PilotHardwareControl::restore() noexcept -> bool {
   auto& s = *state_;
   if (!s.active)

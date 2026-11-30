@@ -51,12 +51,13 @@ def main():
     sys.stderr.buffer.write(result.stdout + result.stderr)
     if result.returncode:
         raise RuntimeError('native SOFTWARE hardware checks failed')
-    assert b'[  PASSED  ] 19 tests.' in result.stdout
+    assert b'[  PASSED  ] 38 tests.' in result.stdout
     print(json.dumps(dict(data_kind='FIXED_LINUX_HARDWARE_ADAPTER_WITH_LINK_WRAPPED_CPUID_AND_MSR_IO',
         native_image_sha256=hashlib.sha256(args.native.read_bytes()).hexdigest(),
-        request_sha256=hashlib.sha256(encoded).hexdigest(), native_cases=19,
+        request_sha256=hashlib.sha256(encoded).hexdigest(), native_cases=38,
         native_definitions_bound=1440, plots_in_complete_script=16,
         exact_native_definitions_checked=True, syscalls_link_wrapped=True, hardware_observations_constructed=True,
+        recovery_profile='BASELINE_H0_THEN_APPLY', recovery_clocks_and_sleep_constructed=True,
         accepted_generation_verified=False, original_source_payloads_loaded=False,
         native_capture_envelope_executed=False, durable_archive_custody_verified=False,
         physical_restoration_verified=False, whole_process_memory_qualified=False,

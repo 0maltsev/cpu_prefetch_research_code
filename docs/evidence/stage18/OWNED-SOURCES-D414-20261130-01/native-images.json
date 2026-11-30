@@ -1,0 +1,18 @@
+{
+  "images": [
+    {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_sources_tool",
+      "size_bytes": 2567096,
+      "sha256": "3a4b6c6b8b79d5d517aa81f7189cbadbf91a3b09f5126043d423c8cf6b63ae15",
+      "qualification_scope": "DEVELOPMENT_SOFTWARE_ONLY"
+    },
+    {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_sources_tool",
+      "size_bytes": 7196880,
+      "sha256": "e992be4a6d7be7a21f49174908da625973198f9e91dfb3d945fe1581e2b7e0ac",
+      "qualification_scope": "DEVELOPMENT_SOFTWARE_ONLY"
+    }
+  ],
+  "clean_production_release_qualified": false,
+  "execution_authority": false
+}

@@ -1,0 +1,105 @@
+.E.EE.E.EEF
+======================================================================
+ERROR: test_all144_original_pairs_load_in_native_and_release_before_the_next (__main__.OwnedTests.test_all144_original_pairs_load_in_native_and_release_before_the_next)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_owned_sources_v1.py", line 66, in test_all144_original_pairs_load_in_native_and_release_before_the_next
+    request,fds=pair.native_input(deadline_ns=self.deadline())
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 83, in native_input
+    need(time.monotonic_ns()<deadline<=self._until,'native loading deadline exceeds pair lifetime')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 34, in need
+    if not ok:raise Error('Stage18 owned sources: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_owned_sources_v1.Error: Stage18 owned sources: native loading deadline exceeds pair lifetime
+
+======================================================================
+ERROR: test_capture_mapping_nested_pair_refusal_and_foreign_thread_process_or_boot (__main__.OwnedTests.test_capture_mapping_nested_pair_refusal_and_foreign_thread_process_or_boot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_owned_sources_v1.py", line 83, in test_capture_mapping_nested_pair_refusal_and_foreign_thread_process_or_boot
+    request,_=pair.native_input(deadline_ns=self.deadline())
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 83, in native_input
+    need(time.monotonic_ns()<deadline<=self._until,'native loading deadline exceeds pair lifetime')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 34, in need
+    if not ok:raise Error('Stage18 owned sources: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_owned_sources_v1.Error: Stage18 owned sources: native loading deadline exceeds pair lifetime
+
+======================================================================
+ERROR: test_changed_original_and_expired_owner_still_release_the_pair (__main__.OwnedTests.test_changed_original_and_expired_owner_still_release_the_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_owned_sources_v1.py", line 113, in test_changed_original_and_expired_owner_still_release_the_pair
+    _,fds=pair.native_input(deadline_ns=self.deadline())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 83, in native_input
+    need(time.monotonic_ns()<deadline<=self._until,'native loading deadline exceeds pair lifetime')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 34, in need
+    if not ok:raise Error('Stage18 owned sources: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_owned_sources_v1.Error: Stage18 owned sources: native loading deadline exceeds pair lifetime
+
+======================================================================
+ERROR: test_native_wrong_image_and_forged_report_or_offset_mutation_refuse (__main__.OwnedTests.test_native_wrong_image_and_forged_report_or_offset_mutation_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_owned_sources_v1.py", line 180, in test_native_wrong_image_and_forged_report_or_offset_mutation_refuse
+    good=pair.inspect_native(image=self.image,deadline_ns=self.deadline())['native_report']
+         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 101, in inspect_native
+    request,fds=self.native_input(deadline_ns=deadline_ns)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 83, in native_input
+    need(time.monotonic_ns()<deadline<=self._until,'native loading deadline exceeds pair lifetime')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 34, in need
+    if not ok:raise Error('Stage18 owned sources: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_owned_sources_v1.Error: Stage18 owned sources: native loading deadline exceeds pair lifetime
+
+======================================================================
+ERROR: test_partial_pin_and_caller_exception_cleanup_do_not_leak_descriptors (__main__.OwnedTests.test_partial_pin_and_caller_exception_cleanup_do_not_leak_descriptors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_owned_sources_v1.py", line 131, in test_partial_pin_and_caller_exception_cleanup_do_not_leak_descriptors
+    _,fds=pair.native_input(deadline_ns=self.deadline());raise RuntimeError('caller failure')
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 83, in native_input
+    need(time.monotonic_ns()<deadline<=self._until,'native loading deadline exceeds pair lifetime')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 34, in need
+    if not ok:raise Error('Stage18 owned sources: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_owned_sources_v1.Error: Stage18 owned sources: native loading deadline exceeds pair lifetime
+
+======================================================================
+ERROR: test_replaced_descriptor_is_not_closed_and_poisoned_owner_cannot_continue (__main__.OwnedTests.test_replaced_descriptor_is_not_closed_and_poisoned_owner_cannot_continue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_owned_sources_v1.py", line 144, in test_replaced_descriptor_is_not_closed_and_poisoned_owner_cannot_continue
+    self.assertEqual(os.fstat(replaced).st_ino,os.fstat(replacement).st_ino)
+                     ~~~~~~~~^^^^^^^^^^
+TypeError: 'NoneType' object cannot be interpreted as an integer
+
+======================================================================
+FAIL: test_surviving_dup_alias_poisoning_and_outer_scope_close (__main__.OwnedTests.test_surviving_dup_alias_poisoning_and_outer_scope_close)
+----------------------------------------------------------------------
+stage18_pilot_owned_sources_v1.Error: Stage18 owned sources: native loading deadline exceeds pair lifetime
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_owned_sources_v1.py", line 154, in test_surviving_dup_alias_poisoning_and_outer_scope_close
+    with self.assertRaisesRegex(owned.Error,'surviving descriptor alias'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "surviving descriptor alias" does not match "Stage18 owned sources: native loading deadline exceeds pair lifetime"
+
+----------------------------------------------------------------------
+Ran 11 tests in 29.055s
+
+FAILED (failures=1, errors=6)

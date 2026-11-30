@@ -1,0 +1,119 @@
+{
+  "$id": "https://cpu-prefetch.invalid/schemas/stage18-source-pair-native-input-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "D414 cold pair structural loading only; parent separately proves provenance. No worker or hardware authority.",
+  "properties": {
+    "approved_method_contract_sha256": {
+      "const": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6"
+    },
+    "approved_selector_sha256": {
+      "const": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd"
+    },
+    "block_ordinal": {
+      "maximum": 7,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "context_ordinal": {
+      "maximum": 17,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "deadline_monotonic_ns": {
+      "maximum": 18446744073709551615,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "declaration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "maximum_vector_bytes": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-source-pair-native-input/1"
+    },
+    "source_bank_report_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "canonical_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "descriptor": {
+            "maximum": 18446744073709551615,
+            "minimum": 3,
+            "type": "integer"
+          },
+          "horizon_ticks": {
+            "maximum": 18446744073709551615,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offered_count": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "origin_ticks": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "phase": {
+            "enum": [
+              "warmup",
+              "measurement"
+            ]
+          },
+          "source_ordinal": {
+            "maximum": 287,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "source_ordinal",
+          "phase",
+          "artifact_id",
+          "canonical_sha256",
+          "offered_count",
+          "origin_ticks",
+          "horizon_ticks",
+          "descriptor"
+        ],
+        "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "approved_selector_sha256",
+    "approved_method_contract_sha256",
+    "declaration_sha256",
+    "source_bank_report_sha256",
+    "block_ordinal",
+    "context_ordinal",
+    "maximum_vector_bytes",
+    "deadline_monotonic_ns",
+    "sources"
+  ],
+  "type": "object"
+}

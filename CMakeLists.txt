@@ -393,6 +393,15 @@ add_executable(cpu_prefetch_stage18_pilot_layout_tool tools/stage18_pilot_layout
 target_link_libraries(cpu_prefetch_stage18_pilot_layout_tool PRIVATE
   cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
 
+# D414 cold source bridge; independent of the measurement-runner dispatcher.
+add_library(cpu_prefetch_stage18_pilot_sources STATIC
+  src/runner/stage18_pilot_sources.cpp src/runner/stage17_schedule_source.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_sources PUBLIC cpu_prefetch::protocol
+  PRIVATE cpu_prefetch_project_options OpenSSL::Crypto)
+add_executable(cpu_prefetch_stage18_pilot_sources_tool tools/stage18_pilot_sources_main.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_sources_tool PRIVATE
+  cpu_prefetch_stage18_pilot_sources cpu_prefetch::workload cpu_prefetch_project_options)
+
 # The Stage 17 fixed worker is compiled into the production runner and calls
 # the accepted Q15/platform and calibration/data-plane implementations.  The
 # dependencies are declared after all participating targets exist to avoid a
@@ -2149,6 +2158,16 @@ if(BUILD_TESTING)
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_layout_tool>")
   set_tests_properties(analysis.stage18_pilot_layout_v1 PROPERTIES
     LABELS "analysis;pilot;planning;synthetic;python" TIMEOUT 600)
+  add_executable(cpu_prefetch_stage18_pilot_sources_tests tests/stage18_pilot_sources_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_sources_tests PRIVATE
+    cpu_prefetch_stage18_pilot_sources cpu_prefetch::workload cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_pilot_sources_tests TEST_PREFIX "analysis.stage18_owned_sources."
+    PROPERTIES LABELS "analysis\\;pilot\\;schedule\\;synthetic" TIMEOUT 60)
+  add_test(NAME analysis.stage18_pilot_owned_sources_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_owned_sources_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_sources_tool>")
+  set_tests_properties(analysis.stage18_pilot_owned_sources_v1 PROPERTIES
+    LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 300)
   add_test(NAME analysis.stage18_pilot_sources_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_sources_v1.py")
   set_tests_properties(analysis.stage18_pilot_sources_v1 PROPERTIES
@@ -2770,6 +2789,10 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_sources_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_sources.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_sources.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sources_main.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_layout_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_layout.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_layout.cpp"
@@ -3112,6 +3135,9 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_sources_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_sources.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sources_main.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_layout_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_layout.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_layout_main.cpp"

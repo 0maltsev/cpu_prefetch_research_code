@@ -1,0 +1,25 @@
+{
+  "accepted_generator_substituted": false,
+  "approved_rate_research_source_bytes_verified": false,
+  "blocks": 8,
+  "data_kind": "SYNTHETIC_LOW_RATE_EXPECTATIONS_NOT_APPROVED_RATE_BYTES",
+  "declaration_sha256": "33a890c9f29d7eec518536aea23d4c97deaabf87e87c17b80eb96efd612f63f3",
+  "execution_authority": false,
+  "expected_mapper_substituted_for_software_fixture": true,
+  "new_research_measurements": 0,
+  "original_metadata_bytes": 800731,
+  "original_source_bytes": 896,
+  "phase18_authority": false,
+  "research_sources_generated": false,
+  "schema_version": "cpu-prefetch-stage18-source-provenance-software-proof/1",
+  "semantic_bank_sha256": "10aad045daf068b8d9735265cd249901b6c9b70798e72f6c5d0ab6301dcbc23a",
+  "software_fixture_accepted_generation_verified": true,
+  "source_count": 288,
+  "source_owner_created": false,
+  "stand_commands_issued": false,
+  "total_fixture_events": 112,
+  "zero_counts_by_phase": {
+    "measurement": 97,
+    "warmup": 135
+  }
+}

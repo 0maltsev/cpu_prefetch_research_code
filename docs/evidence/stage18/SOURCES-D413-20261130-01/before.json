@@ -1,0 +1,8 @@
+{
+  "base_revision": "eb60b8b",
+  "gap": "D411/D412 have only source ceilings; no complete Stage18 original-source provenance verifier exists",
+  "new_module_present": false,
+  "legacy_s180_contract": "36 sources and a frozen S180 blueprint; keep unchanged",
+  "new_research_measurements": 0,
+  "execution_authority": false
+}

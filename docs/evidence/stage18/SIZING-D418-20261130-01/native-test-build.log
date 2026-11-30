@@ -1,0 +1,13 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+[1/3] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_sizing_tests.dir/tests/stage18_pilot_sizing_test.cpp.o
+FAILED: [code=1] CMakeFiles/cpu_prefetch_stage18_pilot_sizing_tests.dir/tests/stage18_pilot_sizing_test.cpp.o 
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++ -DGTEST_LINKED_AS_SHARED_LIBRARY=1 -I/home/omaltsev/research/cpu_prefetch_research_code/include -isystem /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include -g -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -MD -MT CMakeFiles/cpu_prefetch_stage18_pilot_sizing_tests.dir/tests/stage18_pilot_sizing_test.cpp.o -MF CMakeFiles/cpu_prefetch_stage18_pilot_sizing_tests.dir/tests/stage18_pilot_sizing_test.cpp.o.d -o CMakeFiles/cpu_prefetch_stage18_pilot_sizing_tests.dir/tests/stage18_pilot_sizing_test.cpp.o -c /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_sizing_test.cpp
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_sizing_test.cpp: In member function ‘virtual void {anonymous}::Stage18PilotSizing_SampleVarianceAndContinuousDrawsMatchIndependentOracle_Test::TestBody()’:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_sizing_test.cpp:119:10: error: suggest explicit braces to avoid ambiguous ‘else’ [-Werror=dangling-else]
+  119 |       if (expected.critical)
+      |          ^
+cc1plus: all warnings being treated as errors
+ninja: build stopped: subcommand failed.

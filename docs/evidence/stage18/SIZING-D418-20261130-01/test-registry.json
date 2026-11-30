@@ -1,0 +1,268 @@
+{
+  "variants": [
+    {
+      "variant": "dev-gcc16",
+      "tests": [
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.SampleVarianceAndContinuousDrawsMatchIndependentOracle",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.PositiveFixtureMatchesExistingAcceptedTwoSidedMaxT",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.FullReplicateLimitMatchesIndependentVarianceAndICDF",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.OrderedSignPairOneSidedEqualsUnorderedTwoSided",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.ConstantNonzeroColumnsStayExactlyZeroAndConsumeEveryDraw",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.TinyNonconstantVarianceIsNotRoundedAwayByAnEpsilon",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.KernelDimensionBoundsAndOriginalDeadlineAreEnforced",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.AllRegisteredFamiliesMatchContrastsAndIndependentH3Differences",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.WithinBlockPermutationAndCommonOffsetsDoNotChangeFamilies",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.FamiliesRejectIncompleteDuplicateAndNonfiniteCells",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.RequiredCountIsFirstIntegerPassingOriginalForwardInequality",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.RequiredCountRejectsUndefinedNonpositiveAndUnrepresentableInputs",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.ApprovedFullH1KeyIsExactAndInvalidCoordinatesDoNotDefault",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_pilot_sizing_v1",
+          "labels": [
+            "analysis",
+            "pilot",
+            "python",
+            "synthetic"
+          ],
+          "timeout_seconds": 900.0
+        }
+      ]
+    },
+    {
+      "variant": "asan-ubsan-gcc",
+      "tests": [
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.SampleVarianceAndContinuousDrawsMatchIndependentOracle",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.PositiveFixtureMatchesExistingAcceptedTwoSidedMaxT",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.FullReplicateLimitMatchesIndependentVarianceAndICDF",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.OrderedSignPairOneSidedEqualsUnorderedTwoSided",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.ConstantNonzeroColumnsStayExactlyZeroAndConsumeEveryDraw",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.TinyNonconstantVarianceIsNotRoundedAwayByAnEpsilon",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.KernelDimensionBoundsAndOriginalDeadlineAreEnforced",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.AllRegisteredFamiliesMatchContrastsAndIndependentH3Differences",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.WithinBlockPermutationAndCommonOffsetsDoNotChangeFamilies",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.FamiliesRejectIncompleteDuplicateAndNonfiniteCells",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.RequiredCountIsFirstIntegerPassingOriginalForwardInequality",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.RequiredCountRejectsUndefinedNonpositiveAndUnrepresentableInputs",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_sizing.Stage18PilotSizing.ApprovedFullH1KeyIsExactAndInvalidCoordinatesDoNotDefault",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 180.0
+        },
+        {
+          "name": "analysis.stage18_pilot_sizing_v1",
+          "labels": [
+            "analysis",
+            "pilot",
+            "python",
+            "synthetic"
+          ],
+          "timeout_seconds": 900.0
+        }
+      ]
+    }
+  ]
+}

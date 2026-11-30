@@ -1,0 +1,1181 @@
+{
+  "$id": "urn:cpu-prefetch:stage18:pilot-sizing-input:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "analysis_deadline_monotonic_ns": {
+      "maximum": 18446744073709551615,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "approved_method_contract_sha256": {
+      "const": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6"
+    },
+    "approved_selector_sha256": {
+      "const": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd"
+    },
+    "blocks": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "const": "S18-D402-PILOT-001"
+            },
+            "p999_ticks": {
+              "items": {
+                "anyOf": [
+                  {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 180,
+              "minItems": 180,
+              "type": "array"
+            }
+          },
+          "required": [
+            "block_id",
+            "p999_ticks"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "const": "S18-D402-PILOT-002"
+            },
+            "p999_ticks": {
+              "items": {
+                "anyOf": [
+                  {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 180,
+              "minItems": 180,
+              "type": "array"
+            }
+          },
+          "required": [
+            "block_id",
+            "p999_ticks"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "const": "S18-D402-PILOT-003"
+            },
+            "p999_ticks": {
+              "items": {
+                "anyOf": [
+                  {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 180,
+              "minItems": 180,
+              "type": "array"
+            }
+          },
+          "required": [
+            "block_id",
+            "p999_ticks"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "const": "S18-D402-PILOT-004"
+            },
+            "p999_ticks": {
+              "items": {
+                "anyOf": [
+                  {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 180,
+              "minItems": 180,
+              "type": "array"
+            }
+          },
+          "required": [
+            "block_id",
+            "p999_ticks"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "const": "S18-D402-PILOT-005"
+            },
+            "p999_ticks": {
+              "items": {
+                "anyOf": [
+                  {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 180,
+              "minItems": 180,
+              "type": "array"
+            }
+          },
+          "required": [
+            "block_id",
+            "p999_ticks"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "const": "S18-D402-PILOT-006"
+            },
+            "p999_ticks": {
+              "items": {
+                "anyOf": [
+                  {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 180,
+              "minItems": 180,
+              "type": "array"
+            }
+          },
+          "required": [
+            "block_id",
+            "p999_ticks"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "const": "S18-D402-PILOT-007"
+            },
+            "p999_ticks": {
+              "items": {
+                "anyOf": [
+                  {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 180,
+              "minItems": 180,
+              "type": "array"
+            }
+          },
+          "required": [
+            "block_id",
+            "p999_ticks"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "const": "S18-D402-PILOT-008"
+            },
+            "p999_ticks": {
+              "items": {
+                "anyOf": [
+                  {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 180,
+              "minItems": 180,
+              "type": "array"
+            }
+          },
+          "required": [
+            "block_id",
+            "p999_ticks"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "bootstrap_profile": {
+      "const": "COMPLETE-BLOCK-PHILOX4X32-10-MAXT-ICDF95-v1"
+    },
+    "bootstrap_replicates": {
+      "const": 20000
+    },
+    "candidate_report_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "cell_order": {
+      "const": "PACKAGE_STATE_PLACEMENT_WORKING_LOAD-v1"
+    },
+    "declaration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "keys": {
+      "items": false,
+      "maxItems": 36,
+      "minItems": 36,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H1"
+            },
+            "key_words_u32_le": {
+              "const": [
+                322335663,
+                1566612581
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "FULL"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H1"
+            },
+            "key_words_u32_le": {
+              "const": [
+                175765726,
+                1931084985
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-001"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H1"
+            },
+            "key_words_u32_le": {
+              "const": [
+                4056240262,
+                2016232074
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-002"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H1"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1226590483,
+                1391892046
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-003"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H1"
+            },
+            "key_words_u32_le": {
+              "const": [
+                229701629,
+                995117361
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-004"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H1"
+            },
+            "key_words_u32_le": {
+              "const": [
+                223297058,
+                3669798991
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-005"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H1"
+            },
+            "key_words_u32_le": {
+              "const": [
+                2605626000,
+                2181914315
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-006"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H1"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1248149577,
+                2052708205
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-007"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H1"
+            },
+            "key_words_u32_le": {
+              "const": [
+                3186116379,
+                1585662634
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-008"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H2"
+            },
+            "key_words_u32_le": {
+              "const": [
+                3457813346,
+                3120245567
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "FULL"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H2"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1933300291,
+                2586711799
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-001"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H2"
+            },
+            "key_words_u32_le": {
+              "const": [
+                2319526188,
+                2488317229
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-002"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H2"
+            },
+            "key_words_u32_le": {
+              "const": [
+                2345596856,
+                3508994969
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-003"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H2"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1667731671,
+                904099830
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-004"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H2"
+            },
+            "key_words_u32_le": {
+              "const": [
+                539341893,
+                666193995
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-005"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H2"
+            },
+            "key_words_u32_le": {
+              "const": [
+                4142940269,
+                361695981
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-006"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H2"
+            },
+            "key_words_u32_le": {
+              "const": [
+                2754076326,
+                2341218080
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-007"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H2"
+            },
+            "key_words_u32_le": {
+              "const": [
+                806517121,
+                3904227280
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-008"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_TRAIN"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1035448508,
+                4105474515
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "FULL"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_TRAIN"
+            },
+            "key_words_u32_le": {
+              "const": [
+                2126742064,
+                4224854495
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-001"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_TRAIN"
+            },
+            "key_words_u32_le": {
+              "const": [
+                4093651242,
+                2571421803
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-002"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_TRAIN"
+            },
+            "key_words_u32_le": {
+              "const": [
+                3081905995,
+                1878556198
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-003"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_TRAIN"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1617352908,
+                1177211800
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-004"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_TRAIN"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1357942852,
+                21984171
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-005"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_TRAIN"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1517748722,
+                3756245190
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-006"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_TRAIN"
+            },
+            "key_words_u32_le": {
+              "const": [
+                3669566978,
+                853912289
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-007"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_TRAIN"
+            },
+            "key_words_u32_le": {
+              "const": [
+                2931361048,
+                1292229369
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-008"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_VALIDATION"
+            },
+            "key_words_u32_le": {
+              "const": [
+                515288664,
+                63046798
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "FULL"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_VALIDATION"
+            },
+            "key_words_u32_le": {
+              "const": [
+                3099946611,
+                1078208812
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-001"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_VALIDATION"
+            },
+            "key_words_u32_le": {
+              "const": [
+                2427355391,
+                2256477407
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-002"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_VALIDATION"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1100190930,
+                1034337827
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-003"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_VALIDATION"
+            },
+            "key_words_u32_le": {
+              "const": [
+                4089599693,
+                533223322
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-004"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_VALIDATION"
+            },
+            "key_words_u32_le": {
+              "const": [
+                2810626546,
+                2521728683
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-005"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_VALIDATION"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1471415219,
+                3055092446
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-006"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_VALIDATION"
+            },
+            "key_words_u32_le": {
+              "const": [
+                1040376250,
+                1342801918
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-007"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "const": "H3_VALIDATION"
+            },
+            "key_words_u32_le": {
+              "const": [
+                2384008520,
+                3116656956
+              ],
+              "type": "array"
+            },
+            "subset": {
+              "const": "OMIT-S18-D402-PILOT-008"
+            }
+          },
+          "required": [
+            "family",
+            "subset",
+            "key_words_u32_le"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "numerical_report_bindings_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "rng_algorithm_version": {
+      "const": "PHILOX4X32-10-HMAC-SHA256-v1"
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-pilot-sizing-input/1"
+    }
+  },
+  "required": [
+    "schema_version",
+    "approved_selector_sha256",
+    "approved_method_contract_sha256",
+    "declaration_sha256",
+    "candidate_report_sha256",
+    "numerical_report_bindings_sha256",
+    "cell_order",
+    "bootstrap_profile",
+    "rng_algorithm_version",
+    "bootstrap_replicates",
+    "analysis_deadline_monotonic_ns",
+    "blocks",
+    "keys"
+  ],
+  "type": "object"
+}

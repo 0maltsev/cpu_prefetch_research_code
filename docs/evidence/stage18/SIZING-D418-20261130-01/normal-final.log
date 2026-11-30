@@ -1,0 +1,51 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 764: analysis.stage18_pilot_warmup_order_v1
+      Start 763: analysis.stage18_pilot_tail_v1
+ 1/19 Test #763: analysis.stage18_pilot_tail_v1 ................................................................................   Passed   46.43 sec
+      Start 761: analysis.stage18_pilot_input_v1
+ 2/19 Test #764: analysis.stage18_pilot_warmup_order_v1 ........................................................................   Passed   70.72 sec
+      Start 762: analysis.stage18_pilot_stability_v1
+ 3/19 Test #762: analysis.stage18_pilot_stability_v1 ...........................................................................   Passed    3.21 sec
+      Start 788: runner.s180_tail_numerics_v1
+ 4/19 Test #761: analysis.stage18_pilot_input_v1 ...............................................................................   Passed   27.93 sec
+      Start 228: analysis.stage18_sizing.Stage18PilotSizing.FullReplicateLimitMatchesIndependentVarianceAndICDF
+ 5/19 Test #228: analysis.stage18_sizing.Stage18PilotSizing.FullReplicateLimitMatchesIndependentVarianceAndICDF ................   Passed    0.11 sec
+      Start 234: analysis.stage18_sizing.Stage18PilotSizing.WithinBlockPermutationAndCommonOffsetsDoNotChangeFamilies
+ 6/19 Test #234: analysis.stage18_sizing.Stage18PilotSizing.WithinBlockPermutationAndCommonOffsetsDoNotChangeFamilies ..........   Passed    0.09 sec
+      Start 230: analysis.stage18_sizing.Stage18PilotSizing.ConstantNonzeroColumnsStayExactlyZeroAndConsumeEveryDraw
+ 7/19 Test #230: analysis.stage18_sizing.Stage18PilotSizing.ConstantNonzeroColumnsStayExactlyZeroAndConsumeEveryDraw ...........   Passed    0.06 sec
+      Start 233: analysis.stage18_sizing.Stage18PilotSizing.AllRegisteredFamiliesMatchContrastsAndIndependentH3Differences
+ 8/19 Test #233: analysis.stage18_sizing.Stage18PilotSizing.AllRegisteredFamiliesMatchContrastsAndIndependentH3Differences .....   Passed    0.06 sec
+      Start 232: analysis.stage18_sizing.Stage18PilotSizing.KernelDimensionBoundsAndOriginalDeadlineAreEnforced
+ 9/19 Test #232: analysis.stage18_sizing.Stage18PilotSizing.KernelDimensionBoundsAndOriginalDeadlineAreEnforced ................   Passed    0.01 sec
+      Start 226: analysis.stage18_sizing.Stage18PilotSizing.SampleVarianceAndContinuousDrawsMatchIndependentOracle
+10/19 Test #226: analysis.stage18_sizing.Stage18PilotSizing.SampleVarianceAndContinuousDrawsMatchIndependentOracle .............   Passed    0.01 sec
+      Start 235: analysis.stage18_sizing.Stage18PilotSizing.FamiliesRejectIncompleteDuplicateAndNonfiniteCells
+11/19 Test #235: analysis.stage18_sizing.Stage18PilotSizing.FamiliesRejectIncompleteDuplicateAndNonfiniteCells .................   Passed    0.01 sec
+      Start 229: analysis.stage18_sizing.Stage18PilotSizing.OrderedSignPairOneSidedEqualsUnorderedTwoSided
+12/19 Test #229: analysis.stage18_sizing.Stage18PilotSizing.OrderedSignPairOneSidedEqualsUnorderedTwoSided .....................   Passed    0.01 sec
+      Start 231: analysis.stage18_sizing.Stage18PilotSizing.TinyNonconstantVarianceIsNotRoundedAwayByAnEpsilon
+13/19 Test #231: analysis.stage18_sizing.Stage18PilotSizing.TinyNonconstantVarianceIsNotRoundedAwayByAnEpsilon .................   Passed    0.01 sec
+      Start 238: analysis.stage18_sizing.Stage18PilotSizing.ApprovedFullH1KeyIsExactAndInvalidCoordinatesDoNotDefault
+14/19 Test #238: analysis.stage18_sizing.Stage18PilotSizing.ApprovedFullH1KeyIsExactAndInvalidCoordinatesDoNotDefault ..........   Passed    0.01 sec
+      Start 227: analysis.stage18_sizing.Stage18PilotSizing.PositiveFixtureMatchesExistingAcceptedTwoSidedMaxT
+15/19 Test #227: analysis.stage18_sizing.Stage18PilotSizing.PositiveFixtureMatchesExistingAcceptedTwoSidedMaxT .................   Passed    0.01 sec
+      Start 236: analysis.stage18_sizing.Stage18PilotSizing.RequiredCountIsFirstIntegerPassingOriginalForwardInequality
+16/19 Test #236: analysis.stage18_sizing.Stage18PilotSizing.RequiredCountIsFirstIntegerPassingOriginalForwardInequality ........   Passed    0.00 sec
+      Start 237: analysis.stage18_sizing.Stage18PilotSizing.RequiredCountRejectsUndefinedNonpositiveAndUnrepresentableInputs
+17/19 Test #237: analysis.stage18_sizing.Stage18PilotSizing.RequiredCountRejectsUndefinedNonpositiveAndUnrepresentableInputs ...   Passed    0.00 sec
+      Start 765: analysis.stage18_pilot_sizing_v1
+18/19 Test #788: runner.s180_tail_numerics_v1 ..................................................................................   Passed    2.88 sec
+19/19 Test #765: analysis.stage18_pilot_sizing_v1 ..............................................................................   Passed  150.89 sec
+
+100% tests passed, 0 tests failed out of 19
+
+Label Time Summary:
+analysis     = 299.56 sec*proc (18 tests)
+pilot        = 302.44 sec*proc (19 tests)
+planning     =  27.93 sec*proc (1 test)
+python       = 302.06 sec*proc (6 tests)
+runner       =   2.88 sec*proc (1 test)
+synthetic    = 302.44 sec*proc (19 tests)
+
+Total Test time (real) = 225.68 sec

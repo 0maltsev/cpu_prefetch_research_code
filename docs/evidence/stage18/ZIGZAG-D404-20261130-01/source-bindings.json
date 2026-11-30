@@ -1,0 +1,34 @@
+{
+  "baseline_comparison_sha256": "ab4fa045f1e18c10c2f7beaf7b8fdbc024e9088f5e908a75449d31ea7207315b",
+  "byteplane_cpp_sha256": "e18e1b7f89e2c80671324b454c6f1d754b26407640b0b93c88ca414f23736c6f",
+  "byteplane_image_sha256": "a42a56b359890a1a2ec0fd81236278dbb59af5ee4f6b8a3816ddd115deee8e2a",
+  "byteplane_image_size_bytes": 35704,
+  "byteplane_implementation_sha256": "4460221c5ec2cec15cc7eb2f082ca1177d3f5ab32b012da1d8e41fa220f308d3",
+  "byteplane_python_sha256": "03cd0c0e766609433494b665a6596fdc339e03b67589cae3d00b2b2bf330f535",
+  "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+  "input_bindings": {
+    "docs/evidence/stage18/CONTROL-D397-20261130-01/source-selection.json": "0fc87fee3a712e29b2c3e8731a2f633dd1ee9526cb4b977092704b82b03478fc",
+    "docs/evidence/stage18/MEMORY-D399-20261130-01/stand-inputs.json": "d0b4b0be59ed75f85e3032f099c71772614d1888663245fcc86286abf2b02f1f"
+  },
+  "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+  "native_image_size_bytes": 43544,
+  "probe_body_sha256": "dd688d1281a63c730686f63d99ea19af2ad8c9c886ebdb8908ee10680876d664",
+  "probe_launcher_sha256": "3a68bbbe5a99e3fd62d396dbd49d5d862a9e9b962d6be18cf9f64b614e66f02a",
+  "sample_comparison_sha256": "d61677e62c737374492ae885b2822c2f736d6411cdcf877f56e2f79d88624446",
+  "sample_launcher_sha256": "41edaf9d22d7a782c5624b8378d28cc2cd13824a45a1fdb47fdef064c7e49f58",
+  "sample_zigzag_python_sha256": "2b3dd11db4ef485e1389ef5d4adac567933f03f24a5717a6e8729074001c6110",
+  "sources": {
+    "check_canonical": "68a914c321d6a5f03e5e1aca687eb9bf09c4245dc074adb5fe116341b0b8b044",
+    "stage17_archive_inverse_native_v1": "5a5e42072355d3db5261258a27e4c654b50bc4497b89ca5652b2aecc6a7b49e0",
+    "stage17_formal_archive_v1": "31cd041dba72d185e63d73fa6b28af0816d944328745e57217f4e14d5568457a",
+    "stage17_raw_stream_decoder_v1": "6a393bbd7c6721f715cd7b23c5a5c59368365ad3e77d950f2337d52089bfcab3",
+    "stage18_archive_predictor_native_v1": "80fb7a1294a422a6fb6d89776e20246ae1b59779f256eb7c74902adeb2b96522",
+    "stage18_archive_predictor_v1": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+    "stage18_cold_archive_v1": "9d9ea8fac850a9319a6dfd8b361f556f8ed6fe4f96765c834bf1b70d1f9700f5"
+  },
+  "zigzag_cpp_sha256": "06017a8061c628691adacb6f6d0314d4cd3115ae425a19b970dddfe7e62ff5b5",
+  "zigzag_image_sha256": "317390e9a5b7398a76c8e8239f1fefb9218dd4c7fef9cc060b8974197c248f37",
+  "zigzag_image_size_bytes": 43448,
+  "zigzag_implementation_sha256": "c272df4b4c2b6ed02bed046c90205d724cf833cd6db676e9bfd3cb83c9a6c37e",
+  "zigzag_python_sha256": "a57acb20ceb481197e97d9ff02a65aecd51777e108a6ef0b2546c7e38911598f"
+}

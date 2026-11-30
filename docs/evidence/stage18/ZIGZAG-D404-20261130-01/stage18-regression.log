@@ -1,0 +1,42 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 589: analysis.stage18_predictor_native
+ 1/14 Test #589: analysis.stage18_predictor_native ............   Passed    0.18 sec
+      Start 590: analysis.stage18_byteplanes_native
+ 2/14 Test #590: analysis.stage18_byteplanes_native ...........   Passed    0.13 sec
+      Start 591: analysis.stage18_zigzag_native
+ 3/14 Test #591: analysis.stage18_zigzag_native ...............   Passed    0.13 sec
+      Start 592: analysis.stage18_zigzag_python
+ 4/14 Test #592: analysis.stage18_zigzag_python ...............   Passed    9.05 sec
+      Start 593: analysis.stage18_byteplanes_python
+ 5/14 Test #593: analysis.stage18_byteplanes_python ...........   Passed    6.19 sec
+      Start 594: analysis.stage18_predictor_native_python
+ 6/14 Test #594: analysis.stage18_predictor_native_python .....   Passed    0.30 sec
+      Start 595: analysis.stage18_cold_store_v1
+ 7/14 Test #595: analysis.stage18_cold_store_v1 ...............   Passed    1.25 sec
+      Start 721: analysis.stage18_pilot_metadata_audit_v1
+ 8/14 Test #721: analysis.stage18_pilot_metadata_audit_v1 .....   Passed    0.65 sec
+      Start 722: analysis.stage18_archive_predictor_v1
+ 9/14 Test #722: analysis.stage18_archive_predictor_v1 ........   Passed    0.10 sec
+      Start 723: analysis.stage18_join_reconstruction_v1
+10/14 Test #723: analysis.stage18_join_reconstruction_v1 ......   Passed    0.09 sec
+      Start 724: analysis.stage18_control_budget_v1
+11/14 Test #724: analysis.stage18_control_budget_v1 ...........   Passed    0.08 sec
+      Start 725: analysis.stage18_control_reader_v1
+12/14 Test #725: analysis.stage18_control_reader_v1 ...........   Passed    0.30 sec
+      Start 726: analysis.stage18_native_memory_v1
+13/14 Test #726: analysis.stage18_native_memory_v1 ............   Passed    0.08 sec
+      Start 727: analysis.stage18_retained_layout_replay_v1
+14/14 Test #727: analysis.stage18_retained_layout_replay_v1 ...   Passed   40.92 sec
+
+100% tests passed, 0 tests failed out of 14
+
+Label Time Summary:
+analysis     =  59.45 sec*proc (14 tests)
+archive      =  17.42 sec*proc (9 tests)
+control      =   0.30 sec*proc (1 test)
+pilot        =   0.65 sec*proc (1 test)
+planning     =  41.08 sec*proc (3 tests)
+python       =  59.01 sec*proc (11 tests)
+synthetic    =  59.45 sec*proc (14 tests)
+
+Total Test time (real) =  59.47 sec

@@ -1,0 +1,2821 @@
+{
+  "complete_canonical_archives_qualified": false,
+  "elapsed_ns": 25157514662,
+  "execution_authority": false,
+  "new_data_files_written": 0,
+  "new_research_measurements": 0,
+  "raw_payload_transferred_to_pc": false,
+  "schema_version": "cpu-prefetch-stage18-zigzag-sample/1",
+  "sources": [
+    {
+      "archive_name": "54ec23facdbe8561905c88edfbd694d70f9782b6e081be7846bed3fd56f06baa.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 37721,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "f3735968a722f4a6cc96d36ecdedfc6cccd8c9a1bde50426c3f0a0f58e87121a",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 30670
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 38134,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "51fa23773f7ca2df4f006392af252aceb0fa8915a302749bcbbbae45bc7d4147",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 30402
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 2868,
+          "canonical_bytes": 52736,
+          "canonical_sha256": "f42956f59ad6ef287087a1b37570ddc977938f3d1c30faf215cee2bd36b81011",
+          "index": 102,
+          "zigzag_level3_payload_bytes": 2457
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "9901d10be0b8e4ad56210d7d3e780d8fb60bca834eb7bebad6d5e6634863c084.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60362,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "c823063100e5616397debbdddeb5c617134689a781220afeae07b12ea52dc352",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 53042
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60930,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "36815657a2c1c1f248191e486218ad98d4298efe66e5c1e12528ff55ad7fca17",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 52047
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 4431,
+          "canonical_bytes": 69216,
+          "canonical_sha256": "de1bb2a7967054da003f796df9f08630f931b42e9761fafc1aa271e01ae767dd",
+          "index": 102,
+          "zigzag_level3_payload_bytes": 3886
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "8202183df24cd19283c6e816ede0ecb7038f885cb5e5e69e52e50d1b24181987.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 38708,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "eda1f1a35cd7e571501d03518be6260136f7352853be569d5709f77cc92056b3",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 31036
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 37061,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "ed2a343e23cd3dbb91c461c12255b1e78339bdd14be5609e68643dcd4c79b4db",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 30640
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 18530,
+          "canonical_bytes": 514688,
+          "canonical_sha256": "6a3f669006daa18c80266697871801b3cb3cc2a2871ffdf5c60dff85342a07a2",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 16174
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "ffc48d547a895409f841146702edaa066b7b8236d026cd005d0ecf35fa8a9c40.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60965,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "90e1ff9788e2858a4a4d1cdc7de980311a59e490ddb1a6163d31b19407dae9d0",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 52637
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60745,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "a56c50cc3991e14d7ccca6177c65a1eec112c025f605389e2e080003531206ab",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 52285
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 14682,
+          "canonical_bytes": 290808,
+          "canonical_sha256": "2ef0024a3c60c510ac52097eedf5798b09ac660980fee384b6ab930672a434f7",
+          "index": 510,
+          "zigzag_level3_payload_bytes": 12877
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "277308ae6eee0b527c7e59ee128841ad9f24f865aaf07477c3bbdfbd96b76922.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 54332,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "48a7620ba26620065d0ed94abbce73d67235f849ef326e5ef3483bbf4f7b1b7c",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 46458
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 52477,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "190fde91f67aadee7c3fa61cb736fcaa432e6e562c36f6c67a89f9343d4a2ece",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 47190
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 44655,
+          "canonical_bytes": 844160,
+          "canonical_sha256": "1656d43220bd91cede8aa986ef7193f67c4f956be34069432fd9bc69c6462154",
+          "index": 101,
+          "zigzag_level3_payload_bytes": 39378
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "002476f69471f5281ee5b801c677f20ae24871109724f065f6679ac85ee76852.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 84390,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "25fb5d6eed604f798db875c16ce0971f01fe0db6f126b0bfd3c3e3c065a2e54e",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 74234
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 84217,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "4d1665700d2833ccb9e6cb29ebca4db2990bc56aaf2610739d77b9eb9239bff9",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 74412
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 70090,
+          "canonical_bytes": 1107960,
+          "canonical_sha256": "9281a22a60c534207bc9be8a89da2170f1784fdbc62fe1395694858568a181c7",
+          "index": 101,
+          "zigzag_level3_payload_bytes": 61836
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "4cc249a37cdc81db58d6081349b0ef9efa6c6886677896f84f15a6b14cfca998.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 55080,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "519adc991cc0ac7cf3366bbf9666da50c8cda67ecdf3c1931d2bd57b7c11aeb4",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 46714
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 56871,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "378caa74f789721e086142552079dd3fae2c75bf983c5580d78b394c8172a2d4",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 46889
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 49479,
+          "canonical_bytes": 881408,
+          "canonical_sha256": "ad156ecd85d7f790e64aaf8ef00f4548cce59721ceebcae462f06cdf5d8c6e73",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 41111
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "7a1d64e35c60a5345bbff49dcbaceac2087090929ed8ef69e6fca911895ab751.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 82213,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "8d3346923d207b8a73113d66060911317fd67067b57507d00f815e78604ec527",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 74334
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 86596,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "c81093f35a45718b809fc9c39916698cbe7d2de314229e868c3240c58ff2fb65",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 75008
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 73388,
+          "canonical_bytes": 1156848,
+          "canonical_sha256": "c96200bc4256e2e92d393c89cd2f7f2a363081dba272ff4708f4ce447e03cfd3",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 65437
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "52ec79e99cdd632d1881e01250f1ff19386a5695811b472e80522e7be203161f.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 53950,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "a87f320ad634c973d40351152c5ddb523aaa517e0bb9fc085cc55f86a1ec136f",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 47509
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 57008,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "ed5f73b721069fbb0403292ccf5813d8b16feb8386f79d2409ee71a67a2757ff",
+          "index": 25,
+          "zigzag_level3_payload_bytes": 47851
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 52820,
+          "canonical_bytes": 1032192,
+          "canonical_sha256": "1430fe14189e07a03ff94029090687795b49bb4c9c3af0f3afc6fdeff9b4e281",
+          "index": 50,
+          "zigzag_level3_payload_bytes": 47564
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "56754569f572a89e1c1598d8c5d0d6457abd3d029d45a129f5fa264687158412.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 85531,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "3bd705aaf1eea49fa0f2616590365f4e6282d35ef1d32f525d9aaf9b7342dc58",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 76660
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 88602,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "d4ed17212ab272b866f46361bc5b29d2a397f031c102d769c606f64d611867f4",
+          "index": 25,
+          "zigzag_level3_payload_bytes": 76833
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 86586,
+          "canonical_bytes": 1354752,
+          "canonical_sha256": "23ffe3a7c1ba49a25eba29000c2cde7f5bb2448af9dbc3702a3f7d0eed47d4f7",
+          "index": 50,
+          "zigzag_level3_payload_bytes": 76592
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "8f458a32e592962d72a523622b337af1aa0250d0b1a96914811563010b5f2047.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 53647,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "62b3f4b7264bedf289c11ca9b2631e482cba83c93f3cc137b357ace9a7abbb47",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 47485
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 58056,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "320d8b81e02030ce8d3ab4a01119ac82ced8d601e56ae32e805966c529eb6ada",
+          "index": 127,
+          "zigzag_level3_payload_bytes": 48231
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 45825,
+          "canonical_bytes": 813440,
+          "canonical_sha256": "47e24052ee454cf0263cf1d15d0f13eed97d5c4a11874c4b525b89e8a3e7cdba",
+          "index": 254,
+          "zigzag_level3_payload_bytes": 38538
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "192b68db9d6eed48c63260274683ab1391561a4052fd7d2cc8170b847e3ef175.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 84492,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "c6a3ffb9fd1c418d4e9341c24d7b2871632a69a34197ede9900f4f3fe7b8685d",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 76511
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 88728,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "4d88f20d48a6f03e40abf69c2f899048b4a8db625475297415ea1ba1439bdf78",
+          "index": 127,
+          "zigzag_level3_payload_bytes": 76927
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 67430,
+          "canonical_bytes": 1067640,
+          "canonical_sha256": "eba0537884024fdd1e4f6120ed3815061f97a535cf9d396fa4f972a4ba2f8021",
+          "index": 254,
+          "zigzag_level3_payload_bytes": 61441
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "e08ba31e57a328c36b8e5756fa8b18c8d77fa4613fbb12d8dce1e6a92090d417.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 58919,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "d9c23a150997b23c30d0933e30dd91e7896fd54c5565486cfee7871d81b6cf96",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 51757
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60406,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "8a675e808a598b4b78f110896dccff74f4423c73d52d04754b37a8e43c4c76dd",
+          "index": 25,
+          "zigzag_level3_payload_bytes": 51408
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 58622,
+          "canonical_bytes": 992128,
+          "canonical_sha256": "6fac4060508d564d5b7698e6e31daf3c50c7148454c0cd641058ba7830b9e944",
+          "index": 50,
+          "zigzag_level3_payload_bytes": 50207
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "f6dd3a919ae294e7db8e39ecef179ca68c64c31a09e93bfd9dfef7660059c1c8.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 91541,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "c27d749390dc31d97c19dae587882451c5f56df2a1db3054dd39c31e559badb5",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 82302
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 95234,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "df00f2d39173885ef2d4c45d0aa3119e30f3385a7e4505736de0937b65d98dae",
+          "index": 25,
+          "zigzag_level3_payload_bytes": 80941
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 87359,
+          "canonical_bytes": 1302168,
+          "canonical_sha256": "561775d3531fc36843c78ca66b8dde4df9ce4a3c8956968a3d16aa93e6428cd8",
+          "index": 50,
+          "zigzag_level3_payload_bytes": 78554
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "257b12ff084a2a3e6b1a4b97bfe930deb52ef326d1d8a70a1594de3609d796e9.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 61419,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "66fb5970f2e2193dc5525524efadba1ae2d36e3e4a454a9711318155a2d8d8c2",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 51681
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59850,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "5cb8966f11e5c61d74f00da241086a5d2e215c697dc7ec66ade5cbd87f6cf6b2",
+          "index": 128,
+          "zigzag_level3_payload_bytes": 53112
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 8147,
+          "canonical_bytes": 126080,
+          "canonical_sha256": "d64cd82e631b26511842933a1d58bfe6b4f5cce2e30967ae1da8ef81027d3fff",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 7147
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "ea95f7d85b407a6c5674a7d9a8f73bd6d657ed92373d89744b1742d915bb9a08.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 91571,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "f9cf42031b72ecbdff63e58fbe68f1f8dc27c96aa88bcb040b13e510c5005161",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 82058
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 94113,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "82dcfd090d4a121a13bf9efca299d6935d66416386d62d7b26d51f65a8221c7b",
+          "index": 128,
+          "zigzag_level3_payload_bytes": 82848
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 12350,
+          "canonical_bytes": 165480,
+          "canonical_sha256": "9931e9250362086c37027f923c11a707e86ad0e1917b1587af0038caf4ec6df8",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 11242
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "1fa445e180ca6b9a0ed5225676ed19c857e79056902647a1127fb6d43d4a42f7.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 37104,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "50547d70874ea138d304120efd3fd8ca058a41dd9a6254fb791fefd87542eb5d",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 27695
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 35714,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "4ac1183c6d447f727eeccba61931297a0f4fc69c6401a0fca08702d4d2c4c83e",
+          "index": 77,
+          "zigzag_level3_payload_bytes": 27571
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 3074,
+          "canonical_bytes": 56832,
+          "canonical_sha256": "bd0abe8fdf2938ef977cab718fa4d63aff159189bd196c8c5e215fce350c6f12",
+          "index": 153,
+          "zigzag_level3_payload_bytes": 2606
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "fd1c90c82736d21c4717ee83fd3ea21210da3e385d336dcd5d235fa0edd52c79.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 62592,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "f7c712e7be520bebfbfc76fcb3663374892955f167978dc73c7b96b739350df7",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 51195
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59173,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "d9d624da8c3abb594594acd57262c683699354ed04b189a3bc5982848252c314",
+          "index": 77,
+          "zigzag_level3_payload_bytes": 50401
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 4677,
+          "canonical_bytes": 74592,
+          "canonical_sha256": "67873a60268a3f1fa4925157390dcdf52d6008f93cd841fb26ea8355f5b3a1e0",
+          "index": 153,
+          "zigzag_level3_payload_bytes": 4096
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "f07186ae10819a663b457effe1e28d15bebc08ebc949bc240e0aacb6614dfbb3.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 35622,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "fa9ab46d9d533249fb72a3d89d80848c6a05b6734e64f5de5d26417b28bf789a",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 27752
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 34698,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "8a42675b4ca060fcfa0c993101def33a35db4a985109a0368813da0dc4821e7e",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 28030
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 14117,
+          "canonical_bytes": 409984,
+          "canonical_sha256": "61df42703bf15f33cf2e4411f021cbfa39e9372e4954650e77e469f4554b8cef",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 12134
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "a5ec355a373ffa33c0901208b8ea1fc048889570f433760ee080f6df8468695b.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59447,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "3ec6a4570f532e40ed3092565cb0f3a1adf0f20c42a3df7214eff3901d1ebd0d",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 51457
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59383,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "39b182f5aeb3a0d6bf6b9ace5ac3604c6a41314eaa333d6d699b9052f988bc93",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 51399
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 25347,
+          "canonical_bytes": 546000,
+          "canonical_sha256": "95b40e242413a4c45ba0211d628b45352e7b24a1323dace871bde337707c01ff",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 22642
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "31b3f89c2c1427c6ecdaabbd54b399ff6259c4c7ef57753158324c7b9b61be23.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60906,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "4bf37c36ea9ad4b6633868a0574074936a69c8ad86e4688012cf6f0c0beba41e",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 50944
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 58466,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "2839d9c6e1be54348610ad80c88a0f0eaa508988841ccb6e81b0971ec4c164a0",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 50518
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 1784,
+          "canonical_bytes": 24320,
+          "canonical_sha256": "10684e9d56b8fea9790433a6b774f3f97006b59196ce92f744c485e094e693a3",
+          "index": 102,
+          "zigzag_level3_payload_bytes": 1584
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "93a6ddeee8b804d69c8b0c8ea0eef3cbccbc6cd25f675e3ef36bf09f00352199.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 89455,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "edebbb96f7f830a06fb60eb8b007d18f3d64b0c59773fc669debb9ba2a5f6948",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 79519
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 90139,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "ce1d9bf65cd107977e2c8b2c948e2bb49947b2142197c491a4ab4d31f1f869b8",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 78449
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 2623,
+          "canonical_bytes": 31920,
+          "canonical_sha256": "496613e5b44bf4c5c520568ec4f75559292a108f57da6ea4908ad41ee4836250",
+          "index": 102,
+          "zigzag_level3_payload_bytes": 2334
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "c880d40fa14ce90ab50c79c298a0526ba27e05fa094a7c3fb8fc11b6bc2497ce.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59014,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "b15015e7cb761d0f3394c3b20719d2d72bbb1a7fa74feafe6078b39adcbb490e",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 50736
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 61052,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "43fa45641f736610fe0da7fd567339955e3252a52e7c639990c114cdffe0ba51",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 50718
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 36240,
+          "canonical_bytes": 612224,
+          "canonical_sha256": "9ec9ba37bd0e70699d61dd00eddcb116ec5b4cac7d21e9569ffa68b8b864517f",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 30447
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "ec851c7df5191c14d266dccca3f3cbed62891a9dd9a38f3e16992e56e0a3f3b7.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 89965,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "8fda79983d8491f27909cc9c492cf60790ee5d821779ca4617107d33851d8cd0",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 79587
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 89817,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "474017030ff2894bc615c2a4029bf1c1e6c0b0be5725957cf517b6e3fc3ffece",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 79244
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 54785,
+          "canonical_bytes": 803544,
+          "canonical_sha256": "fb944adaed3387a7dda59d43a63cad4a189de51c8f6c9e5fb999fa616a87e523",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 47787
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "0ffa70ec3e5f4477ab7eebbb416cac11da443d6dda3d4f9f2150e27dc61b82d1.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60127,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "a5a813c3397111451e6c87789e89dd5dc1de6cbf60a912a0bd451c44cfa29692",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 50175
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 61998,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "17f470b8ea45358cf5b353b3f941465133d699c1d3357c13648c65b2622f56cc",
+          "index": 26,
+          "zigzag_level3_payload_bytes": 50324
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 5588,
+          "canonical_bytes": 87168,
+          "canonical_sha256": "fbd88706f2e41b730b925f35a035311709d11086b74cacf8158b7ea4d7526545",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 5042
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "fc3309cba9b4628c0cd6f944b21993c1fd0781937942b63888426fbe0c1eab35.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 86592,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "fe2673ab0cc2e72ac3eb741caf96ecfa119702bf3be6ef008fa4e4c3bc935d57",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 77877
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 87443,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "672ea336f5ae41c6fb6d46f11dd4c0372d94616601f7e35706cd7b211d25f942",
+          "index": 26,
+          "zigzag_level3_payload_bytes": 77836
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 8425,
+          "canonical_bytes": 114408,
+          "canonical_sha256": "5f12a574c7bc21ed4b59cb8146686feb77d69c31a9a099b7f3c43500ee3ee686",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 7593
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "56e1947f5d5f76440101a19ce4fab53c20ba1a31537d9a621666def215b6c8cd.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59108,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "2b2ea1c710922f187a19bebc90ccce5095f42c7a2075cd064eb27c1cc0f3d425",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 51045
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59350,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "6b31dfed0f611ba799da6fc2c40c6ef6eabf4f350d1bfa2172b727bfe440c952",
+          "index": 127,
+          "zigzag_level3_payload_bytes": 50319
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 53144,
+          "canonical_bytes": 916480,
+          "canonical_sha256": "c75cdcb398e30a7c9a788a54e981397ffe1719801084e1042c2d21310e0975e4",
+          "index": 254,
+          "zigzag_level3_payload_bytes": 45462
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "65f77d97ef816e5cdb87b214f2fb5a60c963a4eac5d6080f71b291f797c7cbfa.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 89346,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "d21e946cdbe107de3a59fbf767f0be5f8f049839e54bed87f05a824059765e54",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 78260
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 87122,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "11e83193687a4e887512815348b4ea2c106436f2bf3aec49fbf067e9f866bb52",
+          "index": 127,
+          "zigzag_level3_payload_bytes": 78287
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 82063,
+          "canonical_bytes": 1202880,
+          "canonical_sha256": "e807086be40c38421fffe9440b70d443bef38bd00e6d48d08cb7fb8e44f7a59b",
+          "index": 254,
+          "zigzag_level3_payload_bytes": 70369
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "f4858550eff04890918d912c264f047afa919d315d9441913034365af883848e.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 39172,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "9c9a2bbf0d18025b67282d10b9038a32e91417c6ccc923b229808b248dce8cd6",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 29028
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 35125,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "43c12809af6ac33cbc0f34098dcf7b6f7b3ae53043aa02f5097496c08c639c05",
+          "index": 25,
+          "zigzag_level3_payload_bytes": 28859
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 31926,
+          "canonical_bytes": 913024,
+          "canonical_sha256": "8252ec7ce81da070b9f090daffa9a04bccb23fe719080ab34249f79a228d05b4",
+          "index": 50,
+          "zigzag_level3_payload_bytes": 26138
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "f84dfdeccdefcad7ab540835863b7de6e52f5a8ba733953d172792f546e74807.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 63614,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "5cb0a1637687c814ff49cb02136ba9d68613b0d7a7ff202b743973def526419d",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 55363
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 63699,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "61fa7cb786ff21e6387318a84a001c15b04ce1294c119e0ff72c0ec81b959dec",
+          "index": 25,
+          "zigzag_level3_payload_bytes": 54557
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 58360,
+          "canonical_bytes": 1198344,
+          "canonical_sha256": "bc4c10a1d26484f3325f46f7143420fdd441fc942c5ced4c8b803fc7f61fe9dd",
+          "index": 50,
+          "zigzag_level3_payload_bytes": 49934
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "ebb5408899d1e3a72431d47b6e7592e9c09e6e8ffd89d72d282796a820eeb726.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 37008,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "95f74135594c54f1d7ed582c1d3f302fbbeabec5e06e4e4ff8200337a6fb291c",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 29080
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 34643,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "33cca897f95b3945b75f9fac6e7ab4983ee046445d237e1eb09d9574d89830b3",
+          "index": 127,
+          "zigzag_level3_payload_bytes": 29099
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 30174,
+          "canonical_bytes": 824064,
+          "canonical_sha256": "406d6cc8a4deec939eda4d8de5c5be6962e667b07ad324ff7f71e191168305eb",
+          "index": 254,
+          "zigzag_level3_payload_bytes": 23450
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "cf7a265d1cfbe86c0c2fcdccf9bc91b1a720e65e5f041095f4cf4175d3e6c40b.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L025",
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 64811,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "b30632a27943fb0687d3b5e7b7f125e40a32cecf3aeb91ad273d29eaa6496a2a",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 55365
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 64117,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "ce6b12ea95f9824edfd4b4aa6c721dbcd347776aa944c16be3b02080c844cb88",
+          "index": 128,
+          "zigzag_level3_payload_bytes": 55565
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 11167,
+          "canonical_bytes": 204456,
+          "canonical_sha256": "eb3bddfeb8c45d29df90bba14377144821b067c97cb7849cfb13ce08a48a287a",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 9958
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "099777162d68f0e76362fa0d82520e5315f2289d26d1bcfbcaaab97caa2313e0.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 56486,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "ee80456176b2cb08042b139fd8f4c33d44d2553c706a94d227823a4c30b9cc04",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 49057
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 58086,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "86a3693519dc2d4637bcdff5fa7584020d142842ee21c26e1da7f38ab081b674",
+          "index": 76,
+          "zigzag_level3_payload_bytes": 48887
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 49715,
+          "canonical_bytes": 874240,
+          "canonical_sha256": "130961f1a02fbcf81860a08e34a1997671d236178cb21977e6cd413a0d71acfc",
+          "index": 152,
+          "zigzag_level3_payload_bytes": 43189
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "6dc2cc04d5292cdd1eb663951842d0ff49dd14fa5d34afd566353dba0c9652bd.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 86297,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "9b661ebff3c237c2d458f9edd4f6cb83545e2ef006c013ed99a09d3a98662a79",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 74964
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 86385,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "bce9f328792eb46a6093a593222039dacf25114735bb46ed171cabce58591063",
+          "index": 76,
+          "zigzag_level3_payload_bytes": 75485
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 73873,
+          "canonical_bytes": 1147440,
+          "canonical_sha256": "8ce3eb8395a498745c65790987c83407cd8034bde0396d7c7e857ebfb5ebebbd",
+          "index": 152,
+          "zigzag_level3_payload_bytes": 64719
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "4ac3e1fad6dddec4d7c02b5a77e0a73c45cbb33eec120183983ba0e8861fcfb3.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 56902,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "969df25bf3f60e214c472b80acd6ec2413f6552c7f7983dfdfe7e203c2c03e43",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 50280
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59534,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "646cac77fad534b5c1ae16ab5d686e8933a7cc4f0342a023084916ee9073e082",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 48999
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 42357,
+          "canonical_bytes": 718208,
+          "canonical_sha256": "1ed25029acf11eb12dbb14a750925b07ee1b396aac5c35d2fac0ead5314d7d21",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 35723
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "8b75ed204cb668df2a1985b7e2324b6b68db23d4bb48a6480bc56acedd2764bf.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 85263,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "9d796ee7e2104b4d28c22f31e94eb4941c2658dd36ec106245ec6644c291c36e",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 75516
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 86541,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "6b72d7c5708684d7e6d51ae31c0705081fad46fca83316fd75119460d2a3ef49",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 75656
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60361,
+          "canonical_bytes": 942648,
+          "canonical_sha256": "8166410f43ce858e3ec9103899b63c5cd9892f26cc2fc89c25fd716e75db721f",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 54084
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "3d532bac7993735c8ce52c65587d481d6443f1a976188cd18620f29067fa29dc.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 52841,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "dad1ccc97187bfbbec1df6d2d94ce5bd5eda0db8ae6481a7e18d0d85a07d192b",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 46531
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 54197,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "6bbf4843e572c99b0bbfde63a52bd95f3d7267d5a7b78798646f0fd88e7ef6fe",
+          "index": 76,
+          "zigzag_level3_payload_bytes": 46698
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 50850,
+          "canonical_bytes": 963840,
+          "canonical_sha256": "f63fb00359da2ad920475231165a522f2dd2d78f242dcbcb20385073f38e8a36",
+          "index": 152,
+          "zigzag_level3_payload_bytes": 43968
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "6a6e2200ffcb1da8a5097c1ede0865cc47f34e70a730b66ed4b843e3af91f794.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 80088,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "d78c1faf157d931fb72eff1f576eee2b19ca395973d37d9a4a7fe78f3aa3f104",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 70047
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 78031,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "7c68fd57db0c77f9fdfc8b84b4095c20185c46503d48b41f020052666aaea832",
+          "index": 76,
+          "zigzag_level3_payload_bytes": 70199
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 74857,
+          "canonical_bytes": 1265040,
+          "canonical_sha256": "b1d28eed3fb8697cecaee6d288a3fd852ba58cbd4febc3642bbe43621a013645",
+          "index": 152,
+          "zigzag_level3_payload_bytes": 66321
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "02006773f51ad6a0dfd0c26c6c96154910bd58a7ac09472c045863e6a95009f8.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 55742,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "1ec5c00681a41ef9d9391573177b471210ecb422bce20e618d7cad7b428b4364",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 47745
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 55831,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "ae6b9696e96815707216099a584e4281e335725c88ebc92f79cd3de7ab5d503a",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 47626
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 41157,
+          "canonical_bytes": 781568,
+          "canonical_sha256": "d417c3569baf6f5258503654797786ed92ceef2874ba0128169a5335f713caaf",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 36464
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "f16c57dc680ecaf0bcee0e88a254971440c24c4d1a36ff99f310cea82736418e.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 81338,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "5027f9b3bb4ead48b5e2df1cbd77522110ebd3f074d42bce5cbfdef6d8ad61c4",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 71819
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 78081,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "18e81659f297c91ec4f9e266e0e83a5153f05a7d06028c561bd1bd633323ac72",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 70644
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 61886,
+          "canonical_bytes": 1025808,
+          "canonical_sha256": "bbd7fb9274d752a1a49cfb85a5b511501ce5d355f05faa344534a23f2bb1f29e",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 54284
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "628532373b4fd061421354cad336ddf33366d7b343968d6bebaad8de32f8e37b.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60164,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "10821edc1ce9aca5dd2b25252db6ff1cb0f11182a973e119e880cd3d58f2f407",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 52218
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 61409,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "d351ebfbe68553d86ceba20d92778175f6d3b2f1968dbba83817786a23517b64",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 52808
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 55886,
+          "canonical_bytes": 940032,
+          "canonical_sha256": "7383693fe5a5b9ce9646ba06d52799578174329722df5c7138853f0813571281",
+          "index": 101,
+          "zigzag_level3_payload_bytes": 47986
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "ca90ba2a378fdcd98acf1dfecb14d177c1b423bf92962fe0689dc9c4a21d39e2.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 85797,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "04e6225fcda31018ea91c0be5de76d5313efa41ea5d4fb3ec0e16fac39a6340c",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 75185
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 85382,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "13d691e72bdce386206688bda951379f2177ff5a65ed21578525df81fb59a91e",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 75132
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 77151,
+          "canonical_bytes": 1233792,
+          "canonical_sha256": "19eec47f07ac2809aba8b58d8a3791ae9eaadd525cd9f9e7d25b6b1136c0cf99",
+          "index": 101,
+          "zigzag_level3_payload_bytes": 69318
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "9d618478f7ef2e2a44950f7116e17c7aac4d4d05eaaf5cea62509559a3386bc5.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60915,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "3b8e27c7c2a204a5cb60faeaf3fc8df8a97f04a32703e7c8091f7babec976380",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 54016
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 63309,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "d3a82a65ea0dc295259b74b4f3d1a86ec6ea119b06d63b50a5a7b47fd097f5b2",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 53002
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 52936,
+          "canonical_bytes": 889088,
+          "canonical_sha256": "5bc6000b0ab0167cbe802f78c0452b2026ca097b21e726fe0ef96ceed6222c4a",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 46153
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "3efbb796c8a6ad4905839c97926700cc35dbc97ade3f21194ea84adc74ca3f2c.cpfa",
+      "context": {
+        "context_id": "FAR_BEYOND_LLC_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 86469,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "8c80313eebcc86f7cbf0238bfc32f1fd06ec555f7f74eaffbe9ca4709935eb00",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 75715
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 87447,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "80153e18a9dd59e14e5483c1b9018ef60da894c95d0730ecec8542ffd4021194",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 76645
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 74578,
+          "canonical_bytes": 1166928,
+          "canonical_sha256": "d7e35a08d0cc77846905fa4ef7fcaf5c216b23bb253b1733160322a99e4bc221",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 66264
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "a4ba39b9b0c5b7ee5ff07635375b0b33d064b82397d6c9dae6b5f2e3911f8b88.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 55683,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "f22983e1a1487467e4785fe23cc511d5b36320f860afbebb2a6a18f367ae0a6e",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 47328
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 56972,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "e8d1fe2ba5b8b7ff43accb6982c1acef13adb5c6d0d747251387e2558f680aef",
+          "index": 76,
+          "zigzag_level3_payload_bytes": 48552
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 54874,
+          "canonical_bytes": 1032064,
+          "canonical_sha256": "8d2c602f13833fd09660e380cd79602db3f984fcf35797f76bd0ed0463850d7b",
+          "index": 152,
+          "zigzag_level3_payload_bytes": 48214
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "5ca3027437010afefa924cc0259232b905bc5e3b5774c12e287a36d00d46d2af.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 77702,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "7c60a01b1faec06b06ad85d21fbb1436caad1080216798e0caf73b2957e9c10e",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 69618
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 77821,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "d15d43c91745fa0eb1d5e8f634d9828d5798aa4bdc615f03ba823f4ff98e5e42",
+          "index": 76,
+          "zigzag_level3_payload_bytes": 69694
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 78112,
+          "canonical_bytes": 1354584,
+          "canonical_sha256": "44cecb555c42764c2619976d044f7f8fc8046c86cc77e00aa7abaec5f9e6986d",
+          "index": 152,
+          "zigzag_level3_payload_bytes": 70060
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "fc0fa2e806911755b0c56fbe01c104ee81d48a5b5fb3c5a811fcd74a5c805222.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 52590,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "6664c4d8fbb5e8a888e0045039271320278822c5420c7f1704c0900b24a6554a",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 47427
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 55832,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "631cfe3d226cad59b0cd0ecbec68f06527959fe886cbabdc35dcee603fef8196",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 48705
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 14856,
+          "canonical_bytes": 267776,
+          "canonical_sha256": "c62f1bb2687339b950be361c4923bc6a5b765b3ecf5bd0f00f417ae41d09a046",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 13677
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "6a292afd5ec60d314620e437d7dc998908ce662b07e961dd33fb474202345248.cpfa",
+      "context": {
+        "context_id": "NEAR_LLC_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 78156,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "c1498f8faf2dbc304fb8178b6c0df3f2c82a8a5aab6f1384bd8bd9b1a7de7ba0",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 69795
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 77699,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "bd8e78be22b707f49d0e1db9d82c9ee3e59647411d28d26cb7049aecadddbbe5",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 70024
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 21843,
+          "canonical_bytes": 351456,
+          "canonical_sha256": "81c6182cf6410178a0cd7937d2ea5c9c01e0ebd648fea19a168d0efe5b8e1f14",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 19552
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "4b022c5d6bfff01e00fddaaf6d26f1dcffba4ecd42bc7572324edbfd85febaad.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59476,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "9576543533c27305d9d97c2682fe9aaa23d02b59175fb825314af10a41d8f642",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 47259
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 55178,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "5b2bae2d797d24ee6800df1b69656fa13c80b0b06ab2d039867ebdb69fe07583",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 48152
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 9235,
+          "canonical_bytes": 158976,
+          "canonical_sha256": "a696324366af52707db658d1c3241f9832ba4a777c813a9427ac9fddc3ca4382",
+          "index": 102,
+          "zigzag_level3_payload_bytes": 8389
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "b3ac0d2f200f3b219849f0366eabbd598741dbc77de7b2a96baa5fba2af4e7aa.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 83251,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "8a0c29980d7fa9874be789f5214d0cad739024ade1e1af70f2f7ac026de07f90",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 75574
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 82670,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "6dfecfad0a3406284cc31f01562b3cb819c480b3900acfe428c11a41e0fe6efa",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 75541
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 13866,
+          "canonical_bytes": 208656,
+          "canonical_sha256": "2d289a1593b2392d37c36594976258868886a39dead86ad620090e2d17e7970f",
+          "index": 102,
+          "zigzag_level3_payload_bytes": 12770
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "9de470cad4818b0f9be546c84d241c6d34e014b038bc61f5ddbbd01ef1d622e2.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59095,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "35d1ccadc4e0aecbfccf994f36d5fc1353cb103b54122842480d0f8927a52635",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 49451
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 54033,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "95270c935e6bf3736962ef122bb9b0570814c719ed568b7848792952d99cc967",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 48818
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 33305,
+          "canonical_bytes": 610560,
+          "canonical_sha256": "36d07f9c774be7f74a1580fefce50cdcf623ee9ed5a1022f53106d5ad8db04b6",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 29276
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "b6e3f62c4bd9adce9523035b901006ac37ce4db52398bc0e1f6d67f848be3412.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L050",
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 84427,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "32b362ea6bcd2a658c396556b0aa2327f65f01c7959afcb58eced509b4abb771",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 76099
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 86240,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "e0114d754087b5da47ad3f48b86455a1748bc71f1f752741ca117ea448515b77",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 75545
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 50604,
+          "canonical_bytes": 801360,
+          "canonical_sha256": "6b3644830f1e133a674a7c2f43e957d15fb6d814972622f62ab649c8c70072c1",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 46114
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "ebe3e9ca38735f065a50d3f358dfedc2c843ca4213bda1ae76d22229c3609e4b.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 56026,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "922703d4ee49056ec2612fa0237e29e70cb242f9da3dd92a8d38a30ec0f78aad",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 48677
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 56000,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "e048bb6fc2ae9b2ce70e10b7aa6966b4387916b19f902de9cebeb394e34267a7",
+          "index": 26,
+          "zigzag_level3_payload_bytes": 49252
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 1896,
+          "canonical_bytes": 28032,
+          "canonical_sha256": "52dfc54298c90c70a8ecd8ced9c409a996c15fdf40acbb70cdd8e4f0d1678ffe",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 1674
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "1be94f75f1b2ef29836f04266229e72055b41a7643f7e85c21a76e5ea213fab0.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 85297,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "69af14da0d5b0d86555a5df355f5f7f10fe1082edef0b8a30f65c45aaa6afd21",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 75799
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 85994,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "33d6e9b8c57f0dc08fcd86e16d54a09ca3c1ff3e63b41efa2e37a594c57ac43e",
+          "index": 26,
+          "zigzag_level3_payload_bytes": 76221
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 2770,
+          "canonical_bytes": 36792,
+          "canonical_sha256": "7689a9fdf40250abf39b5e5e08a448026f202e8b237cf45285170c39873b8dfe",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 2580
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "c1bf942c398064f81e8be5cac024503667290a4c8d130674da085b7e86fb8137.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 55131,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "e9f2891c821d6847fd19dd36f81278e91951fadb0f2423ed3acd15f3ced590cb",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 49447
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60007,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "dfc616ba997536d31344df953552c6729e9d3c75e0d298a9285af317b9b3fb25",
+          "index": 128,
+          "zigzag_level3_payload_bytes": 49530
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 2561,
+          "canonical_bytes": 39040,
+          "canonical_sha256": "772a19b5c6272694441d0665cd4b68d3cc22c19123db8b383e99e7af28a09e3c",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 2329
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "3a74b1bcab52016597d1007d90788a7f159260d06a1acea167e695e9079789a2.cpfa",
+      "context": {
+        "context_id": "FAR_LLC_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 85176,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "ab8f8f38481f2146cc7d300512ccfca8be34a85fd4881159967c2338bd9d5d3d",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 77120
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 84583,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "61b93020a51df3a2ae4f693ba3faed77a2d19a99a31f556538e1e3ad2851616f",
+          "index": 128,
+          "zigzag_level3_payload_bytes": 77282
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 3796,
+          "canonical_bytes": 51240,
+          "canonical_sha256": "87a52f3ff80997e51738cb75edd7e58cb15a6d6d073d0892706875e5685574eb",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 3516
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "8967b382177eeb972a8d4dd00df6f0181e548d1ddea572419119fbfb00781c69.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 38979,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "fb3e97e030afb49b45a883f8b2df6c7710430aeb3a0f74d8a588765e6ee14469",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 31468
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 37046,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "466b87feb193fe62cd75534c8e8a44bcf841494808317107779cc4405a90c789",
+          "index": 76,
+          "zigzag_level3_payload_bytes": 31213
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 32382,
+          "canonical_bytes": 879488,
+          "canonical_sha256": "2f824bd27117b5ac0a7862330671edd990d552415d5e0e4bbfd10fb8eadc2140",
+          "index": 152,
+          "zigzag_level3_payload_bytes": 27263
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "b376d3116cb5c1bd7b60fe1b7ea0489ebcd94de570eb917fe97132531cfa93a6.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 64589,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "f0cdb0954ad4564b17f22f9f9cc809249d3335ec6ec2ec602838f966fd773d8b",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 56945
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 68449,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "4aaadebb4d6a96bf7f5593e273b91452f78f107d5e19405aa00466970b19eee7",
+          "index": 76,
+          "zigzag_level3_payload_bytes": 56825
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 55558,
+          "canonical_bytes": 1154328,
+          "canonical_sha256": "7cd273518ba6d3f30cf38acab429836feff79acb2afcea4cc4877829e1a42f6f",
+          "index": 152,
+          "zigzag_level3_payload_bytes": 49268
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "5f285d93c9fe5ed56fab5bd4dbf632f2b9d15671b4c446948ba158afe014123f.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 36326,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "43af331e055b07d103a1061e68c82c978ff6885d99f10024adfc2c05312a47a9",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 31000
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 36892,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "fc65d91fa991f06b3df1b0dd41eb550d748f1944fd4429216f7d5bf14a2a2fa5",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 31267
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 28987,
+          "canonical_bytes": 784768,
+          "canonical_sha256": "34b8dcf1cfa90100a066bca16a6ec96311ae41e0590f049763e5b9482c96e854",
+          "index": 763,
+          "zigzag_level3_payload_bytes": 23921
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "18f5a3ad40395f745c466b361d88afe0dca310dbafc5573709a22e1137700b38.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L075",
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 67389,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "5d4e3c585a27aad8f316141314d4f5511887a1846565605cd541e5c8d4e7e3a5",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 57078
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 66152,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "afd4bcaaf28f0875b864e64979887b99c1064f3bd711b96dc938af4ed09ee70f",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 57417
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 26416,
+          "canonical_bytes": 513744,
+          "canonical_sha256": "59dd37cc3b79e3cd740d79658bc068bd900dd0d8b98a6b27df7fbc61a0347720",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 23521
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "71f7dc2aaa4544198e755bcb4d63476829f78f64bfa6b96abafaf3f4b1e5b310.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 57435,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "f974aa8d1adf2913945068812ddd334c5550b062f062d209df4c26fc54976933",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 49922
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 56989,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "05feb3887c3dcbc0d08ab44789b0c401f68d033ef1d1041937a8db14244aa603",
+          "index": 76,
+          "zigzag_level3_payload_bytes": 49893
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 61897,
+          "canonical_bytes": 1022976,
+          "canonical_sha256": "988695c3ec4f79b7b365645c73a620e02a6160a7c86af6e4fd8407f41e43d1aa",
+          "index": 152,
+          "zigzag_level3_payload_bytes": 50116
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "1c725b9cf918106bc4044e9a7ccb894f6015fa61cb9477f5ec7284f5554e3671.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 81912,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "3a30f82006d7fbc8bb6472c450a0644181c72305b67d4a73379b17a428e396da",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 71271
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 82121,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "cfc567d8d481fdca4e15683f678c3df56133a109dab5392b694453634b74789e",
+          "index": 76,
+          "zigzag_level3_payload_bytes": 71584
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 83964,
+          "canonical_bytes": 1342656,
+          "canonical_sha256": "2056846a4724e73eb74e0d4d4f04811061d5f0a8d833f530fec64f89b2a43df5",
+          "index": 152,
+          "zigzag_level3_payload_bytes": 72204
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "76fe84d14157f35376bb669908281dcddfd17c129f2632d40de01198ec82831e.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 57442,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "59099268be8855d51b99b43f65b761c8789fb0ed818976a52ea14a0f294105ab",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 49851
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 57509,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "c7676b144f932e129f33ee55d3a0392a0ae30f7fa4dcb62c49e5ec4ebc17283e",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 49904
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 32633,
+          "canonical_bytes": 552576,
+          "canonical_sha256": "862627c60c097e5203735855b66a48a7e52d467c4a93566500e32a870bd75a58",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 27957
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "de62da67c4e4b862c631b1e79bcca77aa38a010bec0a0784f46a9b9695dc058c.cpfa",
+      "context": {
+        "context_id": "NEAR_BEYOND_LLC_L075",
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 79314,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "be3aa422284991a799cbdee2f261feb1fa76a8196f965808fe6251c0dbdf3a48",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 71133
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 80938,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "96158ee83e94ce3ec9ec7f952fd76f036536fee5be5ce24d9b8a3adb84b81d11",
+          "index": 382,
+          "zigzag_level3_payload_bytes": 71264
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 45762,
+          "canonical_bytes": 725256,
+          "canonical_sha256": "f3827f02dd3c33ee2e054e18ca14a2eb53a49225a782765b5eacfa2c73022cd4",
+          "index": 764,
+          "zigzag_level3_payload_bytes": 40379
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "799e2ddc1c266299802d2789b1c2185930eccc8d2f3900ce2d39f427ae63c21a.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 39443,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "dea2a02c6ec695ac0a7eee2997470357b0efb36bd79ebb8ea93ce569af552d3f",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 29752
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 36957,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "1cee881c33a0fedc1fb6fbde8418c163b9dcc3d5c45582e04a895f46fd5c5da0",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 29563
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 28167,
+          "canonical_bytes": 757248,
+          "canonical_sha256": "8d0c2f64191f6733af35348aa8e692eea142aeef21d13ecd90ae79de5249d744",
+          "index": 101,
+          "zigzag_level3_payload_bytes": 21993
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "1dee5f9c95c390e3c760d30ba9001fce532f14111fc622fa6ca56560285fa398.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 61446,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "eb2f95bd644a2212f1bbf6c6edfed93587e5112e799daad4d742a4137495177d",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 51909
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 61646,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "3c965062e091a686a85e06f79b87b17135742328a57fdcce33ea918233a8d7de",
+          "index": 51,
+          "zigzag_level3_payload_bytes": 51965
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 46580,
+          "canonical_bytes": 993888,
+          "canonical_sha256": "837af5aa3cd350453c8d61bb041b6e4915087b2174b1f4b991ed21806a82c492",
+          "index": 101,
+          "zigzag_level3_payload_bytes": 39415
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "4554aaf53efb2672c57c05b548f5e3a5c0b8a48ba54d3b103d33a277ea8caa78.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 36108,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "8209478d60bd1ab051bd36354f4453660d97d95443259cc9a4846c1c881b7fb3",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 29712
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 35860,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "f423537736467f40eaebd6e36716a07d3896d2554df05a17f0114fcc5516a352",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 29599
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 26568,
+          "canonical_bytes": 742528,
+          "canonical_sha256": "16a4670cb241292146423ba804da99dafce941adca26f5c081715b11ec117014",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 21595
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "558b0aaef38142332306979464f319306f0ff70b407cc5beef22437394302f9f.cpfa",
+      "context": {
+        "context_id": "NEAR_L2_L050",
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 62002,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "18a0e524f7d5ebe23db1aed6135943375640faf9d2e8665b2b73d1adbf1eacd4",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 52138
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 60501,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "cfe2682f3b1997c82c0be0364bff8b5f2ff77f7b9fa389e37d223436fbd062f1",
+          "index": 255,
+          "zigzag_level3_payload_bytes": 52083
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 59296,
+          "canonical_bytes": 1293936,
+          "canonical_sha256": "227c479c881e562be6abd26af8a0abe59b59d3a42a632b9a105208037002c901",
+          "index": 509,
+          "zigzag_level3_payload_bytes": 50079
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "71ecb8a1e1f5db09d8717e219629bf1561ee014b867a8bf27da11b7607fea533.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 37147,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "99985f231a0746b72c740f31dc2b003b9c40cfcf17229af3830b053267bec620",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 29855
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 36972,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "c203882de3d2338187f4b12563488449e98c4a34d757e177494acf71274bd966",
+          "index": 25,
+          "zigzag_level3_payload_bytes": 29841
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 32110,
+          "canonical_bytes": 910464,
+          "canonical_sha256": "7df9ca932767ddb0087304ca5bc5aecbb386a4ff41c457d17cb4822f82bc1e88",
+          "index": 50,
+          "zigzag_level3_payload_bytes": 26957
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "25ee8908a0374af55d860b6cdb9d172152cb9095ad73ac2f065e48a27a32cf2a.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "measurement",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 66369,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "abd9e85475a5864c623f855ee8a961054476bff87d8c749d26dba83d5efca31f",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 58298
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 67092,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "3238df4b5e33d2e8758b06e642f371f7824b39db94fe72c5b48b8872f7050480",
+          "index": 25,
+          "zigzag_level3_payload_bytes": 58357
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 58210,
+          "canonical_bytes": 1194984,
+          "canonical_sha256": "9957e5192b98f816ce4d2d3abb3325b0e3aefee458c056dae8bf9205058940c4",
+          "index": 50,
+          "zigzag_level3_payload_bytes": 52132
+        }
+      ],
+      "worker": "producer"
+    },
+    {
+      "archive_name": "b93d118da293a0182ddb5de80a10e64ab82c6627880ab7c22464bb4f29659463.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 37075,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "52637812644a69acd25465f1e8196acb1b3cd6985ecea678a8807ba84ce5aee8",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 30568
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 38698,
+          "canonical_bytes": 1048576,
+          "canonical_sha256": "13d426d8b12621dd4ff7e3efe79db30898b715c3a40fefb4e38308ee0c7e89e3",
+          "index": 127,
+          "zigzag_level3_payload_bytes": 30352
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 26178,
+          "canonical_bytes": 701696,
+          "canonical_sha256": "3332f0fd18b74cc72a14dd31aff4594b88029761accaa9644950986ab497d1bf",
+          "index": 254,
+          "zigzag_level3_payload_bytes": 21422
+        }
+      ],
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "41983828639050128346aead976ee377517d745afc68fd0ce7ded8fe1bcb0f8b.cpfa",
+      "context": {
+        "context_id": "FAR_L2_L025",
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      "full_current_canonical_hash_recomputed": false,
+      "full_original_physical_hash_verified": true,
+      "phase": "warmup",
+      "samples": [
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 65939,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "97d0cc82111188d4d475b6f4f07268a4803647747b3692ea4abadf85a6165312",
+          "index": 0,
+          "zigzag_level3_payload_bytes": 58312
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 66875,
+          "canonical_bytes": 1376256,
+          "canonical_sha256": "30eddf5a1242e6f57afb323bedbc578c98b3749ded411361e70a089fdf3c42ee",
+          "index": 127,
+          "zigzag_level3_payload_bytes": 58765
+        },
+        {
+          "all_sample_bytes_roundtrip": true,
+          "baseline_level3_payload_bytes": 45543,
+          "canonical_bytes": 920976,
+          "canonical_sha256": "c026389915c6de352c5a595c1942e0e350420b5bc3a3113c49d7c3c3a5685499",
+          "index": 254,
+          "zigzag_level3_payload_bytes": 41277
+        }
+      ],
+      "worker": "producer"
+    }
+  ],
+  "status": "PASSED",
+  "zigzag_python_sha256": "2b3dd11db4ef485e1389ef5d4adac567933f03f24a5717a6e8729074001c6110"
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": "D422-SOFTWARE-EVIDENCE-MANIFEST/1",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "size_bytes": 235349,
+      "sha256": "546b18cc08d834d0d48262ebfe5d49a0501f1fe17d389d196098f4552e263699"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 194234,
+      "sha256": "59b733f530bfb1d2c483571fe96f1aeaf2079b815d81535902e2f6de1b59a6d2"
+    },
+    {
+      "path": "STATUS.md",
+      "size_bytes": 213151,
+      "sha256": "1731817daf22ebc7b9036cd06d2a8f0e17c37d2598b2a97d6613698ebcedb3d1"
+    },
+    {
+      "path": "PLAN.md",
+      "size_bytes": 187322,
+      "sha256": "bf2e1222a42e0de771f90f5c0284b2143503a84e52d13422b708dd8791c8fd29"
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "size_bytes": 22271,
+      "sha256": "aedcc0eb1dc919c852dfa3cd450221e9a1fde031a535df03b991ac5d98c1ab05"
+    },
+    {
+      "path": "tools/stage18_pilot_publication_v1.py",
+      "size_bytes": 13544,
+      "sha256": "f852195a3b7b352e2bfa8c788729af06a3a8a705e822cca0fdd906515b3916a0"
+    },
+    {
+      "path": "tools/stage18_pilot_arena_v1.py",
+      "size_bytes": 19045,
+      "sha256": "10d7f36d0e372cc28f95e1886af658471f53013d9ea0442a3ce5be86c5adf9a3"
+    },
+    {
+      "path": "tests/test_stage18_pilot_arena_v1.py",
+      "size_bytes": 18043,
+      "sha256": "cfbf140056b88df7bf3e5c8ddd780884caaa9ba1b075d2f23d41ad94ca3c9ed9"
+    },
+    {
+      "path": "config/schemas/stage18-pilot-arena-v1.schema.json",
+      "size_bytes": 57337,
+      "sha256": "e708a97dc8ee7cf74389d41d8323d2d281dc811e0820f6941202bffd6d4d0d3d"
+    },
+    {
+      "path": "docs/decisions/0422-stage18-bounded-arena-node-replay.md",
+      "size_bytes": 4594,
+      "sha256": "99eb2dbfabe966df1fe1b205bacbdaa5cf2fc1464df23191f21949c951590937"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/REPORT.md",
+      "size_bytes": 7542,
+      "sha256": "57732022372ac2942c7a02c65683e1623dd7358e65f0919f0c8784d4ac32a82b"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/arena-proof.json",
+      "size_bytes": 73206,
+      "sha256": "28d70d0a50bcd9b655e6164ee8c9971ff29a0916d53b65429ae21136bbf81548"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/before-tests.log",
+      "size_bytes": 259,
+      "sha256": "2c2f97a411f69d9125e899c3b5278057a8ce301ff154742eb850aee7ff42d8b1"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/before.json",
+      "size_bytes": 276,
+      "sha256": "b391f3ed8a5b3ac4f0833a7902d088d2d89ae719d3b660c3763a9d96df00e3dd"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/document-check.log",
+      "size_bytes": 2663,
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/document-scope.json",
+      "size_bytes": 2182,
+      "sha256": "86876e37a06597cafc0f381ea313e781b88987c490174bc6a2006c99b3d3f28d"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/expanded-tests.log",
+      "size_bytes": 116,
+      "sha256": "eede3801c80dd7de6d72bfe7da6489d72ef5ec7a549fcf366b24a7909f62320c"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/initial-tests.log",
+      "size_bytes": 108,
+      "sha256": "99c3335f57ccdd17fcbae0e6ad44ff7ac408adc6a646365f3e1c8e372944463a"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/normal-final.log",
+      "size_bytes": 995,
+      "sha256": "8853b2fbb8b317657c311297996d4501b6ed254ee2377da5a86cde6f7a315c9d"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/python-debug-final.log",
+      "size_bytes": 521,
+      "sha256": "406093608daa0b681f5f01333039e2bc0511c09f61cc8de67f3b024da8624799"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/repository-checks.log",
+      "size_bytes": 665,
+      "sha256": "9dcf656da505a2f77de2b802986719d7d4e525a7dd88a0553d0806f5753f9ff3"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/reproduce.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/reproduce_arena.py",
+      "size_bytes": 2197,
+      "sha256": "20100acf041c4dbeebe3da167b1f52898651ed16450d17300348ee8a27d2e4a7"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/review-after.log",
+      "size_bytes": 101,
+      "sha256": "fb8128dab0aca788df53e78f370d72c9743e39f49f307b50ca77aee41ed1705f"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/review-before.log",
+      "size_bytes": 3845,
+      "sha256": "010b46f415c0987623b34a0d4b64db16720b5198c0ab0523779443931cd2c04c"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/review.json",
+      "size_bytes": 1100,
+      "sha256": "04a91941daa128e3e64b9507c3522f9b3139c76c2632b784177c67dc0194f33b"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/schema-check.json",
+      "size_bytes": 129,
+      "sha256": "92b7addbe029930276b31a8ae1fbc10051e7e62b7b45ddbdb07217e2f2653d0f"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/source-bindings.json",
+      "size_bytes": 15828,
+      "sha256": "f9dad7ef03e7cc336f0e256f984d2a5f968cc6c55f425d660fd6a35f18ab3139"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/test-registry.json",
+      "size_bytes": 321,
+      "sha256": "0f365a2039a2a0264ad6f2fe9393c5f1ac966455f2058d9e654f9e41eb347b8b"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/verification.json",
+      "size_bytes": 2996,
+      "sha256": "e2c1dac8d91b546032b167992453ab2a626e507249edb43b7fb4c5c5c161f868"
+    },
+    {
+      "path": "docs/evidence/stage18/ARENA-D422-20261130-01/verify_packet.py",
+      "size_bytes": 6436,
+      "sha256": "08ced35823e86b5ca63a3f68cfc952092c57fbfe4eb9089752c4c135a5336785"
+    }
+  ],
+  "execution_authority": false
+}

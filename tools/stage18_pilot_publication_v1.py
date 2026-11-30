@@ -95,7 +95,7 @@ def _prepare(capture,before,publications,capacities,bounds,source_rows,policy,in
 
 def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,native_before,native_final,
                      phase_bounds,phase_publications,phase_capacities,capacity_policy,initial_consumer_state,
-                     record_order,payloads,maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns):
+                     record_order,payloads,maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns,primary_root_fd=None):
     """Reconcile original bytes, then cross-check final original producer rows.
 
     All inputs/candidates remain unpublished and retained on failure. No source
@@ -118,7 +118,12 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
         info=root.stat(follow_symlinks=False);need(stat.S_ISDIR(info.st_mode) and info.st_uid==os.geteuid() and not info.st_mode&0o022,'private owned raw root required')
         need(type(candidates) is list and len(candidates)==2,'two fresh private candidates required')
         with ExitStack() as stack:
-            fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC);stack.callback(os.close,fd)
+            if primary_root_fd is None:fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+            else:
+                need(type(primary_root_fd) is int and primary_root_fd>=0,'explicit original primary-root descriptor required')
+                fd=os.dup(primary_root_fd)
+            stack.callback(os.close,fd);pinned=os.fstat(fd)
+            need(stat.S_ISDIR(pinned.st_mode) and (pinned.st_dev,pinned.st_ino)==(info.st_dev,info.st_ino),'primary root descriptor identity differs')
             streams=[phase.kernel.raw._open_stream(stack,fd,b,'native publication') for b in bindings]
             epochs=[phase._stamp(s.file) for s in streams];directories=lifecycle._directories(stack,fd,streams)
             originals={e[:2] for e in epochs}

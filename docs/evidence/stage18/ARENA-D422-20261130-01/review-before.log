@@ -1,0 +1,52 @@
+FFF
+======================================================================
+FAIL: test_native_nonpower_capacity_is_rejected_before_replay_allocation (__main__.ArenaTests.test_native_nonpower_capacity_is_rejected_before_replay_allocation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_arena_v1.py", line 156, in compile_context
+    context=meta['context'];values=_values(meta['block_seed_hex'],context['arena_namespace'],context['node_order_namespace'],geometry,deadline_ns)
+                                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+RuntimeError: replay must not start
+
+The above exception was the direct cause of the following exception:
+
+stage18_pilot_arena_v1.Error: Stage18 arena: replay must not start
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_arena_v1.py", line 204, in test_native_nonpower_capacity_is_rejected_before_replay_allocation
+    with patch.object(arena,'_values',side_effect=RuntimeError('replay must not start')) as replay_values,self.assertRaisesRegex(arena.Error,'power-of-two capacity'):
+                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "power-of-two capacity" does not match "Stage18 arena: replay must not start"
+
+======================================================================
+FAIL: test_final_replay_integrity_work_cannot_hide_node_or_candidate_mutation (__main__.ArenaTests.test_final_replay_integrity_work_cannot_hide_node_or_candidate_mutation) (node=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_arena_v1.py", line 222, in test_final_replay_integrity_work_cannot_hide_node_or_candidate_mutation
+    with self.subTest(node=mutate_node),patch.object(self.replay,'check',side_effect=mutate),self.assertRaises(arena.Error):
+                                                                                             ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_final_replay_integrity_work_cannot_hide_node_or_candidate_mutation (__main__.ArenaTests.test_final_replay_integrity_work_cannot_hide_node_or_candidate_mutation) (node=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_arena_v1.py", line 222, in test_final_replay_integrity_work_cannot_hide_node_or_candidate_mutation
+    with self.subTest(node=mutate_node),patch.object(self.replay,'check',side_effect=mutate),self.assertRaises(arena.Error):
+                                                                                             ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 26.828s
+
+FAILED (failures=3)

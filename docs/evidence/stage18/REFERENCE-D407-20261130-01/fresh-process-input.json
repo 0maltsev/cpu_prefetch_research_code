@@ -1,0 +1,37 @@
+{
+  "proof_sha256": "b810c2568da47d449b40bc0a7b453688f1967c9afc19ef1ceba689d4202efa15",
+  "reference": {
+    "file_name": "11fca8c9a7bf030f7143dfc69f20890d73ba0665610edb54fecc2ec84ff600dd.cp18",
+    "identity": {
+      "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e0-measurement-consumer.bin",
+      "byte_fallback_reason": null,
+      "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+      "encoding": "primary",
+      "phase": "measurement",
+      "row_bytes": 128,
+      "row_count": 1252055,
+      "run_id": "CPU-PREFETCH-V5-D310-S180-1:C137:R000",
+      "sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739",
+      "size_bytes": 160263040,
+      "worker": "consumer"
+    },
+    "kind": "objects",
+    "physical": {
+      "sha256": "11fca8c9a7bf030f7143dfc69f20890d73ba0665610edb54fecc2ec84ff600dd",
+      "size_bytes": 4387502
+    },
+    "receipt": {
+      "file_name": "11fca8c9a7bf030f7143dfc69f20890d73ba0665610edb54fecc2ec84ff600dd.json",
+      "sha256": "b151e9f05c9440af26752f2f6967aee56830e11776def2a9d9eda0dfbd751a85",
+      "size_bytes": 1893
+    },
+    "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+    "scope_sha256": "1bf920c08955248df400b434166cf12e44daebba54d8b9cf7542c4effd639e7e"
+  },
+  "root": "/home/omaltsev/stage18-d407-software-0710tdub/store",
+  "scope_sha256": "1bf920c08955248df400b434166cf12e44daebba54d8b9cf7542c4effd639e7e",
+  "usage": [
+    75456512,
+    33
+  ]
+}

@@ -13,3 +13,5 @@ docs/evidence/stage17/PILOT-D337-Q15-SESSION-20261123-01/initial-sanitizer-harne
 # Preserve the exact original D403 compiler diagnostics, including Ninja's trailing space.
 docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-normal.log whitespace=-blank-at-eol
 docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-asan-ubsan.log whitespace=-blank-at-eol
+# Preserve the exact D407 clang-tidy diagnostic transcript, including its note spacing.
+docs/evidence/stage18/REFERENCE-D407-20261130-01/static-analysis.log whitespace=-blank-at-eol

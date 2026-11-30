@@ -1,0 +1,50 @@
+{
+  "conditional_pilot_serial_full_proof_seconds_analogy": {
+    "denominator": 3472469362500000,
+    "numerator": 10271288214107577926641
+  },
+  "conditional_pilot_serial_transaction_seconds_analogy": {
+    "denominator": 1736234681250000,
+    "numerator": 3113612106435578954603
+  },
+  "execution_authority": false,
+  "joined_processing_and_stage_overhead_fraction_of_core_proof": {
+    "denominator": 238076600539,
+    "numerator": 119449575855
+  },
+  "limitations": [
+    "one historical context/capture, not all settings or prospective long-window data",
+    "write includes reading/decoding old archives; future raw source I/O differs",
+    "joined stages include reference/native dependency reads and reconstruction",
+    "reopened proof passes include extra qualification work, not a production lower bound",
+    "new source generation, controls/dependence analysis, access/restoration and global inventory unqualified",
+    "no serial analogy is a future ETA, resource upper bound or permission to collect"
+  ],
+  "measured_cold_transaction_elapsed_ns": 144339866674,
+  "measured_core_proof_excluding_extra_python_ns": 238076600539,
+  "measured_extra_python_qualification_elapsed_ns": 105315729600,
+  "measured_joined_processing_and_stage_overhead_ns": 119449575855,
+  "measured_joined_read_active_ns": 58258414495,
+  "measured_joined_total_elapsed_ns": 177707990350,
+  "measured_native_read_active_ns": 43035477788,
+  "measured_other_setup_elapsed_ns": 312064273,
+  "measured_python_oracle_read_active_ns": 99635063460,
+  "measured_reference_read_active_ns": 43740032338,
+  "measured_reopened_joined_elapsed_ns": 93424669592,
+  "measured_source_canonical_bytes": 2222380392,
+  "measured_total_elapsed_ns": 343392330139,
+  "measured_write_including_source_walk_ns": 31131423294,
+  "nested_timings_must_not_be_added": true,
+  "proposed_future_budget_sha256": "b02c43a77dc89f2ff931ddddcae38c805bce74d57f872f6ea02494f72ce017b8",
+  "reference_read_fraction_of_core_proof": {
+    "denominator": 238076600539,
+    "numerator": 43740032338
+  },
+  "release_authority": false,
+  "scientific_counts_or_codec_activated": false,
+  "seven_day_pilot_cap_feasibility_qualified": false,
+  "stand_proof_sha256": "b810c2568da47d449b40bc0a7b453688f1967c9afc19ef1ceba689d4202efa15",
+  "status": "MEASURED_COMPONENTS_AND_UNQUALIFIED_ANALOGIES",
+  "summary_sha256": "692ee9ccf4557ca4f14c999df8005939dafbbdc27d88ccc434c3bdbbb9e98fe8",
+  "whole_campaign_eta_qualified": false
+}

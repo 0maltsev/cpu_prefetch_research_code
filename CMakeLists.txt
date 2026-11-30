@@ -303,6 +303,16 @@ if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
   target_link_libraries(cpu_prefetch_stage18_zigzag_native PRIVATE c)
 endif()
 
+# D407 independent inverse: only its own source, never linked into the worker.
+add_library(cpu_prefetch_stage18_reference_native SHARED
+  tools/stage18_reference_decoder_native_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_reference_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_reference_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_reference_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_reference_native PRIVATE c)
+endif()
+
 # D253 cold-only complete fresh inventory; never linked into the measured worker.
 add_library(cpu_prefetch_stage17_archive_inventory SHARED
   tools/stage17_archive_inventory_native_v1.cpp)
@@ -1667,7 +1677,23 @@ if(BUILD_TESTING)
     COMMAND cpu_prefetch_stage18_zigzag_native_tests)
   set_tests_properties(analysis.stage18_zigzag_native PROPERTIES
     LABELS "analysis;archive;synthetic" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_reference_native_tests
+    tests/stage18_reference_decoder_native_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_reference_native_tests PRIVATE
+    cpu_prefetch_stage18_reference_native cpu_prefetch_stage18_predictor_native
+    cpu_prefetch_stage18_zigzag_native cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_reference_native
+    COMMAND cpu_prefetch_stage18_reference_native_tests)
+  set_tests_properties(analysis.stage18_reference_native PROPERTIES
+    LABELS "analysis;archive;synthetic" TIMEOUT 120)
   if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+    add_test(NAME analysis.stage18_reference_python
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_reference_decoder_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --other-library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>")
+    set_tests_properties(analysis.stage18_reference_python PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
     add_test(NAME analysis.stage18_zigzag_python
       COMMAND "${Python3_EXECUTABLE}" -B
         "${PROJECT_SOURCE_DIR}/tests/test_stage18_zigzag_byteplanes_v1.py"
@@ -1700,6 +1726,15 @@ if(BUILD_TESTING)
         --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
         --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
     set_tests_properties(analysis.stage18_cold_store_v2 PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_cold_store_v3
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_cold_store_v3.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_cold_store_v3 PROPERTIES
       LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
   endif()
   target_link_libraries(cpu_prefetch_stage17_archive_inverse_tests PRIVATE
@@ -2656,6 +2691,8 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reference_decoder_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reference_decoder_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_zigzag_byteplanes_native_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_zigzag_byteplanes_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_byteplanes_native_v1.cpp"
@@ -2989,6 +3026,8 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reference_decoder_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reference_decoder_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_zigzag_byteplanes_native_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_zigzag_byteplanes_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_byteplanes_native_v1.cpp"

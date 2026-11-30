@@ -1,0 +1,171 @@
+{
+  "schema_version": "D420-SOFTWARE-EVIDENCE-MANIFEST/1",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "size_bytes": 234767,
+      "sha256": "e252b3e8cb1e5fa2fbab70dd510218c5cd93482f81c6d58411b5efcd3e2016bd"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 192303,
+      "sha256": "a30e008f8574b9daffe0797098a85822588ac51d01c830f21493a37acca2dfe8"
+    },
+    {
+      "path": "STATUS.md",
+      "size_bytes": 211220,
+      "sha256": "10bc02be95f8ee2e56180e44411fd916962ea8d14a44ef590800ddf76133b07c"
+    },
+    {
+      "path": "PLAN.md",
+      "size_bytes": 185391,
+      "sha256": "bd91b36dc102f7d162d544d1d201db0a48291b9a7c59849be180dc593cac6798"
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "size_bytes": 21107,
+      "sha256": "9462961478a2aa227f5f2fe78504ce4ffb8bf2d9e53a0c18c359d51446652514"
+    },
+    {
+      "path": "tools/stage18_pilot_raw_phase_v1.py",
+      "size_bytes": 13364,
+      "sha256": "0f3939d448160f4e9220983e45fc089de9297ec571a1c7bff17251f05f9946d1"
+    },
+    {
+      "path": "tools/stage18_pilot_lifecycle_v1.py",
+      "size_bytes": 18950,
+      "sha256": "7aacccbaf36d7c78ca2e55def085cae91b94cc08fec2b153ba64e49efa679793"
+    },
+    {
+      "path": "tests/test_stage18_pilot_lifecycle_v1.py",
+      "size_bytes": 19925,
+      "sha256": "afea89a11f78a85ecaa31eaae2026f7d48468a3ed00d603b9ef3431fc6a3f088"
+    },
+    {
+      "path": "config/schemas/stage18-pilot-lifecycle-v1.schema.json",
+      "size_bytes": 43113,
+      "sha256": "73703a2feef4adb73c0ae5e8d246d43ee3898977b69a886dc47b3e8cdd94648c"
+    },
+    {
+      "path": "docs/decisions/0420-stage18-recorded-lifecycle-and-paired-raw.md",
+      "size_bytes": 4659,
+      "sha256": "61323fc208af729b6f42dee4522e14e0aba447a9d8bb893aad6c08c71c8a648d"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/REPORT.md",
+      "size_bytes": 8038,
+      "sha256": "fc0c42b5194ed5327d737c84f18e65b650b135ed183d373f738f61b6e1fe52f1"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/before.json",
+      "size_bytes": 281,
+      "sha256": "e1bc42909656d2bde72c339e2d82ec625b1c1a25337096bb948d1d772fab24d4"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/document-check.log",
+      "size_bytes": 2663,
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/document-scope.json",
+      "size_bytes": 2194,
+      "sha256": "783a0a00c2eb01308624d3ee079d59c0cdfc524e8c72acad7cc079d3fb6bccc8"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/final-targeted.log",
+      "size_bytes": 111,
+      "sha256": "266f87668f1fb63568886e41a4a7ba5421c49acfadd8b36c234e31bc6cf6deff"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/initial-tests.log",
+      "size_bytes": 111,
+      "sha256": "e6266925511e7e8b2910ecf271dad340f3cb4b14f3ec3750c32d32a3257ad26c"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/lifecycle-proof.json",
+      "size_bytes": 48491,
+      "sha256": "90666938e35e955c0ea79790d55f2e197e602d9b72892c585a2045c880cf1f5d"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/normal-final.log",
+      "size_bytes": 1279,
+      "sha256": "ef4e15b860bf236801489cc7d5f47d0481fcd4a959d48dfde312c7e439c22075"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/pre-review-python-debug.log",
+      "size_bytes": 529,
+      "sha256": "3a201a5163d69f1920d0446bd0f6dc6f0d1117a9f1b3f0a8d90ff68b67392e12"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/pre-review-regressions.log",
+      "size_bytes": 4828,
+      "sha256": "70a5118d88926827fbae59cb6c86c1adbe085c8d99691f3a97dc6fe5cc27389e"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/python-debug-final.log",
+      "size_bytes": 529,
+      "sha256": "5cce8a0c40b5e5b4009976415d08691a82d6c06f4d73bd99f34c27114ae7a546"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/repository-checks-final.log",
+      "size_bytes": 462,
+      "sha256": "f8b60bfb5cbabcb5a9fd65a3c475c0f9e85b762a9f9c008c75fc0df239ec0e43"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/repository-checks.log",
+      "size_bytes": 665,
+      "sha256": "526bc74f5a2c708025c50ba2213b423135463bca2c0b1caa1fbde2d503a789b6"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/reproduce.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/reproduce_lifecycle.py",
+      "size_bytes": 1616,
+      "sha256": "b28d651b9e68df33ef8b0c7aea2dd1fd0e587cedfa989c6e5db8c4dd0b3434ec"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/review-after.log",
+      "size_bytes": 102,
+      "sha256": "66907f47a84a1308cec6f89373bde25f83fbb3b28699375b7e403824fba65cf7"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/review-before.log",
+      "size_bytes": 3383,
+      "sha256": "7ec830cc706c2f9cdfce795b38c17606e820e156dacf7bcf115f7c25609b73ab"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/review.json",
+      "size_bytes": 1688,
+      "sha256": "5c97398bdbfe74e9a0b4938ef8fc51486ba32055ef5ab6d81b3f8505c3c9e30e"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/schema-check.json",
+      "size_bytes": 129,
+      "sha256": "cd092c69fa9856909874bd1cb234f3f0dbd3f1cc0938e08649d057481f5b16eb"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/source-bindings.json",
+      "size_bytes": 13843,
+      "sha256": "d4438b486511d1f0f8d6f70dcdad639390831407272b6166e111cf5085314ab1"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/test-registry.json",
+      "size_bytes": 329,
+      "sha256": "bbfa4a2c54110ff9f6d2dd3558396a320fac3c8c1824307494fe16bcf80c5b30"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/verification.json",
+      "size_bytes": 3501,
+      "sha256": "f52a7c743f6e1d0eeb217bae70773457dc159b47c944480d0e39b3273803d77e"
+    },
+    {
+      "path": "docs/evidence/stage18/LIFECYCLE-D420-20261130-01/verify_packet.py",
+      "size_bytes": 6023,
+      "sha256": "8ce12a4560a496772d15a4a5efe1be1006fd88d95ff3f020810cb61085c552e2"
+    }
+  ],
+  "execution_authority": false
+}

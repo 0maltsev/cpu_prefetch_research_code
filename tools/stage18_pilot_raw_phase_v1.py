@@ -5,6 +5,7 @@ arena provenance, archive custody, full-capture validity and admission are separ
 Only original schedules have live D413/D414 generation authentication here.
 """
 import array
+from contextlib import ExitStack
 from functools import lru_cache
 import hashlib
 import json
@@ -112,7 +113,7 @@ def _schedule(pair,index,maximum_bytes,deadline):
 
 
 def validate_phase(root,*,declaration,population,owner,pair,execution_ordinal,phase,observation,
-                   record_order,payloads,maximum_record_count,maximum_schedule_payload_bytes,candidate,deadline_ns):
+                   record_order,payloads,maximum_record_count,maximum_schedule_payload_bytes,candidate,deadline_ns,primary_root_fd=None):
     """Complete original primary bytes only; no prefix promotion or publication.
 
     Candidate is a caller-owned fresh private file and stays unpublished. The
@@ -155,7 +156,16 @@ def validate_phase(root,*,declaration,population,owner,pair,execution_ordinal,ph
             maximum_offered=expected['count_ceiling'],initial_checksum=declared['initial_checksum'],expected_checksum=declared['expected_checksum'],streams=streams)
         # Only the generic byte/ordinal/clock/checksum implementation is reused.
         # The public S180 contract parser and its fixed horizons/caps stay closed.
-        audit,latencies=kernel._derive(root,contract,order,values,schedule,candidate,deadline_ns,pb,cb,jb)
+        with ExitStack() as descriptors:
+            kernel_root=root
+            if primary_root_fd is not None:
+                need(type(primary_root_fd) is int and primary_root_fd>=0,'explicit original primary-root descriptor required')
+                fd=os.dup(primary_root_fd);descriptors.callback(os.close,fd);pinned=os.fstat(fd)
+                need(stat.S_ISDIR(pinned.st_mode) and (pinned.st_dev,pinned.st_ino)==(info.st_dev,info.st_ino),'primary root descriptor identity differs')
+                kernel_root=f'/proc/self/fd/{fd}/.'
+                actual=os.stat(kernel_root)
+                need((actual.st_dev,actual.st_ino)==(pinned.st_dev,pinned.st_ino),'pinned primary root is unavailable')
+            audit,latencies=kernel._derive(kernel_root,contract,order,values,schedule,candidate,deadline_ns,pb,cb,jb)
         candidate_epoch=_verified_candidate_epoch(candidate,audit,candidate_before,deadline_ns);numeric=None
         if index==1:
             numeric=population.analyze_run(ordinal,latencies,maximum_samples=expected['count_ceiling'],deadline_ns=deadline_ns)

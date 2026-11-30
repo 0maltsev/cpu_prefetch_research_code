@@ -1,0 +1,57 @@
+{
+  "baseline_revision": "4d4004c",
+  "changed_document_link_failures": [],
+  "changed_document_links_checked": 729,
+  "changed_documents": [
+    "README.md",
+    "STATUS.md",
+    "PLAN.md",
+    "docs/STAGE18_PREPARATION_PLAN.md",
+    "docs/decisions/0431-stage18-fixed-native-whole-plot-hardware-adapter.md",
+    "docs/evidence/stage18/HARDWARE-D431-20261130-01/REPORT.md"
+  ],
+  "global_exit_code": 1,
+  "preexisting_documents": [
+    {
+      "path": "docs/STAGE17_EXT007_FINALIZATION.md",
+      "sha256": "b6e0d16af8c014bd628954ad4ded82ba6f496efe693a9b32bbb48dd705edb11c",
+      "size_bytes": 5547
+    },
+    {
+      "path": "docs/evidence/stage17/D242-OWNER-ACCEPTANCE-20261109-01/approved-proposal.md",
+      "sha256": "dc77f7c59cfa7e2b1225b159c9dc7a452b9f5d60c9c0243d8fc6731ddaffaaed",
+      "size_bytes": 6713
+    },
+    {
+      "path": "docs/evidence/stage17/D243-OWNER-ACCEPTANCE-20261109-01/approved-proposal.md",
+      "sha256": "251d69945f01f6df95167dd679bd7274dc4fd9a935c6c8de1962b082c4ca9da2",
+      "size_bytes": 4997
+    },
+    {
+      "path": "docs/evidence/stage17/DISCOVERY-D207-ACCEPTANCE-20261103-01/proposal.md",
+      "sha256": "a1accac3f8683a74a5744c676da907666b95a7b908fe725b0fca2725c8a2e559",
+      "size_bytes": 9264
+    },
+    {
+      "path": "docs/evidence/stage17/Q16A-D212-ACCEPTANCE-20261103-01/proposal.md",
+      "sha256": "7aa48d00e76a9c01d2a83a6de8c0d864b0e00d13d1c6afb89811fd3d5f79cebc",
+      "size_bytes": 6177
+    },
+    {
+      "path": "docs/evidence/stage17/Q16B-D211-ACCEPTANCE-20261103-01/proposal.md",
+      "sha256": "0f38dcbea5ce9c6d9e1d82e82f72945f9ee86543d621a68e35667f0f8bb0fd10",
+      "size_bytes": 4250
+    },
+    {
+      "path": "docs/evidence/stage17/STAND-CLOCK-REQUALIFICATION-20261103-01/approved-plan.md",
+      "sha256": "29a682a1da16fcdcf1ca315795f11819cdf6ebb947820bfd4d80d0224b6f66c7",
+      "size_bytes": 3884
+    },
+    {
+      "path": "docs/evidence/stage17/STAND-CLOCK-REQUALIFICATION-V2-20261103-01/approved-plan-v2.md",
+      "sha256": "5c24d0178e337530e03a61812615b227fa763260afe069d979ac0e312577e0b7",
+      "size_bytes": 4302
+    }
+  ],
+  "preexisting_missing_links": 17
+}

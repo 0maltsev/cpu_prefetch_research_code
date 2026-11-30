@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+    "--test-dir",
+    "build/stage17-s180-native/dev-gcc16",
+    "-V",
+    "--no-tests=error",
+    "-R",
+    "^analysis.stage18_native_(hardware|session)_v1$"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 32.17399755699989
+}

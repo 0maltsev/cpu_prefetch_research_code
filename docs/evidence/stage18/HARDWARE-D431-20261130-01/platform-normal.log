@@ -1,0 +1,118 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 16
+    Start 16: Q15WholePlotControl.BothMappingsApplyAndRestoreOnlyTheirOwnCpus
+
+16: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_q15_tool_tests "--gtest_filter=Q15WholePlotControl.BothMappingsApplyAndRestoreOnlyTheirOwnCpus" "--gtest_also_run_disabled_tests"
+16: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+16: Test timeout computed to be: 1500
+16: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+16: Note: Google Test filter = Q15WholePlotControl.BothMappingsApplyAndRestoreOnlyTheirOwnCpus
+16: [==========] Running 1 test from 1 test suite.
+16: [----------] Global test environment set-up.
+16: [----------] 1 test from Q15WholePlotControl
+16: [ RUN      ] Q15WholePlotControl.BothMappingsApplyAndRestoreOnlyTheirOwnCpus
+16: [       OK ] Q15WholePlotControl.BothMappingsApplyAndRestoreOnlyTheirOwnCpus (0 ms)
+16: [----------] 1 test from Q15WholePlotControl (0 ms total)
+16: 
+16: [----------] Global test environment tear-down
+16: [==========] 1 test from 1 test suite ran. (0 ms total)
+16: [  PASSED  ] 1 test.
+1/5 Test #16: Q15WholePlotControl.BothMappingsApplyAndRestoreOnlyTheirOwnCpus ...........   Passed    0.00 sec
+test 17
+    Start 17: Q15WholePlotControl.CpuIdentityDriftAndCrossedPrestateFailBeforeIo
+
+17: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_q15_tool_tests "--gtest_filter=Q15WholePlotControl.CpuIdentityDriftAndCrossedPrestateFailBeforeIo" "--gtest_also_run_disabled_tests"
+17: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+17: Test timeout computed to be: 1500
+17: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+17: Note: Google Test filter = Q15WholePlotControl.CpuIdentityDriftAndCrossedPrestateFailBeforeIo
+17: [==========] Running 1 test from 1 test suite.
+17: [----------] Global test environment set-up.
+17: [----------] 1 test from Q15WholePlotControl
+17: [ RUN      ] Q15WholePlotControl.CpuIdentityDriftAndCrossedPrestateFailBeforeIo
+17: [       OK ] Q15WholePlotControl.CpuIdentityDriftAndCrossedPrestateFailBeforeIo (0 ms)
+17: [----------] 1 test from Q15WholePlotControl (0 ms total)
+17: 
+17: [----------] Global test environment tear-down
+17: [==========] 1 test from 1 test suite ran. (0 ms total)
+17: [  PASSED  ] 1 test.
+2/5 Test #17: Q15WholePlotControl.CpuIdentityDriftAndCrossedPrestateFailBeforeIo ........   Passed    0.01 sec
+test 18
+    Start 18: Q15WholePlotControl.DestructionRestoresSuccessfulH1WithoutExplicitLeave
+
+18: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_q15_tool_tests "--gtest_filter=Q15WholePlotControl.DestructionRestoresSuccessfulH1WithoutExplicitLeave" "--gtest_also_run_disabled_tests"
+18: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+18: Test timeout computed to be: 1500
+18: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+18: Note: Google Test filter = Q15WholePlotControl.DestructionRestoresSuccessfulH1WithoutExplicitLeave
+18: [==========] Running 1 test from 1 test suite.
+18: [----------] Global test environment set-up.
+18: [----------] 1 test from Q15WholePlotControl
+18: [ RUN      ] Q15WholePlotControl.DestructionRestoresSuccessfulH1WithoutExplicitLeave
+18: [       OK ] Q15WholePlotControl.DestructionRestoresSuccessfulH1WithoutExplicitLeave (0 ms)
+18: [----------] 1 test from Q15WholePlotControl (0 ms total)
+18: 
+18: [----------] Global test environment tear-down
+18: [==========] 1 test from 1 test suite ran. (0 ms total)
+18: [  PASSED  ] 1 test.
+3/5 Test #18: Q15WholePlotControl.DestructionRestoresSuccessfulH1WithoutExplicitLeave ...   Passed    0.01 sec
+test 19
+    Start 19: Q15WholePlotControl.AmbiguousWriteIsRestoredAndFailureRemainsBlocking
+
+19: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_q15_tool_tests "--gtest_filter=Q15WholePlotControl.AmbiguousWriteIsRestoredAndFailureRemainsBlocking" "--gtest_also_run_disabled_tests"
+19: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+19: Test timeout computed to be: 1500
+19: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+19: Note: Google Test filter = Q15WholePlotControl.AmbiguousWriteIsRestoredAndFailureRemainsBlocking
+19: [==========] Running 1 test from 1 test suite.
+19: [----------] Global test environment set-up.
+19: [----------] 1 test from Q15WholePlotControl
+19: [ RUN      ] Q15WholePlotControl.AmbiguousWriteIsRestoredAndFailureRemainsBlocking
+19: [       OK ] Q15WholePlotControl.AmbiguousWriteIsRestoredAndFailureRemainsBlocking (0 ms)
+19: [----------] 1 test from Q15WholePlotControl (0 ms total)
+19: 
+19: [----------] Global test environment tear-down
+19: [==========] 1 test from 1 test suite ran. (0 ms total)
+19: [  PASSED  ] 1 test.
+4/5 Test #19: Q15WholePlotControl.AmbiguousWriteIsRestoredAndFailureRemainsBlocking .....   Passed    0.00 sec
+test 20
+    Start 20: Q15WholePlotControl.RestoreExceptionDoesNotSkipOtherCpusOrClearFailure
+
+20: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_q15_tool_tests "--gtest_filter=Q15WholePlotControl.RestoreExceptionDoesNotSkipOtherCpusOrClearFailure" "--gtest_also_run_disabled_tests"
+20: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+20: Test timeout computed to be: 1500
+20: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+20: Note: Google Test filter = Q15WholePlotControl.RestoreExceptionDoesNotSkipOtherCpusOrClearFailure
+20: [==========] Running 1 test from 1 test suite.
+20: [----------] Global test environment set-up.
+20: [----------] 1 test from Q15WholePlotControl
+20: [ RUN      ] Q15WholePlotControl.RestoreExceptionDoesNotSkipOtherCpusOrClearFailure
+20: [       OK ] Q15WholePlotControl.RestoreExceptionDoesNotSkipOtherCpusOrClearFailure (0 ms)
+20: [----------] 1 test from Q15WholePlotControl (0 ms total)
+20: 
+20: [----------] Global test environment tear-down
+20: [==========] 1 test from 1 test suite ran. (0 ms total)
+20: [  PASSED  ] 1 test.
+5/5 Test #20: Q15WholePlotControl.RestoreExceptionDoesNotSkipOtherCpusOrClearFailure ....   Passed    0.00 sec
+
+The following tests passed:
+	Q15WholePlotControl.BothMappingsApplyAndRestoreOnlyTheirOwnCpus
+	Q15WholePlotControl.CpuIdentityDriftAndCrossedPrestateFailBeforeIo
+	Q15WholePlotControl.DestructionRestoresSuccessfulH1WithoutExplicitLeave
+	Q15WholePlotControl.AmbiguousWriteIsRestoredAndFailureRemainsBlocking
+	Q15WholePlotControl.RestoreExceptionDoesNotSkipOtherCpusOrClearFailure
+
+100% tests passed, 0 tests failed out of 5
+
+Label Time Summary:
+q15    =   0.02 sec*proc (5 tests)
+
+Total Test time (real) =   0.04 sec

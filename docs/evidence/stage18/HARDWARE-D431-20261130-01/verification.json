@@ -1,0 +1,190 @@
+{
+  "acceptance": [
+    {
+      "criterion": "Cold exact-family binding and fixed native per-plot transition/restoration",
+      "evidence": "19 link-wrapped native cases, all1440 definitions/16 frozen plots, normal and ASan/UBSan",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Partial/ambiguous failures, independent unknowns and terminal/no-retry behavior",
+      "evidence": "Every apply CPU, restoration/readback/close failures and cached cleanup cases; rejected H0 baseline regression",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Existing platform/controller compatibility",
+      "evidence": "17 D427 cases and5 platform whole-plot cases in both modes",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Physical stand state, original-source execution, recovery/context/custody integration and admission",
+      "evidence": "Test-linked CPUID/MSR I/O, metadata-only source counts/hashes, no stand or native workload; component has no dispatcher/window/access authority",
+      "status": "Unverified"
+    }
+  ],
+  "accepted_checks": [
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_hardware_v1$"
+      ],
+      "elapsed_seconds": 24.689304547000575,
+      "exit_code": 0,
+      "name": "final-normal19-tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_hardware_v1$"
+      ],
+      "elapsed_seconds": 136.36425735400007,
+      "exit_code": 0,
+      "name": "final-sanitizer19-tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_(hardware|session)_v1$|^q15.Q15WholePlotControl[.]"
+      ],
+      "elapsed_seconds": 32.30197263000082,
+      "exit_code": 0,
+      "name": "reviewed-normal-tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_(hardware|session)_v1$|^q15.Q15WholePlotControl[.]"
+      ],
+      "elapsed_seconds": 171.6731728300001,
+      "exit_code": 0,
+      "name": "reviewed-sanitizer-tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^Q15WholePlotControl[.]"
+      ],
+      "elapsed_seconds": 0.054642514000079245,
+      "exit_code": 0,
+      "name": "platform-normal"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^Q15WholePlotControl[.]"
+      ],
+      "elapsed_seconds": 0.12062032500034547,
+      "exit_code": 0,
+      "name": "platform-sanitizer"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tools/run_clang_tidy.py",
+        "--clang-tidy",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/clang-tidy",
+        "--build-directory",
+        "build/stage17-s180-native/dev-gcc16",
+        "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_hardware.cpp",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp"
+      ],
+      "elapsed_seconds": 60.37241657999948,
+      "exit_code": 0,
+      "name": "final-static-analysis"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "format-check",
+        "protocol-check",
+        "schema-fixture-check",
+        "canonical-check"
+      ],
+      "elapsed_seconds": 9.597913535000771,
+      "exit_code": 0,
+      "name": "final-repository-checks"
+    }
+  ],
+  "adapter_cases_per_mode": 19,
+  "asan_ubsan_qualification_performed": true,
+  "base_revision": "4d4004c",
+  "controller_cases_per_mode": 17,
+  "environment": {
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools"
+  },
+  "execution_authority": false,
+  "independent_agent_review_performed": false,
+  "native_images": {
+    "normal": {
+      "asan_instrumentation_present": false,
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_hardware_tests",
+      "sha256": "334919d36c1afbcf212676a24ec961e1a10dd70db3b347d9be075b4e452fd32b",
+      "size_bytes": 19519592,
+      "ubsan_instrumentation_present": false
+    },
+    "sanitizer": {
+      "asan_instrumentation_present": true,
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_hardware_tests",
+      "sha256": "b0ce6ec05fd93c2ef9835153714e35b75f6e54624fbaa2d82c7786108693ac9b",
+      "size_bytes": 64817656,
+      "ubsan_instrumentation_present": true
+    }
+  },
+  "new_native_source_changed": true,
+  "operational_window_started": false,
+  "physical_hardware_qualification_performed": false,
+  "platform_cases_per_mode": 5,
+  "research_measurements": 0,
+  "review": {
+    "findings": [
+      "Bind all1440 definitions, copied full prestates, mapping CPU order and sixteen original plots before I/O",
+      "Reject partial-disable H0 baselines; the retained red regression demonstrates the missing guard",
+      "Use fresh per-plot controls and preserve all partial/unknown observations",
+      "Cache actual restore attempts; do not retry failed writes or advance after failure",
+      "Explicit optional guards and unknown-value assignment eliminate all four initial project static-analysis findings",
+      "Increase only the SOFTWARE test harness bound after recorded sanitizer timeout; keep experiment windows unchanged"
+    ],
+    "reviewer": "Coordinator source/diff, failure-mechanism and integrated evidence review",
+    "unresolved_implementation_findings": []
+  },
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "stand_commands": 0,
+  "tsan_qualification_performed": false
+}

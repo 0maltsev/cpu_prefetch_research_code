@@ -49,3 +49,15 @@ docs/evidence/stage18/CHECKPOINT-D429-20261130-01/initial-suite.log whitespace=-
 
 # Preserve exact D430 CTest evidence output.
 docs/evidence/stage18/HANDOFF-D430-20261130-01/compatibility.log whitespace=-blank-at-eol
+
+# Preserve exact D431 native and CTest evidence output.
+docs/evidence/stage18/HARDWARE-D431-20261130-01/final-normal.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/final-normal19-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/final-sanitizer19-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/initial-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/initial-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/platform-normal.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/platform-sanitizer.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol

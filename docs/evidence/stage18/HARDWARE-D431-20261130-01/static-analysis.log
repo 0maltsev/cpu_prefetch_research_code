@@ -1,0 +1,19 @@
+[1/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_hardware.cpp.
+38 warnings generated.
+[2/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp.
+118 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_hardware.cpp:58:47: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   58 |     need(controls.hardware_prestate.size() == mapping->control_cpus->size() &&
+      |                                               ^~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_hardware.cpp:61:25: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   61 |                         mapping->control_cpus->begin(),
+      |                         ^~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_hardware.cpp:70:66: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   70 |         controls.hardware_identity, controls.hardware_prestate, *mapping->control_cpus);
+      |                                                                  ^~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_hardware.cpp:151:9: error: empty catch statements hide issues; to handle exceptions appropriately, consider re-throwing, handling, or avoiding catch altogether [bugprone-empty-catch,-warnings-as-errors]
+  151 |       } catch (...) {
+      |         ^
+Suppressed 111 warnings (111 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+4 warnings treated as errors

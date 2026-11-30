@@ -1,0 +1,8 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+[1/5] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_hardware.dir/src/runner/stage18_pilot_hardware.cpp.o
+[2/5] Linking CXX static library libcpu_prefetch_stage18_pilot_hardware.a
+[3/5] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_hardware_tests.dir/tests/stage18_pilot_hardware_test.cpp.o
+[4/5] Linking CXX executable cpu_prefetch_stage18_pilot_hardware_tests

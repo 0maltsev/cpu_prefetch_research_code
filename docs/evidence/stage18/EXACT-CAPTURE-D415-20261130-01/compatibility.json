@@ -1,0 +1,11 @@
+{
+  "base_revision": "d0f67ab",
+  "ceiling_report_semantics_unchanged": true,
+  "execution_authority": false,
+  "old_ceiling_report_sha256": "d2f134f483c95c56c54a3f3a8d3ed748cecf95c4a4addb0ed73e37068e5587fe",
+  "old_ceiling_request_sha256": "fd76c0cc94479ca444f4b21d773600ae03d09b98752f8aa81be192c644764087",
+  "old_python_wrapper_unchanged": true,
+  "parser_cpp_intentionally_extended": true,
+  "science_unchanged": true,
+  "stage17_implementation_unchanged": true
+}

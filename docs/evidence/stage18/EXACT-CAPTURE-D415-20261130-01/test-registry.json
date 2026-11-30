@@ -1,0 +1,124 @@
+{
+  "variants": [
+    {
+      "variant": "dev-gcc16",
+      "tests": [
+        {
+          "name": "analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_pilot_exact_v1",
+          "labels": [
+            "analysis",
+            "pilot",
+            "python",
+            "synthetic"
+          ],
+          "timeout_seconds": 900.0
+        }
+      ]
+    },
+    {
+      "variant": "asan-ubsan-gcc",
+      "tests": [
+        {
+          "name": "analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement",
+          "labels": [
+            "analysis",
+            "pilot",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_pilot_exact_v1",
+          "labels": [
+            "analysis",
+            "pilot",
+            "python",
+            "synthetic"
+          ],
+          "timeout_seconds": 900.0
+        }
+      ]
+    }
+  ]
+}

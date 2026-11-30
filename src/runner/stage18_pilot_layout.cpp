@@ -202,8 +202,10 @@ struct Context final {
   std::size_t distance;
   std::string calibration;
 };
-} // namespace
-auto describe_pilot_layouts(Object request) -> protocol::Result<Object> {
+auto build_layouts(
+    Object request, const Value::Array* exact_sources = nullptr, bool tighten = false,
+    std::vector<std::shared_ptr<const PilotCaptureDefinition>>* definitions = nullptr)
+    -> protocol::Result<Object> {
   try {
     const Value full(std::move(request));
     const auto& doc = *full.as_object();
@@ -364,6 +366,9 @@ auto describe_pilot_layouts(Object request) -> protocol::Result<Object> {
       schedules.reserve(2U);
       const auto& phases = array(row, "phases", 2U);
       const auto& capacities = array(resources, "phase_capacity", 2U);
+      std::array<PilotCaptureSource, 2U> exact_bindings{};
+      std::array<std::uint64_t, 2U> exact_counts{};
+      std::array<std::size_t, 2U> source_ordinals{};
       for (std::size_t phase = 0U; phase < 2U; ++phase) {
         const auto& p = item(phases[phase]);
         fields(p,
@@ -394,7 +399,29 @@ auto describe_pilot_layouts(Object request) -> protocol::Result<Object> {
                                  number(p, "drain_duration_ticks")};
         const auto& id = bounded_id(p, "schedule_id");
         const auto& ns = bounded_id(p, "namespace_id");
-        schedules.push_back({origin, end, ceiling, identity<protocol::ScheduleId>(id),
+        auto offered = ceiling;
+        source_ordinals[phase] = source;
+        if (exact_sources) {
+          const auto& original = item((*exact_sources)[source]);
+          require(
+              text(original, "artifact_id") == id &&
+                  text(original, "namespace_id") == ns &&
+                  number(original, "origin_ticks") == origin &&
+                  number(original, "horizon_ticks") == end,
+              "Stage18 exact source identity/window differs from ceiling declaration");
+          offered = number(original, "offered_count");
+          require(offered <= ceiling,
+                  "Stage18 exact source count exceeds original ceiling");
+          exact_bindings[phase] = {id, hash(original, "canonical_sha256"), offered,
+                                   origin, end};
+          if (tighten) {
+            const auto bound = std::max<std::uint64_t>(1U, offered);
+            session.phases[phase].producer_attempt_limit = bound;
+            capacity[phase] = {bound, bound};
+          }
+        }
+        exact_counts[phase] = offered;
+        schedules.push_back({origin, end, offered, identity<protocol::ScheduleId>(id),
                              identity<protocol::NamespaceId>(ns)});
         Object paired;
         for (const auto key :
@@ -435,10 +462,44 @@ auto describe_pilot_layouts(Object request) -> protocol::Result<Object> {
           {{std::move(service), {schedules[0U], schedules[1U]}, {}}, {}},
           std::move(ctl),
           text(hardware, "software_prefetch_mapping_id")};
-      const auto layout = c::prospective_native_pilot_layout(native, context.data);
-      capture_reports.emplace_back(Object{{"execution_ordinal", numeric(ordinal)},
-                                          {"cell_ordinal", numeric(cell)},
-                                          {"expected_layout", layout_json(layout)}});
+      if (!exact_sources) {
+        const auto layout = c::prospective_native_pilot_layout(native, context.data);
+        capture_reports.emplace_back(Object{{"execution_ordinal", numeric(ordinal)},
+                                            {"cell_ordinal", numeric(cell)},
+                                            {"expected_layout", layout_json(layout)}});
+      } else {
+        Value expected_layout(nullptr);
+        const bool compatible = exact_counts[1U] != 0U;
+        std::shared_ptr<const PilotCaptureDefinition> definition;
+        if (compatible) {
+          auto parsed = PilotCaptureDefinition::create(std::move(native), context.data,
+                                                       exact_bindings, block,
+                                                       context_slot * 3U + load);
+          if (!parsed)
+            return protocol::Result<Object>::failure(parsed.errors());
+          definition = parsed.value();
+          expected_layout = layout_json(definition->expected_layout());
+        }
+        definitions->push_back(std::move(definition));
+        Value::Array capacities_json;
+        for (const auto& cap : capacity)
+          capacities_json.emplace_back(
+              Object{{"producer_primary_rows", numeric(cap.producer_primary_rows)},
+                     {"consumer_primary_rows", numeric(cap.consumer_primary_rows)}});
+        capture_reports.emplace_back(Object{
+            {"execution_ordinal", numeric(ordinal)},
+            {"cell_ordinal", numeric(cell)},
+            {"source_ordinals", numeric_array(source_ordinals)},
+            {"offered_counts", numeric_array(exact_counts)},
+            {"producer_attempt_limits",
+             Value(Value::Array{numeric(session.phases[0U].producer_attempt_limit),
+                                numeric(session.phases[1U].producer_attempt_limit)})},
+            {"phase_capacity", Value(std::move(capacities_json))},
+            {"status",
+             Value(std::string(compatible ? "NATIVE_LAYOUT_COMPUTED"
+                                          : "INCOMPATIBLE_EMPTY_MEASUREMENT"))},
+            {"expected_layout", std::move(expected_layout)}});
+      }
     }
     require(std::all_of(source_uses.begin(), source_uses.end(),
                         [](auto n) { return n == 10U; }),
@@ -464,6 +525,100 @@ auto describe_pilot_layouts(Object request) -> protocol::Result<Object> {
     return protocol::Result<Object>::failure({protocol::ErrorCategory::cross_field,
                                               "$stage18/layout", "S18-NATIVE-LAYOUT",
                                               e.what()});
+  }
+}
+} // namespace
+
+auto describe_pilot_layouts(Object request) -> protocol::Result<Object> {
+  return build_layouts(std::move(request));
+}
+
+struct ExactPilotFamilyState final {
+  Object report;
+  std::vector<std::shared_ptr<const PilotCaptureDefinition>> definitions;
+};
+auto ExactPilotFamily::report() const -> const Object& { return state_->report; }
+auto ExactPilotFamily::definition(std::size_t ordinal) const
+    -> protocol::Result<std::shared_ptr<const PilotCaptureDefinition>> {
+  using Result = protocol::Result<std::shared_ptr<const PilotCaptureDefinition>>;
+  if (ordinal >= state_->definitions.size() || !state_->definitions[ordinal])
+    return Result::failure(
+        {protocol::ErrorCategory::cross_field, "$stage18/capture",
+         "S18-EXACT-DEFINITION",
+         "capture ordinal invalid or incompatible empty measurement"});
+  return Result::success(state_->definitions[ordinal]);
+}
+auto ExactPilotFamily::parse(Object request)
+    -> protocol::Result<std::shared_ptr<const ExactPilotFamily>> {
+  using Result = protocol::Result<std::shared_ptr<const ExactPilotFamily>>;
+  try {
+    const Value full(std::move(request));
+    const auto& doc = *full.as_object();
+    std::size_t nodes = 0U, budget = 0U;
+    metadata_bound(full, 0U, nodes, budget);
+    fields(doc, {"schema_version", "capacity_policy", "ceiling_request",
+                 "source_bank_report_sha256", "source_bindings"});
+    require(text(doc, "schema_version") ==
+                "cpu-prefetch-stage18-exact-pilot-family-input/1",
+            "Stage18 exact family schema differs");
+    const auto& policy = text(doc, "capacity_policy");
+    require(policy == "PRESERVE_REQUESTED_BOUNDS" || policy == "TIGHT_EXACT_COUNTS_V1",
+            "Stage18 explicit capacity policy required");
+    const auto& bank_sha = hash(doc, "source_bank_report_sha256");
+    const auto& ceiling = object(doc, "ceiling_request");
+    // Never weaken or reinterpret D412's accepted ceiling entry. Validate it in
+    // full before applying the separate exact-count overlay, including zero rows.
+    auto admitted = describe_pilot_layouts(ceiling);
+    if (!admitted)
+      return Result::failure(admitted.errors());
+    const auto& sources = array(doc, "source_bindings", 288U);
+    std::set<std::string> artifacts, namespaces;
+    for (std::size_t i = 0U; i < sources.size(); ++i) {
+      const auto& row = item(sources[i]);
+      fields(row, {"source_ordinal", "artifact_id", "namespace_id", "canonical_sha256",
+                   "offered_count", "size_bytes", "origin_ticks", "horizon_ticks"});
+      const auto count = number(row, "offered_count");
+      require(number(row, "source_ordinal") == i && count <= 576460752303423487U &&
+                  number(row, "size_bytes") == count * 8U &&
+                  artifacts.insert(bounded_id(row, "artifact_id")).second &&
+                  namespaces.insert(bounded_id(row, "namespace_id")).second,
+              "Stage18 exact source catalog extent/order/identity differs");
+      static_cast<void>(hash(row, "canonical_sha256"));
+    }
+    auto state = std::make_shared<ExactPilotFamilyState>();
+    auto report = build_layouts(ceiling, &sources, policy == "TIGHT_EXACT_COUNTS_V1",
+                                &state->definitions);
+    if (!report)
+      return Result::failure(report.errors());
+    const auto canonical = protocol::json::canonicalize(full);
+    require(canonical.has_value(), "Stage18 exact input canonicalization failed");
+    state->report = std::move(report.value());
+    auto& out = state->report;
+    out["schema_version"] =
+        Value(std::string("cpu-prefetch-stage18-exact-pilot-family/1"));
+    out["ceiling_request_sha256"] = out.at("native_request_sha256");
+    out["native_request_sha256"] =
+        Value(workload::sha256(std::as_bytes(std::span(canonical.value().data(),
+                                                       canonical.value().size())))
+                  .hex());
+    out["source_count_basis"] =
+        Value(std::string("EXACT_ORIGINAL_COUNTS_PARENT_PROVENANCE"));
+    out["source_status"] =
+        Value(std::string("DECLARED_BINDINGS_NATIVE_BYTES_NOT_YET_LOADED"));
+    out.emplace("source_bank_report_sha256", Value(bank_sha));
+    out.emplace("capacity_policy", Value(policy));
+    const auto compatible = static_cast<std::uint64_t>(
+        std::count_if(state->definitions.begin(), state->definitions.end(),
+                      [](const auto& p) { return bool(p); }));
+    out.emplace("native_compatible_captures", numeric(compatible));
+    out.emplace("all_captures_native_compatible", Value(compatible == 1440U));
+    out.emplace("accepted_generation_verified", Value(false));
+    out.emplace("native_capture_plan_prepared", Value(false));
+    return Result::success(std::shared_ptr<const ExactPilotFamily>(
+        new ExactPilotFamily(std::move(state))));
+  } catch (const std::exception& e) {
+    return Result::failure({protocol::ErrorCategory::cross_field,
+                            "$stage18/exact-family", "S18-EXACT-FAMILY", e.what()});
   }
 }
 } // namespace cpu_prefetch::runner::stage18

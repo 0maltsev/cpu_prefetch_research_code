@@ -1,0 +1,240 @@
+{
+  "schema_version": "cpu-prefetch-stage18-engineering-evidence-manifest/1",
+  "base_revision": "d0f67ab",
+  "scope": "D415_EXACT_COUNT_LAYOUTS_OWNED_CAPTURE_DEFINITIONS_SOFTWARE_ONLY",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 2366,
+      "sha256": "0811304c22871d8780f7ed9d901ce9acf4ca4a95d305161c87b930b10844f235"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "size_bytes": 231866,
+      "sha256": "151637cc28a492a732fea6891319a14fad0bee1b27c5c6d7bee51502fbeb501c"
+    },
+    {
+      "path": "PLAN.md",
+      "size_bytes": 180976,
+      "sha256": "4188c9e919f3262e8b7363e497be9195c14d15b9cce4f034f442fca09d257fb1"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 187888,
+      "sha256": "a67f0adb7867940b79b64531977edd70bcdb6af407e53171905af65cc10fb472"
+    },
+    {
+      "path": "STATUS.md",
+      "size_bytes": 206805,
+      "sha256": "f6c164500cfc79740a93a1d52a2a11524565138284d620b260a3ab0a2b841fb1"
+    },
+    {
+      "path": "config/schemas/stage18-capture-templates-input-v1.schema.json",
+      "size_bytes": 24360,
+      "sha256": "7a5d783dde3d72e707e568e396ff718a861d23d6987b01de5a2ba8c0d0d838c7"
+    },
+    {
+      "path": "config/schemas/stage18-exact-pilot-family-input-v1.schema.json",
+      "size_bytes": 20361,
+      "sha256": "465af669963f45ec2f9abe769d0f90ce1a03f9fe74e16889d22f65bf2b096233"
+    },
+    {
+      "path": "config/schemas/stage18-exact-pilot-family-v1.schema.json",
+      "size_bytes": 10797,
+      "sha256": "fd84953501e8b26ec80eae0f619d70cd1cd0ff6ea089965fbeba2b95512a75b6"
+    },
+    {
+      "path": "config/schemas/stage18-source-bound-capture-templates-v1.schema.json",
+      "size_bytes": 7505,
+      "sha256": "44301765f50d0c45a6ea934ed13ac3583dda78d48fefec757f28684e5f4e1589"
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "size_bytes": 18423,
+      "sha256": "892305601e7d3ac22a0e411b2623b80222cb58cede0935664d1cec4383480e00"
+    },
+    {
+      "path": "docs/decisions/0415-stage18-exact-count-owned-capture-definitions.md",
+      "size_bytes": 4441,
+      "sha256": "de0b9921e8b50b7cba8bcb43016bd150e1da852824c7518c0ddd0cf03b19d678"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/REPORT.md",
+      "size_bytes": 7086,
+      "sha256": "9ba1881654e3405b5f2e6cf3fe019b7fbcb1d75fe3d6791b1569a46a82e12b1d"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/before.json",
+      "size_bytes": 285,
+      "sha256": "9291b971593ffa15a9f9485ac81d8ca6e2189cb088b8ae394e998cbb397d1a9b"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/build-reviewed.log",
+      "size_bytes": 700,
+      "sha256": "af4632a0ffbe4fe37ee9742b6eed986b9dd7c041793ff6b2a29813be90f492d0"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/build.log",
+      "size_bytes": 871,
+      "sha256": "6a51945a31be9f47ac90d36d3aaabc1057f16e1379ea65395234ccd49704500f"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/compatibility.json",
+      "size_bytes": 468,
+      "sha256": "28ec42238f2f8bf1a7e52c0fbd8db8fd3a0771ffc8e8c4ffe933f42c03197109"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/document-check-initial.log",
+      "size_bytes": 2898,
+      "sha256": "84c2ffce16699f09441c502e6a305adb496af9a6588b6ba4000bb22fd8262fdb"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/document-check.log",
+      "size_bytes": 2663,
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/document-scope.json",
+      "size_bytes": 2202,
+      "sha256": "41b735cdf394e2483a0be03d47e9e02dcd7f4f9abfe04195c1b842866b409721"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/exact-proof.json",
+      "size_bytes": 1315,
+      "sha256": "06c690e43f6ab725554fecde8954288fa32bb8db04f7db93c97b269f03b123e7"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/legacy-layout-replay.json",
+      "size_bytes": 1414,
+      "sha256": "fe30a5f4b247eb7ee770abacebb2ee97867761646e418cb6440c42dcad65170e"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/native-images.json",
+      "size_bytes": 655,
+      "sha256": "0d04ef926afe289daf71b2a491b6331f4cf9850f2364f4c614c1a266b8298099"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/native-test-build-fixed.log",
+      "size_bytes": 191,
+      "sha256": "54f3c17f9da3da9c820c4eb29cb7e859cbcbf4f14afb7faeeab7ca40e6b560a6"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/native-test-build.log",
+      "size_bytes": 4696,
+      "sha256": "4da696467346289184452b72b1fdaabc030ed1cae4decea39766b601757212af"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/native-tests.log",
+      "size_bytes": 1676,
+      "sha256": "9c86111a2cce2aadc37b74082dea9be3037672cc2784ae6b636370ecce2e7459"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/python-tests-reduced-rate.log",
+      "size_bytes": 108,
+      "sha256": "ecd3682acfe2809942ac36faf8fc1208d3dd19b10153c186dde85f3ee7f23319"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/python-tests.log",
+      "size_bytes": 1689,
+      "sha256": "83b76cbec5fd781728088740e2c6518baada8b2050f4aa4ec556e1d0c18ec7e7"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/regression-reviewed.log",
+      "size_bytes": 10916,
+      "sha256": "16c66adef6b61b25626cc0001c48f6ab96c74abbb104b02bfe818e84262dc3fa"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/repository-checks.log",
+      "size_bytes": 462,
+      "sha256": "f7968c1595c395760f34ded3eadb96dcb6c5afd3c3ca43d9be11c7ee15bef201"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/reproduce_exact.py",
+      "size_bytes": 3695,
+      "sha256": "d4c7579254398d2e941230ecadd85a6534d590562b8754c129f9b832c3e1d9eb"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/review.json",
+      "size_bytes": 1232,
+      "sha256": "6e3ec443f7bb95e6141c6a985be52c57671bd407f431c1a39f0b04a3c995766b"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/sanitizer-build.log",
+      "size_bytes": 1078,
+      "sha256": "a7e9f2bad3188a9faeb827b7e6037084c164ca880394775328883acbf3bb5c97"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/sanitizer-tests.log",
+      "size_bytes": 2162,
+      "sha256": "6dc308e2285ebbdac3a2d3a8acd6889d6644996110c320699a8792eb129726dd"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/source-bindings.json",
+      "size_bytes": 5448,
+      "sha256": "56c75a211b00c4557ff9d66f555397841941c54ac8c2ab32f54cf12df2eff0d6"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/static-analysis.log",
+      "size_bytes": 742,
+      "sha256": "3e7060946cbdfea29de1dd89bf76be839b46d6ab31571125d5db61e64f10143e"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/test-registry.json",
+      "size_bytes": 3474,
+      "sha256": "d171bbd871cbadb833ae96176ae6f0cbf3b09049caf62c195e3fb462bf181f8d"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/verification.json",
+      "size_bytes": 8529,
+      "sha256": "0293a376578c6226a6fb88c4b190a3900f7edb8d63d3977e938d4e6681cc74a3"
+    },
+    {
+      "path": "docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/verify_packet.py",
+      "size_bytes": 4116,
+      "sha256": "82cb8a54b5670cd98c3a509be58462c678ec3de6e7ea1dcdb126e2d29d73eed9"
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_capture.hpp",
+      "size_bytes": 3012,
+      "sha256": "384be968a859062be294693a2a70f04ef9cbbb9a5f69bc1a75c9b4076d715c05"
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_layout.hpp",
+      "size_bytes": 1110,
+      "sha256": "2858d63f8f866a003ec5d8a42d10dd5b9e1bc4545be2cee63d6a0ef83611ec5b"
+    },
+    {
+      "path": "src/runner/stage18_pilot_capture.cpp",
+      "size_bytes": 9836,
+      "sha256": "2ec5d904e43a8a3f7004db8435c22b2592c61ac033174afdd42f227462d29fb4"
+    },
+    {
+      "path": "src/runner/stage18_pilot_layout.cpp",
+      "size_bytes": 33028,
+      "sha256": "878cea9d071345bc98cb6f3afe8eee2a5b634f3125196e085e0dca7b84ded8d8"
+    },
+    {
+      "path": "tests/stage18_pilot_capture_test.cpp",
+      "size_bytes": 13934,
+      "sha256": "77c032e5ade8d283654aeba54f573d99dec943ee5772631776bcb14ee0e2ff9b"
+    },
+    {
+      "path": "tests/test_stage18_pilot_exact_v1.py",
+      "size_bytes": 13966,
+      "sha256": "3f98d230fa89e51e67eeedec94d6f3b5986627eeb78577c527805d6e393e7f63"
+    },
+    {
+      "path": "tools/stage18_pilot_exact_main.cpp",
+      "size_bytes": 9441,
+      "sha256": "e9a0460d3f6006d9156b232bd65e8e20a2dd73a0432d2e7e69df72dabb5357b7"
+    },
+    {
+      "path": "tools/stage18_pilot_exact_v1.py",
+      "size_bytes": 14782,
+      "sha256": "369f373aef0939dee4486180ef0668ba269c7dd8298856a092b3ebcdc56c2999"
+    }
+  ],
+  "manifest_self_excluded": true,
+  "new_research_measurements": 0,
+  "execution_authority": false
+}

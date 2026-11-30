@@ -386,7 +386,8 @@ target_include_directories(
     "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
 
 # D412 cold metadata calculator. It cannot dispatch the measurement runner.
-add_library(cpu_prefetch_stage18_pilot_layout STATIC src/runner/stage18_pilot_layout.cpp)
+add_library(cpu_prefetch_stage18_pilot_layout STATIC src/runner/stage18_pilot_layout.cpp
+  src/runner/stage18_pilot_capture.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_layout PUBLIC cpu_prefetch::calibration
   PRIVATE cpu_prefetch_project_options)
 add_executable(cpu_prefetch_stage18_pilot_layout_tool tools/stage18_pilot_layout_main.cpp)
@@ -401,6 +402,10 @@ target_link_libraries(cpu_prefetch_stage18_pilot_sources PUBLIC cpu_prefetch::pr
 add_executable(cpu_prefetch_stage18_pilot_sources_tool tools/stage18_pilot_sources_main.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_sources_tool PRIVATE
   cpu_prefetch_stage18_pilot_sources cpu_prefetch::workload cpu_prefetch_project_options)
+target_link_libraries(cpu_prefetch_stage18_pilot_layout PUBLIC cpu_prefetch_stage18_pilot_sources)
+add_executable(cpu_prefetch_stage18_pilot_exact_tool tools/stage18_pilot_exact_main.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_exact_tool PRIVATE
+  cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
 
 # The Stage 17 fixed worker is compiled into the production runner and calls
 # the accepted Q15/platform and calibration/data-plane implementations.  The
@@ -2158,6 +2163,16 @@ if(BUILD_TESTING)
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_layout_tool>")
   set_tests_properties(analysis.stage18_pilot_layout_v1 PROPERTIES
     LABELS "analysis;pilot;planning;synthetic;python" TIMEOUT 600)
+  add_executable(cpu_prefetch_stage18_pilot_capture_tests tests/stage18_pilot_capture_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_capture_tests PRIVATE
+    cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_pilot_capture_tests TEST_PREFIX "analysis.stage18_capture."
+    PROPERTIES LABELS "analysis\\;pilot\\;synthetic" TIMEOUT 60)
+  add_test(NAME analysis.stage18_pilot_exact_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_exact_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>")
+  set_tests_properties(analysis.stage18_pilot_exact_v1 PROPERTIES
+    LABELS "analysis;pilot;synthetic;python" TIMEOUT 900)
   add_executable(cpu_prefetch_stage18_pilot_sources_tests tests/stage18_pilot_sources_test.cpp)
   target_link_libraries(cpu_prefetch_stage18_pilot_sources_tests PRIVATE
     cpu_prefetch_stage18_pilot_sources cpu_prefetch::workload cpu_prefetch_project_options GTest::gtest_main)
@@ -2789,6 +2804,10 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_capture_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_capture.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_capture.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_exact_main.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_sources_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_sources.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_sources.cpp"
@@ -3135,6 +3154,9 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_capture_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_capture.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_exact_main.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_sources_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_sources.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sources_main.cpp"

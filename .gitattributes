@@ -22,3 +22,5 @@ docs/evidence/stage18/LAYOUT-D412-20261130-01/normal-build.log whitespace=-blank
 docs/evidence/stage18/LAYOUT-D412-20261130-01/targeted-static.log whitespace=-blank-at-eol
 # Preserve unittest's exact progress-line spacing in the D413 mutation diagnostic.
 docs/evidence/stage18/SOURCES-D413-20261130-01/review-mutant.log whitespace=-blank-at-eol
+# Preserve exact D415 initial test compiler diagnostics, including Ninja spacing.
+docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/native-test-build.log whitespace=-blank-at-eol

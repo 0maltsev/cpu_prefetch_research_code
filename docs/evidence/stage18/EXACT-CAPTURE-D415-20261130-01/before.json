@@ -1,0 +1,8 @@
+{
+  "base_revision": "d0f67ab",
+  "gap": "D412 layouts use ceilings; D414 decoded pairs do not yet bind owned native capture definitions",
+  "exact_family_adapter_present": false,
+  "capture_component_present": false,
+  "new_research_measurements": 0,
+  "execution_authority": false
+}

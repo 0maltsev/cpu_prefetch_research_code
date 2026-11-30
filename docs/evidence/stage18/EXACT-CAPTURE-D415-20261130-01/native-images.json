@@ -1,0 +1,18 @@
+{
+  "clean_production_release_qualified": false,
+  "execution_authority": false,
+  "images": [
+    {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_exact_tool",
+      "qualification_scope": "DEVELOPMENT_SOFTWARE_ONLY",
+      "sha256": "87b481263f10d324b6f59c3718ae32d17d091d450d9a41d3bb5a3b96ba7f7c56",
+      "size_bytes": 18326976
+    },
+    {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_exact_tool",
+      "qualification_scope": "DEVELOPMENT_SOFTWARE_ONLY",
+      "sha256": "f03f83b8563088ce0c30ecd125e9918a200a9f0074cf3dc84a816885b11cddc1",
+      "size_bytes": 61283176
+    }
+  ]
+}

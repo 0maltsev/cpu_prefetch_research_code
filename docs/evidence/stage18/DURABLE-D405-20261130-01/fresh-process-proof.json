@@ -1,0 +1,61 @@
+{
+  "address_space_cap_bytes": 1073741824,
+  "affinity_requested": 2,
+  "affinity_verified": [
+    2
+  ],
+  "cpu_cap_seconds": [
+    150,
+    160
+  ],
+  "data_files_written": 0,
+  "elapsed_ns": 9181914938,
+  "execution_authority": false,
+  "fully_read_archive_count": 1,
+  "implementation_sha256": "9bade4a2548a47dd9be813db8098dc4ae714dd8a4e412fbae1721cb07fbb3539",
+  "metadata_references_replayed": 6,
+  "new_research_measurements": 0,
+  "post_study_units": [
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n",
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n"
+  ],
+  "profile": {
+    "checksum": 1,
+    "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZIGZAG-BYTEPLANES8-ZSTD157-L3-W22-v2",
+    "content_size": 1,
+    "dictionary_id": 0,
+    "implementation_sha256": "9bade4a2548a47dd9be813db8098dc4ae714dd8a4e412fbae1721cb07fbb3539",
+    "level": 3,
+    "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+    "window_log": 22,
+    "worker_threads": 1,
+    "zigzag_image_sha256": "317390e9a5b7398a76c8e8239f1fefb9218dd4c7fef9cc060b8974197c248f37",
+    "zigzag_implementation_sha256": "c272df4b4c2b6ed02bed046c90205d724cf833cd6db676e9bfd3cb83c9a6c37e",
+    "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+    "zstd_version": "1.5.7"
+  },
+  "qualification_root": "/home/omaltsev/stage18-d405-software-qfw1g__m/store",
+  "readbacks": [
+    {
+      "backend": "native",
+      "canonical_bytes": 160263040,
+      "canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739",
+      "elapsed_ns": 1480155052
+    },
+    {
+      "backend": "reference",
+      "canonical_bytes": 160263040,
+      "canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739",
+      "elapsed_ns": 7632861665
+    }
+  ],
+  "release_authority": false,
+  "scope_sha256": "4992c378f268a4521d6a8c571aca972a5857cc65fbcc72f0a2c91f26f38794a5",
+  "source_proof_sha256": "6f91dc69062e66f1a1ad62581968a2526107530af1a06808a47375f75a88b441",
+  "status": "PASSED",
+  "store_usage": [
+    75456512,
+    33
+  ],
+  "wall_cap_seconds": 180
+}

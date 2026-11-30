@@ -1,0 +1,41 @@
+{
+  "active_read_times": [
+    {
+      "active_ns": 43121823962,
+      "backend": "native",
+      "calls": 12,
+      "canonical_bytes": 6667141176
+    },
+    {
+      "active_ns": 304629196026,
+      "backend": "reference",
+      "calls": 12,
+      "canonical_bytes": 6667141176
+    }
+  ],
+  "complete_physical_and_canonical_hashes_verified": true,
+  "elapsed_ns": 499462776235,
+  "execution_authority": false,
+  "fresh_process_complete_readbacks": 2,
+  "fresh_process_elapsed_ns": 9181914938,
+  "fresh_process_fully_read_archive_count": 1,
+  "fresh_process_metadata_references_replayed": 6,
+  "joined_canonical_bytes": 1800115920,
+  "joined_recipe_count": 2,
+  "new_primary_container_bytes": 75330515,
+  "new_research_measurements": 0,
+  "primary_canonical_bytes": 2222380392,
+  "publish_joined_elapsed_ns": 171031774185,
+  "release_authority": false,
+  "reopened_complete_joined_readbacks": 4,
+  "reopened_joined_elapsed_ns": 181424600395,
+  "source_archives": 4,
+  "source_bindings_sha256": "7d9c857ad8b423dd59ad6fdc6041f858549872ec03670ee60c07b1ed2478f4ee",
+  "source_publication_elapsed_ns": 146696730133,
+  "stand_proof_sha256": "6f91dc69062e66f1a1ad62581968a2526107530af1a06808a47375f75a88b441",
+  "status": "PASSED",
+  "store_allocated_charge_bytes": 75456512,
+  "whole_capture_matrix_or_future_budget_qualified": false,
+  "write_and_read_times_are_nested_not_additive": true,
+  "write_with_source_walk_elapsed_ns": 30762937915
+}

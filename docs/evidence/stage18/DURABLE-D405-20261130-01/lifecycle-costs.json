@@ -1,0 +1,47 @@
+{
+  "conditional_pilot_serial_full_proof_seconds_analogy": {
+    "denominator": 694493872500000,
+    "numerator": 4309643295740545086893
+  },
+  "conditional_pilot_serial_transaction_seconds_analogy": {
+    "denominator": 1736234681250000,
+    "numerator": 6853846691146999219421
+  },
+  "execution_authority": false,
+  "joined_processing_and_stage_overhead_fraction_of_total": {
+    "denominator": 499462776235,
+    "numerator": 120180155379
+  },
+  "limitations": [
+    "one historical context/capture, not all settings or prospective long-window data",
+    "write includes reading/decoding old archives; future raw source I/O differs",
+    "joined stages include reference/native dependency reads and reconstruction",
+    "reopened proof passes include extra qualification work, not a production lower bound",
+    "new source generation, controls/dependence analysis, access/restoration and global inventory unqualified",
+    "no serial analogy is a future ETA, resource upper bound or permission to collect"
+  ],
+  "measured_cold_transaction_elapsed_ns": 317728504318,
+  "measured_joined_processing_and_stage_overhead_ns": 120180155379,
+  "measured_joined_read_active_ns": 232276219201,
+  "measured_joined_total_elapsed_ns": 352456374580,
+  "measured_native_read_active_ns": 43121823962,
+  "measured_other_setup_elapsed_ns": 309671522,
+  "measured_reference_read_active_ns": 304629196026,
+  "measured_reopened_joined_elapsed_ns": 181424600395,
+  "measured_source_canonical_bytes": 2222380392,
+  "measured_total_elapsed_ns": 499462776235,
+  "measured_write_including_source_walk_ns": 30762937915,
+  "nested_timings_must_not_be_added": true,
+  "proposed_future_budget_sha256": "b02c43a77dc89f2ff931ddddcae38c805bce74d57f872f6ea02494f72ce017b8",
+  "reference_read_fraction_of_total": {
+    "denominator": 499462776235,
+    "numerator": 304629196026
+  },
+  "release_authority": false,
+  "scientific_counts_or_codec_activated": false,
+  "seven_day_pilot_cap_feasibility_qualified": false,
+  "stand_proof_sha256": "6f91dc69062e66f1a1ad62581968a2526107530af1a06808a47375f75a88b441",
+  "status": "MEASURED_COMPONENTS_AND_UNQUALIFIED_ANALOGIES",
+  "summary_sha256": "a778e7e777e46a41843a6fd7d8582ef7ed78bf92e9b3da2bfc323db794e32a8a",
+  "whole_campaign_eta_qualified": false
+}

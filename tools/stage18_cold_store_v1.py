@@ -15,6 +15,7 @@ import secrets
 import stat
 
 import stage18_cold_archive_v1 as archive
+import stage18_cold_archive_v2 as archive_v2
 import stage18_join_reconstruction_v1 as joined
 import stage18_source_recipe_v1 as source
 
@@ -58,7 +59,7 @@ def _new(directory,name,data):
 class Store:
     @staticmethod
     def initialize(root,*,store_id,codec,limits):
-        need(type(codec) is archive.Codec and type(limits) is Limits,'explicit codec/limits')
+        need(type(codec) in (archive.Codec,archive_v2.Codec) and type(limits) is Limits,'explicit codec/limits')
         limits.check();root=Path(root)
         need(root.is_absolute() and '..' not in root.parts
              and not any(p.is_symlink() for p in (root,*root.parents)),'canonical new root required')
@@ -81,7 +82,7 @@ class Store:
 
     def __init__(self,root,*,scope_sha256,codec,limits):
         self.root=Path(root);self.scope_sha256=archive.sha(scope_sha256)
-        need(type(codec) is archive.Codec and type(limits) is Limits,'explicit codec/limits')
+        need(type(codec) in (archive.Codec,archive_v2.Codec) and type(limits) is Limits,'explicit codec/limits')
         self.codec,self.limits=codec,limits;self.fd=None;self.fds={};self.poisoned=False
 
     def __enter__(self):

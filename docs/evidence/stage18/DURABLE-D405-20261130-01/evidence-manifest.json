@@ -1,0 +1,197 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "0ebea9786de7d9f6b948230c72f068e565c6148a3a52030a64b73eafe44cfeda",
+      "size_bytes": 219542
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "49696af644a5b0f6ecf7f3ebb469de55d709b7855cd65d24611da73bef459dd3",
+      "size_bytes": 171717
+    },
+    {
+      "path": "README.md",
+      "sha256": "23517964e1fcd531db42d6670971b4fcc062f8310669cf85d905d77181b3bc74",
+      "size_bytes": 178629
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "d86f4f81d269474876bfff7e6d7575723df02d1845a6bebc9e0bfe404152061d",
+      "size_bytes": 197546
+    },
+    {
+      "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+      "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+      "size_bytes": 18224
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+      "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+      "size_bytes": 8722
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "a452a5f255e3d49c9063f53947fa92c8428727702f2cc20d4f6379b842ba110a",
+      "size_bytes": 11867
+    },
+    {
+      "path": "docs/decisions/0405-stage18-zigzag-durable-software-profile.md",
+      "sha256": "7878906595dc964f801ae8b89159f8006d9d5c5e6118048c383bfabd6c0e9c0f",
+      "size_bytes": 5778
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/REPORT.md",
+      "sha256": "a44a97cc0033ee1278502e11f0dca6869851be43a7aaa0e0a5333f28cdd86b2c",
+      "size_bytes": 8949
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/document-baseline-check.log",
+      "sha256": "532d48bd5db5e9e4dcb85a2517c5fa5070bc6a4f5a9a1e59fe714beb925e7d55",
+      "size_bytes": 170
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/fresh-process-body.py",
+      "sha256": "a2d5ce3f4743afa6a0df5789cd015881eb1f0ea08f07217b830ba7433d60d752",
+      "size_bytes": 2689
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/fresh-process-input.json",
+      "sha256": "2c8ebde4aa5162662e46c6d0cb2fbb6c467366607d501cf6eff804028333415c",
+      "size_bytes": 1477
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/fresh-process-launcher.py",
+      "sha256": "cdd042fd5c51f0b6ecd892cc89e2cd07079300890519fd197e0954403dcf805a",
+      "size_bytes": 620625
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/fresh-process-progress.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/fresh-process-proof.json",
+      "sha256": "c94706b117ae8230bcfd03925311500ddc5c9d53e37190cf018c8e4f38ae98f8",
+      "size_bytes": 2163
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/lifecycle-costs.json",
+      "sha256": "a15dde742db1388ddc66fe2717fa12734f89c179a832d1995da8829e4ef7e9c8",
+      "size_bytes": 2268
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/predictor-asan-ubsan.log",
+      "sha256": "68a63af4e54ea34aff923a992eb72da34476b8db71a63eac1990590b86339857",
+      "size_bytes": 44
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/probe-body.py",
+      "sha256": "355a442cc1e349bf2e1bf667bb4ecbe6f5e20a5f0ef2f1cacb12167bcd29d572",
+      "size_bytes": 13140
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/probe-launcher.py",
+      "sha256": "67351719d606744216d7e407730efdda7bad084f9c252c80db5e15e124ba0b1a",
+      "size_bytes": 629759
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/python-v2-final.log",
+      "sha256": "8b3915197c78784b0d199da920bba2e0dbe5d2de5e878adce2f339c64e9ff7ec",
+      "size_bytes": 144
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/python-v2.log",
+      "sha256": "d59fec1aebd191524c309580890160ff14118c95acfe165488285ee248692714",
+      "size_bytes": 143
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/repository-checks.log",
+      "sha256": "0538c1af619d1e4f0af6ddf3cfd7d25d4fc81fbfe5616781fc4362520d7fc984",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/source-bindings.json",
+      "sha256": "7d9c857ad8b423dd59ad6fdc6041f858549872ec03670ee60c07b1ed2478f4ee",
+      "size_bytes": 2524
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/stage18-regression.log",
+      "sha256": "83f70a454d22603c78d8b6d01209cf24817699062b30df843f5aeeff733eb7ff",
+      "size_bytes": 2557
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/stand-progress.log",
+      "sha256": "5e63d407d8a80a75c363f94f3f37467f3f05b6aceead7f4995f3f523b357fa84",
+      "size_bytes": 708
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/stand-proof.json",
+      "sha256": "6f91dc69062e66f1a1ad62581968a2526107530af1a06808a47375f75a88b441",
+      "size_bytes": 24048
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/summary.json",
+      "sha256": "a778e7e777e46a41843a6fd7d8582ef7ed78bf92e9b3da2bfc323db794e32a8a",
+      "size_bytes": 1437
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/verify_lifecycle_costs.py",
+      "sha256": "9570f79f25f6a67e8ac2e8a91ebcc436ac0e610dabfc55b34253077a96b21543",
+      "size_bytes": 3921
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/verify_proof.py",
+      "sha256": "c3a0cc43449c243617afd0e096a4c5aaeb8c6d64c43adaa26b64ff7643cb4283",
+      "size_bytes": 8732
+    },
+    {
+      "path": "docs/evidence/stage18/DURABLE-D405-20261130-01/zigzag-asan-ubsan.log",
+      "sha256": "e65687bedc36f0f9bc70fcca1271c55d0e47a0e81aaaaee956c59c2732544af9",
+      "size_bytes": 49
+    },
+    {
+      "path": "tests/test_stage18_cold_store_v1.py",
+      "sha256": "ebdb4021605364379c81eeae26aad9356ec8ef0c19644c55a5eb6d4e1caa4902",
+      "size_bytes": 28372
+    },
+    {
+      "path": "tests/test_stage18_cold_store_v2.py",
+      "sha256": "346be3734bd7635e8efc38d6899ffea2588bbf7948e5ee65e170fe5cf8bcfcc6",
+      "size_bytes": 8387
+    },
+    {
+      "path": "tools/stage18_cold_archive_v1.py",
+      "sha256": "9d9ea8fac850a9319a6dfd8b361f556f8ed6fe4f96765c834bf1b70d1f9700f5",
+      "size_bytes": 15454
+    },
+    {
+      "path": "tools/stage18_cold_archive_v2.py",
+      "sha256": "9c09cc7af83a695ad4c58d72559c3fe840ee5da85975ce3b0ab932de3c473bde",
+      "size_bytes": 7564
+    },
+    {
+      "path": "tools/stage18_cold_store_v1.py",
+      "sha256": "7682c95baf23395fdb4a86266e036d0ec2b80c753108918159c9b2a23a81a50f",
+      "size_bytes": 24452
+    },
+    {
+      "path": "tools/stage18_zigzag_byteplanes_native_v1.cpp",
+      "sha256": "06017a8061c628691adacb6f6d0314d4cd3115ae425a19b970dddfe7e62ff5b5",
+      "size_bytes": 2659
+    },
+    {
+      "path": "tools/stage18_zigzag_byteplanes_v1.py",
+      "sha256": "a57acb20ceb481197e97d9ff02a65aecd51777e108a6ef0b2546c7e38911598f",
+      "size_bytes": 3519
+    }
+  ],
+  "phase18_authority": false,
+  "schema_version": "cpu-prefetch-stage18-evidence-hashes/1"
+}

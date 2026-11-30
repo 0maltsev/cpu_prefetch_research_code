@@ -1,0 +1,69 @@
+{
+  "accepted_research_sources_generated": false,
+  "artifacts": [
+    {
+      "file_name": "s18-e0-checkpoint.json",
+      "sha256": "e8e97e5fa52251343bd945976154fd099eb4fa531993b6d0b734b14572908378",
+      "size_bytes": 7898
+    },
+    {
+      "file_name": "s18-e0-control.json",
+      "sha256": "bb43c5eb71373541469433ba15a95c259624d05cbb8d1194e44c4ce51d8acbb9",
+      "size_bytes": 18205
+    },
+    {
+      "file_name": "s18-e0-measurement-consumer.bin",
+      "sha256": "f83b021915d0f624fdb09b6cec4733f5877400bc4a9c887dfdc742db27b1bb1b",
+      "size_bytes": 864
+    },
+    {
+      "file_name": "s18-e0-measurement-producer.bin",
+      "sha256": "d4b6f4d00f3a65fdbf5e5f47b782e78a08d14077669f3b8bc6060bc1d9254080",
+      "size_bytes": 1024
+    },
+    {
+      "file_name": "s18-e0-node-order.bin",
+      "sha256": "d6597ed19d358be4e15fcd8a02d4a4c92da187fad21f5ff71ecf1f726fb99678",
+      "size_bytes": 32776
+    },
+    {
+      "file_name": "s18-e0-warmup-consumer.bin",
+      "sha256": "ec65e8833a50aa3e80dc26228af9f698fcff975a8a989a30e654221a36a500fc",
+      "size_bytes": 896
+    },
+    {
+      "file_name": "s18-e0-warmup-producer.bin",
+      "sha256": "5613203a9d8f057a1c75a7b76e07302131f9efe79d85bb95cd5065f80a544787",
+      "size_bytes": 1056
+    }
+  ],
+  "capture_and_final_checkpoint_bindings_checked": true,
+  "checkpoint_schema_mutants_rejected": 8,
+  "cleanup_observations_constructed": true,
+  "data_kind": "TEST_LINKED_WORKER_AND_ORIGINAL_CHECKPOINT_ONLY",
+  "durable_archive_custody_verified": false,
+  "execution_authority": false,
+  "joined_phases": [
+    {
+      "joined_sha256": "d8635ac62d84e0b4638a6d3d71fc93553d89efd5fa48b8c810755998be099f07",
+      "joined_size_bytes": 1344,
+      "rows": 4
+    },
+    {
+      "joined_sha256": "1b3ca97f6f84b1e50c58901eb123f6abb305a8ca011df8b3e70c9e5bf6b61a60",
+      "joined_size_bytes": 1312,
+      "rows": 4
+    }
+  ],
+  "native_envelope_executed": false,
+  "native_envelope_explicitly_link_wrapped": true,
+  "native_image_sha256": "b52c80ca2ad7bee651a5f6065ceaa3f5e306c312e95829ed19c3e790b043878b",
+  "operational_window_started": false,
+  "original_artifact_count": 7,
+  "phase18_authority": false,
+  "physical_cleanup_verified": false,
+  "primary_effective_count_qualified": false,
+  "research_measurements": 0,
+  "stand_commands": 0,
+  "whole_process_memory_qualified": false
+}

@@ -281,16 +281,23 @@ void bind(const BoundPilotCapture& bound, const PilotPublicationBinding& binding
 }
 class VerifiedSink final : public stage17::ArtifactSink {
 public:
-  VerifiedSink(stage17::ArtifactSink& sink, PilotPublicationLimits limits)
+  VerifiedSink(stage17::ArtifactSink& sink, PilotPublicationLimits limits,
+               detail::PublicationJournal* journal)
       : sink_(sink), remaining_(limits.total_output_bytes),
-        deadline_(limits.deadline_monotonic_ns) {}
+        deadline_(limits.deadline_monotonic_ns), journal_(journal) {
+    bindings.reserve(6U);
+  }
   auto publish(stage17::ArtifactPayload a)
       -> protocol::Result<stage17::ArtifactBinding> override {
     before(deadline_);
     need(a.bytes.size() <= remaining_, "Stage18 output quota exhausted");
-    const stage17::ArtifactBinding expected{
-        a.role,      a.schema_identity, a.media_type,
-        a.file_name, a.bytes.size(),    workload::sha256(a.bytes).hex()};
+    stage17::ArtifactBinding expected{a.role,         a.schema_identity,
+                                      a.media_type,   a.file_name,
+                                      a.bytes.size(), workload::sha256(a.bytes).hex()};
+    if (journal_) {
+      ++journal_->write_attempts;
+      journal_->unconfirmed_write_may_exist = true;
+    }
     auto result = sink_.publish(std::move(a));
     need(result.has_value(), "Stage18 sink failed; partial originals retained");
     const auto& b = result.value();
@@ -299,6 +306,10 @@ public:
              b.size_bytes == expected.size_bytes && b.sha256 == expected.sha256,
          "Stage18 sink returned a false artifact binding");
     remaining_ -= b.size_bytes;
+    if (journal_) {
+      journal_->verified.push_back(std::move(expected));
+      journal_->unconfirmed_write_may_exist = false;
+    }
     bindings.push_back(b);
     before(deadline_);
     return result;
@@ -308,13 +319,12 @@ public:
 private:
   stage17::ArtifactSink& sink_;
   std::uint64_t remaining_, deadline_;
+  detail::PublicationJournal* journal_;
 };
-} // namespace
-
-auto publish_pilot_capture(stage17::ArtifactSink& sink, const BoundPilotCapture& bound,
-                           const PilotPublicationBinding& binding,
-                           const c::NativePilotPublicationView& view,
-                           PilotPublicationLimits limits)
+auto publish_capture(stage17::ArtifactSink& sink, const BoundPilotCapture& bound,
+                     const PilotPublicationBinding& binding,
+                     const c::NativePilotPublicationView& view,
+                     PilotPublicationLimits limits, detail::PublicationJournal* journal)
     -> protocol::Result<std::vector<stage17::ArtifactBinding>> {
   try {
     const auto clock = now();
@@ -344,7 +354,7 @@ auto publish_pilot_capture(stage17::ArtifactSink& sink, const BoundPilotCapture&
              std::numeric_limits<std::uint64_t>::max() / 8U,
          "Stage18 node extent overflow");
     charge(view.shared.node_order.size() * 8U);
-    VerifiedSink checked(sink, limits);
+    VerifiedSink checked(sink, limits, journal);
     const auto ordinal = number(frozen.prospective_capture, "execution_ordinal");
     const auto base = "s18-e" + std::to_string(ordinal);
     auto doc = detail::capture_payloads(checked, base, view);
@@ -381,4 +391,55 @@ auto publish_pilot_capture(stage17::ArtifactSink& sink, const BoundPilotCapture&
          "S18-PUBLICATION", e.what()});
   }
 }
+} // namespace
+auto publish_pilot_capture(stage17::ArtifactSink& sink, const BoundPilotCapture& bound,
+                           const PilotPublicationBinding& binding,
+                           const c::NativePilotPublicationView& view,
+                           PilotPublicationLimits limits)
+    -> protocol::Result<std::vector<stage17::ArtifactBinding>> {
+  return publish_capture(sink, bound, binding, view, limits, nullptr);
+}
+namespace detail {
+void preflight_pilot_worker(const BoundPilotCapture& bound,
+                            const PilotPublicationBinding& binding,
+                            PilotPublicationLimits limits) {
+  const auto clock = now();
+  need(clock < limits.deadline_monotonic_ns &&
+           limits.deadline_monotonic_ns - clock <= 604800000000000U &&
+           limits.total_output_bytes > 0U && limits.encoded_control_bytes > 0U &&
+           limits.input_items > 0U && limits.input_text_bytes > 0U,
+       "Stage18 finite worker publication quotas/deadline required");
+  const auto p = bound.plan();
+  const auto& layout = bound.definition().expected_layout();
+  const c::NativePilotCaptureResult unknown{};
+  const platform::PrefetchReadbackPreparation hardware{};
+  const c::NativePilotPublicationView v{
+      unknown, layout, {{}, {}, {}, {}, {}, hardware, {}, {}, {}}, p.capture.shared};
+  Work work{limits.input_items, limits.input_text_bytes, limits.deadline_monotonic_ns};
+  bind(bound, binding, v, work);
+  auto remaining = limits.total_output_bytes;
+  const auto charge = [&](std::uint64_t n) {
+    need(n <= remaining, "Stage18 maximum raw/node/control reserve exceeds quota");
+    remaining -= n;
+  };
+  charge(limits.encoded_control_bytes);
+  for (const auto& phase : layout.workers.phases) {
+    charge(phase.raw.producer_bytes);
+    charge(phase.raw.consumer_bytes);
+  }
+  need(p.capture.shared.node_order.size() <=
+           std::numeric_limits<std::uint64_t>::max() / 8U,
+       "Stage18 worker node extent overflow");
+  charge(p.capture.shared.node_order.size() * 8U);
+}
+auto publish_pilot_capture_tracked(stage17::ArtifactSink& sink,
+                                   const BoundPilotCapture& bound,
+                                   const PilotPublicationBinding& binding,
+                                   const c::NativePilotPublicationView& view,
+                                   PilotPublicationLimits limits,
+                                   PublicationJournal& journal)
+    -> protocol::Result<std::vector<stage17::ArtifactBinding>> {
+  return publish_capture(sink, bound, binding, view, limits, &journal);
+}
+} // namespace detail
 } // namespace cpu_prefetch::runner::stage18

@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "name": "build",
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "--target",
+        "cpu_prefetch_stage18_pilot_worker_tests",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.88666509900031
+    },
+    {
+      "name": "tests",
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_worker\\.|analysis.stage18_native_worker_v1$)"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.7242978120011685
+    }
+  ]
+}

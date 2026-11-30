@@ -1,0 +1,47 @@
+[1/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_worker.cpp.
+31 warnings generated.
+[2/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp.
+62 warnings generated.
+[3/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_worker_test.cpp.
+140 warnings generated.
+[4/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_publication_test.cpp.
+212 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_worker_test.cpp:58:17: error: declaration uses identifier '__real_clock_gettime', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+   58 | extern "C" auto __real_clock_gettime(clockid_t, timespec*) noexcept -> int;
+      |                 ^~~~~~~~~~~~~~~~~~~~
+      |                 _real_clock_gettime
+   59 | extern "C" auto __wrap_clock_gettime(clockid_t id, timespec* value) noexcept -> int {
+   60 |   if (id == CLOCK_MONOTONIC && active() && active()->clock_override) {
+   61 |     const auto ns = active()->clock_override.value();
+   62 |     value->tv_sec = static_cast<time_t>(ns / 1000000000U);
+   63 |     value->tv_nsec = static_cast<long>(ns % 1000000000U);
+   64 |     return 0;
+   65 |   }
+   66 |   return __real_clock_gettime(id, value);
+      |          ~~~~~~~~~~~~~~~~~~~~
+      |          _real_clock_gettime
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_worker_test.cpp:59:17: error: an exception may be thrown in function '__wrap_clock_gettime' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+   59 | extern "C" auto __wrap_clock_gettime(clockid_t id, timespec* value) noexcept -> int {
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/../lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/optional:126:5: note: frame #0: unhandled exception of type 'bad_optional_access' may be thrown in function '__throw_bad_optional_access' here
+  126 |   { _GLIBCXX_THROW_OR_ABORT(bad_optional_access()); }
+      |     ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/../lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/x86_64-pc-linux-gnu/bits/c++config.h:262:42: note: expanded from macro '_GLIBCXX_THROW_OR_ABORT'
+  262 | #  define _GLIBCXX_THROW_OR_ABORT(_EXC) (throw (_EXC))
+      |                                          ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/../lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/optional:1286:2: note: frame #1: function 'value' calls function '__throw_bad_optional_access' here
+ 1286 |         __throw_bad_optional_access();
+      |         ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_worker_test.cpp:61:21: note: frame #2: function '__wrap_clock_gettime' calls function 'value' here
+   61 |     const auto ns = active()->clock_override.value();
+      |                     ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_worker_test.cpp:59:17: error: declaration uses identifier '__wrap_clock_gettime', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+   59 | extern "C" auto __wrap_clock_gettime(clockid_t id, timespec* value) noexcept -> int {
+      |                 ^~~~~~~~~~~~~~~~~~~~
+      |                 _wrap_clock_gettime
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_worker_test.cpp:61:21: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   61 |     const auto ns = active()->clock_override.value();
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+Suppressed 214 warnings (208 in non-user code, 6 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+4 warnings treated as errors

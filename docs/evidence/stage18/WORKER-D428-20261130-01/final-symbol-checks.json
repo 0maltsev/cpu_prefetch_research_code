@@ -1,0 +1,28 @@
+[
+  {
+    "name": "production-symbol",
+    "command": [
+      "nm",
+      "--undefined-only",
+      "build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_pilot_worker.a"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "af6153e2d3e7070559da94a46d25b2f737d0de1a6d689ae28ccb6220a98b826e",
+    "stdout_bytes": 2734,
+    "retained_symbol_lines": 1,
+    "selection": "Exact native function and explicit test wrap symbols only"
+  },
+  {
+    "name": "software-symbol",
+    "command": [
+      "nm",
+      "--defined-only",
+      "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_worker_tests"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "af1b709d91fd433e05c7989a9b23c60010b143f9cdfe449a73b7e3b429c9bfde",
+    "stdout_bytes": 2819492,
+    "retained_symbol_lines": 3,
+    "selection": "Exact native function and explicit test wrap symbols only"
+  }
+]

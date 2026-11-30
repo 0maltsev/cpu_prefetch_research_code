@@ -1,0 +1,34 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 226: analysis.stage18_worker.Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint
+ 1/11 Test #226: analysis.stage18_worker.Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint ...............   Passed    0.05 sec
+      Start 227: analysis.stage18_worker.Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker
+ 2/11 Test #227: analysis.stage18_worker.Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker ............   Passed    0.30 sec
+      Start 228: analysis.stage18_worker.Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite
+ 3/11 Test #228: analysis.stage18_worker.Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite ................   Passed    0.03 sec
+      Start 229: analysis.stage18_worker.Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation
+ 4/11 Test #229: analysis.stage18_worker.Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation ...............   Passed    0.04 sec
+      Start 230: analysis.stage18_worker.Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion
+ 5/11 Test #230: analysis.stage18_worker.Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion ..........   Passed    0.05 sec
+      Start 231: analysis.stage18_worker.Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct
+ 6/11 Test #231: analysis.stage18_worker.Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct .................   Passed    0.05 sec
+      Start 232: analysis.stage18_worker.Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty
+ 7/11 Test #232: analysis.stage18_worker.Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty ...   Passed    0.04 sec
+      Start 233: analysis.stage18_worker.Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry
+ 8/11 Test #233: analysis.stage18_worker.Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry ...........   Passed    0.07 sec
+      Start 234: analysis.stage18_worker.Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence
+ 9/11 Test #234: analysis.stage18_worker.Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence .................   Passed    0.05 sec
+      Start 235: analysis.stage18_worker.Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline
+10/11 Test #235: analysis.stage18_worker.Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline ...............   Passed    0.04 sec
+      Start 778: analysis.stage18_native_worker_v1
+11/11 Test #778: analysis.stage18_native_worker_v1 ............................................................................   Passed    0.24 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Label Time Summary:
+analysis     =   0.97 sec*proc (11 tests)
+pilot        =   0.97 sec*proc (11 tests)
+python       =   0.24 sec*proc (1 test)
+synthetic    =   0.97 sec*proc (11 tests)
+worker       =   0.97 sec*proc (11 tests)
+
+Total Test time (real) =   0.99 sec

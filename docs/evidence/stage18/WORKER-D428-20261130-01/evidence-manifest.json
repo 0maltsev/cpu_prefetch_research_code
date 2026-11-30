@@ -1,0 +1,314 @@
+{
+  "base_revision": "a49b437",
+  "execution_authority": false,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "f67080db6c858b61adf9c571ab92bc33dc64774c667e32543cf3ae7c0980ccf8",
+      "size_bytes": 3876
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "06f64c123e9b53cbc3b49969f4225c11f88d495cff57efbcd5c1eeafc39fac2e",
+      "size_bytes": 240973
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "4b9182a1524517952d83efeb9d55cf1cf017f673b190cdbcd183c355b37d98d0",
+      "size_bytes": 192671
+    },
+    {
+      "path": "README.md",
+      "sha256": "16345c6d28cf2827a790c73361a0e8ff041633b04ef09b1808393065dd9d831b",
+      "size_bytes": 199583
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "bf3558042b95e1a31a6874e11dc76db15be8225fb32f7d4b4d30a8ab4bb10891",
+      "size_bytes": 218500
+    },
+    {
+      "path": "config/schemas/stage18-pilot-capture-checkpoint-v1.schema.json",
+      "sha256": "e86e23ebfe24b9f9b6aa99831732d0be9fa6b53dd626553f10d9886b24dbe410",
+      "size_bytes": 33170
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "e143cec7f4e40cfdce73680c05d25e019b0a72b57314fb5108348bc82d20ad08",
+      "size_bytes": 25937
+    },
+    {
+      "path": "docs/decisions/0428-stage18-owned-native-worker-and-final-checkpoint.md",
+      "sha256": "19045b168da5ba6b506d59d57f00d70082a7ad1bbdcfab4d12eea5a4e8c51b1a",
+      "size_bytes": 4805
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/REPORT.md",
+      "sha256": "16031354676887699e272723e7dcc3bc465671c4e1c67279474c1dc911128e33",
+      "size_bytes": 3988
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/before.json",
+      "sha256": "a25c2d97c94283a32d7b6e586db1f90ec8a1ec4f737d6bdd234b918e103f5a60",
+      "size_bytes": 297
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/document-scope.json",
+      "sha256": "19e5056bc05b8906a2f91d667d8162e8b087afb3d4c15cc423efca7962b14b34",
+      "size_bytes": 2198
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/final-format.log",
+      "sha256": "2a2dfb33385f763495a7752721d7f4bcf54c5fe8cfbf144c88c3f1601c5a6653",
+      "size_bytes": 30
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/final-normal-build.log",
+      "sha256": "f2a3299882d0c4d833574be8ba1982822bd75c1a93929423473fc7472f3156bc",
+      "size_bytes": 188
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/final-normal-completion.json",
+      "sha256": "00402ffeafe501a7b914618eaa29c2ea122a62e4fa49217f98454fdf5c60940b",
+      "size_bytes": 959
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/final-normal-tests.log",
+      "sha256": "000bc446844ee4ea0fd3e3835d3e71f0369f6f3cfa89fa1d224f5106239525cd",
+      "size_bytes": 19540
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/final-normal-worker-proof.json",
+      "sha256": "70adffd7e97d5e12eb19563987eee6650dbd8b690cc86c491ee244d4fdc00a72",
+      "size_bytes": 2343
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/final-sanitizer-build.log",
+      "sha256": "f2a3299882d0c4d833574be8ba1982822bd75c1a93929423473fc7472f3156bc",
+      "size_bytes": 188
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/final-sanitizer-completion.json",
+      "sha256": "cfd33afd5b31e3ced2eac1306491a93e8f10ccce6f29503a6cf5abc5a1ca9efc",
+      "size_bytes": 969
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/final-sanitizer-tests.log",
+      "sha256": "7ef86140c80e6fe3c9f0088d7b64cf26f6729f00b8be3ebb3c1e6b3f56801cf9",
+      "size_bytes": 19695
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/final-sanitizer-worker-proof.json",
+      "sha256": "25e438be76ba11235d3154c0fcf7f6e5d609932da70bfb4e1398807f64efbebf",
+      "size_bytes": 2343
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/final-symbol-checks.json",
+      "sha256": "6e5508e4bb240d26fe6b7cb2d7a99829b066b09e70e1a0fb4b57371fe44219c5",
+      "size_bytes": 865
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/focused-completion.json",
+      "sha256": "b7df40a2594883d5a8a1020131487d6ee6140eda8a82633f15c63145bf1bd291",
+      "size_bytes": 446
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/focused-tests.log",
+      "sha256": "a172f215fd7800fbb0882813ec192af0e08258e7ec249d5e44eaf4b75704cc1c",
+      "size_bytes": 5222
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/initial-build.json",
+      "sha256": "793632d99a9c8da26ac2eb1d3892ac767a74a8bba92963eed0ba9b14baa14565",
+      "size_bytes": 373
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/initial-build.log",
+      "sha256": "ab76bdbb7243a5f5fbd53b72755978818a5f750f2a26b42655fad336af379eab",
+      "size_bytes": 1323
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/normal-build.log",
+      "sha256": "1049992c7b6390f32c14b6e94355d4315722b5255187e7521efae1d166b00411",
+      "size_bytes": 429
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/normal-completion.json",
+      "sha256": "94171831b1c34d082808fc71ae626d97a2c2a54c0cd640e05fcd9e7909de3058",
+      "size_bytes": 1332
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/normal-tests.log",
+      "sha256": "75055452eada1442ce065d872f02b0342faec1f3dcd323cb4eaa3140b1ebb769",
+      "size_bytes": 70615
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/normal-worker-proof.json",
+      "sha256": "bcf5cb54e03fb0fb63a271204a7d2dab8f98decef52c40229591e81f9167277d",
+      "size_bytes": 2343
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/production-symbol.log",
+      "sha256": "79a717992b684335daf86b2e421a8c7a878889438e424a292d25badca83d1e1a",
+      "size_bytes": 137
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/repository-checks-completion.json",
+      "sha256": "961a4afd3d02a32ea006a49f1e28c84f8a4e9979236193f0155fd21258ee4842",
+      "size_bytes": 357
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/repository-checks.log",
+      "sha256": "4f96a5bbc81827c57283a0c2a170159f086a223f149b76d227bf8e3f82448cb4",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/review-build.log",
+      "sha256": "5871d25cfab11c398098bdc180817a24047291c3a2869f3c98fef96d87916762",
+      "size_bytes": 576
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/review-completion.json",
+      "sha256": "d9a02017e400b21bda1b9c9b7f1533176ce148ddf58f47519b8d2269649d1e27",
+      "size_bytes": 759
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/review-tests.log",
+      "sha256": "2007ef5664f99635ad456a4b8a6658bb3051d4657c9adddcdb4e58a49bd0d847",
+      "size_bytes": 3240
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/sanitizer-build.log",
+      "sha256": "f4dd0d4912040edeacfa3d8bc3435942c52658b7efaedecf6e6ced0336cc914e",
+      "size_bytes": 1386
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/sanitizer-completion.json",
+      "sha256": "872c5d3a0accc05c4c34b99001a8aa9354bfefdfa15a87e77041b197577fe664",
+      "size_bytes": 1341
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/sanitizer-tests.log",
+      "sha256": "c1b43e8314eaf9f253241161b104645d54384ae32ede2cc0189ffd4968b1a724",
+      "size_bytes": 71133
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/sanitizer-worker-proof.json",
+      "sha256": "8e50279304b97f22552e9022bfe5e80e6c7408711634d1da12642e9a37aae567",
+      "size_bytes": 2343
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/software-symbol.log",
+      "sha256": "75d194d15eb78101f4e9cd3b8f4a13c89777d3e2ad80ccf91967091a47085617",
+      "size_bytes": 321
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/source-bindings.json",
+      "sha256": "bc94391478bad7cc56c11743558c4220fd95972d200d01ffbe12cc199b68197c",
+      "size_bytes": 20832
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/static-analysis-completion.json",
+      "sha256": "56290174cc7c3b121dce2eed827ef88db99717cb6d1d4f94a4a748790096c302",
+      "size_bytes": 560
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/static-analysis-initial.json",
+      "sha256": "e75603977dd07e5ce0f664d5b21c4e079276571d178c6bd7726a82fee5f908db",
+      "size_bytes": 724
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/static-analysis-initial.log",
+      "sha256": "83e85aa138e5c212e78812e3adebb09d7bf96d9ded1b1a1224034b9c133029bd",
+      "size_bytes": 1489
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/static-analysis-optional-review.json",
+      "sha256": "555f26272572709505f7b9e6c0089bac2359c15a772ec061051f29b2b1bb3f18",
+      "size_bytes": 724
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/static-analysis-optional-review.log",
+      "sha256": "64fa7f2f3590c91ac1a5c4f30db32713880ea6826eb402a3f754e9f3affbf026",
+      "size_bytes": 2499
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/static-analysis-wrapper-review.json",
+      "sha256": "a4b794860e77ffcba8fe288def1738d10ac44d580b467780483334b1129ab576",
+      "size_bytes": 723
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/static-analysis-wrapper-review.log",
+      "sha256": "989100938d6eabb0d72e5bf00cd86dce56c9f48b71ff0fe272f0f7d4224a3739",
+      "size_bytes": 4168
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/static-analysis.log",
+      "sha256": "ae884ff3dab7fdcc63e8080fba16bceed311810fa2793161c30657fd42fd43c6",
+      "size_bytes": 228
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/symbol-and-format-completion.json",
+      "sha256": "cbf6fb1809b0c1a3cb2a1d51bbc7f4f1ccd1bb0f975fd98849de2bc3c757f648",
+      "size_bytes": 1288
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/verification.json",
+      "sha256": "0f2067e44098fa21d8bce9b2080e53629b7a555d286b98b2171c37b9f407800c",
+      "size_bytes": 9723
+    },
+    {
+      "path": "docs/evidence/stage18/WORKER-D428-20261130-01/verify_packet.py",
+      "sha256": "0fe30776d2023b02427953a3db5ca9a4dbcf6ab6ec938ea1355c8e33f42d4a48",
+      "size_bytes": 4384
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_worker.hpp",
+      "sha256": "ba22a99fdbf75efba93bf6dc72b846e889d9a4619f40cc4b84f0a3bb09792093",
+      "size_bytes": 2161
+    },
+    {
+      "path": "src/runner/stage18_pilot_publication.cpp",
+      "sha256": "b99886e4189d0efc3224d030919745953e42e527c5ebca5375e08090c9f462c3",
+      "size_bytes": 21144
+    },
+    {
+      "path": "src/runner/stage18_pilot_publication_detail.hpp",
+      "sha256": "8313fbdb313972c8c2b1c94deec0d6fa2d887419b65f24671d1bbf6e5b258fc8",
+      "size_bytes": 1483
+    },
+    {
+      "path": "src/runner/stage18_pilot_worker.cpp",
+      "sha256": "7c2eb42693395fd0d40174b64afda90230ed23143d7c89ccca187376ad8ad1d7",
+      "size_bytes": 10176
+    },
+    {
+      "path": "tests/stage18_pilot_publication_test.cpp",
+      "sha256": "800db31662208cedd224047fc34ecf93977ae7d2a1142c6de6a61a020e2c7572",
+      "size_bytes": 6873
+    },
+    {
+      "path": "tests/stage18_pilot_worker_test.cpp",
+      "sha256": "9916b2bd7723413d730c9baec95db6d11cc74c10dd3d6425ab129394ee8011a5",
+      "size_bytes": 15285
+    },
+    {
+      "path": "tests/stage18_publication_test_support.hpp",
+      "sha256": "0987c5c6a927d42d6afec8d03d95e3282d8624f9efbf6521701d14150f46db8b",
+      "size_bytes": 17986
+    },
+    {
+      "path": "tests/test_stage18_native_worker_v1.py",
+      "sha256": "811d3246b39da17e691b9521915e129deb654881a68b303a86242ad5d00b50d0",
+      "size_bytes": 5872
+    }
+  ],
+  "research_measurements": 0,
+  "schema_version": "cpu-prefetch-stage18-d428-evidence-manifest/1",
+  "stand_commands": 0
+}

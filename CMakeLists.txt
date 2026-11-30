@@ -411,6 +411,9 @@ target_link_libraries(cpu_prefetch_stage18_pilot_publication PUBLIC
 add_library(cpu_prefetch_stage18_pilot_session STATIC src/runner/stage18_pilot_session.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_session PUBLIC
   cpu_prefetch_stage18_pilot_layout PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_pilot_worker STATIC src/runner/stage18_pilot_worker.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_worker PUBLIC
+  cpu_prefetch_stage18_pilot_publication PRIVATE cpu_prefetch_project_options)
 add_executable(cpu_prefetch_stage18_pilot_exact_tool tools/stage18_pilot_exact_main.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_exact_tool PRIVATE
   cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
@@ -2203,6 +2206,20 @@ if(BUILD_TESTING)
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_session_tests>")
   set_tests_properties(analysis.stage18_native_session_v1 PROPERTIES
     LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 180)
+  add_executable(cpu_prefetch_stage18_pilot_worker_tests tests/stage18_pilot_worker_test.cpp)
+  target_compile_definitions(cpu_prefetch_stage18_pilot_worker_tests PRIVATE CPU_PREFETCH_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+  target_link_libraries(cpu_prefetch_stage18_pilot_worker_tests PRIVATE
+    cpu_prefetch_stage18_pilot_worker cpu_prefetch_project_options GTest::gtest_main)
+  # Test-only ELF wrap: production library calls the native envelope directly.
+  target_link_options(cpu_prefetch_stage18_pilot_worker_tests PRIVATE
+    "-Wl,--wrap=_ZN12cpu_prefetch11calibration24run_native_pilot_captureERKNS0_22NativePilotCapturePlanENS0_22NativePilotPublicationE,--wrap=clock_gettime")
+  gtest_discover_tests(cpu_prefetch_stage18_pilot_worker_tests TEST_PREFIX "analysis.stage18_worker."
+    PROPERTIES LABELS "analysis\\;pilot\\;worker\\;synthetic" TIMEOUT 90)
+  add_test(NAME analysis.stage18_native_worker_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_worker_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_worker_tests>")
+  set_tests_properties(analysis.stage18_native_worker_v1 PROPERTIES
+    LABELS "analysis;pilot;worker;synthetic;python" TIMEOUT 120)
   add_test(NAME analysis.stage18_pilot_exact_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_exact_v1.py"
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>")
@@ -2885,6 +2902,10 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_worker.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_worker.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_publication_test_support.hpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_worker_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_session.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_session_test.cpp"
@@ -3246,6 +3267,8 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_worker.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_worker_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_session_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication.cpp"

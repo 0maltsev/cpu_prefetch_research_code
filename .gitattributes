@@ -36,3 +36,9 @@ docs/evidence/stage18/SESSION-D427-20261130-01/initial-build.log whitespace=-bla
 docs/evidence/stage18/SESSION-D427-20261130-01/first-build.log whitespace=-blank-at-eol
 docs/evidence/stage18/SESSION-D427-20261130-01/normal-tests.log whitespace=-blank-at-eol
 docs/evidence/stage18/SESSION-D427-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol
+
+# Preserve exact D428 raw diagnostic and verbose CTest spacing.
+docs/evidence/stage18/WORKER-D428-20261130-01/final-normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/WORKER-D428-20261130-01/final-sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/WORKER-D428-20261130-01/normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/WORKER-D428-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol

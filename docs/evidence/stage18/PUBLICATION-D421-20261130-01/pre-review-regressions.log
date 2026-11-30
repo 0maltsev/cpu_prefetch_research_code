@@ -1,0 +1,24 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 534: runner.formal_service_capture_validation
+1/5 Test #534: runner.formal_service_capture_validation ...   Passed    3.56 sec
+    Start 767: analysis.stage18_pilot_lifecycle_v1
+2/5 Test #767: analysis.stage18_pilot_lifecycle_v1 ........   Passed   81.49 sec
+    Start 768: analysis.stage18_pilot_publication_v1
+3/5 Test #768: analysis.stage18_pilot_publication_v1 ......   Passed  110.42 sec
+    Start 793: runner.s180_capture_controls_v1
+4/5 Test #793: runner.s180_capture_controls_v1 ............   Passed    2.95 sec
+    Start 794: runner.s180_capture_validation_v1
+5/5 Test #794: runner.s180_capture_validation_v1 ..........   Passed    4.89 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Label Time Summary:
+analysis       = 191.91 sec*proc (2 tests)
+calibration    =   3.56 sec*proc (1 test)
+pilot          = 199.75 sec*proc (4 tests)
+python         = 203.32 sec*proc (5 tests)
+runner         =  11.41 sec*proc (3 tests)
+schedule       = 191.91 sec*proc (2 tests)
+synthetic      = 203.32 sec*proc (5 tests)
+
+Total Test time (real) = 203.33 sec

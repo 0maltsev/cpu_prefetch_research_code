@@ -156,7 +156,7 @@ def _originals_unchanged(root,root_fd,directories,streams,epochs,deadline):
 
 def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,native_before,native_final,
                      phase_bounds,phase_observations,native_phase_checksums,initial_consumer_state,record_order,payloads,
-                     maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns):
+                     maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns,primary_root_fd=None):
     """Two complete raw joins, with recorded native lifecycle consistency only.
 
     All artifacts/candidates stay retained and unpublished. This does not validate
@@ -187,7 +187,12 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
         root=Path(root);need(root.is_absolute() and root.resolve(strict=True)==root,'canonical raw root required')
         info=root.stat(follow_symlinks=False);need(stat.S_ISDIR(info.st_mode) and info.st_uid==os.geteuid() and not info.st_mode&0o022,'private owned raw root required')
         with ExitStack() as stack:
-            root_fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW);stack.callback(os.close,root_fd)
+            if primary_root_fd is None:root_fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW)
+            else:
+                need(type(primary_root_fd) is int and primary_root_fd>=0,'explicit original primary-root descriptor required')
+                root_fd=os.dup(primary_root_fd)
+            stack.callback(os.close,root_fd);pinned=os.fstat(root_fd)
+            need(stat.S_ISDIR(pinned.st_mode) and (pinned.st_dev,pinned.st_ino)==(info.st_dev,info.st_ino),'primary root descriptor identity differs')
             streams=[]
             for i,observation in enumerate(observations):
                 run=capture['warmup_run_id' if i==0 else 'run_id'];_,pb,cb,_=phase.kernel.codec.row_layout(run)

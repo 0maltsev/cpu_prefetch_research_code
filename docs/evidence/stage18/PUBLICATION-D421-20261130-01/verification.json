@@ -1,0 +1,102 @@
+{
+  "status": "PASS_WITH_UNCHANGED_HISTORICAL_DOCUMENT_BASELINE",
+  "base_revision": "9ee9856",
+  "environment": {
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools"
+  },
+  "python_debug_environment": {
+    "PYTHONMALLOC": "debug",
+    "PYTHONDEVMODE": "1"
+  },
+  "final_checks": [
+    {
+      "name": "registered-normal",
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/ctest --test-dir build/stage17-s180-native/dev-gcc16 --output-on-failure --no-tests=error -R '^(analysis.stage18_pilot_(publication|lifecycle)_v1|runner.formal_service_capture_validation|runner.s180_capture_(controls|validation)_v1)$'",
+      "exit_code": 0,
+      "suites": 5,
+      "elapsed_seconds": 209.81,
+      "log": "normal-final.log"
+    },
+    {
+      "name": "registered-python-debug",
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/ctest --test-dir build/stage17-s180-native/dev-gcc16 --output-on-failure --no-tests=error -R '^analysis.stage18_pilot_publication_v1$'",
+      "exit_code": 0,
+      "suites": 1,
+      "cases": 14,
+      "elapsed_seconds": 145.4,
+      "log": "python-debug-final.log"
+    },
+    {
+      "name": "repository",
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/cmake --build build/stage17-s180-native/dev-gcc16 --target format-check protocol-check schema-fixture-check canonical-check",
+      "exit_code": 0,
+      "log": "repository-checks.log"
+    },
+    {
+      "name": "software-proof",
+      "command": "python3 -B docs/evidence/stage18/PUBLICATION-D421-20261130-01/reproduce_publication.py",
+      "exit_code": 0,
+      "reports": 3,
+      "log": "reproduce.log"
+    },
+    {
+      "name": "review-regression",
+      "command": "python3 -B tests/test_stage18_pilot_publication_v1.py PublicationTests.test_empty_original_consumer_cannot_be_output_even_if_inner_paths_are_replaced",
+      "exit_code": 0,
+      "cases": 1,
+      "elapsed_seconds": 15.679,
+      "log": "review-after.log"
+    },
+    {
+      "name": "schema",
+      "exit_code": 0,
+      "log": "schema-check.json",
+      "rejected_mutants": 73
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "log": "before-tests.log",
+      "exit_code": 1,
+      "classification": "Expected missing new module"
+    },
+    {
+      "log": "initial-tests.log",
+      "exit_code": 0,
+      "cases": 9
+    },
+    {
+      "log": "expanded-tests.log",
+      "exit_code": 0,
+      "cases": 13
+    },
+    {
+      "log": "pre-review-regressions.log",
+      "exit_code": 0,
+      "suites": 5,
+      "classification": "Before additional evidence alias regression/repair"
+    },
+    {
+      "log": "pre-review-python-debug.log",
+      "exit_code": 0,
+      "cases": 13
+    },
+    {
+      "log": "review-before.log",
+      "exit_code": 1,
+      "cases": 1,
+      "expected_failures": 1
+    }
+  ],
+  "global_document_check_exit_code": 1,
+  "preexisting_document_link_failures": 17,
+  "scoped_document_check_exit_code": 0,
+  "production_cpp_changed": false,
+  "new_native_sanitizer_claim": false,
+  "research_measurements": 0,
+  "stand_commands": 0,
+  "operational_window_started": false,
+  "execution_authority": false,
+  "phase18_authority": false
+}

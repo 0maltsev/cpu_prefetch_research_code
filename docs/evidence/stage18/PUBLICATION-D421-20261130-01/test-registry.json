@@ -1,0 +1,16 @@
+{
+  "name": "analysis.stage18_pilot_publication_v1",
+  "command": [
+    "/usr/bin/python3.14",
+    "-B",
+    "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_publication_v1.py"
+  ],
+  "labels": [
+    "analysis",
+    "pilot",
+    "python",
+    "schedule",
+    "synthetic"
+  ],
+  "timeout_seconds": 900.0
+}

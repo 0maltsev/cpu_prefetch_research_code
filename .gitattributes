@@ -42,3 +42,7 @@ docs/evidence/stage18/WORKER-D428-20261130-01/final-normal-tests.log whitespace=
 docs/evidence/stage18/WORKER-D428-20261130-01/final-sanitizer-tests.log whitespace=-blank-at-eol
 docs/evidence/stage18/WORKER-D428-20261130-01/normal-tests.log whitespace=-blank-at-eol
 docs/evidence/stage18/WORKER-D428-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol
+
+# Preserve exact D429 diagnostic transcript spacing.
+docs/evidence/stage18/CHECKPOINT-D429-20261130-01/compatibility.log whitespace=-blank-at-eol
+docs/evidence/stage18/CHECKPOINT-D429-20261130-01/initial-suite.log whitespace=-blank-at-eol

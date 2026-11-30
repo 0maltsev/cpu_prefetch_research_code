@@ -1816,6 +1816,15 @@ if(BUILD_TESTING)
         --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
     set_tests_properties(analysis.stage18_capture_cold_lifecycle PROPERTIES
       LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_pilot_checkpoint_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_checkpoint_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_pilot_checkpoint_v1 PROPERTIES
+      LABELS "analysis;pilot;archive;control;synthetic;python" TIMEOUT 900)
     add_test(NAME analysis.stage18_cold_qualification_pool
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_cold_qualification_pool_v1.py"
         --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"

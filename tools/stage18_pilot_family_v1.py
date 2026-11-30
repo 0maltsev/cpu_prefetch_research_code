@@ -52,6 +52,35 @@ def _copy(value,maximum_bytes,maximum_nodes,deadline):
     need(not pages,'plain family metadata required');return value
 
 
+def _capture_frame(e,binding,maximum_family_metadata_bytes,maximum_family_metadata_nodes,deadline):
+    c=e.control;p=e.parameters;r=e.report;life=r['arena_report']['publication_report']['lifecycle_report'];origin=c['native_result_before_publication_returns']['clock_origin']['absolute_nanoseconds']
+    phases=life['phase_reports'];start=min(capture.controls.legacy.common.clock(row['begin'],origin,'family first residency') for row in c['residency'])
+    private=[];page=p['geometry']['base_page_bytes']
+    for i,region in enumerate(r['controls_report']['regions'][:7]):
+        guard=page if i in (3,4,6) else 0
+        private.append(dict(address=region['address']-guard,bytes=region['bytes']+guard))
+    monitor=p['final']['monitor_mapping'];private.append(dict(address=monitor['mapping']['address'],bytes=monitor['requested']['bytes']))
+    frame=dict(schema_version=FRAME,family_id=binding['family_id'],boot_id=binding['boot_id'],
+        observation_binding_scope='CALLER_AUTHENTICATES_ORIGINAL_CAPTURE_HOST_FAMILY_AND_BOOT',
+        execution_ordinal=r['execution_ordinal'],run_id=r['run_id'],declaration_sha256=r['declaration_sha256'],
+        prospective_capture_sha256=sha(e.capture),capture_binding={k:e.capture[k] for k in BINDING},
+        original_control_artifact=r['original_control_artifact'],combined_capture_report_sha256=sha(r),original_control_derived=True,
+        source_bank_report_sha256=r['controls_report']['source_bank_report_sha256'],requested_geometry=p['geometry'],hardware_control=p['hardware'],
+        recorded_readback_state=r['controls_report']['recorded_readback_state'],shared_data=c['shared_data'],family_context_cleanup=p['cleanup'],
+        shared_regions=r['controls_report']['regions'][7:],private_intervals=private,node_order_sha256=e.selected['node_order']['sha256'],
+        replay_binding_sha256=r['arena_report']['replay_binding_sha256'],phase_sources=[v['source_binding'] for v in phases],
+        phase_counts=[dict(offered=v['reconciliation']['offered_count'],accepted=v['reconciliation']['accepted_count'],full=v['reconciliation']['full_count']) for v in phases],
+        measurement_estimability_gate=r['measurement_estimability_gate'],observed_begin_absolute_nanoseconds=origin+start//1000,
+        observed_end_absolute_nanoseconds=origin+life['drain_checkpoints_ticks'][1]//1000,
+        phase_windows=[dict(begin_absolute_nanoseconds=origin+w['phase_origin']['relative_picoseconds']//1000,
+            checkpoint_absolute_nanoseconds=origin+life['drain_checkpoints_ticks'][i]//1000,duration_ticks=w['duration_ticks']) for i,w in enumerate(r['controls_report']['phase_windows'])],
+        recorded_residency_queries_checked=54,execution_authority=False,phase18_authority=False)
+    frame['shared_identity_sha256']=sha(dict(shared_data=frame['shared_data'],geometry=frame['requested_geometry'],node_sha256=frame['node_order_sha256'],replay_binding_sha256=frame['replay_binding_sha256']))
+    frame=_copy(frame,maximum_family_metadata_bytes,maximum_family_metadata_nodes,deadline)
+    need(next(_validator('frame').iter_errors(frame),None) is None,'family capture schema differs')
+    return frame
+
+
 def validate_family_capture(root,*,observation_binding,maximum_family_metadata_bytes,maximum_family_metadata_nodes,**arguments):
     try:
         deadline=arguments['deadline_ns'];before(deadline)
@@ -59,31 +88,7 @@ def validate_family_capture(root,*,observation_binding,maximum_family_metadata_b
         obj(binding,'family_id boot_id','caller-authenticated capture host binding')
         for value in binding.values():need(type(value) is str and 0<len(value)<=256,'explicit capture family/boot identity required')
         with capture._validated_capture(root,**arguments) as e:
-            c=e.control;p=e.parameters;r=e.report;life=r['arena_report']['publication_report']['lifecycle_report'];origin=c['native_result_before_publication_returns']['clock_origin']['absolute_nanoseconds']
-            phases=life['phase_reports'];start=min(capture.controls.legacy.common.clock(row['begin'],origin,'family first residency') for row in c['residency'])
-            private=[];page=p['geometry']['base_page_bytes']
-            for i,region in enumerate(r['controls_report']['regions'][:7]):
-                guard=page if i in (3,4,6) else 0
-                private.append(dict(address=region['address']-guard,bytes=region['bytes']+guard))
-            monitor=p['final']['monitor_mapping'];private.append(dict(address=monitor['mapping']['address'],bytes=monitor['requested']['bytes']))
-            frame=dict(schema_version=FRAME,family_id=binding['family_id'],boot_id=binding['boot_id'],
-                observation_binding_scope='CALLER_AUTHENTICATES_ORIGINAL_CAPTURE_HOST_FAMILY_AND_BOOT',
-                execution_ordinal=r['execution_ordinal'],run_id=r['run_id'],declaration_sha256=r['declaration_sha256'],
-                prospective_capture_sha256=sha(e.capture),capture_binding={k:e.capture[k] for k in BINDING},
-                original_control_artifact=r['original_control_artifact'],combined_capture_report_sha256=sha(r),original_control_derived=True,
-                source_bank_report_sha256=r['controls_report']['source_bank_report_sha256'],requested_geometry=p['geometry'],hardware_control=p['hardware'],
-                recorded_readback_state=r['controls_report']['recorded_readback_state'],shared_data=c['shared_data'],family_context_cleanup=p['cleanup'],
-                shared_regions=r['controls_report']['regions'][7:],private_intervals=private,node_order_sha256=e.selected['node_order']['sha256'],
-                replay_binding_sha256=r['arena_report']['replay_binding_sha256'],phase_sources=[v['source_binding'] for v in phases],
-                phase_counts=[dict(offered=v['reconciliation']['offered_count'],accepted=v['reconciliation']['accepted_count'],full=v['reconciliation']['full_count']) for v in phases],
-                measurement_estimability_gate=r['measurement_estimability_gate'],observed_begin_absolute_nanoseconds=origin+start//1000,
-                observed_end_absolute_nanoseconds=origin+life['drain_checkpoints_ticks'][1]//1000,
-                phase_windows=[dict(begin_absolute_nanoseconds=origin+w['phase_origin']['relative_picoseconds']//1000,
-                    checkpoint_absolute_nanoseconds=origin+life['drain_checkpoints_ticks'][i]//1000,duration_ticks=w['duration_ticks']) for i,w in enumerate(r['controls_report']['phase_windows'])],
-                recorded_residency_queries_checked=54,execution_authority=False,phase18_authority=False)
-            frame['shared_identity_sha256']=sha(dict(shared_data=frame['shared_data'],geometry=frame['requested_geometry'],node_sha256=frame['node_order_sha256'],replay_binding_sha256=frame['replay_binding_sha256']))
-            frame=_copy(frame,maximum_family_metadata_bytes,maximum_family_metadata_nodes,deadline)
-            need(next(_validator('frame').iter_errors(frame),None) is None,'family capture schema differs')
+            frame=_capture_frame(e,binding,maximum_family_metadata_bytes,maximum_family_metadata_nodes,deadline)
         before(deadline);return frame
     except Error:raise
     except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error

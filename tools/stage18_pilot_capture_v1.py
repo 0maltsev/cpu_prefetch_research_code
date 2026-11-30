@@ -44,7 +44,7 @@ def _validator():
 def _validated_capture(root,*,declaration,population,owner,pair,execution_ordinal,replay,control_artifact,final,
                      requested_geometry,resources,monitoring,hardware_control,expected_layout,phase_bounds,capacity_policy,
                      family_context_cleanup,expected_hardware_cpus,reader_limits,scratch_parent,maximum_metadata_bytes,
-                     maximum_metadata_nodes,maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns):
+                     maximum_metadata_nodes,maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns,_checkpoint_artifacts=None):
     """Retain all originals and both unpublished candidates, including on failure."""
     try:
         controls.before(deadline_ns)
@@ -72,6 +72,10 @@ def _validated_capture(root,*,declaration,population,owner,pair,execution_ordina
                 selected,pages=controls._snapshot({k:doc[k] for k in ('phases','arena','node_order','node_order_count')},
                     maximum_metadata_bytes,maximum_metadata_nodes,deadline_ns)
                 need(not pages,'page vectors cannot substitute for native publication metadata')
+                if _checkpoint_artifacts is not None:
+                    expected=[dict(p[role],media_type='application/octet-stream') for p in selected['phases'] for role in ('producer','consumer')]
+                    expected.extend([dict(selected['node_order'],media_type='application/octet-stream'),dict(artifact,media_type='application/json')])
+                    arena.exact(_checkpoint_artifacts,expected,'checkpoint receipts before any candidate join writes')
                 geometry={k:p['geometry'][k] for k in ('capacity','cache_line_bytes','base_page_bytes')}
                 arena.exact(geometry,replay._meta['geometry'],'same control/replay geometry')
                 native=c['native_result_before_publication_returns'];caps=p['resources']['phase_capacity'];bounds=p['bounds']

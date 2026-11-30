@@ -1,0 +1,79 @@
+{
+  "completed": [
+    {
+      "byte_manifest_hash_verified": true,
+      "counts": {
+        "commits": 13,
+        "intents": 13,
+        "objects": 8,
+        "pending": 0,
+        "receipts": 13,
+        "recipes": 5
+      },
+      "root": "/home/omaltsev/stage18-d409-software-smo7rv9c/serial-e0",
+      "scope_sha256": "0ca0221c9156fa545637a78e492a8df0659b508e0acafcbbb21b159866b1d3d5",
+      "store_allocated_charge_bytes": 102780928,
+      "store_entries": 61,
+      "tree_allocated_bytes": 102809600
+    },
+    {
+      "byte_manifest_hash_verified": true,
+      "counts": {
+        "commits": 13,
+        "intents": 13,
+        "objects": 8,
+        "pending": 0,
+        "receipts": 13,
+        "recipes": 5
+      },
+      "root": "/home/omaltsev/stage18-d409-software-smo7rv9c/parallel-e0",
+      "scope_sha256": "c2a064255b2a84628af57244a2fb3f222184ce53c6ed2cbb02baa1acac85b439",
+      "store_allocated_charge_bytes": 102780928,
+      "store_entries": 61,
+      "tree_allocated_bytes": 102809600
+    },
+    {
+      "byte_manifest_hash_verified": true,
+      "counts": {
+        "commits": 13,
+        "intents": 13,
+        "objects": 8,
+        "pending": 0,
+        "receipts": 13,
+        "recipes": 5
+      },
+      "root": "/home/omaltsev/stage18-d409-software-smo7rv9c/parallel-e1",
+      "scope_sha256": "650976258dbad894a054a00b7af8c849fd4cf9d2b38081ab253e51981743ac17",
+      "store_allocated_charge_bytes": 35565568,
+      "store_entries": 61,
+      "tree_allocated_bytes": 35594240
+    }
+  ],
+  "data_files_written": 0,
+  "elapsed_ns": 103914106,
+  "execution_authority": false,
+  "failed": {
+    "counts": {
+      "commits": 11,
+      "intents": 12,
+      "objects": 8,
+      "pending": 0,
+      "receipts": 11,
+      "recipes": 3
+    },
+    "incomplete_evidence_retained": true,
+    "root": "/home/omaltsev/stage18-d409-software-v9lsl5hr",
+    "successful_worker_completion_record": false,
+    "tree_allocated_bytes": 102756352
+  },
+  "new_research_measurements": 0,
+  "observed_at_utc": "2026-11-30T02:03:58.594232+00:00",
+  "phase18_authority": false,
+  "post_study_units": [
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n",
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n"
+  ],
+  "raw_payload_bytes_read": 0,
+  "release_authority": false,
+  "status": "PASSED"
+}

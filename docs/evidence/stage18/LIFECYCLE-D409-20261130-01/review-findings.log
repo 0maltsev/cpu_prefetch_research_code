@@ -1,0 +1,18 @@
+Read-only independent source review found and corrected before final qualification:
+1. Persisted PASSED file before final sync -> VERIFIED_BYTES capture-bytes.json,
+   explicitly requiring an owned DONE report and successful child exit.
+2. Final root guard omitted ancestor symlink replacement -> repeated canonical
+   ancestor checks; exact regression added.
+3. Capture ID4096-byte acceptance vs Store256-character bound -> check both before mkdir.
+4. Forked PID registered after fallible fd setup -> signal-masked immediate registration;
+   injected set_blocking failure verifies actual kill/reap.
+5. Parent checked only batch deadline -> individual pending-job deadlines monitored.
+6. Valid lifecycle manifest above64KiB refused -> explicit4MiB bound and strict canonical parser.
+7. SIGCHLD ignored could bypass wait/cleanup -> require default waitable disposition.
+8. Finished workers remained subject to old deadline -> exclude verified DONE/zero-exit
+   workers from deadline checks and select horizon; two-deadline regression passes.
+Final local inspection caught min(deadline,*empty_pending) single-int iteration:
+exact final-report drain regression fails before repair and passes after min([...]).
+The first stand invocation was stopped after72.236s, child killed/reaped, failed
+prefix retained. The final software invocation uses independently frozen repaired
+sources; no scientific experiment/retry/operational window is involved.

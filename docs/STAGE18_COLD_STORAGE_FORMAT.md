@@ -119,3 +119,31 @@ roundtrips a complete retained capture at each level. Its new sizes account for
 encoded bytes plus framing; they are not new durable file publications.
 Scientific counts, all-context/long-window ratio coverage, control-layout costs,
 complete workflow timing and final production profile/admission remain pending.
+
+D409 adds a separately scoped complete cold-capture qualification driver and a
+pool capped at two isolated processes. It preserves the existing v4 codec,
+Store ownership, transactions and inverse checks. All eight caller-pinned
+originals publish: four primary streams, control, node order and both schedules.
+The three source payloads also receive separate original-identity recipes;
+both joined identities remain dependency-pinned recipes. Stores are private
+per worker, so no cross-store source sharing or concurrent Store mutation is
+introduced. Every duplicate fixture payload is charged.
+
+The driver additionally checks both complete joined streams with the original
+Python inverse/joiner and explicitly checks the other four originals. After
+closing/reopening it completely reads all eight originals and both joined
+identities through both native/reference paths. These fixed six Python and
+twenty reopened paths are identical in serial and concurrent software trials.
+This verifies bytes and custody, not scientific controls, source semantics,
+D402 stability/covariance or run validity.
+
+The outer `capture-bytes.json` records `VERIFIED_BYTES`, with an explicit
+requirement for an owned-worker completion and successful exit. It grants no
+success merely through file presence, including after an interrupted sync.
+The parent requires the verified READY/gate/DONE/zero-exit sequence and a fresh
+hash of that bounded canonical record. Requested and verified CPU/AS/CPU-time
+limits are separate fields. A failed worker stops the batch and triggers bounded
+kill/reap; partial roots remain retained. Aggregate shard-quota/manifest/inode
+preflight is explicitly not a kernel filesystem/cgroup reservation or production
+resource admission. [Decision](decisions/0409-stage18-complete-cold-capture-lifecycle.md)
+and [finite retained-data evidence](evidence/stage18/LIFECYCLE-D409-20261130-01/REPORT.md).

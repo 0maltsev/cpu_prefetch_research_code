@@ -1766,6 +1766,24 @@ if(BUILD_TESTING)
         --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
     set_tests_properties(analysis.stage18_cold_store_v4 PROPERTIES
       LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_capture_cold_lifecycle
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_capture_cold_lifecycle_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_capture_cold_lifecycle PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_cold_qualification_pool
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_cold_qualification_pool_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_cold_qualification_pool PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
   endif()
   target_link_libraries(cpu_prefetch_stage17_archive_inverse_tests PRIVATE
     cpu_prefetch_stage17_archive_inverse cpu_prefetch_project_options)

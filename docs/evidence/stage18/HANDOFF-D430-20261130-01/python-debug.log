@@ -1,0 +1,14 @@
+.F...............
+======================================================================
+FAIL: test_archive_changes_after_parent_preflight_cannot_publish_completion (__main__.HandoffTests.test_archive_changes_after_parent_preflight_cannot_publish_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_custody_handoff_v1.py", line 189, in test_archive_changes_after_parent_preflight_cannot_publish_completion
+    self.reaped(caught.exception);self.assertFalse((self.root/'parent-completion.json').exists());self.assertEqual(len(list((self.store_root/'commits').iterdir())),10)
+                                                                                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 9 != 10
+
+----------------------------------------------------------------------
+Ran 17 tests in 49.887s
+
+FAILED (failures=1)

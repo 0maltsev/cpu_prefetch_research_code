@@ -46,3 +46,6 @@ docs/evidence/stage18/WORKER-D428-20261130-01/sanitizer-tests.log whitespace=-bl
 # Preserve exact D429 diagnostic transcript spacing.
 docs/evidence/stage18/CHECKPOINT-D429-20261130-01/compatibility.log whitespace=-blank-at-eol
 docs/evidence/stage18/CHECKPOINT-D429-20261130-01/initial-suite.log whitespace=-blank-at-eol
+
+# Preserve exact D430 CTest evidence output.
+docs/evidence/stage18/HANDOFF-D430-20261130-01/compatibility.log whitespace=-blank-at-eol

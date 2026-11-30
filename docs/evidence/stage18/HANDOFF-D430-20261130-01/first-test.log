@@ -1,0 +1,26 @@
+E
+======================================================================
+ERROR: test_real_owned_child_durable_completion_and_read_only_inspection (__main__.HandoffTests.test_real_owned_child_durable_completion_and_read_only_inspection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_custody_handoff_v1.py", line 214, in complete_custody
+    need(0<maximum<=archive.MAX_HEADER and nodes>0 and metadata_quota_bytes>=3*maximum,'finite custody metadata quota required')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_custody_handoff_v1.py", line 37, in need
+    if not ok:raise Error(message)
+              ^^^^^^^^^^^^^^^^^^^^
+stage18_custody_handoff_v1.Error: Stage18 custody handoff: finite custody metadata quota required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_custody_handoff_v1.py", line 80, in test_real_owned_child_durable_completion_and_read_only_inspection
+    result=handoff.complete_custody(**self.args());self.assertTrue(result['owned_custody_worker_exit_observed'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_custody_handoff_v1.py", line 299, in complete_custody
+    raise Error(str(error),pid=pid,unreaped=unreaped) from error
+stage18_custody_handoff_v1.Error: Stage18 custody handoff: Stage18 custody handoff: finite custody metadata quota required
+
+----------------------------------------------------------------------
+Ran 1 test in 25.202s
+
+FAILED (errors=1)

@@ -1,0 +1,216 @@
+{
+  "base_revision": "9f8791f",
+  "execution_authority": false,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "df2bf190e3e77b54835f21e5df499a6e821efa94bd42bf24529c28340676e3d9",
+      "size_bytes": 4252
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "ae20279072334bf97e659c6e812b52bec57270bfd5575f235255760bd6e64a5c",
+      "size_bytes": 242312
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "859e00cb7a5013e04089012e52bce218d993dcbb16ee9d3cef2940b3abcb4058",
+      "size_bytes": 194406
+    },
+    {
+      "path": "README.md",
+      "sha256": "17bbe56f9979bae70a55743c9002b3f2e61d11e225f9b2d9ecd4efd88a460dd9",
+      "size_bytes": 201318
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "27f68871ff15de5f28f2a3c4304fb39ef3bdac52e3daa83bc7ba324689b67da4",
+      "size_bytes": 220235
+    },
+    {
+      "path": "config/schemas/stage18-custody-handoff-v1.schema.json",
+      "sha256": "14c9c7ad82654e5212f5b41aeab4afaddb172e14700f3bd982b474d17039e502",
+      "size_bytes": 37802
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "50c4ad023b4171ff35be523983b7bd2bd9c1d4592b88cfb91158669b68be533f",
+      "size_bytes": 26864
+    },
+    {
+      "path": "docs/decisions/0430-stage18-owned-custody-worker-and-durable-handoff.md",
+      "sha256": "4b7fb2891f4dff3c9e7d149067d8c4e4dd95e082d2c6fe59bcb4b4fcf4c9b7ef",
+      "size_bytes": 4700
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/REPORT.md",
+      "sha256": "c8ab785c1a7db77c6b548546671fbad49e51bc38778234d5e147a8bf92092411",
+      "size_bytes": 5443
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/before.json",
+      "sha256": "0ccb706f49a690f46aa5ed2683636a0566a985df26d56eb70c022f725dfdf370",
+      "size_bytes": 277
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/compatibility-completion.json",
+      "sha256": "f188e6102071ab1aedc0ee3de3936eecfeea2477512eb678ffae789c7e470c1e",
+      "size_bytes": 452
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/compatibility.log",
+      "sha256": "3fac0c80bdfeb460c55ee96768b310f9d5c6c4667dcd72dfc35a715f7a0e90ac",
+      "size_bytes": 3439
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/document-scope.json",
+      "sha256": "a625aff0fe1585f806b3e9e17bf3e34170742d22345ad5abe1ae1170e008c0d0",
+      "size_bytes": 2144
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/final-normal-completion.json",
+      "sha256": "7cbbf414206fbbd1daa617da155d6fd639346843768d2354f6fb622cd8e68657",
+      "size_bytes": 1162
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/final-normal-proof.json",
+      "sha256": "bf2352c56a548e7fc726c01ab98c6f5eabf6457aef2e75f29488e2f5cadd3dd0",
+      "size_bytes": 88780
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/final-normal.log",
+      "sha256": "ed4dd04d006c83a242d8341e94bf5de47ae37769857654893a041a61a21add2a",
+      "size_bytes": 119
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/final-python-debug-completion.json",
+      "sha256": "e2b8f76c00ac2a09401447bff2aabfc1a177a3dace6d7b7c283696de431838fb",
+      "size_bytes": 1166
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/final-python-debug-proof.json",
+      "sha256": "4b9ea0d7c901e82e02783420622d01fc55794ec59459860a3606b98bc8a6edf6",
+      "size_bytes": 88781
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/final-python-debug.log",
+      "sha256": "7bbcf39f6a0d796e450cc8f7c971f1c4d14e74319a3ef5522b2cf49d3f4e9ff8",
+      "size_bytes": 119
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/final-repository-checks-completion.json",
+      "sha256": "d5f9bed31bd6845dad2e0b1b29aa1a2964efa918e1078053c3e804d80e3a3312",
+      "size_bytes": 393
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/final-repository-checks.log",
+      "sha256": "8f9d3331d9e29fee4ec4ee4082d12130c5a618f4edbe37ba9185fb6967ab55d6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/first-completion.json",
+      "sha256": "eba3041055a68e27f2dfc212492c7101bc0e34011a7c79e6c8f0d380d411833e",
+      "size_bytes": 983
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/first-test.log",
+      "sha256": "ff8bf4fab78b9f1e4631324dc8ce08e2a683acb84198fd9504a6a0dd258f68fc",
+      "size_bytes": 1836
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/initial-build.log",
+      "sha256": "b252be9bf4462925014bb9b5ba788699b3c3eecbb4d226f4e902801cb52cac4b",
+      "size_bytes": 225
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/initial-suite.json",
+      "sha256": "0ed2a722e8a59eb8f5d8a46b88a1f00a4572b8e485528d0a40277d2cd4361a12",
+      "size_bytes": 897
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/initial-suite.log",
+      "sha256": "025221832ca939f328fa6044b315a9f6ad1996b3f3560148ade26cdbcdfb09d5",
+      "size_bytes": 116
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/normal-completion.json",
+      "sha256": "71992ccb3c988fd522ea968abbd7290203ea6bc6623f00a4aafbc00f059fb622",
+      "size_bytes": 1120
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/normal-proof.json",
+      "sha256": "91211091d3c9bb13f9c94c7c3291306aad093c5484c8a8a2737c80a00d2cb3f5",
+      "size_bytes": 87926
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/normal.log",
+      "sha256": "1ec387162491eae53aa948a7878b9acd227575bd9d41e743cccce705515be921",
+      "size_bytes": 117
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/python-debug-completion.json",
+      "sha256": "e3cd1247d5c9f65b7117053a3b9696e242ac2a6cfe8e973a92d9bc329cf7720c",
+      "size_bytes": 1126
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/python-debug.log",
+      "sha256": "aaed9f8bf1f7ed78fe391baaa5900b9975532b351a5ddf386b6d8a0b6c3854c7",
+      "size_bytes": 1027
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/repository-checks-completion.json",
+      "sha256": "72721470dbb9206c140f4ae47b97f63609c55508c50b211407091c8d0d19aa37",
+      "size_bytes": 355
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/repository-checks.log",
+      "sha256": "8f9d3331d9e29fee4ec4ee4082d12130c5a618f4edbe37ba9185fb6967ab55d6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/second-completion.json",
+      "sha256": "15923e1dc7bbbb2efff090e2c31cc1b74941832d1eef5a3626372df40c303632",
+      "size_bytes": 984
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/second-test.log",
+      "sha256": "d2d1ac5b0840b7607ab9545449186b420ee4be6c327cec283931a9a0ca87d8f0",
+      "size_bytes": 99
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/source-bindings.json",
+      "sha256": "72982b4c8cb0637382d30ca3e3a18de57193656bd9a91d49efb8e6c870914004",
+      "size_bytes": 24975
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/test-registry.json",
+      "sha256": "57ff46faf42b8fbb65fc73c84ccf46f3d81d11c9f19c15dbd90796b90211c36e",
+      "size_bytes": 1314
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/verification.json",
+      "sha256": "9fc77147edbcfee5ff3d64e266c7924961c0ca4c9f551faa12f23c1954d4b3b2",
+      "size_bytes": 5934
+    },
+    {
+      "path": "docs/evidence/stage18/HANDOFF-D430-20261130-01/verify_packet.py",
+      "sha256": "f7c657dd67fb9cc5607d36bdb663d7b71808b7b0444a0b7ce00a4fe3ca6fa8d1",
+      "size_bytes": 7647
+    },
+    {
+      "path": "tests/test_stage18_custody_handoff_v1.py",
+      "sha256": "14223b5495611494659bfccbf7e1323e313ed4bc08a2db5907c7ee763df9dada",
+      "size_bytes": 20278
+    },
+    {
+      "path": "tools/stage18_custody_handoff_v1.py",
+      "sha256": "17dbd9c70f1afee57e7801b3125e5d7e2c42b28288df86397d40e7ca4ee13bff",
+      "size_bytes": 29522
+    }
+  ]
+}

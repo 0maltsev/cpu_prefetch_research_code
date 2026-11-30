@@ -1,0 +1,12 @@
+{
+  "base_revision": "9f8791f",
+  "custody_handoff_module_absent_at_base": true,
+  "evidence_kind": "SOURCE_API_ABSENCE_NOT_A_CLAIMED_FAILING_TEST",
+  "command": [
+    "git",
+    "cat-file",
+    "-e",
+    "9f8791f:tools/stage18_custody_handoff_v1.py"
+  ],
+  "exit_code": 128
+}

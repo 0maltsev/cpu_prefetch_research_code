@@ -1,0 +1,51 @@
+{
+  "active_read_times": [
+    {
+      "active_ns": 43486822400,
+      "backend": "native",
+      "calls": 12,
+      "canonical_bytes": 6667141176
+    },
+    {
+      "active_ns": 44158819544,
+      "backend": "reference",
+      "calls": 12,
+      "canonical_bytes": 6667141176
+    },
+    {
+      "active_ns": 101368321338,
+      "backend": "python-reference",
+      "calls": 4,
+      "canonical_bytes": 2222380392
+    }
+  ],
+  "complete_physical_and_canonical_hashes_verified": true,
+  "core_proof_excluding_extra_python_qualification_elapsed_ns": 149752920945,
+  "elapsed_ns": 283440004245,
+  "execution_authority": false,
+  "fresh_process_complete_readbacks": 3,
+  "fresh_process_elapsed_ns": 30706308166,
+  "fresh_process_fully_read_recipe_count": 1,
+  "fresh_process_metadata_references_replayed": 6,
+  "joined_canonical_bytes": 1800115920,
+  "joined_recipe_count": 2,
+  "new_primary_container_bytes": 75332663,
+  "new_research_measurements": 0,
+  "primary_canonical_bytes": 2222380392,
+  "publish_joined_elapsed_ns": 40250729192,
+  "python_qualification_complete_joined_streams": 2,
+  "python_qualification_elapsed_ns": 133687083300,
+  "python_qualification_source_archives_verified": 4,
+  "release_authority": false,
+  "reopened_complete_joined_readbacks": 4,
+  "reopened_joined_elapsed_ns": 49315674325,
+  "source_archives": 4,
+  "source_bindings_sha256": "46c94868621b755cd390e22f0da632438e38bd6171409fcf630e954006501886",
+  "source_publication_elapsed_ns": 59872854782,
+  "stand_proof_sha256": "a5082dfe1fe52185ec29aa4262225cc9534ede46d5ba4b7d6ebb1b8636cc299e",
+  "status": "PASSED",
+  "store_allocated_charge_bytes": 75460608,
+  "whole_capture_matrix_or_future_budget_qualified": false,
+  "write_and_read_times_are_nested_not_additive": true,
+  "write_with_source_walk_elapsed_ns": 31014153873
+}

@@ -17,6 +17,7 @@ import stat
 import stage18_cold_archive_v1 as archive
 import stage18_cold_archive_v2 as archive_v2
 import stage18_cold_archive_v3 as archive_v3
+import stage18_cold_archive_v4 as archive_v4
 import stage18_join_reconstruction_v1 as joined
 import stage18_source_recipe_v1 as source
 
@@ -60,7 +61,7 @@ def _new(directory,name,data):
 class Store:
     @staticmethod
     def initialize(root,*,store_id,codec,limits):
-        need(type(codec) in (archive.Codec,archive_v2.Codec,archive_v3.Codec) and type(limits) is Limits,'explicit codec/limits')
+        need(type(codec) in (archive.Codec,archive_v2.Codec,archive_v3.Codec,archive_v4.Codec) and type(limits) is Limits,'explicit codec/limits')
         limits.check();root=Path(root)
         need(root.is_absolute() and '..' not in root.parts
              and not any(p.is_symlink() for p in (root,*root.parents)),'canonical new root required')
@@ -83,7 +84,7 @@ class Store:
 
     def __init__(self,root,*,scope_sha256,codec,limits):
         self.root=Path(root);self.scope_sha256=archive.sha(scope_sha256)
-        need(type(codec) in (archive.Codec,archive_v2.Codec,archive_v3.Codec) and type(limits) is Limits,'explicit codec/limits')
+        need(type(codec) in (archive.Codec,archive_v2.Codec,archive_v3.Codec,archive_v4.Codec) and type(limits) is Limits,'explicit codec/limits')
         self.codec,self.limits=codec,limits;self.fd=None;self.fds={};self.poisoned=False
 
     def __enter__(self):
@@ -330,7 +331,7 @@ class Store:
             return
         need(set(value)=={'schema_version','profile','reconstruction_profile','identity','producer','consumer','prior_validation','release_authority','phase18_authority'}
              and value['schema_version']=='cpu-prefetch-stage18-joined-recipe/1'
-             and value['reconstruction_profile']==joined.PROFILE
+             and value['reconstruction_profile']==self._joined_profile()
              and archive.canonical(value['profile'])==archive.canonical(self.codec.profile())
              and value['release_authority'] is False and value['phase18_authority'] is False,'recipe profile/fields differ')
         p=self._admitted_ref(value['producer']);c=self._admitted_ref(value['consumer']);target=value['identity']
@@ -346,16 +347,20 @@ class Store:
         count=c['identity']['row_count'];width=archive.prior.row_layout(target['run_id'])[3]
         need(target['size_bytes']==count*width,'joined size/count differs')
         content=hashlib.sha256();size=0
-        for block in joined.reconstruct(self.read_archive(p,backend=backend),self.read_archive(c,backend=backend),
+        reconstructor=self.codec.joiner.reconstruct if type(self.codec) is archive_v4.Codec and backend!='python-reference' else joined.reconstruct
+        for block in reconstructor(self.read_archive(p,backend=backend),self.read_archive(c,backend=backend),
                 run_id=target['run_id'],offered_count=p['identity']['row_count'],accepted_count=count,deadline_ns=self.limits.deadline_ns):
             content.update(block);size+=len(block);yield block
         need(size==target['size_bytes'] and content.hexdigest()==target['sha256'],'complete joined binding differs')
 
     def publish_recipe(self,*,artifact_id,run_id,phase,size_bytes,sha256,producer,consumer,prior_validation):
         value=archive.parse(archive.canonical(dict(schema_version='cpu-prefetch-stage18-joined-recipe/1',profile=self.codec.profile(),
-            reconstruction_profile=joined.PROFILE,identity=dict(artifact_id=artifact_id,run_id=run_id,phase=phase,size_bytes=size_bytes,sha256=sha256),
+            reconstruction_profile=self._joined_profile(),identity=dict(artifact_id=artifact_id,run_id=run_id,phase=phase,size_bytes=size_bytes,sha256=sha256),
             producer=producer,consumer=consumer,prior_validation=prior_validation,release_authority=False,phase18_authority=False)))
         return self._publish_recipe_value(value)
+
+    def _joined_profile(self):
+        return self.codec.joiner.PROFILE if type(self.codec) is archive_v4.Codec else joined.PROFILE
 
     def publish_source_recipe(self,*,identity,payload,prior_validation):
         value=archive.parse(archive.canonical(dict(schema_version=source.SCHEMA,profile=self.codec.profile(),

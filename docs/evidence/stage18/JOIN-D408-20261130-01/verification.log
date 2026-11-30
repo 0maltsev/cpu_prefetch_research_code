@@ -1,0 +1,53 @@
+verify_proof.py reproduces summary.json byte for byte: PASS
+verify_lifecycle_costs.py reproduces lifecycle-costs.json byte for byte: PASS
+native-normal-accepted.log: PASS
+native-asan-ubsan-accepted.log: PASS
+python-join-final.log: PASS
+python-v4.log: PASS
+21 registered Stage18 suites: PASS
+final targeted static analysis: PASS
+final targeted format: PASS
+canonical-check: PASS: PASS
+protocol-fixtures: PASS: PASS
+protocol-check: PASS: PASS
+Checking C++ formatting: PASS
+config/stage18/approved-method-d402-v1.json unchanged from D407: PASS
+config/stage18/selected-science-d388-d389-d394-v1.json unchanged from D407: PASS
+config/stage18/proposals/d402-qhcb8-v1.json unchanged from D407: PASS
+tools/stage18_cold_archive_v1.py unchanged from D407: PASS
+tools/stage18_cold_archive_v2.py unchanged from D407: PASS
+tools/stage18_cold_archive_v3.py unchanged from D407: PASS
+tools/stage18_join_reconstruction_v1.py unchanged from D407: PASS
+tools/stage18_archive_predictor_native_v1.cpp unchanged from D407: PASS
+tools/stage18_reference_decoder_native_v1.cpp unchanged from D407: PASS
+tools/stage18_zigzag_byteplanes_native_v1.cpp unchanged from D407: PASS
+check_canonical frozen source binding: PASS
+stage17_archive_inverse_native_v1 frozen source binding: PASS
+stage17_formal_archive_v1 frozen source binding: PASS
+stage17_raw_stream_decoder_v1 frozen source binding: PASS
+stage18_archive_predictor_native_v1 frozen source binding: PASS
+stage18_archive_predictor_v1 frozen source binding: PASS
+stage18_byteplanes_v1 frozen source binding: PASS
+stage18_cold_archive_v1 frozen source binding: PASS
+stage18_cold_archive_v2 frozen source binding: PASS
+stage18_cold_archive_v3 frozen source binding: PASS
+stage18_cold_archive_v4 frozen source binding: PASS
+stage18_cold_store_v1 frozen source binding: PASS
+stage18_join_native_v1 frozen source binding: PASS
+stage18_join_reconstruction_v1 frozen source binding: PASS
+stage18_reference_decoder_v1 frozen source binding: PASS
+stage18_source_recipe_v1 frozen source binding: PASS
+stage18_zigzag_byteplanes_v1 frozen source binding: PASS
+tools/stage18_join_native_v1.cpp frozen source binding: PASS
+tools/stage18_join_native_v1.hpp frozen source binding: PASS
+libcpu_prefetch_stage18_predictor_native.so frozen image binding: PASS
+libcpu_prefetch_stage18_zigzag_native.so frozen image binding: PASS
+libcpu_prefetch_stage18_reference_native.so frozen image binding: PASS
+libcpu_prefetch_stage18_join_native.so frozen image binding: PASS
+stand-proof.json: PASS
+stand-proof.json inactive successful study units: PASS
+stand-proof.json no scientific execution/release: PASS
+fresh-process-proof.json: PASS
+fresh-process-proof.json inactive successful study units: PASS
+fresh-process-proof.json no scientific execution/release: PASS
+Only the exact original failed static-analysis transcript has a new trailing-whitespace attribute exception; its bytes are retained.

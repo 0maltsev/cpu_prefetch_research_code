@@ -1,0 +1,178 @@
+[1/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp.
+51 warnings generated.
+[2/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_join_native_test.cpp.
+81 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/tests/../tools/stage18_join_native_v1.hpp:1:1: error: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once,-warnings-as-errors]
+    1 | #pragma once
+      | ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:117:29: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  117 |     const auto flags = load(p + 14U * 8U);
+      |                             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:117:33: note: make conversion explicit to silence this warning
+    5 |     const auto flags = load(p + 14U * 8U);
+      |                                 ^~~~~~~~
+      |                                 static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:117:33: note: perform multiplication in a wider type
+  117 |     const auto flags = load(p + 14U * 8U);
+      |                                 ^~~     
+      |                                 static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:119:16: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  119 |       if (load(p + 9U * 8U) != 0U || load(p + 10U * 8U) != 0U ||
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:119:20: note: make conversion explicit to silence this warning
+  119 |       if (load(p + 9U * 8U) != 0U || load(p + 10U * 8U) != 0U ||
+      |                    ^~~~~~~
+      |                    static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:119:20: note: perform multiplication in a wider type
+  119 |       if (load(p + 9U * 8U) != 0U || load(p + 10U * 8U) != 0U ||
+      |                    ^~     
+      |                    static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:119:43: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  119 |       if (load(p + 9U * 8U) != 0U || load(p + 10U * 8U) != 0U ||
+      |                                           ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:119:47: note: make conversion explicit to silence this warning
+  119 |       if (load(p + 9U * 8U) != 0U || load(p + 10U * 8U) != 0U ||
+      |                                               ^~~~~~~~
+      |                                               static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:119:47: note: perform multiplication in a wider type
+  119 |       if (load(p + 9U * 8U) != 0U || load(p + 10U * 8U) != 0U ||
+      |                                               ^~~     
+      |                                               static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:120:16: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  120 |           load(p + 13U * 8U) != 0U)
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:120:20: note: make conversion explicit to silence this warning
+  120 |           load(p + 13U * 8U) != 0U)
+      |                    ^~~~~~~~
+      |                    static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:120:20: note: perform multiplication in a wider type
+  120 |           load(p + 13U * 8U) != 0U)
+      |                    ^~~     
+      |                    static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:133:14: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  133 |     if (load(p + 13U * 8U) != accepted || load(q) != accepted ||
+      |              ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:133:18: note: make conversion explicit to silence this warning
+  133 |     if (load(p + 13U * 8U) != accepted || load(q) != accepted ||
+      |                  ^~~~~~~~
+      |                  static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:133:18: note: perform multiplication in a wider type
+  133 |     if (load(p + 13U * 8U) != accepted || load(q) != accepted ||
+      |                  ^~~     
+      |                  static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:141:47: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  141 |                                          load(p + 2U * 8U),
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:141:51: note: make conversion explicit to silence this warning
+  141 |                                          load(p + 2U * 8U),
+      |                                                   ^~~~~~~
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:141:51: note: perform multiplication in a wider type
+  141 |                                          load(p + 2U * 8U),
+      |                                                   ^~     
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:142:47: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  142 |                                          load(p + 4U * 8U),
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:142:51: note: make conversion explicit to silence this warning
+  142 |                                          load(p + 4U * 8U),
+      |                                                   ^~~~~~~
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:142:51: note: perform multiplication in a wider type
+  142 |                                          load(p + 4U * 8U),
+      |                                                   ^~     
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:143:47: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  143 |                                          load(p + 6U * 8U),
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:143:51: note: make conversion explicit to silence this warning
+  143 |                                          load(p + 6U * 8U),
+      |                                                   ^~~~~~~
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:143:51: note: perform multiplication in a wider type
+  143 |                                          load(p + 6U * 8U),
+      |                                                   ^~     
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:144:47: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  144 |                                          load(p + 8U * 8U),
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:144:51: note: make conversion explicit to silence this warning
+  144 |                                          load(p + 8U * 8U),
+      |                                                   ^~~~~~~
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:144:51: note: perform multiplication in a wider type
+  144 |                                          load(p + 8U * 8U),
+      |                                                   ^~     
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:145:47: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  145 |                                          load(p + 10U * 8U),
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:145:51: note: make conversion explicit to silence this warning
+  145 |                                          load(p + 10U * 8U),
+      |                                                   ^~~~~~~~
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:145:51: note: perform multiplication in a wider type
+  145 |                                          load(p + 10U * 8U),
+      |                                                   ^~~     
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:146:47: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  146 |                                          load(p + 12U * 8U),
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:146:51: note: make conversion explicit to silence this warning
+  146 |                                          load(p + 12U * 8U),
+      |                                                   ^~~~~~~~
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:146:51: note: perform multiplication in a wider type
+  146 |                                          load(p + 12U * 8U),
+      |                                                   ^~~     
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:147:47: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  147 |                                          load(q + 3U * 8U),
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:147:51: note: make conversion explicit to silence this warning
+  147 |                                          load(q + 3U * 8U),
+      |                                                   ^~~~~~~
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:147:51: note: perform multiplication in a wider type
+  147 |                                          load(q + 3U * 8U),
+      |                                                   ^~     
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:148:47: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  148 |                                          load(q + 5U * 8U),
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:148:51: note: make conversion explicit to silence this warning
+  148 |                                          load(q + 5U * 8U),
+      |                                                   ^~~~~~~
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:148:51: note: perform multiplication in a wider type
+  148 |                                          load(q + 5U * 8U),
+      |                                                   ^~     
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:149:47: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  149 |                                          load(q + 7U * 8U),
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:149:51: note: make conversion explicit to silence this warning
+  149 |                                          load(q + 7U * 8U),
+      |                                                   ^~~~~~~
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:149:51: note: perform multiplication in a wider type
+  149 |                                          load(q + 7U * 8U),
+      |                                                   ^~     
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:150:47: error: result of multiplication in type 'unsigned int' is used as a pointer offset after an implicit widening conversion to type 'size_t' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  150 |                                          load(q + 9U * 8U),
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:150:51: note: make conversion explicit to silence this warning
+  150 |                                          load(q + 9U * 8U),
+      |                                                   ^~~~~~~
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_join_native_v1.cpp:150:51: note: perform multiplication in a wider type
+  150 |                                          load(q + 9U * 8U),
+      |                                                   ^~     
+      |                                                   static_cast<size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/../tools/stage18_join_native_v1.hpp:1:1: error: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once,-warnings-as-errors]
+    1 | #pragma once
+      | ^
+Suppressed 56 warnings (54 in non-user code, 2 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+17 warnings treated as errors

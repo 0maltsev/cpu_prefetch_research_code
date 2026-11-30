@@ -15,3 +15,4 @@ docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-normal.log whitespace=-b
 docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-asan-ubsan.log whitespace=-blank-at-eol
 # Preserve the exact D407 clang-tidy diagnostic transcript, including its note spacing.
 docs/evidence/stage18/REFERENCE-D407-20261130-01/static-analysis.log whitespace=-blank-at-eol
+docs/evidence/stage18/JOIN-D408-20261130-01/static-analysis.log whitespace=-blank-at-eol

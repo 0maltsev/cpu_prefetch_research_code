@@ -385,6 +385,14 @@ target_include_directories(
     "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>"
     "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
 
+# D412 cold metadata calculator. It cannot dispatch the measurement runner.
+add_library(cpu_prefetch_stage18_pilot_layout STATIC src/runner/stage18_pilot_layout.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_layout PUBLIC cpu_prefetch::calibration
+  PRIVATE cpu_prefetch_project_options)
+add_executable(cpu_prefetch_stage18_pilot_layout_tool tools/stage18_pilot_layout_main.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_layout_tool PRIVATE
+  cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
+
 # The Stage 17 fixed worker is compiled into the production runner and calls
 # the accepted Q15/platform and calibration/data-plane implementations.  The
 # dependencies are declared after all participating targets exist to avoid a
@@ -2130,6 +2138,17 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_runtime_restart_v4.py")
   set_tests_properties(runner.s180_runtime_restart_v4 PROPERTIES
     LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_pilot_layout_tests tests/stage18_pilot_layout_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_layout_tests PRIVATE
+    cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_pilot_layout_bounds COMMAND cpu_prefetch_stage18_pilot_layout_tests)
+  set_tests_properties(analysis.stage18_pilot_layout_bounds PROPERTIES
+    LABELS "analysis;pilot;planning;synthetic" TIMEOUT 60)
+  add_test(NAME analysis.stage18_pilot_layout_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_layout_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_layout_tool>")
+  set_tests_properties(analysis.stage18_pilot_layout_v1 PROPERTIES
+    LABELS "analysis;pilot;planning;synthetic;python" TIMEOUT 600)
   add_test(NAME analysis.stage18_pilot_input_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_input_v1.py")
   set_tests_properties(analysis.stage18_pilot_input_v1 PROPERTIES
@@ -2747,6 +2766,10 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_layout_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_layout.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_layout.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_layout_main.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_join_native_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_join_native_v1.hpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_join_native_test.cpp"
@@ -3085,6 +3108,9 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_layout_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_layout.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_layout_main.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_join_native_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_join_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_reference_decoder_native_v1.cpp"

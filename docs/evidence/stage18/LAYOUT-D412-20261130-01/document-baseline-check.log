@@ -1,0 +1,24 @@
+{
+  "baseline": "2aa2171",
+  "unchanged_document_failures": 17,
+  "byte_identical_historical_files": {
+    "docs/STAGE17_EXT007_FINALIZATION.md": true,
+    "docs/evidence/stage17/D242-OWNER-ACCEPTANCE-20261109-01/approved-proposal.md": true,
+    "docs/evidence/stage17/D243-OWNER-ACCEPTANCE-20261109-01/approved-proposal.md": true,
+    "docs/evidence/stage17/DISCOVERY-D207-ACCEPTANCE-20261103-01/proposal.md": true,
+    "docs/evidence/stage17/Q16A-D212-ACCEPTANCE-20261103-01/proposal.md": true,
+    "docs/evidence/stage17/Q16B-D211-ACCEPTANCE-20261103-01/proposal.md": true,
+    "docs/evidence/stage17/STAND-CLOCK-REQUALIFICATION-20261103-01/approved-plan.md": true,
+    "docs/evidence/stage17/STAND-CLOCK-REQUALIFICATION-V2-20261103-01/approved-plan-v2.md": true
+  },
+  "changed_markdown_files": [
+    "README.md",
+    "STATUS.md",
+    "PLAN.md",
+    "docs/STAGE18_PREPARATION_PLAN.md",
+    "docs/decisions/0412-stage18-cold-native-layout-adapter.md",
+    "docs/evidence/stage18/LAYOUT-D412-20261130-01/REPORT.md"
+  ],
+  "changed_markdown_links_checked": 678,
+  "status": "UNCHANGED_BASELINE_FAILURES_ONLY"
+}

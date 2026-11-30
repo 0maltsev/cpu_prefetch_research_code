@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "base_revision": "2aa2171",
+  "normal_regression_suites": 28,
+  "focused_python_cases": 14,
+  "direct_native_api_checks": 3,
+  "native_refusal_mutations": 27,
+  "sanitizer_suites": 2,
+  "normal_regression_seconds": "116.93",
+  "sanitizer_seconds": "444.85",
+  "targeted_static_analysis": "PASS",
+  "format_protocol_schema_fixture_canonical": "PASS",
+  "implementation_schemas": 456,
+  "existing_document_failures": 17,
+  "new_document_failures": 0,
+  "complete_native_capture_layouts": 1440,
+  "requested_shared_contexts": 48,
+  "new_research_measurements": 0,
+  "stand_commands_issued": false,
+  "source_generation_performed": false,
+  "execution_authority": false,
+  "phase18_authority": false
+}

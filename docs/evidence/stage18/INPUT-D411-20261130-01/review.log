@@ -1,0 +1,13 @@
+Independent read-only D402/D394/D389 contract review found no missing scientific decision for the declaration-only scope.
+Required invariants:8complete blocks,1440cells,16recoveries including the first;
+48arena/48node-order and288phase-schedule namespaces, all10paired consumers;
+explicit per-block origins/ceilings, candidate seed/order status and no authority.
+Source review reproduced integral-float normalization before type validation:
+origin0.0, ceiling1e16 and cell0.0 became integers under JCS.
+The bounded strict-type prewalk now precedes both input snapshot and output
+verification. All3inputs and derivedexecution_ordinal0.0 reject. Removing only
+the guard reproduces the original acceptances in the retained mutation test.
+All18tests pass. Schema accepts valid output, preserves null unknowns and fixes
+all21unqualified flags tofalse; windows/rates/floor/cap agree with D402.
+No remaining concrete matrix/pairing/overflow/identity/schema defect identified
+in reviewed scope. No edits, source generation or stand commands by reviewer.

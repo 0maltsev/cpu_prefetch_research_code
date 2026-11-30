@@ -2130,6 +2130,10 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_runtime_restart_v4.py")
   set_tests_properties(runner.s180_runtime_restart_v4 PROPERTIES
     LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_pilot_input_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_input_v1.py")
+  set_tests_properties(analysis.stage18_pilot_input_v1 PROPERTIES
+    LABELS "analysis;pilot;planning;synthetic;python" TIMEOUT 120)
   add_test(NAME analysis.stage18_pilot_stability_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_stability_v1.py")
   set_tests_properties(analysis.stage18_pilot_stability_v1 PROPERTIES

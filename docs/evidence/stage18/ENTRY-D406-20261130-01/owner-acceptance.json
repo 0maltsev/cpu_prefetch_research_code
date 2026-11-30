@@ -1,0 +1,48 @@
+{
+  "amendment_id": "AMEND-2.0.0-pre.3-STAGE18-QHCB8-IMPLEMENTATION-v1",
+  "approval_basis": "Direct owner reply after the assistant identified D402 approval as pending; accepts the exact previously SHA256-bound D402 implementation/software-qualification design, with no inferred launch, budget, independent review or signature",
+  "authority_role": "repository owner, explicit conversation reply",
+  "captures_per_complete_block": 180,
+  "complete_pilot_blocks": 8,
+  "context_count": 18,
+  "custody_exception_authority": false,
+  "deletion_authority": false,
+  "draft_amendment": {
+    "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-QHCB8-v1.md",
+    "sha256": "6bf5d106bd1c339c8414bd2811121b2d739d57fce6571431a2d135012304e7f0",
+    "size_bytes": 1851
+  },
+  "empirical_qualification_authority": false,
+  "exact_operational_budget_frozen": false,
+  "execution_authority": false,
+  "final_measurement_horizons_qualified": false,
+  "final_repetitions_selected": false,
+  "fixed_candidate_horizons_approved_for_implementation": true,
+  "implementation_authority": true,
+  "independent_review_verified": false,
+  "maximum_pilot_captures": 1440,
+  "measurement_authority": false,
+  "method_contract": {
+    "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+    "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+    "size_bytes": 18224
+  },
+  "operational_window_start_authority": false,
+  "owner_answer": "approve",
+  "phase18_execution_authority": false,
+  "proposal": {
+    "path": "docs/decisions/0402-stage18-eight-block-pilot-design-proposal.md",
+    "sha256": "88e151b6069ed509f2daf5338784550497ab68ff3f1948b132f0c09bfa411d59",
+    "size_bytes": 11699
+  },
+  "record_id": "STAGE18-D402-OWNER-ACCEPTANCE-1",
+  "recorded_at_utc": "2026-11-30T00:31:55.500526+00:00",
+  "schema_version": "cpu-prefetch-stage18-d402-owner-acceptance/1",
+  "scientific_method_approved": true,
+  "selected_science_profile_activated": false,
+  "signature_claimed": false,
+  "software_qualification_authority": true,
+  "source_commit": "3032f328521870dbbc92a2b12fb54a8d903ce0cf",
+  "source_generation_authority": false,
+  "storage_release_authority": false
+}

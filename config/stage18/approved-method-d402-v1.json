@@ -1,0 +1,65 @@
+{
+  "accepted_amendment": {
+    "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-QHCB8-IMPLEMENTATION-v1.md",
+    "sha256": "d616e789bb1e6079a17d782a09048e5cb72a18aee041c956a28aa69897bda094",
+    "size_bytes": 4413
+  },
+  "approved_method_contract": {
+    "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+    "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+    "size_bytes": 18224
+  },
+  "approved_method_document": {
+    "path": "docs/decisions/0402-stage18-eight-block-pilot-design-proposal.md",
+    "sha256": "88e151b6069ed509f2daf5338784550497ab68ff3f1948b132f0c09bfa411d59",
+    "size_bytes": 11699
+  },
+  "base_protocol_version": "2.0.0-pre.3",
+  "clock_q15_qualification_authority": false,
+  "custody_exception_authority": false,
+  "deletion_authority": false,
+  "empirical_qualification_authority": false,
+  "exact_operational_budget_frozen": false,
+  "execution_authority": false,
+  "final_horizons_qualified": false,
+  "final_repetitions_selected": false,
+  "implementation_authority": true,
+  "independent_review_verified": false,
+  "live_plan_selected": false,
+  "measurement_authority": false,
+  "method_id": "D402-QHCB8-v1",
+  "method_source_state_handling": "The exact historical proposal bytes retain PROPOSED_NOT_ACTIVE metadata. This acceptance selects their scientific method for implementation only; proposal flags grant no authority and no runtime plan is selected.",
+  "operational_window_reset_authority": false,
+  "operational_window_start_authority": false,
+  "owner_acceptance": {
+    "path": "docs/evidence/stage18/ENTRY-D406-20261130-01/owner-acceptance.json",
+    "sha256": "1329ed488311734facb6416636549589ad50ba12cc7ea167bea346b6c8c2bfe7",
+    "size_bytes": 2192
+  },
+  "phase18_authority": false,
+  "preserved_draft_amendment": {
+    "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-QHCB8-v1.md",
+    "sha256": "6bf5d106bd1c339c8414bd2811121b2d739d57fce6571431a2d135012304e7f0",
+    "size_bytes": 1851
+  },
+  "previous_selected_science": {
+    "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+    "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+    "size_bytes": 8722
+  },
+  "readiness_state": "BLOCKED",
+  "remaining_gates": [
+    "Independent treatment-blind review, named trust and restricted access",
+    "Scientific method implementation and empirical/native/source/memory qualification",
+    "New-stage custody and exact whole-family storage/workspace limits",
+    "Measured complete operational budget, including verification, joined reconstruction, analysis and restoration",
+    "Exact clean release and plan readiness admission with separate execution authority"
+  ],
+  "schema_version": "cpu-prefetch-stage18-approved-method-selector/1",
+  "selected_science_profile_activated": false,
+  "selector_id": "STAGE18-D402-QHCB8-IMPLEMENTATION-v1",
+  "software_qualification_authority": true,
+  "source_generation_authority": false,
+  "state": "OWNER_APPROVED_FOR_IMPLEMENTATION_ONLY",
+  "storage_release_authority": false
+}

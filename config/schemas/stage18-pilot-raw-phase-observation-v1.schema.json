@@ -1,0 +1,129 @@
+{
+  "$id": "urn:cpu-prefetch:stage18:pilot-raw-phase-observation:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "clock_origin_absolute_nanoseconds": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "clock_suite_id": {
+      "const": "LINUX-CLOCK-MONOTONIC-RAW-VDSO-PS-v1"
+    },
+    "drain_deadline_ticks": {
+      "maximum": 18446744073709551615,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "expected_checksum": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "initial_checksum": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "phase_origin_relative_picoseconds": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-phase-observation/1"
+    },
+    "streams": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "row_count": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "size_bytes",
+            "sha256",
+            "row_count"
+          ],
+          "type": "object"
+        },
+        "producer": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "row_count": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "size_bytes",
+            "sha256",
+            "row_count"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "producer",
+        "consumer"
+      ],
+      "type": "object"
+    },
+    "ticks_per_second": {
+      "const": 1000000000000
+    },
+    "time_unit": {
+      "const": "PICOSECONDS"
+    }
+  },
+  "required": [
+    "schema_version",
+    "clock_suite_id",
+    "time_unit",
+    "ticks_per_second",
+    "clock_origin_absolute_nanoseconds",
+    "phase_origin_relative_picoseconds",
+    "drain_deadline_ticks",
+    "initial_checksum",
+    "expected_checksum",
+    "streams"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,86 @@
+{
+  "status": "PASS_WITH_UNCHANGED_HISTORICAL_DOCUMENT_BASELINE",
+  "base_revision": "1780066",
+  "environment": {
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools"
+  },
+  "python_debug_environment": {
+    "PYTHONMALLOC": "debug",
+    "PYTHONDEVMODE": "1"
+  },
+  "final_checks": [
+    {
+      "name": "targeted",
+      "command": "python3 -B tests/test_stage18_pilot_raw_phase_v1.py",
+      "exit_code": 0,
+      "cases": 11,
+      "elapsed_seconds": 125.089,
+      "log": "repaired-tests.log"
+    },
+    {
+      "name": "affected-regression",
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/ctest --test-dir build/stage17-s180-native/dev-gcc16 --output-on-failure --no-tests=error -R '^(analysis.stage18_pilot_(owned_sources|sources|input|tail)_v1|runner.s180_raw_join_v1|analysis.stage18_join_reconstruction_v1)$'",
+      "exit_code": 0,
+      "suites": 6,
+      "elapsed_seconds": 165.34,
+      "log": "affected-regressions.log"
+    },
+    {
+      "name": "registered-python-debug",
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/ctest --test-dir build/stage17-s180-native/dev-gcc16 --output-on-failure --no-tests=error -R '^analysis.stage18_pilot_raw_phase_v1$'",
+      "exit_code": 0,
+      "suites": 1,
+      "cases": 11,
+      "elapsed_seconds": 139.34,
+      "log": "python-debug.log"
+    },
+    {
+      "name": "repository",
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/cmake --build build/stage17-s180-native/dev-gcc16 --target format-check protocol-check schema-fixture-check canonical-check",
+      "exit_code": 0,
+      "log": "repository-checks.log"
+    },
+    {
+      "name": "software-proof",
+      "command": "python3 -B docs/evidence/stage18/RAW-PHASE-D419-20261130-01/reproduce_raw_phase.py",
+      "exit_code": 0,
+      "reports": 4,
+      "log": "reproduce.log"
+    },
+    {
+      "name": "registry",
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/ctest --test-dir build/stage17-s180-native/dev-gcc16 --show-only=json-v1 -R '^analysis.stage18_pilot_raw_phase_v1$'",
+      "exit_code": 0,
+      "log": "test-registry.json"
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "log": "initial-tests.log",
+      "exit_code": 1,
+      "classification": "Expected missing schemas; not final verification"
+    },
+    {
+      "log": "schema-backed-tests.log",
+      "exit_code": 0,
+      "cases": 9,
+      "classification": "Before independent-review repairs"
+    },
+    {
+      "log": "review-handoff-before.log",
+      "exit_code": 1,
+      "classification": "Expected proof of candidate mutation acceptance before repair"
+    }
+  ],
+  "global_document_check_exit_code": 1,
+  "preexisting_document_link_failures": 17,
+  "scoped_document_check_exit_code": 0,
+  "production_cpp_changed": false,
+  "new_native_sanitizer_claim": false,
+  "research_measurements": 0,
+  "stand_commands": 0,
+  "operational_window_started": false,
+  "execution_authority": false,
+  "phase18_authority": false
+}

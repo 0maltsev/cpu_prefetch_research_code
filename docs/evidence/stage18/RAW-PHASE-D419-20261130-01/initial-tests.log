@@ -1,0 +1,189 @@
+E..E.EEFE
+======================================================================
+ERROR: test_all_full_is_reconciled_valid_bytes_with_zero_loss_failure_and_undefined_tail (__main__.RawPhaseTests.test_all_full_is_reconciled_valid_bytes_with_zero_loss_failure_and_undefined_tail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 120, in validate_phase
+    declared=tail._snapshot_report(observation,deadline_ns);_validate('observation',declared,deadline_ns)
+                                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 60, in _validate
+    error=next(_validator(kind).iter_errors(value),None)
+               ~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 52, in _validator
+    with path.open('rb') as f:raw=f.read(1024**2+1)
+         ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 150, in test_all_full_is_reconciled_valid_bytes_with_zero_loss_failure_and_undefined_tail
+    with self.pair() as pair:r=self.validate(data,pair,out)
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 95, in validate
+    args.update(changes);return phase.validate_phase(self.root_case,**args)
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 165, in validate_phase
+    raise Error(str(error)) from error
+stage18_pilot_raw_phase_v1.Error: Stage18 raw phase: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+======================================================================
+ERROR: test_long_approved_window_and_large_declared_ceiling_do_not_widen_s180 (__main__.RawPhaseTests.test_long_approved_window_and_large_declared_ceiling_do_not_widen_s180)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 120, in validate_phase
+    declared=tail._snapshot_report(observation,deadline_ns);_validate('observation',declared,deadline_ns)
+                                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 60, in _validate
+    error=next(_validator(kind).iter_errors(value),None)
+               ~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 52, in _validator
+    with path.open('rb') as f:raw=f.read(1024**2+1)
+         ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 124, in test_long_approved_window_and_large_declared_ceiling_do_not_widen_s180
+    with self.pair(ordinal) as pair:r=self.validate(data,pair,out,ordinal)
+                                      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 95, in validate
+    args.update(changes);return phase.validate_phase(self.root_case,**args)
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 165, in validate_phase
+    raise Error(str(error)) from error
+stage18_pilot_raw_phase_v1.Error: Stage18 raw phase: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+======================================================================
+ERROR: test_original_schedule_raw_join_full_repeating_indices_and_normal_drain_reach_tail (__main__.RawPhaseTests.test_original_schedule_raw_join_full_repeating_indices_and_normal_drain_reach_tail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 120, in validate_phase
+    declared=tail._snapshot_report(observation,deadline_ns);_validate('observation',declared,deadline_ns)
+                                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 60, in _validate
+    error=next(_validator(kind).iter_errors(value),None)
+               ~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 52, in _validator
+    with path.open('rb') as f:raw=f.read(1024**2+1)
+         ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 102, in test_original_schedule_raw_join_full_repeating_indices_and_normal_drain_reach_tail
+    r=self.validate(data,pair,out)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 95, in validate
+    args.update(changes);return phase.validate_phase(self.root_case,**args)
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 165, in validate_phase
+    raise Error(str(error)) from error
+stage18_pilot_raw_phase_v1.Error: Stage18 raw phase: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+======================================================================
+ERROR: test_output_schema_preserves_false_qualification_and_rejects_authority_mutants (__main__.RawPhaseTests.test_output_schema_preserves_false_qualification_and_rejects_authority_mutants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 120, in validate_phase
+    declared=tail._snapshot_report(observation,deadline_ns);_validate('observation',declared,deadline_ns)
+                                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 60, in _validate
+    error=next(_validator(kind).iter_errors(value),None)
+               ~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 52, in _validator
+    with path.open('rb') as f:raw=f.read(1024**2+1)
+         ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 182, in test_output_schema_preserves_false_qualification_and_rejects_authority_mutants
+    with self.pair() as pair:r=self.validate(data,pair,out)
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 95, in validate
+    args.update(changes);return phase.validate_phase(self.root_case,**args)
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 165, in validate_phase
+    raise Error(str(error)) from error
+stage18_pilot_raw_phase_v1.Error: Stage18 raw phase: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+======================================================================
+ERROR: test_warmup_full_remains_separate_and_never_supplies_numerical_measurement (__main__.RawPhaseTests.test_warmup_full_remains_separate_and_never_supplies_numerical_measurement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 120, in validate_phase
+    declared=tail._snapshot_report(observation,deadline_ns);_validate('observation',declared,deadline_ns)
+                                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 60, in _validate
+    error=next(_validator(kind).iter_errors(value),None)
+               ~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 52, in _validator
+    with path.open('rb') as f:raw=f.read(1024**2+1)
+         ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 116, in test_warmup_full_remains_separate_and_never_supplies_numerical_measurement
+    with self.pair() as pair:r=self.validate(data,pair,out,kind='WARMUP')
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 95, in validate
+    args.update(changes);return phase.validate_phase(self.root_case,**args)
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 165, in validate_phase
+    raise Error(str(error)) from error
+stage18_pilot_raw_phase_v1.Error: Stage18 raw phase: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+======================================================================
+FAIL: test_same_byte_candidate_mutation_and_pair_expiry_after_analysis_cannot_issue_receipt (__main__.RawPhaseTests.test_same_byte_candidate_mutation_and_pair_expiry_after_analysis_cannot_issue_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 120, in validate_phase
+    declared=tail._snapshot_report(observation,deadline_ns);_validate('observation',declared,deadline_ns)
+                                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 60, in _validate
+    error=next(_validator(kind).iter_errors(value),None)
+               ~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_raw_phase_v1.py", line 52, in _validator
+    with path.open('rb') as f:raw=f.read(1024**2+1)
+         ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+The above exception was the direct cause of the following exception:
+
+stage18_pilot_raw_phase_v1.Error: Stage18 raw phase: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_raw_phase_v1.py", line 175, in test_same_byte_candidate_mutation_and_pair_expiry_after_analysis_cannot_issue_receipt
+    with self.pair() as pair,patch.object(self.population,'analyze_run',side_effect=mutate),self.assertRaisesRegex(phase.Error,'candidate changed'):self.validate(data,pair,out)
+                                                                                            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "candidate changed" does not match "Stage18 raw phase: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json'"
+
+----------------------------------------------------------------------
+Ran 9 tests in 100.710s
+
+FAILED (failures=1, errors=5)

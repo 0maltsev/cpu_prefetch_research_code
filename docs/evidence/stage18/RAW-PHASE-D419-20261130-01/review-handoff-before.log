@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/d419_handoff_before.py", line 21, in <module>
+    assert hashlib.sha256(output.read()).hexdigest()==report['reconciliation']['joined_sha256'],'corrupt candidate accepted after kernel verification'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: corrupt candidate accepted after kernel verification

@@ -2221,6 +2221,10 @@ if(BUILD_TESTING)
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_sizing_tool>")
   set_tests_properties(analysis.stage18_pilot_sizing_v1 PROPERTIES
     LABELS "analysis;pilot;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_pilot_raw_phase_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_raw_phase_v1.py")
+  set_tests_properties(analysis.stage18_pilot_raw_phase_v1 PROPERTIES
+    LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 900)
   add_test(NAME analysis.stage18_pilot_metadata_audit_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_audit_v1.py")
   set_tests_properties(analysis.stage18_pilot_metadata_audit_v1 PROPERTIES

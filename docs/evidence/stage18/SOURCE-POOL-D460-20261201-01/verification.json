@@ -1,0 +1,60 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "29897106881511aa6ece01ee496391c5b81a379cf41abbc5b1a027d70bafa36c",
+      "size_bytes": 268362
+    },
+    {
+      "path": "tools/stage18_source_pool_v1.py",
+      "sha256": "27c7941577a4158b185a7c42fead9b43300f506c1e9137a23def804df62b8c48",
+      "size_bytes": 25891
+    },
+    {
+      "path": "tests/test_stage18_source_pool_v1.py",
+      "sha256": "c4b2539431e6ffd6df6b476d54307c61b576c7701e0b6fac15be278b36d4178e",
+      "size_bytes": 11319
+    },
+    {
+      "path": "docs/decisions/0460-stage18-fixed-source-process-pool.md",
+      "sha256": "6d14374affb3f33aa901fbc4f20af3f2d8009e8cda160f8f90a93d7069362a3e",
+      "size_bytes": 3609
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-POOL-D460-20261201-01/REPORT.md",
+      "sha256": "6d14374affb3f33aa901fbc4f20af3f2d8009e8cda160f8f90a93d7069362a3e",
+      "size_bytes": 3609
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-POOL-D460-20261201-01/pc-cleanup.json",
+      "sha256": "2857d4d114e5978b7a29e2b05ef1144a320b32a70cd5b60c29dd2599f3f30259",
+      "size_bytes": 267
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-POOL-D460-20261201-01/repository-checks.log",
+      "sha256": "29d0f41b31cf05e6ed5c914d9a1e87ea6c61dc7a4c28f5f9532c942baa787f78",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-POOL-D460-20261201-01/scale-probe.py",
+      "sha256": "39b75737060b99cce250469f79b071121755b04dd085e4b9b75b6d3ffcec09e1",
+      "size_bytes": 3053
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-POOL-D460-20261201-01/stand-launch.log",
+      "sha256": "e4c7b9bfd86bbb988f10f476df4d388efc342573152fe05a1cbe942690d41a14",
+      "size_bytes": 1312
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-POOL-D460-20261201-01/stand-reports.json",
+      "sha256": "cdb07f1e41a098fd45ff76e30b57b1ffdcb831a7ff0895097484d2860de5f4f2",
+      "size_bytes": 355208
+    }
+  ],
+  "local_required_process_checks": "SKIPPED_PERMISSION_DENIED",
+  "readiness_state": "BLOCKED",
+  "scientific_measurements": 0,
+  "scientific_source_artifacts_generated": 0,
+  "stand_cases_per_mode": 11
+}

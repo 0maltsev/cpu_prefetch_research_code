@@ -58,6 +58,21 @@ Source/worker/retention IPC and durable family/exit records are pending. A fresh
 read-only default-route SSH check succeeds; no research service is active. See
 [the regression and evidence](evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/REPORT.md).
 
+**D437 update:** the fixed Stage18 checkpoint transport and live local-retention
+owner are implemented. The parent checks per-message worker credentials, actual
+checkpoint bytes, original identities/window, independently reconciled feedback
+and owned fsync records before ACK. Native and Python sides stop on failure,
+FULL or primary FAIL without retries; genuine UNRESOLVED remains distinct.
+All62 native cases pass normally/ASan/UBSan;19 retention and8 actual C++/Python
+IPC cases pass normally/Python debug allocation. A receipt-schema mismatch is
+repaired and checked against the actual retained JSON. The local proof grants
+no storage exception, independent backup, compression/deletion permission, final
+custody/cleanup, native/controller exit or launch authority. Source FD transfer,
+full native session/dispatcher and encoded/final custody/family/exit lifecycle,
+review/access, actual stand qualification/resources/runtime and exact admission
+remain. SSH is working and the observed stand has no active research service.
+[Evidence and current scope](evidence/stage18/CHANNEL-D437-20261201-01/REPORT.md).
+
 | Step | Work and completion evidence | Current status |
 | --- | --- | --- |
 | 1 | Preserve the180 captures,1440 verified originals, final restoration and signed exit. | DONE: [Stage17 completion](evidence/stage17/PILOT-D386-COMPLETE-20261129-01/REPORT.md). |

@@ -411,6 +411,9 @@ target_link_libraries(cpu_prefetch_stage18_pilot_publication PUBLIC
 add_library(cpu_prefetch_stage18_pilot_session STATIC src/runner/stage18_pilot_session.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_session PUBLIC
   cpu_prefetch_stage18_pilot_layout PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_checkpoint_channel STATIC src/runner/stage18_checkpoint_channel.cpp)
+target_link_libraries(cpu_prefetch_stage18_checkpoint_channel PUBLIC
+  cpu_prefetch_stage18_pilot_session cpu_prefetch::runner PRIVATE cpu_prefetch_project_options)
 add_library(cpu_prefetch_stage18_pilot_worker STATIC src/runner/stage18_pilot_worker.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_worker PUBLIC
   cpu_prefetch_stage18_pilot_publication PRIVATE cpu_prefetch_project_options)
@@ -1853,6 +1856,25 @@ if(BUILD_TESTING)
         --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
     set_tests_properties(analysis.stage18_session_archive_v1 PROPERTIES
       LABELS "analysis;pilot;archive;control;synthetic;python" TIMEOUT 900)
+    add_test(NAME analysis.stage18_live_retention_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_live_retention_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_live_retention_v1 PROPERTIES
+      LABELS "analysis;pilot;archive;control;synthetic;python" TIMEOUT 900)
+    add_test(NAME analysis.stage18_checkpoint_channel_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_checkpoint_channel_v1.py"
+        --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_checkpoint_peer>"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_checkpoint_channel_v1 PROPERTIES
+      LABELS "analysis;pilot;archive;control;synthetic;python" TIMEOUT 900)
     add_test(NAME analysis.stage18_cold_qualification_pool
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_cold_qualification_pool_v1.py"
         --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
@@ -2267,6 +2289,14 @@ if(BUILD_TESTING)
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_session_tests>")
   set_tests_properties(analysis.stage18_native_session_v1 PROPERTIES
     LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 180)
+  add_executable(cpu_prefetch_stage18_checkpoint_channel_tests tests/stage18_checkpoint_channel_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_checkpoint_channel_tests PRIVATE
+    cpu_prefetch_stage18_checkpoint_channel cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_checkpoint_channel_tests TEST_PREFIX "analysis.stage18_channel."
+    PROPERTIES LABELS "analysis\\;pilot\\;control\\;synthetic" TIMEOUT 30)
+  add_executable(cpu_prefetch_stage18_checkpoint_peer tests/stage18_checkpoint_peer.cpp)
+  target_link_libraries(cpu_prefetch_stage18_checkpoint_peer PRIVATE
+    cpu_prefetch_stage18_checkpoint_channel cpu_prefetch_project_options)
   add_executable(cpu_prefetch_stage18_pilot_worker_tests tests/stage18_pilot_worker_test.cpp)
   target_compile_definitions(cpu_prefetch_stage18_pilot_worker_tests PRIVATE CPU_PREFETCH_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
   target_link_libraries(cpu_prefetch_stage18_pilot_worker_tests PRIVATE
@@ -2977,6 +3007,10 @@ set(
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_worker_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_session.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_checkpoint_channel.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_checkpoint_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_channel_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_peer.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_session_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_publication.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication_detail.hpp"
@@ -3344,6 +3378,9 @@ set(
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_worker.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_worker_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_checkpoint_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_channel_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_peer.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_session_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_publication_test.cpp"

@@ -1,0 +1,58 @@
+{
+  "authority": {
+    "empirical_qualification": false,
+    "execution": false,
+    "measurement": false,
+    "operational_window_start_or_reset": false,
+    "policy_implementation_if_accepted": true,
+    "source_generation": false,
+    "working_copy_release_before_separate_exact_admission": false
+  },
+  "exact_execution_admission_still_requires": [
+    "VERIFIED_REVIEWER_AND_RESTRICTED_BLIND_ACCESS",
+    "ACTUAL_SOURCE_BANK_AND_NATIVE_LAYOUT",
+    "MEASURED_COMPLETE_RUNTIME_AND_PEAK_RESOURCES",
+    "FRESH_CLOCK_Q15_AND_PHYSICAL_CONTROL_QUALIFICATION",
+    "CLEAN_EXACT_RELEASE_AND_STAGE18_READINESS",
+    "ONE_ORIGINAL_SEVEN_DAY_WINDOW"
+  ],
+  "failure_rules": {
+    "count_reduction_or_new_draw": false,
+    "historical_deletion": false,
+    "quota_or_limit_exhaustion": "STOP_INCOMPLETE_NO_AUTOMATIC_RETRY",
+    "retain_all_observations_losslessly": true,
+    "retain_failed_and_partial_evidence": true
+  },
+  "policy_id": "STAGE18-QHCB8-STAND-ONLY-LOSSLESS-v1",
+  "release_conditions": [
+    "SEPARATELY_ADMITTED_NEW_PILOT_NAMESPACE_ONLY",
+    "QUALIFIED_FROZEN_PRODUCTION_LOSSLESS_FORMAT_AND_EXACT_CODEC_IMAGES",
+    "DURABLE_ARCHIVE_AND_TRANSITIVE_SOURCE_JOIN_RECIPE_DEPENDENCIES_COMMITTED",
+    "COMPLETE_NATIVE_AND_INDEPENDENT_REFERENCE_BYTE_HASH_RECONSTRUCTION_AFTER_DURABLE_PUBLICATION",
+    "ALL_LIVE_ORIGINAL_GUARDS_SAFELY_RETIRED",
+    "EXACT_ORIGINAL_PATH_INODE_SIZE_HASH_IDENTITY_RECHECKED",
+    "DURABLE_RELEASE_INTENT_AND_COMPLETION_OR_UNCERTAINTY_LEDGER"
+  ],
+  "risk": "Loss of the stand filesystem can lose the sole authoritative raw copy of this pilot.",
+  "schema_version": "cpu-prefetch-stage18-storage-policy-proposal/1",
+  "scope": {
+    "captures": 1440,
+    "confirmatory_families_covered": false,
+    "family": "D402_QHCB8_QUALIFICATION_PILOT_ONLY",
+    "historical_data_affected": false,
+    "research_settings": 180,
+    "stage": "STAGE18",
+    "temporal_blocks": 8
+  },
+  "status": "PROPOSED_NOT_ACCEPTED",
+  "storage": {
+    "analysis_scratch_bytes": 274877906944,
+    "archive_quota_bytes": 5000000000000,
+    "authoritative_raw_domain": "STAND_FILESYSTEM_RAID_SINGLE_FAILURE_DOMAIN",
+    "independent_raw_backup_required": false,
+    "pc_receives": "REPORTS_MANIFESTS_ONLY",
+    "quota_includes": "ALL_NEW_PILOT_RETAINED_ARCHIVES_SOURCES_METADATA_AND_FAILED_UNCOMPRESSED_EVIDENCE",
+    "reserve_bytes": 17179869184,
+    "workspace_bytes": 549755813888
+  }
+}

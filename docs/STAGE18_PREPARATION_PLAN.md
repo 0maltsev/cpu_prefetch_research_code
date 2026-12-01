@@ -89,6 +89,14 @@ native session/dispatcher, bounded encoded retention and final family/cleanup/ex
 route, reviewer trust/access/review, physical qualification and exact resource,
 measured total runtime and release/readiness admission remain required.
 
+**D440 proposal:** [pilot-only stand custody](decisions/0440-stage18-stand-only-custody-proposal.md)
+awaits explicit acceptance under D402/D033. A5TB quota plus512GiB workspace,
+256GiB scratch and16GiB reserve fits the read-only observed free capacity with
+126.55GB headroom. Actual pilot bytes, complete runtime and storage admission are
+still unqualified. Historical data/approvals and the fixed matrix stay unchanged.
+D439 native session integration proceeds independently; release implementation
+and launch stay blocked pending their own requirements.
+
 | Step | Work and completion evidence | Current status |
 | --- | --- | --- |
 | 1 | Preserve the180 captures,1440 verified originals, final restoration and signed exit. | DONE: [Stage17 completion](evidence/stage17/PILOT-D386-COMPLETE-20261129-01/REPORT.md). |

@@ -114,6 +114,19 @@
     "independent_coding_source_review": true,
     "resolved_sender_authentication_finding": true,
     "scientific_treatment_blind_review": false,
+    "sender_authentication_reproductions": {
+      "checkpoint_after": "native-normal.log and native-sanitizer.log: ForeignPidAckRejectedWhileSocketCreatorRemainsAlive",
+      "checkpoint_before": "d437-checkpoint-auth-before.log",
+      "software_only": true,
+      "source_after": [
+        "d438-source-auth-after-both.log",
+        "d438-source-auth-after-release.log"
+      ],
+      "source_before": {
+        "kind": "selected_fields_transcribed_from_completed_tool_session",
+        "path": "d438-source-auth-before-observation.json"
+      }
+    },
     "unresolved_actionable_findings": []
   },
   "review_completed": false,

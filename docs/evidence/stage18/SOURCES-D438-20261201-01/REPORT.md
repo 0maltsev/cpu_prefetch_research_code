@@ -24,6 +24,12 @@ SO_PASSCRED and require exactly one matching controller PID/UID/GID credential o
 each reply; source offers still require exactly two rights, and releases and
 checkpoint ACKs remain free of rights. Explicit foreign-PID regressions cover all
 three replies. D437's previous stopped-stream socket behavior is preserved.
+The retained [source baseline observation](d438-source-auth-before-observation.json)
+is explicitly a selected-field transcription from the completed reviewer tool
+session; [source offer rejection](d438-source-auth-after-both.log),
+[source release rejection](d438-source-auth-after-release.log) and the
+[original checkpoint acceptance](d437-checkpoint-auth-before.log) retain their
+separate evidence labels. The two reproduction scripts are also retained.
 
 All31 native source cases and63 native checkpoint cases pass normally and under
 ASan/UBSan (64 registered checks in each mode). The complete source trace covers

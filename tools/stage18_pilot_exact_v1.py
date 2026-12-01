@@ -57,8 +57,9 @@ def prepare(*,owner,declaration,context_requests,capture_requests,capacity_polic
             bindings.append(dict(source_ordinal=row['source_ordinal'],artifact_id=row['binary']['artifact_id'],
                 namespace_id=row['namespace_id'],canonical_sha256=row['binary']['sha256'],offered_count=row['offered_count'],
                 size_bytes=row['binary']['size_bytes'],origin_ticks=row['origin_ticks'],horizon_ticks=row['origin_ticks']+row['horizon_ticks']))
-        need(len(bindings)==288 and [r['source_ordinal'] for r in bindings]==list(range(288)),'complete original source catalog required')
-        result=dict(schema_version='cpu-prefetch-stage18-exact-pilot-family-input/1',capacity_policy=capacity_policy,
+        source_count=72 if layouts._demo(ceiling) else 288
+        need(len(bindings)==source_count and [r['source_ordinal'] for r in bindings]==list(range(source_count)),'complete original source catalog required')
+        result=dict(schema_version='cpu-prefetch-stage18-exact-demo-family-input/1' if layouts._demo(ceiling) else 'cpu-prefetch-stage18-exact-pilot-family-input/1',capacity_policy=capacity_policy,
             ceiling_request=ceiling,source_bank_report_sha256=proof['source_bank_report_sha256'],source_bindings=bindings)
         result=layouts._metadata(result,deadline_ns);_owner(owner);inputs.policy._before(deadline_ns);return result
     except Error:raise
@@ -73,7 +74,7 @@ def _validate_family(report,request,deadline):
         'hardware_state_verified','whole_process_memory_qualified','execution_authority','phase18_authority','contexts','captures',
         'ceiling_request_sha256','source_bank_report_sha256','capacity_policy','native_compatible_captures',
         'all_captures_native_compatible','accepted_generation_verified','native_capture_plan_prepared'))
-    need(report['schema_version']=='cpu-prefetch-stage18-exact-pilot-family/1'
+    need(report['schema_version']==('cpu-prefetch-stage18-exact-demo-family/1' if layouts._demo(request['ceiling_request']) else 'cpu-prefetch-stage18-exact-pilot-family/1')
          and report['native_request_sha256']==layouts.sha(request)
          and report['ceiling_request_sha256']==layouts.sha(request['ceiling_request'])
          and report['declaration_sha256']==request['ceiling_request']['declaration_sha256']
@@ -85,7 +86,7 @@ def _validate_family(report,request,deadline):
     for key in ('source_generation_performed','session_admission_performed','hardware_state_verified','whole_process_memory_qualified',
                 'execution_authority','phase18_authority','accepted_generation_verified','native_capture_plan_prepared'):
         need(report[key] is False,'native family falsely asserts authority/provenance')
-    need(type(report['contexts']) is list and len(report['contexts'])==48 and type(report['captures']) is list and len(report['captures'])==1440,'complete exact family required')
+    need(type(report['contexts']) is list and len(report['contexts'])==len(request['ceiling_request']['contexts']) and type(report['captures']) is list and len(report['captures'])==len(request['ceiling_request']['captures']),'complete exact family required')
     for i,row in enumerate(report['contexts']):
         layouts._uint_fields(row,('shared_context_ordinal','records_bytes','queues_bytes'))
         need(row['shared_context_ordinal']==i and row['records_bytes']>0 and row['queues_bytes']>0,'exact context order/positive size differs')
@@ -122,7 +123,7 @@ def _validate_family(report,request,deadline):
             need(raw['producer_bytes']==expected_caps[phase]['producer_primary_rows']*pw
                  and raw['consumer_bytes']==expected_caps[phase]['consumer_primary_rows']*cw,'exact native raw bytes differ from wire geometry')
     need(type(report['native_compatible_captures']) is int and report['native_compatible_captures']==compatible
-         and report['all_captures_native_compatible'] is (compatible==1440),'exact compatibility summary differs')
+         and report['all_captures_native_compatible'] is (compatible==len(request['ceiling_request']['captures'])),'exact compatibility summary differs')
 
 
 def describe(*,owner,image,deadline_ns,**kwargs):
@@ -131,7 +132,7 @@ def describe(*,owner,image,deadline_ns,**kwargs):
         report=layouts._run(image,archive.canonical(request),deadline_ns)
         _owner(owner);inputs.policy._before(deadline_ns);_validate_family(report,request,deadline_ns)
         _owner(owner);inputs.policy._before(deadline_ns)
-        return dict(schema_version='cpu-prefetch-stage18-exact-family-software-proof/1',native_image_sha256=image.sha256,
+        return dict(schema_version='cpu-prefetch-stage18-demo-exact-family-software-proof/1' if layouts._demo(request['ceiling_request']) else 'cpu-prefetch-stage18-exact-family-software-proof/1',native_image_sha256=image.sha256,
             live_owner_d413_provenance_verified=True,report=report,native_capture_plan_prepared=False,
             resource_admission_performed=False,execution_authority=False,phase18_authority=False)
     except Error:raise

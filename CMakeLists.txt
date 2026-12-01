@@ -2554,6 +2554,12 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_sources_v1.py")
   set_tests_properties(analysis.stage18_pilot_sources_v1 PROPERTIES
     LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 300)
+  add_test(NAME analysis.stage18_demo_sources_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_sources_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_sources_tool>"
+      --exact "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>")
+  set_tests_properties(analysis.stage18_demo_sources_v1 PROPERTIES
+    LABELS "analysis;demo;schedule;synthetic;python" TIMEOUT 360)
   add_test(NAME analysis.stage18_pilot_sources_v2
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_sources_v2.py")
   set_tests_properties(analysis.stage18_pilot_sources_v2 PROPERTIES

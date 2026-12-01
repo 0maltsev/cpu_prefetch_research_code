@@ -27,7 +27,7 @@ class Resources:
 
 
 def verify_source_bank(*,declaration,records,maximum_source_bytes,maximum_metadata_bytes,deadline_ns,resources):
-    """All288 accepted replays and whole-bank epochs; never source creation."""
+    """All closed-profile replays and whole-bank epochs; never source creation."""
     try:
         need(type(resources) is Resources and type(resources.limits) is pool.Limits,'actual explicit verification resource request required')
         need(resources.limits.deadline_ns==deadline_ns,'verification/pool original deadlines differ')
@@ -48,7 +48,7 @@ def verify_source_bank(*,declaration,records,maximum_source_bytes,maximum_metada
                 record={k:record[k] for k in ('source_ordinal','offered_count','binary','envelope','derivation')}))
         actual=pool.execute('VERIFY_SCHEDULES',jobs,cpus=resources.cpus,limits=resources.limits)
         files.finish();prior.inputs.policy._before(deadline_ns)
-        rows=actual['results'];need(len(rows)==288 and [r['source_ordinal'] for r in rows]==list(range(288)),'complete chronological source census required')
+        rows=actual['results'];need(len(rows)==len(expected) and [r['source_ordinal'] for r in rows]==list(range(len(expected))),'complete chronological source census required')
         reports=[];derivations=set()
         for bound,row in zip(bound_rows,rows,strict=True):
             report=row['report'];need(type(report) is dict and set(report)==set(CORE)|set(EXTRA),'exact accepted replay report required')
@@ -57,16 +57,16 @@ def verify_source_bank(*,declaration,records,maximum_source_bytes,maximum_metada
             need(report['accepted_generation_verified'] is True,'actual complete accepted replay required')
             need(report['derivation_record_id'] not in derivations,'derivation record identity reused across sources');derivations.add(report['derivation_record_id'])
             reports.append(dict(bound,**{k:report[k] for k in EXTRA}))
-        result=dict(schema_version=prior.SCHEMA,declaration_sha256=prior.layouts.sha(verified),
+        result=dict(schema_version=prior.report_schema(verified),declaration_sha256=prior.layouts.sha(verified),
             approved_selector_sha256=verified['approved_selector_sha256'],approved_method_contract_sha256=verified['approved_method_contract_sha256'],
-            source_count=288,temporal_blocks=8,sources=reports,original_source_bytes=binary_total,original_metadata_bytes=metadata_total,
+            source_count=len(expected),temporal_blocks=len(verified['block_inputs']),sources=reports,original_source_bytes=binary_total,original_metadata_bytes=metadata_total,
             accepted_generation_verified=True,original_bytes_verified=True,generation_replay_performed=True,new_source_artifacts_written=False,
             source_count_basis='EXACT_REPLAYED_ORIGINAL_COUNTS',native_layout_recalculation_required=True,
             verification_scope='POINT_IN_TIME_ORIGINALS_NOT_LIVE_SOURCE_OWNERSHIP',**{k:False for k in prior.UNQUALIFIED})
         result=prior.layouts._metadata(result,deadline_ns)
         observation={k:actual[k] for k in ('kind','pid','operation','workers','actual_workers_reaped','request_sha256','observed_cleanup','scientific_execution_authority')}
         observation.update(declaration_sha256=result['declaration_sha256'],source_bank_report_sha256=prior.layouts.sha(result),
-                           deadline_monotonic_ns=deadline_ns,source_count=288,verification_scope='OWNED_FIXED_PROCESS_EXECUTION_NOT_EXPERIMENT_ADMISSION')
+                           deadline_monotonic_ns=deadline_ns,source_count=len(expected),verification_scope='OWNED_FIXED_PROCESS_EXECUTION_NOT_EXPERIMENT_ADMISSION')
         # Cleanup dataclasses contain tuples; normalize their exact JSON form
         # before the strict scientific-control snapshot (which permits lists).
         observation=pool.parse(pool.canonical(observation))

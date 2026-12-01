@@ -11,6 +11,11 @@ import stage18_pilot_input_v1 as inputs
 import stage18_pilot_layout_v1 as layouts
 
 SCHEMA='cpu-prefetch-stage18-pilot-source-provenance/1'
+DEMO_SCHEMA='cpu-prefetch-stage18-demo-source-provenance/1'
+
+
+def report_schema(verified):return DEMO_SCHEMA if layouts._demo(verified) else SCHEMA
+
 RECORD_FIELDS=('source_ordinal','block_id','context_id','phase','offered_count','binary','envelope','derivation')
 FILE_FIELDS=('artifact_id','path','size_bytes','sha256')
 UNQUALIFIED=('campaign_plan_selected','randomization_provenance_verified','seed_role_disjointness_verified',
@@ -43,7 +48,7 @@ def _expected(verified):
 
 
 def expected_sources(declaration,*,deadline_ns):
-    """All 288 expectations from full approved replay, with no original-file I/O."""
+    """All expectations from one closed approved profile; no original-file I/O."""
     try:return _expected(inputs.verify(declaration,deadline_ns=deadline_ns))
     except (ValueError,TypeError,KeyError,OSError,ArithmeticError) as error:
         raise Error('Stage18 source expectations: '+str(error)) from error
@@ -79,13 +84,15 @@ class _Files(original._Files):
 
 
 def _preflight(expected,records,maximum_source_bytes,maximum_metadata_bytes):
-    need(type(records) is list and len(records)==288,'all288 original source records required')
+    need(len(expected) in (72,288),'closed source profile required')
+    count_sources=len(expected)
+    need(type(records) is list and len(records)==count_sources,'all original source records required')
     binary_limit=inputs._u(maximum_source_bytes,'original binary byte budget',maximum=inputs.MAX_BYTES,minimum=1)
     metadata_limit=inputs._u(maximum_metadata_bytes,'original metadata byte budget',maximum=inputs.MAX_BYTES,minimum=1)
     indexed={};artifacts=set();paths=set();binary_total=metadata_total=0
     for record in records:
         layouts._fields(record,RECORD_FIELDS)
-        ordinal=inputs._u(record['source_ordinal'],'source ordinal',maximum=287)
+        ordinal=inputs._u(record['source_ordinal'],'source ordinal',maximum=count_sources-1)
         need(ordinal not in indexed,'duplicate source ordinal')
         e=expected[ordinal]
         need(all(record[k]==e[k] for k in ('block_id','context_id','phase')),'original source coordinates differ')
@@ -106,7 +113,7 @@ def _preflight(expected,records,maximum_source_bytes,maximum_metadata_bytes):
                 metadata_total+=size
         need(binary_total<=binary_limit and metadata_total<=metadata_limit,'whole-bank source/metadata byte budget exceeded')
         indexed[ordinal]=record
-    need(set(indexed)==set(range(288)),'incomplete original source ordinal set')
+    need(set(indexed)==set(range(count_sources)),'incomplete original source ordinal set')
     return indexed,binary_total,metadata_total
 
 
@@ -131,10 +138,10 @@ def verify_source_bank(*,declaration,records,maximum_source_bytes,maximum_metada
             need(report['derivation_record_id'] not in derivations,'derivation record identity reused across sources')
             derivations.add(report['derivation_record_id']);reports.append(report)
         files.finish();inputs.policy._before(deadline_ns)
-        result=dict(schema_version=SCHEMA,declaration_sha256=layouts.sha(verified),
+        result=dict(schema_version=report_schema(verified),declaration_sha256=layouts.sha(verified),
             approved_selector_sha256=verified['approved_selector_sha256'],
             approved_method_contract_sha256=verified['approved_method_contract_sha256'],
-            source_count=288,temporal_blocks=8,sources=reports,original_source_bytes=binary_total,
+            source_count=len(expected),temporal_blocks=len(verified['block_inputs']),sources=reports,original_source_bytes=binary_total,
             original_metadata_bytes=metadata_total,accepted_generation_verified=True,
             original_bytes_verified=True,generation_replay_performed=True,new_source_artifacts_written=False,
             source_count_basis='EXACT_REPLAYED_ORIGINAL_COUNTS',native_layout_recalculation_required=True,

@@ -85,12 +85,18 @@ auto main(int argc, char** argv) -> int {
                  "approved_method_contract_sha256", "declaration_sha256",
                  "source_bank_report_sha256", "block_ordinal", "context_ordinal",
                  "maximum_vector_bytes", "deadline_monotonic_ns", "sources"});
+    const bool demo = text(doc, "schema_version") ==
+                      "cpu-prefetch-stage18-demo-source-pair-native-input/1";
     if (text(doc, "schema_version") !=
-            "cpu-prefetch-stage18-source-pair-native-input/1" ||
+            (demo ? "cpu-prefetch-stage18-demo-source-pair-native-input/1"
+                  : "cpu-prefetch-stage18-source-pair-native-input/1") ||
         text(doc, "approved_selector_sha256") !=
-            "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd" ||
+            (demo ? "e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef0956659212e7"
+                  : "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2c"
+                    "d") ||
         text(doc, "approved_method_contract_sha256") !=
-            "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6")
+            (demo ? "0838ca465808c909f6640b55731655754168d655ca1f23b53f37ce3a39ce276b"
+                  : "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6"))
       throw std::runtime_error("Stage18 approved source method differs");
     for (auto key : {"declaration_sha256", "source_bank_report_sha256"}) {
       const auto& hash = text(doc, key);
@@ -101,13 +107,15 @@ auto main(int argc, char** argv) -> int {
     }
     const auto block = size(doc, "block_ordinal"),
                context = size(doc, "context_ordinal");
-    if (block >= 8U || context >= 18U)
+    if (block >= (demo ? 2U : 8U) || context >= 18U)
       throw std::runtime_error("source pair context invalid");
     source::PilotSourcePairPlan plan{block,
                                      context,
                                      {},
                                      number(doc, "maximum_vector_bytes"),
                                      number(doc, "deadline_monotonic_ns")};
+    plan.profile = demo ? source::PilotFamilyProfile::exploratory_demo360
+                        : source::PilotFamilyProfile::full_qhcb8;
     std::array<off_t, 2U> offsets{};
     const auto& rows = array(doc, "sources", 2U);
     for (std::size_t i = 0U; i < 2U; ++i) {

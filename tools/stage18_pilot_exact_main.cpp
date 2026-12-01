@@ -90,6 +90,8 @@ auto main(int argc, char** argv) -> int {
     if (!family)
       throw std::runtime_error(family.errors().front().message);
     const auto& report = family.value()->report();
+    const bool demo =
+        family.value()->profile() == s::PilotFamilyProfile::exploratory_demo360;
     Value output(report);
     if (capture) {
       const auto& pair = object(doc, "source_pair");
@@ -99,7 +101,8 @@ auto main(int argc, char** argv) -> int {
                     "maximum_vector_bytes", "deadline_monotonic_ns", "sources"});
       const auto& ceiling = object(object(doc, "family_input"), "ceiling_request");
       if (text(pair, "schema_version") !=
-              "cpu-prefetch-stage18-source-pair-native-input/1" ||
+              (demo ? "cpu-prefetch-stage18-demo-source-pair-native-input/1"
+                    : "cpu-prefetch-stage18-source-pair-native-input/1") ||
           text(pair, "approved_selector_sha256") !=
               text(ceiling, "approved_selector_sha256") ||
           text(pair, "approved_method_contract_sha256") !=
@@ -110,7 +113,7 @@ auto main(int argc, char** argv) -> int {
         throw std::runtime_error("exact family and live source pair bindings differ");
       const auto block = size(pair, "block_ordinal"),
                  context = size(pair, "context_ordinal");
-      if (block >= 8U || context >= 18U)
+      if (block >= family.value()->shape().blocks || context >= 18U)
         throw std::runtime_error("exact source context invalid");
       s::PilotSourcePairPlan plan{block,
                                   context,
@@ -136,7 +139,8 @@ auto main(int argc, char** argv) -> int {
                           number(*row, "horizon_ticks"), static_cast<int>(fd)};
       }
       const std::array reserved{0, 1, 2, input.descriptor(), executable.descriptor()};
-      const auto& captures = array(report, "captures", 1440U);
+      const auto& captures =
+          array(report, "captures", family.value()->shape().captures);
       Value::Array templates;
       for (std::size_t ordinal = 0U; ordinal < captures.size(); ++ordinal) {
         const auto& row = *captures[ordinal].as_object();

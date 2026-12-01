@@ -90,7 +90,7 @@ class _Pair:
                 canonical_sha256=row['binary']['sha256'],offered_count=row['offered_count'],origin_ticks=row['origin_ticks'],
                 horizon_ticks=row['origin_ticks']+row['horizon_ticks'],descriptor=fd))
         ordinal=rows[0]['source_ordinal']
-        request=dict(schema_version='cpu-prefetch-stage18-source-pair-native-input/1',
+        request=dict(schema_version='cpu-prefetch-stage18-demo-source-pair-native-input/1' if self._owner._demo else 'cpu-prefetch-stage18-source-pair-native-input/1',
             approved_selector_sha256=self._owner._selector,approved_method_contract_sha256=self._owner._method,
             declaration_sha256=self._owner._declaration_sha,source_bank_report_sha256=self._owner._report_sha,
             block_ordinal=ordinal//36,context_ordinal=ordinal%36//2,
@@ -148,6 +148,7 @@ class _Owner:
         self._declaration_sha=report['declaration_sha256'];self._report=archive.canonical(report)
         self._report_sha=hashlib.sha256(self._report).hexdigest();self._rows=tuple(report['sources'])
         self._captures=tuple(tuple(p['source_ordinal'] for p in row['native_phase_windows']) for row in verified['captures'])
+        self._demo=layouts._demo(verified)
         self._selector=verified['approved_selector_sha256'];self._method=verified['approved_method_contract_sha256']
         self._verification_observation=None if verification_observation is None else archive.canonical(verification_observation)
         self._originals=originals;self._active=None;self._held=[];self._closed=False;self._failed=False
@@ -185,8 +186,8 @@ class _Owner:
 
     def proof(self):
         self._check()
-        return dict(schema_version='cpu-prefetch-stage18-live-source-owner/1',declaration_sha256=self._declaration_sha,
-            source_bank_report_sha256=self._report_sha,source_count=288,owner_pid=self._pid,boot_id=self._boot_id,
+        return dict(schema_version='cpu-prefetch-stage18-demo-live-source-owner/1' if self._demo else 'cpu-prefetch-stage18-live-source-owner/1',declaration_sha256=self._declaration_sha,
+            source_bank_report_sha256=self._report_sha,source_count=len(self._rows),owner_pid=self._pid,boot_id=self._boot_id,
             valid_until_monotonic_ns=self._until,maximum_sealed_pair_bytes=self._pair_bytes,
             maximum_vector_bytes=self._vector,maximum_pair_loading_ns=self._loading,requested_descriptor_reserve=self._reserve,
             active_pair=self._active is not None,maximum_retained_pair_descriptors=2,
@@ -213,7 +214,7 @@ class _Owner:
         try:
             try:
                 self._check()
-                ordinal=inputs._u(warmup_source_ordinal,'warmup source ordinal',maximum=286)
+                ordinal=inputs._u(warmup_source_ordinal,'warmup source ordinal',maximum=len(self._rows)-2)
                 need(ordinal%2==0,'a source pair must start with its warmup')
                 deadline=inputs._u(deadline_ns,'source pair deadline',minimum=1);now=time.monotonic_ns()
                 need(now<deadline<=self._until and deadline-now<=self._loading,'pair deadline exceeds lifetime/loading budget')
@@ -239,7 +240,7 @@ class _Owner:
 
     @contextlib.contextmanager
     def pair_for_capture(self,execution_ordinal,*,deadline_ns):
-        self._check();ordinal=inputs._u(execution_ordinal,'capture ordinal',maximum=1439)
+        self._check();ordinal=inputs._u(execution_ordinal,'capture ordinal',maximum=len(self._captures)-1)
         phases=self._captures[ordinal];need(phases[1]==phases[0]+1,'capture sources do not form a pair')
         with self.pair(phases[0],deadline_ns=deadline_ns) as pair:yield pair
 
@@ -262,7 +263,7 @@ def _create_owner(*,declaration,records,maximum_source_bytes,maximum_metadata_by
         reserve=inputs._u(descriptor_reserve,'requested descriptor reserve',minimum=1)
         need(verification_deadline_ns<=until and until-time.monotonic_ns()<=verified['operational_cap_ns'],
              'finite source lifetime must fit the prospective cap; no operational window is started')
-        for ordinal in range(0,288,2):
+        for ordinal in range(0,len(indexed),2):
             w=indexed[ordinal]['offered_count'];m=indexed[ordinal+1]['offered_count']
             need(8*(w+m)<=pair_bytes and max(16*w,8*w+16*m)<=vector,'declared pair/vector ceilings exceed requested budgets')
         originals=_originals(records)  # Anchor BEFORE accepted-generation verification.

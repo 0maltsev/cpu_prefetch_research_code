@@ -429,14 +429,14 @@ def _decoded_hash(spec: ScheduleSpec, deadlines: tuple[int, ...]) -> str:
     return hashlib.sha256(preimage).hexdigest()
 
 
-def generate_schedule(spec: ScheduleSpec) -> GeneratedSchedule:
-    _require_python_runtime()
-    validate_spec(spec)
-    key = _derive_key(spec.master_seed, spec.namespace_id)
-    deadlines = _generate_deadlines(spec, lambda ordinal: _philox_draw(key, ordinal))
-    artifact = b"".join(struct.pack(">Q", deadline) for deadline in deadlines)
-    artifact_sha256 = hashlib.sha256(artifact).hexdigest()
-    decoded_sha256 = _decoded_hash(spec, deadlines)
+def _schedule_metadata(
+    spec: ScheduleSpec,
+    key: tuple[int, int],
+    offered_count: int,
+    artifact_sha256: str,
+    decoded_sha256: str,
+) -> tuple[bytes, bytes, str, str]:
+    """Shared unchanged metadata encoding for materialized and streamed bytes."""
     derivation_record: dict[str, Any] = {
         "record_schema": DERIVATION_SCHEMA,
         "protocol_version": PROTOCOL_VERSION,
@@ -474,7 +474,7 @@ def generate_schedule(spec: ScheduleSpec) -> GeneratedSchedule:
         "origin_ticks": spec.origin_ticks,
         "horizon_ticks": spec.horizon_ticks,
         "inclusion_boundary": {"start_inclusive": True, "end_exclusive": True},
-        "offered_count": len(deadlines),
+        "offered_count": offered_count,
         "nominal_offered_rate": {
             "numerator_events": spec.numerator_events,
             "denominator_ticks": spec.denominator_ticks,
@@ -485,8 +485,8 @@ def generate_schedule(spec: ScheduleSpec) -> GeneratedSchedule:
             "mode": "EXTERNAL_IMMUTABLE_ARTIFACT",
             "artifact_id": spec.artifact_id,
             "artifact_uri": spec.artifact_uri,
-            "row_count": len(deadlines),
-            "byte_count": len(artifact),
+            "row_count": offered_count,
+            "byte_count": offered_count * 8,
             "artifact_sha256": artifact_sha256,
         },
         "decoded_deadlines_sha256": decoded_sha256,
@@ -503,6 +503,28 @@ def generate_schedule(spec: ScheduleSpec) -> GeneratedSchedule:
         envelope_bytes = canonicalize(envelope).encode() + b"\n"
     except (TypeError, ValueError, UnicodeError) as error:
         _fail("CANONICALIZATION_FAILURE", "schedule", str(error))
+    return (
+        envelope_bytes,
+        derivation_record_bytes,
+        schedule_sha256,
+        derivation_record_sha256,
+    )
+
+
+def generate_schedule(spec: ScheduleSpec) -> GeneratedSchedule:
+    _require_python_runtime()
+    validate_spec(spec)
+    key = _derive_key(spec.master_seed, spec.namespace_id)
+    deadlines = _generate_deadlines(spec, lambda ordinal: _philox_draw(key, ordinal))
+    artifact = b"".join(struct.pack(">Q", deadline) for deadline in deadlines)
+    artifact_sha256 = hashlib.sha256(artifact).hexdigest()
+    decoded_sha256 = _decoded_hash(spec, deadlines)
+    (
+        envelope_bytes,
+        derivation_record_bytes,
+        schedule_sha256,
+        derivation_record_sha256,
+    ) = _schedule_metadata(spec, key, len(deadlines), artifact_sha256, decoded_sha256)
     return GeneratedSchedule(
         deadlines,
         artifact,

@@ -2379,6 +2379,16 @@ if(BUILD_TESTING)
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_layout_tool>")
   set_tests_properties(analysis.stage18_pilot_layout_v1 PROPERTIES
     LABELS "analysis;pilot;planning;synthetic;python" TIMEOUT 600)
+  add_executable(cpu_prefetch_stage18_demo_session_tests tests/stage18_demo_session_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_demo_session_tests PRIVATE
+    cpu_prefetch_stage18_pilot_session cpu_prefetch_project_options GTest::gtest_main)
+  add_test(NAME analysis.stage18_demo_layout_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_layout_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_layout_tool>"
+      --exact "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>"
+      --session "$<TARGET_FILE:cpu_prefetch_stage18_demo_session_tests>")
+  set_tests_properties(analysis.stage18_demo_layout_v1 PROPERTIES
+    LABELS "analysis;demo;control;synthetic;python" TIMEOUT 360)
   add_executable(cpu_prefetch_stage18_pilot_capture_tests tests/stage18_pilot_capture_test.cpp)
   target_link_libraries(cpu_prefetch_stage18_pilot_capture_tests PRIVATE
     cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options GTest::gtest_main)
@@ -3277,6 +3287,7 @@ set(
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_sources.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sources_main.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_layout_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_demo_session_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_layout.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_layout.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_layout_main.cpp"
@@ -3657,6 +3668,7 @@ set(
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_sources.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sources_main.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_layout_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_demo_session_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_layout.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_layout_main.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_join_native_v1.cpp"

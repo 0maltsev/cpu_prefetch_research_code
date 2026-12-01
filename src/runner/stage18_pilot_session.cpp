@@ -24,20 +24,21 @@ auto describe_pilot_session(const ExactPilotFamily& family,
     -> protocol::Result<PilotSessionShape> {
   try {
     const auto& report = family.report();
+    const auto profile = family.shape();
     need(window.session_id.size() > 0U && window.session_id.size() <= 256U &&
              window.declaration_sha256 == text(report, "declaration_sha256") &&
              window.exact_request_sha256 == text(report, "native_request_sha256"),
          "Stage18 session/declaration/exact-request binding differs");
     need(window.start_monotonic_ns < window.end_monotonic_ns &&
              window.end_monotonic_ns - window.start_monotonic_ns ==
-                 kPilotOperationalCapNs &&
+                 profile.operational_cap_ns &&
              window.prospective_runtime_ns > 0U &&
-             window.prospective_runtime_ns <= kPilotOperationalCapNs,
-         "Stage18 original seven-day window/finite runtime required");
+             window.prospective_runtime_ns <= profile.operational_cap_ns,
+         "Stage18 original profile window/finite runtime required");
     PilotSessionShape shape;
     std::array<std::size_t, 48U> uses{};
-    shape.windows_and_recovery_ns = 16U * kPilotPlotRecoveryNs;
-    for (std::size_t i = 0U; i < 1440U; ++i) {
+    shape.windows_and_recovery_ns = profile.plots * kPilotPlotRecoveryNs;
+    for (std::size_t i = 0U; i < profile.captures; ++i) {
       const auto definition = family.definition(i);
       if (!definition)
         return protocol::Result<PilotSessionShape>::failure(definition.errors());
@@ -59,8 +60,8 @@ auto describe_pilot_session(const ExactPilotFamily& family,
         add(shape.windows_and_recovery_ns, phase.duration_ticks / 1000U);
       }
     }
-    for (const auto n : uses)
-      need(n == 30U, "Stage18 requires thirty paired uses per shared context");
+    for (std::size_t i = 0U; i < profile.contexts; ++i)
+      need(uses[i] == 30U, "Stage18 requires thirty paired uses per shared context");
     need(window.prospective_runtime_ns >= shape.windows_and_recovery_ns,
          "Stage18 runtime budget excludes required windows/recovery");
     return protocol::Result<PilotSessionShape>::success(shape);
@@ -115,7 +116,8 @@ auto run_pilot_session(const ExactPilotFamily& family, const PilotSessionWindow&
     preparation_attempted = true;
     if (!ops.prepare(shape.value()))
       stop(PilotSessionStop::preparation_failed);
-    for (std::size_t i = 0U; i < 1440U && result.stop == PilotSessionStop::not_started;
+    for (std::size_t i = 0U;
+         i < family.shape().captures && result.stop == PilotSessionStop::not_started;
          ++i) {
       if (!current()) {
         stop(PilotSessionStop::window_failed);
@@ -193,7 +195,8 @@ auto run_pilot_session(const ExactPilotFamily& family, const PilotSessionWindow&
         } else {
           result.validation_failed = true;
         }
-        if (o.measurement_full != 0U || known_low)
+        if (o.measurement_full != 0U ||
+            (known_low && family.shape().primary_effective_count_is_stopping))
           stop(PilotSessionStop::measurement_gate_failed);
         else if (retained && result.validation_failed)
           stop(PilotSessionStop::validation_failed);

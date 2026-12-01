@@ -17,6 +17,15 @@ import stage18_pilot_input_v1 as inputs
 REQUEST='cpu-prefetch-stage18-pilot-native-layout-request/1'
 REPORT='cpu-prefetch-stage18-pilot-native-layouts/1'
 PROOF='cpu-prefetch-stage18-pilot-layout-proof/1'
+DEMO_REQUEST='cpu-prefetch-stage18-demo-native-layout-request/1'
+DEMO_REPORT='cpu-prefetch-stage18-demo-native-layouts/1'
+DEMO_PROOF='cpu-prefetch-stage18-demo-layout-proof/1'
+
+
+def _demo(declaration):
+    # Call only after strict input replay, or for matching a prepared request.
+    return declaration['schema_version'] in ('cpu-prefetch-stage18-demo-input-declaration/1',DEMO_REQUEST)
+
 METADATA_LIMIT=16*1024**2
 STDERR_LIMIT=65536
 MAX_IMAGE=256*1024**2
@@ -92,8 +101,8 @@ def prepare(declaration,*,context_requests,capture_requests,deadline_ns):
         verified=inputs.verify(declaration,deadline_ns=deadline_ns)
         requested=_metadata(dict(contexts=context_requests,captures=capture_requests),deadline_ns)
         contexts=requested['contexts'];captures=requested['captures']
-        need(type(contexts) is list and len(contexts)==48,'all48 explicit contexts required')
-        need(type(captures) is list and len(captures)==1440,'all1440 explicit controls required')
+        need(type(contexts) is list and len(contexts)==len(verified['shared_contexts']),'complete explicit contexts required')
+        need(type(captures) is list and len(captures)==len(verified['captures']),'complete explicit controls required')
         out_contexts=[];out_captures=[]
         for ordinal,(row,request) in enumerate(zip(verified['shared_contexts'],contexts,strict=True)):
             _fields(request,('shared_context_ordinal','requested_geometry','r2_distance'))
@@ -119,9 +128,10 @@ def prepare(declaration,*,context_requests,capture_requests,deadline_ns):
                 'package','requested_hardware_state','run_id','warmup_run_id','warmup_ns','measurement_ns')},
                 block_ordinal=row['temporal_block_ordinal'],phases=phases,
                 **{k:request[k] for k in ('resources','monitoring','hardware','barrier_poll_limit')}))
-        result=dict(schema_version=REQUEST,approved_selector_sha256=verified['approved_selector_sha256'],
+        result=dict(schema_version=DEMO_REQUEST if _demo(verified) else REQUEST,approved_selector_sha256=verified['approved_selector_sha256'],
             approved_method_contract_sha256=verified['approved_method_contract_sha256'],declaration_sha256=sha(verified),
             source_count_basis='PROSPECTIVE_CEILINGS_ONLY',contexts=out_contexts,captures=out_captures)
+        if _demo(verified):result['demo_first_hardware_state']=verified['whole_plots'][0]['requested_hardware_state']
         result=_metadata(result,deadline_ns);inputs.policy._before(deadline_ns)
         return result
     except Error:raise
@@ -174,7 +184,7 @@ def describe(declaration,*,context_requests,capture_requests,image,deadline_ns):
     try:
         request=prepare(declaration,context_requests=context_requests,capture_requests=capture_requests,deadline_ns=deadline_ns)
         report=_run(image,archive.canonical(request),deadline_ns)
-        need(type(report) is dict and report.get('schema_version')==REPORT,'native report schema differs')
+        need(type(report) is dict and report.get('schema_version')==(DEMO_REPORT if _demo(request) else REPORT),'native report schema differs')
         _fields(report,('schema_version','declaration_sha256','native_request_sha256','source_count_basis',
             'geometry_status','source_status','hardware_status','source_generation_performed','session_admission_performed',
             'hardware_state_verified','whole_process_memory_qualified','execution_authority','phase18_authority','contexts','captures'))
@@ -186,8 +196,8 @@ def describe(declaration,*,context_requests,capture_requests,image,deadline_ns):
         for key in ('source_generation_performed','session_admission_performed','hardware_state_verified',
                 'whole_process_memory_qualified','execution_authority','phase18_authority'):
             need(report[key] is False,'native authority/scope differs')
-        need(type(report['contexts']) is list and len(report['contexts'])==48
-             and type(report['captures']) is list and len(report['captures'])==1440,'native complete matrix differs')
+        need(type(report['contexts']) is list and len(report['contexts'])==len(request['contexts'])
+             and type(report['captures']) is list and len(report['captures'])==len(request['captures']),'native complete matrix differs')
         for i,row in enumerate(report['contexts']):
             _uint_fields(row,('shared_context_ordinal','records_bytes','queues_bytes'))
             need(row['shared_context_ordinal']==i and row['records_bytes']>0 and row['queues_bytes']>0,'native context order/layout differs')
@@ -203,7 +213,7 @@ def describe(declaration,*,context_requests,capture_requests,image,deadline_ns):
                  and measured['core_bytes']==regions[5] and regions[:3]==[workers[k] for k in ('records_bytes','producer_bytes','consumer_bytes')]
                  and regions[7:]==[shared['records_bytes'],shared['queues_bytes']], 'native layout accounting differs')
         inputs.policy._before(deadline_ns)
-        return dict(schema_version=PROOF,declaration_sha256=request['declaration_sha256'],native_request_sha256=sha(request),
+        return dict(schema_version=DEMO_PROOF if _demo(request) else PROOF,declaration_sha256=request['declaration_sha256'],native_request_sha256=sha(request),
             native_image_sha256=image.sha256,native_image_size_bytes=image.size_bytes,report=report,
             **{key:False for key in inputs.UNQUALIFIED_FIELDS if key!='native_input_adapter_implemented'},
             native_input_adapter_implemented=True,native_layouts_computed=True,

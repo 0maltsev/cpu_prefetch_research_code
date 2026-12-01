@@ -218,24 +218,46 @@ auto build_layouts(
         workload::sha256(
             std::as_bytes(std::span(encoded.value().data(), encoded.value().size())))
             .hex();
-    fields(doc, {"schema_version", "approved_selector_sha256",
-                 "approved_method_contract_sha256", "declaration_sha256",
-                 "source_count_basis", "contexts", "captures"});
-    require(
-        text(doc, "schema_version") ==
-                "cpu-prefetch-stage18-pilot-native-layout-request/1" &&
-            text(doc, "approved_selector_sha256") ==
-                "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd" &&
-            text(doc, "approved_method_contract_sha256") ==
-                "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6" &&
-            text(doc, "source_count_basis") == "PROSPECTIVE_CEILINGS_ONLY",
-        "Stage18 exact approved metadata contract differs");
+    const bool demo = text(doc, "schema_version") ==
+                      "cpu-prefetch-stage18-demo-native-layout-request/1";
+    if (demo)
+      fields(doc, {"schema_version", "approved_selector_sha256",
+                   "approved_method_contract_sha256", "declaration_sha256",
+                   "source_count_basis", "contexts", "captures",
+                   "demo_first_hardware_state"});
+    else
+      fields(doc, {"schema_version", "approved_selector_sha256",
+                   "approved_method_contract_sha256", "declaration_sha256",
+                   "source_count_basis", "contexts", "captures"});
+    const auto shape = pilot_family_shape(demo ? PilotFamilyProfile::exploratory_demo360
+                                               : PilotFamilyProfile::full_qhcb8);
+    require(text(doc, "schema_version") ==
+                    (demo ? "cpu-prefetch-stage18-demo-native-layout-request/1"
+                          : "cpu-prefetch-stage18-pilot-native-layout-request/1") &&
+                text(doc, "approved_selector_sha256") ==
+                    (demo ? "e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef095665"
+                            "9212e7"
+                          : "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382"
+                            "a5e2cd") &&
+                text(doc, "approved_method_contract_sha256") ==
+                    (demo ? "0838ca465808c909f6640b55731655754168d655ca1f23b53f37ce3a39"
+                            "ce276b"
+                          : "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e924933"
+                            "3349a6") &&
+                text(doc, "source_count_basis") == "PROSPECTIVE_CEILINGS_ONLY",
+            "Stage18 exact approved metadata contract differs");
+    std::size_t demo_first = 0U;
+    if (demo) {
+      const auto& state = text(doc, "demo_first_hardware_state");
+      require(state == "H0" || state == "H1", "Stage18 demo first state invalid");
+      demo_first = state == "H0" ? 0U : 1U;
+    }
     static_cast<void>(hash(doc, "declaration_sha256"));
     std::vector<Context> contexts;
     Value::Array context_reports, capture_reports;
     std::set<std::string> namespaces, source_ids, run_ids, seeds;
     std::array<std::string, 8U> block_seeds{};
-    for (const auto& value : array(doc, "contexts", 48U)) {
+    for (const auto& value : array(doc, "contexts", shape.contexts)) {
       const auto& row = item(value);
       fields(row, {"shared_context_ordinal", "block_ordinal", "seed_hex", "placement",
                    "working_set_class", "arena_namespace", "node_order_namespace",
@@ -291,9 +313,9 @@ auto build_layouts(
                  {"queues_bytes", numeric(shared.queues_bytes)}});
     }
     std::array<bool, 180U> seen{};
-    std::array<std::optional<Object>, 288U> source_pairs{};
-    std::array<std::size_t, 288U> source_uses{};
-    for (const auto& value : array(doc, "captures", 1440U)) {
+    std::vector<std::optional<Object>> source_pairs(shape.sources);
+    std::vector<std::size_t> source_uses(shape.sources);
+    for (const auto& value : array(doc, "captures", shape.captures)) {
       const auto& row = item(value);
       fields(row,
              {"execution_ordinal", "block_ordinal", "cell_ordinal",
@@ -310,8 +332,9 @@ auto build_layouts(
       const auto state = (cell % 36U) / 18U, context_slot = (cell % 18U) / 3U,
                  load = cell % 3U;
       const auto context_ordinal = block * 6U + context_slot;
-      const auto expected_state =
-          ordinal % 180U < 90U ? first_state[block] : 1U - first_state[block];
+      const auto block_first =
+          demo ? (block == 0U ? demo_first : 1U - demo_first) : first_state[block];
+      const auto expected_state = ordinal % 180U < 90U ? block_first : 1U - block_first;
       require(number(row, "execution_ordinal") == ordinal &&
                   number(row, "block_ordinal") == block &&
                   number(row, "shared_context_ordinal") == context_ordinal &&
@@ -321,7 +344,7 @@ auto build_layouts(
                   text(row, "package") == packages[cell / 36U] &&
                   number(row, "warmup_ns") == 5000000000U &&
                   number(row, "measurement_ns") ==
-                      windows[context_slot * 3U + load] * 1000000000U,
+                      (demo ? 1U : windows[context_slot * 3U + load]) * 1000000000U,
               "Stage18 factor/whole-plot/window projection differs");
       const auto& context = contexts[context_ordinal];
       const auto& geo = *context.geometry;
@@ -504,23 +527,24 @@ auto build_layouts(
     require(std::all_of(source_uses.begin(), source_uses.end(),
                         [](auto n) { return n == 10U; }),
             "Stage18 source does not serve exactly ten paired captures");
-    return protocol::Result<Object>::success(
-        Object{{"schema_version",
-                Value(std::string("cpu-prefetch-stage18-pilot-native-layouts/1"))},
-               {"declaration_sha256", member(doc, "declaration_sha256")},
-               {"native_request_sha256", Value(digest)},
-               {"source_count_basis", Value(std::string("PROSPECTIVE_CEILINGS_ONLY"))},
-               {"geometry_status", Value(std::string("REQUESTED_NOT_VERIFIED"))},
-               {"source_status", Value(std::string("CEILINGS_ONLY_NO_SOURCE_BYTES"))},
-               {"hardware_status", Value(std::string("DECLARED_NOT_OBSERVED"))},
-               {"source_generation_performed", Value(false)},
-               {"session_admission_performed", Value(false)},
-               {"hardware_state_verified", Value(false)},
-               {"whole_process_memory_qualified", Value(false)},
-               {"execution_authority", Value(false)},
-               {"phase18_authority", Value(false)},
-               {"contexts", Value(std::move(context_reports))},
-               {"captures", Value(std::move(capture_reports))}});
+    return protocol::Result<Object>::success(Object{
+        {"schema_version",
+         Value(std::string(demo ? "cpu-prefetch-stage18-demo-native-layouts/1"
+                                : "cpu-prefetch-stage18-pilot-native-layouts/1"))},
+        {"declaration_sha256", member(doc, "declaration_sha256")},
+        {"native_request_sha256", Value(digest)},
+        {"source_count_basis", Value(std::string("PROSPECTIVE_CEILINGS_ONLY"))},
+        {"geometry_status", Value(std::string("REQUESTED_NOT_VERIFIED"))},
+        {"source_status", Value(std::string("CEILINGS_ONLY_NO_SOURCE_BYTES"))},
+        {"hardware_status", Value(std::string("DECLARED_NOT_OBSERVED"))},
+        {"source_generation_performed", Value(false)},
+        {"session_admission_performed", Value(false)},
+        {"hardware_state_verified", Value(false)},
+        {"whole_process_memory_qualified", Value(false)},
+        {"execution_authority", Value(false)},
+        {"phase18_authority", Value(false)},
+        {"contexts", Value(std::move(context_reports))},
+        {"captures", Value(std::move(capture_reports))}});
   } catch (const std::exception& e) {
     return protocol::Result<Object>::failure({protocol::ErrorCategory::cross_field,
                                               "$stage18/layout", "S18-NATIVE-LAYOUT",
@@ -534,9 +558,14 @@ auto describe_pilot_layouts(Object request) -> protocol::Result<Object> {
 }
 
 struct ExactPilotFamilyState final {
+  PilotFamilyProfile profile{PilotFamilyProfile::full_qhcb8};
   Object report;
   std::vector<std::shared_ptr<const PilotCaptureDefinition>> definitions;
 };
+auto ExactPilotFamily::profile() const -> PilotFamilyProfile { return state_->profile; }
+auto ExactPilotFamily::shape() const -> PilotFamilyShape {
+  return pilot_family_shape(state_->profile);
+}
 auto ExactPilotFamily::report() const -> const Object& { return state_->report; }
 auto ExactPilotFamily::definition(std::size_t ordinal) const
     -> protocol::Result<std::shared_ptr<const PilotCaptureDefinition>> {
@@ -558,20 +587,29 @@ auto ExactPilotFamily::parse(Object request)
     metadata_bound(full, 0U, nodes, budget);
     fields(doc, {"schema_version", "capacity_policy", "ceiling_request",
                  "source_bank_report_sha256", "source_bindings"});
-    require(text(doc, "schema_version") ==
-                "cpu-prefetch-stage18-exact-pilot-family-input/1",
+    const bool demo =
+        text(doc, "schema_version") == "cpu-prefetch-stage18-exact-demo-family-input/1";
+    require(demo || text(doc, "schema_version") ==
+                        "cpu-prefetch-stage18-exact-pilot-family-input/1",
             "Stage18 exact family schema differs");
+    const auto profile =
+        demo ? PilotFamilyProfile::exploratory_demo360 : PilotFamilyProfile::full_qhcb8;
+    const auto shape = pilot_family_shape(profile);
     const auto& policy = text(doc, "capacity_policy");
     require(policy == "PRESERVE_REQUESTED_BOUNDS" || policy == "TIGHT_EXACT_COUNTS_V1",
             "Stage18 explicit capacity policy required");
     const auto& bank_sha = hash(doc, "source_bank_report_sha256");
     const auto& ceiling = object(doc, "ceiling_request");
+    require(text(ceiling, "schema_version") ==
+                (demo ? "cpu-prefetch-stage18-demo-native-layout-request/1"
+                      : "cpu-prefetch-stage18-pilot-native-layout-request/1"),
+            "Stage18 family/ceiling profile differs");
     // Never weaken or reinterpret D412's accepted ceiling entry. Validate it in
     // full before applying the separate exact-count overlay, including zero rows.
     auto admitted = describe_pilot_layouts(ceiling);
     if (!admitted)
       return Result::failure(admitted.errors());
-    const auto& sources = array(doc, "source_bindings", 288U);
+    const auto& sources = array(doc, "source_bindings", shape.sources);
     std::set<std::string> artifacts, namespaces;
     for (std::size_t i = 0U; i < sources.size(); ++i) {
       const auto& row = item(sources[i]);
@@ -586,6 +624,7 @@ auto ExactPilotFamily::parse(Object request)
       static_cast<void>(hash(row, "canonical_sha256"));
     }
     auto state = std::make_shared<ExactPilotFamilyState>();
+    state->profile = profile;
     auto report = build_layouts(ceiling, &sources, policy == "TIGHT_EXACT_COUNTS_V1",
                                 &state->definitions);
     if (!report)
@@ -595,7 +634,8 @@ auto ExactPilotFamily::parse(Object request)
     state->report = std::move(report.value());
     auto& out = state->report;
     out["schema_version"] =
-        Value(std::string("cpu-prefetch-stage18-exact-pilot-family/1"));
+        Value(std::string(demo ? "cpu-prefetch-stage18-exact-demo-family/1"
+                               : "cpu-prefetch-stage18-exact-pilot-family/1"));
     out["ceiling_request_sha256"] = out.at("native_request_sha256");
     out["native_request_sha256"] =
         Value(workload::sha256(std::as_bytes(std::span(canonical.value().data(),
@@ -611,7 +651,7 @@ auto ExactPilotFamily::parse(Object request)
         std::count_if(state->definitions.begin(), state->definitions.end(),
                       [](const auto& p) { return bool(p); }));
     out.emplace("native_compatible_captures", numeric(compatible));
-    out.emplace("all_captures_native_compatible", Value(compatible == 1440U));
+    out.emplace("all_captures_native_compatible", Value(compatible == shape.captures));
     out.emplace("accepted_generation_verified", Value(false));
     out.emplace("native_capture_plan_prepared", Value(false));
     return Result::success(std::shared_ptr<const ExactPilotFamily>(

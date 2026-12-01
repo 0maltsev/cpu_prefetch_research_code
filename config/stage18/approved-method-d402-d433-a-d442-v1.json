@@ -1,0 +1,62 @@
+{
+  "acceptance_decision": {
+    "path": "docs/decisions/0442-stage18-independent-reviewer-gate-removal.md",
+    "sha256": "465b60c722dfeda8c7be84375c354a3ee2b0e9d03681d9c850759444a0f60b32",
+    "size_bytes": 1551
+  },
+  "accepted_amendment": {
+    "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-NO-INDEPENDENT-REVIEWER-v1.md",
+    "sha256": "2c22467bff6347f9d7410e7145400449bd75cbdd99e7e65ab5a281559b0061dc",
+    "size_bytes": 3006
+  },
+  "approved_pilot_storage_policy": {
+    "path": "config/stage18/approved-pilot-custody-d440-v1.json",
+    "sha256": "a58c6f837dc7a7410e295e12a5e87d86ba1d1f0bec29fec482a49a5254599082",
+    "size_bytes": 2698
+  },
+  "base_protocol_version": "2.0.0-pre.3",
+  "clock_q15_qualification_authority": false,
+  "deletion_authority": false,
+  "effective_d402_contract_canonical_sha256": "3843c6df1b7a554392fe99dd67fd2b90d4e6b3d6cfacd53b63e0b30ce56fde4c",
+  "empirical_qualification_authority": false,
+  "execution_authority": false,
+  "governance_overrides": {
+    "covariance.independent_review_required": false,
+    "readiness_prerequisites[0]": "Restricted treatment-blind analysis access; independent reviewer not required under D442"
+  },
+  "h3_chronology_required": true,
+  "implementation_authority": true,
+  "independent_review_required": false,
+  "independent_review_verified": false,
+  "measurement_authority": false,
+  "numerical_engine_and_source_namespaces_unchanged": true,
+  "numerical_engine_contract": {
+    "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+    "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+    "size_bytes": 18224
+  },
+  "operational_window_reset_authority": false,
+  "operational_window_start_authority": false,
+  "owner_acceptance": {
+    "exact_reply": "delete this requirement, i approve deletion",
+    "question_item_id": "[\"request_user_input_async\",\"call_322d01c516c642b3bd1b78e87328dee8\",0]",
+    "recorded_at_utc": "2026-12-01T10:46:11.955801+00:00"
+  },
+  "previous_approved_method": {
+    "path": "config/stage18/approved-method-d402-d433-a-v1.json",
+    "sha256": "54fa1ffdc816c291fcd63d50a2d9a800fd713407d1ab20cc45ba855eef0c537c",
+    "size_bytes": 1997
+  },
+  "readiness_state": "BLOCKED",
+  "restricted_analysis_access_required": true,
+  "reviewer_identity_or_key_required": false,
+  "reviewer_independence_or_external_review_required": false,
+  "schema_version": "cpu-prefetch-stage18-composed-method-selector/2",
+  "selected_recovery_profile": "BASELINE_H0_THEN_APPLY",
+  "selector_id": "STAGE18-D402-D433-A-D442-IMPLEMENTATION-v1",
+  "software_qualification_authority": true,
+  "source_generation_authority": false,
+  "state": "OWNER_APPROVED_FOR_IMPLEMENTATION_ONLY",
+  "storage_release_authority": false,
+  "treatment_blind_analysis_required": true
+}

@@ -105,6 +105,15 @@ measurements, window start and launch are not. Exact admission and all other
 readiness/reviewer/resource gates remain required. D439's session integration
 continues independently.
 
+**D442 accepted:** the owner explicitly removed the independent-reviewer gate.
+The [versioned amendment/current selector](decisions/0442-stage18-independent-reviewer-gate-removal.md)
+removes the named reviewer, identity/key, independence/account proof and external
+review prerequisites. No such review is reported as performed. Restricted blind
+analysis, H3 chronology and all numerical/source/operational conditions remain.
+Historical table entries below describe their original states; D442 supersedes
+their external-reviewer requirements. Do not request Oleg's key or another
+reviewer designation as a Stage18 prerequisite.
+
 | Step | Work and completion evidence | Current status |
 | --- | --- | --- |
 | 1 | Preserve the180 captures,1440 verified originals, final restoration and signed exit. | DONE: [Stage17 completion](evidence/stage17/PILOT-D386-COMPLETE-20261129-01/REPORT.md). |

@@ -1,0 +1,47 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "config/stage18/proposals/d463-demo-two-blocks-v1.json",
+      "sha256": "f2250c4e0b39bfa1cafae0f95a93c5006187872a8cd1b60783849b36f91b23b1",
+      "size_bytes": 2621
+    },
+    {
+      "path": "config/stage18/owner-demo-scope-d462-v1.json",
+      "sha256": "6954ecf71c08bff0b74fd5a7d46964d5201b6122cf6385e50784fe331deefbba",
+      "size_bytes": 918
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-EXPLORATORY-DEMO-v1.md",
+      "sha256": "cb85165f83059f62bb7f40d417f08020410bfc8e923955399346d5ec4619a694",
+      "size_bytes": 3161
+    },
+    {
+      "path": "docs/decisions/0464-stage18-demo-design-acceptance.md",
+      "sha256": "9aa2dd14b9269d70b8b3186573fac34522407fddfef84a992ac54c7d2f5d434b",
+      "size_bytes": 1107
+    },
+    {
+      "path": "config/stage18/approved-demo-custody-d464-v1.json",
+      "sha256": "eba23da172cecd2243fbc9b5483af5c408b5919bdbcdf83a69f7ce146b465a0b",
+      "size_bytes": 2960
+    },
+    {
+      "path": "config/stage18/approved-demo-d463-d464-v1.json",
+      "sha256": "ec5ab70a85e9ec84a1213faceb59e56fdce0b46baeb35e6576c2584037b55b46",
+      "size_bytes": 2490
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-D464-ACCEPTED-20261201-01/owner-acceptance.json",
+      "sha256": "dcb234b87a2d248239eef6d7ba87f0d23ead8d8cf9968212cb0081c12aa055e0",
+      "size_bytes": 1143
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-D464-ACCEPTED-20261201-01/REPORT.md",
+      "sha256": "9dd61f5ed7a27b0ceee80a952f3839c1c39c0579703502d0fa79520f17a895c4",
+      "size_bytes": 718
+    }
+  ],
+  "scientific_measurements": 0,
+  "scientific_source_artifacts_generated": 0
+}

@@ -242,11 +242,12 @@ class EncodedCapture:
     It retains the D443 handle and metadata snapshots, never original-file guards.
     The Store must remain open and within its unchanged fixed deadline.
     """
-    def __init__(self,token,store,retained,root,identity,ref,epoch,document,bounds,last):
+    def __init__(self,token,store,retained,root,identity,ref,epoch,document,bounds,last,joined_candidates=()):
         need(token is _TOKEN,'only successful guarded retention constructs a handle')
         self._pid=os.getpid();self._thread=threading.get_ident();self._failed=False
         self._store=store;self._retained=retained;self._root=root;self._identity=identity
         self._ref=bounds.copy(ref);self._epoch=epoch;self._document=bounds.copy(document);self._bounds=bounds
+        self._joined_candidates=tuple((f,tuple(e)) for f,e in joined_candidates)
         self._clock=_Flight(document['binding']['window_start_monotonic_ns'],bounds.deadline,last)
         self._retained_seal=pilot.digest(archive.canonical(bounds.copy(retained.snapshot())))
         self._seal=pilot.digest(archive.canonical(self._state()))
@@ -255,7 +256,16 @@ class EncodedCapture:
         return dict(root=str(self._root),root_identity=list(self._identity),analysis_ref=self._ref,
             analysis_epoch=list(self._epoch),analysis=self._document,bounds=vars(self._bounds),
             clock_start=self._clock.start,clock_deadline=self._clock.deadline,
-            retained_sha256=self._retained_seal)
+            retained_sha256=self._retained_seal,
+            joined_candidate_epochs=[list(e) for _,e in self._joined_candidates])
+
+    def _joined_lease(self):
+        """Actual objects/epochs bridged across all final guard exits, never JSON."""
+        self.snapshot()
+        need(len(self._joined_candidates)==2,'complete guarded candidate lease unavailable')
+        for file,epoch in self._joined_candidates:
+            need(live.phase._stamp(file)==epoch,'guarded joined candidate changed after retention')
+        return self._joined_candidates
 
     def snapshot(self):
         need(os.getpid()==self._pid and threading.get_ident()==self._thread,'handle belongs to another PID/thread')
@@ -374,6 +384,11 @@ def retain_capture(original_root,*,store,feedback_root,scope,analysis_arguments,
             _operation_guard(store,flight)
             need(retained_snapshot['manifest']['binding']=={k:binding[k] for k in pilot.BINDING},'verified transaction binding differs')
             _read_record(feedback,fd,identity,ref,bounds,epoch)
+            # Pin the actual file objects/epochs before final full readbacks and
+            # require exactly those epochs afterward. No new byte-read pass.
+            joined_candidates=tuple((f,live.phase._stamp(f)) for f in arguments['candidates'])
+        need(all(live.phase._stamp(f)==e for f,e in joined_candidates),
+             'joined candidate changed across final guard retirement')
         # No capability exists until D436's final byte/metadata/source checks and
         # ExitStack retirement have completed successfully.
         live.checkpoint.before(deadline);_read_record(feedback,fd,identity,ref,bounds,epoch)
@@ -381,7 +396,7 @@ def retain_capture(original_root,*,store,feedback_root,scope,analysis_arguments,
         original_info=root.stat(follow_symlinks=False)
         need([original_info.st_dev,original_info.st_ino]==original_identity,'original root identity changed during retention')
         closing=fd;fd=None;os.close(closing)
-        handle=EncodedCapture(_TOKEN,store,retained,feedback,identity,ref,epoch,document,bounds,flight.last)
+        handle=EncodedCapture(_TOKEN,store,retained,feedback,identity,ref,epoch,document,bounds,flight.last,joined_candidates)
         _operation_guard(store,flight)
         handle.snapshot();_operation_guard(store,flight);return handle
     except BaseException as error:

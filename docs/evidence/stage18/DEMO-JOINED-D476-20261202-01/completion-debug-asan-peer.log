@@ -1,0 +1,8 @@
+test_complete_real_archive_scratch_raw_release_and_authenticated_ack (__main__.WorkspaceTests.test_complete_real_archive_scratch_raw_release_and_authenticated_ack) ... ok
+test_changed_completion_metadata_poisoning_prevents_later_raw_release (__main__.WorkspaceTests.test_changed_completion_metadata_poisoning_prevents_later_raw_release) ... ok
+test_measurement_full_retains_archive_and_stops_after_cleanup_and_ack (__main__.WorkspaceTests.test_measurement_full_retains_archive_and_stops_after_cleanup_and_ack) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 32.030s
+
+OK

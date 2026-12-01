@@ -1,0 +1,21 @@
+test_changed_candidate_bytes_or_epoch_blocks_deletion (__main__.WorkspaceTests.test_changed_candidate_bytes_or_epoch_blocks_deletion) ... ok
+test_complete_real_archive_scratch_raw_release_and_authenticated_ack (__main__.WorkspaceTests.test_complete_real_archive_scratch_raw_release_and_authenticated_ack) ... ok
+test_directory_fsync_failure_withholds_completion_and_keeps_archives (__main__.WorkspaceTests.test_directory_fsync_failure_withholds_completion_and_keeps_archives) ... ok
+test_extra_hardlink_blocks_deletion (__main__.WorkspaceTests.test_extra_hardlink_blocks_deletion) ... ok
+test_failed_original_analysis_never_deletes_candidates (__main__.WorkspaceTests.test_failed_original_analysis_never_deletes_candidates) ... ok
+test_guard_exit_mutation_cannot_become_a_live_workspace_lease (__main__.WorkspaceTests.test_guard_exit_mutation_cannot_become_a_live_workspace_lease) ... ok
+test_measurement_full_retains_archive_and_stops_after_cleanup_and_ack (__main__.WorkspaceTests.test_measurement_full_retains_archive_and_stops_after_cleanup_and_ack) ... ok
+test_partial_quarantine_failure_keeps_durable_intent_and_remaining_data (__main__.WorkspaceTests.test_partial_quarantine_failure_keeps_durable_intent_and_remaining_data) ... ok
+test_receipt_failure_never_permits_raw_release_or_ack (__main__.WorkspaceTests.test_receipt_failure_never_permits_raw_release_or_ack) ... ok
+test_replaced_candidate_inode_blocks_deletion (__main__.WorkspaceTests.test_replaced_candidate_inode_blocks_deletion) ... ok
+test_saved_json_is_not_an_exact_admission (__main__.WorkspaceTests.test_saved_json_is_not_an_exact_admission) ... ok
+test_scratch_budget_covers_both_complete_offered_populations (__main__.WorkspaceTests.test_scratch_budget_covers_both_complete_offered_populations) ... ok
+test_surviving_descriptor_alias_blocks_deletion (__main__.WorkspaceTests.test_surviving_descriptor_alias_blocks_deletion) ... ok
+test_surviving_mapping_alias_blocks_deletion (__main__.WorkspaceTests.test_surviving_mapping_alias_blocks_deletion) ... ok
+test_unfinished_workspace_cannot_be_reopened_or_silently_removed (__main__.WorkspaceTests.test_unfinished_workspace_cannot_be_reopened_or_silently_removed) ... ok
+test_unknown_workspace_file_is_preserved_and_stops_retirement (__main__.WorkspaceTests.test_unknown_workspace_file_is_preserved_and_stops_retirement) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 104.752s
+
+OK

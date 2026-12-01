@@ -1,0 +1,74 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "fe4399a81c2e33cce499bf33613e58019bec7f92009ae4493526bd27468b3467",
+      "size_bytes": 268646
+    },
+    {
+      "path": "tools/stage18_pilot_sources_v2.py",
+      "sha256": "bbcbb8926fdd81bfdba6456c85d72e8e796399ee14721fccc2393250cb0598bd",
+      "size_bytes": 5554
+    },
+    {
+      "path": "tools/stage18_pilot_owned_sources_v1.py",
+      "sha256": "f3967a2005eeadf035518319cc3d9cd7c9a9158042d38a63468735fccfbe0096",
+      "size_bytes": 19555
+    },
+    {
+      "path": "tests/test_stage18_pilot_sources_v2.py",
+      "sha256": "f86dd00ce508703891190d45c27fbc652998a6aad1ef46c08ca51986e70b6f34",
+      "size_bytes": 6305
+    },
+    {
+      "path": "docs/decisions/0465-stage18-process-backed-source-ownership.md",
+      "sha256": "74903965ba69c1eee9433c8b5f5e9404c2fd855e3fc361bf8b1090e378d5c194",
+      "size_bytes": 2573
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-OWNER-D465-20261201-01/REPORT.md",
+      "sha256": "74903965ba69c1eee9433c8b5f5e9404c2fd855e3fc361bf8b1090e378d5c194",
+      "size_bytes": 2573
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-OWNER-D465-20261201-01/initial-observation.log",
+      "sha256": "62e2920e8abfeec779108bb17cab9f988ea036eba05d1e4cb42fb4362216af77",
+      "size_bytes": 6713
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-OWNER-D465-20261201-01/initial-package.log",
+      "sha256": "98ac676ac40319adf158cf37c62157afa8c45184c48e3057d49a8fc7f52e2aea",
+      "size_bytes": 3132
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-OWNER-D465-20261201-01/legacy.log",
+      "sha256": "47bc5fabbbfc71784742bf1e497b056c0e2e781bfac2776f4d1ac96beeeb6c9c",
+      "size_bytes": 671
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-OWNER-D465-20261201-01/planning-inventory.json",
+      "sha256": "baadda79e036ff4cfd929107955ae9903a17ce5d8795a0ca0bf9d9d8f590a98b",
+      "size_bytes": 18495
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-OWNER-D465-20261201-01/repository-checks.log",
+      "sha256": "76b11c3c3c410f7816cf55954e8669c9954d392b475563d7549574eabc0ae553",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-OWNER-D465-20261201-01/stand-launch.log",
+      "sha256": "2f3ffd1fdb8fa1cc1a8c0c381e60ffdf4c1572ec43e07a040614dc089a5bac15",
+      "size_bytes": 669
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-OWNER-D465-20261201-01/stand-reports.json",
+      "sha256": "7c8544250861231ed65c580a8ff8c1707fab97504970c1e91ee1122fe030758f",
+      "size_bytes": 87435
+    }
+  ],
+  "readiness_state": "BLOCKED_DEMO_PREPARATION",
+  "scientific_measurements": 0,
+  "scientific_source_artifacts_generated": 0,
+  "stand_cases_per_mode": 6
+}

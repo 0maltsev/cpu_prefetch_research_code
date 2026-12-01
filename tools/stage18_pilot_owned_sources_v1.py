@@ -141,7 +141,7 @@ class _Pair:
 
 
 class _Owner:
-    def __init__(self,token,verified,report,originals,limits):
+    def __init__(self,token,verified,report,originals,limits,verification_observation=None):
         need(token is _TOKEN,'only whole-bank verification creates a source owner')
         self._pid=os.getpid();self._thread=threading.get_ident();self._boot_id=_boot()
         self._until,self._pair_bytes,self._vector,self._loading,self._reserve=limits
@@ -149,6 +149,7 @@ class _Owner:
         self._report_sha=hashlib.sha256(self._report).hexdigest();self._rows=tuple(report['sources'])
         self._captures=tuple(tuple(p['source_ordinal'] for p in row['native_phase_windows']) for row in verified['captures'])
         self._selector=verified['approved_selector_sha256'];self._method=verified['approved_method_contract_sha256']
+        self._verification_observation=None if verification_observation is None else archive.canonical(verification_observation)
         self._originals=originals;self._active=None;self._held=[];self._closed=False;self._failed=False
 
     def _identity(self):
@@ -179,6 +180,8 @@ class _Owner:
         self._failed=True
 
     def report(self):self._check();return self._report
+
+    def verification_observation(self):self._check();return self._verification_observation
 
     def proof(self):
         self._check()
@@ -246,7 +249,7 @@ class _Owner:
 
 def _create_owner(*,declaration,records,maximum_source_bytes,maximum_metadata_bytes,
                   maximum_sealed_pair_bytes,maximum_vector_bytes,maximum_pair_loading_ns,
-                  descriptor_reserve,verification_deadline_ns,valid_until_ns):
+                  descriptor_reserve,verification_deadline_ns,valid_until_ns,verification_resources=None):
     owner=None
     try:
         verified=inputs.verify(declaration,deadline_ns=verification_deadline_ns)
@@ -263,10 +266,17 @@ def _create_owner(*,declaration,records,maximum_source_bytes,maximum_metadata_by
             w=indexed[ordinal]['offered_count'];m=indexed[ordinal+1]['offered_count']
             need(8*(w+m)<=pair_bytes and max(16*w,8*w+16*m)<=vector,'declared pair/vector ceilings exceed requested budgets')
         originals=_originals(records)  # Anchor BEFORE accepted-generation verification.
-        report=provenance.verify_source_bank(declaration=verified,records=records,maximum_source_bytes=maximum_source_bytes,
-            maximum_metadata_bytes=maximum_metadata_bytes,deadline_ns=verification_deadline_ns)
+        observation=None
+        if verification_resources is None:
+            report=provenance.verify_source_bank(declaration=verified,records=records,maximum_source_bytes=maximum_source_bytes,
+                maximum_metadata_bytes=maximum_metadata_bytes,deadline_ns=verification_deadline_ns)
+        else:
+            import stage18_pilot_sources_v2 as parallel
+            need(type(verification_resources) is parallel.Resources,'actual fixed source verification resources required')
+            report,observation=parallel.verify_source_bank(declaration=verified,records=records,maximum_source_bytes=maximum_source_bytes,
+                maximum_metadata_bytes=maximum_metadata_bytes,deadline_ns=verification_deadline_ns,resources=verification_resources)
         sealed._check_originals(originals);_before(verification_deadline_ns)
-        owner=_Owner(_TOKEN,verified,report,originals,(until,pair_bytes,vector,loading,reserve))
+        owner=_Owner(_TOKEN,verified,report,originals,(until,pair_bytes,vector,loading,reserve),observation)
         owner._check();return owner
     except Error:raise
     except (ValueError,TypeError,KeyError,OSError,RuntimeError,ArithmeticError) as error:

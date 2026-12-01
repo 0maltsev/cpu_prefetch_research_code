@@ -63,7 +63,12 @@ def _validate(kind,value,deadline):
     tail.policy._before(deadline)
 
 
-def _verified_candidate_epoch(candidate,audit,original,deadline):
+def _verified_candidate_epoch(candidate,audit,original,deadline,raw_backend=None):
+    guard=None if raw_backend is None else raw_backend._candidate_guard
+    if guard is not None:
+        from stage18_candidate_proofs_v1 import CandidateGuard
+        need(type(guard) is CandidateGuard and guard.backend is raw_backend,'actual owned candidate proof guard required')
+        return guard.verify(candidate,audit,original,deadline)
     before=_stamp(candidate)
     need(before[:2]==original[:2] and before[4]==1 and not before[2]&0o022
          and before[5]==audit['joined_size_bytes'],'private joined candidate identity/extent differs')
@@ -172,7 +177,7 @@ def validate_phase(root,*,declaration,population,owner,pair,execution_ordinal,ph
                 audit,latencies=kernel._derive(kernel_root,contract,order,values,schedule,candidate,deadline_ns,pb,cb,jb)
             else:
                 audit,latencies=raw_backend.derive(kernel_root,contract,order,values,schedule,candidate,deadline_ns)
-        candidate_epoch=_verified_candidate_epoch(candidate,audit,candidate_before,deadline_ns);numeric=None
+        candidate_epoch=_verified_candidate_epoch(candidate,audit,candidate_before,deadline_ns,raw_backend=raw_backend);numeric=None
         if index==1:
             numeric=population.analyze_run(ordinal,latencies,maximum_samples=expected['count_ceiling'],deadline_ns=deadline_ns)
             need(numeric['tail']['raw_accepted_count']==audit['accepted_count'],'checked latency count differs from numerical report')

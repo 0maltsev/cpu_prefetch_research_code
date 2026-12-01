@@ -1867,6 +1867,11 @@ if(BUILD_TESTING)
         --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
     set_tests_properties(analysis.stage18_store_deadlines_v1 PROPERTIES
       LABELS "analysis;archive;pilot;control;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_candidate_proofs_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_candidate_proofs_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_reconcile_native>")
+    set_tests_properties(analysis.stage18_candidate_proofs_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;synthetic;python" TIMEOUT 120)
     add_test(NAME analysis.stage18_native_retention_v1
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_retention_v1.py"
         --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"

@@ -229,7 +229,7 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
                 reports.append(report)
             need([phase._stamp(c) for c in candidates]==joined_epochs,'joined candidate changed through paired analysis')
             for i,candidate in enumerate(candidates):
-                phase._verified_candidate_epoch(candidate,reports[i]['reconciliation'],candidate_epochs[i],deadline_ns)
+                phase._verified_candidate_epoch(candidate,reports[i]['reconciliation'],candidate_epochs[i],deadline_ns,raw_backend=raw_backend)
             need([phase._stamp(c) for c in candidates]==joined_epochs,'joined candidate changed through final verification')
             need([phase._stamp(s.file) for s in streams]==stream_epochs,'primary artifact changed through paired analysis')
             pair._check();population._check(deadline_ns);phase.tail.policy._before(deadline_ns)

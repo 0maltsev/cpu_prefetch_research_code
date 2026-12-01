@@ -256,7 +256,7 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
                 publication_report=report,measurement_estimability_gate=report['measurement_estimability_gate'],**{k:False for k in FALSE_FLAGS})
             phase.tail._preencode('candidate',result,deadline_ns);need(next(_validator().iter_errors(result),None) is None,'arena output schema differs')
             replay.check(deadline_ns);pair._check();population._check(deadline_ns)
-            for i,c in enumerate(candidates):phase._verified_candidate_epoch(c,report['lifecycle_report']['phase_reports'][i]['reconciliation'],joined[i],deadline_ns)
+            for i,c in enumerate(candidates):phase._verified_candidate_epoch(c,report['lifecycle_report']['phase_reports'][i]['reconciliation'],joined[i],deadline_ns,raw_backend=raw_backend)
             need([phase._stamp(c) for c in candidates]==joined,'joined candidate changed through arena validation')
             publication.lifecycle._originals_unchanged(root,fd,directories,streams,epochs,deadline_ns)
             need([phase._stamp(c) for c in candidates]==joined and [phase._stamp(s.file) for s in streams]==epochs,'original/output epoch changed through final verification')

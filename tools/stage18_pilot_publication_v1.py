@@ -162,7 +162,7 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
                 measurement_estimability_gate=report['measurement_estimability_gate'],**{k:False for k in FALSE_FLAGS})
             phase.tail._preencode('candidate',result,deadline_ns)
             need(next(_validator().iter_errors(result),None) is None,'native publication output schema differs')
-            for i,c in enumerate(candidates):phase._verified_candidate_epoch(c,report['phase_reports'][i]['reconciliation'],joined_epochs[i],deadline_ns)
+            for i,c in enumerate(candidates):phase._verified_candidate_epoch(c,report['phase_reports'][i]['reconciliation'],joined_epochs[i],deadline_ns,raw_backend=raw_backend)
             need([phase._stamp(c) for c in candidates]==joined_epochs,'joined candidate changed through publication validation')
             lifecycle._originals_unchanged(root,fd,directories,streams,epochs,deadline_ns)
             pair._check();population._check(deadline_ns);phase.tail.policy._before(deadline_ns);return result

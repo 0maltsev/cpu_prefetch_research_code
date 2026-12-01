@@ -43,7 +43,7 @@ class NativeReconciler:
         except BaseException:
             import _ctypes
             _ctypes.dlclose(self._image.library._handle);os.close(self._image.descriptor);raise
-        self._run=fn;self.image_sha256=self._image.image_sha256;self.maximum_array_bytes=maximum_array_bytes
+        self._run=fn;self.image_sha256=self._image.image_sha256;self.maximum_array_bytes=maximum_array_bytes;self._candidate_guard=None
 
     def derive(self,root,contract,order,payloads,schedule,candidate,deadline_ns):
         try:return self._derive(root,contract,order,payloads,schedule,candidate,deadline_ns)
@@ -134,4 +134,10 @@ class NativeReconciler:
             measurement_latencies_including_normal_drain=len(latencies),record_index_is_event_identity=False,successful_joined_dataset_published=False,
             raw_reconciliation_performed=True,source_provenance_verified=False,full_controls_verified=False,family_lifetime_verified=False,
             run_validity_assessed=False,effective_tail_status='NOT_EVALUATED',execution_authority=False,phase18_authority=False)
+        if self._candidate_guard is not None:
+            from stage18_candidate_proofs_v1 import CandidateGuard
+            original.require(type(self._candidate_guard) is CandidateGuard and self._candidate_guard.backend is self,
+                             'actual owned candidate proof guard required')
+            self._candidate_guard.remember(candidate,audit,
+                (final.st_dev,final.st_ino,final.st_mode,final.st_uid,final.st_nlink,final.st_size,final.st_mtime_ns,final.st_ctime_ns),deadline_ns)
         return audit,latencies

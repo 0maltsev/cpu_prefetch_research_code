@@ -119,6 +119,21 @@ class NativeRetentionTests(unittest.TestCase):
             self.assertTrue(store.failed);self.assertFalse(list((self.f.store_root/'objects').iterdir()))
 
 
+    def test_candidate_changed_during_retention_cannot_return_handle_after_durable_archive(self):
+        with self.f.fixture.pair() as pair,self.f.owned(pair) as store:
+            args=self.arguments(pair);verify=store.verify
+            def changed(transaction):
+                verified=verify(transaction);file=args['candidates'][0]
+                file.seek(0);first=file.read(1);file.seek(0);file.write(bytes([first[0]^1]));file.flush()
+                return verified
+            with patch.object(store,'verify',side_effect=changed),self.assertRaises(bridge.Error):
+                self.f.retain(pair,store,analysis_arguments=args)
+            self.assertTrue(store.failed)
+            self.assertEqual(len(list((self.f.store_root/'objects').iterdir())),8)
+            self.assertTrue(list((self.f.store_root/'receipts').iterdir()))
+            self.assertIsNone(self.backend._candidate_guard)
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for key in ('library','zigzag-library','reference-library','join-library','reference-join-library','raw-library','zstd'):

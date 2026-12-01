@@ -138,6 +138,9 @@ def validated_capture(root,*,declaration,population,owner,pair,execution_ordinal
             for c,e in zip(outputs,candidate_epochs,strict=True):
                 need(e[:2] not in identities|source_ids and stat.S_ISREG(e[2]) and e[3]==os.geteuid()
                      and e[4]==1 and not e[2]&0o022 and e[5]==0 and c.tell()==0,'fresh private owned candidate required')
+            if raw_backend is not None:
+                from stage18_candidate_proofs_v1 import CandidateGuard
+                stack.enter_context(CandidateGuard(raw_backend,deadline_ns))
             guard.check();control_ref,control_stream=control_refs[0]
             need(control_ref['schema_identity']==controls.CONTROL and control_ref['media_type']=='application/json','original control schema/media type differs')
             with reader.open_control(control_stream,expected_size=control_ref['size_bytes'],expected_sha256=control_ref['sha256'],limits=reader_limits,scratch_parent=scratch) as parsed:
@@ -190,7 +193,7 @@ def validated_capture(root,*,declaration,population,owner,pair,execution_ordinal
                 for key,field in (('attempted','attempted_count'),('accepted','accepted_count'),('full','full_count')):
                     arena.exact(native['producer'][key],a[field],'original native/raw '+key)
                 arena.exact(a['offered_count'],a['attempted_count'],'all original arrivals attempted')
-                phase._verified_candidate_epoch(outputs[i],a,candidate_epochs[i],deadline_ns)
+                phase._verified_candidate_epoch(outputs[i],a,candidate_epochs[i],deadline_ns,raw_backend=raw_backend)
             result=LiveAnalysisResult(CaptureOutcome(True,audit['offered_count'],audit['accepted_count'],audit['full_count']),primary,
                 snapshot(dict(declaration_sha256=declaration_sha,execution_ordinal=ordinal,run_id=prospective['run_id'],warmup_run_id=prospective['warmup_run_id'],
                     prospective_capture_sha256=checkpoint.family.sha(prospective),checkpoint_sha256=artifact['sha256'],control_sha256=control_ref['sha256'],
@@ -211,7 +214,7 @@ def validated_capture(root,*,declaration,population,owner,pair,execution_ordinal
                 for i in range(7):
                     for _ in guard.blocks(i):pass
                 replay.check(deadline_ns);pair._check();population._check(deadline_ns)
-                for i,p in enumerate(phases):phase._verified_candidate_epoch(outputs[i],p['reconciliation'],candidate_epochs[i],deadline_ns)
+                for i,p in enumerate(phases):phase._verified_candidate_epoch(outputs[i],p['reconciliation'],candidate_epochs[i],deadline_ns,raw_backend=raw_backend)
                 need(checkpoint.family.sha(snapshot(result_document()))==seal,'live result mutated during retention')
                 guard.check();checkpoint.before(deadline_ns)
             final_guards()

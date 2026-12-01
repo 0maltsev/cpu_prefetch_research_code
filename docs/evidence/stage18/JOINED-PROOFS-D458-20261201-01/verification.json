@@ -1,0 +1,111 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "3c8f958a945cf07d4f552f83844203c68c80be2ae1e9566bcf295dc420b02016",
+      "size_bytes": 267790
+    },
+    {
+      "path": "tools/stage18_candidate_proofs_v1.py",
+      "sha256": "292e74777769b87464481179d467c5fca5d4c8c466b0bb913c7049da0dbecb95",
+      "size_bytes": 5933
+    },
+    {
+      "path": "tests/test_stage18_candidate_proofs_v1.py",
+      "sha256": "46924a2b915e4c059d354d41d979cadf17f6b4764c5e86fafe313c440879a93b",
+      "size_bytes": 8405
+    },
+    {
+      "path": "tests/test_stage18_native_retention_v1.py",
+      "sha256": "d9cceac20d28dcef2fdc58523634c6c13f095e9e49f4e01a3f46db10308360b9",
+      "size_bytes": 8389
+    },
+    {
+      "path": "docs/decisions/0458-stage18-owned-joined-readback-proofs.md",
+      "sha256": "18aff3f4c4d3e29debb4784c23556793869e5634766f34fecd62b1543ebacfdb",
+      "size_bytes": 2462
+    },
+    {
+      "path": "tools/stage18_pilot_raw_phase_v1.py",
+      "sha256": "c3cd9622f94d3a355369a6cf4d5c2bc0a5a46cecf3720a91195a32b01b248e59",
+      "size_bytes": 14156
+    },
+    {
+      "path": "tools/stage18_pilot_lifecycle_v1.py",
+      "sha256": "009a1d32d0b32c8dcf3181aae1ab5de050e239171b7f24dd57289b9f2de0855e",
+      "size_bytes": 19444
+    },
+    {
+      "path": "tools/stage18_pilot_publication_v1.py",
+      "sha256": "df067a8bdce3575668d5782abbd6c80da7c4d3e9c2e7b5934ae2b346e790ef54",
+      "size_bytes": 13609
+    },
+    {
+      "path": "tools/stage18_pilot_arena_v1.py",
+      "sha256": "17ead10f0c1bbf3ab32831a971cf2b2069aa5402918834f517262402f84be552",
+      "size_bytes": 19529
+    },
+    {
+      "path": "tools/stage18_session_archive_v1.py",
+      "sha256": "8749d0015da27176064b75e4ebcd67d84765c0b54afdcba9e36150e1dced5c82",
+      "size_bytes": 17996
+    },
+    {
+      "path": "tools/stage18_reconcile_native_v1.py",
+      "sha256": "37b56225b140c3088bcf658986480123ec96da767c7a4a981d00fa891d9a7deb",
+      "size_bytes": 11915
+    },
+    {
+      "path": "docs/evidence/stage18/JOINED-PROOFS-D458-20261201-01/REPORT.md",
+      "sha256": "18aff3f4c4d3e29debb4784c23556793869e5634766f34fecd62b1543ebacfdb",
+      "size_bytes": 2462
+    },
+    {
+      "path": "docs/evidence/stage18/JOINED-PROOFS-D458-20261201-01/debug.log",
+      "sha256": "d78f8b0f60253102425c653428591b2b0ae68474d5f89c018b0b69b04b26b34c",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/JOINED-PROOFS-D458-20261201-01/final-debug.log",
+      "sha256": "649ec39d397e3da1b353cc75c56201ebe0a1ccf1b587890a89830fdbd2d784a1",
+      "size_bytes": 102
+    },
+    {
+      "path": "docs/evidence/stage18/JOINED-PROOFS-D458-20261201-01/final-normal.log",
+      "sha256": "7b52da5a52b30ce5186104cda55780058ab2f0c7c771e71703ce68cce29424b0",
+      "size_bytes": 102
+    },
+    {
+      "path": "docs/evidence/stage18/JOINED-PROOFS-D458-20261201-01/native-wrapper.log",
+      "sha256": "d42eb37ee38a282a17df53ec317120778cbd820204f386ec2be6f586b4e19c26",
+      "size_bytes": 531
+    },
+    {
+      "path": "docs/evidence/stage18/JOINED-PROOFS-D458-20261201-01/normal.log",
+      "sha256": "8fa97c32349f43ac51c9bc32937a7c3d435c76080a9f436c84ccd4b123924f00",
+      "size_bytes": 838
+    },
+    {
+      "path": "docs/evidence/stage18/JOINED-PROOFS-D458-20261201-01/proof-debug.log",
+      "sha256": "08e59812036c93699350ecd9aa0c66e82cec63bd5c59d7435573dfc19b755901",
+      "size_bytes": 109
+    },
+    {
+      "path": "docs/evidence/stage18/JOINED-PROOFS-D458-20261201-01/proof-normal.log",
+      "sha256": "76788c217cbf5cff541b483fd35c87f2b16cc8add41ea755c630c4f990b0b1d3",
+      "size_bytes": 109
+    },
+    {
+      "path": "docs/evidence/stage18/JOINED-PROOFS-D458-20261201-01/repository-checks.log",
+      "sha256": "29d0f41b31cf05e6ed5c914d9a1e87ea6c61dc7a4c28f5f9532c942baa787f78",
+      "size_bytes": 665
+    }
+  ],
+  "integration_cases_per_mode": 9,
+  "legacy_cases": 14,
+  "proof_cases_per_mode": 10,
+  "readiness_state": "BLOCKED",
+  "scientific_measurements": 0,
+  "source_artifacts_generated": 0
+}

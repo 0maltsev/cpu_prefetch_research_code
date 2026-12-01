@@ -14,6 +14,10 @@ struct PilotCheckpointChannelContext final {
   int descriptor, controller_pid;
   PilotCheckpointScope scope;
 };
+struct PilotEncodedCheckpointContext final {
+  PilotCheckpointChannelContext channel;
+  std::string store_scope_sha256, execution_admission_sha256;
+};
 struct PilotCheckpointIdentity final {
   std::uint64_t execution_ordinal;
   std::string run_id, warmup_run_id, prospective_capture_sha256;
@@ -33,6 +37,10 @@ struct PilotCheckpointAcknowledgement final {
 class PilotCheckpointChannel final {
 public:
   [[nodiscard]] static auto create(PilotCheckpointChannelContext)
+      -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>>;
+  // Separate fixed v2 receiver. No negotiation or fallback to local-retention ACK.
+  // The caller must independently qualify the actual Store/admission bindings.
+  [[nodiscard]] static auto create_encoded(PilotEncodedCheckpointContext)
       -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>>;
   ~PilotCheckpointChannel() noexcept;
   PilotCheckpointChannel(const PilotCheckpointChannel&) = delete;

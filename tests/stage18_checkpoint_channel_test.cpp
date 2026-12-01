@@ -150,6 +150,20 @@ auto acknowledgement(const O& request, std::string_view gate = "PASS") -> O {
       {"final_custody_verified", V(false)},
       {"raw_release_authority", V(false)}};
 }
+auto encoded_acknowledgement(const O& request, std::string_view gate = "PASS") -> O {
+  auto response = acknowledgement(request, gate);
+  response.at("schema_version") = text("cpu-prefetch-stage18-live-checkpoint-ack/2");
+  response.at("status") = text("ENCODED_ANALYZED_AND_RELEASED");
+  response.at("receipt") = V(O{{"file_name", text(std::string(32U, 'a') + ".json")},
+                               {"size_bytes", number(987U)},
+                               {"sha256", text(std::string(64U, '1'))}});
+  response.emplace("transaction_id", text(std::string(32U, 'a')));
+  response.emplace("store_scope_sha256", text(std::string(64U, '2')));
+  response.emplace("execution_admission_sha256", text(std::string(64U, '3')));
+  response.emplace("working_copy_release_completed", V(true));
+  response.emplace("workspace_credit_committed", V(true));
+  return response;
+}
 void change(O& parent, std::pair<std::string_view, std::string_view> path, V value) {
   auto nested = *parent.at(std::string(path.first)).as_object();
   nested.insert_or_assign(std::string(path.second), std::move(value));
@@ -721,4 +735,110 @@ TEST_F(Stage18CheckpointSoftware, UnexpectedRightsRejectedAndReceivedDescriptorC
   char byte{};
   EXPECT_EQ(::read(reader.get(), &byte, 1U), 0);
 }
+class Stage18EncodedCheckpointSoftware : public Stage18CheckpointSoftware {
+protected:
+  void SetUp() override {
+    auto result = s::PilotCheckpointChannel::create_encoded(
+        {{sockets.client.get(), static_cast<int>(::getpid()), original_scope},
+         std::string(64U, '2'),
+         std::string(64U, '3')});
+    ASSERT_TRUE(result);
+    channel = result.value();
+  }
+  auto accept_encoded(std::string_view gate = "PASS", std::uint64_t full = 0U) -> Ack {
+    return exchange(
+        [gate](const O& request) {
+          return canonical(V(encoded_acknowledgement(request, gate)));
+        },
+        identity(), checkpoint(), native(full));
+  }
+};
+TEST_F(Stage18EncodedCheckpointSoftware, AcceptsDurableReleaseReceiptIdentity) {
+  auto result = accept_encoded();
+  ASSERT_TRUE(result);
+  EXPECT_EQ(result.value().receipt.role, "STAGE18_PILOT_RELEASE");
+  EXPECT_EQ(result.value().receipt.schema_identity,
+            "cpu-prefetch-stage18-pilot-release-receipt/1");
+  EXPECT_EQ(result.value().receipt.file_name, std::string(32U, 'a') + ".json");
+  EXPECT_FALSE(channel->stopped());
+  EXPECT_FALSE(channel->failed());
+  EXPECT_EQ(channel->next_ordinal(), 1U);
+}
+TEST_F(Stage18EncodedCheckpointSoftware, RetainsUnresolvedWithoutPromotion) {
+  auto result = accept_encoded("UNRESOLVED");
+  ASSERT_TRUE(result);
+  EXPECT_EQ(result.value().feedback.primary_gate, s::PilotEffectiveGate::unresolved);
+  EXPECT_FALSE(channel->stopped());
+}
+TEST_F(Stage18EncodedCheckpointSoftware, RetainsFullAndStops) {
+  auto result = accept_encoded("UNRESOLVED", 1U);
+  ASSERT_TRUE(result);
+  EXPECT_EQ(required(result.value().feedback.analyzed_capture).measurement_full, 1U);
+  EXPECT_TRUE(channel->stopped());
+  EXPECT_FALSE(channel->failed());
+}
+TEST_F(Stage18EncodedCheckpointSoftware, RetainsFailedGateAndStops) {
+  auto result = accept_encoded("FAIL");
+  ASSERT_TRUE(result);
+  EXPECT_TRUE(channel->stopped());
+  EXPECT_FALSE(channel->failed());
+}
+TEST_F(Stage18CheckpointSoftware, RejectsEncodedAckWithoutNegotiation) {
+  rejected(exchange(
+      [](const O& request) { return canonical(V(encoded_acknowledgement(request))); }));
+}
+TEST_F(Stage18EncodedCheckpointSoftware, RejectsLocalRetentionAckWithoutFallback) {
+  rejected(accept());
+}
+TEST_F(Stage18EncodedCheckpointSoftware, MalformedProspectiveHashesFailConstruction) {
+  for (bool store : {true, false}) {
+    auto result = s::PilotCheckpointChannel::create_encoded(
+        {{sockets.client.get(), static_cast<int>(::getpid()), original_scope},
+         store ? "bad" : std::string(64U, '2'),
+         store ? std::string(64U, '3') : "bad"});
+    EXPECT_FALSE(result);
+  }
+}
+class Stage18EncodedBadAckSoftware : public Stage18EncodedCheckpointSoftware,
+                                     public ::testing::WithParamInterface<std::string> {
+};
+TEST_P(Stage18EncodedBadAckSoftware, RejectsMutantWithoutAdvancing) {
+  const auto& field = GetParam();
+  rejected(exchange([&field](const O& request) {
+    auto response = encoded_acknowledgement(request);
+    if (field == "store_scope_sha256" || field == "execution_admission_sha256")
+      response.at(field) = text(std::string(64U, '4'));
+    else if (field == "transaction_id")
+      response.at(field) = text(std::string(32U, 'A'));
+    else if (field == "receipt")
+      change(response, {"receipt", "file_name"}, text("wrong.json"));
+    else if (field == "working_copy_release_completed" ||
+             field == "workspace_credit_committed")
+      response.at(field) = V(false);
+    else if (field == "execution_authority" || field == "final_custody_verified" ||
+             field == "raw_release_authority")
+      response.at(field) = V(true);
+    else if (field == "schema_version")
+      response.at(field) = text("cpu-prefetch-stage18-live-checkpoint-ack/1");
+    else if (field == "status")
+      response.at(field) = text("RETAINED_AND_ANALYZED");
+    else if (field == "analyzed_capture")
+      change(response, {"analyzed_capture", "measurement_full"}, number(1U));
+    else if (field == "binding")
+      change(response, {"binding", "execution_ordinal"}, number(1U));
+    else if (field == "deadline_monotonic_ns")
+      response.at(field) = number(1U);
+    else
+      response.erase("workspace_credit_committed");
+    return canonical(V(std::move(response)));
+  }));
+}
+INSTANTIATE_TEST_SUITE_P(
+    ReleaseBindings, Stage18EncodedBadAckSoftware,
+    ::testing::Values("store_scope_sha256", "execution_admission_sha256",
+                      "transaction_id", "receipt", "working_copy_release_completed",
+                      "workspace_credit_committed", "execution_authority",
+                      "final_custody_verified", "raw_release_authority",
+                      "schema_version", "status", "analyzed_capture", "binding",
+                      "deadline_monotonic_ns", "missing"));
 } // namespace

@@ -1837,6 +1837,17 @@ if(BUILD_TESTING)
         --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
     set_tests_properties(analysis.stage18_store_deadlines_v1 PROPERTIES
       LABELS "analysis;archive;pilot;control;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_checkpoint_channel_v2
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_checkpoint_channel_v2.py"
+        --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_encoded_checkpoint_peer>"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_checkpoint_channel_v2 PROPERTIES
+      LABELS "analysis;archive;pilot;control;synthetic;python" TIMEOUT 600)
     add_test(NAME analysis.stage18_join_native_python
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_join_native_v1.py"
         --library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
@@ -2377,6 +2388,11 @@ if(BUILD_TESTING)
     PROPERTIES LABELS "analysis\\;pilot\\;control\\;synthetic" TIMEOUT 30)
   add_executable(cpu_prefetch_stage18_checkpoint_peer tests/stage18_checkpoint_peer.cpp)
   target_link_libraries(cpu_prefetch_stage18_checkpoint_peer PRIVATE
+    cpu_prefetch_stage18_checkpoint_channel cpu_prefetch_project_options)
+  add_executable(cpu_prefetch_stage18_encoded_checkpoint_peer tests/stage18_checkpoint_peer.cpp)
+  target_compile_definitions(cpu_prefetch_stage18_encoded_checkpoint_peer PRIVATE
+    CPU_PREFETCH_TEST_ENCODED_CHECKPOINT=1)
+  target_link_libraries(cpu_prefetch_stage18_encoded_checkpoint_peer PRIVATE
     cpu_prefetch_stage18_checkpoint_channel cpu_prefetch_project_options)
   add_executable(cpu_prefetch_stage18_source_channel_tests tests/stage18_source_channel_test.cpp)
   target_link_libraries(cpu_prefetch_stage18_source_channel_tests PRIVATE

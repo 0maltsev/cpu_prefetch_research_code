@@ -1,0 +1,76 @@
+E.EE....
+======================================================================
+ERROR: test_ack_inside_operation_stops_without_sending (__main__.EncodedChannelTests.test_ack_inside_operation_stops_without_sending)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_original_retirement_v1.py", line 190, in observe
+    self._guard();quiescent=self._worker.observe_quiescence()
+    ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_original_retirement_v1.py", line 185, in _guard
+    self._worker._alive()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 89, in test_ack_inside_operation_stops_without_sending
+    self.assertTrue(completed.snapshot()['workspace_credit_committed'])
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 140, in snapshot
+    self._probe.observe();self._admission._check()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_original_retirement_v1.py", line 205, in observe
+    raise Error(str(error)) from error
+stage18_original_retirement_v1.Error: Stage18 original retirement: worker exited or pidfd is invalid
+
+======================================================================
+ERROR: test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate (__main__.EncodedChannelTests.test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 71, in test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate
+    with self.assertRaises(ValueError):completed.snapshot()
+    
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 58, in success
+    self.assertEqual(process.returncode,0,error.decode())
+    
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 131, in snapshot
+    _guard(self._admission,self._capture,self._probe,self._facts)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 107, in _guard
+    admission._check()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 76, in _check
+    self._worker._alive()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+
+======================================================================
+ERROR: test_cpp_peer_retains_full_and_stops (__main__.EncodedChannelTests.test_cpp_peer_retains_full_and_stops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 72, in test_cpp_peer_retains_full_and_stops
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 58, in success
+    self.assertEqual(process.returncode,0,error.decode())
+    
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 131, in snapshot
+    _guard(self._admission,self._capture,self._probe,self._facts)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 107, in _guard
+    admission._check()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 76, in _check
+    self._worker._alive()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+
+----------------------------------------------------------------------
+Ran 8 tests in 156.283s
+
+FAILED (errors=3)

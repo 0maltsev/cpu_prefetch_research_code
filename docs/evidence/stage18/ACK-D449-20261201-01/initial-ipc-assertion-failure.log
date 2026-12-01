@@ -1,0 +1,105 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 741
+    Start 741: analysis.stage18_checkpoint_channel_v2
+
+741: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py" "--native-peer" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_encoded_checkpoint_peer" "--library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so" "--zigzag-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so" "--reference-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so" "--join-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so" "--reference-join-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_join_native.so" "--zstd" "/usr/lib/libzstd.so.1.5.7"
+741: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+741: Test timeout computed to be: 600
+741: E.EE....
+741: ======================================================================
+741: ERROR: test_ack_inside_operation_stops_without_sending (__main__.EncodedChannelTests.test_ack_inside_operation_stops_without_sending)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 89, in test_ack_inside_operation_stops_without_sending
+741:     self.assertTrue(completed.snapshot()['workspace_credit_committed'])
+741:                     ~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 131, in snapshot
+741:     _guard(self._admission,self._capture,self._probe,self._facts)
+741:     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 107, in _guard
+741:     admission._check()
+741:     ~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 76, in _check
+741:     self._worker._alive()
+741:     ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+741:     raise ArchiveError("worker exited or pidfd is invalid")
+741: stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+741: 
+741: ======================================================================
+741: ERROR: test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate (__main__.EncodedChannelTests.test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 71, in test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate
+741:     def test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate(self):self.success()
+741:                                                                                    ~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 58, in success
+741:     result=json.loads(output);self.assertEqual(result['receipt'],completed.snapshot()['release_receipt'])
+741:                                                                  ~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 131, in snapshot
+741:     _guard(self._admission,self._capture,self._probe,self._facts)
+741:     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 107, in _guard
+741:     admission._check()
+741:     ~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 76, in _check
+741:     self._worker._alive()
+741:     ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+741:     raise ArchiveError("worker exited or pidfd is invalid")
+741: stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+741: 
+741: ======================================================================
+741: ERROR: test_cpp_peer_retains_full_and_stops (__main__.EncodedChannelTests.test_cpp_peer_retains_full_and_stops)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 72, in test_cpp_peer_retains_full_and_stops
+741:     def test_cpp_peer_retains_full_and_stops(self):self.success(full=True)
+741:                                                    ~~~~~~~~~~~~^^^^^^^^^^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 58, in success
+741:     result=json.loads(output);self.assertEqual(result['receipt'],completed.snapshot()['release_receipt'])
+741:                                                                  ~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 131, in snapshot
+741:     _guard(self._admission,self._capture,self._probe,self._facts)
+741:     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 107, in _guard
+741:     admission._check()
+741:     ~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_release_v1.py", line 76, in _check
+741:     self._worker._alive()
+741:     ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+741:     raise ArchiveError("worker exited or pidfd is invalid")
+741: stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+741: 
+741: ----------------------------------------------------------------------
+741: Ran 8 tests in 123.315s
+741: 
+741: FAILED (errors=3)
+1/1 Test #741: analysis.stage18_checkpoint_channel_v2 ...***Failed  123.90 sec
+
+0% tests passed, 1 tests failed out of 1
+
+Label Time Summary:
+analysis     = 123.90 sec*proc (1 test)
+archive      = 123.90 sec*proc (1 test)
+control      = 123.90 sec*proc (1 test)
+pilot        = 123.90 sec*proc (1 test)
+python       = 123.90 sec*proc (1 test)
+synthetic    = 123.90 sec*proc (1 test)
+
+Total Test time (real) = 123.92 sec
+
+The following tests FAILED:
+	741 - analysis.stage18_checkpoint_channel_v2 (Failed)   analysis archive control pilot python synthetic
+Errors while running CTest
+Output from these tests are in: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.

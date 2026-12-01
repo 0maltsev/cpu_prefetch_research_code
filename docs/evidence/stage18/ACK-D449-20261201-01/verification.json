@@ -1,0 +1,166 @@
+{
+  "base_revision": "cc727833b6995233f5307244267fdbf69fdad466",
+  "changed_document_link_failures": [],
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "0609630f29c2cd3e9a65681620c4abef753ca0166783e54ff4e4c9f75978ed9d",
+      "size_bytes": 260199
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_checkpoint_channel.hpp",
+      "sha256": "4b364c8f869b03e6114736f7e4e38a1f43edc333be78211767de89943663372c",
+      "size_bytes": 3004
+    },
+    {
+      "path": "src/runner/stage18_checkpoint_channel.cpp",
+      "sha256": "299ec19cb545909c9c521a6992e26308be52b0d7492f6eb785bf2a71088059c6",
+      "size_bytes": 18256
+    },
+    {
+      "path": "tools/stage18_checkpoint_channel_v2.py",
+      "sha256": "f696363b0e74c8c13311cd6f41191b244360fbeac511f845bb47b3c6c8da07fb",
+      "size_bytes": 5321
+    },
+    {
+      "path": "tests/test_stage18_checkpoint_channel_v2.py",
+      "sha256": "ecd70ddc7edd196f82ecf5674a8d208ed32e8874eff13d6560895581d595983c",
+      "size_bytes": 7977
+    },
+    {
+      "path": "tests/stage18_checkpoint_channel_test.cpp",
+      "sha256": "25203ae4f83f446ac98d06b3f31c1e47bd22c876173fe7d25262c0baeec1b9a2",
+      "size_bytes": 35591
+    },
+    {
+      "path": "tests/stage18_checkpoint_peer.cpp",
+      "sha256": "2379145dbab4b92bdd9b236c6e56862ca503846a021dbb0f9a8b49e6debbcaf7",
+      "size_bytes": 9394
+    },
+    {
+      "path": "tests/test_stage18_checkpoint_channel_v1.py",
+      "sha256": "99174c4f56f72a9968f2ad248860c133fbe5e32cd980a65bbb0707843558cf93",
+      "size_bytes": 12616
+    },
+    {
+      "path": "config/schemas/stage18-checkpoint-channel-v2.schema.json",
+      "sha256": "4f7d56161b967ec31ea226e71323e86f36d5b32a956d848fb758fe6cf1230fe1",
+      "size_bytes": 8745
+    },
+    {
+      "path": "docs/decisions/0449-stage18-release-backed-checkpoint-ack.md",
+      "sha256": "f26f84a61767ff8713e0e6582e24474377f1b110d9c9f96485875daadc5f434e",
+      "size_bytes": 2347
+    },
+    {
+      "path": "README.md",
+      "sha256": "13ae1b8b4509e1bd23820aaf5fa648c2974a722d3122b7a381441c97d22d6f93",
+      "size_bytes": 218858
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "5b27d7f4576fe1d30f0fa43941f01b044cbf6627e16f22f6e5c15e80b5ee8410",
+      "size_bytes": 237775
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "c2222bea6226078e2c7ff65ebf6621d9d22809ef6d17aae2f234215f7b8bfef3",
+      "size_bytes": 211946
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "5a3eeeb1463f6dd5c52efdf81ad12cc3349a20d867f2b27258ec98ae572de976",
+      "size_bytes": 41318
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/REPORT.md",
+      "sha256": "956ab5fedc4eb5c6e1c980a5847825288a6831af6edfdb887d6eea75cfe52fb8",
+      "size_bytes": 3720
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/format-check.log",
+      "sha256": "2a2dfb33385f763495a7752721d7f4bcf54c5fe8cfbf144c88c3f1601c5a6653",
+      "size_bytes": 30
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/initial-debug-assertion-failure.log",
+      "sha256": "f4eef602556112967fae771c5929de3ba7bf9c8c4b607ecccbedca849b2c643b",
+      "size_bytes": 4986
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/initial-ipc-assertion-failure.log",
+      "sha256": "74b66cbb04964b2f172cd51768f8cd9e0c07a3d6541651867530129c02415c6d",
+      "size_bytes": 8203
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/initial-sandbox-ipc-failure.log",
+      "sha256": "b50f595ded58a88fae70eb156d4e4d897983de5e94321840770f187a44d09bb8",
+      "size_bytes": 17149
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/initial-sandbox-native-failure.log",
+      "sha256": "7138ea8962c82e8bff91b01148c6ef4ad33e187af043dfc1e830fbb65715a95b",
+      "size_bytes": 46166
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/initial-static-test-diagnostics.log",
+      "sha256": "348621e6182596bfd53e1a2fc4b43bcaaecdd306a0a625879cebb3ace9a40a97",
+      "size_bytes": 2773
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/ipc-debug-asan-peer.log",
+      "sha256": "642de00bdf340eecb116fe9d4543ef7c10f63c2b4200a73ef0863ff95a83b130",
+      "size_bytes": 108
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/ipc-normal.log",
+      "sha256": "b76303a1f501d4a2afe3f1bf98e95d64bc57c37a8542e8611d706a296752aa3d",
+      "size_bytes": 2498
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/ipc-v1-compatibility.log",
+      "sha256": "5ac47a43911a8bd48012b19c0c92dac94a3f6704f835b9e0125115f7b1636258",
+      "size_bytes": 2324
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/native-asan.log",
+      "sha256": "f436761b61f9d937a68d64cd6677472635179f0accf174da5f257611f4bb5adf",
+      "size_bytes": 18247
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/native-normal.log",
+      "sha256": "4d04c48c9e086a842fd46639c7352380e8a32fc8f4b463a2b955f5c82c5663fb",
+      "size_bytes": 18170
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/repository-checks.log",
+      "sha256": "88a2bab15d36bc7b2ac24aa338e01152b123b072580307ba5b85cd0312cc1189",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/stand-status.json",
+      "sha256": "166220c86fa278f947304c800e1e5f2b3cd427ebda72dc923b4c001aeb2d95dd",
+      "size_bytes": 180
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/targeted-static-analysis.log",
+      "sha256": "5e29a52180093148e71cb4192b7180fd3330f73647d54a9eb74d06ac8dc72c9c",
+      "size_bytes": 762
+    },
+    {
+      "path": "docs/evidence/stage18/ACK-D449-20261201-01/verify_packet.py",
+      "sha256": "bb0cb4d6d428052cbda5074ba2dc462e34046a22aeea6813384c014360163693",
+      "size_bytes": 1814
+    }
+  ],
+  "legacy_ipc_cases": 8,
+  "native_cases_per_mode": 85,
+  "new_ipc_cases_per_mode": 8,
+  "readiness_state": "BLOCKED",
+  "research_captures": 0,
+  "stand_data_deletions": 0,
+  "stand_mutations": 0,
+  "stand_read_only_checks": 1,
+  "targeted_static_analysis_exit_code": 0
+}

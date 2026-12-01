@@ -17,11 +17,12 @@ void need(bool ok, const char* message) {
   if (!ok)
     throw std::invalid_argument(message);
 }
-auto hash(std::string_view s) -> bool {
-  return s.size() == 64U && std::ranges::all_of(s, [](char c) {
+auto hexadecimal(std::string_view s, std::size_t width) -> bool {
+  return s.size() == width && std::ranges::all_of(s, [](char c) {
            return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');
          });
 }
+auto hash(std::string_view s) -> bool { return hexadecimal(s, 64U); }
 auto text(std::string_view s) -> V { return V(std::string(s)); }
 auto number(std::uint64_t n) -> V {
   return V(protocol::json::Number{protocol::json::Number::Kind::unsigned_integer,
@@ -128,6 +129,7 @@ auto receive(ReceiveContext request) -> std::string {
 } // namespace
 struct PilotCheckpointChannel::State final {
   PilotCheckpointChannelContext context;
+  std::optional<std::pair<std::string, std::string>> encoded_bindings;
   int fd{-1};
   std::uint64_t ordinal{0U};
   std::optional<std::uint64_t> last_monotonic_ns;
@@ -196,6 +198,19 @@ auto PilotCheckpointChannel::create(PilotCheckpointChannelContext context)
          e.what()});
   }
 }
+auto PilotCheckpointChannel::create_encoded(PilotEncodedCheckpointContext context)
+    -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>> {
+  if (!hash(context.store_scope_sha256) || !hash(context.execution_admission_sha256))
+    return protocol::Result<std::shared_ptr<PilotCheckpointChannel>>::failure(
+        {protocol::ErrorCategory::cross_field, "$stage18/channel",
+         "S18-ENCODED-BINDING", "Stage18 encoded Store/admission hashes malformed"});
+  auto result = create(std::move(context.channel));
+  if (result)
+    result.value()->state_->encoded_bindings =
+        std::pair{std::move(context.store_scope_sha256),
+                  std::move(context.execution_admission_sha256)};
+  return result;
+}
 auto PilotCheckpointChannel::exchange(PilotCheckpointIdentity incoming_identity,
                                       stage17::ArtifactBinding incoming_checkpoint,
                                       PilotCaptureOutcome native,
@@ -257,15 +272,37 @@ auto PilotCheckpointChannel::exchange(PilotCheckpointIdentity incoming_identity,
          "Stage18 acknowledgement is not an object");
     const auto& response = *parsed.value().as_object();
     need(canonical(response) == raw, "Stage18 acknowledgement is not canonical");
-    input::fields(response,
-                  {"schema_version", "binding", "deadline_monotonic_ns", "status",
-                   "receipt", "analyzed_capture", "primary_gate", "execution_authority",
-                   "final_custody_verified", "raw_release_authority"});
+    if (s.encoded_bindings) {
+      input::fields(response,
+                    {"schema_version", "binding", "deadline_monotonic_ns", "status",
+                     "receipt", "analyzed_capture", "primary_gate",
+                     "execution_authority", "final_custody_verified",
+                     "raw_release_authority", "transaction_id", "store_scope_sha256",
+                     "execution_admission_sha256", "working_copy_release_completed",
+                     "workspace_credit_committed"});
+      need(input::text(response, "store_scope_sha256") == s.encoded_bindings->first &&
+               input::text(response, "execution_admission_sha256") ==
+                   s.encoded_bindings->second,
+           "Stage18 encoded Store/admission binding differs");
+      for (const auto* field :
+           {"working_copy_release_completed", "workspace_credit_committed"}) {
+        const auto* observed = input::member(response, field).as_bool();
+        need(observed != nullptr && *observed,
+             "Stage18 encoded release/credit incomplete");
+      }
+    } else
+      input::fields(response, {"schema_version", "binding", "deadline_monotonic_ns",
+                               "status", "receipt", "analyzed_capture", "primary_gate",
+                               "execution_authority", "final_custody_verified",
+                               "raw_release_authority"});
     need(input::text(response, "schema_version") ==
-                 "cpu-prefetch-stage18-live-checkpoint-ack/1" &&
+                 (s.encoded_bindings ? "cpu-prefetch-stage18-live-checkpoint-ack/2"
+                                     : "cpu-prefetch-stage18-live-checkpoint-ack/1") &&
              input::object(response, "binding") == binding &&
              input::number(response, "deadline_monotonic_ns") == deadline &&
-             input::text(response, "status") == "RETAINED_AND_ANALYZED",
+             input::text(response, "status") == (s.encoded_bindings
+                                                     ? "ENCODED_ANALYZED_AND_RELEASED"
+                                                     : "RETAINED_AND_ANALYZED"),
          "Stage18 acknowledgement binding/status differs");
     for (const auto* field :
          {"execution_authority", "final_custody_verified", "raw_release_authority"})
@@ -280,7 +317,13 @@ auto PilotCheckpointChannel::exchange(PilotCheckpointIdentity incoming_identity,
                                            : PilotEffectiveGate::unresolved;
     const auto& receipt = input::object(response, "receipt");
     input::fields(receipt, {"file_name", "size_bytes", "sha256"});
-    need(input::text(receipt, "file_name") == name + "-live-retention.json" &&
+    std::string receipt_name = name + "-live-retention.json";
+    if (s.encoded_bindings) {
+      const auto& tx = input::text(response, "transaction_id");
+      need(hexadecimal(tx, 32U), "Stage18 release transaction malformed");
+      receipt_name = tx + ".json";
+    }
+    need(input::text(receipt, "file_name") == receipt_name &&
              input::number(receipt, "size_bytes") > 0U &&
              hash(input::text(receipt, "sha256")),
          "Stage18 retention receipt malformed");
@@ -291,7 +334,9 @@ auto PilotCheckpointChannel::exchange(PilotCheckpointIdentity incoming_identity,
                 selected == PilotEffectiveGate::fail;
     return protocol::Result<PilotCheckpointAcknowledgement>::success(
         {{true, selected, checked},
-         {"STAGE18_LIVE_RETENTION", "cpu-prefetch-stage18-live-retention/1",
+         {s.encoded_bindings ? "STAGE18_PILOT_RELEASE" : "STAGE18_LIVE_RETENTION",
+          s.encoded_bindings ? "cpu-prefetch-stage18-pilot-release-receipt/1"
+                             : "cpu-prefetch-stage18-live-retention/1",
           "application/json", input::text(receipt, "file_name"),
           input::number(receipt, "size_bytes"), input::text(receipt, "sha256")}});
   } catch (const std::exception& e) {

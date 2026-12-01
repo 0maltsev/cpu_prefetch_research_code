@@ -64,7 +64,7 @@ class ChannelTests(unittest.TestCase):
             checkpoint={k:f['checkpoint'][k] for k in ('file_name','size_bytes','sha256')},native_outcome=f['native_outcome'],execution_authority=False)
 
     @contextmanager
-    def running(self,f,*,python_raw=None,rights=False,busy=False,changes=None):
+    def running(self,f,*,python_raw=None,rights=False,busy=False,changes=None,parent_type=wire.CheckpointParent):
         parent_socket,worker_socket=wire.create_channel();process=owned=parent=None;directory=None;gate_read=gate_write=None
         path=self.case.base/('request.json' if python_raw is not None else 'peer.json')
         path.write_bytes(python_raw if python_raw is not None else wire.live.checkpoint.custody.archive.canonical(f))
@@ -88,7 +88,7 @@ class ChannelTests(unittest.TestCase):
             settings=dict(worker=owned,original_root=self.case.root,directory_fd=directory,scope=f['scope'],declaration=self.case.fixture.case.declaration,
                 maximum_checkpoint_bytes=1024**2,maximum_retention_ns=wire.CAP_NS)
             settings.update(changes or {})
-            parent=wire.CheckpointParent(parent_socket,**settings);parent_socket.close()
+            parent=parent_type(parent_socket,**settings);parent_socket.close()
             if busy:os.write(gate_write,b'G');os.close(gate_write);gate_write=None
             yield parent,process
         finally:

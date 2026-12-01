@@ -115,8 +115,14 @@ auto main(int argc, char** argv) -> int {
     require(parsed.has_value(), "fixture JSON parse failed");
     require(canonical(parsed.value()) == raw, "fixture JSON must be canonical");
     const auto& root = object(parsed.value());
+#ifdef CPU_PREFETCH_TEST_ENCODED_CHECKPOINT
+    fields(root, {"data_kind", "scope", "identity", "checkpoint", "native_outcome",
+                  "deadline_monotonic_ns", "store_scope_sha256",
+                  "execution_admission_sha256"});
+#else
     fields(root, {"data_kind", "scope", "identity", "checkpoint", "native_outcome",
                   "deadline_monotonic_ns"});
+#endif
     require(text(root, "data_kind") == "SOFTWARE_STAGE18_CHECKPOINT_PEER",
             "fixture data_kind differs");
     const auto& scope = object(member(root, "scope"));
@@ -153,7 +159,13 @@ auto main(int argc, char** argv) -> int {
                                    integer(native, "measurement_accepted"),
                                    integer(native, "measurement_full")};
     const auto deadline = integer(root, "deadline_monotonic_ns");
+#ifdef CPU_PREFETCH_TEST_ENCODED_CHECKPOINT
+    auto channel = s::PilotCheckpointChannel::create_encoded(
+        {std::move(context), text(root, "store_scope_sha256"),
+         text(root, "execution_admission_sha256")});
+#else
     auto channel = s::PilotCheckpointChannel::create(std::move(context));
+#endif
     checked(channel);
     auto result =
         channel.value()->exchange(std::move(id), std::move(binding), capture, deadline);

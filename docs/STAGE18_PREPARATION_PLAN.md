@@ -97,6 +97,14 @@ still unqualified. Historical data/approvals and the fixed matrix stay unchanged
 D439 native session integration proceeds independently; release implementation
 and launch stay blocked pending their own requirements.
 
+**D441 acceptance:** the owner approved the exact D440 pilot storage policy.
+The [separate acceptance/selector](decisions/0441-stage18-d440-custody-acceptance.md)
+preserves the proposal bytes and selects the stated scope/quotas. Implementing
+the lossless custody/release conditions is permitted; present deletion, sources,
+measurements, window start and launch are not. Exact admission and all other
+readiness/reviewer/resource gates remain required. D439's session integration
+continues independently.
+
 | Step | Work and completion evidence | Current status |
 | --- | --- | --- |
 | 1 | Preserve the180 captures,1440 verified originals, final restoration and signed exit. | DONE: [Stage17 completion](evidence/stage17/PILOT-D386-COMPLETE-20261129-01/REPORT.md). |

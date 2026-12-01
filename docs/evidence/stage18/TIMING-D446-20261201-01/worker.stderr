@@ -1,0 +1,9 @@
+staging s180-e1-warmup-consumer.bin
+staging s180-e1-measurement-producer.bin
+staging s180-e1-node-order.bin
+staging s180-e1-warmup-schedule.bin
+staging s180-e1-measurement-schedule.bin
+staging s180-e1-warmup-producer.bin
+staging s180-e1-control.json
+staging s180-e1-measurement-consumer.bin
+two complete fused sweeps

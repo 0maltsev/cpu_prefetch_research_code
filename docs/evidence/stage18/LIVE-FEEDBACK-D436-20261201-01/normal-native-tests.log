@@ -1,0 +1,186 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 792
+    Start 792: analysis.stage18_native_hardware_v1
+
+792: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_hardware_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_hardware_tests"
+792: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+792: Test timeout computed to be: 300
+792: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+792: [==========] Running 38 tests from 2 test suites.
+792: [----------] Global test environment set-up.
+792: [----------] 19 tests from HardwareTest
+792: [ RUN      ] HardwareTest.CreationBindsFullFamilyWithoutHardwareIO
+792: [       OK ] HardwareTest.CreationBindsFullFamilyWithoutHardwareIO (5828 ms)
+792: [ RUN      ] HardwareTest.AllSixteenPlotsPreserveCompleteValuesAndIndependentPerPlotRecords
+792: [       OK ] HardwareTest.AllSixteenPlotsPreserveCompleteValuesAndIndependentPerPlotRecords (4 ms)
+792: [ RUN      ] HardwareTest.WrongOrdinalFailsPermanentlyWithoutIO
+792: [       OK ] HardwareTest.WrongOrdinalFailsPermanentlyWithoutIO (3 ms)
+792: [ RUN      ] HardwareTest.DuplicateEntryStillRestoresTheOwnedActivePlot
+792: [       OK ] HardwareTest.DuplicateEntryStillRestoresTheOwnedActivePlot (3 ms)
+792: [ RUN      ] HardwareTest.RepeatedRestoreAndDestructorNeverRepeatHardwareOperations
+792: [       OK ] HardwareTest.RepeatedRestoreAndDestructorNeverRepeatHardwareOperations (3 ms)
+792: [ RUN      ] HardwareTest.WrongCpuIdentityNeverTouchesMsrsEvenOnExit
+792: [       OK ] HardwareTest.WrongCpuIdentityNeverTouchesMsrsEvenOnExit (3 ms)
+792: [ RUN      ] HardwareTest.UnknownCpuIdentityNeverTouchesMsrs
+792: [       OK ] HardwareTest.UnknownCpuIdentityNeverTouchesMsrs (3 ms)
+792: [ RUN      ] HardwareTest.BaselineMismatchBlocksWritesAndRemainsObservedOnRestore
+792: [       OK ] HardwareTest.BaselineMismatchBlocksWritesAndRemainsObservedOnRestore (3 ms)
+792: [ RUN      ] HardwareTest.EveryPartialApplyFailureRestoresTouchedCpusAndStops
+792: [       OK ] HardwareTest.EveryPartialApplyFailureRestoresTouchedCpusAndStops (16 ms)
+792: [ RUN      ] HardwareTest.ApplyReadbackMismatchRetainsExactPrefixAndRestores
+792: [       OK ] HardwareTest.ApplyReadbackMismatchRetainsExactPrefixAndRestores (3 ms)
+792: [ RUN      ] HardwareTest.FailedRestoreAttemptsEveryRemainingCpuWithoutAutomaticRetry
+792: [       OK ] HardwareTest.FailedRestoreAttemptsEveryRemainingCpuWithoutAutomaticRetry (3 ms)
+792: [ RUN      ] HardwareTest.RestoreReadbackFailureCannotBePromotedBySuccessfulFinalReads
+792: [       OK ] HardwareTest.RestoreReadbackFailureCannotBePromotedBySuccessfulFinalReads (3 ms)
+792: [ RUN      ] HardwareTest.EveryIndependentReadFailureRetainsUnknownAndContinues
+792: [       OK ] HardwareTest.EveryIndependentReadFailureRetainsUnknownAndContinues (15 ms)
+792: [ RUN      ] HardwareTest.DestructorRestoresAnEnteredPlot
+792: [       OK ] HardwareTest.DestructorRestoresAnEnteredPlot (3 ms)
+792: [ RUN      ] HardwareTest.WriteCloseFailureRestoresAndPreventsNextPlot
+792: [       OK ] HardwareTest.WriteCloseFailureRestoresAndPreventsNextPlot (4 ms)
+792: [ RUN      ] HardwareTest.CrossCapturePrestateConflictRejectsBeforeHardwareIO
+792: [       OK ] HardwareTest.CrossCapturePrestateConflictRejectsBeforeHardwareIO (6078 ms)
+792: [ RUN      ] HardwareTest.NoncanonicalCpuOrderRejectsBeforeHardwareIO
+792: [       OK ] HardwareTest.NoncanonicalCpuOrderRejectsBeforeHardwareIO (6272 ms)
+792: [ RUN      ] HardwareTest.IndependentReadbackMismatchRetainsObservedValueAndFails
+792: [       OK ] HardwareTest.IndependentReadbackMismatchRetainsObservedValueAndFails (4 ms)
+792: [ RUN      ] HardwareTest.DisabledH0BaselineRejectsBeforeHardwareIO
+792: [       OK ] HardwareTest.DisabledH0BaselineRejectsBeforeHardwareIO (6281 ms)
+792: [----------] 19 tests from HardwareTest (24545 ms total)
+792: 
+792: [----------] 19 tests from RecoveryTest
+792: [ RUN      ] RecoveryTest.ColdCreationHasNoClockOrHardwareIO
+792: [       OK ] RecoveryTest.ColdCreationHasNoClockOrHardwareIO (11 ms)
+792: [ RUN      ] RecoveryTest.AllPlotsIncludingFirstRecoverAtH0BeforeApplyingTarget
+792: [       OK ] RecoveryTest.AllPlotsIncludingFirstRecoverAtH0BeforeApplyingTarget (12 ms)
+792: [ RUN      ] RecoveryTest.BaselineMismatchIsObservedWithoutRepairOrSleep
+792: [       OK ] RecoveryTest.BaselineMismatchIsObservedWithoutRepairOrSleep (11 ms)
+792: [ RUN      ] RecoveryTest.BaselineReadFailureRetainsUnknownAndChecksAllCpus
+792: [       OK ] RecoveryTest.BaselineReadFailureRetainsUnknownAndChecksAllCpus (11 ms)
+792: [ RUN      ] RecoveryTest.WrongCpuIdentityNeverReadsMsrsOrSleeps
+792: [       OK ] RecoveryTest.WrongCpuIdentityNeverReadsMsrsOrSleeps (11 ms)
+792: [ RUN      ] RecoveryTest.PostIdleDriftBlocksApplicationWithoutRepair
+792: [       OK ] RecoveryTest.PostIdleDriftBlocksApplicationWithoutRepair (11 ms)
+792: [ RUN      ] RecoveryTest.RawBeginFailureIsRetainedAndDoesNotSleep
+792: [       OK ] RecoveryTest.RawBeginFailureIsRetainedAndDoesNotSleep (11 ms)
+792: [ RUN      ] RecoveryTest.RawEndFailureIsRetainedAndCannotApply
+792: [       OK ] RecoveryTest.RawEndFailureIsRetainedAndCannotApply (10 ms)
+792: [ RUN      ] RecoveryTest.ShortRawAdvanceCompletesSameIdleAndRetainsBothWaits
+792: [       OK ] RecoveryTest.ShortRawAdvanceCompletesSameIdleAndRetainsBothWaits (11 ms)
+792: [ RUN      ] RecoveryTest.InterruptedSleepStopsWithoutAutomaticRetry
+792: [       OK ] RecoveryTest.InterruptedSleepStopsWithoutAutomaticRetry (11 ms)
+792: [ RUN      ] RecoveryTest.OperationalClockFailureBlocksBeforeHardwareIO
+792: [       OK ] RecoveryTest.OperationalClockFailureBlocksBeforeHardwareIO (10 ms)
+792: [ RUN      ] RecoveryTest.ExpiredOriginalWindowCannotBeResetOrStartSleep
+792: [       OK ] RecoveryTest.ExpiredOriginalWindowCannotBeResetOrStartSleep (11 ms)
+792: [ RUN      ] RecoveryTest.ExpiryDuringIdleRetainsWaitAndBlocksApplication
+792: [       OK ] RecoveryTest.ExpiryDuringIdleRetainsWaitAndBlocksApplication (11 ms)
+792: [ RUN      ] RecoveryTest.BaselineReadsCannotSpendTheAllowanceThenStartRecovery
+792: [       OK ] RecoveryTest.BaselineReadsCannotSpendTheAllowanceThenStartRecovery (10 ms)
+792: [ RUN      ] RecoveryTest.PostIdleBaselineExpiryBlocksApplication
+792: [       OK ] RecoveryTest.PostIdleBaselineExpiryBlocksApplication (11 ms)
+792: [ RUN      ] RecoveryTest.ExpiryAfterH1ApplicationStillRestoresOriginalState
+792: [       OK ] RecoveryTest.ExpiryAfterH1ApplicationStillRestoresOriginalState (11 ms)
+792: [ RUN      ] RecoveryTest.FailedPartialApplyRetainsConservativeRestorationBounds
+792: [       OK ] RecoveryTest.FailedPartialApplyRetainsConservativeRestorationBounds (11 ms)
+792: [ RUN      ] RecoveryTest.ApplicationClockRegressionStillRestoresH1WithoutRetry
+792: [       OK ] RecoveryTest.ApplicationClockRegressionStillRestoresH1WithoutRetry (11 ms)
+792: [ RUN      ] RecoveryTest.CleanupClockFailureCannotSuppressAnyHardwareRestore
+792: [       OK ] RecoveryTest.CleanupClockFailureCannotSuppressAnyHardwareRestore (11 ms)
+792: [----------] 19 tests from RecoveryTest (216 ms total)
+792: 
+792: [----------] Global test environment tear-down
+792: [==========] 38 tests from 2 test suites ran. (24761 ms total)
+792: [  PASSED  ] 38 tests.
+792: {"accepted_generation_verified": false, "data_kind": "FIXED_LINUX_HARDWARE_ADAPTER_WITH_LINK_WRAPPED_CPUID_AND_MSR_IO", "durable_archive_custody_verified": false, "exact_native_definitions_checked": true, "execution_authority": false, "hardware_observations_constructed": true, "native_capture_envelope_executed": false, "native_cases": 38, "native_definitions_bound": 1440, "native_image_sha256": "2b98fd12db77de9ccc934a81638f419f379f7f5110d14a178bbb61f208f9cc9d", "operational_window_started": false, "original_source_payloads_loaded": false, "phase18_authority": false, "physical_restoration_verified": false, "plots_in_complete_script": 16, "recovery_clocks_and_sleep_constructed": true, "recovery_profile": "BASELINE_H0_THEN_APPLY", "request_sha256": "e60b113f250b82b190b44a6ee863eecab5d8503817c797e610b4f9bfcdbc3e25", "research_measurements": 0, "stand_commands": 0, "syscalls_link_wrapped": true, "whole_process_memory_qualified": false}
+1/2 Test #792: analysis.stage18_native_hardware_v1 ...   Passed   30.56 sec
+test 793
+    Start 793: analysis.stage18_native_session_v1
+
+793: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_session_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_session_tests"
+793: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+793: Test timeout computed to be: 180
+793: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+793: [==========] Running 24 tests from 1 test suite.
+793: [----------] Global test environment set-up.
+793: [----------] 24 tests from Stage18Session
+793: [ RUN      ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders
+793: [       OK ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders (6025 ms)
+793: [ RUN      ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor
+793: [       OK ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor (3 ms)
+793: [ RUN      ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks
+793: [       OK ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks (3 ms)
+793: [ RUN      ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork
+793: [       OK ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork (13 ms)
+793: [ RUN      ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce
+793: [       OK ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce (16 ms)
+793: [ RUN      ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry
+793: [       OK ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry (11 ms)
+793: [ RUN      ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp
+793: [       OK ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp (14 ms)
+793: [ RUN      ] Stage18Session.InvalidCountsAndOverflowRetainThenStop
+793: [       OK ] Stage18Session.InvalidCountsAndOverflowRetainThenStop (12 ms)
+793: [ RUN      ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore
+793: [       OK ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore (4 ms)
+793: [ RUN      ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture
+793: [       OK ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture (7 ms)
+793: [ RUN      ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration
+793: [       OK ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration (3 ms)
+793: [ RUN      ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit
+793: [       OK ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit (46 ms)
+793: [ RUN      ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork
+793: [       OK ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork (152 ms)
+793: [ RUN      ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline
+793: [       OK ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline (14 ms)
+793: [ RUN      ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix
+793: [       OK ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix (31 ms)
+793: [ RUN      ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure
+793: [       OK ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure (3 ms)
+793: [ RUN      ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback
+793: [       OK ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback (6005 ms)
+793: [ RUN      ] Stage18Session.LowEffectiveCountDiscoveredInArchiveStopsBeforeNextCapture
+793: [       OK ] Stage18Session.LowEffectiveCountDiscoveredInArchiveStopsBeforeNextCapture (4 ms)
+793: [ RUN      ] Stage18Session.MissingAndInvalidAnalysisAreNotUnresolvedEstimates
+793: [       OK ] Stage18Session.MissingAndInvalidAnalysisAreNotUnresolvedEstimates (6 ms)
+793: [ RUN      ] Stage18Session.UnretainedFeedbackCannotMasqueradeAsAValidatedLowCount
+793: [       OK ] Stage18Session.UnretainedFeedbackCannotMasqueradeAsAValidatedLowCount (3 ms)
+793: [ RUN      ] Stage18Session.KnownFullStopsEvenWhenValidationFeedbackIsMissing
+793: [       OK ] Stage18Session.KnownFullStopsEvenWhenValidationFeedbackIsMissing (3 ms)
+793: [ RUN      ] Stage18Session.TerminalMissingFeedbackCannotCompleteTheFamily
+793: [       OK ] Stage18Session.TerminalMissingFeedbackCannotCompleteTheFamily (14 ms)
+793: [ RUN      ] Stage18Session.NativeFailureCannotBeValidatedByAPassingArchiveGate
+793: [       OK ] Stage18Session.NativeFailureCannotBeValidatedByAPassingArchiveGate (3 ms)
+793: [ RUN      ] Stage18Session.AnalysisCountsMustMatchNativeFactsBeforeContinuation
+793: [       OK ] Stage18Session.AnalysisCountsMustMatchNativeFactsBeforeContinuation (10 ms)
+793: [----------] 24 tests from Stage18Session (12416 ms total)
+793: 
+793: [----------] Global test environment tear-down
+793: [==========] 24 tests from 1 test suite ran. (12416 ms total)
+793: [  PASSED  ] 24 tests.
+793: {"accepted_generation_verified": false, "capture_cannot_supply_primary_gate": true, "captures_in_complete_script": 1440, "data_kind": "SCRIPTED_NATIVE_SESSION_CONTROL_FLOW_ONLY", "durable_archive_custody_verified": false, "exact_native_definitions_checked": true, "execution_authority": false, "native_capture_envelope_executed": false, "native_cases": 24, "native_image_sha256": "538be22ae193c77bedc134dfd825e3f89e81338dbacf829f258f63781fbc2ea1", "operational_window_started": false, "original_source_payloads_loaded": false, "phase18_authority": false, "physical_restoration_verified": false, "plots_in_complete_script": 16, "request_sha256": "cbff81d8633335a6baecbe902656fb304dc9bfa0ebf9024c897c64c39da44d01", "research_measurements": 0, "scripted_clock": true, "stand_commands": 0, "validated_archive_feedback_required": true, "whole_process_memory_qualified": false}
+2/2 Test #793: analysis.stage18_native_session_v1 ....   Passed   18.48 sec
+
+The following tests passed:
+	analysis.stage18_native_hardware_v1
+	analysis.stage18_native_session_v1
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+analysis     =  49.04 sec*proc (2 tests)
+control      =  49.04 sec*proc (2 tests)
+hardware     =  30.56 sec*proc (1 test)
+pilot        =  49.04 sec*proc (2 tests)
+python       =  49.04 sec*proc (2 tests)
+synthetic    =  49.04 sec*proc (2 tests)
+
+Total Test time (real) =  49.06 sec

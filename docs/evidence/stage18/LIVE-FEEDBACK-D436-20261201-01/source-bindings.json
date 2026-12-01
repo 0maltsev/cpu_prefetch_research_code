@@ -1,0 +1,119 @@
+{
+  "base_revision": "3c05125ff4195b2f5c9faa20f7e43e9d3504b740",
+  "changed_files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "8299e39f19437ee4f58a324a6f80762614093d293714c765f7a9f153d4162d37",
+      "size_bytes": 246622
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_session.hpp",
+      "sha256": "793e2f7bbccb91215bcee352a0acd0f5642ada6744ead52a4a43ce670fa2f1c1",
+      "size_bytes": 4588
+    },
+    {
+      "path": "src/runner/stage18_pilot_session.cpp",
+      "sha256": "838c4bab2ac1a20c89610fbed4f0339302ce68d4b5702505f15082ab117133a4",
+      "size_bytes": 9549
+    },
+    {
+      "path": "tests/stage18_pilot_session_test.cpp",
+      "sha256": "e2d318ba2691f948b21b04a21c394d9988525fb40fa33d3e3242139ee23008cb",
+      "size_bytes": 19403
+    },
+    {
+      "path": "tests/test_stage18_native_session_v1.py",
+      "sha256": "8bb055603398ce01d5f893d27b195d197f20fa9d1151dc6da89922c7a0f1da75",
+      "size_bytes": 3067
+    },
+    {
+      "path": "tools/stage18_session_archive_v1.py",
+      "sha256": "eb2d9414b2eb11e3ebec61573b184944f1c9bea7f660a81e608769df9b65a0f0",
+      "size_bytes": 17719
+    },
+    {
+      "path": "tests/test_stage18_session_archive_v1.py",
+      "sha256": "ae05ede4a0871ee90f396770dd98327a98b64fa462f7aade9372aa6328246b21",
+      "size_bytes": 11428
+    },
+    {
+      "path": "docs/decisions/0436-stage18-live-analysis-feedback-before-continuation.md",
+      "sha256": "5b5f755de7d5d84f651a46900b319d0b87cf19c8c6873b54c0cfefe805d5a74c",
+      "size_bytes": 3510
+    },
+    {
+      "path": "README.md",
+      "sha256": "e663dbc16a70958bd6227719f5a9df70c61105315823a9da7f7af262e7a610a6",
+      "size_bytes": 207218
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "096bfea1d3c5a3417c4f4ba02d553e56ba63281c50a108343b798c41d725e8cf",
+      "size_bytes": 226135
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "85e028ff6f152f4512d5cd8a18096828579740ff714266b12cec3bad183f138a",
+      "size_bytes": 200306
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "4cbe282eadc6bdb0326ab143faf2e2456caa1c9fe6ce6d947743a914b5a46c3d",
+      "size_bytes": 30728
+    }
+  ],
+  "preserved_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d68993fe8c87e173b181114518c6a402b138bebc30e5796f3af3a6396251000",
+      "size_bytes": 4287
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/main.pdf",
+      "sha256": "f7dccf3db2a4809c8d703d294f1407f91322cbc918cb2083b689c1c755b8d60e",
+      "size_bytes": 511984
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md",
+      "sha256": "a32a518d146d76ce81165db049c72d4bf7367841b1b6d59e1ad031888a816cb7",
+      "size_bytes": 78625
+    },
+    {
+      "path": "config/stage18/approved-method-d402-v1.json",
+      "sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+      "size_bytes": 3076
+    },
+    {
+      "path": "config/stage18/approved-method-d402-d433-a-v1.json",
+      "sha256": "54fa1ffdc816c291fcd63d50a2d9a800fd713407d1ab20cc45ba855eef0c537c",
+      "size_bytes": 1997
+    },
+    {
+      "path": "config/stage18/proposals/d433-recovery-order-v1.json",
+      "sha256": "f84fa7356ae8e73dd851602b028f3e829161966e6218bc15d928a7e589052fd8",
+      "size_bytes": 12339
+    },
+    {
+      "path": "tools/stage18_pilot_checkpoint_v1.py",
+      "sha256": "89053460977c84cea4ac7638ecd79b75d3c2e721624008b87b9037f1bfab6940",
+      "size_bytes": 18764
+    },
+    {
+      "path": "tools/stage18_custody_handoff_v1.py",
+      "sha256": "17dbd9c70f1afee57e7801b3125e5d7e2c42b28288df86397d40e7ca4ee13bff",
+      "size_bytes": 29522
+    },
+    {
+      "path": "tools/stage18_pilot_arena_v1.py",
+      "sha256": "0004f0e1315b1b1e9a8fdeb190e836eb3771222ddb4bb4b988f4ab3f677f7932",
+      "size_bytes": 19464
+    },
+    {
+      "path": "tools/stage18_pilot_raw_phase_v1.py",
+      "sha256": "0f3939d448160f4e9220983e45fc089de9297ec571a1c7bff17251f05f9946d1",
+      "size_bytes": 13364
+    }
+  ],
+  "protocol_sources_unchanged": true,
+  "stage17_scientific_data_unchanged": true
+}

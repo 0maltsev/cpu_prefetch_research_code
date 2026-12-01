@@ -1,0 +1,117 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 792
+    Start 792: analysis.stage18_native_session_v1
+
+792: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_session_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_session_tests"
+792: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+792: Test timeout computed to be: 180
+792: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+792: [==========] Running 18 tests from 1 test suite.
+792: [----------] Global test environment set-up.
+792: [----------] 18 tests from Stage18Session
+792: [ RUN      ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders
+792: [       OK ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders (4452 ms)
+792: [ RUN      ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor
+792: [       OK ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor (3 ms)
+792: [ RUN      ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks
+792: [       OK ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks (13 ms)
+792: [ RUN      ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork
+792: [       OK ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork (11 ms)
+792: [ RUN      ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce
+792: [       OK ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce (11 ms)
+792: [ RUN      ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry
+792: [       OK ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry (8 ms)
+792: [ RUN      ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp
+792: [       OK ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp (11 ms)
+792: [ RUN      ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop
+792: [       OK ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop (11 ms)
+792: [ RUN      ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore
+792: [       OK ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore (3 ms)
+792: [ RUN      ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture
+792: [       OK ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture (5 ms)
+792: [ RUN      ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration
+792: [       OK ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration (2 ms)
+792: [ RUN      ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit
+792: [       OK ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit (36 ms)
+792: [ RUN      ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork
+792: [       OK ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork (119 ms)
+792: [ RUN      ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline
+792: [       OK ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline (11 ms)
+792: [ RUN      ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix
+792: [       OK ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix (24 ms)
+792: [ RUN      ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure
+792: [       OK ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure (2 ms)
+792: [ RUN      ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback
+792: [       OK ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback (4420 ms)
+792: [ RUN      ] Stage18Session.LowEffectiveCountDiscoveredInArchiveStopsBeforeNextCapture
+792: /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp:443: Failure
+792: Expected equality of these values:
+792:   r.stop
+792:     Which is: 1-byte object <01>
+792:   e::PilotSessionStop::measurement_gate_failed
+792:     Which is: 1-byte object <08>
+792: 
+792: /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp:444: Failure
+792: Expected equality of these values:
+792:   r.completed
+792:     Which is: 1440
+792:   3U
+792:     Which is: 3
+792: 
+792: /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp:445: Failure
+792: Expected equality of these values:
+792:   ops.captures
+792:     Which is: 1440
+792:   4U
+792:     Which is: 4
+792: 
+792: /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp:446: Failure
+792: Expected equality of these values:
+792:   ops.archives
+792:     Which is: 1440
+792:   4U
+792:     Which is: 4
+792: 
+792: [  FAILED  ] Stage18Session.LowEffectiveCountDiscoveredInArchiveStopsBeforeNextCapture (11 ms)
+792: [----------] 18 tests from Stage18Session (9160 ms total)
+792: 
+792: [----------] Global test environment tear-down
+792: [==========] 18 tests from 1 test suite ran. (9160 ms total)
+792: [  PASSED  ] 17 tests.
+792: [  FAILED  ] 1 test, listed below:
+792: [  FAILED  ] Stage18Session.LowEffectiveCountDiscoveredInArchiveStopsBeforeNextCapture
+792: 
+792:  1 FAILED TEST
+792: Traceback (most recent call last):
+792:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_session_v1.py", line 60, in <module>
+792:     main()
+792:     ~~~~^^
+792:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_session_v1.py", line 45, in main
+792:     raise RuntimeError('native SOFTWARE controller checks failed')
+792: RuntimeError: native SOFTWARE controller checks failed
+1/1 Test #792: analysis.stage18_native_session_v1 ...***Failed   15.28 sec
+
+0% tests passed, 1 tests failed out of 1
+
+Label Time Summary:
+analysis     =  15.28 sec*proc (1 test)
+control      =  15.28 sec*proc (1 test)
+pilot        =  15.28 sec*proc (1 test)
+python       =  15.28 sec*proc (1 test)
+synthetic    =  15.28 sec*proc (1 test)
+
+Total Test time (real) =  15.33 sec
+
+The following tests FAILED:
+	792 - analysis.stage18_native_session_v1 (Failed)       analysis control pilot python synthetic
+Errors while running CTest
+Output from these tests are in: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.

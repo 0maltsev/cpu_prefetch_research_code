@@ -54,6 +54,7 @@ struct Operations final : e::PilotSessionOperations {
   std::vector<std::string> events;
   std::vector<p::RequestedHardwareState> states;
   std::optional<e::PilotCaptureOutcome> archived_outcome;
+  std::optional<e::PilotEffectiveGate> validated_gate{e::PilotEffectiveGate::pass};
   std::function<void()> during_prepare;
   bool restore_ok{true}, release_ok{true};
   auto now_monotonic_ns() const noexcept -> std::optional<std::uint64_t> override {
@@ -108,18 +109,14 @@ struct Operations final : e::PilotSessionOperations {
     if (fault == "throw-capture" && i == fail_at)
       throw std::runtime_error("SOFTWARE capture exception");
     const auto count = d.sources()[1U].offered_count;
-    e::PilotCaptureOutcome o{true, count, count, 0U, e::PilotEffectiveGate::pass};
+    e::PilotCaptureOutcome o{true, count, count, 0U};
     if (i == fail_at) {
       if (fault == "native")
         o.native_complete = false;
-      if (fault == "full") {
+      if (fault == "full" || fault == "full-no-feedback") {
         o.measurement_full = 1U;
         --o.measurement_accepted;
       }
-      if (fault == "low")
-        o.primary_gate = e::PilotEffectiveGate::fail;
-      if (fault == "unresolved")
-        o.primary_gate = e::PilotEffectiveGate::unresolved;
       if (fault == "count")
         ++o.measurement_offered;
       if (fault == "accepted")
@@ -129,20 +126,39 @@ struct Operations final : e::PilotSessionOperations {
         o.measurement_accepted = o.measurement_offered;
         o.measurement_full = 1U;
       }
-      if (fault == "gate")
-        o.primary_gate = std::bit_cast<e::PilotEffectiveGate>(std::uint8_t{255U});
     }
     return o;
   }
   auto archive(std::size_t i, const std::optional<e::PilotCaptureOutcome>& outcome)
-      -> bool override {
+      -> e::PilotArchiveOutcome override {
     ++archives;
     archived_outcome = outcome;
     events.push_back("archive-" + std::to_string(i));
     clock_fault("archive");
+    validated_gate = e::PilotEffectiveGate::pass;
+    if (i == fail_at) {
+      if (fault == "late-low" || fault == "low" || fault == "unretained-low")
+        validated_gate = e::PilotEffectiveGate::fail;
+      if (fault == "unresolved")
+        validated_gate = e::PilotEffectiveGate::unresolved;
+      if (fault == "missing-feedback" || fault == "full-no-feedback")
+        validated_gate.reset();
+      if (fault == "gate")
+        validated_gate = std::bit_cast<e::PilotEffectiveGate>(std::uint8_t{255U});
+    }
     if (fault == "throw-archive" && i == fail_at)
       throw std::runtime_error("SOFTWARE custody exception");
-    return fault != "archive" || i != fail_at;
+    auto reconciled = outcome;
+    if (i == fail_at && reconciled.has_value()) {
+      if (fault == "feedback-count")
+        ++reconciled->measurement_offered;
+      if (fault == "feedback-incomplete")
+        reconciled->native_complete = false;
+      if (fault == "feedback-absent")
+        reconciled.reset();
+    }
+    return {i != fail_at || (fault != "archive" && fault != "unretained-low"),
+            validated_gate, reconciled};
   }
   auto restore_plot() noexcept -> bool override {
     ++restores;
@@ -179,6 +195,7 @@ TEST(Stage18Session, Full1440AndSixteenWholePlotsPreserveBothBlockOrders) {
   EXPECT_EQ(r.completed, 1440U);
   EXPECT_EQ(r.attempted, 1440U);
   EXPECT_EQ(r.retained, 1440U);
+  EXPECT_EQ(r.analyzed, 1440U);
   EXPECT_EQ(r.restoration_attempts, 16U);
   EXPECT_EQ(ops.states.size(), 16U);
   constexpr std::array<unsigned, 8U> first{0U, 1U, 1U, 0U, 1U, 0U, 0U, 1U};
@@ -298,8 +315,8 @@ TEST(Stage18Session, UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp) {
   EXPECT_EQ(r.attempted, 1440U);
   EXPECT_EQ(r.unresolved, 1U);
 }
-TEST(Stage18Session, InvalidCountsOverflowAndUnknownGateRetainThenStop) {
-  for (const auto* fault : {"count", "accepted", "overflow", "gate"}) {
+TEST(Stage18Session, InvalidCountsAndOverflowRetainThenStop) {
+  for (const auto* fault : {"count", "accepted", "overflow"}) {
     Operations ops;
     ops.fault = fault;
     const auto r = run(ops);
@@ -432,5 +449,86 @@ TEST(Stage18Session, EmptyRequiredMeasurementRejectsBeforeAnySessionCallback) {
       text(incompatible.value()->report(), "native_request_sha256");
   EXPECT_FALSE(e::run_pilot_session(*incompatible.value(), w, ops));
   EXPECT_TRUE(ops.events.empty());
+}
+TEST(Stage18Session, LowEffectiveCountDiscoveredInArchiveStopsBeforeNextCapture) {
+  Operations ops;
+  ops.fault = "late-low";
+  const auto r = run(ops);
+  EXPECT_EQ(r.stop, e::PilotSessionStop::measurement_gate_failed);
+  EXPECT_EQ(r.completed, 3U);
+  EXPECT_EQ(ops.captures, 4U);
+  EXPECT_EQ(ops.archives, 4U);
+  EXPECT_EQ(r.analyzed, 4U);
+}
+TEST(Stage18Session, MissingAndInvalidAnalysisAreNotUnresolvedEstimates) {
+  for (const auto* fault : {"missing-feedback", "gate"}) {
+    Operations ops;
+    ops.fault = fault;
+    const auto r = run(ops);
+    EXPECT_EQ(r.stop, e::PilotSessionStop::validation_failed);
+    EXPECT_TRUE(r.validation_failed);
+    EXPECT_EQ(r.completed, 3U);
+    EXPECT_EQ(r.analyzed, 3U);
+    EXPECT_EQ(r.retained, 4U);
+    EXPECT_EQ(r.unresolved, 0U);
+    EXPECT_EQ(ops.captures, 4U);
+    EXPECT_EQ(ops.archives, 4U);
+    EXPECT_EQ(ops.restores, 1U);
+  }
+}
+TEST(Stage18Session, UnretainedFeedbackCannotMasqueradeAsAValidatedLowCount) {
+  Operations ops;
+  ops.fault = "unretained-low";
+  const auto r = run(ops);
+  EXPECT_EQ(r.stop, e::PilotSessionStop::archive_failed);
+  EXPECT_EQ(r.analyzed, 3U);
+  EXPECT_EQ(r.retained, 3U);
+  EXPECT_EQ(ops.captures, 4U);
+  EXPECT_TRUE(r.archive_failed);
+}
+TEST(Stage18Session, KnownFullStopsEvenWhenValidationFeedbackIsMissing) {
+  Operations ops;
+  ops.fault = "full-no-feedback";
+  const auto r = run(ops);
+  EXPECT_EQ(r.stop, e::PilotSessionStop::measurement_gate_failed);
+  EXPECT_TRUE(r.validation_failed);
+  EXPECT_EQ(r.analyzed, 3U);
+  EXPECT_EQ(r.retained, 4U);
+  EXPECT_EQ(ops.captures, 4U);
+}
+TEST(Stage18Session, TerminalMissingFeedbackCannotCompleteTheFamily) {
+  Operations ops;
+  ops.fault = "missing-feedback";
+  ops.fail_at = 1439U;
+  const auto r = run(ops);
+  EXPECT_EQ(r.stop, e::PilotSessionStop::validation_failed);
+  EXPECT_EQ(r.completed, 1439U);
+  EXPECT_EQ(r.analyzed, 1439U);
+  EXPECT_EQ(r.retained, 1440U);
+  EXPECT_EQ(ops.captures, 1440U);
+  EXPECT_TRUE(r.restoration_verified && r.cleanup_verified);
+}
+TEST(Stage18Session, NativeFailureCannotBeValidatedByAPassingArchiveGate) {
+  Operations ops;
+  ops.fault = "native";
+  const auto r = run(ops);
+  EXPECT_EQ(r.stop, e::PilotSessionStop::capture_failed);
+  EXPECT_EQ(r.analyzed, 3U);
+  EXPECT_EQ(r.retained, 4U);
+  EXPECT_EQ(ops.captures, 4U);
+}
+TEST(Stage18Session, AnalysisCountsMustMatchNativeFactsBeforeContinuation) {
+  for (const auto* fault :
+       {"feedback-count", "feedback-incomplete", "feedback-absent"}) {
+    Operations ops;
+    ops.fault = fault;
+    const auto r = run(ops);
+    EXPECT_EQ(r.stop, e::PilotSessionStop::validation_failed);
+    EXPECT_TRUE(r.validation_failed);
+    EXPECT_EQ(r.completed, 3U);
+    EXPECT_EQ(r.analyzed, 3U);
+    EXPECT_EQ(r.retained, 4U);
+    EXPECT_EQ(ops.captures, 4U);
+  }
 }
 } // namespace

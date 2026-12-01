@@ -47,6 +47,17 @@ retains exact replies. SSH via the existing physical route was refused before
 login. This is no readiness or launch claim; the connected controller/entrypoint,
 archive/gate feedback, family/exit custody and actual stand qualification remain.
 
+**D436 update:** the controller now requires original-derived live analysis and
+matching independently reconciled counts before continuation. All24 controller
+plus38 recovery/hardware cases pass normally/ASan/UBSan. The guarded original-file
+adapter passes15 cases normally and with Python debug allocation, including FULL
+with a genuinely UNRESOLVED primary gate, late corruption and metadata changes.
+Missing analysis remains a stop. Its guards can cover pending retention; durable
+retention, final D429/D430 cleanup/custody and process exit remain separate.
+Source/worker/retention IPC and durable family/exit records are pending. A fresh
+read-only default-route SSH check succeeds; no research service is active. See
+[the regression and evidence](evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/REPORT.md).
+
 | Step | Work and completion evidence | Current status |
 | --- | --- | --- |
 | 1 | Preserve the180 captures,1440 verified originals, final restoration and signed exit. | DONE: [Stage17 completion](evidence/stage17/PILOT-D386-COMPLETE-20261129-01/REPORT.md). |

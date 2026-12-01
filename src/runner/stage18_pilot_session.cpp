@@ -158,12 +158,13 @@ auto run_pilot_session(const ExactPilotFamily& family, const PilotSessionWindow&
         stop(PilotSessionStop::exception);
       }
       // Always retain once, including thrown/failed captures and expired windows.
-      bool retained = false;
+      PilotArchiveOutcome archived;
       try {
-        retained = ops.archive(i, outcome);
+        archived = ops.archive(i, outcome);
       } catch (...) {
-        retained = false;
+        archived = {}; // No qualified feedback can escape a throwing handoff.
       }
+      const bool retained = archived.retained;
       result.archive_failed = result.archive_failed || !retained;
       if (retained)
         ++result.retained;
@@ -174,14 +175,28 @@ auto run_pilot_session(const ExactPilotFamily& family, const PilotSessionWindow&
         stop(PilotSessionStop::capture_failed);
       else if (o.measurement_offered != d.value()->sources()[1U].offered_count ||
                o.measurement_full > o.measurement_offered ||
-               o.measurement_accepted != o.measurement_offered - o.measurement_full ||
-               !gate_valid(o.primary_gate))
+               o.measurement_accepted != o.measurement_offered - o.measurement_full)
         stop(PilotSessionStop::counts_invalid);
       else {
-        if (o.primary_gate == PilotEffectiveGate::unresolved)
-          ++result.unresolved;
-        if (o.measurement_full != 0U || o.primary_gate == PilotEffectiveGate::fail)
+        const auto& gate = archived.primary_gate;
+        const auto& checked = archived.analyzed_capture;
+        bool known_low = false;
+        if (retained && gate.has_value() && gate_valid(*gate) && checked.has_value() &&
+            checked->native_complete &&
+            checked->measurement_offered == o.measurement_offered &&
+            checked->measurement_accepted == o.measurement_accepted &&
+            checked->measurement_full == o.measurement_full) {
+          ++result.analyzed;
+          if (*gate == PilotEffectiveGate::unresolved)
+            ++result.unresolved;
+          known_low = *gate == PilotEffectiveGate::fail;
+        } else {
+          result.validation_failed = true;
+        }
+        if (o.measurement_full != 0U || known_low)
           stop(PilotSessionStop::measurement_gate_failed);
+        else if (retained && result.validation_failed)
+          stop(PilotSessionStop::validation_failed);
       }
       if (!retained)
         stop(PilotSessionStop::archive_failed);

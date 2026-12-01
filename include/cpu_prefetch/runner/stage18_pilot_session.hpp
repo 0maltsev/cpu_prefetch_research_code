@@ -18,7 +18,16 @@ enum class PilotEffectiveGate : std::uint8_t { pass, fail, unresolved };
 struct PilotCaptureOutcome final {
   bool native_complete{false};
   std::uint64_t measurement_offered{0U}, measurement_accepted{0U}, measurement_full{0U};
-  PilotEffectiveGate primary_gate{PilotEffectiveGate::unresolved};
+};
+struct PilotArchiveOutcome final {
+  bool retained{false};
+  // Absent means analysis/validation did not finish, not an UNRESOLVED estimate.
+  // The backend obtains this from original-derived live raw/arena analysis and
+  // verified durable retention for this exact capture. Final shared cleanup and
+  // full-family custody remain separate. A native capture cannot supply the gate.
+  std::optional<PilotEffectiveGate> primary_gate;
+  // Independently reconciled raw counts must agree with the native return.
+  std::optional<PilotCaptureOutcome> analyzed_capture;
 };
 enum class PilotSessionStop : std::uint8_t {
   not_started,
@@ -34,15 +43,16 @@ enum class PilotSessionStop : std::uint8_t {
   restoration_failed,
   cleanup_failed,
   final_publication_failed,
-  exception
+  exception,
+  validation_failed
 };
 struct PilotSessionResult final {
   PilotSessionStop stop{PilotSessionStop::not_started};
-  std::size_t attempted{0U}, completed{0U}, retained{0U}, unresolved{0U},
+  std::size_t attempted{0U}, completed{0U}, retained{0U}, analyzed{0U}, unresolved{0U},
       plots_attempted{0U}, restoration_attempts{0U};
   bool restoration_verified{false}, cleanup_attempted{false}, cleanup_verified{false},
       final_publication_succeeded{false}, clock_or_deadline_failed{false},
-      archive_failed{false};
+      archive_failed{false}, validation_failed{false};
 };
 // Cold control flow only. A production caller must separately authenticate the
 // full declaration, live source owner, exact release, admission and fixed window.
@@ -63,8 +73,10 @@ public:
       -> PilotCaptureOutcome = 0;
   // Called exactly once after every entered capture, including exceptions.
   // Null outcome means capture threw; never synthesize a success receipt.
+  // Retention and validated analysis are separate. Return no gate on incomplete
+  // or failed validation/custody; the next capture requires a valid result here.
   virtual auto archive(std::size_t, const std::optional<PilotCaptureOutcome>&)
-      -> bool = 0;
+      -> PilotArchiveOutcome = 0;
   // Must restore even after partial begin_plot failure or deadline expiration;
   // independent complete-value readbacks/custody belong to the native backend.
   virtual auto restore_plot() noexcept -> bool = 0;

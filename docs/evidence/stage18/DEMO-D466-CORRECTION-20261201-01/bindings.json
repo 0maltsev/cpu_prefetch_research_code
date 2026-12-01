@@ -1,0 +1,47 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "config/stage18/proposals/d463-demo-two-blocks-v1.json",
+      "sha256": "f2250c4e0b39bfa1cafae0f95a93c5006187872a8cd1b60783849b36f91b23b1",
+      "size_bytes": 2621
+    },
+    {
+      "path": "config/stage18/proposals/d463-demo-two-blocks-v2.json",
+      "sha256": "0838ca465808c909f6640b55731655754168d655ca1f23b53f37ce3a39ce276b",
+      "size_bytes": 3007
+    },
+    {
+      "path": "config/stage18/approved-demo-d463-d464-v1.json",
+      "sha256": "ec5ab70a85e9ec84a1213faceb59e56fdce0b46baeb35e6576c2584037b55b46",
+      "size_bytes": 2490
+    },
+    {
+      "path": "config/stage18/approved-demo-d463-d464-v2.json",
+      "sha256": "e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef0956659212e7",
+      "size_bytes": 3021
+    },
+    {
+      "path": "config/stage18/approved-demo-custody-d464-v1.json",
+      "sha256": "eba23da172cecd2243fbc9b5483af5c408b5919bdbcdf83a69f7ce146b465a0b",
+      "size_bytes": 2960
+    },
+    {
+      "path": "config/stage18/approved-demo-custody-d464-v2.json",
+      "sha256": "7e221cd4b3c588eac0bbfbef3040ca30b4ae1f38b3c313b3a7156b4c5dae0f4f",
+      "size_bytes": 3377
+    },
+    {
+      "path": "docs/decisions/0466-demo-existing-package-label-correction.md",
+      "sha256": "06e2b0cbb650f35b2023eb049512abc7cbe8f0f5182a1438ce0a61da2533a507",
+      "size_bytes": 1376
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-EXPLORATORY-DEMO-v2.md",
+      "sha256": "5717dcb2167dda4b44b35e4f564cd95ab2ac03371497ef4ecddbea9358937530",
+      "size_bytes": 1472
+    }
+  ],
+  "scientific_matrix_changed": false,
+  "scientific_measurements": 0
+}

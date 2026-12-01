@@ -147,9 +147,13 @@ class VerifiedTransaction:
 
 
 class Store:
-    @staticmethod
-    def initialize(root,*,store_id,binding_scope,codec,reference_joiner,limits):
+    SCOPE=SCOPE
+    DIRECTORIES=DIRECTORIES
+
+    @classmethod
+    def initialize(cls,root,*,store_id,binding_scope,codec,reference_joiner,limits):
         need(type(limits) is Limits,'actual limits required');limits.check()
+        need(limits.max_files>=len(cls.DIRECTORIES)+3,'initial store entry budget exceeded')
         need(type(store_id) is str and 0<len(store_id)<=256,'bounded store identity required')
         root=Path(root);_path(root.parent)
         need(root.is_absolute() and root.name not in ('.','..'),'absolute fresh root required')
@@ -158,17 +162,17 @@ class Store:
         root.mkdir(mode=0o700) # Never adopt even an empty pre-existing root.
         fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
         try:
-            for name in DIRECTORIES:os.mkdir(name,0o700,dir_fd=fd)
+            for name in cls.DIRECTORIES:os.mkdir(name,0o700,dir_fd=fd)
             s=os.fstat(fd)
-            scope=dict(schema_version=SCOPE,store_id=store_id,nonce=secrets.token_hex(16),
+            scope=dict(schema_version=cls.SCOPE,store_id=store_id,nonce=secrets.token_hex(16),
                 root_identity=[s.st_dev,s.st_ino],binding_scope=binding_scope,policy=policy,governance=governance,
                 profile=profile,limits={k:v for k,v in vars(limits).items() if k!='deadline_ns'},**FLAGS)
             raw=archive.canonical(_snapshot(scope,limits))
             fs=os.fstatvfs(fd);unit=max(4096,fs.f_frsize)
-            initial=(len(DIRECTORIES)+4)*unit+((len(raw)+unit-1)//unit)*unit
+            initial=(len(cls.DIRECTORIES)+4)*unit+((len(raw)+unit-1)//unit)*unit
             need(initial<=limits.quota_bytes and fs.f_bavail*fs.f_frsize>=initial+limits.reserve_bytes
                  and fs.f_favail>=2,'initial metadata quota/free space/reserve exceeded')
-            Store._create(fd,'scope.json',raw);Store._create(fd,'owner.lock',b'')
+            cls._create(fd,'scope.json',raw);cls._create(fd,'owner.lock',b'')
             os.fsync(fd)
             parent=os.open(root.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC)
             try:os.fsync(parent)
@@ -211,7 +215,7 @@ class Store:
             _regular(os.fstat(self._lock));fcntl.flock(self._lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
             self._lock_stamp=stamp(os.fstat(self._lock))
             self._dir_ids={}
-            for name in DIRECTORIES:
+            for name in self.DIRECTORIES:
                 fd=os.open(name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=self.fd)
                 self._fds[name]=fd;s=os.fstat(fd)
                 need(s.st_uid==os.geteuid() and not s.st_mode&0o077 and s.st_dev==root.st_dev,'private same-device directories required')
@@ -220,7 +224,7 @@ class Store:
             _fields(self.scope,('schema_version','store_id','nonce','root_identity','binding_scope','policy','governance','profile','limits',*FLAGS))
             _binding_scope(self.scope['binding_scope'],self.limits)
             self._profile=_profile(self.codec,self.reference_joiner)
-            need(self.scope['schema_version']==SCOPE and self.scope['root_identity']==list(self._root_identity)
+            need(self.scope['schema_version']==self.SCOPE and self.scope['root_identity']==list(self._root_identity)
                  and self.scope['policy']==_approval(POLICY) and self.scope['governance']==_approval(GOVERNANCE)
                  and self.scope['profile']==self._profile
                  and self.scope['limits']=={k:v for k,v in vars(self.limits).items() if k!='deadline_ns'}
@@ -276,12 +280,12 @@ class Store:
         finally:os.close(fd)
 
     def _scan(self,*,extra_dependencies=()):
-        need(self._names(self.fd)==set(DIRECTORIES)|{'scope.json','owner.lock'},'unknown root entry')
+        need(self._names(self.fd)==set(self.DIRECTORIES)|{'scope.json','owner.lock'},'unknown root entry')
         result={};seen=set();directories=[os.fstat(self.fd),*(os.fstat(fd) for fd in self._fds.values())]
         charge=sum(max(s.st_size,s.st_blocks*512) for s in directories);files=len(directories)
         for kind,fd in [(None,self.fd),*self._fds.items()]:
             for name in self._names(fd):
-                if kind is None and name in DIRECTORIES:continue
+                if kind is None and name in self.DIRECTORIES:continue
                 s=os.stat(name,dir_fd=fd,follow_symlinks=False);_regular(s)
                 need((s.st_dev,s.st_ino) not in seen,'aliased stored file');seen.add((s.st_dev,s.st_ino))
                 result[(kind,name)]=stamp(s);charge+=max(s.st_size,s.st_blocks*512);files+=1
@@ -365,12 +369,16 @@ class Store:
              and set(current)==set(self._inventory)|{(kind,name)},'publication changed existing inventory')
         self._inventory=current
 
+    def _transaction_order(self,names):return sorted(names)
+
+    def _after_restore_transaction(self,name,manifest,receipt):pass
+
     def _recover_inventory(self):
         intents=self._names(self._fds['intents'])
         need(intents==self._names(self._fds['manifests'])==self._names(self._fds['receipts']),
              'incomplete transaction retained; no retry')
         expected=set()
-        for name in sorted(intents):
+        for name in self._transaction_order(intents):
             intent=self._record('intents',name);manifest=self._record('manifests',name);receipt=self._record('receipts',name)
             _fields(intent,('schema_version','scope_sha256','transaction_id','binding',*FLAGS))
             _fields(manifest,('schema_version','scope_sha256','transaction_id','binding','intent','objects','joined','source_dependencies','verification_state',*FLAGS))
@@ -394,6 +402,7 @@ class Store:
                     need(list(stamp(os.fstat(stream.fileno())))==row['stamp'],'committed encoded object changed')
                 self._account_original(row['original'],row['identity'])
             for row in manifest['source_dependencies']:self._pin_dependency(row,stored=True)
+            self._after_restore_transaction(name,manifest,receipt)
         need(expected==self._names(self._fds['objects']),'orphan/missing objects')
         self._inventory,_,_=self._scan()
 

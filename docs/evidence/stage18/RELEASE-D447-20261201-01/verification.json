@@ -1,0 +1,158 @@
+{
+  "actual_record_schemas_verified": true,
+  "base_revision": "90d16d04be1cca44a7323fb02a58b497c9160b19",
+  "changed_document_link_failures": [],
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "814b8f39344e11575b77c2604fbe690e94859049ae7b38878215e7de24dc5e90",
+      "size_bytes": 258210
+    },
+    {
+      "path": "tools/stage18_pilot_store_v1.py",
+      "sha256": "783e7ff560efd63a33375845f2fa1ddc37c058cd569f2fb51c5a9bfc0e1082e0",
+      "size_bytes": 37717
+    },
+    {
+      "path": "tools/stage18_pilot_store_v2.py",
+      "sha256": "0b6cab78ac06b0779e6e5bd08c0f37a4e27a7ef40bd42ef71816ecff1f850e1c",
+      "size_bytes": 8584
+    },
+    {
+      "path": "tools/stage18_pilot_release_v1.py",
+      "sha256": "b77504c4e46f398d6bcf9ced1c416632ce2cc0ba68eb9f605747a073827cde2d",
+      "size_bytes": 14553
+    },
+    {
+      "path": "tools/stage18_encoded_retention_v1.py",
+      "sha256": "30f06f5b4612ddae10018e820100641249c8dd19adfe79ef7c00bdc66c68955f",
+      "size_bytes": 23338
+    },
+    {
+      "path": "tests/test_stage18_pilot_release_v1.py",
+      "sha256": "b08dbae9f87a8c0e18a9ce7532744f53a952cd6d17d4aa1be076b81056b291be",
+      "size_bytes": 16582
+    },
+    {
+      "path": "config/schemas/stage18-pilot-release-v1.schema.json",
+      "sha256": "d709cf900d64b57de9d33e626cef275828cff860fae3bfb3ccc97c032d5c155e",
+      "size_bytes": 48439
+    },
+    {
+      "path": "docs/decisions/0447-stage18-working-copy-release-and-workspace-credit.md",
+      "sha256": "24dd5dc92b0d3c520ba7529dc78f02739f3f8b1fe13bb9a279df53ae841658e1",
+      "size_bytes": 2931
+    },
+    {
+      "path": "README.md",
+      "sha256": "a588d99d4ea05c274e19d5573de61a49f9e41aacc73e9d389e556cd64b36c1e1",
+      "size_bytes": 217208
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "04c0286f2c00685e80f866d88d51a369187ce756854163edd4ed747aed89a055",
+      "size_bytes": 236125
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "6e9c6a35101a66104d184b6c5f00ac85a4c94ad3d58e3571afe31e13d1974324",
+      "size_bytes": 210296
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "7c39348a2b196fa6e8f064d7b2fed03508c3a792a9b86edb235fc865097b9d79",
+      "size_bytes": 39486
+    },
+    {
+      "path": "tools/stage18_original_retirement_v1.py",
+      "sha256": "6ac6bf66edc7714a272f1d9111aef9b067cb08ee9b940fa5f66fae1812f0c754",
+      "size_bytes": 11241
+    },
+    {
+      "path": "tools/stage18_cold_archive_v4.py",
+      "sha256": "eba862c32097e3a744bdb1c7d9eb0255c96cc31513579c632c2e6a912999645d",
+      "size_bytes": 974
+    },
+    {
+      "path": "config/schemas/stage18-pilot-store-v1.schema.json",
+      "sha256": "217887973024744496a44a81a7a76c69b92507f8ab98b9d1eb5f477e2c6b1553",
+      "size_bytes": 29282
+    },
+    {
+      "path": "config/stage18/approved-pilot-custody-d440-v1.json",
+      "sha256": "a58c6f837dc7a7410e295e12a5e87d86ba1d1f0bec29fec482a49a5254599082",
+      "size_bytes": 2698
+    },
+    {
+      "path": "config/stage18/approved-method-d402-d433-a-d442-v1.json",
+      "sha256": "3a7fe1193dadd253033fd6f7596878d41e605b358aa62d0fdb21b2d9ba80fa01",
+      "size_bytes": 2789
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/software-receipt.json",
+      "sha256": "5e27a25031ee38fc5f635d20a6aee9232fb9f6d35bd1f19bcac840f385ef837e",
+      "size_bytes": 8700
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/debug-tests.log",
+      "sha256": "2084eb378ec89e57801ac77fc6c3263b1b78d54d6e25f97ac467b15d3b9eeee8",
+      "size_bytes": 2334
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/normal-tests.log",
+      "sha256": "49f8cdca69b7a44be10888779d2bd5a4dcce2eb40ad031159eda6b4b06e3cc4c",
+      "size_bytes": 2334
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/legacy-store-and-initial-release.log",
+      "sha256": "f7823f608be798a39dadde4b8bf4695889f5ea31fc4185a6bad74caf38d667c7",
+      "size_bytes": 3745
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/software-intent.json",
+      "sha256": "16faf30b327cbe98ee63aeda5bf9f637d9f895c1ed8c9faa4dfc85f02d470746",
+      "size_bytes": 9564
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/retention-compatibility.log",
+      "sha256": "1d68e7de774d32159fc0226c435cf07335bc6a903071a242f91d238422fe9ae5",
+      "size_bytes": 2429
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/REPORT.md",
+      "sha256": "83fca01e2e7e75acea4def6f7094654365ddd6e63c006ed671dcaf4cd249b044",
+      "size_bytes": 3376
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/repository-checks.log",
+      "sha256": "57b97d4c1eed0e12fd5e35b27183455fb03af97bed3a11cdb7b66d2d00218460",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/verify_packet.py",
+      "sha256": "09ad76e3bd3a7c5ccab6572c64dd628fb6c404703d5f4f7e69e823b6029e6bd0",
+      "size_bytes": 2972
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/software-snapshot.json",
+      "sha256": "608a411cfa36f66f6a610205afc202450b63fba04ce5a391a821e156bbce354f",
+      "size_bytes": 2051
+    },
+    {
+      "path": "docs/evidence/stage18/RELEASE-D447-20261201-01/software-scope.json",
+      "sha256": "b82f31e14257b888a7ffea820cfde458d61b4f5a8345ba894882f04262930109",
+      "size_bytes": 3128
+    }
+  ],
+  "independent_review_required": false,
+  "legacy_storage_cases": 40,
+  "production_admission_issuer_implemented": false,
+  "readiness_state": "BLOCKED",
+  "release_cases_per_mode": 13,
+  "research_measurements": 0,
+  "retention_cases": 14,
+  "stand_commands": 0,
+  "stand_data_release_operations": 0,
+  "v2_checkpoint_ack_implemented": false
+}

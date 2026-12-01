@@ -293,7 +293,8 @@ def retain_capture(original_root,*,store,feedback_root,scope,analysis_arguments,
     The separate existing owner-only feedback directory is append-only. Every
     failure retains its prefix and poisons this Store owner; no ACK is emitted.
     """
-    need(type(store) is pilot.Store,'actual D443 Store required');store._identity()
+    from stage18_pilot_store_v2 import Store as ReleaseStore
+    need(type(store) in (pilot.Store,ReleaseStore),'actual owned pilot Store required');store._identity()
     if store in _ACTIVE:
         _ACTIVE[store].failed=True;store.failed=True
         raise Error('reentrant encoded retention poisons the outer operation')

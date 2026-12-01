@@ -2546,6 +2546,10 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_schedule_stream_v1.py")
   set_tests_properties(analysis.stage18_schedule_stream_v1 PROPERTIES
     LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_demo_input_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_input_v1.py")
+  set_tests_properties(analysis.stage18_demo_input_v1 PROPERTIES
+    LABELS "analysis;demo;planning;synthetic;python" TIMEOUT 120)
   add_test(NAME analysis.stage18_pilot_input_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_input_v1.py")
   add_test(NAME analysis.stage18_pilot_input_v2

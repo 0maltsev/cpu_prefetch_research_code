@@ -70,8 +70,8 @@ def _strict_controls(value,deadline,maximum_nodes=100000):
             need(type(item) in (str,int,bool,type(None)),'exact scalar controls required; floats forbidden')
 
 
-def _snapshot(blocks,limits,deadline):
-    need(type(blocks) is list and len(blocks)==8 and type(limits) is list and len(limits)==288,'eight blocks and all288 explicit phase limits required')
+def _snapshot(blocks,limits,deadline,block_count=8):
+    need(type(blocks) is list and len(blocks)==block_count and type(limits) is list and len(limits)==block_count*36,'complete blocks and all explicit phase limits required')
     value=dict(block_inputs=blocks,source_limits=limits);_strict_controls(value,deadline)
     raw=archive.canonical(value)
     need(len(raw)<=CONTROL_LIMIT,'bounded control declaration required')
@@ -80,11 +80,22 @@ def _snapshot(blocks,limits,deadline):
 
 
 def _build(*,declaration_id,platform_id,build_id,block_inputs,source_limits,deadline_ns):
-    policy._before(deadline_ns)
     selector,method=policy._approval(deadline_ns)
-    for value,label in ((declaration_id,'declaration ID'),(platform_id,'platform ID'),(build_id,'build ID')):_identity(value,label)
-    blocks,limits=_snapshot(block_inputs,source_limits,deadline_ns)
     need(method['complete_blocks']==8 and method['captures_per_block']==180 and method['maximum_captures']==1440,'approved complete matrix differs')
+    return _compile(declaration_id=declaration_id,platform_id=platform_id,build_id=build_id,
+        block_inputs=block_inputs,source_limits=source_limits,deadline_ns=deadline_ns,selector=selector,method=method,
+        selector_sha=policy.SELECTOR_SHA,schema=SCHEMA,method_id=METHOD,namespace_stage='PILOT',run_stage='STAGE18_QUALIFICATION_PILOT')
+
+
+def _compile(*,declaration_id,platform_id,build_id,block_inputs,source_limits,deadline_ns,selector,method,
+             selector_sha,schema,method_id,namespace_stage,run_stage):
+    # Private common encoding only. Public full/demo builders obtain their own
+    # exact frozen approvals; public full build accepts no method override.
+    policy._before(deadline_ns)
+    block_count=method['complete_blocks']
+    for value,label in ((declaration_id,'declaration ID'),(platform_id,'platform ID'),(build_id,'build ID')):_identity(value,label)
+    blocks,limits=_snapshot(block_inputs,source_limits,deadline_ns,block_count)
+    need(block_count>0 and method['captures_per_block']==180 and method['maximum_captures']==180*block_count,'approved matrix dimensions differ')
     science=json.loads(policy._bound_file(**dict(path=selector['previous_selected_science']['path'],
         size=selector['previous_selected_science']['size_bytes'],digest=selector['previous_selected_science']['sha256'])))
     rates=science['load_reference']['offered_rates']
@@ -110,12 +121,12 @@ def _build(*,declaration_id,platform_id,build_id,block_inputs,source_limits,dead
         _u(row['origin_ticks'],'source origin')
         _u(row['maximum_offered_count'],'source ceiling',minimum=1,maximum=MAX_BYTES//16)
         indexed[key]=row
-    need(len(indexed)==8*18*2,'complete per-block source limits required; no broadcast')
+    need(len(indexed)==block_count*18*2,'complete per-block source limits required; no broadcast')
     shared=[];schedules=[];whole_plots=[];captures=[];normalized_limits=[]
     shared_slots={};source_slots={};retained=vector_peak=pair_peak=windows=0
     for bi,block in enumerate(blocks):
         policy._before(deadline_ns)
-        prefix=f'2.0.0-pre.3/STAGE18/PILOT/{platform_id}/{build_id}/{declaration_id}/{block["block_id"]}'
+        prefix=f'2.0.0-pre.3/STAGE18/{namespace_stage}/{platform_id}/{build_id}/{declaration_id}/{block["block_id"]}'
         for placement in ('NEAR','FAR'):
             for working in ('L2_RESIDENT','LLC_RESIDENT','BEYOND_LLC'):
                 ordinal=len(shared);key=(bi,placement,working);shared_slots[key]=ordinal
@@ -168,7 +179,7 @@ def _build(*,declaration_id,platform_id,build_id,block_inputs,source_limits,dead
                     requested_hardware_state=state,verified_hardware_state=None,package=package,
                     placement=placement,working_set_class=working,load_level=load,context_id=context['context_id'],
                     run_id=run,warmup_run_id=_id(run+':WARMUP'),
-                    run_identity=dict(protocol_version='2.0.0-pre.3',stage='STAGE18_QUALIFICATION_PILOT',platform_id=platform_id,
+                    run_identity=dict(protocol_version='2.0.0-pre.3',stage=run_stage,platform_id=platform_id,
                         build_id=build_id,block_id=block['block_id'],block_role=method['block_role'],hardware_whole_plot=plot_ordinal,
                         package=package,placement=placement,working_set_class=working,load_level=load,within_cell_run_ordinal=0),
                     shared_context_ordinal=shared_ordinal,arena_namespace=common['arena_namespace'],node_order_namespace=common['node_order_namespace'],
@@ -177,9 +188,9 @@ def _build(*,declaration_id,platform_id,build_id,block_inputs,source_limits,dead
                     requested_geometry=None,verified_geometry=None,native_layout=None))
                 windows+=method['warmup']['duration_ns']+context['measurement_horizon_ns']
     identifiers=[s['namespace_id'] for s in schedules]+[v[k] for v in shared for k in ('arena_namespace','node_order_namespace')]
-    need(len(set(identifiers))==384,'source/shared namespace alias')
+    need(len(set(identifiers))==48*block_count,'source/shared namespace alias')
     minimum=_u(windows+sum(p['recovery_before_ns'] for p in whole_plots),'window/recovery floor')
-    result=dict(schema_version=SCHEMA,method_id=METHOD,approved_selector_sha256=policy.SELECTOR_SHA,
+    result=dict(schema_version=schema,method_id=method_id,approved_selector_sha256=selector_sha,
         approved_method_contract_sha256=selector['approved_method_contract']['sha256'],
         declaration_id=declaration_id,platform_id=platform_id,build_id=build_id,block_role=method['block_role'],
         block_inputs=blocks,source_limits=normalized_limits,captures=captures,shared_contexts=shared,schedules=schedules,whole_plots=whole_plots,
@@ -206,6 +217,9 @@ def verify(document,*,deadline_ns):
     """Full canonical replay; candidate orders remain unverified as random draws."""
     try:
         policy._before(deadline_ns)
+        if type(document) is dict and document.get('schema_version')=='cpu-prefetch-stage18-demo-input-declaration/1':
+            import stage18_demo_input_v1 as demo
+            return demo.verify(document,deadline_ns=deadline_ns)
         if type(document) is dict and document.get('schema_version')=='cpu-prefetch-stage18-pilot-input-declaration/2':
             import stage18_pilot_input_v2 as compact
             return compact.verify(document,deadline_ns=deadline_ns)

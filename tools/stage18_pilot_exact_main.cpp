@@ -117,6 +117,7 @@ auto main(int argc, char** argv) -> int {
                                   {},
                                   number(pair, "maximum_vector_bytes"),
                                   number(pair, "deadline_monotonic_ns")};
+      plan.profile = family.value()->profile();
       const auto& sources = array(pair, "sources", 2U);
       for (std::size_t i = 0U; i < 2U; ++i) {
         const auto* row = sources[i].as_object();

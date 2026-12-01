@@ -2429,6 +2429,16 @@ if(BUILD_TESTING)
       --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_hardware_tests>")
   set_tests_properties(analysis.stage18_native_hardware_v1 PROPERTIES
     LABELS "analysis;pilot;hardware;control;synthetic;python" TIMEOUT 300)
+  add_test(NAME analysis.stage18_demo_contexts_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_contexts_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_contexts_tests>" --demo)
+  set_tests_properties(analysis.stage18_demo_contexts_v1 PROPERTIES
+    LABELS "analysis;demo;memory;control;synthetic;python" TIMEOUT 360)
+  add_test(NAME analysis.stage18_demo_hardware_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_hardware_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_hardware_tests>" --demo)
+  set_tests_properties(analysis.stage18_demo_hardware_v1 PROPERTIES
+    LABELS "analysis;demo;hardware;control;synthetic;python" TIMEOUT 300)
   add_executable(cpu_prefetch_stage18_pilot_session_tests tests/stage18_pilot_session_test.cpp)
   target_link_libraries(cpu_prefetch_stage18_pilot_session_tests PRIVATE
     cpu_prefetch_stage18_pilot_session cpu_prefetch_project_options GTest::gtest_main)

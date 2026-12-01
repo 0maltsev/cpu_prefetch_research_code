@@ -225,7 +225,7 @@ extern "C" auto software_clock(clockid_t id, timespec* out) -> int {
   if (raw && calls == s->regress_raw)
     value = 1U;
   if (!raw && calls == s->expire_mono)
-    value += e::kPilotOperationalCapNs;
+    value += family().shape().operational_cap_ns;
   out->tv_sec = static_cast<time_t>(value / 1'000'000'000U);
   out->tv_nsec = static_cast<long>(value % 1'000'000'000U);
   return 0;
@@ -263,12 +263,16 @@ TEST_F(HardwareTest, CreationBindsFullFamilyWithoutHardwareIO) {
   EXPECT_EQ(control->exact_request_sha256(),
             *family().report().at("native_request_sha256").as_string());
 }
-TEST_F(HardwareTest,
-       AllSixteenPlotsPreserveCompleteValuesAndIndependentPerPlotRecords) {
-  constexpr std::array<unsigned, 16U> states{0U, 1U, 1U, 0U, 1U, 0U, 0U, 1U,
-                                             1U, 0U, 0U, 1U, 0U, 1U, 1U, 0U};
+TEST_F(HardwareTest, EveryPlotPreservesCompleteValuesAndIndependentPerPlotRecords) {
+  std::vector<unsigned> states;
+  for (std::size_t i = 0U; i < family().shape().plots; ++i)
+    states.push_back(
+        family().definition(i * 90U).value()->metadata_plan().controls.hardware_state ==
+                protocol::RequestedHardwareState::h1
+            ? 1U
+            : 0U);
   const auto prior = original();
-  for (std::size_t i = 0U; i < 16U; ++i) {
+  for (std::size_t i = 0U; i < family().shape().plots; ++i) {
     const auto writes = software.writes;
     ASSERT_TRUE(control->enter(i));
     ASSERT_TRUE(control->restore());
@@ -297,7 +301,7 @@ TEST_F(HardwareTest,
   }
   EXPECT_TRUE(control->complete());
   EXPECT_FALSE(control->failed());
-  EXPECT_EQ(software.cpuid, 16U);
+  EXPECT_EQ(software.cpuid, family().shape().plots);
 }
 TEST_F(HardwareTest, WrongOrdinalFailsPermanentlyWithoutIO) {
   EXPECT_FALSE(control->enter(1U));
@@ -519,8 +523,8 @@ protected:
         *family().report().at("declaration_sha256").as_string(),
         *family().report().at("native_request_sha256").as_string(),
         software.mono_ns - 1U,
-        software.mono_ns - 1U + e::kPilotOperationalCapNs,
-        e::kPilotOperationalCapNs - 1U};
+        software.mono_ns - 1U + family().shape().operational_cap_ns,
+        family().shape().operational_cap_ns - 1U};
     auto c = e::PilotRecoveryControl::create(family(), window);
     ASSERT_TRUE(c);
     recovery = std::move(c.value());
@@ -544,7 +548,7 @@ TEST_F(RecoveryTest, ColdCreationHasNoClockOrHardwareIO) {
   EXPECT_TRUE(recovery->records().empty());
 }
 TEST_F(RecoveryTest, AllPlotsIncludingFirstRecoverAtH0BeforeApplyingTarget) {
-  for (std::size_t i = 0U; i < 16U; ++i) {
+  for (std::size_t i = 0U; i < family().shape().plots; ++i) {
     ASSERT_TRUE(recovery->begin_plot(i));
     const auto& r = recovery->records().back();
     EXPECT_EQ(r.ordinal, i);
@@ -573,10 +577,10 @@ TEST_F(RecoveryTest, AllPlotsIncludingFirstRecoverAtH0BeforeApplyingTarget) {
     EXPECT_TRUE(r.restoration_timing_verified);
     EXPECT_TRUE(software.restored());
   }
-  EXPECT_EQ(software.sleeps, 16U);
+  EXPECT_EQ(software.sleeps, family().shape().plots);
   EXPECT_TRUE(recovery->complete());
   EXPECT_FALSE(recovery->failed());
-  ASSERT_EQ(recovery->hardware_records().size(), 16U);
+  ASSERT_EQ(recovery->hardware_records().size(), family().shape().plots);
   // Every physical write follows that plot's observed idle interval.
   std::size_t sleeps = 0U;
   for (const auto& event : software.events) {
@@ -690,7 +694,7 @@ TEST_F(RecoveryTest, ExpiryDuringIdleRetainsWaitAndBlocksApplication) {
   EXPECT_FALSE(recovery->records().back().application_begin);
 }
 TEST_F(RecoveryTest, BaselineReadsCannotSpendTheAllowanceThenStartRecovery) {
-  software.mono_advance_per_read = e::kPilotOperationalCapNs / 3U;
+  software.mono_advance_per_read = family().shape().operational_cap_ns / 3U;
   EXPECT_FALSE(recovery->begin_plot(0U));
   EXPECT_TRUE(recovery->records().back().before_idle.verified);
   EXPECT_TRUE(recovery->records().back().monotonic_before_idle.has_value());
@@ -698,7 +702,7 @@ TEST_F(RecoveryTest, BaselineReadsCannotSpendTheAllowanceThenStartRecovery) {
   EXPECT_EQ(software.writes, 0U);
 }
 TEST_F(RecoveryTest, PostIdleBaselineExpiryBlocksApplication) {
-  software.mono_advance_per_read = e::kPilotOperationalCapNs / 3U;
+  software.mono_advance_per_read = family().shape().operational_cap_ns / 3U;
   software.advance_mono_only_after_sleep = true;
   EXPECT_FALSE(recovery->begin_plot(0U));
   EXPECT_TRUE(recovery->records().back().after_idle.verified);

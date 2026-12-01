@@ -67,6 +67,7 @@ struct PilotCaptureDefinition::State final {
   c::MappedPilotDataPlan data;
   std::array<PilotCaptureSource, 2U> sources;
   std::size_t block, context;
+  PilotFamilyProfile profile;
   std::vector<platform::HardwarePrefetchMsrValue> prestate;
   std::vector<std::string> paths;
   c::NativePilotCaptureLayout layout;
@@ -75,12 +76,16 @@ struct PilotCaptureDefinition::State final {
 auto PilotCaptureDefinition::create(c::NativePilotCapturePlan plan,
                                     c::MappedPilotDataPlan data,
                                     std::array<PilotCaptureSource, 2U> sources,
-                                    std::size_t block, std::size_t context)
+                                    std::size_t block, std::size_t context,
+                                    PilotFamilyProfile profile)
     -> protocol::Result<std::shared_ptr<const PilotCaptureDefinition>> {
   using Result = protocol::Result<std::shared_ptr<const PilotCaptureDefinition>>;
   try {
-    need(block < 8U && context < 18U &&
-             c::pilot_context_index(data.key) == context / 3U,
+    need(profile == PilotFamilyProfile::full_qhcb8 ||
+             profile == PilotFamilyProfile::exploratory_demo360,
+         "Stage18 capture profile invalid");
+    need(block < (profile == PilotFamilyProfile::exploratory_demo360 ? 2U : 8U) &&
+             context < 18U && c::pilot_context_index(data.key) == context / 3U,
          "Stage18 capture context is outside its declared block/context");
     const auto& producer = plan.controls.workers.producer_stack;
     const auto& consumer = plan.controls.workers.consumer_stack;
@@ -111,6 +116,7 @@ auto PilotCaptureDefinition::create(c::NativePilotCapturePlan plan,
                                                std::move(sources),
                                                block,
                                                context,
+                                               profile,
                                                {},
                                                {},
                                                {}});
@@ -149,6 +155,10 @@ auto PilotCaptureDefinition::sources() const
   need(state_ != nullptr, "moved-from Stage18 capture definition");
   return state_->sources;
 }
+auto PilotCaptureDefinition::profile() const -> PilotFamilyProfile {
+  need(state_ != nullptr, "moved-from Stage18 capture definition");
+  return state_->profile;
+}
 auto PilotCaptureDefinition::block_ordinal() const -> std::size_t {
   need(state_ != nullptr, "moved-from Stage18 capture definition");
   return state_->block;
@@ -163,7 +173,8 @@ auto prepare_pilot_capture(std::shared_ptr<const PilotCaptureDefinition> definit
                            std::span<const int> reserved)
     -> protocol::Result<OwnedPilotCapture> {
   try {
-    need(definition && plan.block_ordinal == definition->block_ordinal() &&
+    need(definition && plan.profile == definition->profile() &&
+             plan.block_ordinal == definition->block_ordinal() &&
              plan.context_ordinal == definition->context_ordinal(),
          "Stage18 capture/source pair context differs");
     for (std::size_t i = 0U; i < 2U; ++i) {

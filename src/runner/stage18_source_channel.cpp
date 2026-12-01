@@ -300,6 +300,7 @@ auto PilotSourceChannel::acquire(
                              {},
                              input::number(offer, "maximum_vector_bytes"),
                              deadline};
+    plan.profile = definition->profile();
     const auto& rows = input::array(offer, "sources", 2U);
     V::Array loaded;
     for (std::size_t i = 0U; i < 2U; ++i) {

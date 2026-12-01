@@ -71,6 +71,39 @@ TEST(Stage18PilotSources,
       EXPECT_EQ(::lseek(m.reader(), 0, SEEK_CUR), 19);
     }
 }
+TEST(Stage18PilotSources, DemoLoadsOnlyTwoBlocksOfFixedOneSecondMeasurements) {
+  Source w(golden), m(golden);
+  for (std::size_t block = 0U; block < 2U; ++block)
+    for (std::size_t context = 0U; context < 18U; ++context) {
+      auto p = plan(w, m);
+      p.profile = s::PilotFamilyProfile::exploratory_demo360;
+      p.block_ordinal = block;
+      p.context_ordinal = context;
+      p.phases[1U].horizon_ticks = 1000000000000U;
+      ASSERT_EQ(::lseek(w.reader(), 7, SEEK_SET), 7);
+      ASSERT_EQ(::lseek(m.reader(), 19, SEEK_SET), 19);
+      const auto result = s::load_pilot_source_pair(p, {});
+      ASSERT_TRUE(result);
+      for (const auto& values : result.value()->deadlines)
+        EXPECT_EQ(values, (std::vector<std::uint64_t>{1U, 1U, 256U}));
+      EXPECT_EQ(::lseek(w.reader(), 0, SEEK_CUR), 7);
+      EXPECT_EQ(::lseek(m.reader(), 0, SEEK_CUR), 19);
+    }
+}
+TEST(Stage18PilotSources, DemoProfileRejectsExtraBlockOldWindowAndUnknownProfile) {
+  Source w(golden), m(golden);
+  auto p = plan(w, m);
+  p.profile = s::PilotFamilyProfile::exploratory_demo360;
+  EXPECT_FALSE(s::load_pilot_source_pair(p, {})); // Original six-second horizon.
+  p.phases[1U].horizon_ticks = 1000000000000U;
+  p.block_ordinal = 2U;
+  EXPECT_FALSE(s::load_pilot_source_pair(p, {}));
+  p.block_ordinal = 0U;
+  // Deliberate malformed enum input to verify the closed profile boundary.
+  // NOLINTNEXTLINE(clang-analyzer-optin.core.EnumCastOutOfRange)
+  p.profile = static_cast<s::PilotFamilyProfile>(99U);
+  EXPECT_FALSE(s::load_pilot_source_pair(p, {}));
+}
 TEST(Stage18PilotSources,
      SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy) {
   std::shared_ptr<const s::LoadedPilotSourcePair> retained;

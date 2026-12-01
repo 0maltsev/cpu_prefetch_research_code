@@ -13,7 +13,7 @@ struct PilotRecoveryControl::State final {
   std::shared_ptr<PilotHardwareControl> hardware;
   PilotSessionWindow window;
   std::array<PilotPlotRecoveryRecord, 16U> records;
-  std::size_t attempted{0U}, restored{0U};
+  std::size_t attempted{0U}, restored{0U}, plot_count{16U};
   std::optional<std::uint64_t> raw_high_water, monotonic_high_water;
   bool active{false}, hardware_entered{false}, failed{false};
   auto raw(timing::AbsoluteClockReadResult value) noexcept -> bool {
@@ -55,6 +55,7 @@ auto PilotRecoveryControl::create(const ExactPilotFamily& family,
     return protocol::Result<std::shared_ptr<PilotRecoveryControl>>::failure(
         hardware.errors());
   auto s = std::make_unique<State>();
+  s->plot_count = family.shape().plots;
   s->hardware = std::move(hardware.value());
   s->window = std::move(window);
   return protocol::Result<std::shared_ptr<PilotRecoveryControl>>::success(
@@ -62,7 +63,7 @@ auto PilotRecoveryControl::create(const ExactPilotFamily& family,
 }
 auto PilotRecoveryControl::begin_plot(std::size_t ordinal) noexcept -> bool {
   auto& s = *state_;
-  if (s.failed || s.active || ordinal != s.restored || ordinal >= s.records.size()) {
+  if (s.failed || s.active || ordinal != s.restored || ordinal >= s.plot_count) {
     s.failed = true;
     return false;
   }
@@ -181,7 +182,7 @@ auto PilotRecoveryControl::hardware_records() const noexcept
 }
 auto PilotRecoveryControl::failed() const noexcept -> bool { return state_->failed; }
 auto PilotRecoveryControl::complete() const noexcept -> bool {
-  return !state_->failed && !state_->active && state_->restored == 16U &&
+  return !state_->failed && !state_->active && state_->restored == state_->plot_count &&
          state_->hardware->complete();
 }
 } // namespace cpu_prefetch::runner::stage18

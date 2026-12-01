@@ -64,12 +64,12 @@ public:
            "explicit finite shared mapping budget and exact family required");
       auto bank = std::shared_ptr<Bank>(new Bank(std::move(family)));
       std::array<std::size_t, 48U> counts{};
-      for (std::size_t i = 0U; i < 1440U; ++i) {
+      for (std::size_t i = 0U; i < bank->family_->shape().captures; ++i) {
         const auto definition = bank->family_->definition(i);
         need(definition.has_value(), "missing exact definition");
         const auto& d = *definition.value();
         const auto slot = d.block_ordinal() * 6U + d.context_ordinal() / 3U;
-        need(slot < 48U, "invalid shared context slot");
+        need(slot < bank->family_->shape().contexts, "invalid shared context slot");
         bank->definitions_[i] = definition.value();
         bank->slots_[i] = slot;
         ++counts[slot];
@@ -89,8 +89,8 @@ public:
                                           d.data_plan()),
                "shared context differs");
       }
-      for (const auto count : counts)
-        need(count == 30U, "exact thirty uses per shared context required");
+      for (std::size_t i = 0U; i < bank->family_->shape().contexts; ++i)
+        need(counts[i] == 30U, "exact thirty uses per shared context required");
       return protocol::Result<std::shared_ptr<Bank>>::success(bank);
     } catch (const std::exception& e) {
       return protocol::Result<std::shared_ptr<Bank>>::failure(error(e.what()));
@@ -105,7 +105,7 @@ public:
       return false;
     }
     preparation_attempted_ = true;
-    for (std::size_t i = 0U; i < 48U; ++i) {
+    for (std::size_t i = 0U; i < family_->shape().contexts; ++i) {
       auto& record = records_[i];
       record.preparation_attempted = true;
       record.preparation_begin = timing::read_monotonic_raw_absolute();
@@ -135,7 +135,7 @@ public:
     // last shared_ptr. A callback cannot release mappings while this call runs.
     const auto lifetime = this->shared_from_this();
     if (!prepared_ || failed_ || released_ || busy_ || ordinal != attempted_ ||
-        ordinal >= 1440U) {
+        ordinal >= family_->shape().captures) {
       failed_ = true;
       return WorkerResult::failure(
           error("context owner not ready or capture order differs"));
@@ -221,7 +221,7 @@ public:
       return release_succeeded_;
     released_ = true;
     bool ok = true;
-    for (std::size_t i = 0U; i < 48U; ++i)
+    for (std::size_t i = 0U; i < family_->shape().contexts; ++i)
       if (data_[i]) {
         auto& record = records_[i];
         record.release_attempted = true;
@@ -247,7 +247,7 @@ public:
     return ok;
   }
   [[nodiscard]] auto records() const noexcept -> std::span<const PilotContextRecord> {
-    return records_;
+    return std::span(records_).first(family_->shape().contexts);
   }
   [[nodiscard]] auto last_worker_result() const noexcept
       -> const std::optional<WorkerResult>& {

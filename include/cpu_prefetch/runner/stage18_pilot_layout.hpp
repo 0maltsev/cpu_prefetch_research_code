@@ -6,7 +6,6 @@ namespace cpu_prefetch::runner::stage18 {
 // Cold requested metadata only. No live data, worker admission or authority.
 [[nodiscard]] auto describe_pilot_layouts(protocol::json::Value::Object request)
     -> protocol::Result<protocol::json::Value::Object>;
-enum class PilotFamilyProfile : std::uint8_t { full_qhcb8, exploratory_demo360 };
 struct PilotFamilyShape final {
   std::size_t blocks, captures, sources, contexts, plots;
   std::uint64_t operational_cap_ns;

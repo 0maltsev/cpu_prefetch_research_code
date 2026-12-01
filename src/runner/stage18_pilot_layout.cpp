@@ -495,9 +495,11 @@ auto build_layouts(
         const bool compatible = exact_counts[1U] != 0U;
         std::shared_ptr<const PilotCaptureDefinition> definition;
         if (compatible) {
-          auto parsed = PilotCaptureDefinition::create(std::move(native), context.data,
-                                                       exact_bindings, block,
-                                                       context_slot * 3U + load);
+          auto parsed = PilotCaptureDefinition::create(
+              std::move(native), context.data, exact_bindings, block,
+              context_slot * 3U + load,
+              demo ? PilotFamilyProfile::exploratory_demo360
+                   : PilotFamilyProfile::full_qhcb8);
           if (!parsed)
             return protocol::Result<Object>::failure(parsed.errors());
           definition = parsed.value();

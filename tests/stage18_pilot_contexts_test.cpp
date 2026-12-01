@@ -118,7 +118,8 @@ struct Memfd final {
   auto operator=(const Memfd&) -> Memfd& = delete;
 };
 auto source(std::size_t ordinal,
-            const std::shared_ptr<const e::ExactPilotFamily>& f = family())
+            const std::shared_ptr<const e::ExactPilotFamily>& f = family(),
+            std::optional<e::PilotFamilyProfile> requested_profile = {})
     -> e::OwnedPilotCapture {
   const auto d = f->definition(ordinal).value();
   const auto& b = d->sources();
@@ -132,6 +133,7 @@ auto source(std::size_t ordinal,
          b[1U].horizon_ticks, measured.reader}}},
       128U,
       std::numeric_limits<std::uint64_t>::max()};
+  input.profile = requested_profile.value_or(d->profile());
   const auto owned = e::prepare_pilot_capture(d, input, {});
   if (!owned)
     throw std::runtime_error(owned.errors().front().message);
@@ -312,9 +314,9 @@ TEST_F(ContextTest, ColdFactoryAndExactMappingBudgetPrecedeAllMappings) {
   EXPECT_EQ(calls().maps, 0U);
   EXPECT_EQ(script.raw_calls, 0U);
 }
-TEST_F(ContextTest, PreparesFortyEightRealMappingsPairsAndRetainsRequestedEvidence) {
+TEST_F(ContextTest, PreparesEveryRequestedMappingPairAndRetainsRequestedEvidence) {
   ASSERT_TRUE(bank->prepare());
-  EXPECT_EQ(calls().maps, 96U);
+  EXPECT_EQ(calls().maps, family()->shape().contexts * 2U);
   for (const auto& r : bank->records()) {
     EXPECT_TRUE(r.preparation_succeeded);
     EXPECT_FALSE(r.release_attempted);
@@ -324,17 +326,24 @@ TEST_F(ContextTest, PreparesFortyEightRealMappingsPairsAndRetainsRequestedEviden
     }
   }
   ASSERT_TRUE(bank->release());
-  EXPECT_EQ(calls().unmaps, 96U);
+  EXPECT_EQ(calls().unmaps, family()->shape().contexts * 2U);
   for (const auto& r : bank->records()) {
     EXPECT_TRUE(r.release_succeeded);
     for (const auto& m : r.mappings)
       EXPECT_TRUE(m.cleanup_attempted);
   }
 }
+TEST_F(ContextTest, BorrowedSourcePlanCannotSwitchImmutableFamilyProfile) {
+  const auto other = family()->profile() == e::PilotFamilyProfile::full_qhcb8
+                         ? e::PilotFamilyProfile::exploratory_demo360
+                         : e::PilotFamilyProfile::full_qhcb8;
+  EXPECT_THROW(static_cast<void>(source(0U, family(), other)), std::runtime_error);
+  EXPECT_EQ(script.workers, 0U);
+}
 TEST_F(ContextTest,
-       All1440DefinitionsShareExactlyThirtyUsesPerContextWithoutExportingViews) {
+       EveryDefinitionSharesExactlyThirtyUsesPerContextWithoutExportingViews) {
   ASSERT_TRUE(bank->prepare());
-  for (std::size_t i = 0U; i < 1440U; ++i) {
+  for (std::size_t i = 0U; i < family()->shape().captures; ++i) {
     ASSERT_TRUE(run(i)) << i;
     ASSERT_FALSE(bank->failed());
     const auto& interval = bank->last_worker_interval();
@@ -346,14 +355,15 @@ TEST_F(ContextTest,
       EXPECT_EQ(bank->last_worker_ordinal(), i);
     }
   }
-  EXPECT_EQ(script.workers, 1440U);
-  EXPECT_EQ(script.identities.size(), 48U);
-  EXPECT_EQ(bank->attempted_workers(), 1440U);
+  EXPECT_EQ(script.workers, family()->shape().captures);
+  EXPECT_EQ(script.identities.size(), family()->shape().contexts);
+  EXPECT_EQ(bank->attempted_workers(), family()->shape().captures);
   for (const auto& r : bank->records())
     EXPECT_EQ(r.worker_calls, 30U);
   EXPECT_TRUE(bank->release());
-  EXPECT_EQ(calls().unmaps, 96U);
-  EXPECT_EQ(script.raw_calls, 3072U);
+  EXPECT_EQ(calls().unmaps, family()->shape().contexts * 2U);
+  EXPECT_EQ(script.raw_calls,
+            2U * family()->shape().captures + 4U * family()->shape().contexts);
   EXPECT_FALSE(bank->raw_clock_failed());
   for (const auto& record : bank->records()) {
     EXPECT_TRUE(record.preparation_timing_verified);
@@ -409,19 +419,19 @@ TEST_F(ContextTest, CallerCanDropLastHandleWhileSynchronousWorkerKeepsMappingsAl
   auto* borrowed = bank.get();
   EXPECT_TRUE(borrowed->run_worker(0U, owned, sink, binding(0U), limits()));
   EXPECT_TRUE(weak.expired());
-  EXPECT_EQ(calls().unmaps, 96U);
+  EXPECT_EQ(calls().unmaps, family()->shape().contexts * 2U);
 }
 TEST_F(ContextTest, DuplicatePreparationNeverRemapsOrAllowsDispatch) {
   ASSERT_TRUE(bank->prepare());
   EXPECT_FALSE(bank->prepare());
-  EXPECT_EQ(calls().maps, 96U);
+  EXPECT_EQ(calls().maps, family()->shape().contexts * 2U);
   EXPECT_FALSE(run(0U));
   EXPECT_EQ(script.workers, 0U);
   EXPECT_TRUE(bank->release());
 }
 TEST_F(ContextTest,
        PartialPreparationFailureRetainsEvidenceAndReleasesEveryCreatedMapping) {
-  for (const auto failure : {2U, 95U}) {
+  for (const auto failure : {std::size_t{2U}, family()->shape().contexts * 2U - 1U}) {
     bank.reset();
     calls() = {};
     bank = Bank::create(family(), kMappingBudget).value();
@@ -439,11 +449,11 @@ TEST_F(ContextTest, FailedUnmapObservationDoesNotSkipOtherContextsOrAuthorizeRet
   ASSERT_TRUE(bank->prepare());
   calls().fail_unmap = 1U;
   EXPECT_FALSE(bank->release());
-  EXPECT_EQ(calls().unmaps, 96U);
+  EXPECT_EQ(calls().unmaps, family()->shape().contexts * 2U);
   EXPECT_FALSE(bank->records()[0U].release_succeeded);
   EXPECT_FALSE(bank->release());
   bank.reset();
-  EXPECT_EQ(calls().unmaps, 96U);
+  EXPECT_EQ(calls().unmaps, family()->shape().contexts * 2U);
 }
 TEST_F(ContextTest, ForeignFamilyDefinitionAndWrongOrderRejectBeforeWorker) {
   ASSERT_TRUE(bank->prepare());
@@ -613,7 +623,7 @@ TEST_F(ContextTest, CleanupClockFailuresStillUnmapEveryContextAndNeverResample) 
     script.raw_fault = "call";
     script.raw_fault_at = script.raw_calls + offset;
     EXPECT_FALSE(bank->release());
-    EXPECT_EQ(calls().unmaps, 96U);
+    EXPECT_EQ(calls().unmaps, family()->shape().contexts * 2U);
     EXPECT_FALSE(bank->records()[0U].release_timing_verified);
     for (const auto& record : bank->records())
       EXPECT_TRUE(record.release_succeeded);

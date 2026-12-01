@@ -20,9 +20,16 @@ from test_stage18_pilot_layout_v1 import fixture as requested
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--native', type=Path, required=True)
+    parser.add_argument('--demo',action='store_true')
     args = parser.parse_args()
     deadline = time.monotonic_ns() + 120 * 10**9
-    declaration = layout.inputs.build(**declared(), deadline_ns=deadline)
+    if args.demo:
+        import stage18_demo_input_v1 as demo
+        from test_stage18_demo_input_v1 import fixture as demo_fixture
+        selected=demo_fixture()
+        selected['declaration_id']='SOFTWARE-DEMO-HARDWARE-0'
+        declaration=demo.build(**selected,deadline_ns=deadline)
+    else:declaration = layout.inputs.build(**declared(), deadline_ns=deadline)
     ceiling = layout.prepare(declaration, **requested(declaration), deadline_ns=deadline)
     bindings = []
     # Explicit metadata-only counts; no accepted generator or source files.
@@ -30,7 +37,7 @@ def main():
         bindings.append(dict(source_ordinal=s['source_ordinal'], artifact_id=s['artifact_id'],
             namespace_id=s['namespace_id'], canonical_sha256=hashlib.sha256(struct.pack('>QQ',s['origin_ticks']+1,s['origin_ticks']+2)).hexdigest(), offered_count=2,
             size_bytes=16, origin_ticks=s['origin_ticks'], horizon_ticks=s['horizon_ticks']))
-    request = dict(schema_version='cpu-prefetch-stage18-exact-pilot-family-input/1',
+    request = dict(schema_version='cpu-prefetch-stage18-exact-demo-family-input/1' if args.demo else 'cpu-prefetch-stage18-exact-pilot-family-input/1',
         capacity_policy='TIGHT_EXACT_COUNTS_V1', ceiling_request=ceiling,
         source_bank_report_sha256='a' * 64, source_bindings=bindings)
     encoded = layout.archive.canonical(dict(request=request,declaration=declaration))
@@ -44,12 +51,12 @@ def main():
     sys.stderr.buffer.write(result.stdout + result.stderr)
     if result.returncode:
         raise RuntimeError('native SOFTWARE context checks failed')
-    assert b'[  PASSED  ] 19 tests.' in result.stdout
+    assert b'[  PASSED  ] 20 tests.' in result.stdout
     print(json.dumps(dict(data_kind='REAL_SHARED_MAPPINGS_AND_SEALED_TWO_EVENT_SOURCES_WITH_SCRIPTED_WORKERS',
         native_image_sha256=hashlib.sha256(args.native.read_bytes()).hexdigest(),
-        request_sha256=hashlib.sha256(encoded).hexdigest(), native_cases=19,
-        captures_in_complete_script=1440, plots_in_complete_script=16,
-        exact_native_definitions_checked=True, memory_placement_observations_constructed=True, worker_successes_scripted=True, real_worker_failed_checkpoint_exercised=True, raw_boundary_clock_observations_per_full_matrix=3072, raw_clock_fault_cases=6,
+        request_sha256=hashlib.sha256(encoded).hexdigest(), native_cases=20,
+        captures_in_complete_script=len(declaration['captures']), plots_in_complete_script=len(declaration['whole_plots']),
+        exact_native_definitions_checked=True, memory_placement_observations_constructed=True, worker_successes_scripted=True, real_worker_failed_checkpoint_exercised=True, raw_boundary_clock_observations_per_complete_matrix=2*len(declaration['captures'])+4*len(declaration['shared_contexts']), raw_clock_fault_cases=6,
         accepted_generation_verified=False, constructed_original_source_payloads_loaded=True,
         native_capture_envelope_executed=False, durable_archive_custody_verified=False,
         physical_restoration_verified=False, whole_process_memory_qualified=False,

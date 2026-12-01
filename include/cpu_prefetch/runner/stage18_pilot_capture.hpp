@@ -15,7 +15,8 @@ public:
   static auto create(calibration::NativePilotCapturePlan,
                      calibration::MappedPilotDataPlan,
                      std::array<PilotCaptureSource, 2U>, std::size_t block_ordinal,
-                     std::size_t context_ordinal)
+                     std::size_t context_ordinal,
+                     PilotFamilyProfile profile = PilotFamilyProfile::full_qhcb8)
       -> protocol::Result<std::shared_ptr<const PilotCaptureDefinition>>;
   // Returned metadata borrows this definition; keep the definition alive.
   [[nodiscard]] auto metadata_plan() const -> calibration::NativePilotCapturePlan;
@@ -23,6 +24,7 @@ public:
   [[nodiscard]] auto expected_layout() const
       -> const calibration::NativePilotCaptureLayout&;
   [[nodiscard]] auto sources() const -> const std::array<PilotCaptureSource, 2U>&;
+  [[nodiscard]] auto profile() const -> PilotFamilyProfile;
   [[nodiscard]] auto block_ordinal() const -> std::size_t;
   [[nodiscard]] auto context_ordinal() const -> std::size_t;
 

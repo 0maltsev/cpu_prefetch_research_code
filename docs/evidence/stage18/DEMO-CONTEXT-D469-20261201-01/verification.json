@@ -1,0 +1,162 @@
+{
+  "context_cases_per_profile_per_mode": 20,
+  "ctest_entries_per_mode": 9,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "c7645a931384bce73953a0fa72d7f15eacba85f7e08ee0e94cab7fbd72a6903c",
+      "size_bytes": 270548
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_capture.hpp",
+      "sha256": "6b242d9f243d27d9195d88c4601688b10fce39a0ccf7496518b9c160ecf83ee8",
+      "size_bytes": 3263
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_contexts.hpp",
+      "sha256": "c6cd51c6ee359fd935907f658866dd7e7cf5c8b93795e44e2ddcc084985c73a1",
+      "size_bytes": 13887
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_layout.hpp",
+      "sha256": "b53b65c7e6827ce6b4dfdfaa3b194dc8a2c4011acc8fa6db59e125b37f5a3077",
+      "size_bytes": 1693
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_sources.hpp",
+      "sha256": "ad8ef5fd88c7b9c8a582567e551f6f81703834094a14edbbbe20b16a311f016d",
+      "size_bytes": 1410
+    },
+    {
+      "path": "src/runner/stage18_pilot_capture.cpp",
+      "sha256": "1e81a854082f9d29681e85e50a4d2c7d4115227454309eefa2f33ff8cf8c2fc6",
+      "size_bytes": 10610
+    },
+    {
+      "path": "src/runner/stage18_pilot_hardware.cpp",
+      "sha256": "ea057d3769b200eb4e049c3fd5e4c4a1564fc8799f10e8f6668315c677a59a3a",
+      "size_bytes": 9480
+    },
+    {
+      "path": "src/runner/stage18_pilot_layout.cpp",
+      "sha256": "b320bf5813e2c920309aff957931cb312a0fc85010b3211f0163e673bbb66164",
+      "size_bytes": 35394
+    },
+    {
+      "path": "src/runner/stage18_pilot_recovery.cpp",
+      "sha256": "b4e8e52fba4a13024329f5f1d2442f2cda4ea2c6463bc9833d0f132bf671af2c",
+      "size_bytes": 8136
+    },
+    {
+      "path": "src/runner/stage18_pilot_sources.cpp",
+      "sha256": "5c8c2f667c6c5422d5946059ce092842d7017ae0e415b241d917a30a76395bca",
+      "size_bytes": 5564
+    },
+    {
+      "path": "src/runner/stage18_source_channel.cpp",
+      "sha256": "0655ea310dfdf2c8045b95dea89626f9077b0c0bfff1eb66df077405c64f82c6",
+      "size_bytes": 18875
+    },
+    {
+      "path": "tests/stage18_pilot_contexts_test.cpp",
+      "sha256": "7d46ca2728b5544e03160becd280bfc4b220242e62f9c6bec5e692e73f856f71",
+      "size_bytes": 25351
+    },
+    {
+      "path": "tests/stage18_pilot_hardware_test.cpp",
+      "sha256": "ec8fbb07cbfaae513991d5eccd8a1c979fe4e870c36c3d10e100314fab5c2ae3",
+      "size_bytes": 30910
+    },
+    {
+      "path": "tests/stage18_pilot_sources_test.cpp",
+      "sha256": "e7640733e6a84c221382012d0fc61fa21229bbb0ea1974b21882c2398dff95ae",
+      "size_bytes": 8063
+    },
+    {
+      "path": "tests/test_stage18_native_contexts_v1.py",
+      "sha256": "64c9e0f8348a01c1c9c27191224417de4443a4a284dde40cbddce6ea98ab18e4",
+      "size_bytes": 3882
+    },
+    {
+      "path": "tests/test_stage18_native_hardware_v1.py",
+      "sha256": "f80c3a6c88c244f1ed930f0a4388fe49431ddfd629f41789869f8465b9ffaadd",
+      "size_bytes": 3969
+    },
+    {
+      "path": "tools/stage18_pilot_exact_main.cpp",
+      "sha256": "e8ab3346d6f0404b7f0416691b322a550afc24baab90e3b067ea595c830acb1c",
+      "size_bytes": 9489
+    },
+    {
+      "path": "docs/decisions/0469-demo-source-profiles-contexts-and-recovery.md",
+      "sha256": "9073f7a8fc6097b416ce2b57e2397bafc897dd0ba4c8b6f0b138bfc0e4f3a118",
+      "size_bytes": 3301
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/REPORT.md",
+      "sha256": "9073f7a8fc6097b416ce2b57e2397bafc897dd0ba4c8b6f0b138bfc0e4f3a118",
+      "size_bytes": 3301
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/asan-debug.log",
+      "sha256": "a7820e6f6f583d175b0acf0b664e7e981fd4ef0d3399b29319c6b2705ff05a79",
+      "size_bytes": 2690
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/channel-asan.log",
+      "sha256": "edad19ab842a240d883515778b0495a87340f4418c09a64681a0a2af76e5dec4",
+      "size_bytes": 25822
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/channel-normal.log",
+      "sha256": "d6cf801152e82afa35bbd98335750d2e2f0bc4c41899c71e1f7a1d921cea8187",
+      "size_bytes": 25799
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/initial-failure.log",
+      "sha256": "63d6568570c144ba5b9c4c43bb58954d41c09ded04ec4de91fe1522f568d491d",
+      "size_bytes": 8336
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/layout-normal.log",
+      "sha256": "d90d3bb4478ee3abaaad6fa32c6c4d9ebca89c9b70081273afc661a70391bfd4",
+      "size_bytes": 106
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/normal.log",
+      "sha256": "f95ecd4cc7933a086c212183aefd012d1724a845af8473af4c2077deaa3e4bbd",
+      "size_bytes": 2685
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/repository.log",
+      "sha256": "d1ba3512a44d1e2297ccfe5f45ddd50563852c9fd4056d65b8e5c71d6f1a25d3",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/sources-asan.log",
+      "sha256": "84618bcca3fb966d1122f2ddd7602c7f66c4109917762cb6e35b4e70f349a3c2",
+      "size_bytes": 2155
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/sources-normal.log",
+      "sha256": "74f043b7d23b3de09af593bcd5c2ec719706859799b1285397857d31b0ab4bdd",
+      "size_bytes": 2152
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/sources-static.log",
+      "sha256": "d0376cb9050f52852154e56375f9056dd4b31e394e164f26c03e70623f84b9dc",
+      "size_bytes": 238
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTEXT-D469-20261201-01/static.log",
+      "sha256": "301fcdf18cb15f0c9e6aa63db02158f044f42137b1a9e112c2b2f09444617b1d",
+      "size_bytes": 1445
+    }
+  ],
+  "hardware_recovery_cases_per_profile_per_mode": 38,
+  "readiness_state": "BLOCKED_DEMO_PIPELINE_INTEGRATION",
+  "scientific_measurements": 0,
+  "source_channel_cases_per_mode": 31,
+  "source_loader_cases_per_mode": 10
+}

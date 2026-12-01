@@ -22,7 +22,7 @@ struct PilotHardwareControl::State final {
   platform::SystemPosixFileOperations writer_files, verifier_files;
   platform::LinuxHardwarePrefetchMsrBackend writer, verifier;
   std::unique_ptr<platform::HardwarePrefetchWholePlotControl> control;
-  std::size_t attempted{0U}, restored{0U};
+  std::size_t attempted{0U}, restored{0U}, plot_count{16U};
   bool active{false}, failed{false};
   State(platform::CpuFamilyModel model,
         std::span<const platform::HardwarePrefetchMsrValue> original,
@@ -75,9 +75,10 @@ auto PilotHardwareControl::create(const ExactPilotFamily& family)
          "invalid complete H0 prestate");
     auto state = std::make_unique<State>(controls.hardware_identity,
                                          controls.hardware_prestate, accepted);
+    state->plot_count = family.shape().plots;
     state->declaration = *family.report().at("declaration_sha256").as_string();
     state->request = *family.report().at("native_request_sha256").as_string();
-    for (std::size_t i = 0U; i < 1440U; ++i) {
+    for (std::size_t i = 0U; i < family.shape().captures; ++i) {
       const auto definition = family.definition(i);
       need(definition.has_value(), "missing Stage18 definition");
       const auto p = definition.value()->metadata_plan();
@@ -101,7 +102,7 @@ auto PilotHardwareControl::create(const ExactPilotFamily& family)
 }
 auto PilotHardwareControl::enter(std::size_t ordinal) noexcept -> bool {
   auto& s = *state_;
-  if (s.failed || s.active || ordinal != s.restored || ordinal >= s.records.size()) {
+  if (s.failed || s.active || ordinal != s.restored || ordinal >= s.plot_count) {
     s.failed = true;
     return false;
   }
@@ -216,7 +217,7 @@ auto PilotHardwareControl::records() const noexcept
 }
 auto PilotHardwareControl::failed() const noexcept -> bool { return state_->failed; }
 auto PilotHardwareControl::complete() const noexcept -> bool {
-  return !state_->failed && !state_->active && state_->restored == 16U;
+  return !state_->failed && !state_->active && state_->restored == state_->plot_count;
 }
 auto PilotHardwareControl::declaration_sha256() const noexcept -> std::string_view {
   return state_->declaration;

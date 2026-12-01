@@ -19,9 +19,16 @@ from test_stage18_pilot_layout_v1 import fixture as requested
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--native', type=Path, required=True)
+    parser.add_argument('--demo',action='store_true')
     args = parser.parse_args()
     deadline = time.monotonic_ns() + 120 * 10**9
-    declaration = layout.inputs.build(**declared(), deadline_ns=deadline)
+    if args.demo:
+        import stage18_demo_input_v1 as demo
+        from test_stage18_demo_input_v1 import fixture as demo_fixture
+        selected=demo_fixture()
+        selected['declaration_id']='SOFTWARE-DEMO-HARDWARE-0'
+        declaration=demo.build(**selected,deadline_ns=deadline)
+    else:declaration = layout.inputs.build(**declared(), deadline_ns=deadline)
     settings = requested(declaration)
     for row in settings["capture_requests"]:
         for value in row["hardware"]["declared_prestate"]:
@@ -33,7 +40,7 @@ def main():
         bindings.append(dict(source_ordinal=s['source_ordinal'], artifact_id=s['artifact_id'],
             namespace_id=s['namespace_id'], canonical_sha256='b' * 64, offered_count=2,
             size_bytes=16, origin_ticks=s['origin_ticks'], horizon_ticks=s['horizon_ticks']))
-    request = dict(schema_version='cpu-prefetch-stage18-exact-pilot-family-input/1',
+    request = dict(schema_version='cpu-prefetch-stage18-exact-demo-family-input/1' if args.demo else 'cpu-prefetch-stage18-exact-pilot-family-input/1',
         capacity_policy='TIGHT_EXACT_COUNTS_V1', ceiling_request=ceiling,
         source_bank_report_sha256='a' * 64, source_bindings=bindings)
     encoded = layout.archive.canonical(request)
@@ -55,7 +62,7 @@ def main():
     print(json.dumps(dict(data_kind='FIXED_LINUX_HARDWARE_ADAPTER_WITH_LINK_WRAPPED_CPUID_AND_MSR_IO',
         native_image_sha256=hashlib.sha256(args.native.read_bytes()).hexdigest(),
         request_sha256=hashlib.sha256(encoded).hexdigest(), native_cases=38,
-        native_definitions_bound=1440, plots_in_complete_script=16,
+        native_definitions_bound=len(declaration['captures']), plots_in_complete_script=len(declaration['whole_plots']),
         exact_native_definitions_checked=True, syscalls_link_wrapped=True, hardware_observations_constructed=True,
         recovery_profile='BASELINE_H0_THEN_APPLY', recovery_clocks_and_sleep_constructed=True,
         accepted_generation_verified=False, original_source_payloads_loaded=False,

@@ -43,15 +43,20 @@ auto load_pilot_source_pair(const PilotSourcePairPlan& plan,
   using Result = protocol::Result<std::shared_ptr<const LoadedPilotSourcePair>>;
   try {
     before(plan.deadline_monotonic_ns);
-    need(plan.block_ordinal < 8U && plan.context_ordinal < seconds.size(),
-         "Stage18 source context is outside D402");
+    const bool demo = plan.profile == PilotFamilyProfile::exploratory_demo360;
+    need(demo || plan.profile == PilotFamilyProfile::full_qhcb8,
+         "Stage18 source profile invalid");
+    need(plan.block_ordinal < (demo ? 2U : 8U) && plan.context_ordinal < seconds.size(),
+         "Stage18 source context is outside its closed profile");
     std::array<struct stat, 2U> originals{};
     std::uint64_t retained = 0U;
     // Validate BOTH descriptors and all aggregate budgets before any vector.
     for (std::size_t i = 0U; i < 2U; ++i) {
       const auto& p = plan.phases[i];
-      const auto duration =
-          (i == 0U ? 5U : seconds[plan.context_ordinal]) * 1000000000000U;
+      const auto duration = (i == 0U ? 5U
+                             : demo  ? 1U
+                                     : seconds[plan.context_ordinal]) *
+                            1000000000000U;
       need(!p.artifact_id.empty() && p.artifact_id.size() <= 256U &&
                p.canonical_sha256.size() == 64U &&
                std::all_of(p.canonical_sha256.begin(), p.canonical_sha256.end(),

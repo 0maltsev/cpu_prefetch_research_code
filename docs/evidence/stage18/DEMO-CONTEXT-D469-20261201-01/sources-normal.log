@@ -1,0 +1,29 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from Stage18PilotSources
+[ RUN      ] Stage18PilotSources.AllEighteenWindowsAndEightBlocksLoadGoldenAndPreserveOffsets
+[       OK ] Stage18PilotSources.AllEighteenWindowsAndEightBlocksLoadGoldenAndPreserveOffsets (5 ms)
+[ RUN      ] Stage18PilotSources.DemoLoadsOnlyTwoBlocksOfFixedOneSecondMeasurements
+[       OK ] Stage18PilotSources.DemoLoadsOnlyTwoBlocksOfFixedOneSecondMeasurements (1 ms)
+[ RUN      ] Stage18PilotSources.DemoProfileRejectsExtraBlockOldWindowAndUnknownProfile
+[       OK ] Stage18PilotSources.DemoProfileRejectsExtraBlockOldWindowAndUnknownProfile (0 ms)
+[ RUN      ] Stage18PilotSources.SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy
+[       OK ] Stage18PilotSources.SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy (0 ms)
+[ RUN      ] Stage18PilotSources.BothOriginalEmptyArtifactsRemainEmpty
+[       OK ] Stage18PilotSources.BothOriginalEmptyArtifactsRemainEmpty (0 ms)
+[ RUN      ] Stage18PilotSources.ChecksSecondDescriptorBeforeReadingFirstSource
+[       OK ] Stage18PilotSources.ChecksSecondDescriptorBeforeReadingFirstSource (0 ms)
+[ RUN      ] Stage18PilotSources.AggregateTransientBudgetRejectsOneByteBelowExactBoundary
+[       OK ] Stage18PilotSources.AggregateTransientBudgetRejectsOneByteBelowExactBoundary (0 ms)
+[ RUN      ] Stage18PilotSources.ReservedPhysicalAliasesAndPhaseAliasesRefuse
+[       OK ] Stage18PilotSources.ReservedPhysicalAliasesAndPhaseAliasesRefuse (0 ms)
+[ RUN      ] Stage18PilotSources.WritableSourceAndInvalidContextOrWindowRefuse
+[       OK ] Stage18PilotSources.WritableSourceAndInvalidContextOrWindowRefuse (0 ms)
+[ RUN      ] Stage18PilotSources.HashExtentOriginAndExpiredDeadlineRefuse
+[       OK ] Stage18PilotSources.HashExtentOriginAndExpiredDeadlineRefuse (0 ms)
+[----------] 10 tests from Stage18PilotSources (7 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (7 ms total)
+[  PASSED  ] 10 tests.

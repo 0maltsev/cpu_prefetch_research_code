@@ -421,8 +421,30 @@ auto Journal::create(PilotNativeSessionInput input,
                      const PilotNativeSessionChannels& channels,
                      stage17::ArtifactSink& sink)
     -> protocol::Result<std::shared_ptr<Journal>> {
+  return create_impl(std::move(input), channels, std::nullopt, sink);
+}
+auto Journal::create_encoded(PilotNativeSessionInput input,
+                             const PilotNativeSessionChannels& channels,
+                             PilotEncodedCustodyBinding binding,
+                             stage17::ArtifactSink& sink)
+    -> protocol::Result<std::shared_ptr<Journal>> {
+  return create_impl(std::move(input), channels, std::move(binding), sink);
+}
+auto Journal::create_impl(PilotNativeSessionInput input,
+                          const PilotNativeSessionChannels& channels,
+                          std::optional<PilotEncodedCustodyBinding> encoded,
+                          stage17::ArtifactSink& sink)
+    -> protocol::Result<std::shared_ptr<Journal>> {
   try {
+    if (encoded)
+      need(protocol::Sha256::parse(encoded->store_scope_sha256, "$stage18/store")
+                   .has_value() &&
+               protocol::Sha256::parse(encoded->execution_admission_sha256,
+                                       "$stage18/admission")
+                   .has_value(),
+           "native encoded Store/admission binding malformed");
     auto journal = std::shared_ptr<Journal>(new Journal(std::move(input), sink));
+    journal->encoded_ = std::move(encoded);
     validate(*journal);
     const auto source_stat = stat_fd(channels.source_descriptor);
     const auto checkpoint_stat = stat_fd(channels.checkpoint_descriptor);
@@ -441,9 +463,14 @@ auto Journal::create(PilotNativeSessionInput input,
     auto sources = PilotSourceChannel::create(
         {channels.source_descriptor, channels.controller_pid, journal->input.scope});
     need(sources.has_value(), "native source channel authentication failed");
+    PilotCheckpointChannelContext checkpoint_context{
+        channels.checkpoint_descriptor, channels.controller_pid, journal->input.scope};
     auto checkpoints =
-        PilotCheckpointChannel::create({channels.checkpoint_descriptor,
-                                        channels.controller_pid, journal->input.scope});
+        journal->encoded_
+            ? PilotCheckpointChannel::create_encoded(
+                  {std::move(checkpoint_context), journal->encoded_->store_scope_sha256,
+                   journal->encoded_->execution_admission_sha256})
+            : PilotCheckpointChannel::create(std::move(checkpoint_context));
     need(checkpoints.has_value(), "native checkpoint channel authentication failed");
     journal->source = sources.value();
     journal->checkpoint = checkpoints.value();
@@ -743,7 +770,9 @@ auto Journal::finalize(const PilotSessionResult& result,
   // Do not retry an uncertain record write. Keep its full facts in the ledger.
   begin_finalization();
   const auto final_clock = now();
-  O ledger{{"schema_version", t(kNativePilotLedgerSchema)},
+  const auto ledger_schema =
+      encoded_ ? kEncodedNativePilotLedgerSchema : kNativePilotLedgerSchema;
+  O ledger{{"schema_version", t(ledger_schema)},
            {"binding", V(scope(input.scope))},
            {"family_id", t(input.family_id)},
            {"requested_boot_id", t(input.requested_boot_id)},
@@ -775,10 +804,17 @@ auto Journal::finalize(const PilotSessionResult& result,
            {"final_publication_scope",
             t("BEFORE_FINAL_PUBLICATION_RETURNS_NO_PROCESS_EXIT_PROOF")}};
   no_authority(ledger);
+  if (encoded_)
+    ledger.emplace(
+        "requested_encoded_custody",
+        V(O{{"checkpoint_ack_schema", t("cpu-prefetch-stage18-live-checkpoint-ack/2")},
+            {"store_scope_sha256", t(encoded_->store_scope_sha256)},
+            {"execution_admission_sha256", t(encoded_->execution_admission_sha256)},
+            {"admission_authenticated", V(false)}}));
   finalizing_ = true;
-  auto written = json("s18-native-session-ledger.json", "STAGE18_NATIVE_SESSION_LEDGER",
-                      std::string(kNativePilotLedgerSchema), std::move(ledger),
-                      input.budgets.ledger_bytes);
+  auto written =
+      json("s18-native-session-ledger.json", "STAGE18_NATIVE_SESSION_LEDGER",
+           std::string(ledger_schema), std::move(ledger), input.budgets.ledger_bytes);
   if (written)
     ledger_ = written.value();
   return written.has_value() && live(finalization_deadline);
@@ -795,6 +831,17 @@ auto run_native_pilot_session(PilotNativeSessionInput input,
     -> protocol::Result<PilotNativeSessionResult> {
   auto backend =
       NativePilotSessionOperations<>::create(std::move(input), channels, sink);
+  if (!backend)
+    return protocol::Result<PilotNativeSessionResult>::failure(backend.errors());
+  return backend.value()->run();
+}
+auto run_encoded_native_pilot_session(PilotNativeSessionInput input,
+                                      const PilotNativeSessionChannels& channels,
+                                      PilotEncodedCustodyBinding binding,
+                                      stage17::ArtifactSink& sink)
+    -> protocol::Result<PilotNativeSessionResult> {
+  auto backend = NativePilotSessionOperations<>::create_encoded(
+      std::move(input), channels, std::move(binding), sink);
   if (!backend)
     return protocol::Result<PilotNativeSessionResult>::failure(backend.errors());
   return backend.value()->run();

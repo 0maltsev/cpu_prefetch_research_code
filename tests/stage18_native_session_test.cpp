@@ -1,3 +1,4 @@
+#include "cpu_prefetch/runner/stage18_directory_sink.hpp"
 #include "cpu_prefetch/runner/stage18_native_session.hpp"
 #include "cpu_prefetch/workload/deterministic.hpp"
 
@@ -8,6 +9,7 @@
 #include <cstring>
 #include <dirent.h>
 #include <fcntl.h>
+#include <filesystem>
 #include <fstream>
 #include <functional>
 #include <gtest/gtest.h>
@@ -207,6 +209,7 @@ private:
 using Backend = e::NativePilotSessionOperations<Memory, Recovery>;
 class Sink final : public SinkBase {
 public:
+  std::shared_ptr<e::PilotDirectorySink> disk;
   std::mutex mutex;
   std::map<std::string, std::string> files;
   std::function<void(const std::string&)> during;
@@ -224,6 +227,11 @@ public:
       during(payload.file_name);
     if (payload.file_name == fail_name)
       throw std::runtime_error("SOFTWARE sink failed after writing original");
+    // The test peer's scripted custody receipt is not a native output. Actual
+    // custody lives in the parent's separate Store (verified by D449 tests).
+    if (disk && payload.role != "STAGE18_PILOT_RELEASE" &&
+        payload.role != "STAGE18_LIVE_RETENTION")
+      return disk->publish(std::move(payload));
     return protocol::Result<B>::success({payload.role, payload.schema_identity,
                                          payload.media_type, payload.file_name,
                                          payload.bytes.size(), digest(raw)});
@@ -364,6 +372,9 @@ protected:
   Sink sink;
   Pair sources, checkpoints;
   std::shared_ptr<Backend> backend;
+  bool encoded_session{false};
+  std::string encoded_reply_fault;
+  std::function<void()> pending_checkpoint_hook;
   void SetUp() override { active() = &script; }
   void TearDown() override {
     backend.reset();
@@ -372,6 +383,14 @@ protected:
   auto create(e::PilotNativeSessionInput value)
       -> protocol::Result<std::shared_ptr<Backend>> {
     script.window_end = value.window.end_monotonic_ns;
+    if (encoded_session)
+      return Backend::create_encoded(std::move(value),
+                                     {sources.client.get(),
+                                      checkpoints.client.get(),
+                                      static_cast<int>(::getpid()),
+                                      {}},
+                                     {std::string(64U, 'a'), std::string(64U, 'b')},
+                                     sink);
     return Backend::create(std::move(value),
                            {sources.client.get(),
                             checkpoints.client.get(),
@@ -459,18 +478,27 @@ protected:
         auto parsed_checkpoint = json::parse(raw_checkpoint);
         need(parsed_checkpoint.has_value(), "SOFTWARE checkpoint request malformed");
         const auto cp = object(parsed_checkpoint.value());
-        const auto gate =
-            script.mode == "full_matrix" || script.mode == "second_pre_entry"
-                ? "UNRESOLVED"
-                : "FAIL";
+        if (pending_checkpoint_hook)
+          pending_checkpoint_hook();
+        const auto gate = script.mode == "full_matrix" ||
+                                  script.mode == "second_pre_entry" ||
+                                  script.mode == "full"
+                              ? "UNRESOLVED"
+                              : "FAIL";
+        const bool encoded_reply = encoded_session && encoded_reply_fault != "legacy";
+        const auto digits = std::to_string(ordinal);
+        const auto transaction = std::string(32U - digits.size(), '0') + digits;
         const auto kept = publish_json(
-            sink, "s18-e" + std::to_string(ordinal) + "-live-retention.json",
-            "STAGE18_LIVE_RETENTION", "cpu-prefetch-stage18-live-retention/1",
+            sink,
+            encoded_reply ? transaction + ".json"
+                          : "s18-e" + digits + "-live-retention.json",
+            encoded_reply ? "STAGE18_PILOT_RELEASE" : "STAGE18_LIVE_RETENTION",
+            encoded_reply ? "cpu-prefetch-stage18-pilot-release-receipt/1"
+                          : "cpu-prefetch-stage18-live-retention/1",
             {{"data_kind", text("SOFTWARE_RETENTION_ONLY")},
              {"ordinal", number(ordinal)},
              {"gate", text(gate)}});
-        send(checkpoints.parent.get(),
-             {{"schema_version", text("cpu-prefetch-stage18-live-checkpoint-ack/1")},
+        O ack{{"schema_version", text("cpu-prefetch-stage18-live-checkpoint-ack/1")},
               {"binding", cp.at("binding")},
               {"deadline_monotonic_ns", cp.at("deadline_monotonic_ns")},
               {"status", text("RETAINED_AND_ANALYZED")},
@@ -481,7 +509,23 @@ protected:
               {"primary_gate", text(gate)},
               {"execution_authority", V(false)},
               {"final_custody_verified", V(false)},
-              {"raw_release_authority", V(false)}});
+              {"raw_release_authority", V(false)}};
+        if (encoded_reply) {
+          ack.at("schema_version") = text("cpu-prefetch-stage18-live-checkpoint-ack/2");
+          ack.at("status") = text("ENCODED_ANALYZED_AND_RELEASED");
+          ack.emplace("transaction_id", text(transaction));
+          ack.emplace("store_scope_sha256", text(std::string(64U, 'a')));
+          ack.emplace("execution_admission_sha256", text(std::string(64U, 'b')));
+          ack.emplace("working_copy_release_completed", V(true));
+          ack.emplace("workspace_credit_committed", V(true));
+          if (encoded_reply_fault == "store" || encoded_reply_fault == "admission")
+            ack.at(encoded_reply_fault == "store" ? "store_scope_sha256"
+                                                  : "execution_admission_sha256") =
+                text(std::string(64U, 'c'));
+          if (encoded_reply_fault == "credit")
+            ack.at("workspace_credit_committed") = V(false);
+        }
+        send(checkpoints.parent.get(), ack);
       }
     } catch (...) {
       error = std::current_exception();
@@ -571,6 +615,10 @@ auto software_worker(SinkBase& sink, const e::BoundPilotCapture& bound,
   result.native_final->session->initial_queue_reset = true;
   auto& producer = result.native_final->session->session.lifecycle.phases[1U].producer;
   producer.attempted = producer.accepted = 2U;
+  if (script.mode == "full") {
+    producer.accepted = 1U;
+    producer.full = 1U;
+  }
   result.native_complete = true;
   result.callback_invocations = 1U;
   result.callback_succeeded = true;
@@ -846,4 +894,139 @@ TEST_P(ReboundMetadataSoftware, ContradictoryDeclarationRejectsBeforeAnyResource
   EXPECT_EQ(script.creates, 0U);
 }
 INSTANTIATE_TEST_SUITE_P(All, ReboundMetadataSoftware, ::testing::Range(0U, 4U));
+TEST_F(NativeBackendSoftware, EncodedSessionRecordsRequestedCustodyAndReleaseReceipt) {
+  encoded_session = true;
+  const auto result = run();
+  EXPECT_EQ(result.session.stop, e::PilotSessionStop::measurement_gate_failed);
+  EXPECT_EQ(result.session.analyzed, 1U);
+  const auto final = ledger();
+  EXPECT_EQ(final.at("schema_version"), text(e::kEncodedNativePilotLedgerSchema));
+  const auto& binding = object(final.at("requested_encoded_custody"));
+  EXPECT_EQ(binding.at("store_scope_sha256"), text(std::string(64U, 'a')));
+  EXPECT_EQ(binding.at("execution_admission_sha256"), text(std::string(64U, 'b')));
+  EXPECT_EQ(binding.at("admission_authenticated"), V(false));
+  const auto capture = sink.json_file("s18-e0-native-record.json");
+  EXPECT_EQ(object(object(capture.at("feedback")).at("receipt")).at("role"),
+            text("STAGE18_PILOT_RELEASE"));
+  if (result.ledger.has_value())
+    EXPECT_EQ(result.ledger->schema_identity, e::kEncodedNativePilotLedgerSchema);
+  else
+    ADD_FAILURE() << "encoded ledger missing";
+  released_all(final);
+  std::cout << "STAGE18_NATIVE_PACKET "
+            << sink.files.at("s18-native-session-ledger.json") << '\n';
+}
+TEST_F(NativeBackendSoftware,
+       EncodedFullScriptedMatrixRetainsAll1440UnresolvedOutcomes) {
+  encoded_session = true;
+  script.mode = "full_matrix";
+  const auto result = run();
+  EXPECT_EQ(result.session.stop, e::PilotSessionStop::complete);
+  EXPECT_EQ(result.session.completed, 1440U);
+  EXPECT_EQ(result.session.unresolved, 1440U);
+  EXPECT_EQ(script.workers, 1440U);
+  EXPECT_EQ(script.plots, 16U);
+  EXPECT_EQ(script.restores, 16U);
+  EXPECT_EQ(ledger().at("capture_records").as_array()->size(), 1440U);
+  EXPECT_FALSE(backend->run());
+}
+TEST_F(NativeBackendSoftware, EncodedFullStopsWithRetainedUnresolvedGate) {
+  encoded_session = true;
+  script.mode = "full";
+  const auto result = run();
+  EXPECT_EQ(result.session.stop, e::PilotSessionStop::measurement_gate_failed);
+  EXPECT_EQ(result.session.analyzed, 1U);
+  EXPECT_EQ(script.workers, 1U);
+  const auto capture = sink.json_file("s18-e0-native-record.json");
+  EXPECT_EQ(object(capture.at("feedback")).at("primary_gate"), text("UNRESOLVED"));
+  EXPECT_EQ(object(capture.at("outcome")).at("measurement_full"), number(1U));
+  released_all(ledger());
+}
+class EncodedSessionBadReplySoftware
+    : public NativeBackendSoftware,
+      public ::testing::WithParamInterface<std::string> {};
+TEST_P(EncodedSessionBadReplySoftware,
+       RefusesFallbackOrUnboundReleaseAndStillRestores) {
+  encoded_session = true;
+  encoded_reply_fault = GetParam();
+  const auto result = run();
+  EXPECT_EQ(result.session.stop, e::PilotSessionStop::archive_failed);
+  EXPECT_EQ(result.session.analyzed, 0U);
+  EXPECT_EQ(script.workers, 1U);
+  EXPECT_EQ(script.restores, 1U);
+  EXPECT_TRUE(sink.json_file("s18-e0-native-record.json").at("feedback").is_null());
+  released_all(ledger());
+}
+INSTANTIATE_TEST_SUITE_P(Encoded, EncodedSessionBadReplySoftware,
+                         ::testing::Values("legacy", "store", "admission", "credit"));
+TEST_F(NativeBackendSoftware, MalformedEncodedBindingFailsBeforeAnyResourcesOrOutput) {
+  struct stat source{};
+  ASSERT_EQ(::fstat(sources.client.get(), &source), 0);
+  const auto before = aliases(source);
+  for (bool store : {true, false}) {
+    EXPECT_FALSE(Backend::create_encoded(
+        input(),
+        {sources.client.get(),
+         checkpoints.client.get(),
+         static_cast<int>(::getpid()),
+         {}},
+        {store ? "bad" : std::string(64U, 'a'), store ? std::string(64U, 'b') : "bad"},
+        sink));
+  }
+  EXPECT_EQ(aliases(source), before);
+  EXPECT_EQ(script.maps, 0U);
+  EXPECT_EQ(script.workers, 0U);
+  EXPECT_TRUE(sink.files.empty());
+}
+TEST_F(NativeBackendSoftware, EncodedPrefixUsesDurableClosedNativeOutputs) {
+  char pattern[] = "/tmp/stage18-d450-native-XXXXXX";
+  const auto* made = ::mkdtemp(pattern);
+  ASSERT_NE(made, nullptr);
+  const std::filesystem::path root(made);
+  struct Cleanup final {
+    std::filesystem::path path;
+    ~Cleanup() {
+      std::error_code ignored;
+      std::filesystem::remove_all(path, ignored);
+    }
+  } cleanup{root};
+  Fd directory(::open(root.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+  ASSERT_GT(directory.get(), 2);
+  auto owned = e::PilotDirectorySink::create(
+      directory.get(), {8ULL * 1024U * 1024U, 64ULL * 1024U * 1024U, 32U, 0U,
+                        input().window.end_monotonic_ns});
+  ASSERT_TRUE(owned);
+  sink.disk = std::move(owned.value());
+  directory.reset();
+  std::size_t checkpoints_seen = 0U;
+  pending_checkpoint_hook = [&] {
+    ++checkpoints_seen;
+    for (const auto& entry : std::filesystem::directory_iterator(root)) {
+      struct stat value{};
+      need(::stat(entry.path().c_str(), &value) == 0,
+           "SOFTWARE disk original vanished");
+      EXPECT_EQ(aliases(value), 0U);
+      EXPECT_EQ(value.st_mode & 0777U, 0400U);
+    }
+  };
+  encoded_session = true;
+  const auto result = run();
+  EXPECT_EQ(result.session.analyzed, 1U);
+  EXPECT_EQ(checkpoints_seen, 1U);
+  std::size_t count = 0U;
+  for (const auto& entry : std::filesystem::directory_iterator(root)) {
+    struct stat value{};
+    ASSERT_EQ(::stat(entry.path().c_str(), &value), 0);
+    EXPECT_EQ(value.st_mode & 0777U, 0400U);
+    EXPECT_EQ(aliases(value), 0U);
+    std::ifstream bytes(entry.path(), std::ios::binary);
+    const std::string raw((std::istreambuf_iterator<char>(bytes)),
+                          std::istreambuf_iterator<char>());
+    EXPECT_EQ(raw, sink.files.at(entry.path().filename().string()));
+    ++count;
+  }
+  EXPECT_EQ(count + 1U, sink.files.size()); // Parent receipt is separate custody.
+  EXPECT_FALSE(sink.disk->failed());
+  sink.disk.reset();
+}
 } // namespace

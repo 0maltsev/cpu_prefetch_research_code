@@ -1,0 +1,186 @@
+{
+  "base_revision": "5f2da6c543a22662b38cf38ed2bba847960781c1",
+  "changed_document_link_failures": [],
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "9a849380a431ea1f8070908c584f5cb3914d403408daa14f96be931d3c6e5e77",
+      "size_bytes": 261633
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_native_session.hpp",
+      "sha256": "09576a9e21d9c354e2103127e1e0a4ccb49d3a61c72771376db2fb447fe6ffaa",
+      "size_bytes": 15961
+    },
+    {
+      "path": "src/runner/stage18_native_session.cpp",
+      "sha256": "e390128c43ee8f83175149e064491cdc6d91ced093fc9062362ca71660363e2c",
+      "size_bytes": 41231
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_directory_sink.hpp",
+      "sha256": "a384f22f5ed2cd9e124ae2ac24057c8ffd4c383c9a246e349eed103bf6e8a9a8",
+      "size_bytes": 1453
+    },
+    {
+      "path": "src/runner/stage18_directory_sink.cpp",
+      "sha256": "e5e1cfaa8ae209af72abf45b52b680c678359b90484f6003705e8809eb2d947f",
+      "size_bytes": 8000
+    },
+    {
+      "path": "tests/stage18_native_session_test.cpp",
+      "sha256": "745538ab7df2a4cc3c36e53539616325a134b1928dcd3bb6e8ecadb774205e2b",
+      "size_bytes": 44605
+    },
+    {
+      "path": "tests/stage18_directory_sink_test.cpp",
+      "sha256": "7682192f86151a9a823b9b5490178e7ea5a938c339df3cc855fbf19b60f4e82e",
+      "size_bytes": 11501
+    },
+    {
+      "path": "tests/test_stage18_native_backend_v1.py",
+      "sha256": "88d14a3536ecb22f808985d7c264e251dfe7fa175d17aa0b9f0861b3e9cdc1cd",
+      "size_bytes": 4757
+    },
+    {
+      "path": "config/schemas/stage18-native-session-ledger-v2.schema.json",
+      "sha256": "855262b093504070afb0c2e2aa3ad1a2a3ff5826a462de647f69a3cc12a42a69",
+      "size_bytes": 39762
+    },
+    {
+      "path": "docs/decisions/0450-stage18-encoded-native-session-and-durable-output.md",
+      "sha256": "86ef947f3a6f3db2e29ef679f675bc21573a00eb68f8d40060edc6ee2194ad28",
+      "size_bytes": 4008
+    },
+    {
+      "path": "README.md",
+      "sha256": "f13ac1caffe366108a8e6b72b1b82578cc306f7af23d75a71730a2f432a732ae",
+      "size_bytes": 219729
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "3b66d8010920e487a0383b7617b2f772023991845ce5a8d03fcf1bf730b6f808",
+      "size_bytes": 238646
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "96661b463713601c7d3d2920c9d08f73eaa6095be687f24067934090041e4ab9",
+      "size_bytes": 212817
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "d82fcc11178e3561f7fcb68e83cc9296f536a5076e457a9fc0fb07e20bcfa60f",
+      "size_bytes": 42691
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/REPORT.md",
+      "sha256": "93b8e87e6fc65386c8b5aaa9a87a0f44c4ed7de6c796a9c9c083ce611b3838fb",
+      "size_bytes": 4379
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/initial-compile-include.log",
+      "sha256": "53f1e5a6fb685d97438b60dd134224b3136983844bc3aa7d65ed3a410f1d2cd3",
+      "size_bytes": 2531
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/initial-compile-result-api.log",
+      "sha256": "53ee16579e595bb9a688c08b794a2e0e2822d787932400659ebf4dcba98bd067",
+      "size_bytes": 6384
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/initial-normal-summary.log",
+      "sha256": "3bf17fde657d068c3a0c187b49d5f8e9c6cdd9b028d0093cf3f054b8f752c6ae",
+      "size_bytes": 311081
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/initial-test-compile.log",
+      "sha256": "bf6996ca727c500c298572b04a4b13a7a593dd11d1aa395eeef0b7f6a8516d9e",
+      "size_bytes": 2067
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/native-asan.log",
+      "sha256": "7336b130a2ca4191c4e90b2492055c05cda4aaf3d36311937a97312607027a97",
+      "size_bytes": 311267
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/native-normal.log",
+      "sha256": "931ce90a1a18cd2e4347e9e28ff29aa87156eef959c16c81263eaab1f8262f75",
+      "size_bytes": 311288
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/repository-checks.log",
+      "sha256": "f6a608c6a15074ebc1c64e1185f9eeedf8faf6b349150a5fb46d15f1a7fb444d",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/sink-asan.log",
+      "sha256": "bb326af3cd4777eb79acc42fcffaf40e0bfb7fbb341a619a86b59e16770adf87",
+      "size_bytes": 3794
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/sink-normal.log",
+      "sha256": "3ad00cd9378e662c519fed05ac89e5c3772dcaa3cacc537291e19336d297104a",
+      "size_bytes": 3791
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/software-packet-0.json",
+      "sha256": "64622ed72df488a45608539a0796732fc418b6c6c2756697d26a3478cc4ae6cb",
+      "size_bytes": 1626
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/software-packet-1.json",
+      "sha256": "ff54798e40675aa6858316af1b5685733a02e7379989fe1e8fc129657950e29b",
+      "size_bytes": 14307
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/software-packet-2.json",
+      "sha256": "41b84a5fef89ae4c0c7f04c4cc1d7681ddcd629475f40015a7be1b777c3f7cc9",
+      "size_bytes": 273305
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/software-packet-3.json",
+      "sha256": "9e0115abebf20b565ed450576d185b42be8bd4acc8fea44ebd538ea6dbb35399",
+      "size_bytes": 273668
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/stand-status.json",
+      "sha256": "40f741b06f1ef46c8a26466309b8ea57da44031d3344366089d1ff54c8539469",
+      "size_bytes": 496
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/static-analysis-final.log",
+      "sha256": "f76509d4d11c8e4ae4b4a90df2d07aeaea6adbaeda3863f5aab146299857bdd3",
+      "size_bytes": 228
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/static-analysis-initial.log",
+      "sha256": "c04a8b8b1bfe0654e98217bfa40bec54cd252633bf33332e25b82d8857f60896",
+      "size_bytes": 3105
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/superseded-sanitizer-job.json",
+      "sha256": "24994ffd83bcf7ba80db1636a8941b8b228888ea8e76d80d0ebb5242ac3ad5f1",
+      "size_bytes": 496
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/superseded-sanitizer.log",
+      "sha256": "8b7b9a7dd2c8c54b026a35c72ce8cc21eece3fe85cb5442c11c4842a10d5ee3d",
+      "size_bytes": 1088
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-D450-20261201-01/verify_packet.py",
+      "sha256": "802f7759fac47f58eb5506729726da76915ba8ab32b34656aa259446174a886e",
+      "size_bytes": 3138
+    }
+  ],
+  "normal_controller_cases": 27,
+  "readiness_state": "BLOCKED",
+  "research_measurements": 0,
+  "sanitizer_controller_cases": 26,
+  "sink_cases_per_build": 19,
+  "stand_mutations": 0,
+  "stand_read_only_checks": 1,
+  "static_analysis_final_exit_code": 0,
+  "static_analysis_initial_other_files_passed": true
+}

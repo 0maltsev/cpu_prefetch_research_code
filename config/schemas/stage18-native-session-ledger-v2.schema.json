@@ -1,0 +1,1685 @@
+{
+  "$defs": {
+    "attempt": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "compression_authority": {
+          "const": false
+        },
+        "deadlines": {
+          "$ref": "#/$defs/deadlines"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "final_custody_verified": {
+          "const": false
+        },
+        "measurement_authority": {
+          "const": false
+        },
+        "native_process_exit_verified": {
+          "const": false
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "physical_qualification_verified": {
+          "const": false
+        },
+        "retry_allowed": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-native-attempt/1"
+        },
+        "storage_release_authority": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "binding",
+        "deadlines",
+        "retry_allowed",
+        "execution_authority",
+        "phase18_authority",
+        "measurement_authority",
+        "physical_qualification_verified",
+        "final_custody_verified",
+        "native_process_exit_verified",
+        "storage_release_authority",
+        "compression_authority"
+      ],
+      "type": "object"
+    },
+    "baseline": {
+      "additionalProperties": false,
+      "properties": {
+        "cpus": {
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "identity_verified": {
+          "type": "boolean"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cpus",
+        "identity_verified",
+        "verified"
+      ],
+      "type": "object"
+    },
+    "binding": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_ordinal": {
+          "maximum": 1439,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "prospective_capture_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "warmup_run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "program_scope_sha256",
+        "source_bank_report_sha256",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns",
+        "execution_ordinal",
+        "run_id",
+        "warmup_run_id",
+        "prospective_capture_sha256"
+      ],
+      "type": "object"
+    },
+    "capture": {
+      "additionalProperties": false,
+      "properties": {
+        "archive_attempted": {
+          "type": "boolean"
+        },
+        "attempt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "checkpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compression_authority": {
+          "const": false
+        },
+        "deadlines": {
+          "$ref": "#/$defs/deadlines"
+        },
+        "errors": {
+          "items": {
+            "maxLength": 2048,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 0,
+          "type": "array"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "feedback": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/feedback"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "final_custody_verified": {
+          "const": false
+        },
+        "measurement_authority": {
+          "const": false
+        },
+        "native_process_exit_verified": {
+          "const": false
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/outcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "physical_qualification_verified": {
+          "const": false
+        },
+        "retention_deadline_met_before_write": {
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-native-capture-record/1"
+        },
+        "source_transfer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source_transfer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "storage_release_authority": {
+          "const": false
+        },
+        "worker_interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/worker_interval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "worker_result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/worker"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "binding",
+        "deadlines",
+        "attempt",
+        "source_transfer",
+        "worker_result",
+        "worker_interval",
+        "outcome",
+        "checkpoint",
+        "feedback",
+        "errors",
+        "archive_attempted",
+        "retention_deadline_met_before_write",
+        "execution_authority",
+        "phase18_authority",
+        "measurement_authority",
+        "physical_qualification_verified",
+        "final_custody_verified",
+        "native_process_exit_verified",
+        "storage_release_authority",
+        "compression_authority"
+      ],
+      "type": "object"
+    },
+    "capture_observation": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/reference"
+        },
+        "deadline_met": {
+          "type": "boolean"
+        },
+        "deadline_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "execution_ordinal": {
+          "maximum": 1439,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "write_end_monotonic_ns": {
+          "anyOf": [
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "execution_ordinal",
+        "artifact",
+        "write_end_monotonic_ns",
+        "deadline_monotonic_ns",
+        "deadline_met"
+      ],
+      "type": "object"
+    },
+    "clock": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_nanoseconds": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status",
+        "absolute_nanoseconds"
+      ],
+      "type": "object"
+    },
+    "clock_failure": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_nanoseconds": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "regressed": {
+          "type": "boolean"
+        },
+        "status": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status",
+        "absolute_nanoseconds",
+        "regressed"
+      ],
+      "type": "object"
+    },
+    "context": {
+      "additionalProperties": false,
+      "properties": {
+        "mappings": {
+          "type": "object"
+        },
+        "ordinal": {
+          "maximum": 47,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "preparation_attempted": {
+          "type": "boolean"
+        },
+        "preparation_begin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preparation_end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preparation_entered": {
+          "type": "boolean"
+        },
+        "preparation_succeeded": {
+          "type": "boolean"
+        },
+        "preparation_timing_verified": {
+          "type": "boolean"
+        },
+        "release_attempted": {
+          "type": "boolean"
+        },
+        "release_begin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release_end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release_succeeded": {
+          "type": "boolean"
+        },
+        "release_timing_verified": {
+          "type": "boolean"
+        },
+        "worker_calls": {
+          "maximum": 30,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ordinal",
+        "worker_calls",
+        "mappings",
+        "preparation_begin",
+        "preparation_end",
+        "release_begin",
+        "release_end",
+        "preparation_attempted",
+        "preparation_entered",
+        "preparation_succeeded",
+        "preparation_timing_verified",
+        "release_attempted",
+        "release_succeeded",
+        "release_timing_verified"
+      ],
+      "type": "object"
+    },
+    "deadlines": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_deadline_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "feedback_deadline_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "marked_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_deadline_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "worker_deadline_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "marked_monotonic_ns",
+        "source_deadline_monotonic_ns",
+        "worker_deadline_monotonic_ns",
+        "checkpoint_deadline_monotonic_ns",
+        "feedback_deadline_monotonic_ns"
+      ],
+      "type": "object"
+    },
+    "feedback": {
+      "additionalProperties": false,
+      "properties": {
+        "analyzed_capture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/outcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "primary_gate": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNRESOLVED",
+            null
+          ]
+        },
+        "receipt": {
+          "$ref": "#/$defs/reference"
+        },
+        "retained": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "retained",
+        "primary_gate",
+        "analyzed_capture",
+        "receipt"
+      ],
+      "type": "object"
+    },
+    "hardware": {
+      "additionalProperties": false,
+      "properties": {
+        "apply_readbacks": {
+          "items": {
+            "$ref": "#/$defs/readback"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "entry_succeeded": {
+          "type": "boolean"
+        },
+        "identity_verified": {
+          "type": "boolean"
+        },
+        "independent_restore_observations": {
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "ordinal": {
+          "maximum": 15,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "requested_state": {
+          "enum": [
+            "H0",
+            "H1"
+          ]
+        },
+        "restoration_attempted": {
+          "type": "boolean"
+        },
+        "restoration_verified": {
+          "type": "boolean"
+        },
+        "restore_readbacks": {
+          "items": {
+            "$ref": "#/$defs/readback"
+          },
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "ordinal",
+        "requested_state",
+        "apply_readbacks",
+        "restore_readbacks",
+        "independent_restore_observations",
+        "identity_verified",
+        "entry_succeeded",
+        "restoration_attempted",
+        "restoration_verified"
+      ],
+      "type": "object"
+    },
+    "ledger": {
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "binding": {
+          "$ref": "#/$defs/scope"
+        },
+        "capture_records": {
+          "items": {
+            "$ref": "#/$defs/capture_observation"
+          },
+          "maxItems": 1440,
+          "minItems": 0,
+          "type": "array"
+        },
+        "clock_failure_observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock_failure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compression_authority": {
+          "const": false
+        },
+        "contexts": {
+          "items": {
+            "$ref": "#/$defs/context"
+          },
+          "maxItems": 48,
+          "minItems": 48,
+          "type": "array"
+        },
+        "diagnostics": {
+          "items": {
+            "maxLength": 2048,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 0,
+          "type": "array"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "family_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "final_custody_verified": {
+          "const": false
+        },
+        "final_monotonic_ns": {
+          "anyOf": [
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "final_publication_scope": {
+          "const": "BEFORE_FINAL_PUBLICATION_RETURNS_NO_PROCESS_EXIT_PROOF"
+        },
+        "finalization_deadline_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hardware": {
+          "items": {
+            "$ref": "#/$defs/hardware"
+          },
+          "maxItems": 16,
+          "minItems": 0,
+          "type": "array"
+        },
+        "host_binding_authenticated": {
+          "const": false
+        },
+        "measurement_authority": {
+          "const": false
+        },
+        "monotonic_clock_failed": {
+          "type": "boolean"
+        },
+        "native_process_exit_verified": {
+          "const": false
+        },
+        "observed_boot_id": {
+          "const": null
+        },
+        "original_window_expired": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pending_capture_record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/capture"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "physical_qualification_verified": {
+          "const": false
+        },
+        "recovery": {
+          "items": {
+            "$ref": "#/$defs/recovery"
+          },
+          "maxItems": 16,
+          "minItems": 0,
+          "type": "array"
+        },
+        "recovery_profile": {
+          "const": "BASELINE_H0_THEN_APPLY"
+        },
+        "requested_boot_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "requested_encoded_custody": {
+          "additionalProperties": false,
+          "properties": {
+            "admission_authenticated": {
+              "const": false
+            },
+            "checkpoint_ack_schema": {
+              "const": "cpu-prefetch-stage18-live-checkpoint-ack/2"
+            },
+            "execution_admission_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "store_scope_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "checkpoint_ack_schema",
+            "store_scope_sha256",
+            "execution_admission_sha256",
+            "admission_authenticated"
+          ],
+          "type": "object"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-native-session-ledger/2"
+        },
+        "session_result_before_final_publication": {
+          "$ref": "#/$defs/session"
+        },
+        "storage_release_authority": {
+          "const": false
+        },
+        "unconfirmed_write_may_exist": {
+          "type": "boolean"
+        },
+        "write_attempts": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "binding",
+        "family_id",
+        "requested_boot_id",
+        "observed_boot_id",
+        "host_binding_authenticated",
+        "recovery_profile",
+        "session_result_before_final_publication",
+        "contexts",
+        "recovery",
+        "hardware",
+        "capture_records",
+        "pending_capture_record",
+        "artifacts",
+        "diagnostics",
+        "output_bytes",
+        "write_attempts",
+        "unconfirmed_write_may_exist",
+        "final_monotonic_ns",
+        "finalization_deadline_monotonic_ns",
+        "original_window_expired",
+        "monotonic_clock_failed",
+        "clock_failure_observation",
+        "final_publication_scope",
+        "execution_authority",
+        "phase18_authority",
+        "measurement_authority",
+        "physical_qualification_verified",
+        "final_custody_verified",
+        "native_process_exit_verified",
+        "storage_release_authority",
+        "compression_authority",
+        "requested_encoded_custody"
+      ],
+      "type": "object"
+    },
+    "loaded_source": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "canonical_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "descriptor_closed": {
+          "const": true
+        },
+        "device": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "first_deadline": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "horizon_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "inode": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "last_deadline": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "loaded_count": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offered_count": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "origin_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "phase": {
+          "enum": [
+            "warmup",
+            "measurement"
+          ]
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_ordinal": {
+          "maximum": 287,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "phase",
+        "source_ordinal",
+        "artifact_id",
+        "canonical_sha256",
+        "offered_count",
+        "origin_ticks",
+        "horizon_ticks",
+        "device",
+        "inode",
+        "size_bytes",
+        "offset_bytes",
+        "loaded_count",
+        "first_deadline",
+        "last_deadline",
+        "descriptor_closed"
+      ],
+      "type": "object"
+    },
+    "native_final": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "cleanup_scope": {
+              "const": "PRIVATE_CAPTURE_ONLY_SHARED_DATA_REMAINS_FAMILY_OWNED"
+            },
+            "clock_origin": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "controller_stack": {
+              "type": "object"
+            },
+            "core_mapping": {
+              "type": "object"
+            },
+            "monitor_mapping": {
+              "type": "object"
+            },
+            "publication_attempted": {
+              "type": "boolean"
+            },
+            "publication_succeeded": {
+              "type": "boolean"
+            },
+            "session": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "stop": {
+              "maximum": 14,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "worker_mappings": {
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "worker_stacks": {
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "stop",
+            "session",
+            "clock_origin",
+            "core_mapping",
+            "monitor_mapping",
+            "controller_stack",
+            "worker_mappings",
+            "worker_stacks",
+            "cleanup_scope",
+            "publication_attempted",
+            "publication_succeeded"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observation": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "observed_value": {
+          "anyOf": [
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested_prestate": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cpu",
+        "requested_prestate",
+        "observed_value"
+      ],
+      "type": "object"
+    },
+    "outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "measurement_accepted": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "measurement_full": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "measurement_offered": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "native_complete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "native_complete",
+        "measurement_offered",
+        "measurement_accepted",
+        "measurement_full"
+      ],
+      "type": "object"
+    },
+    "readback": {
+      "additionalProperties": false,
+      "properties": {
+        "complete_value": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cpu": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cpu",
+        "complete_value"
+      ],
+      "type": "object"
+    },
+    "recovery": {
+      "additionalProperties": false,
+      "properties": {
+        "after_idle": {
+          "$ref": "#/$defs/baseline"
+        },
+        "application_begin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "application_end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "application_verified": {
+          "type": "boolean"
+        },
+        "before_idle": {
+          "$ref": "#/$defs/baseline"
+        },
+        "hardware_restored": {
+          "type": "boolean"
+        },
+        "monotonic_after_application": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "monotonic_before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "monotonic_before_application": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "monotonic_before_idle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ordinal": {
+          "maximum": 15,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "profile": {
+          "const": "BASELINE_H0_THEN_APPLY"
+        },
+        "recovery_begin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recovery_verified": {
+          "type": "boolean"
+        },
+        "restoration_attempted": {
+          "type": "boolean"
+        },
+        "restoration_interval_conservative": {
+          "type": "boolean"
+        },
+        "restoration_timing_verified": {
+          "type": "boolean"
+        },
+        "restore_begin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "restore_call_begin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "restore_end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "waits": {
+          "items": {
+            "$ref": "#/$defs/wait"
+          },
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "ordinal",
+        "profile",
+        "before_idle",
+        "after_idle",
+        "monotonic_before",
+        "monotonic_before_idle",
+        "monotonic_before_application",
+        "monotonic_after_application",
+        "recovery_begin",
+        "application_begin",
+        "application_end",
+        "restore_call_begin",
+        "restore_begin",
+        "restore_end",
+        "waits",
+        "recovery_verified",
+        "application_verified",
+        "restoration_attempted",
+        "hardware_restored",
+        "restoration_timing_verified",
+        "restoration_interval_conservative"
+      ],
+      "type": "object"
+    },
+    "reference": {
+      "additionalProperties": false,
+      "properties": {
+        "file_name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "media_type": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_identity": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role",
+        "schema_identity",
+        "media_type",
+        "file_name",
+        "size_bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "program_scope_sha256",
+        "source_bank_report_sha256",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns"
+      ],
+      "type": "object"
+    },
+    "session": {
+      "additionalProperties": false,
+      "properties": {
+        "analyzed": {
+          "maximum": 1440,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "archive_failed": {
+          "type": "boolean"
+        },
+        "attempted": {
+          "maximum": 1440,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cleanup_attempted": {
+          "type": "boolean"
+        },
+        "cleanup_verified": {
+          "type": "boolean"
+        },
+        "clock_or_deadline_failed": {
+          "type": "boolean"
+        },
+        "completed": {
+          "maximum": 1440,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "final_publication_succeeded": {
+          "type": "boolean"
+        },
+        "plots_attempted": {
+          "maximum": 16,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "restoration_attempts": {
+          "maximum": 16,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "restoration_verified": {
+          "type": "boolean"
+        },
+        "retained": {
+          "maximum": 1440,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stop": {
+          "maximum": 14,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unresolved": {
+          "maximum": 1440,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "validation_failed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "stop",
+        "attempted",
+        "completed",
+        "retained",
+        "analyzed",
+        "unresolved",
+        "plots_attempted",
+        "restoration_attempts",
+        "restoration_verified",
+        "cleanup_attempted",
+        "cleanup_verified",
+        "final_publication_succeeded",
+        "clock_or_deadline_failed",
+        "archive_failed",
+        "validation_failed"
+      ],
+      "type": "object"
+    },
+    "source_transfer": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_generation_verified": {
+          "const": false
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "hardware_access_performed": {
+          "const": false
+        },
+        "native_capture_executed": {
+          "const": false
+        },
+        "original_descriptors_closed": {
+          "const": true
+        },
+        "owned_capture_prepared": {
+          "const": true
+        },
+        "parent_release_observed": {
+          "const": true
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-source-transfer-native-proof/1"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/loaded_source"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "transfer_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "binding",
+        "transfer_sha256",
+        "sources",
+        "owned_capture_prepared",
+        "original_descriptors_closed",
+        "parent_release_observed",
+        "accepted_generation_verified",
+        "hardware_access_performed",
+        "native_capture_executed",
+        "execution_authority",
+        "phase18_authority"
+      ],
+      "type": "object"
+    },
+    "wait": {
+      "additionalProperties": false,
+      "properties": {
+        "monotonic_after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "syscall_status": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "requested_ns",
+        "syscall_status",
+        "raw_after",
+        "monotonic_after"
+      ],
+      "type": "object"
+    },
+    "worker": {
+      "additionalProperties": false,
+      "properties": {
+        "callback_invocations": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "callback_succeeded": {
+          "type": "boolean"
+        },
+        "checkpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checkpoint_deadline_met": {
+          "type": "boolean"
+        },
+        "checkpoint_error": {
+          "maxLength": 2048,
+          "type": "string"
+        },
+        "checkpoint_write_attempted": {
+          "type": "boolean"
+        },
+        "native_complete": {
+          "type": "boolean"
+        },
+        "native_exception": {
+          "type": "boolean"
+        },
+        "native_final": {
+          "$ref": "#/$defs/native_final"
+        },
+        "publication_write_attempts": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unconfirmed_capture_write_may_exist": {
+          "type": "boolean"
+        },
+        "unconfirmed_checkpoint_write_may_exist": {
+          "type": "boolean"
+        },
+        "verified_capture_artifacts": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "maxItems": 6,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "native_final",
+        "verified_capture_artifacts",
+        "checkpoint",
+        "checkpoint_error",
+        "callback_invocations",
+        "publication_write_attempts",
+        "native_exception",
+        "callback_succeeded",
+        "native_complete",
+        "unconfirmed_capture_write_may_exist",
+        "checkpoint_write_attempted",
+        "unconfirmed_checkpoint_write_may_exist",
+        "checkpoint_deadline_met"
+      ],
+      "type": "object"
+    },
+    "worker_interval": {
+      "additionalProperties": false,
+      "properties": {
+        "begin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_ordinal": {
+          "maximum": 1439,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "timing_verified": {
+          "type": "boolean"
+        },
+        "worker_entered": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "execution_ordinal",
+        "begin",
+        "end",
+        "worker_entered",
+        "timing_verified"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/attempt"
+    },
+    {
+      "$ref": "#/$defs/capture"
+    },
+    {
+      "$ref": "#/$defs/ledger"
+    }
+  ]
+}

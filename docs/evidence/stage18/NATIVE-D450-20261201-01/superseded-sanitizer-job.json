@@ -1,0 +1,12 @@
+{
+  "status": "SUPERSEDED_STOPPED",
+  "scope": "LOCAL_SOFTWARE_VERIFICATION_ONLY",
+  "process_group": 373486,
+  "observed_elapsed_seconds_before_stop": 404,
+  "signal": "SIGTERM",
+  "stop_command_exit_code": 0,
+  "reason": "Two complete sanitizer matrices exceed the driver child budget; replace with the explicit 26-case encoded-sanitizer profile, retaining every new case and one complete encoded matrix.",
+  "completed_cases_claimed": 0,
+  "research_measurements": 0,
+  "stand_mutations": 0
+}

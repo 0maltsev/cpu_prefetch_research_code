@@ -10,6 +10,11 @@ inline constexpr std::string_view kNativePilotLedgerSchema =
     "cpu-prefetch-stage18-native-session-ledger/1";
 inline constexpr std::string_view kNativePilotCaptureRecordSchema =
     "cpu-prefetch-stage18-native-capture-record/1";
+inline constexpr std::string_view kEncodedNativePilotLedgerSchema =
+    "cpu-prefetch-stage18-native-session-ledger/2";
+struct PilotEncodedCustodyBinding final {
+  std::string store_scope_sha256, execution_admission_sha256;
+};
 
 struct PilotNativePublicationBudget final {
   std::uint64_t total_output_bytes, encoded_control_bytes, input_items,
@@ -52,6 +57,9 @@ public:
   static auto create(PilotNativeSessionInput, const PilotNativeSessionChannels&,
                      stage17::ArtifactSink&)
       -> protocol::Result<std::shared_ptr<Journal>>;
+  static auto create_encoded(PilotNativeSessionInput, const PilotNativeSessionChannels&,
+                             PilotEncodedCustodyBinding, stage17::ArtifactSink&)
+      -> protocol::Result<std::shared_ptr<Journal>>;
   ~Journal() noexcept override;
   auto publish(stage17::ArtifactPayload)
       -> protocol::Result<stage17::ArtifactBinding> override;
@@ -83,7 +91,12 @@ public:
       checkpoint_deadline{0U}, feedback_deadline{0U}, finalization_deadline{0U};
 
 private:
+  static auto create_impl(PilotNativeSessionInput, const PilotNativeSessionChannels&,
+                          std::optional<PilotEncodedCustodyBinding>,
+                          stage17::ArtifactSink&)
+      -> protocol::Result<std::shared_ptr<Journal>>;
   explicit Journal(PilotNativeSessionInput, stage17::ArtifactSink&);
+  std::optional<PilotEncodedCustodyBinding> encoded_;
   auto json(std::string, std::string, std::string, Object, std::uint64_t)
       -> protocol::Result<stage17::ArtifactBinding>;
   stage17::ArtifactSink& sink_;
@@ -133,8 +146,24 @@ public:
                                    const PilotNativeSessionChannels& channels,
                                    stage17::ArtifactSink& sink)
       -> protocol::Result<std::shared_ptr<Backend>> {
-    auto journal =
-        native_session_detail::Journal::create(std::move(input), channels, sink);
+    return from_journal(
+        native_session_detail::Journal::create(std::move(input), channels, sink));
+  }
+  // Fixed release-backed composition. Binding strings do not establish admission;
+  // its production caller must supply the independently admitted Store/release.
+  [[nodiscard]] static auto create_encoded(PilotNativeSessionInput input,
+                                           const PilotNativeSessionChannels& channels,
+                                           PilotEncodedCustodyBinding binding,
+                                           stage17::ArtifactSink& sink)
+      -> protocol::Result<std::shared_ptr<Backend>> {
+    return from_journal(native_session_detail::Journal::create_encoded(
+        std::move(input), channels, std::move(binding), sink));
+  }
+
+private:
+  static auto from_journal(
+      protocol::Result<std::shared_ptr<native_session_detail::Journal>> journal)
+      -> protocol::Result<std::shared_ptr<Backend>> {
     if (!journal)
       return protocol::Result<std::shared_ptr<Backend>>::failure(journal.errors());
     try {
@@ -149,6 +178,8 @@ public:
       return protocol::Result<std::shared_ptr<Backend>>::failure(error(e.what()));
     }
   }
+
+public:
   [[nodiscard]] auto run() -> protocol::Result<PilotNativeSessionResult> {
     const auto lifetime = this->shared_from_this();
     if (invoked_)
@@ -308,6 +339,11 @@ private:
 [[nodiscard]] auto run_native_pilot_session(PilotNativeSessionInput,
                                             const PilotNativeSessionChannels&,
                                             stage17::ArtifactSink&)
+    -> protocol::Result<PilotNativeSessionResult>;
+[[nodiscard]] auto run_encoded_native_pilot_session(PilotNativeSessionInput,
+                                                    const PilotNativeSessionChannels&,
+                                                    PilotEncodedCustodyBinding,
+                                                    stage17::ArtifactSink&)
     -> protocol::Result<PilotNativeSessionResult>;
 } // namespace cpu_prefetch::runner::stage18
 #endif

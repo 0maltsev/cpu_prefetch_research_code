@@ -1,0 +1,18 @@
+{
+  "base_revision": "cb0450cc0255e95b314d89015dee5e2d0e3d2f10",
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "docs/decisions/0454-stage18-retained-processing-timing.md",
+      "sha256": "14ba3ad73145c769c9cf94a41312aabc310728c854f420e273f28b9ef788dfc4",
+      "size_bytes": 1408
+    }
+  ],
+  "operational_window_started": false,
+  "readiness_state": "BLOCKED",
+  "scientific_measurements": 0,
+  "source_artifacts_generated": 0,
+  "stand_originals_unchanged": true,
+  "stand_returncode": 0,
+  "whole_campaign_eta_qualified": false
+}

@@ -1,0 +1,6 @@
+[1/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_reconcile_native_v1.cpp.
+25 warnings generated.
+[2/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_reconcile_native_test.cpp.
+88 warnings generated.
+Suppressed 88 warnings (88 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

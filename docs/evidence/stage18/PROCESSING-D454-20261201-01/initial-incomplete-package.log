@@ -1,0 +1,32 @@
+software_probe_root=/home/omaltsev/stage18-d454-software-UOy0lhXV
+software_probe_exit=1
+offline warmup primary reconciliation
+offline measurement primary reconciliation
+offline fixed D402 numerical processing
+Traceback (most recent call last):
+  File "/home/omaltsev/stage18-d446-software-py85mjby/source/tools/stage18_pilot_tail_v1.py", line 44, in checked
+    try:return function(*args,**kwargs)
+               ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/stage18-d446-software-py85mjby/source/tools/stage18_pilot_tail_v1.py", line 164, in analyze
+    policy._before(deadline_ns);selector,method=policy._approval(deadline_ns)
+                                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/omaltsev/stage18-d446-software-py85mjby/source/tools/stage18_pilot_stability_v1.py", line 62, in _approval
+    blobs[name]=_bound_file(ref['path'],ref['size_bytes'],ref['sha256'])
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/stage18-d446-software-py85mjby/source/tools/stage18_pilot_stability_v1.py", line 45, in _bound_file
+    with (ROOT/path).open('rb') as f:raw=f.read(size+1)
+         ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/stage18-d446-software-py85mjby/source/docs/decisions/0402-stage18-eight-block-pilot-design-proposal.md'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/stage18-d454-software-UOy0lhXV/probe.py", line 83, in <module>
+    numeric=tail.analyze(measurement,maximum_samples=len(measurement),deadline_ns=DEADLINE);numeric_ns=time.monotonic_ns()-start
+  File "/home/omaltsev/stage18-d446-software-py85mjby/source/tools/stage18_pilot_tail_v1.py", line 46, in checked
+    except (ValueError,TypeError,KeyError,OSError,ArithmeticError) as error:raise Error('Stage18 pilot tail: '+str(error)) from error
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_tail_v1.Error: Stage18 pilot tail: [Errno 2] No such file or directory: '/home/omaltsev/stage18-d446-software-py85mjby/source/docs/decisions/0402-stage18-eight-block-pilot-design-proposal.md'

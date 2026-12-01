@@ -1,0 +1,56 @@
+{
+  "base_revision": "cb0450cc0255e95b314d89015dee5e2d0e3d2f10",
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "4f4150c2a76847c39038e36e9b23ff283b4051dbfb16c203c0e6b53b336a8650",
+      "size_bytes": 266102
+    },
+    {
+      "path": "tools/stage18_reconcile_native_v1.cpp",
+      "sha256": "dd216d5049dab3c9431c43a8652f0992518d79393dfef2b6bb4157a9f400cc5a",
+      "size_bytes": 8872
+    },
+    {
+      "path": "tools/stage18_reconcile_native_v1.hpp",
+      "sha256": "859294ff5ec5095c5ba893ec8e76b7b0ff6b5d80f1b6f287b2b1fc6a4242d2cd",
+      "size_bytes": 911
+    },
+    {
+      "path": "tools/stage18_reconcile_native_v1.py",
+      "sha256": "16efe2e8a8ce0adc1fafe68a1bad5d71975ac64e5cd2d512d214ab2030404797",
+      "size_bytes": 11372
+    },
+    {
+      "path": "tests/stage18_reconcile_native_test.cpp",
+      "sha256": "a07f39b793a00fcde4b9b1f16d616a99c806dedd1d2bd698b1cba14f3eb87a80",
+      "size_bytes": 6260
+    },
+    {
+      "path": "tests/test_stage18_reconcile_native_v1.py",
+      "sha256": "b4ec573129805985d306281ce8bcc5efe2a0aa5bb98c55d857d81216682a03c9",
+      "size_bytes": 7493
+    },
+    {
+      "path": "docs/decisions/0455-stage18-native-cold-raw-reconciliation.md",
+      "sha256": "8e0742a85325c86e8b50a0e04e40289ac241bb1a0ad892583bd73688b62d9979",
+      "size_bytes": 3263
+    }
+  ],
+  "native_cases_per_mode": 5,
+  "normal_and_sanitizer_exit_codes": [
+    0,
+    0
+  ],
+  "operational_window_started": false,
+  "python_cases_per_mode": 8,
+  "raw_speedup": 4.282746044265309,
+  "readiness_state": "BLOCKED",
+  "scientific_measurements": 0,
+  "source_artifacts_generated": 0,
+  "stand_originals_unchanged": true,
+  "stand_returncode": 0,
+  "total_speedup": 2.97924098290375,
+  "whole_campaign_eta_qualified": false
+}

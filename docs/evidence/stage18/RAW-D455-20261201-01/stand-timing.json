@@ -1,0 +1,54 @@
+{
+  "accepted_source_kernel_draws": 10000,
+  "accepted_source_kernel_ns": 1323387895,
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "cpu_seconds": 10.877132,
+  "d402_numerical_ns": 296294324,
+  "d402_numerical_sha256": "accc9e97b10d1facb3bfa4e517fc6c20f1dd2ba092702aea2ff33e6defad38a7",
+  "decimal_library_version": "2.5.1",
+  "elapsed_ns": 11958379284,
+  "exact_previous_audits_reproduced": true,
+  "execution_authority": false,
+  "full_d444_lifecycle_timed": false,
+  "hardware_access_performed": false,
+  "measurement_latencies": 416713,
+  "observed_cpus": [
+    2
+  ],
+  "operational_window_started": false,
+  "original_epochs_unchanged": true,
+  "peak_rss_kib": 94128,
+  "phase18_authority": false,
+  "phases": [
+    {
+      "accepted": 2086249,
+      "elapsed_ns": 5981627363,
+      "full": 1,
+      "joined_sha256": "d22762ef4e59f2326992e08d48959cb09b9cd5e9e2c66dffaf30df5c0585a0c7",
+      "joined_size_bytes": 500699760,
+      "offered": 2086250,
+      "phase": "warmup"
+    },
+    {
+      "accepted": 416713,
+      "elapsed_ns": 1212630082,
+      "full": 0,
+      "joined_sha256": "6a819e9075c28532f3bc67b3653bc52d4428a0ca00d95e54a5000d69ce6fa496",
+      "joined_size_bytes": 100011120,
+      "offered": 416713,
+      "phase": "measurement"
+    }
+  ],
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "raw_reconciler_image_sha256": "95b78f84c91d3b2fe1e066dad40c99218a67bfef5ea97eaf9c3c82ad123ee119",
+  "raw_reconciler_profile": "STAGE18-PRIMARY-SOURCE-CLOCK-CHECKSUM-NATIVE-v1",
+  "replay_ns": 10038084,
+  "requested_cpu": 2,
+  "scientific_measurements": 0,
+  "source_capture_report_sha256": "daca29e2e4b09299c3d2051c5cdca51775fef0eb186d208693f5eaf433d23fc5",
+  "source_family_sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+  "source_generation_performed": false,
+  "source_revision": "cb0450cc0255e95b314d89015dee5e2d0e3d2f10",
+  "status": "PASSED_NATIVE_RETAINED_PROCESSING_TIMING_ONLY",
+  "whole_campaign_eta_qualified": false
+}

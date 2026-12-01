@@ -1,0 +1,16 @@
+software_probe_root=/home/omaltsev/stage18-d454-software-OVLcXf96
+software_probe_exit=1
+offline warmup primary reconciliation
+Traceback (most recent call last):
+  File "/home/omaltsev/stage18-d454-software-OVLcXf96/probe.py", line 76, in <module>
+    audit,latencies=capture.join.derive_phase(STAGING,contract,record_order=arena.order,payloads=arena.payload,schedule_ticks=schedule,candidate=candidate,deadline_ns=DEADLINE)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/stage18-d446-software-py85mjby/source/tools/stage17_s180_raw_join_v1.py", line 217, in derive_phase
+    return _derive(root,c,order,values,schedule,candidate,deadline_ns,pb,cb,jb)
+  File "/home/omaltsev/stage18-d446-software-py85mjby/source/tools/stage17_s180_raw_join_v1.py", line 142, in _derive
+    require(p[1]==order[logical%len(order)],'repeating record sequence differs')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/stage18-d446-software-py85mjby/source/tools/stage17_s180_raw_join_v1.py", line 42, in require
+    if not condition:raise JoinError(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_raw_join_v1.JoinError: S180 raw join: repeating record sequence differs

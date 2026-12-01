@@ -322,6 +322,16 @@ if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
   target_link_libraries(cpu_prefetch_stage18_join_native PRIVATE c)
 endif()
 
+# D455 cold complete source/clock/checksum reconciliation; no measured-worker link.
+add_library(cpu_prefetch_stage18_reconcile_native SHARED
+  tools/stage18_reconcile_native_v1.cpp tools/stage18_join_native_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_reconcile_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_reconcile_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_reconcile_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_reconcile_native PRIVATE c)
+endif()
+
 # D443 independent joined-byte oracle; separate image, cold custody only.
 add_library(cpu_prefetch_stage18_reference_join_native SHARED tools/stage18_reference_join_v1.cpp)
 target_link_libraries(cpu_prefetch_stage18_reference_join_native PRIVATE cpu_prefetch_project_options)
@@ -2431,6 +2441,18 @@ if(BUILD_TESTING)
   set_tests_properties(analysis.stage18_source_channel_v1 PROPERTIES
     LABELS "analysis;pilot;control;schedule;synthetic;python" TIMEOUT 600)
   add_executable(cpu_prefetch_stage18_directory_sink_tests tests/stage18_directory_sink_test.cpp)
+  add_executable(cpu_prefetch_stage18_reconcile_tests tests/stage18_reconcile_native_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_reconcile_tests PRIVATE
+    cpu_prefetch_stage18_reconcile_native cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_reconcile_tests TEST_PREFIX "analysis.stage18_reconcile."
+    PROPERTIES LABELS "analysis;pilot;archive;synthetic" TIMEOUT 60)
+  if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+    add_test(NAME analysis.stage18_reconcile_native_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_reconcile_native_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_reconcile_native>")
+    set_tests_properties(analysis.stage18_reconcile_native_v1 PROPERTIES
+      LABELS "analysis;pilot;archive;synthetic;python" TIMEOUT 120)
+  endif()
   target_link_libraries(cpu_prefetch_stage18_directory_sink_tests PRIVATE
     cpu_prefetch_stage18_directory_sink cpu_prefetch_project_options GTest::gtest_main)
   target_link_options(cpu_prefetch_stage18_directory_sink_tests PRIVATE
@@ -3185,6 +3207,9 @@ set(
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_worker.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_native_worker_main.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_native_worker_peer.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reconcile_native_v1.hpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reconcile_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reconcile_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_checkpoint_channel.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_source_channel.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_session.cpp"
@@ -3557,6 +3582,8 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reconcile_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reconcile_native_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_native_worker_peer.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_worker.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_native_worker_main.cpp"

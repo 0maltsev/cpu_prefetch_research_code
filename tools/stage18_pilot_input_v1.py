@@ -206,6 +206,9 @@ def verify(document,*,deadline_ns):
     """Full canonical replay; candidate orders remain unverified as random draws."""
     try:
         policy._before(deadline_ns)
+        if type(document) is dict and document.get('schema_version')=='cpu-prefetch-stage18-pilot-input-declaration/2':
+            import stage18_pilot_input_v2 as compact
+            return compact.verify(document,deadline_ns=deadline_ns)
         need(type(document) is dict and document.get('schema_version')==SCHEMA,'distinct Stage18 declaration schema required')
         _strict_controls(document,deadline_ns,maximum_nodes=500000)
         raw=archive.canonical(document);need(len(raw)<=DECLARATION_LIMIT,'bounded declaration required')

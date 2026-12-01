@@ -2520,6 +2520,13 @@ if(BUILD_TESTING)
     LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 300)
   add_test(NAME analysis.stage18_pilot_input_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_input_v1.py")
+  add_test(NAME analysis.stage18_pilot_input_v2
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_input_v2.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>"
+      --peer "$<TARGET_FILE:cpu_prefetch_stage18_worker_peer>"
+      --production "$<TARGET_FILE:cpu_prefetch_stage18_worker>")
+  set_tests_properties(analysis.stage18_pilot_input_v2 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
   set_tests_properties(analysis.stage18_pilot_input_v1 PROPERTIES
     LABELS "analysis;pilot;planning;synthetic;python" TIMEOUT 120)
   add_test(NAME analysis.stage18_pilot_stability_v1

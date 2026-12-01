@@ -1,0 +1,42 @@
+{
+  "aliases_checked": 2880,
+  "captures_checked": 1440,
+  "declarations": {
+    "compact_v2": {
+      "canonical_bytes": 3729817,
+      "canonical_sha256": "9e0e842b34cf8d604eaf410ad02118bcb268ba74769d8a01fcfe7327f6a240a4",
+      "row_widths_producer_consumer_joined": [
+        [
+          168,
+          128,
+          240
+        ]
+      ]
+    },
+    "full_v1": {
+      "canonical_bytes": 3260961,
+      "canonical_sha256": "fdef9d79735476b816df95e23f68742618e97428807e16f894f7eb605baf59b6",
+      "row_widths_producer_consumer_joined": [
+        [
+          248,
+          208,
+          320
+        ],
+        [
+          256,
+          216,
+          328
+        ],
+        [
+          264,
+          224,
+          336
+        ]
+      ]
+    }
+  },
+  "hypothetical_offered_count_per_phase": 4096,
+  "minimum_windows_and_recovery_seconds": 96080,
+  "scientific_measurements": 0,
+  "scientific_source_artifacts_generated": 0
+}

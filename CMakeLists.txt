@@ -322,6 +322,15 @@ if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
   target_link_libraries(cpu_prefetch_stage18_join_native PRIVATE c)
 endif()
 
+# D443 independent joined-byte oracle; separate image, cold custody only.
+add_library(cpu_prefetch_stage18_reference_join_native SHARED tools/stage18_reference_join_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_reference_join_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_reference_join_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_reference_join_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_reference_join_native PRIVATE c)
+endif()
+
 # D253 cold-only complete fresh inventory; never linked into the measured worker.
 add_library(cpu_prefetch_stage17_archive_inventory SHARED
   tools/stage17_archive_inventory_native_v1.cpp)
@@ -1765,7 +1774,29 @@ if(BUILD_TESTING)
   add_test(NAME analysis.stage18_join_native COMMAND cpu_prefetch_stage18_join_native_tests)
   set_tests_properties(analysis.stage18_join_native PROPERTIES
     LABELS "analysis;archive;synthetic" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_reference_join_tests tests/stage18_reference_join_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_reference_join_tests PRIVATE
+    cpu_prefetch_stage18_reference_join_native cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_reference_join_native COMMAND cpu_prefetch_stage18_reference_join_tests)
+  set_tests_properties(analysis.stage18_reference_join_native PROPERTIES
+    LABELS "analysis;archive;synthetic" TIMEOUT 120)
   if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+    add_test(NAME analysis.stage18_reference_join_python
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_reference_join_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --native-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>")
+    set_tests_properties(analysis.stage18_reference_join_python PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_pilot_store_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_store_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_pilot_store_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;synthetic;python" TIMEOUT 600)
     add_test(NAME analysis.stage18_join_native_python
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_join_native_v1.py"
         --library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
@@ -3078,8 +3109,11 @@ set(
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_layout.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_layout_main.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_join_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reference_join_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_join_native_v1.hpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reference_join_v1.hpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_join_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reference_join_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_reference_decoder_native_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_reference_decoder_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_zigzag_byteplanes_native_v1.cpp"
@@ -3447,7 +3481,9 @@ set(
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_layout.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_layout_main.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_join_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reference_join_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_join_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reference_join_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_reference_decoder_native_v1.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_reference_decoder_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/tools/stage18_zigzag_byteplanes_native_v1.cpp"

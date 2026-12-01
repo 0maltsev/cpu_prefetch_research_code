@@ -164,3 +164,5 @@ explicitly cover its own stand-only archive custody, quota/workspace/scratch,
 restore/stop behavior and sealing; do not infer Stage18 storage authority from
 the scoped pilot approval. StageB/C and optional counters remain outside this
 preparation. Report progress after each completed step and each actual run.
+
+**D443 update:** append-only byte custody passes37 native checks normally/ASan/UBSan,16 three-way join and40 store cases normally/Python debug, plus actual emitted-record schemas. Two complete independent sweeps fuse hashing/joining and preserve empty/FULL footers; BE dependencies remain durable and pinned. No raw release or ACK is implemented here. [Evidence](evidence/stage18/CUSTODY-D443-20261201-01/REPORT.md). Next: production encoded-retention/release-before-ACK and fixed entrypoint, then actual sources/layouts and measured whole-pilot budgets/clock/Q15/control/access/readiness. D442 removes the reviewer prerequisite; no further key/designation/review is required. Stage18 remains unlaunched and BLOCKED.

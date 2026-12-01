@@ -1,0 +1,77 @@
+{
+  "accepted_checks": [
+    {
+      "exit_code": 0,
+      "log": "normal-tests.log",
+      "name": "integrated native/Python/store"
+    },
+    {
+      "exit_code": 0,
+      "log": "debug-tests.log",
+      "name": "Python debug allocation"
+    },
+    {
+      "exit_code": 0,
+      "log": "sanitizer-tests.log",
+      "name": "ASan/UBSan native reference"
+    },
+    {
+      "exit_code": 0,
+      "log": "compatibility.log",
+      "name": "unchanged custody/local-retention compatibility"
+    },
+    {
+      "exit_code": 0,
+      "log": "static-analysis.log",
+      "name": "targeted clang-tidy"
+    },
+    {
+      "exit_code": 0,
+      "log": "repository-checks.log",
+      "name": "format/protocol/schema/canonical"
+    },
+    {
+      "exit_code": 0,
+      "log": "emitted-records.log",
+      "name": "actual emitted software records"
+    }
+  ],
+  "append_only_store_implemented": true,
+  "base_revision": "c8995ba056ff50994b35d863c630ad0b472c52f4",
+  "compatibility_local_retention_cases": 19,
+  "compatibility_store_cases": 51,
+  "data_release_operations": 0,
+  "execution_authority": false,
+  "implementation_schemas": 487,
+  "independent_review_performed": false,
+  "independent_review_required": false,
+  "native_capture_executed": false,
+  "native_checks_per_mode": 37,
+  "native_images": {
+    "normal": {
+      "path": "build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_join_native.so",
+      "sha256": "274d273979a8c6a8d2e82cffb4d734ae340a1ee78124c484ed6ca80ae7ad3cb3",
+      "size_bytes": 62144
+    },
+    "sanitizer": {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/libcpu_prefetch_stage18_reference_join_native.so",
+      "sha256": "10784ff1628ee529f7ecce9d4148a7a3575ccc55eae8c3ab1ad4133378702469",
+      "size_bytes": 224992
+    }
+  },
+  "operational_window_started": false,
+  "physical_qualification_verified": false,
+  "production_encoded_continuation_integrated": false,
+  "python_join_cases_per_mode": 16,
+  "read_only_stand_observations": 0,
+  "readiness_state": "BLOCKED",
+  "research_measurements": 0,
+  "scientific_stand_commands": 0,
+  "storage_release_authority": false,
+  "store_cases_per_mode": 40,
+  "sweeps": [
+    "native",
+    "reference"
+  ],
+  "working_copy_release_implemented": false
+}

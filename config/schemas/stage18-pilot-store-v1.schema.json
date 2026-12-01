@@ -1,0 +1,1173 @@
+{
+  "$defs": {
+    "approval": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 65536,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "size_bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "binding": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_ordinal": {
+          "maximum": 1439,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "prospective_capture_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "warmup_run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "program_scope_sha256",
+        "source_bank_report_sha256",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns",
+        "execution_ordinal",
+        "run_id",
+        "warmup_run_id",
+        "prospective_capture_sha256",
+        "checkpoint_sha256"
+      ],
+      "type": "object"
+    },
+    "binding_scope": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "program_scope_sha256",
+        "source_bank_report_sha256",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns"
+      ],
+      "type": "object"
+    },
+    "dependency": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "canonical_format": {
+          "const": "SCHEDULE-ABS-U64BE-v1"
+        },
+        "device": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "inode": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "original_file_fsync_completed": {
+          "const": true
+        },
+        "original_parent_fsync_completed": {
+          "const": true
+        },
+        "parent_device": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "parent_inode": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "retention_kind": {
+          "const": "ORIGINAL_BE_PINNED_NO_RELEASE"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_provenance_verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "path",
+        "artifact_id",
+        "canonical_format",
+        "size_bytes",
+        "sha256",
+        "device",
+        "inode",
+        "parent_device",
+        "parent_inode",
+        "retention_kind",
+        "source_provenance_verified",
+        "original_file_fsync_completed",
+        "original_parent_fsync_completed"
+      ],
+      "type": "object"
+    },
+    "governance": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "const": "config/stage18/approved-method-d402-d433-a-d442-v1.json"
+        },
+        "sha256": {
+          "const": "3a7fe1193dadd253033fd6f7596878d41e605b358aa62d0fdb21b2d9ba80fa01"
+        },
+        "size_bytes": {
+          "maximum": 65536,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "size_bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "identity": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "encoding": {
+                "const": "primary"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "byte_fallback_reason": {
+                "const": null
+              },
+              "canonical_format": {
+                "const": "RAW-OBS-U64LE-LP-RUNID-v1"
+              },
+              "phase": {
+                "enum": [
+                  "warmup",
+                  "measurement"
+                ]
+              },
+              "row_bytes": {
+                "maximum": 4194304,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "row_count": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "run_id": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "worker": {
+                "enum": [
+                  "producer",
+                  "consumer"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "worker": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "byte_fallback_reason": {
+                "const": null
+              },
+              "encoding": {
+                "const": "bytes"
+              },
+              "phase": {
+                "const": null
+              },
+              "row_bytes": {
+                "const": null
+              },
+              "row_count": {
+                "const": null
+              },
+              "run_id": {
+                "const": null
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "artifact_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "byte_fallback_reason": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canonical_format": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "encoding": {
+          "enum": [
+            "primary",
+            "bytes"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "warmup",
+            "measurement",
+            null
+          ]
+        },
+        "row_bytes": {
+          "anyOf": [
+            {
+              "maximum": 4194304,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "row_count": {
+          "anyOf": [
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "worker": {
+          "enum": [
+            "producer",
+            "consumer",
+            null
+          ]
+        }
+      },
+      "required": [
+        "artifact_id",
+        "size_bytes",
+        "sha256",
+        "worker",
+        "run_id",
+        "phase",
+        "canonical_format",
+        "row_bytes",
+        "row_count",
+        "byte_fallback_reason",
+        "encoding"
+      ],
+      "type": "object"
+    },
+    "intent": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "capture_validity_verified": {
+          "const": false
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "measurement_authority": {
+          "const": false
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "release_authority": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-pilot-store-intent/1"
+        },
+        "scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "transaction_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "whole_pilot_resources_qualified": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "scope_sha256",
+        "transaction_id",
+        "binding",
+        "execution_authority",
+        "release_authority",
+        "measurement_authority",
+        "phase18_authority",
+        "capture_validity_verified",
+        "whole_pilot_resources_qualified"
+      ],
+      "type": "object"
+    },
+    "joined": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "consumer_artifact_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "warmup",
+            "measurement"
+          ]
+        },
+        "producer_artifact_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "run_id",
+        "phase",
+        "size_bytes",
+        "sha256",
+        "producer_artifact_id",
+        "consumer_artifact_id"
+      ],
+      "type": "object"
+    },
+    "limits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_files": {
+          "minimum": 7,
+          "type": "integer"
+        },
+        "max_metadata_bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_metadata_nodes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_object_bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_original_bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "quota_bytes": {
+          "maximum": 5000000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "reserve_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "quota_bytes",
+        "reserve_bytes",
+        "max_object_bytes",
+        "max_original_bytes",
+        "max_files",
+        "max_metadata_bytes",
+        "max_metadata_nodes"
+      ],
+      "type": "object"
+    },
+    "manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "capture_validity_verified": {
+          "const": false
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "intent": {
+          "$ref": "#/$defs/reference"
+        },
+        "joined": {
+          "items": {
+            "$ref": "#/$defs/joined"
+          },
+          "type": "array"
+        },
+        "measurement_authority": {
+          "const": false
+        },
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "release_authority": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-pilot-store-manifest/1"
+        },
+        "scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "source_dependencies": {
+          "items": {
+            "$ref": "#/$defs/dependency"
+          },
+          "type": "array"
+        },
+        "transaction_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "verification_state": {
+          "const": "DURABLE_UNVERIFIED"
+        },
+        "whole_pilot_resources_qualified": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "scope_sha256",
+        "transaction_id",
+        "binding",
+        "intent",
+        "objects",
+        "joined",
+        "source_dependencies",
+        "verification_state",
+        "execution_authority",
+        "release_authority",
+        "measurement_authority",
+        "phase18_authority",
+        "capture_validity_verified",
+        "whole_pilot_resources_qualified"
+      ],
+      "type": "object"
+    },
+    "object": {
+      "additionalProperties": false,
+      "properties": {
+        "file_name": {
+          "pattern": "^[0-9a-f]{32}-[0-9]+\\.cp18$",
+          "type": "string"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "allocated_bytes": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "device": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "inode": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "path": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "device",
+            "inode",
+            "size_bytes",
+            "allocated_bytes"
+          ],
+          "type": "object"
+        },
+        "physical": {
+          "$ref": "#/$defs/physical"
+        },
+        "stamp": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "type": "array"
+        }
+      },
+      "required": [
+        "file_name",
+        "identity",
+        "physical",
+        "stamp",
+        "original"
+      ],
+      "type": "object"
+    },
+    "physical": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "size_bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "policy": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "const": "config/stage18/approved-pilot-custody-d440-v1.json"
+        },
+        "sha256": {
+          "const": "a58c6f837dc7a7410e295e12a5e87d86ba1d1f0bec29fec482a49a5254599082"
+        },
+        "size_bytes": {
+          "maximum": 65536,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "size_bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "profile": {
+      "additionalProperties": false,
+      "properties": {
+        "codec": {
+          "additionalProperties": false,
+          "properties": {
+            "checksum": {
+              "const": 1
+            },
+            "codec_id": {
+              "pattern": "^CP18-CLOCKRESIDUAL-MODDELTA8192-ZIGZAG-BYTEPLANES8-ZSTD157-L(3|5|7|9)-W22-REFNATIVE-NATIVEJOIN-v4$",
+              "type": "string"
+            },
+            "content_size": {
+              "const": 1
+            },
+            "dictionary_id": {
+              "const": 0
+            },
+            "implementation_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "joined_image_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "joined_implementation_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "joined_reconstruction_profile": {
+              "const": "STAGE18-JOINED-FROM-S180-PRIMARY-NATIVE-v1"
+            },
+            "level": {
+              "enum": [
+                3,
+                5,
+                7,
+                9
+              ]
+            },
+            "native_image_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "reference_backend": {
+              "const": "SEPARATE-COLUMN-SUM-CLOCK-INVERSE-v1"
+            },
+            "reference_image_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "reference_implementation_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "window_log": {
+              "const": 22
+            },
+            "worker_threads": {
+              "const": 1
+            },
+            "zigzag_image_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "zigzag_implementation_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "zstd_image_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "zstd_version": {
+              "const": "1.5.7"
+            }
+          },
+          "required": [
+            "native_image_sha256",
+            "zstd_image_sha256",
+            "implementation_sha256",
+            "zigzag_image_sha256",
+            "zigzag_implementation_sha256",
+            "reference_image_sha256",
+            "reference_implementation_sha256",
+            "joined_image_sha256",
+            "joined_implementation_sha256",
+            "codec_id",
+            "zstd_version",
+            "level",
+            "window_log",
+            "checksum",
+            "content_size",
+            "dictionary_id",
+            "worker_threads",
+            "reference_backend",
+            "joined_reconstruction_profile"
+          ],
+          "type": "object"
+        },
+        "reference_joiner": {
+          "additionalProperties": false,
+          "properties": {
+            "image_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "profile": {
+              "const": "STAGE18-JOINED-FROM-S180-PRIMARY-REFERENCE-v1"
+            }
+          },
+          "required": [
+            "profile",
+            "image_sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "codec",
+        "reference_joiner"
+      ],
+      "type": "object"
+    },
+    "reference": {
+      "additionalProperties": false,
+      "properties": {
+        "file_name": {
+          "pattern": "^[0-9a-f]{32}\\.json$",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file_name",
+        "size_bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "binding_scope": {
+          "$ref": "#/$defs/binding_scope"
+        },
+        "capture_validity_verified": {
+          "const": false
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "governance": {
+          "$ref": "#/$defs/governance"
+        },
+        "limits": {
+          "$ref": "#/$defs/limits"
+        },
+        "measurement_authority": {
+          "const": false
+        },
+        "nonce": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "policy": {
+          "$ref": "#/$defs/policy"
+        },
+        "profile": {
+          "$ref": "#/$defs/profile"
+        },
+        "release_authority": {
+          "const": false
+        },
+        "root_identity": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-pilot-store/1"
+        },
+        "store_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "whole_pilot_resources_qualified": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "store_id",
+        "nonce",
+        "root_identity",
+        "binding_scope",
+        "policy",
+        "governance",
+        "profile",
+        "limits",
+        "execution_authority",
+        "release_authority",
+        "measurement_authority",
+        "phase18_authority",
+        "capture_validity_verified",
+        "whole_pilot_resources_qualified"
+      ],
+      "type": "object"
+    },
+    "verification": {
+      "additionalProperties": false,
+      "properties": {
+        "capture_validity_verified": {
+          "const": false
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "manifest": {
+          "$ref": "#/$defs/reference"
+        },
+        "measurement_authority": {
+          "const": false
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "readbacks": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "artifacts": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "artifact_id": {
+                        "maxLength": 4096,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "pattern": "^[0-9a-f]{64}$",
+                        "type": "string"
+                      },
+                      "size_bytes": {
+                        "maximum": 18446744073709551615,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "artifact_id",
+                      "size_bytes",
+                      "sha256"
+                    ],
+                    "type": "object"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "backend": {
+                  "const": "native"
+                }
+              },
+              "required": [
+                "backend",
+                "artifacts"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "artifacts": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "artifact_id": {
+                        "maxLength": 4096,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "pattern": "^[0-9a-f]{64}$",
+                        "type": "string"
+                      },
+                      "size_bytes": {
+                        "maximum": 18446744073709551615,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "artifact_id",
+                      "size_bytes",
+                      "sha256"
+                    ],
+                    "type": "object"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "backend": {
+                  "const": "reference"
+                }
+              },
+              "required": [
+                "backend",
+                "artifacts"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "release_authority": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-pilot-store-verification/1"
+        },
+        "scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "const": "VERIFIED_BYTES_ONLY"
+        },
+        "sweeps": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "native"
+            },
+            {
+              "const": "reference"
+            }
+          ],
+          "type": "array"
+        },
+        "transaction_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "whole_pilot_resources_qualified": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "scope_sha256",
+        "transaction_id",
+        "manifest",
+        "status",
+        "sweeps",
+        "readbacks",
+        "execution_authority",
+        "release_authority",
+        "measurement_authority",
+        "phase18_authority",
+        "capture_validity_verified",
+        "whole_pilot_resources_qualified"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://cpu-prefetch-research.invalid/schemas/stage18-pilot-store-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/scope"
+    },
+    {
+      "$ref": "#/$defs/intent"
+    },
+    {
+      "$ref": "#/$defs/manifest"
+    },
+    {
+      "$ref": "#/$defs/verification"
+    }
+  ],
+  "title": "D443 append-only Stage18 pilot byte custody; no validity, release or execution authority"
+}

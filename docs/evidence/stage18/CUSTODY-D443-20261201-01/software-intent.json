@@ -1,0 +1,25 @@
+{
+  "binding": {
+    "checkpoint_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "declaration_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "exact_request_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "execution_ordinal": 0,
+    "program_scope_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "prospective_capture_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "run_id": "r",
+    "session_id": "SOFTWARE_D443",
+    "source_bank_report_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "warmup_run_id": "w",
+    "window_end_monotonic_ns": 674506970080092,
+    "window_start_monotonic_ns": 69706970080092
+  },
+  "capture_validity_verified": false,
+  "execution_authority": false,
+  "measurement_authority": false,
+  "phase18_authority": false,
+  "release_authority": false,
+  "schema_version": "cpu-prefetch-stage18-pilot-store-intent/1",
+  "scope_sha256": "50e2643bb9034f3c3723b015f0ef6e715989ab4850a93cbd1e076e80ed427f12",
+  "transaction_id": "f531312a5e74917b4d712a98a0b8e755",
+  "whole_pilot_resources_qualified": false
+}

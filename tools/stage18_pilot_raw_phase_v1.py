@@ -134,7 +134,7 @@ def validate_phase(root,*,declaration,population,owner,pair,execution_ordinal,ph
         pair._check();need(type(deadline_ns) is int and deadline_ns<=pair.deadline_ns,'original analysis deadline exceeds fixed pair lifetime')
         verified=tail.inputs.verify(declaration,deadline_ns=deadline_ns)
         need(type(population) is tail._Population and population._digest==tail._sha(verified)==owner._declaration_sha,'source/numerical/full declaration identity differs')
-        population._check(deadline_ns);ordinal=tail.inputs._u(execution_ordinal,'capture ordinal',maximum=1439)
+        population._check(deadline_ns);ordinal=tail.inputs._u(execution_ordinal,'capture ordinal',maximum=len(verified['captures'])-1)
         need(type(phase) is str and phase in ('WARMUP','MEASUREMENT'),'explicit phase required');index=0 if phase=='WARMUP' else 1
         capture=verified['captures'][ordinal];expected=capture['native_phase_windows'][index]
         run=capture['warmup_run_id' if index==0 else 'run_id']

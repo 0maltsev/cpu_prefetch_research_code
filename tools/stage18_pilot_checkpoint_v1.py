@@ -42,12 +42,17 @@ def need(ok,message):
     if not ok:raise Error(message)
 
 
-@lru_cache(maxsize=3)
-def _validator(kind='original'):
+@lru_cache(maxsize=6)
+def _validator(kind='original',*,demo=False):
     name={'original':'stage18-pilot-capture-checkpoint-v1','validation':'stage18-pilot-checkpoint-validation-v1','custody':'stage18-pilot-checkpoint-custody-v1'}[kind]
+    if demo and kind=='original':name='stage18-demo-capture-checkpoint-v1'
     with (phase.ROOT/'config/schemas'/(name+'.schema.json')).open('rb') as f:raw=f.read(1024**2+1)
     need(len(raw)<=1024**2,'bounded checkpoint schema required')
     schema=json.loads(raw);Draft202012Validator.check_schema(schema);return Draft202012Validator(schema)
+
+
+def _original_validator(verified):
+    return _validator(demo=True) if phase.sources.layouts._demo(verified) else _validator()
 
 
 def _snapshot(value,maximum_bytes,maximum_nodes,deadline):
@@ -109,6 +114,9 @@ def validated_capture(root,*,checkpoint_artifact,maximum_checkpoint_bytes,maximu
         owner=arguments['owner'];pair=arguments['pair']
         need(type(owner) is phase.sources._Owner and type(pair) is phase.sources._Pair and pair._owner is owner,'same live original source owner/pair required')
         pair._check();need(deadline<=pair.deadline_ns,'fixed original pair deadline required')
+        declaration=phase.tail.inputs.verify(arguments['declaration'],deadline_ns=deadline)
+        exact(family.sha(declaration),owner._declaration_sha,'checkpoint source declaration')
+        ordinal=phase.tail.inputs._u(arguments['execution_ordinal'],'checkpoint ordinal',maximum=len(declaration['captures'])-1)
         need(type(arguments['reader_limits']) is capture.controls.reader.Limits and arguments['reader_limits'].deadline_ns==deadline,'one checkpoint/control/analysis deadline required')
         need(not any(scratch.is_relative_to(Path(p).parent) for p in owner._originals),'scratch aliases original source namespace')
         artifact=_snapshot(checkpoint_artifact,maximum,nodes,deadline)
@@ -126,12 +134,10 @@ def validated_capture(root,*,checkpoint_artifact,maximum_checkpoint_bytes,maximu
             limits=capture.controls.reader.Limits(maximum_checkpoint_bytes,0,0,arguments['reader_limits'].drain_row_bytes,deadline)
             with capture.controls.reader.open_control(original,expected_size=binding['size_bytes'],expected_sha256=binding['sha256'],limits=limits,scratch_parent=scratch) as parsed:
                 original.finish();checkpoint=_snapshot(parsed.document,maximum,nodes,deadline)
-            need(next(_validator().iter_errors(checkpoint),None) is None,'original checkpoint schema differs')
+            need(next(_original_validator(declaration).iter_errors(checkpoint),None) is None,'original checkpoint schema differs')
             need(checkpoint['native_complete'] is True and checkpoint['native_returned'] is True and checkpoint['native_exception'] is False
                  and checkpoint['callback_invocations']==1 and checkpoint['callback_succeeded'] is True and checkpoint['publication_write_attempts']==6
                  and checkpoint['unconfirmed_capture_write_may_exist'] is False,'incomplete/uncertain checkpoint retained without validation handoff')
-            declaration=phase.tail.inputs.verify(arguments['declaration'],deadline_ns=deadline)
-            ordinal=phase.tail.inputs._u(arguments['execution_ordinal'],'checkpoint ordinal',maximum=1439)
             exact(checkpoint['execution_ordinal'],ordinal,'checkpoint ordinal')
             exact(checkpoint['declaration_sha256'],family.sha(declaration),'checkpoint declaration')
             exact(checkpoint['prospective_capture'],declaration['captures'][ordinal],'full prospective capture')

@@ -175,7 +175,7 @@ def _validated_control_file(root,*,declaration,owner,pair,execution_ordinal,cont
         need(type(reader_limits) is reader.Limits and reader_limits.deadline_ns==deadline_ns,'one absolute reader/analysis deadline required')
         for v,label in ((maximum_metadata_bytes,'metadata bytes'),(maximum_metadata_nodes,'metadata nodes'),(maximum_record_count,'record count')):phase.tail.inputs._u(v,label,minimum=1,maximum=phase.tail.inputs.MAX_BYTES)
         verified=phase.tail.inputs.verify(declaration,deadline_ns=deadline_ns);exact(phase.tail._sha(verified),owner._declaration_sha,'full source declaration')
-        ordinal=phase.tail.inputs._u(execution_ordinal,'capture ordinal',maximum=1439);capture=verified['captures'][ordinal]
+        ordinal=phase.tail.inputs._u(execution_ordinal,'capture ordinal',maximum=len(verified['captures'])-1);capture=verified['captures'][ordinal]
         parameters,unused=_snapshot(dict(final=final,geometry=requested_geometry,resources=resources,monitoring=monitoring,hardware=hardware_control,
             layout=expected_layout,bounds=phase_bounds,cleanup=family_context_cleanup,cpus=expected_hardware_cpus,capacity_policy=capacity_policy),maximum_metadata_bytes,maximum_metadata_nodes,deadline_ns)
         need(not unused,'file-backed vectors outside original control are forbidden')

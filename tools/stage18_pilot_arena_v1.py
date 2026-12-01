@@ -53,7 +53,7 @@ def _requirements(n,line):return 32*n+12,n*line
 
 
 def _binding(declaration,ordinal,geometry):
-    phase.tail.inputs._u(ordinal,'shared context ordinal',maximum=47)
+    phase.tail.inputs._u(ordinal,'shared context ordinal',maximum=len(declaration['shared_contexts'])-1)
     phase.kernel.raw._object(geometry,'capacity cache_line_bytes base_page_bytes','explicit replay geometry')
     n=phase.tail.inputs._u(geometry['capacity'],'replay capacity',minimum=8,maximum=2**32-2)
     need(not n&(n-1),'native power-of-two capacity required')
@@ -199,7 +199,7 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
                      maximum_schedule_payload_bytes,candidates,deadline_ns,primary_root_fd=None,raw_backend=None):
     try:
         before(deadline_ns);need(type(replay) is _Replay,'owned deterministic replay required');replay.check(deadline_ns)
-        verified=phase.tail.inputs.verify(declaration,deadline_ns=deadline_ns);ordinal=phase.tail.inputs._u(execution_ordinal,'capture ordinal',maximum=1439)
+        verified=phase.tail.inputs.verify(declaration,deadline_ns=deadline_ns);ordinal=phase.tail.inputs._u(execution_ordinal,'capture ordinal',maximum=len(verified['captures'])-1)
         capture=verified['captures'][ordinal]
         exact(replay._meta['declaration_sha256'],phase.tail._sha(verified),'full replay/capture declaration')
         exact(replay._meta['shared_context_ordinal'],capture['shared_context_ordinal'],'exact shared replay context')

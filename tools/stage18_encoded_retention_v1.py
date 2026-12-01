@@ -101,10 +101,11 @@ class _Sources:
         need(live.checkpoint.family.sha(verified)==scope['declaration_sha256']==report['declaration_sha256'],
              'authenticated source declaration differs')
         arguments['declaration']=verified
-        ordinal=live.checkpoint.family.uint(arguments['execution_ordinal'],'capture ordinal',maximum=1439)
+        ordinal=live.checkpoint.family.uint(arguments['execution_ordinal'],'capture ordinal',maximum=len(verified['captures'])-1)
         windows=verified['captures'][ordinal]['native_phase_windows']
         rows=report['sources']
-        need(report['source_count']==len(rows)==288 and len({r['source_ordinal'] for r in rows})==288,
+        source_count=72 if live.phase.sources.layouts._demo(verified) else 288
+        need(report['source_count']==len(rows)==source_count and {r['source_ordinal'] for r in rows}==set(range(source_count)),
              'complete authenticated source bank required')
         indexed={r['source_ordinal']:r for r in rows}
         selected=[indexed[w['source_ordinal']] for w in windows]
@@ -174,7 +175,7 @@ def _publish_analysis(root,fd,identity,name,document,bounds,store,flight):
         for entry in entries:
             live.checkpoint.before(bounds.deadline);count+=1
             match=_NAME.fullmatch(entry.name)
-            need(count<=1440 and match is not None and int(match[1])<1440,
+            need(count<=store.CAPTURE_COUNT and match is not None and int(match[1])<store.CAPTURE_COUNT,
                  'unexpected feedback namespace entry')
             info=entry.stat(follow_symlinks=False);pilot._regular(info)
             need(stat.S_IMODE(info.st_mode)==0o400 and (info.st_dev,info.st_ino) not in seen,

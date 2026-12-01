@@ -157,7 +157,7 @@ def finalize_capture(*,store,transaction_id,workspace_root,feedback_root,limits,
         # keys and nonexact scalar controls before applying the original schema.
         checkpoint_doc=_copy(json.loads(_read(store,checkpoint_row,limits.maximum_metadata_bytes,limits,guard).decode('utf-8'),
             object_pairs_hook=base.archive.prior._pairs),limits)
-        need(next(checkpoint._validator().iter_errors(checkpoint_doc),None) is None,'archived checkpoint schema differs')
+        need(next(checkpoint._original_validator(analysis_arguments['declaration']).iter_errors(checkpoint_doc),None) is None,'archived checkpoint schema differs')
         need(checkpoint_doc['native_complete'] is True and checkpoint_doc['native_returned'] is True
              and checkpoint_doc['native_exception'] is False and checkpoint_doc['callback_invocations']==1
              and checkpoint_doc['callback_succeeded'] is True and checkpoint_doc['publication_write_attempts']==6

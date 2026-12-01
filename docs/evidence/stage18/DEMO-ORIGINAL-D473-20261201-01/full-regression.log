@@ -1,0 +1,26 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 776: analysis.stage18_archive_final_capture_v1
+    Start 780: analysis.stage18_checkpoint_channel_v2
+1/6 Test #780: analysis.stage18_checkpoint_channel_v2 ......   Passed  115.53 sec
+    Start 773: analysis.stage18_encoded_retention_v1
+2/6 Test #776: analysis.stage18_archive_final_capture_v1 ...   Passed  146.26 sec
+    Start 791: analysis.stage18_pilot_checkpoint_v1
+3/6 Test #773: analysis.stage18_encoded_retention_v1 .......   Passed  143.54 sec
+    Start 956: analysis.stage18_pilot_arena_v1
+4/6 Test #791: analysis.stage18_pilot_checkpoint_v1 ........   Passed  123.71 sec
+    Start 950: analysis.stage18_pilot_tail_v1
+5/6 Test #950: analysis.stage18_pilot_tail_v1 ..............   Passed   42.14 sec
+6/6 Test #956: analysis.stage18_pilot_arena_v1 .............   Passed   93.68 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Label Time Summary:
+analysis     = 664.87 sec*proc (6 tests)
+archive      = 529.05 sec*proc (4 tests)
+control      = 529.05 sec*proc (4 tests)
+pilot        = 664.87 sec*proc (6 tests)
+python       = 664.87 sec*proc (6 tests)
+schedule     =  93.68 sec*proc (1 test)
+synthetic    = 664.87 sec*proc (6 tests)
+
+Total Test time (real) = 352.78 sec

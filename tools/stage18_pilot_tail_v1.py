@@ -262,12 +262,17 @@ class _Candidate:
 
 class _Population:
     def __init__(self,declaration):
+        self._demo=declaration['schema_version']=='cpu-prefetch-stage18-demo-input-declaration/1'
         self._digest=_sha(declaration)
         self._runs=tuple((c['run_id'],c['measurement_ns'],c['native_phase_windows'][1]['source_ordinal'],c['native_phase_windows'][1]['count_ceiling']) for c in declaration['captures'])
     def required_run_ids(self):return tuple(r[0] for r in self._runs)
-    def _check(self,deadline):policy._before(deadline);policy._approval(deadline)
+    def _check(self,deadline):
+        policy._before(deadline);policy._approval(deadline)
+        if self._demo:
+            import stage18_demo_contract_v1 as demo
+            demo.approval(deadline)
     def _run(self,ordinal):
-        need(type(ordinal) is int and 0<=ordinal<1440,'required capture ordinal differs');return self._runs[ordinal]
+        need(type(ordinal) is int and 0<=ordinal<len(self._runs),'required capture ordinal differs');return self._runs[ordinal]
     @_public
     def analyze_run(self,ordinal,latencies,*,maximum_samples,deadline_ns):
         self._check(deadline_ns);run,window,source,ceiling=self._run(ordinal)
@@ -285,6 +290,7 @@ class _Population:
     @_public
     def candidate(self,reports,*,deadline_ns):
         self._check(deadline_ns)
+        need(not self._demo,'exploratory demo cannot issue a formal D402 horizon candidate')
         need(type(reports) is dict and len(reports)==1440 and set(reports)==set(self.required_run_ids()),'exact complete1440 numerical population required; no subset')
         horizons=[];unresolved=[];failed=[];unknown=[];bindings=[]
         for ordinal,(run,*_) in enumerate(self._runs):

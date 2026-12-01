@@ -168,7 +168,7 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
         pair._check();need(type(deadline_ns) is int and deadline_ns<=pair.deadline_ns,'original pair deadline exceeded')
         verified=phase.tail.inputs.verify(declaration,deadline_ns=deadline_ns)
         need(type(population) is phase.tail._Population and population._digest==phase.tail._sha(verified)==owner._declaration_sha,'full source/numerical declaration differs')
-        ordinal=phase.tail.inputs._u(execution_ordinal,'capture ordinal',maximum=1439);capture=verified['captures'][ordinal]
+        ordinal=phase.tail.inputs._u(execution_ordinal,'capture ordinal',maximum=len(verified['captures'])-1);capture=verified['captures'][ordinal]
         initial=phase.tail.inputs._u(initial_consumer_state,'explicit initial consumer checksum')
         before=_projection(native_before,deadline_ns);final=_projection(native_final,deadline_ns)
         bounds=phase.tail._snapshot_report(phase_bounds,deadline_ns);observations=phase.tail._snapshot_report(phase_observations,deadline_ns)

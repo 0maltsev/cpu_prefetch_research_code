@@ -92,7 +92,7 @@ def validated_capture(root,*,declaration,population,owner,pair,execution_ordinal
         need(replay._meta['geometry']['capacity']<=maximum_record_count,'explicit record quota exceeded')
         # Snapshot mutable identities and configured controls before parsing/analysis.
         verified=phase.tail.inputs.verify(declaration,deadline_ns=deadline_ns)
-        ordinal=checkpoint.family.uint(execution_ordinal,'capture ordinal',maximum=1439)
+        ordinal=checkpoint.family.uint(execution_ordinal,'capture ordinal',maximum=len(verified['captures'])-1)
         declaration_sha=checkpoint.family.sha(verified);prospective=verified['captures'][ordinal]
         arena.exact(declaration_sha,owner._declaration_sha,'source declaration')
         source_bank_sha=owner._report_sha
@@ -110,7 +110,7 @@ def validated_capture(root,*,declaration,population,owner,pair,execution_ordinal
             limits=reader.Limits(maximum_checkpoint_bytes,0,0,reader_limits.drain_row_bytes,deadline_ns)
             with reader.open_control(original,expected_size=binding['size_bytes'],expected_sha256=binding['sha256'],limits=limits,scratch_parent=scratch) as parsed:
                 original.finish();saved=snapshot(parsed.document)
-            need(next(checkpoint._validator().iter_errors(saved),None) is None,'original checkpoint schema differs')
+            need(next(checkpoint._original_validator(verified).iter_errors(saved),None) is None,'original checkpoint schema differs')
             need(saved['native_complete'] is True and saved['native_returned'] is True and saved['native_exception'] is False
                  and saved['callback_invocations']==1 and saved['callback_succeeded'] is True and saved['publication_write_attempts']==6
                  and saved['unconfirmed_capture_write_may_exist'] is False,'incomplete/uncertain checkpoint retained without live gate')

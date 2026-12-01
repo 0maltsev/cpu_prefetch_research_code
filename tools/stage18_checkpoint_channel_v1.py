@@ -196,7 +196,7 @@ class CheckpointParent:
             ref=message['checkpoint']
             need(ref['file_name']==f's18-e{self._ordinal}-checkpoint.json' and ref['sha256']==binding['checkpoint_sha256'],'checkpoint binding differs')
             document=_bound_report(self._directory_fd,ref,self._maximum_checkpoint_bytes)
-            need(next(live.checkpoint._validator().iter_errors(document),None) is None,'original checkpoint differs')
+            need(next(live.checkpoint._original_validator(self._declaration).iter_errors(document),None) is None,'original checkpoint differs')
             need(document['execution_ordinal']==self._ordinal and document['declaration_sha256']==self._scope['declaration_sha256']
                  and document['prospective_capture']==row,'original checkpoint/capture identity differs')
             native=message['native_outcome'];need(native['native_complete']==document['native_complete'],'native completion differs')

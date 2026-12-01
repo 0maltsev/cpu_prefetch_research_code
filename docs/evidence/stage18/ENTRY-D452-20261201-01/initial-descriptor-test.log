@@ -1,0 +1,64 @@
+..FFF....F....F
+======================================================================
+FAIL: test_exact_entry_waits_for_actual_parent_before_test_linked_dispatch (__main__.WorkerTests.test_exact_entry_waits_for_actual_parent_before_test_linked_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_entry_v1.py", line 142, in test_exact_entry_waits_for_actual_parent_before_test_linked_dispatch
+    entry=self.entry(p,root)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_entry_v1.py", line 122, in entry
+    self.fail(f'entry missing: rc={process.returncode} out={out!r} error={error!r}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: entry missing: rc=2 out=b'' error=b'Stage18 cold native input/channel preflight failed\n'
+
+======================================================================
+FAIL: test_grant_from_different_live_sender_rejected (__main__.WorkerTests.test_grant_from_different_live_sender_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_entry_v1.py", line 192, in test_grant_from_different_live_sender_rejected
+    self.entry(p,root);payload=canonical(self.grant(p,context));sender=os.fork()
+    ~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_entry_v1.py", line 122, in entry
+    self.fail(f'entry missing: rc={process.returncode} out={out!r} error={error!r}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: entry missing: rc=2 out=b'' error=b'Stage18 cold native input/channel preflight failed\n'
+
+======================================================================
+FAIL: test_no_grant_expires_without_dispatch (__main__.WorkerTests.test_no_grant_expires_without_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_entry_v1.py", line 175, in test_no_grant_expires_without_dispatch
+    self.entry(p,root);p.communicate(timeout=10)
+    ~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_entry_v1.py", line 122, in entry
+    self.fail(f'entry missing: rc={process.returncode} out={out!r} error={error!r}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: entry missing: rc=2 out=b'' error=b'Stage18 original startup/runtime window unavailable\n'
+
+======================================================================
+FAIL: test_unplanned_descriptor_in_grant_rejected (__main__.WorkerTests.test_unplanned_descriptor_in_grant_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_entry_v1.py", line 185, in test_unplanned_descriptor_in_grant_rejected
+    self.entry(p,root)
+    ~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_entry_v1.py", line 122, in entry
+    self.fail(f'entry missing: rc={process.returncode} out={out!r} error={error!r}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: entry missing: rc=2 out=b'' error=b'Stage18 cold native input/channel preflight failed\n'
+
+======================================================================
+FAIL: test_wrong_grant_pid_rejected (__main__.WorkerTests.test_wrong_grant_pid_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_entry_v1.py", line 180, in test_wrong_grant_pid_rejected
+    self.entry(p,root);grant=self.grant(p,context);grant['native_pid']+=1
+    ~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_entry_v1.py", line 122, in entry
+    self.fail(f'entry missing: rc={process.returncode} out={out!r} error={error!r}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: entry missing: rc=2 out=b'' error=b'Stage18 cold native input/channel preflight failed\n'
+
+----------------------------------------------------------------------
+Ran 15 tests in 100.883s
+
+FAILED (failures=5)

@@ -452,6 +452,13 @@ target_link_libraries(cpu_prefetch_stage18_native_session PUBLIC
 add_executable(cpu_prefetch_stage18_pilot_exact_tool tools/stage18_pilot_exact_main.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_exact_tool PRIVATE
   cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_native_worker STATIC src/runner/stage18_native_worker.cpp)
+target_link_libraries(cpu_prefetch_stage18_native_worker PUBLIC
+  cpu_prefetch_stage18_native_session cpu_prefetch_stage18_directory_sink
+  PRIVATE cpu_prefetch_project_options)
+add_executable(cpu_prefetch_stage18_worker tools/stage18_native_worker_main.cpp)
+target_link_libraries(cpu_prefetch_stage18_worker PRIVATE
+  cpu_prefetch_stage18_native_worker cpu_prefetch_project_options)
 
 # The Stage 17 fixed worker is compiled into the production runner and calls
 # the accepted Q15/platform and calibration/data-plane implementations.  The
@@ -2431,6 +2438,15 @@ if(BUILD_TESTING)
   gtest_discover_tests(cpu_prefetch_stage18_directory_sink_tests TEST_PREFIX "analysis.stage18_sink."
     PROPERTIES LABELS "analysis;pilot;archive;control;synthetic" TIMEOUT 60)
   add_executable(cpu_prefetch_stage18_native_session_tests tests/stage18_native_session_test.cpp)
+  add_executable(cpu_prefetch_stage18_worker_peer tests/stage18_native_worker_peer.cpp)
+  target_link_libraries(cpu_prefetch_stage18_worker_peer PRIVATE
+    cpu_prefetch_stage18_native_worker cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_native_entry_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_entry_v1.py"
+      --peer "$<TARGET_FILE:cpu_prefetch_stage18_worker_peer>"
+      --production "$<TARGET_FILE:cpu_prefetch_stage18_worker>")
+  set_tests_properties(analysis.stage18_native_entry_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
   target_link_libraries(cpu_prefetch_stage18_native_session_tests PRIVATE
     cpu_prefetch_stage18_native_session cpu_prefetch_stage18_directory_sink cpu_prefetch_project_options GTest::gtest_main)
   target_link_options(cpu_prefetch_stage18_native_session_tests PRIVATE
@@ -3161,6 +3177,10 @@ set(
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_source_channel.hpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_native_session.hpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_directory_sink.hpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_native_worker.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_worker.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_native_worker_main.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_native_worker_peer.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_checkpoint_channel.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_source_channel.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_session.cpp"
@@ -3533,6 +3553,9 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/tests/stage18_native_worker_peer.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_worker.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_native_worker_main.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_contexts.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_contexts_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_hardware.cpp"

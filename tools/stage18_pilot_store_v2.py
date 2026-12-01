@@ -5,6 +5,9 @@ checks recorded consistency only; it creates no live release or continuation han
 """
 import os
 import re
+import time
+from contextlib import contextmanager
+from dataclasses import replace
 
 import stage18_pilot_store_v1 as base
 
@@ -41,6 +44,40 @@ class Store(base.Store):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
         self._unreleased=set();self._released_paths=set()
+        self._campaign_limits=self.limits;self._operation_limits=None
+
+    def _stream_guard(self):
+        expected=self._campaign_limits if self._operation_limits is None else self._operation_limits
+        need(self.limits is expected and self._bound_limits is expected,'owned operation limits changed')
+        super()._stream_guard()
+
+    @contextmanager
+    def bounded_operation(self,deadline_ns):
+        """Narrow cold work before ACK; preserve every original capture deadline.
+
+        Finish/exit this context before sending native ACK. Exit performs the
+        final inventory checks and restores only the owner's longer lifetime.
+        Existing capture/release handles retain their own unchanged deadlines.
+        """
+        self._identity()
+        try:
+            self._guard()
+            need(self._operation_limits is None and not self._busy and self._pending is None
+                 and not self._unreleased,'another operation or unfinished capture exists')
+            base.archive.uint(deadline_ns,'bounded operation deadline')
+            now=time.monotonic_ns()
+            need(self.scope['binding_scope']['window_start_monotonic_ns']<=now<deadline_ns
+                 <=min(self._campaign_limits.deadline_ns,self.scope['binding_scope']['window_end_monotonic_ns']),
+                 'operation extends original owner/window or is expired')
+            effective=replace(self._campaign_limits,deadline_ns=deadline_ns)
+            self._operation_limits=effective;self.limits=self._bound_limits=effective
+            self._guard();yield self
+            self._guard()
+            need(not self._busy and self._pending is None and not self._unreleased,
+                 'capture release must finish before operation exit/ACK')
+        except BaseException:self.failed=True;raise
+        finally:
+            self.limits=self._bound_limits=self._campaign_limits;self._operation_limits=None
 
     def _account_original(self,original,identity):
         need(original['path'] not in self._released_paths,'released original pathname cannot be reused')

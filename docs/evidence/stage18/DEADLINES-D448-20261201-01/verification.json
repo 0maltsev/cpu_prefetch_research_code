@@ -1,0 +1,83 @@
+{
+  "base_revision": "b87464ac13f56de3c1e682fa7754a550906cbceb",
+  "changed_document_link_failures": [],
+  "deadline_cases_per_mode": 5,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "d5e388a2d46850729fc7fd4fe19ce9303ec821bf1063725f28e916b26a0c4c93",
+      "size_bytes": 258971
+    },
+    {
+      "path": "tools/stage18_pilot_store_v2.py",
+      "sha256": "1745108211eb63d03e38a72fdb601765590c621f0229734b1a550def7996483d",
+      "size_bytes": 10583
+    },
+    {
+      "path": "tests/test_stage18_store_deadlines_v1.py",
+      "sha256": "f95458d227fc2ac03e24e8a756b23a5b07d67fd24c6d7a2f83ccc9f6f07584dc",
+      "size_bytes": 6736
+    },
+    {
+      "path": "docs/decisions/0448-stage18-persistent-store-operation-deadlines.md",
+      "sha256": "511b26198d34c3e5c61dc1b993ea2b3633dfa17931d972f7095cdfe30d914321",
+      "size_bytes": 1637
+    },
+    {
+      "path": "README.md",
+      "sha256": "064dbca3c9f4851393432e102392f1fb5a4fdb9888438f95794e7ad94a9fe3cc",
+      "size_bytes": 217988
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "5b94015b689d28db9e851b7958691368cff5b474090cd3d1578ff295fd8f438a",
+      "size_bytes": 236905
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "0a4eff6205659d6577b0a343bdbaf6df2baa28bc9dff056b19e6f38ae8c2301b",
+      "size_bytes": 211076
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "368e40e69ca45f673caa1a9898709640353cb2064e279a9f571355ef6e32ff19",
+      "size_bytes": 40315
+    },
+    {
+      "path": "docs/evidence/stage18/DEADLINES-D448-20261201-01/REPORT.md",
+      "sha256": "f584433ae4643f95512c5fc8133e0ae74a0c9a803ad00b964569f31c6ddffac0",
+      "size_bytes": 2216
+    },
+    {
+      "path": "docs/evidence/stage18/DEADLINES-D448-20261201-01/debug-tests.log",
+      "sha256": "af5683f751acd41f9d34a8dcf7f2c32ead1ec4cebf00fd5a9f9da8d7fb7cd57e",
+      "size_bytes": 569
+    },
+    {
+      "path": "docs/evidence/stage18/DEADLINES-D448-20261201-01/normal-tests.log",
+      "sha256": "c1a73db9fb12e59ea8c267d56ff1f9d19b8feafe90f7d9a2d1b4b4e91ce447b3",
+      "size_bytes": 569
+    },
+    {
+      "path": "docs/evidence/stage18/DEADLINES-D448-20261201-01/release-compatibility.log",
+      "sha256": "e81a19fe44b1820fd432a5ee08a35da95a2a00bc93e0c69f1464643177bd607d",
+      "size_bytes": 565
+    },
+    {
+      "path": "docs/evidence/stage18/DEADLINES-D448-20261201-01/repository-checks.log",
+      "sha256": "57b97d4c1eed0e12fd5e35b27183455fb03af97bed3a11cdb7b66d2d00218460",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEADLINES-D448-20261201-01/verify_packet.py",
+      "sha256": "5803ecdf921649bd2e22958c4bedc902288f6e61a9e828782634ffbcdf4eae95",
+      "size_bytes": 1193
+    }
+  ],
+  "readiness_state": "BLOCKED",
+  "release_compatibility_cases": 13,
+  "research_captures": 0,
+  "stand_commands": 0,
+  "stand_data_deletions": 0
+}

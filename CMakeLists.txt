@@ -431,6 +431,12 @@ add_library(cpu_prefetch_stage18_pilot_recovery STATIC src/runner/stage18_pilot_
 target_link_libraries(cpu_prefetch_stage18_pilot_recovery PUBLIC
   cpu_prefetch_stage18_pilot_hardware cpu_prefetch_stage18_pilot_session
   cpu_prefetch::timing PRIVATE cpu_prefetch_project_options)
+# D439 fixed native composition; exact release/admission and dispatcher remain separate.
+add_library(cpu_prefetch_stage18_native_session STATIC src/runner/stage18_native_session.cpp)
+target_link_libraries(cpu_prefetch_stage18_native_session PUBLIC
+  cpu_prefetch_stage18_pilot_contexts cpu_prefetch_stage18_pilot_recovery
+  cpu_prefetch_stage18_source_channel cpu_prefetch_stage18_checkpoint_channel
+  PRIVATE cpu_prefetch_project_options)
 add_executable(cpu_prefetch_stage18_pilot_exact_tool tools/stage18_pilot_exact_main.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_exact_tool PRIVATE
   cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
@@ -2317,6 +2323,18 @@ if(BUILD_TESTING)
       --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_source_peer>")
   set_tests_properties(analysis.stage18_source_channel_v1 PROPERTIES
     LABELS "analysis;pilot;control;schedule;synthetic;python" TIMEOUT 600)
+  add_executable(cpu_prefetch_stage18_native_session_tests tests/stage18_native_session_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_native_session_tests PRIVATE
+    cpu_prefetch_stage18_native_session cpu_prefetch_project_options GTest::gtest_main)
+  target_link_options(cpu_prefetch_stage18_native_session_tests PRIVATE
+    "-Wl,--wrap=clock_gettime"
+    "-Wl,--wrap=_ZN12cpu_prefetch6runner7stage1823run_native_pilot_workerERNS0_7stage1712ArtifactSinkERKNS1_17BoundPilotCaptureERKNS1_23PilotPublicationBindingENS1_17PilotWorkerLimitsE"
+    "-Wl,--wrap=_ZN12cpu_prefetch11calibration24run_native_pilot_captureERKNS0_22NativePilotCapturePlanENS0_22NativePilotPublicationE")
+  add_test(NAME analysis.stage18_native_backend_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_backend_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_native_session_tests>")
+  set_tests_properties(analysis.stage18_native_backend_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
   add_executable(cpu_prefetch_stage18_pilot_worker_tests tests/stage18_pilot_worker_test.cpp)
   target_compile_definitions(cpu_prefetch_stage18_pilot_worker_tests PRIVATE CPU_PREFETCH_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
   target_link_libraries(cpu_prefetch_stage18_pilot_worker_tests PRIVATE
@@ -3029,8 +3047,11 @@ set(
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_checkpoint_channel.hpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_source_channel.hpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_native_session.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_checkpoint_channel.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_source_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_session.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_native_session_test.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_source_channel_test.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_source_peer.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_channel_test.cpp"
@@ -3404,6 +3425,8 @@ set(
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_checkpoint_channel.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_source_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_session.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_native_session_test.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_source_channel_test.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_source_peer.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_channel_test.cpp"

@@ -1,0 +1,14 @@
+{
+  "changed_document_link_failures": [],
+  "changed_document_links_checked": 775,
+  "changed_documents": [
+    "README.md",
+    "STATUS.md",
+    "PLAN.md",
+    "docs/STAGE18_PREPARATION_PLAN.md",
+    "docs/decisions/0439-stage18-fixed-native-session-composition.md",
+    "docs/evidence/stage18/NATIVE-D439-20261201-01/REPORT.md"
+  ],
+  "global_baseline": "docs/evidence/stage18/SOURCES-D438-20261201-01/document-check.log",
+  "preexisting_global_missing_links": 17
+}

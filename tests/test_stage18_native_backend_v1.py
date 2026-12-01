@@ -1,0 +1,71 @@
+"""D439 SOFTWARE composition: real IPC/sources/maps, scripted worker/recovery."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from jsonschema import Draft202012Validator
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
+import stage18_pilot_layout_v1 as layout
+from test_stage18_pilot_input_v1 import fixture as declared
+from test_stage18_native_source_channel_v1 import fixture as source_fixture
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--native', type=Path, required=True)
+    args = parser.parse_args()
+    native = args.native.resolve(strict=True)
+    declaration = layout.inputs.build(**declared(), deadline_ns=time.monotonic_ns() + 120 * 10**9)
+    request = source_fixture()
+    encoded = layout.archive.canonical(dict(request=request, declaration=declaration))
+    assert len(encoded) <= 64 * 1024**2
+    with tempfile.TemporaryDirectory(prefix='stage18-d439-software-backend-') as temp:
+        path = Path(temp) / 'family.json'
+        path.write_bytes(encoded)
+        env = os.environ.copy()
+        env['CPU_PREFETCH_STAGE18_SOFTWARE_NATIVE_BACKEND_REQUEST'] = str(path)
+        result = subprocess.run([str(native)], env=env, capture_output=True, timeout=600)
+    sys.stderr.buffer.write(result.stdout + result.stderr)
+    if result.returncode:
+        raise RuntimeError('native SOFTWARE composed backend checks failed')
+    passed = re.search(rb'\[  PASSED  \] ([0-9]+) tests?\.', result.stdout)
+    assert passed is not None
+    validator = Draft202012Validator(json.loads(
+        (ROOT / 'config/schemas/stage18-native-session-ledger-v1.schema.json').read_bytes()))
+    packet_types = set()
+    prefix = b'STAGE18_NATIVE_PACKET '
+    for line in result.stdout.splitlines():
+        if line.startswith(prefix):
+            raw = line[len(prefix):]
+            packet = json.loads(raw)
+            assert layout.archive.canonical(packet) == raw
+            validator.validate(packet)
+            packet_types.add(packet['schema_version'])
+    assert packet_types == {'cpu-prefetch-stage18-native-attempt/1',
+                            'cpu-prefetch-stage18-native-capture-record/1',
+                            'cpu-prefetch-stage18-native-session-ledger/1'}
+    print(json.dumps(dict(
+        data_kind='SOFTWARE_NATIVE_SESSION_COMPOSITION_ONLY',
+        native_image_sha256=hashlib.sha256(native.read_bytes()).hexdigest(),
+        fixture_sha256=hashlib.sha256(encoded).hexdigest(), native_cases=int(passed.group(1)),
+        actual_attempt_capture_ledger_schema_validated=True,
+        complete_script_captures=1440, real_sealed_source_loading=True,
+        real_local_credential_ipc=True, real_context_mappings=True,
+        worker_returns_scripted=True, memory_placement_observations_scripted=True,
+        recovery_scripted=True, artifact_sink_memory_only=True,
+        native_capture_executed=False, hardware_access_performed=False,
+        host_binding_authenticated=False, final_custody_verified=False,
+        native_process_exit_verified=False, operational_window_started=False,
+        scientific_measurements=0, execution_authority=False, phase18_authority=False), sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

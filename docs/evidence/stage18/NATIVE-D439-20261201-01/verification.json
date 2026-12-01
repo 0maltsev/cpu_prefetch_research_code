@@ -1,0 +1,77 @@
+{
+  "accepted_checks": [
+    {
+      "exit_code": 0,
+      "log": "normal-tests.log",
+      "name": "normal-tests.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "sanitizer-tests.log",
+      "name": "sanitizer-tests.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "static-analysis.log",
+      "name": "static-analysis.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "repository-checks.log",
+      "name": "repository-checks.log"
+    }
+  ],
+  "actual_attempt_capture_ledger_schema_validated": true,
+  "artifact_sink_memory_only": true,
+  "base_revision": "f94fd60672465f939cd96d06c2a613bbc23f3309",
+  "complete_script_captures": 1440,
+  "execution_authority": false,
+  "fixed_native_session_implemented": true,
+  "full_native_dispatcher_complete": false,
+  "independent_review_performed": false,
+  "independent_review_required": false,
+  "native_capture_executed": false,
+  "native_cases_per_mode": 18,
+  "native_images": {
+    "normal": {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_native_session_tests",
+      "sha256": "dfc86674b4a9ec0c4223109d744a3d2809f804a17df85133c7b01c4d49d9f220",
+      "size_bytes": 26541344
+    },
+    "sanitizer": {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_native_session_tests",
+      "sha256": "e0a815ee79b88f238c776b0f96131e6db319f218147f225a48121f1fc46fc549",
+      "size_bytes": 91980544
+    }
+  },
+  "operational_window_started": false,
+  "physical_qualification_verified": false,
+  "pilot_storage_policy_accepted_by": "D441",
+  "production_encoded_custody_integrated": false,
+  "read_only_stand_observations": 0,
+  "readiness_state": "BLOCKED",
+  "real_context_mappings": true,
+  "real_local_credential_ipc": true,
+  "real_sealed_source_loading": true,
+  "recorded_at_utc": "2026-12-01T10:53:20.680253+00:00",
+  "research_measurements": 0,
+  "review_findings_resolved": [
+    "prior worker/current failed attempt lineage",
+    "nonobject phase rejected before dereference",
+    "monotonic failure/regression latch",
+    "postwrite record/final deadlines",
+    "sink callback reentry",
+    "metadata before extra graph copy",
+    "dummy node-order reserve",
+    "rebound duration/prospective-null checks"
+  ],
+  "reviewer_gate_removed_by": "D442",
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "scientific_stand_commands": 0,
+  "storage_release_authority": false,
+  "unresolved_actionable_code_findings": [],
+  "worker_recovery_placement_scripted": true
+}

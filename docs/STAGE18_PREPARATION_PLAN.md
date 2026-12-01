@@ -114,6 +114,17 @@ Historical table entries below describe their original states; D442 supersedes
 their external-reviewer requirements. Do not request Oleg's key or another
 reviewer designation as a Stage18 prerequisite.
 
+**D439 verified:** the fixed native session composes recovery A, shared contexts,
+source/checkpoint channels and the worker with explicit budgets, immutable
+bindings, failed-prefix records, complete cleanup attempts and before-exit
+ledgers. All18 cases pass normally/ASan/UBSan, including1440 scripted captures;
+IPC/sources/maps are real, recovery/placement/worker returns are scripted. No
+research capture or physical qualification occurred. [Evidence and remaining
+integration](evidence/stage18/NATIVE-D439-20261201-01/REPORT.md). Next is production
+encoded custody with release completed before continuation, its fixed transport/
+dispatcher, then actual sources/resources/time/clock/Q15 and exact admission.
+D442 removes external-reviewer requirements; masked access and H3 stay required.
+
 | Step | Work and completion evidence | Current status |
 | --- | --- | --- |
 | 1 | Preserve the180 captures,1440 verified originals, final restoration and signed exit. | DONE: [Stage17 completion](evidence/stage17/PILOT-D386-COMPLETE-20261129-01/REPORT.md). |

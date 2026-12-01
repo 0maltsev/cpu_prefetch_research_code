@@ -1,0 +1,13 @@
+test_disappearing_fd_and_unreadable_maps_do_not_become_clear (__main__.KernelTests.test_disappearing_fd_and_unreadable_maps_do_not_become_clear) ... ok
+test_invalid_limits_and_empty_targets_are_rejected (__main__.KernelTests.test_invalid_limits_and_empty_targets_are_rejected) ... ok
+test_native_descriptor_and_closed_fd_mapping_are_rejected (__main__.KernelTests.test_native_descriptor_and_closed_fd_mapping_are_rejected) ... ok
+test_parent_descriptor_alias_is_rejected (__main__.KernelTests.test_parent_descriptor_alias_is_rejected) ... ok
+test_parent_mapping_survives_closed_descriptor_and_is_rejected (__main__.KernelTests.test_parent_mapping_survives_closed_descriptor_and_is_rejected) ... ok
+test_primary_read_failure_is_retained_when_close_also_fails (__main__.KernelTests.test_primary_read_failure_is_retained_when_close_also_fails) ... ok
+test_self_and_native_closed_aliases_have_actual_census (__main__.KernelTests.test_self_and_native_closed_aliases_have_actual_census) ... ok
+test_task_children_identity_and_bounds_fail_closed (__main__.KernelTests.test_task_children_identity_and_bounds_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.069s
+
+OK

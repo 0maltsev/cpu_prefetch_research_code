@@ -1,0 +1,119 @@
+{
+  "actual_observation_schema_verified": true,
+  "base_revision": "e167492db8b120cd7d960f6ecde63204de8bfde5",
+  "cases_per_mode": 10,
+  "changed_document_link_failures": [],
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "3775afe2e4f7b25bf7a42881184cb9fe99cb7f50d59795555faaf6a05b7fe2ad",
+      "size_bytes": 257455
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "71d302f24d58f102540d61269452d2659fd8e773018fb2790ad4d66af9571e61",
+      "size_bytes": 208526
+    },
+    {
+      "path": "README.md",
+      "sha256": "610669310d429b11daf75c93f81c9b37747eae0f85196c81dcda4819de633872",
+      "size_bytes": 215438
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "48942a63fe0148da668944b9ade3d0edbed23cf6154e136597ada735b74ecc28",
+      "size_bytes": 234355
+    },
+    {
+      "path": "config/schemas/stage18-original-retirement-v1.schema.json",
+      "sha256": "9f8a968c3eefbf3ac0a1d993c081dc552eed1f87a8c8517273970357aa609bef",
+      "size_bytes": 9528
+    },
+    {
+      "path": "config/stage18/approved-method-d402-d433-a-d442-v1.json",
+      "sha256": "3a7fe1193dadd253033fd6f7596878d41e605b358aa62d0fdb21b2d9ba80fa01",
+      "size_bytes": 2789
+    },
+    {
+      "path": "config/stage18/approved-pilot-custody-d440-v1.json",
+      "sha256": "a58c6f837dc7a7410e295e12a5e87d86ba1d1f0bec29fec482a49a5254599082",
+      "size_bytes": 2698
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "cda073407843cb3ad55de98eb2642866a85c9640b59aea3daf3f5c6925ff9bf1",
+      "size_bytes": 37724
+    },
+    {
+      "path": "docs/decisions/0445-stage18-original-descriptor-and-mapping-retirement.md",
+      "sha256": "39ffe541ff7e8b7eb3be0d389aa07faf7032ed77062254e3438e8ec8eb9e43f6",
+      "size_bytes": 1896
+    },
+    {
+      "path": "docs/evidence/stage18/RETIREMENT-D445-20261201-01/REPORT.md",
+      "sha256": "c00bf511f314bef77971ce91da0f3309ed354797f78c25f11c62f9adfef40ad0",
+      "size_bytes": 2309
+    },
+    {
+      "path": "docs/evidence/stage18/RETIREMENT-D445-20261201-01/debug-tests.log",
+      "sha256": "6f85bc27dae883e0d51980a2ed2ce3743dc20ee9aaf0e1f5822a8ac4a8c4e15d",
+      "size_bytes": 2354
+    },
+    {
+      "path": "docs/evidence/stage18/RETIREMENT-D445-20261201-01/kernel-tests.log",
+      "sha256": "d624b0d0a79be074bd87204d0952ee17b70ad7ef3b14b04d3cc4c29bba3c07ea",
+      "size_bytes": 1218
+    },
+    {
+      "path": "docs/evidence/stage18/RETIREMENT-D445-20261201-01/normal-tests.log",
+      "sha256": "01f25bb2f842e66b1ffcdd05960047e1179965ad4f716b2deeba43fed52fd373",
+      "size_bytes": 2354
+    },
+    {
+      "path": "docs/evidence/stage18/RETIREMENT-D445-20261201-01/repository-checks.log",
+      "sha256": "c5ac475d11be73d1de2d60363c6b0ddd3148a4efd90a66aae9fae959c4b2a455",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/RETIREMENT-D445-20261201-01/software-observation.json",
+      "sha256": "f162fe977830d32968cbe9454affc6441580ec6e661c73d92f02d1f796b1d39e",
+      "size_bytes": 2953
+    },
+    {
+      "path": "docs/evidence/stage18/RETIREMENT-D445-20261201-01/verify_packet.py",
+      "sha256": "3be8c7997071db811f1751d15134ffcf62f81b70b51c0050edd35eef95b1a7bc",
+      "size_bytes": 1863
+    },
+    {
+      "path": "tests/test_stage18_original_retirement_v1.py",
+      "sha256": "1ce33990732ad97b554c7b6dc6897c88872964ede67eebad4c40391608d27dc2",
+      "size_bytes": 11651
+    },
+    {
+      "path": "tools/stage18_checkpoint_channel_v1.py",
+      "sha256": "bdd9f7d7d8d227ed997b78fc80d85d1ea47bba5fa39b3e8289ac6391c6c94f0d",
+      "size_bytes": 14352
+    },
+    {
+      "path": "tools/stage18_encoded_retention_v1.py",
+      "sha256": "2dc773b356f3f0172ad5fea64e6bff6644b13aaa9228296975680b339b09a382",
+      "size_bytes": 23255
+    },
+    {
+      "path": "tools/stage18_original_retirement_v1.py",
+      "sha256": "6ac6bf66edc7714a272f1d9111aef9b067cb08ee9b940fa5f66fae1812f0c754",
+      "size_bytes": 11241
+    },
+    {
+      "path": "tools/stage18_pilot_store_v1.py",
+      "sha256": "03b00b0d1ac9aaf52dc5e73726473d767e27e2b38118edeffa0f421feadc48d9",
+      "size_bytes": 37334
+    }
+  ],
+  "independent_review_required": false,
+  "raw_copy_release_operations": 0,
+  "readiness_state": "BLOCKED",
+  "research_measurements": 0,
+  "stand_commands": 0
+}

@@ -1,0 +1,92 @@
+{
+  "both_processes_original_aliases_clear": true,
+  "checkpoint_ack_authority": false,
+  "checkpoint_binding": {
+    "checkpoint_sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+    "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+    "exact_request_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "execution_ordinal": 0,
+    "program_scope_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "prospective_capture_sha256": "7b22e558c17adff3a3e9b8cdd71d3493fa03f1bcd3743bee2fb1d43f0c830a82",
+    "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+    "session_id": "SOFTWARE_D444",
+    "source_bank_report_sha256": "3e68829aa914938186b18de9e4564aad6cb4c91eb603c11ce68b0d6170f75109",
+    "warmup_run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP",
+    "window_end_monotonic_ns": 676295180261770,
+    "window_start_monotonic_ns": 71495180261770
+  },
+  "encoded_snapshot_sha256": "c128b0becef87f9e6416efffd38b8875425abddd9e98f18723a04cbff8fc642a",
+  "execution_authority": false,
+  "limits": {
+    "deadline_ns": 71586130883334,
+    "maximum_fd_entries": 4096,
+    "maximum_maps_bytes": 1048576
+  },
+  "native": {
+    "child_pids": [],
+    "fd_count": 3,
+    "fd_table_sha256": "691a8339c0570fcda10ccca27fa50a021b30a25124fa07d9ca1d114a59f967b0",
+    "map_bytes": 4514,
+    "map_rows": 50,
+    "maps_sha256": "19ab81a4737a3c3baec2b6014e0a312083c3a1cce4a5fc1332157772073f8e39",
+    "original_aliases_observed": 0,
+    "pid": 5,
+    "start_ticks": 7150412,
+    "task_ids": [
+      5
+    ]
+  },
+  "native_waiting_for_checkpoint_verified": false,
+  "observed_monotonic_ns": 71504192570014,
+  "original_content_hash_rechecked": false,
+  "parent": {
+    "child_pids": [
+      5
+    ],
+    "fd_count": 33,
+    "fd_table_sha256": "6030e8b82e70e5bb4a407a5e8efea1c4f920f375502d036a74c824337dd04df9",
+    "map_bytes": 36567,
+    "map_rows": 297,
+    "maps_sha256": "dd220d82bb7b26380d14c7a8d3cb3736d20b391c750529664ad7b71be64ced4f",
+    "original_aliases_observed": 0,
+    "pid": 4,
+    "start_ticks": 7146179,
+    "task_ids": [
+      4
+    ]
+  },
+  "process_exit_verified": false,
+  "schema_version": "cpu-prefetch-stage18-original-retirement/1",
+  "storage_release_authority": false,
+  "targets": [
+    {
+      "device": 49,
+      "inode": 1019416
+    },
+    {
+      "device": 49,
+      "inode": 1019417
+    },
+    {
+      "device": 49,
+      "inode": 1019418
+    },
+    {
+      "device": 49,
+      "inode": 1019419
+    },
+    {
+      "device": 49,
+      "inode": 1019420
+    },
+    {
+      "device": 49,
+      "inode": 1019421
+    },
+    {
+      "device": 49,
+      "inode": 1019422
+    }
+  ],
+  "transaction_id": "d5129cbb57360529fca40701749185ec"
+}

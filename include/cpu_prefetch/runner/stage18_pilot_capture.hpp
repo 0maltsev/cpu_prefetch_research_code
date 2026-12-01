@@ -54,6 +54,7 @@ public:
       -> protocol::Result<BoundPilotCapture>;
 
 private:
+  friend class PilotSourceChannel;
   friend auto prepare_pilot_capture(std::shared_ptr<const PilotCaptureDefinition>,
                                     const PilotSourcePairPlan&, std::span<const int>)
       -> protocol::Result<OwnedPilotCapture>;

@@ -1,0 +1,23 @@
+test_actual_retained_alias_refuses_even_when_loaded_asserts_closed (__main__.SourceTests.test_actual_retained_alias_refuses_even_when_loaded_asserts_closed) ... ok
+test_borrowed_nonzero_offsets_are_preserved (__main__.SourceTests.test_borrowed_nonzero_offsets_are_preserved) ... ok
+test_constructor_actual_types_bad_scope_limits_and_closed_observer_do_not_leak (__main__.SourceTests.test_constructor_actual_types_bad_scope_limits_and_closed_observer_do_not_leak) ... ok
+test_cpp_peer_acquires_exact_real_sources_without_capture (__main__.SourceTests.test_cpp_peer_acquires_exact_real_sources_without_capture) ... ok
+test_existing_active_pair_is_preserved (__main__.SourceTests.test_existing_active_pair_is_preserved) ... ok
+test_failed_send_before_delivery_still_invalidates (__main__.SourceTests.test_failed_send_before_delivery_still_invalidates) ... ok
+test_loaded_worker_must_really_be_quiescent (__main__.SourceTests.test_loaded_worker_must_really_be_quiescent) ... ok
+test_local_cleanup_failure_withholds_released_after_remote_closure (__main__.SourceTests.test_local_cleanup_failure_withholds_released_after_remote_closure) ... ok
+test_malformed_loaded_fields_and_received_rights_close_without_leaks (__main__.SourceTests.test_malformed_loaded_fields_and_received_rights_close_without_leaks) ... ok
+test_noncanonical_oversized_rights_and_foreign_kernel_credentials (__main__.SourceTests.test_noncanonical_oversized_rights_and_foreign_kernel_credentials) ... ok
+test_original_offset_change_refuses_and_poisons (__main__.SourceTests.test_original_offset_change_refuses_and_poisons) ... ok
+test_parent_deadline_and_loading_cap_cannot_be_extended (__main__.SourceTests.test_parent_deadline_and_loading_cap_cannot_be_extended) ... ok
+test_real_loan_releases_remote_then_local_before_reply_and_preserves_bank (__main__.SourceTests.test_real_loan_releases_remote_then_local_before_reply_and_preserves_bank) ... ok
+test_repeat_is_not_reacquired_and_busy_worker_can_request (__main__.SourceTests.test_repeat_is_not_reacquired_and_busy_worker_can_request) ... ok
+test_request_identity_deadline_authority_and_shape_refuse_before_pair (__main__.SourceTests.test_request_identity_deadline_authority_and_shape_refuse_before_pair) ... ok
+test_timeout_keeps_original_deadline_and_poisons (__main__.SourceTests.test_timeout_keeps_original_deadline_and_poisons) ... ok
+test_uncertain_send_poison_precedes_cleanup_and_retains_primary_diagnostics (__main__.SourceTests.test_uncertain_send_poison_precedes_cleanup_and_retains_primary_diagnostics) ... ok
+test_vector_peak_budget_refuses_without_poison_or_transfer (__main__.SourceTests.test_vector_peak_budget_refuses_without_poison_or_transfer) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 287.576s
+
+OK

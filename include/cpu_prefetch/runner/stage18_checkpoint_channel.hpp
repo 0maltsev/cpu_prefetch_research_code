@@ -23,7 +23,9 @@ struct PilotCheckpointAcknowledgement final {
   stage17::ArtifactBinding receipt;
 };
 // Cold fixed Stage18 protocol. Owns a duplicate of the authenticated local
-// endpoint. The qualified caller separately owns/admits the worker, original
+// endpoint. D438 also authenticates every reply through SCM_CREDENTIALS;
+// endpoint-creation SO_PEERCRED alone is insufficient.
+// The qualified caller separately owns/admits the worker, original
 // window, source bank, storage policy and exact release. No dispatch, source FD
 // transfer, hardware, deletion, final custody or execution authority is supplied.
 // Single threaded; a failed exchange cannot be retried on this object. FULL and

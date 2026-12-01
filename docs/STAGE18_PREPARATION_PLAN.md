@@ -73,6 +73,22 @@ review/access, actual stand qualification/resources/runtime and exact admission
 remain. SSH is working and the observed stand has no active research service.
 [Evidence and current scope](evidence/stage18/CHANNEL-D437-20261201-01/REPORT.md).
 
+**D438 update:** source FD transfer now uses its own fixed protocol. All31 native
+source and63 native checkpoint cases pass normally/ASan/UBSan;18 source-parent
+cases pass normally/Python debug allocation, including the sanitized native peer.
+Both native channels authenticate every reply with kernel SCM_CREDENTIALS,
+rejecting a reproduced foreign-PID offer/release/ACK gap. The parent
+lends two original sealed read-only sources; native loads through D414/D415 and
+closes its received descriptors before reporting LOADED. Actual pinned-worker FD
+table and unchanged offsets establish remote release before parent pair cleanup;
+only the subsequent RELEASED reply allows native acquisition to return owned
+vectors. Uncertain attempted loans poison the source owner before local cleanup.
+The channel executes no capture, hardware or admission. See [verification and
+remaining launch work](evidence/stage18/SOURCES-D438-20261201-01/REPORT.md). The full
+native session/dispatcher, bounded encoded retention and final family/cleanup/exit
+route, reviewer trust/access/review, physical qualification and exact resource,
+measured total runtime and release/readiness admission remain required.
+
 | Step | Work and completion evidence | Current status |
 | --- | --- | --- |
 | 1 | Preserve the180 captures,1440 verified originals, final restoration and signed exit. | DONE: [Stage17 completion](evidence/stage17/PILOT-D386-COMPLETE-20261129-01/REPORT.md). |

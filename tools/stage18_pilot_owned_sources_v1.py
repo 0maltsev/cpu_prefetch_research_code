@@ -167,6 +167,17 @@ class _Owner:
         need(soft==resource.RLIM_INFINITY or len(os.listdir('/proc/self/fd'))+overhead+self._reserve<=soft,
              'actual FD limit cannot cover pair/control overhead and requested reserve')
 
+    def _invalidate_remote_transfer(self,pair):
+        """Latch an uncertain remote-descriptor lifetime; never admit another pair.
+
+        The source-channel owner calls this before local cleanup after an
+        incomplete transferred loan. Original source bytes remain unchanged.
+        """
+        self._identity()
+        need(type(pair) is _Pair and pair._owner is self and self._active is pair,
+             'only the active transferred pair can invalidate its owner')
+        self._failed=True
+
     def report(self):self._check();return self._report
 
     def proof(self):

@@ -414,6 +414,10 @@ target_link_libraries(cpu_prefetch_stage18_pilot_session PUBLIC
 add_library(cpu_prefetch_stage18_checkpoint_channel STATIC src/runner/stage18_checkpoint_channel.cpp)
 target_link_libraries(cpu_prefetch_stage18_checkpoint_channel PUBLIC
   cpu_prefetch_stage18_pilot_session cpu_prefetch::runner PRIVATE cpu_prefetch_project_options)
+# D438 separate sealed-source handoff; no native session/dispatcher authority.
+add_library(cpu_prefetch_stage18_source_channel STATIC src/runner/stage18_source_channel.cpp)
+target_link_libraries(cpu_prefetch_stage18_source_channel PUBLIC
+  cpu_prefetch_stage18_pilot_session cpu_prefetch::workload PRIVATE cpu_prefetch_project_options)
 add_library(cpu_prefetch_stage18_pilot_worker STATIC src/runner/stage18_pilot_worker.cpp)
 target_link_libraries(cpu_prefetch_stage18_pilot_worker PUBLIC
   cpu_prefetch_stage18_pilot_publication PRIVATE cpu_prefetch_project_options)
@@ -2297,6 +2301,22 @@ if(BUILD_TESTING)
   add_executable(cpu_prefetch_stage18_checkpoint_peer tests/stage18_checkpoint_peer.cpp)
   target_link_libraries(cpu_prefetch_stage18_checkpoint_peer PRIVATE
     cpu_prefetch_stage18_checkpoint_channel cpu_prefetch_project_options)
+  add_executable(cpu_prefetch_stage18_source_channel_tests tests/stage18_source_channel_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_source_channel_tests PRIVATE
+    cpu_prefetch_stage18_source_channel cpu_prefetch_project_options GTest::gtest_main)
+  add_executable(cpu_prefetch_stage18_source_peer tests/stage18_source_peer.cpp)
+  target_link_libraries(cpu_prefetch_stage18_source_peer PRIVATE
+    cpu_prefetch_stage18_source_channel cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_native_source_channel_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_source_channel_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_source_channel_tests>")
+  set_tests_properties(analysis.stage18_native_source_channel_v1 PROPERTIES
+    LABELS "analysis;pilot;control;schedule;synthetic;python" TIMEOUT 300)
+  add_test(NAME analysis.stage18_source_channel_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_source_channel_v1.py"
+      --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_source_peer>")
+  set_tests_properties(analysis.stage18_source_channel_v1 PROPERTIES
+    LABELS "analysis;pilot;control;schedule;synthetic;python" TIMEOUT 600)
   add_executable(cpu_prefetch_stage18_pilot_worker_tests tests/stage18_pilot_worker_test.cpp)
   target_compile_definitions(cpu_prefetch_stage18_pilot_worker_tests PRIVATE CPU_PREFETCH_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
   target_link_libraries(cpu_prefetch_stage18_pilot_worker_tests PRIVATE
@@ -3008,7 +3028,11 @@ set(
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_session.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_checkpoint_channel.hpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_source_channel.hpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_checkpoint_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_source_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_source_channel_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_source_peer.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_channel_test.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_peer.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_session_test.cpp"
@@ -3379,6 +3403,9 @@ set(
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_worker_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
   "${PROJECT_SOURCE_DIR}/src/runner/stage18_checkpoint_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_source_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_source_channel_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_source_peer.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_channel_test.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_peer.cpp"
   "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_session_test.cpp"

@@ -12,6 +12,7 @@
 #include <poll.h>
 #include <stdexcept>
 #include <sys/socket.h>
+#include <sys/wait.h>
 #include <thread>
 #include <time.h>
 #include <unistd.h>
@@ -271,6 +272,42 @@ TEST_F(Stage18CheckpointSoftware, AuthenticatesKernelPidUidGidAndOwnsCloexecDupl
   EXPECT_GE(::fcntl(sockets.controller.get(), F_GETFD), 0);
 }
 
+TEST_F(Stage18CheckpointSoftware, ForeignPidAckRejectedWhileSocketCreatorRemainsAlive) {
+  ucred creator{};
+  socklen_t size = sizeof(creator);
+  ASSERT_EQ(::getsockopt(channel->reserved_descriptor(), SOL_SOCKET, SO_PEERCRED,
+                         &creator, &size),
+            0);
+  ASSERT_EQ(size, sizeof(creator));
+  ASSERT_EQ(creator.pid, ::getpid());
+  const auto result = exchange([&](const O& request) {
+    const auto raw = canonical(V(acknowledgement(request)));
+    const auto descriptor = sockets.controller.get();
+    const auto* bytes = raw.data();
+    const auto count = raw.size();
+    const auto expected = static_cast<ssize_t>(count);
+    const auto child = ::fork();
+    need(child >= 0, "test foreign ACK sender fork failed");
+    // The creator remains alive in exchange(). Only the real per-message PID
+    // differs. The child uses async-signal-safe send/_exit without C++ cleanup.
+    if (child == 0)
+      ::_exit(::send(descriptor, bytes, count, MSG_NOSIGNAL) == expected ? 0 : 1);
+    int status{};
+    pid_t waited{};
+    do {
+      waited = ::waitpid(child, &status, 0);
+    } while (waited < 0 && errno == EINTR);
+    need(waited == child && WIFEXITED(status) && WEXITSTATUS(status) == 0,
+         "test foreign ACK sender did not send and exit successfully");
+    return std::string{}; // The foreign process already sent the only ACK.
+  });
+  rejected(result);
+  no_io([&] {
+    rejected(
+        channel->exchange(identity(), checkpoint(), native(), now() + 1'000'000'000U));
+  });
+}
+
 TEST(Stage18CheckpointFactorySoftware, RejectsWrongPidNonSocketAndWrongSocketType) {
   Pair sockets;
   const auto wrong_pid = ::getpid() == 1 ? 2 : 1;
@@ -360,7 +397,7 @@ TEST_F(Stage18CheckpointSoftware, ClosingChannelPreservesBorrowedCallerDescripto
 }
 
 TEST_F(Stage18CheckpointSoftware,
-       ParentPasscredLeavesNativeAcknowledgementAncillaryFree) {
+       ParentPasscredPreservesAuthenticatedNativeKernelCredentials) {
   const int enabled = 1;
   ASSERT_EQ(::setsockopt(sockets.controller.get(), SOL_SOCKET, SO_PASSCRED, &enabled,
                          sizeof(enabled)),
@@ -370,7 +407,7 @@ TEST_F(Stage18CheckpointSoftware,
   ASSERT_EQ(::getsockopt(channel->reserved_descriptor(), SOL_SOCKET, SO_PASSCRED,
                          &native_passcred, &size),
             0);
-  EXPECT_EQ(native_passcred, 0);
+  EXPECT_EQ(native_passcred, 1);
   ASSERT_TRUE(accept());
   EXPECT_FALSE(channel->failed());
   EXPECT_EQ(channel->next_ordinal(), 1U);

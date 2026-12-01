@@ -85,7 +85,11 @@ void peer(int fd, int controller) {
            credentials.uid == ::geteuid() && credentials.gid == ::getegid(),
        "Stage18 channel peer credentials differ");
 }
-auto receive(int fd) -> std::string {
+struct ReceiveContext final {
+  int fd, controller_pid;
+};
+auto receive(ReceiveContext request) -> std::string {
+  const auto [fd, controller_pid] = request;
   std::array<char, kPilotCheckpointPacketBytes> bytes{};
   alignas(cmsghdr) std::array<unsigned char, 256U> ancillary{};
   iovec vector{bytes.data(), bytes.size()};
@@ -96,7 +100,16 @@ auto receive(int fd) -> std::string {
   message.msg_controllen = ancillary.size();
   const auto count = ::recvmsg(fd, &message, MSG_DONTWAIT | MSG_CMSG_CLOEXEC);
   bool unexpected = false;
+  std::size_t credentials = 0U;
   for (auto* c = CMSG_FIRSTHDR(&message); c != nullptr; c = CMSG_NXTHDR(&message, c)) {
+    if (c->cmsg_level == SOL_SOCKET && c->cmsg_type == SCM_CREDENTIALS &&
+        c->cmsg_len == CMSG_LEN(sizeof(ucred))) {
+      ++credentials;
+      const auto* observed = reinterpret_cast<const ucred*>(CMSG_DATA(c));
+      unexpected = unexpected || observed->pid != controller_pid ||
+                   observed->uid != ::geteuid() || observed->gid != ::getegid();
+      continue;
+    }
     unexpected = true;
     if (c->cmsg_level == SOL_SOCKET && c->cmsg_type == SCM_RIGHTS &&
         c->cmsg_len >= CMSG_LEN(0U)) {
@@ -107,7 +120,8 @@ auto receive(int fd) -> std::string {
     }
   }
   need(count > 0 && static_cast<std::size_t>(count) <= bytes.size() &&
-           (message.msg_flags & (MSG_TRUNC | MSG_CTRUNC)) == 0 && !unexpected,
+           (message.msg_flags & (MSG_TRUNC | MSG_CTRUNC)) == 0 && !unexpected &&
+           credentials == 1U,
        "Stage18 acknowledgement empty, oversized or descriptor-bearing");
   return {bytes.data(), static_cast<std::size_t>(count)};
 }
@@ -167,6 +181,10 @@ auto PilotCheckpointChannel::create(PilotCheckpointChannelContext context)
     state->context = std::move(context);
     state->fd = ::fcntl(state->context.descriptor, F_DUPFD_CLOEXEC, 3);
     need(state->fd > 2, "Stage18 channel duplication failed");
+    const int enabled = 1;
+    need(::setsockopt(state->fd, SOL_SOCKET, SO_PASSCRED, &enabled, sizeof(enabled)) ==
+             0,
+         "Stage18 checkpoint per-message credentials unavailable");
     static_cast<void>(state->window(state->context.scope.window_end_monotonic_ns));
     peer(state->fd, state->context.controller_pid);
     return protocol::Result<std::shared_ptr<PilotCheckpointChannel>>::success(
@@ -233,7 +251,7 @@ auto PilotCheckpointChannel::exchange(PilotCheckpointIdentity incoming_identity,
              static_cast<ssize_t>(request.size()),
          "Stage18 request not sent atomically");
     s.ready({.event = POLLIN, .deadline = deadline});
-    const auto raw = receive(s.fd);
+    const auto raw = receive({.fd = s.fd, .controller_pid = s.context.controller_pid});
     auto parsed = protocol::json::parse(raw);
     need(parsed.has_value() && parsed.value().as_object() != nullptr,
          "Stage18 acknowledgement is not an object");

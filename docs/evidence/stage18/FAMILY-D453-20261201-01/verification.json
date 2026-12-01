@@ -1,0 +1,35 @@
+{
+  "actual_native_captures": 0,
+  "base_revision": "c9665550a7b2613c3d87c2b076a556569a5e48b2",
+  "cases_per_mode": 8,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "1744d24968fbd1fafb6c268de381b4643097eaff6a11c2a2efe4fdc0198ee11c",
+      "size_bytes": 264299
+    },
+    {
+      "path": "tools/stage18_native_family_projection_v1.py",
+      "sha256": "cbdeb062d67892f260c1235394a9a2cc68408aa9d8982453847cc4373f746e03",
+      "size_bytes": 11082
+    },
+    {
+      "path": "tests/test_stage18_native_family_projection_v1.py",
+      "sha256": "dc4e278912fe9eeb92820d3a268dd6b364ed76d2de6675bd379db038e5759852",
+      "size_bytes": 8895
+    },
+    {
+      "path": "docs/decisions/0453-stage18-native-family-ledger-projection.md",
+      "sha256": "dfefb230ad7750be29f56455c046f42a6a0c74b8d100406caea29893b87be6e2",
+      "size_bytes": 2393
+    }
+  ],
+  "full_scripted_family_frames": 1440,
+  "implementation_schemas": 494,
+  "normal_exit_code": 0,
+  "python_debug_exit_code": 0,
+  "readiness_state": "BLOCKED",
+  "repository_checks_exit_code": 0,
+  "research_measurements": 0
+}

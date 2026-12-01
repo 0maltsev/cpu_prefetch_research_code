@@ -1,0 +1,19 @@
+.E......
+======================================================================
+ERROR: test_exact_complete_metadata_equals_original_d425_input (__main__.ProjectionTests.test_exact_complete_metadata_equals_original_d425_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_family_projection_v1.py", line 82, in test_exact_complete_metadata_equals_original_d425_input
+    report=projection.family.validate_family(**arguments)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_family_v1.py", line 200, in validate_family
+    exact(source['offered_count'],counts['offered'],'source offered count');need(counts['offered']==counts['accepted']+counts['full'] and counts['offered']<=scheduled['maximum_offered_count'],'phase accepted/FULL/count ceiling differs')
+                                                                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_family_v1.py", line 38, in need
+    if not value:raise Error(message)
+                 ^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_family_v1.Error: Stage18 family: phase accepted/FULL/count ceiling differs
+
+----------------------------------------------------------------------
+Ran 8 tests in 21.787s
+
+FAILED (errors=1)

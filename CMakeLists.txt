@@ -2552,6 +2552,10 @@ if(BUILD_TESTING)
     LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
   add_test(NAME analysis.stage18_pilot_metadata_audit_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_audit_v1.py")
+  add_test(NAME analysis.stage18_native_family_projection_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_family_projection_v1.py")
+  set_tests_properties(analysis.stage18_native_family_projection_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 300)
   set_tests_properties(analysis.stage18_pilot_metadata_audit_v1 PROPERTIES
     LABELS "analysis;pilot;synthetic;python" TIMEOUT 120)
   add_test(NAME analysis.stage18_archive_predictor_v1

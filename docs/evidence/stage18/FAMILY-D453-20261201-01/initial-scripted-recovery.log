@@ -1,0 +1,47 @@
+.E...E..
+======================================================================
+ERROR: test_exact_complete_metadata_equals_original_d425_input (__main__.ProjectionTests.test_exact_complete_metadata_equals_original_d425_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_family_projection_v1.py", line 70, in test_exact_complete_metadata_equals_original_d425_input
+    result=self.call()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_family_projection_v1.py", line 67, in call
+    args.update(changes);return projection.project(**args)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_native_family_projection_v1.py", line 118, in project
+    need(all(r[k] for k in ('recovery_verified','application_verified','restoration_attempted',
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'hardware_restored','restoration_timing_verified')) and not r['restoration_interval_conservative'],
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'whole plot recovery/application/restoration not verified')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_native_family_projection_v1.py", line 18, in need
+    if not ok:raise Error('Stage18 native family projection: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_native_family_projection_v1.Error: Stage18 native family projection: whole plot recovery/application/restoration not verified
+
+======================================================================
+ERROR: test_prefix_preserves_all_prepared_cleanup_without_inventing_frames (__main__.ProjectionTests.test_prefix_preserves_all_prepared_cleanup_without_inventing_frames)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_family_projection_v1.py", line 84, in test_prefix_preserves_all_prepared_cleanup_without_inventing_frames
+    result=self.call(count=1)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_family_projection_v1.py", line 67, in call
+    args.update(changes);return projection.project(**args)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_native_family_projection_v1.py", line 118, in project
+    need(all(r[k] for k in ('recovery_verified','application_verified','restoration_attempted',
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'hardware_restored','restoration_timing_verified')) and not r['restoration_interval_conservative'],
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'whole plot recovery/application/restoration not verified')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_native_family_projection_v1.py", line 18, in need
+    if not ok:raise Error('Stage18 native family projection: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_native_family_projection_v1.Error: Stage18 native family projection: whole plot recovery/application/restoration not verified
+
+----------------------------------------------------------------------
+Ran 8 tests in 20.467s
+
+FAILED (errors=2)

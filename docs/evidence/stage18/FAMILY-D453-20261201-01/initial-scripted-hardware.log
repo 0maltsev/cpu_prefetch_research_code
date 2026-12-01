@@ -1,0 +1,43 @@
+.E...E..
+======================================================================
+ERROR: test_exact_complete_metadata_equals_original_d425_input (__main__.ProjectionTests.test_exact_complete_metadata_equals_original_d425_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_family_projection_v1.py", line 71, in test_exact_complete_metadata_equals_original_d425_input
+    result=self.call()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_family_projection_v1.py", line 68, in call
+    args.update(changes);return projection.project(**args)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_native_family_projection_v1.py", line 121, in project
+    need(all(h[k] for k in ('identity_verified','entry_succeeded','restoration_attempted','restoration_verified')),
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'actual whole plot hardware boundary failed')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_native_family_projection_v1.py", line 18, in need
+    if not ok:raise Error('Stage18 native family projection: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_native_family_projection_v1.Error: Stage18 native family projection: actual whole plot hardware boundary failed
+
+======================================================================
+ERROR: test_prefix_preserves_all_prepared_cleanup_without_inventing_frames (__main__.ProjectionTests.test_prefix_preserves_all_prepared_cleanup_without_inventing_frames)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_family_projection_v1.py", line 85, in test_prefix_preserves_all_prepared_cleanup_without_inventing_frames
+    result=self.call(count=1)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_family_projection_v1.py", line 68, in call
+    args.update(changes);return projection.project(**args)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_native_family_projection_v1.py", line 121, in project
+    need(all(h[k] for k in ('identity_verified','entry_succeeded','restoration_attempted','restoration_verified')),
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'actual whole plot hardware boundary failed')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_native_family_projection_v1.py", line 18, in need
+    if not ok:raise Error('Stage18 native family projection: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_native_family_projection_v1.Error: Stage18 native family projection: actual whole plot hardware boundary failed
+
+----------------------------------------------------------------------
+Ran 8 tests in 22.705s
+
+FAILED (errors=2)

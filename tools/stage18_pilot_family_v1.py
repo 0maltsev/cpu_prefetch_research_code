@@ -38,9 +38,10 @@ def need(value,message):
     if not value:raise Error(message)
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=3)
 def _validator(kind):
-    name='stage18-pilot-family-'+('capture-v1.schema.json' if kind=='frame' else 'v1.schema.json')
+    name=('stage18-demo-family-v1.schema.json' if kind=='demo-family' else
+          'stage18-pilot-family-'+('capture-v1.schema.json' if kind=='frame' else 'v1.schema.json'))
     with (capture.phase.ROOT/'config/schemas'/name).open('rb') as f:raw=f.read(1024**2+1)
     need(len(raw)<=1024**2,'bounded family schema required')
     schema=json.loads(raw);Draft202012Validator.check_schema(schema);return Draft202012Validator(schema)
@@ -113,25 +114,30 @@ def _interval(region):
 def _overlap(a,b):return a[0]<b[1] and b[0]<a[1]
 
 
-def validate_family(*,declaration,frames,native_result,hardware_control,maximum_frame_bytes,maximum_metadata_bytes,
-                    maximum_metadata_nodes,maximum_total_frame_bytes,deadline_ns):
+def _validate_family(*,declaration,frames,native_result,hardware_control,maximum_frame_bytes,maximum_metadata_bytes,
+                    maximum_metadata_nodes,maximum_total_frame_bytes,deadline_ns,_demo=False):
     try:
         before(deadline_ns);uint(maximum_total_frame_bytes,'total frame byte budget',minimum=1,maximum=2**63-1)
         uint(maximum_frame_bytes,'frame byte budget',minimum=1,maximum=2**63-1)
         declaration=capture.phase.tail.inputs.verify(declaration,deadline_ns=deadline_ns);digest=sha(declaration)
+        is_demo=declaration['schema_version']=='cpu-prefetch-stage18-demo-input-declaration/1'
+        need(is_demo is _demo,'family public profile/declaration differs')
+        captures=len(declaration['captures']);context_count=len(declaration['shared_contexts'])
+        plots_count=len(declaration['whole_plots']);source_count=len(declaration['schedules'])
+        native_schema='cpu-prefetch-stage18-demo-family-observations/1' if _demo else NATIVE
         meta=_copy(native_result,maximum_metadata_bytes,maximum_metadata_nodes,deadline_ns)
         hardware=_copy(hardware_control,maximum_metadata_bytes,maximum_metadata_nodes,deadline_ns);prestate=_hardware(hardware)
         obj(meta,'schema_version declaration_sha256 family_id boot_id clock_suite_id status whole_plots contexts execution_authority phase18_authority','family observations')
-        exact(meta['schema_version'],NATIVE,'family original format');exact(meta['declaration_sha256'],digest,'family declaration')
+        exact(meta['schema_version'],native_schema,'family original format');exact(meta['declaration_sha256'],digest,'family declaration')
         exact(meta['clock_suite_id'],capture.phase.kernel.raw.CLOCK_SUITE_ID,'one MONOTONIC_RAW clock domain')
         for k in ('family_id','boot_id'):need(type(meta[k]) is str and 0<len(meta[k])<=256,'explicit family/boot identity required')
         for k in ('execution_authority','phase18_authority'):exact(meta[k],False,'family observations grant no authority')
         need(meta['status'] in ('COMPLETE','STOPPED'),'explicit complete/stopped status required')
-        need(type(meta['whole_plots']) is list and len(meta['whole_plots'])<=16 and type(meta['contexts']) is list and len(meta['contexts'])<=48,'bounded plot/context observations required')
+        need(type(meta['whole_plots']) is list and len(meta['whole_plots'])<=plots_count and type(meta['contexts']) is list and len(meta['contexts'])<=context_count,'bounded plot/context observations required')
         contexts={}
         for c in meta['contexts']:
             obj(c,'shared_context_ordinal begin_absolute_nanoseconds release_begin_absolute_nanoseconds release_end_absolute_nanoseconds cleanup','context lifetime')
-            i=uint(c['shared_context_ordinal'],'context ordinal',maximum=47);need(i not in contexts,'duplicate context lifetime')
+            i=uint(c['shared_context_ordinal'],'context ordinal',maximum=context_count-1);need(i not in contexts,'duplicate context lifetime')
             times=[uint(c[k],k) for k in ('begin_absolute_nanoseconds','release_begin_absolute_nanoseconds','release_end_absolute_nanoseconds')]
             need(times[0]<times[1]<=times[2],'context lifetime/release clock order differs');contexts[i]=c
         plots={};previous_restore=None
@@ -155,14 +161,14 @@ def validate_family(*,declaration,frames,native_result,hardware_control,maximum_
             start=plots[0]['recovery']['begin_absolute_nanoseconds']
             end=max([p['restore_end_absolute_nanoseconds'] for p in plots.values()]+[c['release_end_absolute_nanoseconds'] for c in contexts.values()])
             need(end-start<=declaration['operational_cap_ns'],'recorded family span exceeds prospective cap')
-        seen={};sources={};plot_bounds={};control_hashes=set();capture_hashes=set();replay_contexts={};previous_end=None;count=total=unresolved=0;failed=None;source_bank=None
+        seen={};sources={};plot_bounds={};control_hashes=set();capture_hashes=set();replay_contexts={};previous_end=None;count=total=unresolved=0;failed=None;first_estimability_failure=None;failed_estimability=0;source_bank=None
         stream_hash=hashlib.sha256();totals=[dict(offered=0,accepted=0,full=0) for _ in range(2)];warm_loss=0
         iterator=iter(frames)
         while True:
             before(deadline_ns)
             try:frame=next(iterator)
             except StopIteration:break
-            before(deadline_ns);need(count<1440,'extra capture after full matrix');need(failed is None,'capture after first known failed measurement gate')
+            before(deadline_ns);need(count<captures,'extra capture after full matrix');need(failed is None,'capture after first known failed measurement gate')
             frame=_copy(frame,maximum_frame_bytes,maximum_metadata_nodes,deadline_ns)
             need(next(_validator('frame').iter_errors(frame),None) is None,'family frame schema differs')
             raw=capture.phase.tail.inputs.archive.canonical(frame);total+=len(raw);need(total<=maximum_total_frame_bytes,'total frame byte budget exceeded')
@@ -215,27 +221,41 @@ def validate_family(*,declaration,frames,native_result,hardware_control,maximum_
                             need(not _overlap(private,_interval(dict(address=mapping['mapping']['address'],bytes=mapping['requested']['bytes']))),'private/guard/monitor overlaps a live persistent context')
             gate=frame['measurement_estimability_gate'];full=frame['phase_counts'][1]['full']
             if full:exact(gate,'FAIL','measurement FULL fails separate gate')
-            if gate=='FAIL':failed=count
+            if gate=='FAIL':
+                if first_estimability_failure is None:first_estimability_failure=count
+                failed_estimability+=1
+                if not _demo or full:failed=count
             if gate=='UNRESOLVED':unresolved+=1
             if frame['phase_counts'][0]['full']:warm_loss+=1
             count+=1
         exact(set(contexts),set(seen),'all and only observed contexts');exact(set(plots),set(plot_bounds),'all and only observed plots')
         if meta['status']=='COMPLETE':
-            need(count==1440 and failed is None,'complete matrix requires1440 captures without known failed gate')
-            need(len(contexts)==48 and len(plots)==16 and len(sources)==288 and all(c['count']==30 for c in seen.values()),'complete paired population differs')
-        else:need(count<1440 or failed==1439,'stopped status requires incomplete prefix or terminal failure')
+            need(count==captures and failed is None,'complete matrix requires all captures without a stopping gate')
+            need(len(contexts)==context_count and len(plots)==plots_count and len(sources)==source_count and all(c['count']==30 for c in seen.values()),'complete paired population differs')
+        else:need(count<captures or failed==captures-1,'stopped status requires incomplete prefix or terminal failure')
         for i,ci in contexts.items():
             for j,cj in contexts.items():
                 if j<=i:continue
                 if _overlap((ci['begin_absolute_nanoseconds'],ci['release_end_absolute_nanoseconds']),(cj['begin_absolute_nanoseconds'],cj['release_end_absolute_nanoseconds'])):
                     for a in seen[i]['regions']:
                         for b in seen[j]['regions']:need(not _overlap(_interval(dict(address=a['address'],bytes=a['bytes'])),_interval(dict(address=b['address'],bytes=b['bytes']))),'simultaneous shared contexts overlap')
-        result=dict(schema_version=SCHEMA,status=meta['status'],declaration_sha256=digest,family_observations_sha256=sha(meta),
+        result=dict(schema_version='cpu-prefetch-stage18-demo-family/1' if _demo else SCHEMA,status=meta['status'],declaration_sha256=digest,family_observations_sha256=sha(meta),
             family_id=meta['family_id'],boot_id=meta['boot_id'],capture_frame_stream_sha256=stream_hash.hexdigest(),capture_frame_bytes=total,
             captures_checked=count,contexts_checked=len(contexts),whole_plots_checked=len(plots),paired_sources_checked=len(sources),
             phase_count_totals=totals,unresolved_estimability_count=unresolved,warmup_full_capture_count=warm_loss,first_failed_gate_ordinal=failed,
             recorded_family_consistency_verified=True,recorded_context_lifetime_consistency_verified=True,recorded_restore_readbacks_verified=True,
             recorded_recovery_intervals_verified=True,**{k:False for k in FALSE_FLAGS})
-        need(next(_validator('family').iter_errors(result),None) is None,'family result schema differs');before(deadline_ns);return result
+        if _demo:
+            result.update(exploratory_only=True,formal_d402_credit=False,
+                first_failed_estimability_ordinal=first_estimability_failure,failed_estimability_count=failed_estimability)
+        need(next(_validator('demo-family' if _demo else 'family').iter_errors(result),None) is None,'family result schema differs');before(deadline_ns);return result
     except Error:raise
     except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error
+
+
+def validate_family(*,declaration,frames,native_result,hardware_control,maximum_frame_bytes,maximum_metadata_bytes,
+                    maximum_metadata_nodes,maximum_total_frame_bytes,deadline_ns):
+    return _validate_family(declaration=declaration,frames=frames,native_result=native_result,
+        hardware_control=hardware_control,maximum_frame_bytes=maximum_frame_bytes,
+        maximum_metadata_bytes=maximum_metadata_bytes,maximum_metadata_nodes=maximum_metadata_nodes,
+        maximum_total_frame_bytes=maximum_total_frame_bytes,deadline_ns=deadline_ns,_demo=False)

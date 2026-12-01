@@ -18,9 +18,9 @@ def need(ok,message):
     if not ok:raise Error('Stage18 native family projection: '+message)
 
 
-@lru_cache(maxsize=1)
-def _validator():
-    path=family.capture.phase.ROOT/'config/schemas/stage18-native-session-ledger-v2.schema.json'
+@lru_cache(maxsize=2)
+def _validator(demo=False):
+    path=family.capture.phase.ROOT/'config/schemas'/('stage18-demo-native-session-ledger-v1.schema.json' if demo else 'stage18-native-session-ledger-v2.schema.json')
     raw=path.read_bytes();need(len(raw)<=1024**2,'bounded native ledger schema required')
     schema=json.loads(raw);schema.pop('oneOf');schema['$ref']='#/$defs/ledger'
     Draft202012Validator.check_schema(schema);return Draft202012Validator(schema)
@@ -32,9 +32,9 @@ def _clock(value,label):
     return family.uint(value['absolute_nanoseconds'],label)
 
 
-def project(*,declaration,ledger,expected_scope,observation_binding,hardware_control,
+def _project(*,declaration,ledger,expected_scope,observation_binding,hardware_control,
             store_scope_sha256,execution_admission_sha256,retained_ordinals,
-            maximum_metadata_bytes,maximum_metadata_nodes,deadline_ns):
+            maximum_metadata_bytes,maximum_metadata_nodes,deadline_ns,_demo=False):
     """Return D425 metadata and all original shared cleanup observations.
 
     ``retained_ordinals`` is the complete parent-verified released prefix, not a
@@ -46,10 +46,14 @@ def project(*,declaration,ledger,expected_scope,observation_binding,hardware_con
     try:
         before=family.before;before(deadline_ns)
         declaration=family.capture.phase.tail.inputs.verify(declaration,deadline_ns=deadline_ns)
+        is_demo=declaration['schema_version']=='cpu-prefetch-stage18-demo-input-declaration/1'
+        need(is_demo is _demo,'projection public profile/declaration differs')
+        captures=len(declaration['captures']);contexts_count=len(declaration['shared_contexts'])
+        plots_count=len(declaration['whole_plots'])
         copy=lambda v:family._copy(v,maximum_metadata_bytes,maximum_metadata_nodes,deadline_ns)
         ledger=copy(ledger);expected_scope=copy(expected_scope);binding=copy(observation_binding)
         hardware=copy(hardware_control);prestate=family._hardware(hardware)
-        need(next(_validator().iter_errors(ledger),None) is None,'encoded native ledger schema differs')
+        need(next(_validator(_demo).iter_errors(ledger),None) is None,'encoded native ledger schema differs')
         family.obj(binding,'family_id boot_id','observed native host binding')
         need(ledger['binding']==expected_scope and ledger['binding']['declaration_sha256']==family.sha(declaration),
              'native original scope/declaration differs')
@@ -66,7 +70,7 @@ def project(*,declaration,ledger,expected_scope,observation_binding,hardware_con
         need(type(retained_ordinals) is tuple and all(type(i) is int for i in retained_ordinals)
              and retained_ordinals==tuple(range(result['analyzed'])),
              'all and only acknowledged retained prefix required')
-        need(result['analyzed']<=result['retained']<=result['attempted']<=1440
+        need(result['analyzed']<=result['retained']<=result['attempted']<=captures
              and result['restoration_verified'] and result['cleanup_attempted'] and result['cleanup_verified'],
              'native prefix/restoration/cleanup incomplete')
         n=len(retained_ordinals)
@@ -80,7 +84,7 @@ def project(*,declaration,ledger,expected_scope,observation_binding,hardware_con
         context_ids={row['shared_context_ordinal'] for row in declaration['captures'][:n]}
         plot_ids={row['whole_plot_ordinal'] for row in declaration['captures'][:n]}
         cleanups={};contexts=[];unobserved=[]
-        need(len(ledger['contexts'])==48,'complete shared-context cleanup census required')
+        need(len(ledger['contexts'])==contexts_count,'complete shared-context cleanup census required')
         for ordinal,row in enumerate(ledger['contexts']):
             before(deadline_ns);need(row['ordinal']==ordinal,'shared context census order differs')
             if not row['preparation_entered']:
@@ -111,7 +115,7 @@ def project(*,declaration,ledger,expected_scope,observation_binding,hardware_con
         plots=[]
         for i,(r,h) in enumerate(zip(ledger['recovery'],ledger['hardware'],strict=True)):
             before(deadline_ns)
-            need(i<16 and r['ordinal']==h['ordinal']==i,'whole plot original order differs')
+            need(i<plots_count and r['ordinal']==h['ordinal']==i,'whole plot original order differs')
             expected=declaration['whole_plots'][i]
             need(r['profile']=='BASELINE_H0_THEN_APPLY' and h['requested_state']==expected['requested_hardware_state'],
                  'whole plot recovery/state differs')
@@ -142,8 +146,13 @@ def project(*,declaration,ledger,expected_scope,observation_binding,hardware_con
                     independent_restore_observations=[dict(v,read_succeeded=True) for v in h['independent_restore_observations']]))
         need(plot_ids=={p['whole_plot_ordinal'] for p in plots},'retained whole plot restoration missing')
         complete=result['stop']==1
-        need(not complete or n==1440,'complete native result lacks full retained matrix')
-        native=dict(schema_version=family.NATIVE,declaration_sha256=family.sha(declaration),**binding,
+        need(not complete or n==captures,'complete native result lacks full retained matrix')
+        if _demo and complete:
+            need(all(result[k]==captures for k in ('attempted','completed','retained','analyzed'))
+                 and result['plots_attempted']==result['restoration_attempts']==plots_count
+                 and not any(result[k] for k in ('clock_or_deadline_failed','archive_failed','validation_failed')),
+                 'complete demo native census/operational status differs')
+        native=dict(schema_version='cpu-prefetch-stage18-demo-family-observations/1' if _demo else family.NATIVE,declaration_sha256=family.sha(declaration),**binding,
             clock_suite_id=family.capture.phase.kernel.raw.CLOCK_SUITE_ID,status='COMPLETE' if complete else 'STOPPED',
             whole_plots=plots,contexts=contexts,execution_authority=False,phase18_authority=False)
         before(deadline_ns)
@@ -154,3 +163,13 @@ def project(*,declaration,ledger,expected_scope,observation_binding,hardware_con
     except Error:raise
     except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:
         raise Error('Stage18 native family projection: '+str(error)) from error
+
+
+def project(*,declaration,ledger,expected_scope,observation_binding,hardware_control,
+            store_scope_sha256,execution_admission_sha256,retained_ordinals,
+            maximum_metadata_bytes,maximum_metadata_nodes,deadline_ns):
+    return _project(declaration=declaration,ledger=ledger,expected_scope=expected_scope,
+        observation_binding=observation_binding,hardware_control=hardware_control,
+        store_scope_sha256=store_scope_sha256,execution_admission_sha256=execution_admission_sha256,
+        retained_ordinals=retained_ordinals,maximum_metadata_bytes=maximum_metadata_bytes,
+        maximum_metadata_nodes=maximum_metadata_nodes,deadline_ns=deadline_ns,_demo=False)

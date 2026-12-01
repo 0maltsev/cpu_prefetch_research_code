@@ -1,0 +1,71 @@
+{
+  "demo_cases_per_mode": 14,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "1ef2bcb7d4ef4a99f1f3daff898f5c7d55458981d3a3af4e80fe27918bfd2cd6",
+      "size_bytes": 275808
+    },
+    {
+      "path": "tools/stage18_demo_family_v1.py",
+      "sha256": "4044cf4613d0c6ca1e379eaec08a8af79e65d7b5086a2762f5e0c095ac70cf7f",
+      "size_bytes": 2052
+    },
+    {
+      "path": "tools/stage18_pilot_family_v1.py",
+      "sha256": "f4d6cc4f1b53110623fb8efe2fbabbe2a524c10aff6dc1339fce340ca327cf34",
+      "size_bytes": 23215
+    },
+    {
+      "path": "tools/stage18_native_family_projection_v1.py",
+      "sha256": "8456e80c3af0825fb9886d1261bdf0d78ce70e90ca6dd269fd15e8711b46f8b6",
+      "size_bytes": 12700
+    },
+    {
+      "path": "tests/test_stage18_demo_family_v1.py",
+      "sha256": "d9288ea3365a4b5f536f89fb003ee04ee476bd18c113a92b186e699a9bdc64d3",
+      "size_bytes": 9098
+    },
+    {
+      "path": "config/schemas/stage18-demo-family-v1.schema.json",
+      "sha256": "a95137c59bceae8e1b8808187c8036184d002ec0546f38ce008574a5bbb71cf3",
+      "size_bytes": 11537
+    },
+    {
+      "path": "docs/decisions/0475-demo-family-lineage-and-result-assembly.md",
+      "sha256": "dcfa5225c026625913d7dbe5a436a036a5f42ef0927d3a92401c82ec505d6cb7",
+      "size_bytes": 4235
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FAMILY-D475-20261202-01/REPORT.md",
+      "sha256": "dcfa5225c026625913d7dbe5a436a036a5f42ef0927d3a92401c82ec505d6cb7",
+      "size_bytes": 4235
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FAMILY-D475-20261202-01/debug.log",
+      "sha256": "40c38474872618cc1340cbcec02b099bf5ac2ccc4f7269ac243d18a9944c44f7",
+      "size_bytes": 114
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FAMILY-D475-20261202-01/full-regression.log",
+      "sha256": "71af2c9d0a7a670faa3ae8ea25a04270caedb251ad49202888476f383a96046b",
+      "size_bytes": 685
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FAMILY-D475-20261202-01/normal.log",
+      "sha256": "b90aea30a3cf4c503b69868dd37e4d855d19c2040cef4e96119318a9475fb851",
+      "size_bytes": 2204
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FAMILY-D475-20261202-01/repository.log",
+      "sha256": "8a7ca74c0bf5b266940ba7f064a0f2c37c0615832c30091587dd567582055922",
+      "size_bytes": 665
+    }
+  ],
+  "formal_d402_credit": false,
+  "full_ctest_entries": 2,
+  "readiness_state": "BLOCKED_DEMO_SUPERVISION_AND_EXACT_ADMISSION",
+  "scientific_measurements": 0,
+  "source_generation_authority": false
+}

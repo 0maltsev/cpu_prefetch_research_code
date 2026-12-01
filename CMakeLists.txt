@@ -2571,6 +2571,15 @@ if(BUILD_TESTING)
       --profile "${stage18_native_verification_profile}")
   set_tests_properties(analysis.stage18_native_backend_v1 PROPERTIES
     LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_demo_native_backend_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_backend_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_native_session_tests>" --demo)
+  add_test(NAME analysis.stage18_demo_entry_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_entry_v1.py"
+      --peer "$<TARGET_FILE:cpu_prefetch_stage18_worker_peer>"
+      --production "$<TARGET_FILE:cpu_prefetch_stage18_worker>")
+  set_tests_properties(analysis.stage18_demo_native_backend_v1 analysis.stage18_demo_entry_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
   add_executable(cpu_prefetch_stage18_pilot_worker_tests tests/stage18_pilot_worker_test.cpp)
   target_compile_definitions(cpu_prefetch_stage18_pilot_worker_tests PRIVATE CPU_PREFETCH_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
   target_link_libraries(cpu_prefetch_stage18_pilot_worker_tests PRIVATE

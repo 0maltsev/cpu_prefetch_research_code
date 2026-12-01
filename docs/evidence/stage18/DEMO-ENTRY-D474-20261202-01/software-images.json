@@ -1,0 +1,44 @@
+[
+  {
+    "mode": "dev-gcc16",
+    "name": "cpu_prefetch_stage18_native_session_tests",
+    "qualified_release": false,
+    "sha256": "88ad60e597b0f94c5f3532e9385dca94401c3993e63dbaaf99cc0876389da334",
+    "size_bytes": 27706872
+  },
+  {
+    "mode": "dev-gcc16",
+    "name": "cpu_prefetch_stage18_worker_peer",
+    "qualified_release": false,
+    "sha256": "b60d6470ea74a6b33a593606a59228bda3baa38088e42689449dbfe61143d32f",
+    "size_bytes": 56070448
+  },
+  {
+    "mode": "dev-gcc16",
+    "name": "cpu_prefetch_stage18_worker",
+    "qualified_release": false,
+    "sha256": "a4a91516c7b9ce9f989bbdea9a5f01a6116a7810ebeb5fe730e7006fb0571a75",
+    "size_bytes": 56010816
+  },
+  {
+    "mode": "asan-ubsan-gcc",
+    "name": "cpu_prefetch_stage18_native_session_tests",
+    "qualified_release": false,
+    "sha256": "c430a15b29fe74f5c7a67f4dca0f5933c3d668135f98d449bf93317afa675f19",
+    "size_bytes": 95588376
+  },
+  {
+    "mode": "asan-ubsan-gcc",
+    "name": "cpu_prefetch_stage18_worker_peer",
+    "qualified_release": false,
+    "sha256": "a4df2cde513871686291a134159e10b8ec902f1db64479cff2498c3db12e9ac6",
+    "size_bytes": 211480784
+  },
+  {
+    "mode": "asan-ubsan-gcc",
+    "name": "cpu_prefetch_stage18_worker",
+    "qualified_release": false,
+    "sha256": "79991cb18dd1cd91995d93fb0846d13db66608e0ecbe14a7352c9713b5cbd86f",
+    "size_bytes": 211190880
+  }
+]

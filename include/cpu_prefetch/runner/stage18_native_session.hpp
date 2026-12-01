@@ -12,6 +12,8 @@ inline constexpr std::string_view kNativePilotCaptureRecordSchema =
     "cpu-prefetch-stage18-native-capture-record/1";
 inline constexpr std::string_view kEncodedNativePilotLedgerSchema =
     "cpu-prefetch-stage18-native-session-ledger/2";
+inline constexpr std::string_view kEncodedNativeDemoLedgerSchema =
+    "cpu-prefetch-stage18-demo-native-session-ledger/1";
 struct PilotEncodedCustodyBinding final {
   std::string store_scope_sha256, execution_admission_sha256;
 };
@@ -223,7 +225,8 @@ public:
                   std::uint64_t recovery_ns) -> bool override {
     CallbackGuard guard(callback_busy_);
     if (!guard.entered || !active_ || !recovery_ ||
-        recovery_ns != kPilotPlotRecoveryNs || ordinal >= 16U ||
+        recovery_ns != kPilotPlotRecoveryNs ||
+        ordinal >= journal_->input.family->shape().plots ||
         journal_->definitions[ordinal * 90U]->metadata_plan().controls.hardware_state !=
             state)
       return false;
@@ -236,7 +239,8 @@ public:
   auto capture(std::size_t ordinal, const PilotCaptureDefinition& definition)
       -> PilotCaptureOutcome override {
     CallbackGuard guard(callback_busy_);
-    if (!guard.entered || !active_ || ordinal >= 1440U ||
+    if (!guard.entered || !active_ ||
+        ordinal >= journal_->input.family->shape().captures ||
         journal_->definitions[ordinal].get() != &definition)
       throw std::invalid_argument("native capture definition/order differs");
     auto transfer = journal_->source->acquire(

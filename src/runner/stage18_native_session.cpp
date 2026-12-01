@@ -309,15 +309,17 @@ void validate(Journal& journal) {
        "native session declaration/exact/scope/window/source-bank differs");
   auto shape = describe_pilot_session(*input.family, w);
   need(shape.has_value(), "native session exact family/window is invalid");
+  const auto family_shape = input.family->shape();
+  const auto cap = family_shape.operational_cap_ns;
   auto runtime = b.setup_ns;
-  add(runtime, b.finalization_ns, kPilotOperationalCapNs);
-  add(runtime, 16U * kPilotPlotRecoveryNs, kPilotOperationalCapNs);
+  add(runtime, b.finalization_ns, cap);
+  add(runtime, family_shape.plots * kPilotPlotRecoveryNs, cap);
   std::uint64_t per_capture = 0U;
   for (auto v : {b.source_loading_ns, b.worker_ns, b.checkpoint_ns, b.feedback_ns})
-    add(per_capture, v, kPilotOperationalCapNs);
-  need(per_capture <= (kPilotOperationalCapNs - runtime) / 1440U,
+    add(per_capture, v, cap);
+  need(per_capture <= (cap - runtime) / family_shape.captures,
        "native session aggregate cold/worker durations exceed original window");
-  runtime += 1440U * per_capture;
+  runtime += family_shape.captures * per_capture;
   need(runtime <= w.prospective_runtime_ns,
        "native session runtime excludes explicit cold/worker/final budgets");
   std::uint64_t per_output = 0U;
@@ -325,15 +327,16 @@ void validate(Journal& journal) {
                  b.feedback_receipt_bytes})
     add(per_output, v, max);
   need(b.ledger_bytes <= b.total_output_bytes &&
-           per_output <= (b.total_output_bytes - b.ledger_bytes) / 1440U,
+           per_output <=
+               (b.total_output_bytes - b.ledger_bytes) / family_shape.captures,
        "native session output excludes complete marker/worker/feedback/record/ledger "
        "reserves");
-  const auto& rows = in::array(input.declaration, "captures", 1440U);
+  const auto& rows = in::array(input.declaration, "captures", family_shape.captures);
   constexpr std::array<std::string_view, 5U> packages{"R0", "R1", "R2", "L0", "L1"};
   constexpr std::array<std::string_view, 3U> classes{"L2_RESIDENT", "LLC_RESIDENT",
                                                      "BEYOND_LLC"};
   constexpr std::array<std::string_view, 3U> loads{"L025", "L050", "L075"};
-  for (std::size_t i = 0U; i < 1440U; ++i) {
+  for (std::size_t i = 0U; i < family_shape.captures; ++i) {
     auto d = input.family->definition(i);
     need(d.has_value() && rows[i].as_object(),
          "native session immutable definition/row missing");
@@ -460,26 +463,40 @@ auto Journal::create_impl(PilotNativeSessionInput input,
       need(owned > 2, "native reserved descriptor duplication failed");
       journal->owned_reserved_.push_back(owned);
     }
-    auto sources = PilotSourceChannel::create(
-        {channels.source_descriptor, channels.controller_pid, journal->input.scope});
+    const bool demo =
+        journal->input.family->profile() == PilotFamilyProfile::exploratory_demo360;
+    need(!demo || journal->encoded_.has_value(),
+         "demo requires release-backed encoded custody");
+    const PilotCheckpointChannelContext source_context{
+        channels.source_descriptor, channels.controller_pid, journal->input.scope};
+    auto sources = demo ? PilotSourceChannel::create_demo(source_context)
+                        : PilotSourceChannel::create(source_context);
     need(sources.has_value(), "native source channel authentication failed");
     PilotCheckpointChannelContext checkpoint_context{
         channels.checkpoint_descriptor, channels.controller_pid, journal->input.scope};
-    auto checkpoints =
-        journal->encoded_
-            ? PilotCheckpointChannel::create_encoded(
-                  {std::move(checkpoint_context), journal->encoded_->store_scope_sha256,
-                   journal->encoded_->execution_admission_sha256})
-            : PilotCheckpointChannel::create(std::move(checkpoint_context));
+    auto checkpoints = [&] {
+      if (journal->encoded_) {
+        PilotEncodedCheckpointContext context{
+            std::move(checkpoint_context), journal->encoded_->store_scope_sha256,
+            journal->encoded_->execution_admission_sha256};
+        return demo ? PilotCheckpointChannel::create_encoded_demo(std::move(context))
+                    : PilotCheckpointChannel::create_encoded(std::move(context));
+      }
+      return PilotCheckpointChannel::create(std::move(checkpoint_context));
+    }();
     need(checkpoints.has_value(), "native checkpoint channel authentication failed");
+    need(sources.value()->profile() == journal->input.family->profile() &&
+             checkpoints.value()->profile() == journal->input.family->profile(),
+         "native family/source/checkpoint profiles differ");
     journal->source = sources.value();
     journal->checkpoint = checkpoints.value();
     journal->reserved = journal->owned_reserved_;
     journal->reserved.push_back(sources.value()->reserved_descriptor());
     journal->reserved.push_back(checkpoints.value()->reserved_descriptor());
-    journal->artifacts_.reserve(14401U);
-    journal->records_.reserve(1440U);
-    journal->record_observations_.reserve(1440U);
+    const auto captures = journal->input.family->shape().captures;
+    journal->artifacts_.reserve(captures * 10U + 1U);
+    journal->records_.reserve(captures);
+    journal->record_observations_.reserve(captures);
     const auto clock = journal->now();
     if (!clock.has_value())
       throw std::invalid_argument("native session clock unavailable");
@@ -594,7 +611,8 @@ auto Journal::json(std::string name, std::string role, std::string schema, O doc
   }
 }
 auto Journal::begin_record(std::size_t ordinal) -> bool {
-  need(!pending_ && ordinal == records_.size() && ordinal < 1440U && !uncertain_,
+  need(!pending_ && ordinal == records_.size() &&
+           ordinal < input.family->shape().captures && !uncertain_,
        "native attempt repeated, incomplete or out of order");
   const auto start = now();
   if (!start.has_value())
@@ -771,7 +789,10 @@ auto Journal::finalize(const PilotSessionResult& result,
   begin_finalization();
   const auto final_clock = now();
   const auto ledger_schema =
-      encoded_ ? kEncodedNativePilotLedgerSchema : kNativePilotLedgerSchema;
+      input.family->profile() == PilotFamilyProfile::exploratory_demo360
+          ? kEncodedNativeDemoLedgerSchema
+      : encoded_ ? kEncodedNativePilotLedgerSchema
+                 : kNativePilotLedgerSchema;
   O ledger{{"schema_version", t(ledger_schema)},
            {"binding", V(scope(input.scope))},
            {"family_id", t(input.family_id)},

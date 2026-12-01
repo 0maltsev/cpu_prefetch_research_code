@@ -6,6 +6,8 @@
 namespace cpu_prefetch::runner::stage18 {
 inline constexpr std::string_view kPilotNativeWorkerProfile =
     "STAGE18-QHCB8-ENCODED-NATIVE-WORKER-v1";
+inline constexpr std::string_view kDemoNativeWorkerProfile =
+    "STAGE18-DEMO360-ENCODED-NATIVE-WORKER-v1";
 // Test-only implementations are linked into a different executable. Production
 // constructs LinuxPilotNativeWorkerOperations directly; no runtime selector.
 class PilotNativeWorkerOperations {

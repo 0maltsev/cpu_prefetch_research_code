@@ -44,17 +44,22 @@ def sealed(raw, stack, *, seal=True, readonly=True):
 class WorkerTests(unittest.TestCase):
     peer=None
     production=None
+    demo=False
 
     @classmethod
     def setUpClass(cls):
-        cls.declaration=layout.inputs.build(**declared(),deadline_ns=time.monotonic_ns()+120*10**9)
-        cls.family=source_fixture()
+        if cls.demo:
+            import stage18_demo_input_v1 as demo_inputs
+            from test_stage18_demo_input_v1 import fixture as demo_declared
+            cls.declaration=demo_inputs.build(**demo_declared(),deadline_ns=time.monotonic_ns()+120*10**9)
+        else:cls.declaration=layout.inputs.build(**declared(),deadline_ns=time.monotonic_ns()+120*10**9)
+        cls.family=source_fixture(cls.demo)
         cls.image=cls.peer.read_bytes()
         cls.revision=subprocess.check_output([str(cls.peer),'--software-source-revision'],timeout=20).decode().strip()
-        cls.validator=Draft202012Validator(json.loads((ROOT/'config/schemas/stage18-native-worker-entry-v1.schema.json').read_bytes()))
+        cls.validator=Draft202012Validator(json.loads((ROOT/'config/schemas'/('stage18-demo-native-worker-entry-v1.schema.json' if cls.demo else 'stage18-native-worker-entry-v1.schema.json')).read_bytes()))
 
     @contextlib.contextmanager
-    def case(self, *, change=None, seal=True, readonly=True, production=False):
+    def case(self, *, change=None, seal=True, readonly=True, production=False, mode=None):
         with tempfile.TemporaryDirectory(prefix='stage18-d452-software-') as temp,contextlib.ExitStack() as stack:
             root=Path(temp)/'native';root.mkdir(mode=0o700)
             directory=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC);stack.callback(os.close,directory)
@@ -62,7 +67,10 @@ class WorkerTests(unittest.TestCase):
             for _ in range(3):
                 parent,child=socket.socketpair(socket.AF_UNIX,socket.SOCK_SEQPACKET)
                 stack.enter_context(parent);stack.enter_context(child);channels.append((parent,child))
-            start=time.monotonic_ns()-10**9;end=start+CAP
+            cap=345600*10**9 if self.demo else CAP
+            policy='7e221cd4b3c588eac0bbfbef3040ca30b4ae1f38b3c313b3a7156b4c5dae0f4f' if self.demo else POLICY
+            governance='e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef0956659212e7' if self.demo else GOVERNANCE
+            start=time.monotonic_ns()-10**9;end=start+cap
             budgets=dict(maximum_input_bytes=64*1024**2,maximum_input_nodes=2_000_000,
                 maximum_shared_mapping_bytes=64*1024**2,maximum_vector_bytes=1024**2,
                 total_output_bytes=256*1024**3,attempt_bytes=16384,capture_record_bytes=1024**2,
@@ -76,26 +84,26 @@ class WorkerTests(unittest.TestCase):
                 source_bank_report_sha256='a'*64,window_start_monotonic_ns=start,window_end_monotonic_ns=end)
             boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
             request=dict(schema_version='cpu-prefetch-stage18-native-worker-request/1',
-                profile='STAGE18-QHCB8-ENCODED-NATIVE-WORKER-v1',source_revision=self.revision,
+                profile='STAGE18-DEMO360-ENCODED-NATIVE-WORKER-v1' if self.demo else 'STAGE18-QHCB8-ENCODED-NATIVE-WORKER-v1',source_revision=self.revision,
                 worker_sha256=hashlib.sha256(self.image).hexdigest(),worker_size_bytes=len(self.image),synthetic_test_only=True,
                 session=dict(family_input=self.family,declaration=self.declaration,scope=scope,
                     window=dict(session_id=scope['session_id'],declaration_sha256=scope['declaration_sha256'],
                         exact_request_sha256=scope['exact_request_sha256'],start_monotonic_ns=start,
-                        end_monotonic_ns=end,prospective_runtime_ns=500_000*10**9),
+                        end_monotonic_ns=end,prospective_runtime_ns=(150_000 if self.demo else 500_000)*10**9),
                     family_id='SOFTWARE-NOT-ADMITTED',requested_boot_id=boot,budgets=budgets),
-                custody=dict(store_scope_sha256='b'*64,storage_policy_sha256=POLICY,governance_sha256=GOVERNANCE),
+                custody=dict(store_scope_sha256='b'*64,storage_policy_sha256=policy,governance_sha256=governance),
                 sink_limits=dict(maximum_artifact_bytes=68*1024**2,total_bytes=256*1024**3+65536,
-                    maximum_files=12962,reserve_bytes=0,deadline_monotonic_ns=end))
+                    maximum_files=3242 if self.demo else 12962,reserve_bytes=0,deadline_monotonic_ns=end))
             st=os.fstat(directory);output=dict(device=st.st_dev,inode=st.st_ino)
             program=dict(schema_version='cpu-prefetch-stage18-native-program-scope/1',
                 **{k:scope[k] for k in ('session_id','declaration_sha256','exact_request_sha256','source_bank_report_sha256')},
-                source_revision=self.revision,worker_sha256=request['worker_sha256'],storage_policy_sha256=POLICY,
-                governance_sha256=GOVERNANCE,namespace_id='SOFTWARE-NO-RANDOM-DRAW',family_id=request['session']['family_id'],
+                source_revision=self.revision,worker_sha256=request['worker_sha256'],storage_policy_sha256=policy,
+                governance_sha256=governance,namespace_id='SOFTWARE-NO-RANDOM-DRAW',family_id=request['session']['family_id'],
                 requested_boot_id=boot,window_start_monotonic_ns=start,window_end_monotonic_ns=end,
                 output_directory=output,budgets_sha256=sha(budgets),sink_limits_sha256=sha(request['sink_limits']))
             scope['program_scope_sha256']=sha(program)
             context=dict(schema_version='cpu-prefetch-stage18-native-worker-context/1',request_sha256='0'*64,
-                execution_admission_sha256='c'*64,readiness_scope='D402-QHCB8-PILOT-SCOPED-READY-v1',
+                execution_admission_sha256='c'*64,readiness_scope='D463-DEMO360-SCOPED-READY-v1' if self.demo else 'D402-QHCB8-PILOT-SCOPED-READY-v1',
                 issued_at_epoch_seconds=int(time.time())-10,expires_at_epoch_seconds=int(time.time())+604900,
                 boot_id=boot,output_directory=output,
                 channels=dict(source_descriptor=channels[0][1].fileno(),checkpoint_descriptor=channels[1][1].fileno(),
@@ -107,7 +115,7 @@ class WorkerTests(unittest.TestCase):
             self.last_request=request
             request_fd=sealed(raw,stack,seal=seal,readonly=readonly);context_fd=sealed(canonical(context),stack)
             image=self.production if production else self.peer
-            argv=[str(image),'--execute-stage18-qhcb8-v1','--request-fd',str(request_fd),
+            argv=[str(image),mode or ('--execute-stage18-demo360-v1' if self.demo else '--execute-stage18-qhcb8-v1'),'--request-fd',str(request_fd),
                 '--context-fd',str(context_fd),'--output-dir-fd',str(directory),'--fixed-dispatch-end']
             process=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                 pass_fds=(request_fd,context_fd,directory,*[c.fileno() for _,c in channels]))
@@ -149,7 +157,15 @@ class WorkerTests(unittest.TestCase):
             self.assertTrue(entry['synthetic_test_only'])
             self.assertFalse(entry['execution_authority'])
             for value in (self.last_request,context,context['program_scope'],entry,self.grant(p,context)):
-                self.validator.validate(value)
+                errors=list(self.validator.iter_errors(value))
+                if errors:
+                    leaves=[]
+                    def collect(error):
+                        if error.context:
+                            for child in error.context:collect(child)
+                        else:leaves.append((error.json_path,error.message[:180]))
+                    for error in errors:collect(error)
+                    self.fail(repr(leaves[:20]))
             time.sleep(.05);self.assertFalse((root/'software-dispatch.txt').exists())
             gate.send(canonical(self.grant(p,context)))
             out,error=p.communicate(timeout=20)

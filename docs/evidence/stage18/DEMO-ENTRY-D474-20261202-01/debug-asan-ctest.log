@@ -1,0 +1,16 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+    Start 659: analysis.stage18_demo_native_backend_v1
+    Start 660: analysis.stage18_demo_entry_v1
+1/2 Test #659: analysis.stage18_demo_native_backend_v1 ...   Passed  101.43 sec
+2/2 Test #660: analysis.stage18_demo_entry_v1 ............   Passed  307.62 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+analysis     = 409.05 sec*proc (2 tests)
+control      = 409.05 sec*proc (2 tests)
+pilot        = 409.05 sec*proc (2 tests)
+python       = 409.05 sec*proc (2 tests)
+synthetic    = 409.05 sec*proc (2 tests)
+
+Total Test time (real) = 307.74 sec

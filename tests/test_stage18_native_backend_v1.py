@@ -22,18 +22,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--native', type=Path, required=True)
     parser.add_argument('--profile', choices=('full', 'encoded-sanitizer'), default='full')
+    parser.add_argument('--demo',action='store_true')
     args = parser.parse_args()
     native = args.native.resolve(strict=True)
-    declaration = layout.inputs.build(**declared(), deadline_ns=time.monotonic_ns() + 120 * 10**9)
-    request = source_fixture()
+    if args.demo:
+        import stage18_demo_input_v1 as demo_inputs
+        from test_stage18_demo_input_v1 import fixture as demo_declared
+        declaration=demo_inputs.build(**demo_declared(),deadline_ns=time.monotonic_ns()+120*10**9)
+    else:declaration = layout.inputs.build(**declared(), deadline_ns=time.monotonic_ns() + 120 * 10**9)
+    request = source_fixture(args.demo)
     encoded = layout.archive.canonical(dict(request=request, declaration=declaration))
     assert len(encoded) <= 64 * 1024**2
     with tempfile.TemporaryDirectory(prefix='stage18-d439-software-backend-') as temp:
         path = Path(temp) / 'family.json'
         path.write_bytes(encoded)
         env = os.environ.copy()
-        env['GTEST_FILTER'] = ('-NativeBackendSoftware.FullScripted1440MatrixUsesFortyEightContextsAndSixteenPlots'
-                               if args.profile == 'encoded-sanitizer' else '*')
+        env['GTEST_FILTER'] = ('NativeDemoBackendSoftware.*' if args.demo else
+            '-NativeDemoBackendSoftware.*:NativeBackendSoftware.FullScripted1440MatrixUsesFortyEightContextsAndSixteenPlots'
+            if args.profile == 'encoded-sanitizer' else '-NativeDemoBackendSoftware.*')
         env['CPU_PREFETCH_STAGE18_SOFTWARE_NATIVE_BACKEND_REQUEST'] = str(path)
         result = subprocess.run([str(native)], env=env, capture_output=True, timeout=600)
     sys.stderr.buffer.write(result.stdout + result.stderr)
@@ -41,10 +47,11 @@ def main():
         raise RuntimeError('native SOFTWARE composed backend checks failed')
     passed = re.search(rb'\[  PASSED  \] ([0-9]+) tests?\.', result.stdout)
     assert passed is not None
-    assert int(passed.group(1)) == (26 if args.profile == 'encoded-sanitizer' else 27)
+    assert int(passed.group(1)) == (8 if args.demo else 26 if args.profile == 'encoded-sanitizer' else 27)
     required_cases = [b'EncodedFullScriptedMatrixRetainsAll1440UnresolvedOutcomes',
                       b'EncodedPrefixUsesDurableClosedNativeOutputs']
-    if args.profile == 'full':
+    if args.demo:required_cases=[b'All360UnresolvedCapturesHaveTwelveContextsFourPlots',b'ReportedLowFailRemainsFailAcrossCompleteMatrix']
+    elif args.profile == 'full':
         required_cases.append(b'FullScripted1440MatrixUsesFortyEightContextsAndSixteenPlots')
     for required in required_cases:
         assert required in result.stdout, 'complete composition checks must not be filtered away'
@@ -52,6 +59,7 @@ def main():
         (ROOT / 'config/schemas/stage18-native-session-ledger-v1.schema.json').read_bytes()))
     encoded_validator = Draft202012Validator(json.loads(
         (ROOT / 'config/schemas/stage18-native-session-ledger-v2.schema.json').read_bytes()))
+    demo_validator=Draft202012Validator(json.loads((ROOT/'config/schemas/stage18-demo-native-session-ledger-v1.schema.json').read_bytes()))
     packet_types = set()
     prefix = b'STAGE18_NATIVE_PACKET '
     for line in result.stdout.splitlines():
@@ -59,25 +67,27 @@ def main():
             raw = line[len(prefix):]
             packet = json.loads(raw)
             assert layout.archive.canonical(packet) == raw
-            (encoded_validator if packet['schema_version']=='cpu-prefetch-stage18-native-session-ledger/2' else validator).validate(packet)
+            (demo_validator if args.demo else encoded_validator if packet['schema_version']=='cpu-prefetch-stage18-native-session-ledger/2' else validator).validate(packet)
             packet_types.add(packet['schema_version'])
-    assert packet_types == {'cpu-prefetch-stage18-native-attempt/1',
+    expected={'cpu-prefetch-stage18-native-attempt/1',
                             'cpu-prefetch-stage18-native-capture-record/1',
                             'cpu-prefetch-stage18-native-session-ledger/1',
                             'cpu-prefetch-stage18-native-session-ledger/2'}
+    assert packet_types == ({'cpu-prefetch-stage18-demo-native-session-ledger/1'} if args.demo else expected)
     print(json.dumps(dict(
         data_kind='SOFTWARE_NATIVE_SESSION_COMPOSITION_ONLY',
         native_image_sha256=hashlib.sha256(native.read_bytes()).hexdigest(),
         fixture_sha256=hashlib.sha256(encoded).hexdigest(), native_cases=int(passed.group(1)),
-        actual_attempt_capture_ledger_schema_validated=True,
-        verification_profile=args.profile,
-        complete_encoded_script_captures=1440,
-        complete_legacy_script_captures=1440 if args.profile=='full' else 0,
+        actual_attempt_capture_ledger_schema_validated=not args.demo,
+        actual_demo_ledger_schema_validated=args.demo,
+        verification_profile='demo' if args.demo else args.profile,
+        complete_encoded_script_captures=360 if args.demo else 1440,
+        complete_legacy_script_captures=1440 if not args.demo and args.profile=='full' else 0,
         encoded_session_checked=True, real_sealed_source_loading=True,
         real_local_credential_ipc=True, real_context_mappings=True,
         worker_returns_scripted=True, memory_placement_observations_scripted=True,
-        recovery_scripted=True, artifact_sink_memory_only=False,
-        durable_disk_prefix_checked=True, original_writer_aliases_checked_before_ack=True,
+        recovery_scripted=True, artifact_sink_memory_only=args.demo,
+        durable_disk_prefix_checked=not args.demo, original_writer_aliases_checked_before_ack=not args.demo,
         custody_receipts_scripted=True,
         native_capture_executed=False, hardware_access_performed=False,
         host_binding_authenticated=False, final_custody_verified=False,

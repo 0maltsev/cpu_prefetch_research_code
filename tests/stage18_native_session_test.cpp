@@ -282,12 +282,15 @@ auto input() -> e::PilotNativeSessionInput {
                                       30000000000U,
                                       120000000000U,
                                       {64U * mib, 4U * mib, 4U * mib, 4U * mib}};
+  const auto cap = family()->shape().operational_cap_ns;
+  const auto runtime = family()->profile() == e::PilotFamilyProfile::exploratory_demo360
+                           ? 150000000000000U
+                           : 500000000000000U;
   return {family(),
           object(fixture().at("declaration")),
           {"SOFTWARE-D439", declaration, exact, std::string(64U, 'c'),
-           std::string(64U, 'a'), start, start + e::kPilotOperationalCapNs},
-          {"SOFTWARE-D439", declaration, exact, start,
-           start + e::kPilotOperationalCapNs, 500000000000000U},
+           std::string(64U, 'a'), start, start + cap},
+          {"SOFTWARE-D439", declaration, exact, start, start + cap, runtime},
           "SOFTWARE-family",
           "REQUESTED-NOT-OBSERVED-BOOT",
           limits};
@@ -400,7 +403,8 @@ protected:
   }
   void parent(const e::PilotNativeSessionInput& value, std::exception_ptr& error) {
     try {
-      for (std::size_t ordinal = 0U; ordinal < 1440U; ++ordinal) {
+      for (std::size_t ordinal = 0U; ordinal < value.family->shape().captures;
+           ++ordinal) {
         const auto raw = receive(sources.parent.get());
         if (raw.empty())
           return;
@@ -554,7 +558,7 @@ protected:
   auto ledger() -> O { return sink.json_file("s18-native-session-ledger.json"); }
   void released_all(const O& report) {
     const auto& rows = *report.at("contexts").as_array();
-    ASSERT_EQ(rows.size(), 48U);
+    ASSERT_EQ(rows.size(), family()->shape().contexts);
     for (const auto& value : rows)
       EXPECT_EQ(object(value).at("release_attempted"), V(true));
   }
@@ -1028,5 +1032,91 @@ TEST_F(NativeBackendSoftware, EncodedPrefixUsesDurableClosedNativeOutputs) {
   EXPECT_EQ(count + 1U, sink.files.size()); // Parent receipt is separate custody.
   EXPECT_FALSE(sink.disk->failed());
   sink.disk.reset();
+}
+} // namespace
+
+namespace {
+class NativeDemoBackendSoftware : public NativeBackendSoftware {
+  void SetUp() override {
+    NativeBackendSoftware::SetUp();
+    ASSERT_EQ(family()->profile(), e::PilotFamilyProfile::exploratory_demo360);
+    encoded_session = true;
+  }
+};
+TEST_F(NativeDemoBackendSoftware, All360UnresolvedCapturesHaveTwelveContextsFourPlots) {
+  script.mode = "full_matrix";
+  const auto result = run();
+  EXPECT_EQ(result.session.stop, e::PilotSessionStop::complete);
+  EXPECT_EQ(result.session.completed, 360U);
+  EXPECT_EQ(result.session.unresolved, 360U);
+  EXPECT_EQ(script.workers, 360U);
+  EXPECT_EQ(script.plots, 4U);
+  EXPECT_EQ(script.restores, 4U);
+  const auto final = ledger();
+  EXPECT_EQ(final.at("schema_version"), text(e::kEncodedNativeDemoLedgerSchema));
+  EXPECT_EQ(final.at("capture_records").as_array()->size(), 360U);
+  EXPECT_EQ(final.at("contexts").as_array()->size(), 12U);
+  EXPECT_EQ(final.at("recovery").as_array()->size(), 4U);
+  for (const auto& row : *final.at("contexts").as_array())
+    EXPECT_EQ(object(row).at("worker_calls"), number(30U));
+  released_all(final);
+  EXPECT_FALSE(backend->run());
+  std::cout << "STAGE18_NATIVE_PACKET "
+            << sink.files.at("s18-native-session-ledger.json") << '\n';
+}
+TEST_F(NativeDemoBackendSoftware, ReportedLowFailRemainsFailAcrossCompleteMatrix) {
+  const auto result = run();
+  EXPECT_EQ(result.session.stop, e::PilotSessionStop::complete);
+  EXPECT_EQ(result.session.completed, 360U);
+  EXPECT_EQ(result.session.unresolved, 0U);
+  EXPECT_EQ(script.workers, 360U);
+  const auto row = sink.json_file("s18-e359-native-record.json");
+  EXPECT_EQ(object(row.at("feedback")).at("primary_gate"), text("FAIL"));
+  released_all(ledger());
+}
+TEST_F(NativeDemoBackendSoftware, FullStopsAfterOneRetainedCaptureAndRestores) {
+  script.mode = "full";
+  const auto result = run();
+  EXPECT_EQ(result.session.stop, e::PilotSessionStop::measurement_gate_failed);
+  EXPECT_EQ(result.session.attempted, 1U);
+  EXPECT_EQ(result.session.retained, 1U);
+  EXPECT_EQ(script.workers, 1U);
+  EXPECT_EQ(script.restores, 1U);
+  released_all(ledger());
+}
+TEST_F(NativeDemoBackendSoftware, SourceFailureNeverEntersWorker) {
+  script.mode = "bad_source";
+  const auto result = run();
+  EXPECT_NE(result.session.stop, e::PilotSessionStop::complete);
+  EXPECT_EQ(script.workers, 0U);
+  EXPECT_EQ(script.restores, 1U);
+  released_all(ledger());
+}
+TEST_F(NativeDemoBackendSoftware, WrongCustodyStopsBeforeNextCapture) {
+  encoded_reply_fault = "store";
+  const auto result = run();
+  EXPECT_EQ(result.session.stop, e::PilotSessionStop::archive_failed);
+  EXPECT_EQ(script.workers, 1U);
+  EXPECT_EQ(script.restores, 1U);
+}
+TEST_F(NativeDemoBackendSoftware, LegacySessionFactoryCannotAdmitDemo) {
+  encoded_session = false;
+  EXPECT_FALSE(create(input()));
+  EXPECT_EQ(script.maps, 0U);
+  EXPECT_TRUE(sink.files.empty());
+}
+TEST_F(NativeDemoBackendSoftware, FullWindowCannotReplaceFourDayWindow) {
+  auto value = input();
+  value.window.end_monotonic_ns =
+      value.window.start_monotonic_ns + e::kPilotOperationalCapNs;
+  value.scope.window_end_monotonic_ns = value.window.end_monotonic_ns;
+  EXPECT_FALSE(create(value));
+  EXPECT_EQ(script.maps, 0U);
+}
+TEST_F(NativeDemoBackendSoftware, AggregateBudgetMustIncludeEveryCapture) {
+  auto value = input();
+  value.window.prospective_runtime_ns = 1000000000U;
+  EXPECT_FALSE(create(value));
+  EXPECT_EQ(script.maps, 0U);
 }
 } // namespace

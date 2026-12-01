@@ -269,7 +269,18 @@ auto LinuxPilotNativeWorkerOperations::execute(
 }
 auto run_pilot_native_worker(int argc, char** argv,
                              PilotNativeWorkerOperations& operations) -> int {
-  need(argc == 9 && std::string_view(argv[1]) == "--execute-stage18-qhcb8-v1" &&
+  need(argc == 9, "Stage18 fixed worker argument count differs");
+  const bool demo = std::string_view(argv[1]) == "--execute-stage18-demo360-v1";
+  const auto profile = demo ? kDemoNativeWorkerProfile : kPilotNativeWorkerProfile;
+  const auto expected_policy =
+      demo ? std::string_view(
+                 "7e221cd4b3c588eac0bbfbef3040ca30b4ae1f38b3c313b3a7156b4c5dae0f4f")
+           : policy_sha;
+  const auto expected_governance =
+      demo ? std::string_view(
+                 "e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef0956659212e7")
+           : governance_sha;
+  need((demo || std::string_view(argv[1]) == "--execute-stage18-qhcb8-v1") &&
            std::string_view(argv[2]) == "--request-fd" &&
            std::string_view(argv[4]) == "--context-fd" &&
            std::string_view(argv[6]) == "--output-dir-fd" &&
@@ -292,10 +303,12 @@ auto run_pilot_native_worker(int argc, char** argv,
               "startup_deadline_monotonic_ns", "synthetic_test_only"});
   need(in::text(request, "schema_version") ==
                "cpu-prefetch-stage18-native-worker-request/1" &&
-           in::text(request, "profile") == kPilotNativeWorkerProfile &&
+           in::text(request, "profile") == profile &&
            in::text(context, "schema_version") ==
                "cpu-prefetch-stage18-native-worker-context/1" &&
-           in::text(context, "readiness_scope") == "D402-QHCB8-PILOT-SCOPED-READY-v1" &&
+           in::text(context, "readiness_scope") ==
+               (demo ? "D463-DEMO360-SCOPED-READY-v1"
+                     : "D402-QHCB8-PILOT-SCOPED-READY-v1") &&
            hash(context, "request_sha256") == digest(request_raw),
        "Stage18 exact request/profile/readiness differs");
   boolean(request, "synthetic_test_only", operations.synthetic_test_only());
@@ -316,6 +329,10 @@ auto run_pilot_native_worker(int argc, char** argv,
                  "requested_boot_id", "budgets"});
   auto family = ExactPilotFamily::parse(in::object(s, "family_input"));
   need(family.has_value(), "Stage18 exact family malformed");
+  need(family.value()->profile() == (demo ? PilotFamilyProfile::exploratory_demo360
+                                          : PilotFamilyProfile::full_qhcb8),
+       "Stage18 fixed entry/family profiles differ");
+  const auto family_shape = family.value()->shape();
   const auto sc = scope(in::object(s, "scope"));
   const auto& w = in::object(s, "window");
   in::fields(w, {"session_id", "declaration_sha256", "exact_request_sha256",
@@ -328,7 +345,7 @@ auto run_pilot_native_worker(int argc, char** argv,
            window.end_monotonic_ns == sc.window_end_monotonic_ns &&
            window.end_monotonic_ns > window.start_monotonic_ns &&
            window.end_monotonic_ns - window.start_monotonic_ns ==
-               kPilotOperationalCapNs &&
+               family_shape.operational_cap_ns &&
            in::text(s, "requested_boot_id") == actual_boot,
        "Stage18 original window/boot differs");
   const auto& output = in::object(context, "output_directory");
@@ -355,8 +372,8 @@ auto run_pilot_native_worker(int argc, char** argv,
   const auto& custody = in::object(request, "custody");
   in::fields(custody,
              {"store_scope_sha256", "storage_policy_sha256", "governance_sha256"});
-  need(hash(custody, "storage_policy_sha256") == policy_sha &&
-           hash(custody, "governance_sha256") == governance_sha,
+  need(hash(custody, "storage_policy_sha256") == expected_policy &&
+           hash(custody, "governance_sha256") == expected_governance,
        "Stage18 accepted custody/governance differs");
   const auto& program = in::object(context, "program_scope");
   in::fields(program,
@@ -375,8 +392,8 @@ auto run_pilot_native_worker(int argc, char** argv,
            hash(program, "source_bank_report_sha256") == sc.source_bank_report_sha256 &&
            in::text(program, "source_revision") == build.source_revision &&
            hash(program, "worker_sha256") == self.value().sha256 &&
-           hash(program, "storage_policy_sha256") == policy_sha &&
-           hash(program, "governance_sha256") == governance_sha &&
+           hash(program, "storage_policy_sha256") == expected_policy &&
+           hash(program, "governance_sha256") == expected_governance &&
            !in::text(program, "namespace_id").empty() &&
            in::text(program, "namespace_id").size() <= 256U &&
            in::text(program, "family_id") == in::text(s, "family_id") &&
@@ -417,7 +434,7 @@ auto run_pilot_native_worker(int argc, char** argv,
                                        in::text(s, "requested_boot_id"),
                                        budgets(in::object(s, "budgets"))};
   need(sink_limits.deadline_monotonic_ns == window.end_monotonic_ns &&
-           sink_limits.maximum_files >= 12962U &&
+           sink_limits.maximum_files >= family_shape.captures * 9U + 2U &&
            sink_limits.total_bytes >= maximum_entry &&
            input.budgets.total_output_bytes <= sink_limits.total_bytes - maximum_entry,
        "Stage18 complete native sink budget differs");
@@ -438,7 +455,7 @@ auto run_pilot_native_worker(int argc, char** argv,
           checked.errors().front().message.substr(0U, 1024U));
   }
   O entry{{"schema_version", text("cpu-prefetch-stage18-native-worker-entry/1")},
-          {"profile", text(kPilotNativeWorkerProfile)},
+          {"profile", text(profile)},
           {"request_sha256", text(digest(request_raw))},
           {"context_sha256", text(digest(context_raw))},
           {"program_scope_sha256", text(sc.program_scope_sha256)},

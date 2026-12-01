@@ -302,8 +302,13 @@ def retain_capture(original_root,*,store,feedback_root,scope,analysis_arguments,
     fd=None;primary=None
     try:
         store._guard();need(not store._busy and store._pending is None,'store is busy/unverified')
-        need(type(analysis_arguments) is dict and set(analysis_arguments)==set(ARGUMENTS),
-             'exact fixed D436 analysis arguments required')
+        need(type(analysis_arguments) is dict and set(analysis_arguments) in
+             (set(ARGUMENTS),set(ARGUMENTS)|{'raw_backend'}),
+             'exact fixed D436 analysis arguments with optional owned cold backend required')
+        if 'raw_backend' in analysis_arguments:
+            from stage18_reconcile_native_v1 import NativeReconciler
+            need(type(analysis_arguments['raw_backend']) is NativeReconciler,
+                 'actual explicit cold native raw backend required')
         arguments=dict(analysis_arguments);deadline=arguments['deadline_ns']
         for key,value in dict(maximum_metadata_bytes=maximum_metadata_bytes,maximum_metadata_nodes=maximum_metadata_nodes,
                 metadata_quota_bytes=metadata_quota_bytes,reserve_bytes=reserve_bytes,deadline_ns=deadline).items():

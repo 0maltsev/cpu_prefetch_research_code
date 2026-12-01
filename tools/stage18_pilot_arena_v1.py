@@ -196,7 +196,7 @@ def _metadata(replay,arena,shared,regions):
 def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,replay,native_before,native_final,
                      phase_bounds,phase_publications,phase_capacities,capacity_policy,initial_consumer_state,
                      arena_publication,shared_publication,declared_shared_regions,node_order_artifact,node_order_count,
-                     maximum_schedule_payload_bytes,candidates,deadline_ns,primary_root_fd=None):
+                     maximum_schedule_payload_bytes,candidates,deadline_ns,primary_root_fd=None,raw_backend=None):
     try:
         before(deadline_ns);need(type(replay) is _Replay,'owned deterministic replay required');replay.check(deadline_ns)
         verified=phase.tail.inputs.verify(declaration,deadline_ns=deadline_ns);ordinal=phase.tail.inputs._u(execution_ordinal,'capture ordinal',maximum=1439)
@@ -244,7 +244,7 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
                 native_before=pre,native_final=final,phase_bounds=bounds,phase_publications=pubs,phase_capacities=caps,capacity_policy=capacity_policy,
                 initial_consumer_state=initial_consumer_state,record_order=replay._order,payloads=replay._payload,
                 maximum_record_count=replay._meta['geometry']['capacity'],maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,
-                candidates=candidates,deadline_ns=deadline_ns,primary_root_fd=fd)
+                candidates=candidates,deadline_ns=deadline_ns,primary_root_fd=fd,raw_backend=raw_backend)
             joined=[phase._stamp(c) for c in candidates]
             result=dict(schema_version=SCHEMA,execution_ordinal=ordinal,run_id=capture['run_id'],shared_context_ordinal=capture['shared_context_ordinal'],
                 declaration_sha256=replay._meta['declaration_sha256'],replay_binding_sha256=phase.tail._sha(replay._meta),

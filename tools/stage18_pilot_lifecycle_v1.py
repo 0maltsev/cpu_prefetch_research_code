@@ -156,7 +156,7 @@ def _originals_unchanged(root,root_fd,directories,streams,epochs,deadline):
 
 def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,native_before,native_final,
                      phase_bounds,phase_observations,native_phase_checksums,initial_consumer_state,record_order,payloads,
-                     maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns,primary_root_fd=None):
+                     maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns,primary_root_fd=None,raw_backend=None):
     """Two complete raw joins, with recorded native lifecycle consistency only.
 
     All artifacts/candidates stay retained and unpublished. This does not validate
@@ -213,7 +213,7 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
                 report=phase.validate_phase(root,declaration=verified,population=population,owner=owner,pair=pair,
                     execution_ordinal=ordinal,phase=('WARMUP','MEASUREMENT')[i],observation=observation,
                     record_order=order,payloads=values,maximum_record_count=maximum_record_count,
-                    maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,candidate=candidate,deadline_ns=deadline_ns,primary_root_fd=root_fd)
+                    maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,candidate=candidate,deadline_ns=deadline_ns,primary_root_fd=root_fd,raw_backend=raw_backend)
                 _originals_unchanged(root,root_fd,directories,streams,stream_epochs,deadline_ns)
                 joined_epochs.append(phase._stamp(candidate))
                 audit=report['reconciliation'];state=session['phases'][i]

@@ -95,7 +95,7 @@ def _prepare(capture,before,publications,capacities,bounds,source_rows,policy,in
 
 def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,native_before,native_final,
                      phase_bounds,phase_publications,phase_capacities,capacity_policy,initial_consumer_state,
-                     record_order,payloads,maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns,primary_root_fd=None):
+                     record_order,payloads,maximum_record_count,maximum_schedule_payload_bytes,candidates,deadline_ns,primary_root_fd=None,raw_backend=None):
     """Reconcile original bytes, then cross-check final original producer rows.
 
     All inputs/candidates remain unpublished and retained on failure. No source
@@ -138,7 +138,7 @@ def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,
             report=lifecycle.validate_capture(root,declaration=verified,population=population,owner=owner,pair=pair,execution_ordinal=ordinal,
                 native_before=before,native_final=final,phase_bounds=bounds,phase_observations=observations,native_phase_checksums=checksums,
                 initial_consumer_state=initial,record_order=record_order,payloads=payloads,maximum_record_count=maximum_record_count,
-                maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,candidates=candidates,deadline_ns=deadline_ns,primary_root_fd=fd)
+                maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,candidates=candidates,deadline_ns=deadline_ns,primary_root_fd=fd,raw_backend=raw_backend)
             joined_epochs=[phase._stamp(c) for c in candidates]
             lifecycle._originals_unchanged(root,fd,directories,streams,epochs,deadline_ns)
             for i,p in enumerate(publications):

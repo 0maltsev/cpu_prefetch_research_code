@@ -113,7 +113,7 @@ def _schedule(pair,index,maximum_bytes,deadline):
 
 
 def validate_phase(root,*,declaration,population,owner,pair,execution_ordinal,phase,observation,
-                   record_order,payloads,maximum_record_count,maximum_schedule_payload_bytes,candidate,deadline_ns,primary_root_fd=None):
+                   record_order,payloads,maximum_record_count,maximum_schedule_payload_bytes,candidate,deadline_ns,primary_root_fd=None,raw_backend=None):
     """Complete original primary bytes only; no prefix promotion or publication.
 
     Candidate is a caller-owned fresh private file and stays unpublished. The
@@ -122,6 +122,9 @@ def validate_phase(root,*,declaration,population,owner,pair,execution_ordinal,ph
     """
     try:
         tail.policy._before(deadline_ns)
+        if raw_backend is not None:
+            from stage18_reconcile_native_v1 import NativeReconciler
+            need(type(raw_backend) is NativeReconciler,'actual explicit cold native raw backend required')
         need(type(owner) is sources._Owner and type(pair) is sources._Pair and pair._owner is owner,'same live D414 owner/pair required')
         pair._check();need(type(deadline_ns) is int and deadline_ns<=pair.deadline_ns,'original analysis deadline exceeds fixed pair lifetime')
         verified=tail.inputs.verify(declaration,deadline_ns=deadline_ns)
@@ -165,7 +168,10 @@ def validate_phase(root,*,declaration,population,owner,pair,execution_ordinal,ph
                 kernel_root=f'/proc/self/fd/{fd}/.'
                 actual=os.stat(kernel_root)
                 need((actual.st_dev,actual.st_ino)==(pinned.st_dev,pinned.st_ino),'pinned primary root is unavailable')
-            audit,latencies=kernel._derive(kernel_root,contract,order,values,schedule,candidate,deadline_ns,pb,cb,jb)
+            if raw_backend is None:
+                audit,latencies=kernel._derive(kernel_root,contract,order,values,schedule,candidate,deadline_ns,pb,cb,jb)
+            else:
+                audit,latencies=raw_backend.derive(kernel_root,contract,order,values,schedule,candidate,deadline_ns)
         candidate_epoch=_verified_candidate_epoch(candidate,audit,candidate_before,deadline_ns);numeric=None
         if index==1:
             numeric=population.analyze_run(ordinal,latencies,maximum_samples=expected['count_ceiling'],deadline_ns=deadline_ns)

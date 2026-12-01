@@ -66,7 +66,7 @@ def validated_capture(root,*,declaration,population,owner,pair,execution_ordinal
                     checkpoint_artifact,phase_bounds,capacity_policy,reader_limits,scratch_parent,
                     maximum_checkpoint_bytes,maximum_original_bytes,maximum_metadata_bytes,
                     maximum_metadata_nodes,maximum_record_count,maximum_schedule_payload_bytes,
-                    candidates,deadline_ns):
+                    candidates,deadline_ns,raw_backend=None):
     """Guard live analysis and the caller's pending retention publication.
 
     Phase bounds/policy are the caller's frozen engineering request, never inferred
@@ -171,7 +171,7 @@ def validated_capture(root,*,declaration,population,owner,pair,execution_ordinal
                     phase_bounds=bounds,phase_publications=pubs,phase_capacities=caps,capacity_policy=policy,initial_consumer_state=initial,
                     arena_publication=control['arena'],shared_publication=shared,declared_shared_regions=derived,
                     node_order_artifact=control['node_order'],node_order_count=control['node_order_count'],
-                    maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,candidates=outputs,deadline_ns=deadline_ns,primary_root_fd=fd)
+                    maximum_schedule_payload_bytes=maximum_schedule_payload_bytes,candidates=outputs,deadline_ns=deadline_ns,primary_root_fd=fd,raw_backend=raw_backend)
             report=snapshot(report)
             need(next(arena._validator().iter_errors(report),None) is None,'live arena report schema differs')
             for key,expected in (('execution_ordinal',ordinal),('declaration_sha256',declaration_sha),('run_id',prospective['run_id'])):

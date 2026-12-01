@@ -1,0 +1,15 @@
+F.......
+======================================================================
+FAIL: test_complete_native_retention_matches_independent_guarded_python_analysis (__main__.NativeRetentionTests.test_complete_native_retention_matches_independent_guarded_python_analysis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_retention_v1.py", line 52, in test_complete_native_retention_matches_independent_guarded_python_analysis
+    self.assertEqual(actual[key],value)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: {'ack_authority': False, 'admission_authori[1643 chars]alse} != {'native_publisher_qualified': False, 'nati[1447 chars]alse}
+Diff is 1881 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 8 tests in 86.327s
+
+FAILED (failures=1)

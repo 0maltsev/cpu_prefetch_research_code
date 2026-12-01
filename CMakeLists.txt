@@ -1867,6 +1867,17 @@ if(BUILD_TESTING)
         --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
     set_tests_properties(analysis.stage18_store_deadlines_v1 PROPERTIES
       LABELS "analysis;archive;pilot;control;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_native_retention_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_retention_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --raw-library "$<TARGET_FILE:cpu_prefetch_stage18_reconcile_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_native_retention_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;synthetic;python" TIMEOUT 600)
     add_test(NAME analysis.stage18_checkpoint_channel_v2
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_checkpoint_channel_v2.py"
         --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_encoded_checkpoint_peer>"

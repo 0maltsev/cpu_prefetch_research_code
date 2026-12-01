@@ -165,6 +165,7 @@ void descriptor(const O& row, int fd) {
 } // namespace
 struct PilotSourceChannel::State final {
   PilotCheckpointChannelContext context;
+  PilotFamilyProfile profile{PilotFamilyProfile::full_qhcb8};
   int fd{-1};
   std::uint64_t ordinal{0U};
   std::optional<std::uint64_t> last_monotonic_ns;
@@ -211,7 +212,19 @@ struct PilotSourceChannel::State final {
 PilotSourceChannel::PilotSourceChannel(std::unique_ptr<State> s)
     : state_(std::move(s)) {}
 PilotSourceChannel::~PilotSourceChannel() noexcept = default;
+auto PilotSourceChannel::profile() const noexcept -> PilotFamilyProfile {
+  return state_->profile;
+}
 auto PilotSourceChannel::create(PilotCheckpointChannelContext context)
+    -> protocol::Result<std::shared_ptr<PilotSourceChannel>> {
+  return create_profile(std::move(context), PilotFamilyProfile::full_qhcb8);
+}
+auto PilotSourceChannel::create_demo(PilotCheckpointChannelContext context)
+    -> protocol::Result<std::shared_ptr<PilotSourceChannel>> {
+  return create_profile(std::move(context), PilotFamilyProfile::exploratory_demo360);
+}
+auto PilotSourceChannel::create_profile(PilotCheckpointChannelContext context,
+                                        PilotFamilyProfile profile)
     -> protocol::Result<std::shared_ptr<PilotSourceChannel>> {
   try {
     const auto& s = context.scope;
@@ -220,10 +233,11 @@ auto PilotSourceChannel::create(PilotCheckpointChannelContext context)
              hash(s.program_scope_sha256) && hash(s.source_bank_report_sha256) &&
              s.window_start_monotonic_ns < s.window_end_monotonic_ns &&
              s.window_end_monotonic_ns - s.window_start_monotonic_ns ==
-                 kPilotOperationalCapNs,
+                 pilot_family_shape(profile).operational_cap_ns,
          "Stage18 source scope malformed");
     peer(context.descriptor, context.controller_pid);
     auto state = std::make_unique<State>();
+    state->profile = profile;
     state->context = std::move(context);
     state->fd = ::fcntl(state->context.descriptor, F_DUPFD_CLOEXEC, 3);
     need(state->fd > 2, "Stage18 source channel duplication failed");
@@ -248,8 +262,9 @@ auto PilotSourceChannel::acquire(
   auto& s = *state_;
   const auto identity = std::move(incoming_identity);
   try {
-    need(!s.stopped && identity.execution_ordinal == s.ordinal && s.ordinal < 1440U &&
-             definition && limits.maximum_vector_bytes > 0U,
+    need(!s.stopped && identity.execution_ordinal == s.ordinal &&
+             s.ordinal < pilot_family_shape(s.profile).captures && definition &&
+             definition->profile() == s.profile && limits.maximum_vector_bytes > 0U,
          "Stage18 source stream stopped, repeated, incomplete or out of order");
     need(!identity.run_id.empty() && identity.run_id.size() <= 4096U &&
              !identity.warmup_run_id.empty() &&
@@ -366,7 +381,7 @@ auto PilotSourceChannel::acquire(
     peer(s.fd, s.context.controller_pid);
     static_cast<void>(s.window(deadline));
     ++s.ordinal;
-    s.stopped = s.ordinal == 1440U;
+    s.stopped = s.ordinal == pilot_family_shape(s.profile).captures;
     return protocol::Result<PilotSourceTransfer>::success(
         {capture.value(),
          {{"schema_version",

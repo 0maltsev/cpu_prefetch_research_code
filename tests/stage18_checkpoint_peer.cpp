@@ -160,7 +160,11 @@ auto main(int argc, char** argv) -> int {
                                    integer(native, "measurement_full")};
     const auto deadline = integer(root, "deadline_monotonic_ns");
 #ifdef CPU_PREFETCH_TEST_ENCODED_CHECKPOINT
+#ifdef CPU_PREFETCH_TEST_DEMO_CHECKPOINT
+    auto channel = s::PilotCheckpointChannel::create_encoded_demo(
+#else
     auto channel = s::PilotCheckpointChannel::create_encoded(
+#endif
         {std::move(context), text(root, "store_scope_sha256"),
          text(root, "execution_admission_sha256")});
 #else

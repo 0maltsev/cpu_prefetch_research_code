@@ -19,10 +19,14 @@ from test_stage18_pilot_input_v1 import fixture as declared
 from test_stage18_pilot_layout_v1 import fixture as requested
 
 
-def fixture():
+def fixture(demo=False):
     """All 288 hashes bind actual BE words in each declared source window."""
     deadline = time.monotonic_ns() + 120 * 10**9
-    declaration = layout.inputs.build(**declared(), deadline_ns=deadline)
+    if demo:
+        import stage18_demo_input_v1 as demo_inputs
+        from test_stage18_demo_input_v1 import fixture as demo_declared
+        declaration=demo_inputs.build(**demo_declared(),deadline_ns=deadline)
+    else:declaration = layout.inputs.build(**declared(), deadline_ns=deadline)
     ceiling = layout.prepare(declaration, **requested(declaration), deadline_ns=deadline)
     bindings = []
     for source in declaration['schedules']:
@@ -35,8 +39,8 @@ def fixture():
             canonical_sha256=hashlib.sha256(payload).hexdigest(), offered_count=2,
             size_bytes=len(payload), origin_ticks=origin,
             horizon_ticks=source['horizon_ticks']))
-    assert len(bindings) == 288
-    return dict(schema_version='cpu-prefetch-stage18-exact-pilot-family-input/1',
+    assert len(bindings) == (72 if demo else 288)
+    return dict(schema_version='cpu-prefetch-stage18-exact-demo-family-input/1' if demo else 'cpu-prefetch-stage18-exact-pilot-family-input/1',
                 capacity_policy='TIGHT_EXACT_COUNTS_V1', ceiling_request=ceiling,
                 source_bank_report_sha256='a' * 64, source_bindings=bindings)
 
@@ -44,9 +48,10 @@ def fixture():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--native', type=Path, required=True)
+    parser.add_argument('--demo',action='store_true')
     args = parser.parse_args()
     native = args.native.resolve(strict=True)
-    encoded = layout.archive.canonical(fixture())
+    encoded = layout.archive.canonical(fixture(args.demo))
     assert len(encoded) <= 16 * 1024**2
     with tempfile.TemporaryDirectory(prefix='stage18-d438-software-source-') as temp:
         path = Path(temp) / 'family.json'

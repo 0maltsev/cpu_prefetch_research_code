@@ -129,6 +129,7 @@ auto receive(ReceiveContext request) -> std::string {
 } // namespace
 struct PilotCheckpointChannel::State final {
   PilotCheckpointChannelContext context;
+  PilotFamilyProfile profile{PilotFamilyProfile::full_qhcb8};
   std::optional<std::pair<std::string, std::string>> encoded_bindings;
   int fd{-1};
   std::uint64_t ordinal{0U};
@@ -167,7 +168,15 @@ struct PilotCheckpointChannel::State final {
 PilotCheckpointChannel::PilotCheckpointChannel(std::unique_ptr<State> s)
     : state_(std::move(s)) {}
 PilotCheckpointChannel::~PilotCheckpointChannel() noexcept = default;
+auto PilotCheckpointChannel::profile() const noexcept -> PilotFamilyProfile {
+  return state_->profile;
+}
 auto PilotCheckpointChannel::create(PilotCheckpointChannelContext context)
+    -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>> {
+  return create_profile(std::move(context), PilotFamilyProfile::full_qhcb8);
+}
+auto PilotCheckpointChannel::create_profile(PilotCheckpointChannelContext context,
+                                            PilotFamilyProfile profile)
     -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>> {
   try {
     const auto& s = context.scope;
@@ -176,10 +185,11 @@ auto PilotCheckpointChannel::create(PilotCheckpointChannelContext context)
              hash(s.program_scope_sha256) && hash(s.source_bank_report_sha256) &&
              s.window_start_monotonic_ns < s.window_end_monotonic_ns &&
              s.window_end_monotonic_ns - s.window_start_monotonic_ns ==
-                 kPilotOperationalCapNs,
+                 pilot_family_shape(profile).operational_cap_ns,
          "Stage18 channel scope malformed");
     peer(context.descriptor, context.controller_pid);
     auto state = std::make_unique<State>();
+    state->profile = profile;
     state->context = std::move(context);
     state->fd = ::fcntl(state->context.descriptor, F_DUPFD_CLOEXEC, 3);
     need(state->fd > 2, "Stage18 channel duplication failed");
@@ -200,11 +210,21 @@ auto PilotCheckpointChannel::create(PilotCheckpointChannelContext context)
 }
 auto PilotCheckpointChannel::create_encoded(PilotEncodedCheckpointContext context)
     -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>> {
+  return create_encoded_profile(std::move(context), PilotFamilyProfile::full_qhcb8);
+}
+auto PilotCheckpointChannel::create_encoded_demo(PilotEncodedCheckpointContext context)
+    -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>> {
+  return create_encoded_profile(std::move(context),
+                                PilotFamilyProfile::exploratory_demo360);
+}
+auto PilotCheckpointChannel::create_encoded_profile(
+    PilotEncodedCheckpointContext context, PilotFamilyProfile profile)
+    -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>> {
   if (!hash(context.store_scope_sha256) || !hash(context.execution_admission_sha256))
     return protocol::Result<std::shared_ptr<PilotCheckpointChannel>>::failure(
         {protocol::ErrorCategory::cross_field, "$stage18/channel",
          "S18-ENCODED-BINDING", "Stage18 encoded Store/admission hashes malformed"});
-  auto result = create(std::move(context.channel));
+  auto result = create_profile(std::move(context.channel), profile);
   if (result)
     result.value()->state_->encoded_bindings =
         std::pair{std::move(context.store_scope_sha256),
@@ -220,7 +240,8 @@ auto PilotCheckpointChannel::exchange(PilotCheckpointIdentity incoming_identity,
   const auto identity = std::move(incoming_identity);
   const auto checkpoint = std::move(incoming_checkpoint);
   try {
-    need(!s.stopped && identity.execution_ordinal == s.ordinal && s.ordinal < 1440U,
+    need(!s.stopped && identity.execution_ordinal == s.ordinal &&
+             s.ordinal < pilot_family_shape(s.profile).captures,
          "Stage18 checkpoint stream stopped, repeated or out of order");
     const auto name = "s18-e" + std::to_string(s.ordinal);
     need(!identity.run_id.empty() && identity.run_id.size() <= 4096U &&
@@ -330,8 +351,10 @@ auto PilotCheckpointChannel::exchange(PilotCheckpointIdentity incoming_identity,
     peer(s.fd, s.context.controller_pid);
     static_cast<void>(s.window(deadline));
     ++s.ordinal;
-    s.stopped = s.ordinal == 1440U || checked.measurement_full != 0U ||
-                selected == PilotEffectiveGate::fail;
+    s.stopped = s.ordinal == pilot_family_shape(s.profile).captures ||
+                checked.measurement_full != 0U ||
+                (selected == PilotEffectiveGate::fail &&
+                 pilot_family_shape(s.profile).primary_effective_count_is_stopping);
     return protocol::Result<PilotCheckpointAcknowledgement>::success(
         {{true, selected, checked},
          {s.encoded_bindings ? "STAGE18_PILOT_RELEASE" : "STAGE18_LIVE_RETENTION",

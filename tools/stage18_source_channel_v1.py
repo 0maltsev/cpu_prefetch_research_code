@@ -52,6 +52,7 @@ create_channel=checkpoint.create_channel
 
 
 class SourceParent:
+    _DEMO=False
     def __init__(self,channel,*,worker,owner,declaration,scope,maximum_loading_ns):
         self._channel=None;self._stopped=False;self._failed=False;self._ordinal=0
         self._last=None;self._serving=False;self._diagnostics=[]
@@ -60,11 +61,12 @@ class SourceParent:
                  and type(owner) is sources._Owner,'actual socket, pinned worker and source owner required')
             checkpoint._validate('scope',scope)
             self._scope=checkpoint._copy(scope,PACKET_LIMIT,scope['window_end_monotonic_ns'])
-            need(self._scope['window_end_monotonic_ns']-self._scope['window_start_monotonic_ns']==CAP_NS,
-                 'original seven-day window required')
+            need(self._scope['window_end_monotonic_ns']-self._scope['window_start_monotonic_ns']==(345600000000000 if self._DEMO else CAP_NS),
+                 'original closed-profile window required')
             self._maximum_loading_ns=_uint(maximum_loading_ns,'finite loading limit',1)
             self._window(self._scope['window_end_monotonic_ns'])
             self._declaration=sources.inputs.verify(declaration,deadline_ns=self._scope['window_end_monotonic_ns'])
+            need(sources.layouts._demo(self._declaration) is self._DEMO and owner._demo is self._DEMO,'source entry profile differs')
             need(sources.layouts.sha(self._declaration)==self._scope['declaration_sha256']==owner._declaration_sha
                  and self._scope['source_bank_report_sha256']==owner._report_sha,'original owner/declaration/bank differs')
             need(channel.family==socket.AF_UNIX
@@ -195,7 +197,7 @@ class SourceParent:
     def serve(self,*,deadline_ns):
         lease=None;pair=None;attempted=False;remote_released=False
         try:
-            need(not self._stopped and not self._serving and self._ordinal<1440,'stream stopped, busy or exhausted')
+            need(not self._stopped and not self._serving and self._ordinal<len(self._declaration['captures']),'stream stopped, busy or exhausted')
             self._serving=True;self._guard(deadline_ns)
             need(self._owner._active is None and not self._owner._held,'original owner already has an active pair')
             request=self._receive(deadline_ns)
@@ -245,7 +247,7 @@ class SourceParent:
                 hardware_access_performed=False,hardware_state_verified=False,measurement_authority=False,
                 native_capture_executed=False,native_exit_verified=False,resource_admission_performed=False)
             need(len(archive.canonical(proof))<=PACKET_LIMIT,'bounded transfer proof required')
-            self._ordinal+=1;self._stopped=self._ordinal==1440
+            self._ordinal+=1;self._stopped=self._ordinal==len(self._declaration['captures'])
             return proof
         except BaseException as error:
             self._diagnostic(error)

@@ -33,7 +33,8 @@ struct PilotCheckpointAcknowledgement final {
 // window, source bank, storage policy and exact release. No dispatch, source FD
 // transfer, hardware, deletion, final custody or execution authority is supplied.
 // Single threaded; a failed exchange cannot be retried on this object. FULL and
-// primary FAIL return valid retained data and stop subsequent exchanges.
+// primary FAIL stop the full profile. The fixed encoded demo retains primary
+// FAIL/UNRESOLVED as informational; measurement FULL still stops.
 class PilotCheckpointChannel final {
 public:
   [[nodiscard]] static auto create(PilotCheckpointChannelContext)
@@ -41,6 +42,9 @@ public:
   // Separate fixed v2 receiver. No negotiation or fallback to local-retention ACK.
   // The caller must independently qualify the actual Store/admission bindings.
   [[nodiscard]] static auto create_encoded(PilotEncodedCheckpointContext)
+      -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>>;
+  [[nodiscard]] auto profile() const noexcept -> PilotFamilyProfile;
+  [[nodiscard]] static auto create_encoded_demo(PilotEncodedCheckpointContext)
       -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>>;
   ~PilotCheckpointChannel() noexcept;
   PilotCheckpointChannel(const PilotCheckpointChannel&) = delete;
@@ -54,6 +58,12 @@ public:
   [[nodiscard]] auto reserved_descriptor() const noexcept -> int;
 
 private:
+  [[nodiscard]] static auto create_profile(PilotCheckpointChannelContext,
+                                           PilotFamilyProfile)
+      -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>>;
+  [[nodiscard]] static auto create_encoded_profile(PilotEncodedCheckpointContext,
+                                                   PilotFamilyProfile)
+      -> protocol::Result<std::shared_ptr<PilotCheckpointChannel>>;
   struct State;
   explicit PilotCheckpointChannel(std::unique_ptr<State>);
   std::unique_ptr<State> state_;

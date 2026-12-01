@@ -84,7 +84,7 @@ class CheckpointParent(prior.CheckpointParent):
             need(self._channel.send(raw,socket.MSG_DONTWAIT|socket.MSG_NOSIGNAL)==len(raw),
                  'acknowledgement not sent atomically')
             self._ordinal+=1;self._pending=None
-            self._stopped=self._ordinal==1440 or facts['outcome']['measurement_full']!=0 or facts['primary_gate']=='FAIL'
+            self._stopped=self._ordinal==len(self._declaration['captures']) or facts['outcome']['measurement_full']!=0 or (facts['primary_gate']=='FAIL' and self._declaration['schema_version']!='cpu-prefetch-stage18-demo-input-declaration/1')
             return packet
         except BaseException as error:
             self._stop()

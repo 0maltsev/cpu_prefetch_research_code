@@ -799,6 +799,89 @@ TEST_F(Stage18EncodedCheckpointSoftware, MalformedProspectiveHashesFailConstruct
     EXPECT_FALSE(result);
   }
 }
+class Stage18DemoCheckpointSoftware : public Stage18EncodedCheckpointSoftware {
+protected:
+  void SetUp() override {
+    original_scope.window_end_monotonic_ns =
+        original_scope.window_start_monotonic_ns + 345600000000000U;
+    auto made = s::PilotCheckpointChannel::create_encoded_demo(
+        {{sockets.client.get(), static_cast<int>(::getpid()), original_scope},
+         std::string(64U, '2'),
+         std::string(64U, '3')});
+    ASSERT_TRUE(made);
+    channel = made.value();
+  }
+  auto accept_demo(std::uint64_t ordinal, std::string_view gate = "FAIL",
+                   std::uint64_t full = 0U) -> Ack {
+    return exchange(
+        [gate](const O& request) {
+          return canonical(V(encoded_acknowledgement(request, gate)));
+        },
+        identity(ordinal), checkpoint(ordinal), native(full));
+  }
+};
+TEST_F(Stage18DemoCheckpointSoftware,
+       RetainsActualFailedGateAndContinuesToNextCapture) {
+  auto result = accept_demo(0U);
+  ASSERT_TRUE(result);
+  EXPECT_EQ(result.value().feedback.primary_gate, s::PilotEffectiveGate::fail);
+  EXPECT_FALSE(channel->stopped());
+  EXPECT_FALSE(channel->failed());
+  EXPECT_EQ(channel->profile(), s::PilotFamilyProfile::exploratory_demo360);
+  ASSERT_TRUE(accept_demo(1U));
+  EXPECT_EQ(channel->next_ordinal(), 2U);
+}
+TEST_F(Stage18DemoCheckpointSoftware, UndefinedGateRemainsUnresolvedAndContinues) {
+  auto result = accept_demo(0U, "UNRESOLVED");
+  ASSERT_TRUE(result);
+  EXPECT_EQ(result.value().feedback.primary_gate, s::PilotEffectiveGate::unresolved);
+  EXPECT_FALSE(channel->stopped());
+}
+TEST_F(Stage18DemoCheckpointSoftware,
+       MeasurementFullStillStopsWithoutTransportFailure) {
+  auto result = accept_demo(0U, "FAIL", 1U);
+  ASSERT_TRUE(result);
+  EXPECT_EQ(required(result.value().feedback.analyzed_capture).measurement_full, 1U);
+  EXPECT_TRUE(channel->stopped());
+  EXPECT_FALSE(channel->failed());
+}
+TEST_F(Stage18DemoCheckpointSoftware,
+       Complete360AcknowledgementsStopWithoutTopupOrPromotion) {
+  for (std::uint64_t i = 0U; i < 360U; ++i) {
+    auto result = accept_demo(i);
+    ASSERT_TRUE(result) << i;
+    EXPECT_EQ(result.value().feedback.primary_gate, s::PilotEffectiveGate::fail);
+    EXPECT_EQ(channel->stopped(), i == 359U);
+  }
+  EXPECT_EQ(channel->next_ordinal(), 360U);
+  EXPECT_FALSE(channel->failed());
+  EXPECT_FALSE(channel->exchange(identity(360U), checkpoint(360U), native(),
+                                 now() + 1000000000U));
+}
+TEST_F(Stage18DemoCheckpointSoftware, WrongScopeCannotSelectDemoOrFullProfile) {
+  const s::PilotCheckpointChannelContext four{
+      sockets.client.get(), static_cast<int>(::getpid()), original_scope};
+  EXPECT_FALSE(s::PilotCheckpointChannel::create(four));
+  auto seven = four;
+  seven.scope.window_end_monotonic_ns =
+      seven.scope.window_start_monotonic_ns + s::kPilotOperationalCapNs;
+  EXPECT_FALSE(s::PilotCheckpointChannel::create_encoded_demo(
+      {seven, std::string(64U, '2'), std::string(64U, '3')}));
+}
+TEST_F(Stage18DemoCheckpointSoftware,
+       LocalRetentionCannotReplaceQualifiedEncodedReceipt) {
+  rejected(accept());
+}
+TEST_F(Stage18DemoCheckpointSoftware,
+       MismatchedAnalyzedCountsStillFailAndPoisonStream) {
+  rejected(exchange([](const O& request) {
+    auto ack = encoded_acknowledgement(request, "FAIL");
+    auto analyzed = *ack.at("analyzed_capture").as_object();
+    analyzed["measurement_accepted"] = number(41U);
+    ack["analyzed_capture"] = V(std::move(analyzed));
+    return canonical(V(std::move(ack)));
+  }));
+}
 class Stage18EncodedBadAckSoftware : public Stage18EncodedCheckpointSoftware,
                                      public ::testing::WithParamInterface<std::string> {
 };

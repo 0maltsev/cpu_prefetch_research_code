@@ -122,7 +122,13 @@ auto scope() -> s::PilotCheckpointScope {
           std::string(64U, 'c'),
           *report.at("source_bank_report_sha256").as_string(),
           start,
-          start + s::kPilotOperationalCapNs};
+          start + family().shape().operational_cap_ns};
+}
+auto channel_for_family(s::PilotCheckpointChannelContext context)
+    -> p::Result<std::shared_ptr<s::PilotSourceChannel>> {
+  return family().profile() == s::PilotFamilyProfile::exploratory_demo360
+             ? s::PilotSourceChannel::create_demo(std::move(context))
+             : s::PilotSourceChannel::create(std::move(context));
 }
 auto identity(std::size_t ordinal = 0U) -> s::PilotCheckpointIdentity {
   const auto plan = definition(ordinal)->metadata_plan();
@@ -280,7 +286,7 @@ protected:
               0)
         << "test socket descriptor=" << sockets.client.get() << " errno=" << errno;
     ASSERT_EQ(observed_type, SOCK_SEQPACKET);
-    auto made = s::PilotSourceChannel::create(
+    auto made = channel_for_family(
         {sockets.client.get(), static_cast<int>(::getpid()), original_scope});
     ASSERT_TRUE(made) << (made.errors().empty() ? "no diagnostic"
                                                 : made.errors().front().message);
@@ -548,7 +554,7 @@ TEST_F(Stage18SourceSoftware, FactoryDuplicatesAuthenticatedEndpoint) {
 TEST_F(Stage18SourceSoftware, OutOfOrderExpiredAndOutsideWindowStopBeforeIo) {
   for (unsigned mode = 0U; mode < 3U; ++mode) {
     Pair fresh;
-    auto made = s::PilotSourceChannel::create(
+    auto made = channel_for_family(
         {fresh.client.get(), static_cast<int>(::getpid()), original_scope});
     ASSERT_TRUE(made);
     channel = made.value();
@@ -569,24 +575,46 @@ TEST_F(Stage18SourceSoftware, ReplayStopsAtAlreadyAdvancedOrdinal) {
       channel->acquire(definition(), identity(), {48U, now() + 1'000'000'000U}, {}),
       1U);
 }
-TEST_F(Stage18SourceSoftware, Complete1440StreamStopsWithoutCaptureOrRetry) {
-  for (std::size_t ordinal = 0U; ordinal < 1440U; ++ordinal) {
+TEST_F(Stage18SourceSoftware, CompleteProfileStreamStopsWithoutCaptureOrRetry) {
+  for (std::size_t ordinal = 0U; ordinal < family().shape().captures; ++ordinal) {
     SCOPED_TRACE(ordinal);
     ASSERT_TRUE(exchange({}, ordinal, WaitAtLoaded::no));
     ASSERT_EQ(channel->next_ordinal(), ordinal + 1U);
     ASSERT_FALSE(channel->failed());
-    ASSERT_EQ(channel->stopped(), ordinal == 1439U);
+    ASSERT_EQ(channel->stopped(), ordinal + 1U == family().shape().captures);
   }
   auto exhausted = identity();
-  exhausted.execution_ordinal = 1440U;
+  exhausted.execution_ordinal = family().shape().captures;
   rejected(channel->acquire(definition(), exhausted, {48U, now() + 1'000'000'000U}, {}),
-           1440U);
+           family().shape().captures);
+}
+TEST_F(Stage18SourceSoftware, ClosedConstructorsRejectWrongWindowAndCaptureProfile) {
+  Pair fresh;
+  auto four = original_scope, seven = original_scope;
+  four.window_end_monotonic_ns = four.window_start_monotonic_ns + 345600000000000U;
+  seven.window_end_monotonic_ns =
+      seven.window_start_monotonic_ns + s::kPilotOperationalCapNs;
+  EXPECT_FALSE(s::PilotSourceChannel::create(
+      {fresh.client.get(), static_cast<int>(::getpid()), four}));
+  EXPECT_FALSE(s::PilotSourceChannel::create_demo(
+      {fresh.client.get(), static_cast<int>(::getpid()), seven}));
+  auto wrong = family().profile() == s::PilotFamilyProfile::exploratory_demo360
+                   ? s::PilotSourceChannel::create(
+                         {fresh.client.get(), static_cast<int>(::getpid()), seven})
+                   : s::PilotSourceChannel::create_demo(
+                         {fresh.client.get(), static_cast<int>(::getpid()), four});
+  ASSERT_TRUE(wrong);
+  EXPECT_NE(wrong.value()->profile(), family().profile());
+  EXPECT_FALSE(
+      wrong.value()->acquire(definition(), identity(), {48U, now() + 1000000000U}, {}));
+  char byte{};
+  EXPECT_LE(::recv(fresh.parent.get(), &byte, 1U, MSG_DONTWAIT), 0);
 }
 TEST(Stage18SourceFactorySoftware, RejectsStreamAndWrongKernelPeer) {
   Pair stream(SOCK_STREAM), packet;
-  EXPECT_FALSE(s::PilotSourceChannel::create(
-      {stream.client.get(), static_cast<int>(::getpid()), scope()}));
-  EXPECT_FALSE(s::PilotSourceChannel::create(
+  EXPECT_FALSE(
+      channel_for_family({stream.client.get(), static_cast<int>(::getpid()), scope()}));
+  EXPECT_FALSE(channel_for_family(
       {packet.client.get(), static_cast<int>(::getpid()) + 1, scope()}));
 }
 } // namespace

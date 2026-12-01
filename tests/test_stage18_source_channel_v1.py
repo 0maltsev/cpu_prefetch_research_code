@@ -105,6 +105,7 @@ except (BrokenPipeError,ConnectionResetError):pass
 
 class SourceTests(unittest.TestCase):
     peer=None
+    demo=False
     bank=owned_fixture.OwnedTests.bank
     deadline=staticmethod(owned_fixture.OwnedTests.deadline)
 
@@ -114,7 +115,15 @@ class SourceTests(unittest.TestCase):
         cls.addClassCleanup(cls.temp.cleanup)
         cls.root=Path(cls.temp.name)
         # A software expectation mapper only; never empirical/qualified sources.
-        cls.declaration,cls.expected=declared()
+        if cls.demo:
+            import stage18_demo_input_v1 as inputs
+            from test_stage18_demo_input_v1 import fixture as selected
+            args=selected()
+            for row in args['source_limits']:row['maximum_offered_count']=1024
+            cls.declaration=inputs.build(**args,deadline_ns=time.monotonic_ns()+90*10**9)
+            cls.expected=wire.sources.provenance._expected(cls.declaration)
+            for row in cls.expected:row['nominal_offered_rate']=dict(numerator_events=1,denominator_ticks=10**11)
+        else:cls.declaration,cls.expected=declared()
         cls.records=generate_bank(cls.root,cls.expected)
 
     def setUp(self):owned_fixture.OwnedTests.setUp(self)
@@ -123,14 +132,14 @@ class SourceTests(unittest.TestCase):
         start=time.monotonic_ns()-10**9;row=self.declaration['captures'][ordinal]
         scope=dict(session_id='SOFTWARE-D438-SOURCE',declaration_sha256=owner._declaration_sha,
             exact_request_sha256='1'*64,program_scope_sha256='2'*64,source_bank_report_sha256=owner._report_sha,
-            window_start_monotonic_ns=start,window_end_monotonic_ns=start+wire.CAP_NS)
+            window_start_monotonic_ns=start,window_end_monotonic_ns=start+(345600000000000 if self.demo else wire.CAP_NS))
         return dict(data_kind='SOFTWARE_STAGE18_SOURCE_PEER',scope=scope,
             identity=dict(execution_ordinal=ordinal,run_id=row['run_id'],warmup_run_id=row['warmup_run_id'],
                 prospective_capture_sha256=wire.sources.layouts.sha(row)),
             maximum_vector_bytes=maximum,deadline_monotonic_ns=time.monotonic_ns()+duration_ns)
 
     @contextmanager
-    def running(self,owner,f,*,mode='normal',option=(),cpp=False,changes=None):
+    def running(self,owner,f,*,mode='normal',option=(),cpp=False,changes=None,parent_type=None):
         a,b=wire.create_channel();process=observer=parent=None
         path=self.root.parent/'peer.json';path.write_bytes(wire.archive.canonical(f))
         try:
@@ -145,7 +154,12 @@ class SourceTests(unittest.TestCase):
             observer=wire.PinnedWorker(process.pid)
             args=dict(worker=observer,owner=owner,declaration=self.declaration,scope=f['scope'],maximum_loading_ns=40*10**9)
             args.update(changes or {})
-            parent=wire.SourceParent(a,**args);a.close()
+            if parent_type is None:
+                if self.demo:
+                    from stage18_demo_channels_v1 import SourceParent
+                    parent_type=SourceParent
+                else:parent_type=wire.SourceParent
+            parent=parent_type(a,**args);a.close()
             yield parent,process,observer
         finally:
             if parent is not None:parent.close()
@@ -368,6 +382,14 @@ class SourceTests(unittest.TestCase):
             with self.running(owner,f) as (parent,_,observer):
                 observer.close();self.failed(parent,owner,pattern='closed')
 
+    def test_other_public_profile_cannot_adopt_this_scope_or_declaration(self):
+        from stage18_demo_channels_v1 import SourceParent as DemoParent
+        with self.bank() as owner:
+            with self.assertRaises(wire.Error):
+                with self.running(owner,self.fixture(owner),parent_type=wire.SourceParent if self.demo else DemoParent):
+                    self.fail('cross-profile parent constructed')
+            owner._check();self.assertIsNone(owner._active)
+
     def test_cpp_peer_acquires_exact_real_sources_without_capture(self):
         if self.peer is None:self.skipTest('--native-peer not supplied')
         # Software-only ASan family parsing precedes source loading; give this
@@ -376,7 +398,7 @@ class SourceTests(unittest.TestCase):
             f=self.fixture(owner,duration_ns=120*10**9)
             f['family']=exact.prepare(owner=owner,declaration=self.declaration,**requested(self.declaration),
                 capacity_policy='TIGHT_EXACT_COUNTS_V1',deadline_ns=self.deadline())
-            self.assertEqual(len(f['family']['source_bindings']),288)
+            self.assertEqual(len(f['family']['source_bindings']),72 if self.demo else 288)
             f['deadline_monotonic_ns']=time.monotonic_ns()+120*10**9
             with self.running(owner,f,cpp=True,changes=dict(maximum_loading_ns=120*10**9)) as (parent,process,_):
                 proof=parent.serve(deadline_ns=f['deadline_monotonic_ns'])
@@ -388,6 +410,7 @@ class SourceTests(unittest.TestCase):
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--native-peer',type=Path)
     parser.add_argument('--native',type=Path)
-    args,remaining=parser.parse_known_args()
+    parser.add_argument('--demo',action='store_true')
+    args,remaining=parser.parse_known_args();SourceTests.demo=args.demo
     if args.native_peer is not None:SourceTests.peer=args.native_peer.resolve(strict=True)
     unittest.main(argv=[sys.argv[0],*remaining])

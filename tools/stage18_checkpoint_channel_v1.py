@@ -79,6 +79,7 @@ class PendingCheckpoint:
 
 
 class CheckpointParent:
+    _DEMO=False
     def __init__(self,channel,*,worker,original_root,directory_fd,scope,declaration,
                  maximum_checkpoint_bytes,maximum_retention_ns):
         self._channel=None;self._directory_fd=None;self._pending=None
@@ -87,13 +88,14 @@ class CheckpointParent:
             need(type(channel) is socket.socket and type(worker) is PinnedWorker,'actual socket and pinned native required')
             _validate('scope',scope)
             self._scope=_copy(scope,PACKET_LIMIT,scope['window_end_monotonic_ns'])
-            need(self._scope['window_end_monotonic_ns']-self._scope['window_start_monotonic_ns']==CAP_NS,'original seven-day window required')
+            need(self._scope['window_end_monotonic_ns']-self._scope['window_start_monotonic_ns']==(345600000000000 if self._DEMO else CAP_NS),'original closed-profile window required')
             for value in (maximum_checkpoint_bytes,maximum_retention_ns):
                 live.checkpoint.family.uint(value,'finite channel limit',minimum=1,maximum=2**63-1)
             self._maximum_checkpoint_bytes=maximum_checkpoint_bytes;self._maximum_retention_ns=maximum_retention_ns
             self._window(self._scope['window_end_monotonic_ns'])
             self._declaration=live.phase.tail.inputs.verify(declaration,deadline_ns=self._scope['window_end_monotonic_ns'])
             need(live.checkpoint.family.sha(self._declaration)==self._scope['declaration_sha256'],'exact declaration differs')
+            need((self._declaration['schema_version']=='cpu-prefetch-stage18-demo-input-declaration/1') is self._DEMO,'checkpoint entry profile differs')
             need(channel.family==socket.AF_UNIX and channel.getsockopt(socket.SOL_SOCKET,socket.SO_TYPE)==socket.SOCK_SEQPACKET
                  and channel.getsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED)==1,'local credential-bearing seqpacket required')
             self._channel=socket.socket(fileno=os.dup(channel.fileno()));self._channel.set_inheritable(False)
@@ -168,7 +170,7 @@ class CheckpointParent:
 
     def receive(self,*,deadline_ns):
         try:
-            need(not self._stopped and self._pending is None and self._ordinal<1440,'stream stopped, pending or exhausted')
+            need(not self._stopped and self._pending is None and self._ordinal<len(self._declaration['captures']),'stream stopped, pending or exhausted')
             self._guard(deadline_ns,quiescent=False);self._wait(select.POLLIN,deadline_ns)
             raw,controls,flags,_=self._channel.recvmsg(PACKET_LIMIT,socket.CMSG_SPACE(256),socket.MSG_DONTWAIT|socket.MSG_CMSG_CLOEXEC)
             credentials=[];unexpected=False
@@ -241,7 +243,7 @@ class CheckpointParent:
             retained._check();self._guard(deadline_ns);self._wait(select.POLLOUT,deadline_ns)
             need(self._channel.send(raw,socket.MSG_DONTWAIT|socket.MSG_NOSIGNAL)==len(raw),'acknowledgement not sent atomically')
             self._ordinal+=1;self._pending=None
-            self._stopped=self._ordinal==1440 or outcome['measurement_full']!=0 or facts.primary_gate=='FAIL'
+            self._stopped=self._ordinal==len(self._declaration['captures']) or outcome['measurement_full']!=0 or (facts.primary_gate=='FAIL' and self._declaration['schema_version']!='cpu-prefetch-stage18-demo-input-declaration/1')
             return packet
         except BaseException as error:
             self._stop()

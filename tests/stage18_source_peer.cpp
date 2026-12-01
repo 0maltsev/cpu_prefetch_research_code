@@ -126,7 +126,15 @@ auto main(int argc, char** argv) -> int {
     auto definition =
         family.value()->definition(static_cast<std::size_t>(id.execution_ordinal));
     checked(definition);
+#ifdef CPU_PREFETCH_TEST_DEMO_SOURCE
+    require(family.value()->profile() == s::PilotFamilyProfile::exploratory_demo360,
+            "demo peer requires exact demo family");
+    auto channel = s::PilotSourceChannel::create_demo(std::move(context));
+#else
+    require(family.value()->profile() == s::PilotFamilyProfile::full_qhcb8,
+            "full peer requires exact full family");
     auto channel = s::PilotSourceChannel::create(std::move(context));
+#endif
     checked(channel);
     auto transfer = channel.value()->acquire(
         definition.value(), std::move(id),

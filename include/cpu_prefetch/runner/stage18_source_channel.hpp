@@ -22,6 +22,9 @@ class PilotSourceChannel final {
 public:
   [[nodiscard]] static auto create(PilotCheckpointChannelContext)
       -> protocol::Result<std::shared_ptr<PilotSourceChannel>>;
+  [[nodiscard]] static auto create_demo(PilotCheckpointChannelContext)
+      -> protocol::Result<std::shared_ptr<PilotSourceChannel>>;
+  [[nodiscard]] auto profile() const noexcept -> PilotFamilyProfile;
   ~PilotSourceChannel() noexcept;
   PilotSourceChannel(const PilotSourceChannel&) = delete;
   auto operator=(const PilotSourceChannel&) -> PilotSourceChannel& = delete;
@@ -35,6 +38,9 @@ public:
   [[nodiscard]] auto reserved_descriptor() const noexcept -> int;
 
 private:
+  [[nodiscard]] static auto create_profile(PilotCheckpointChannelContext,
+                                           PilotFamilyProfile)
+      -> protocol::Result<std::shared_ptr<PilotSourceChannel>>;
   struct State;
   explicit PilotSourceChannel(std::unique_ptr<State>);
   std::unique_ptr<State> state_;

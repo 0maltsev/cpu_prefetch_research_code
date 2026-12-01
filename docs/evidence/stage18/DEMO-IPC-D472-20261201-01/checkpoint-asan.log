@@ -1,0 +1,211 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 92 tests from 7 test suites.
+[----------] Global test environment set-up.
+[----------] 16 tests from Stage18CheckpointSoftware
+[ RUN      ] Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate
+[       OK ] Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate (15 ms)
+[ RUN      ] Stage18CheckpointSoftware.ForeignPidAckRejectedWhileSocketCreatorRemainsAlive
+[       OK ] Stage18CheckpointSoftware.ForeignPidAckRejectedWhileSocketCreatorRemainsAlive (14 ms)
+[ RUN      ] Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt
+[       OK ] Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt (30 ms)
+[ RUN      ] Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor
+[       OK ] Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.ParentPasscredPreservesAuthenticatedNativeKernelCredentials
+[       OK ] Stage18CheckpointSoftware.ParentPasscredPreservesAuthenticatedNativeKernelCredentials (14 ms)
+[ RUN      ] Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted
+[       OK ] Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted (32 ms)
+[ RUN      ] Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint
+[       OK ] Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint (12 ms)
+[ RUN      ] Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis
+[       OK ] Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis (13 ms)
+[ RUN      ] Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis
+[       OK ] Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis (13 ms)
+[ RUN      ] Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops
+[       OK ] Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops (101 ms)
+[ RUN      ] Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo
+[       OK ] Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried
+[       OK ] Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange
+[       OK ] Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange (13 ms)
+[ RUN      ] Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo
+[       OK ] Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo (4 ms)
+[ RUN      ] Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed
+[       OK ] Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed (9 ms)
+[ RUN      ] Stage18CheckpointSoftware.RejectsEncodedAckWithoutNegotiation
+[       OK ] Stage18CheckpointSoftware.RejectsEncodedAckWithoutNegotiation (16 ms)
+[----------] 16 tests from Stage18CheckpointSoftware (294 ms total)
+
+[----------] 2 tests from Stage18CheckpointFactorySoftware
+[ RUN      ] Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType
+[       OK ] Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType (0 ms)
+[ RUN      ] Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow
+[       OK ] Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow (0 ms)
+[----------] 2 tests from Stage18CheckpointFactorySoftware (0 ms total)
+
+[----------] 6 tests from Stage18EncodedCheckpointSoftware
+[ RUN      ] Stage18EncodedCheckpointSoftware.AcceptsDurableReleaseReceiptIdentity
+[       OK ] Stage18EncodedCheckpointSoftware.AcceptsDurableReleaseReceiptIdentity (14 ms)
+[ RUN      ] Stage18EncodedCheckpointSoftware.RetainsUnresolvedWithoutPromotion
+[       OK ] Stage18EncodedCheckpointSoftware.RetainsUnresolvedWithoutPromotion (14 ms)
+[ RUN      ] Stage18EncodedCheckpointSoftware.RetainsFullAndStops
+[       OK ] Stage18EncodedCheckpointSoftware.RetainsFullAndStops (14 ms)
+[ RUN      ] Stage18EncodedCheckpointSoftware.RetainsFailedGateAndStops
+[       OK ] Stage18EncodedCheckpointSoftware.RetainsFailedGateAndStops (14 ms)
+[ RUN      ] Stage18EncodedCheckpointSoftware.RejectsLocalRetentionAckWithoutFallback
+[       OK ] Stage18EncodedCheckpointSoftware.RejectsLocalRetentionAckWithoutFallback (13 ms)
+[ RUN      ] Stage18EncodedCheckpointSoftware.MalformedProspectiveHashesFailConstruction
+[       OK ] Stage18EncodedCheckpointSoftware.MalformedProspectiveHashesFailConstruction (0 ms)
+[----------] 6 tests from Stage18EncodedCheckpointSoftware (71 ms total)
+
+[----------] 7 tests from Stage18DemoCheckpointSoftware
+[ RUN      ] Stage18DemoCheckpointSoftware.RetainsActualFailedGateAndContinuesToNextCapture
+[       OK ] Stage18DemoCheckpointSoftware.RetainsActualFailedGateAndContinuesToNextCapture (29 ms)
+[ RUN      ] Stage18DemoCheckpointSoftware.UndefinedGateRemainsUnresolvedAndContinues
+[       OK ] Stage18DemoCheckpointSoftware.UndefinedGateRemainsUnresolvedAndContinues (14 ms)
+[ RUN      ] Stage18DemoCheckpointSoftware.MeasurementFullStillStopsWithoutTransportFailure
+[       OK ] Stage18DemoCheckpointSoftware.MeasurementFullStillStopsWithoutTransportFailure (15 ms)
+[ RUN      ] Stage18DemoCheckpointSoftware.Complete360AcknowledgementsStopWithoutTopupOrPromotion
+[       OK ] Stage18DemoCheckpointSoftware.Complete360AcknowledgementsStopWithoutTopupOrPromotion (5730 ms)
+[ RUN      ] Stage18DemoCheckpointSoftware.WrongScopeCannotSelectDemoOrFullProfile
+[       OK ] Stage18DemoCheckpointSoftware.WrongScopeCannotSelectDemoOrFullProfile (0 ms)
+[ RUN      ] Stage18DemoCheckpointSoftware.LocalRetentionCannotReplaceQualifiedEncodedReceipt
+[       OK ] Stage18DemoCheckpointSoftware.LocalRetentionCannotReplaceQualifiedEncodedReceipt (16 ms)
+[ RUN      ] Stage18DemoCheckpointSoftware.MismatchedAnalyzedCountsStillFailAndPoisonStream
+[       OK ] Stage18DemoCheckpointSoftware.MismatchedAnalyzedCountsStillFailAndPoisonStream (17 ms)
+[----------] 7 tests from Stage18DemoCheckpointSoftware (5822 ms total)
+
+[----------] 6 tests from All/Stage18CheckpointGatesSoftware
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0
+[       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0 (15 ms)
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1
+[       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1 (16 ms)
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2
+[       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2 (15 ms)
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3
+[       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3 (15 ms)
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4
+[       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4 (16 ms)
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5
+[       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5 (14 ms)
+[----------] 6 tests from All/Stage18CheckpointGatesSoftware (94 ms total)
+
+[----------] 40 tests from All/Stage18CheckpointBadAckSoftware
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/0
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/0 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/1
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/1 (14 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/2
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/2 (16 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/3
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/3 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/4
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/4 (16 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/5
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/5 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/6
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/6 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/7
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/7 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/8
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/8 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/9
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/9 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/10
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/10 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/11
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/11 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/12
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/12 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/13
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/13 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/14
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/14 (16 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/15
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/15 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/16
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/16 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/17
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/17 (14 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/18
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/18 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/19
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/19 (14 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/20
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/20 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/21
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/21 (14 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/22
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/22 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/23
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/23 (8 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/24
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/24 (9 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/25
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/25 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/26
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/26 (9 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/27
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/27 (13 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/28
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/28 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/29
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/29 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/30
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/30 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/31
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/31 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/32
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/32 (14 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/33
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/33 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/34
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/34 (14 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/35
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/35 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/36
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/36 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/37
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/37 (15 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/38
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/38 (14 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/39
+[       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/39 (14 ms)
+[----------] 40 tests from All/Stage18CheckpointBadAckSoftware (596 ms total)
+
+[----------] 15 tests from ReleaseBindings/Stage18EncodedBadAckSoftware
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/0
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/0 (16 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/1
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/1 (16 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/2
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/2 (16 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/3
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/3 (17 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/4
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/4 (16 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/5
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/5 (15 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/6
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/6 (16 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/7
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/7 (15 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/8
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/8 (16 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/9
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/9 (16 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/10
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/10 (17 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/11
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/11 (16 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/12
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/12 (16 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/13
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/13 (16 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/14
+[       OK ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/14 (16 ms)
+[----------] 15 tests from ReleaseBindings/Stage18EncodedBadAckSoftware (247 ms total)
+
+[----------] Global test environment tear-down
+[==========] 92 tests from 7 test suites ran. (7127 ms total)
+[  PASSED  ] 92 tests.

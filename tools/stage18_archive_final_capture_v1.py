@@ -110,7 +110,7 @@ def _publish(root,fd,name,value,limits,guard):
 
 
 def finalize_capture(*,store,transaction_id,workspace_root,feedback_root,limits,analysis_arguments,observation_binding):
-    need(type(store) is release.storage.Store and type(limits) is Limits,'actual owned Store2 and limits required')
+    need(release.storage.is_release_store(store) and type(limits) is Limits,'actual owned Store2 and limits required')
     store._identity();work_fd=feedback_fd=None;primary=None
     try:
         limits.check();store._guard()

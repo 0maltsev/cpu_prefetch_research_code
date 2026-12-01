@@ -34,7 +34,7 @@ class CheckpointParent(prior.CheckpointParent):
         self._channel=None;self._directory_fd=None;self._pending=None
         self._stopped=self._failed=False
         try:
-            need(type(store) is release.storage.Store,'actual release-capable Store required')
+            need(release.storage.is_release_store(store),'actual release-capable Store required')
             store._guard();release.base.archive.sha(execution_admission_sha256)
             self._store=store;self._store_scope_sha256=store.scope_sha256
             self._execution_admission_sha256=execution_admission_sha256

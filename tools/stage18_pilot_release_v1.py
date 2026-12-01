@@ -46,7 +46,7 @@ class ExactReleaseAdmission:
     def __init__(self,token,*,store,worker,binding,original_root,original_root_identity,
                  execution_admission_sha256,deadline_ns):
         need(token is _TOKEN,'only the fixed exact-admission owner constructs this capability')
-        need(type(store) is storage.Store and type(worker) is aliases.PinnedWorker,'actual release Store and pinned native required')
+        need(storage.is_release_store(store) and type(worker) is aliases.PinnedWorker,'actual release Store and pinned native required')
         store._guard();base.archive.sha(execution_admission_sha256);base.archive.uint(deadline_ns,'release deadline')
         base._fields(binding,base.BINDING)
         self._pid=os.getpid();self._thread=threading.get_ident();self._store=store;self._worker=worker

@@ -169,3 +169,9 @@ class Store(base.Store):
         for key in credits:del self._workspace_originals[key]
         self._workspace_bytes-=sum(credits.values());self._unreleased.remove(tx)
         self._released_paths.update(r['path'] for r in expected)
+
+
+def is_release_store(value):
+    # Closed exact types only. Arbitrary subclasses cannot supply a new policy.
+    from stage18_demo_store_v1 import Store as DemoStore
+    return type(value) in (Store,DemoStore)

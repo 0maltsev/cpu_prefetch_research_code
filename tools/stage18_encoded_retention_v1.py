@@ -293,8 +293,8 @@ def retain_capture(original_root,*,store,feedback_root,scope,analysis_arguments,
     The separate existing owner-only feedback directory is append-only. Every
     failure retains its prefix and poisons this Store owner; no ACK is emitted.
     """
-    from stage18_pilot_store_v2 import Store as ReleaseStore
-    need(type(store) in (pilot.Store,ReleaseStore),'actual owned pilot Store required');store._identity()
+    from stage18_pilot_store_v2 import is_release_store
+    need(type(store) is pilot.Store or is_release_store(store),'actual owned pilot Store required');store._identity()
     if store in _ACTIVE:
         _ACTIVE[store].failed=True;store.failed=True
         raise Error('reentrant encoded retention poisons the outer operation')
@@ -318,7 +318,7 @@ def retain_capture(original_root,*,store,feedback_root,scope,analysis_arguments,
         bounds=_Bounds(maximum_metadata_bytes,maximum_metadata_nodes,metadata_quota_bytes,reserve_bytes,deadline)
         live.checkpoint.before(deadline)
         need(store.limits.deadline_ns<=deadline,'Store deadline exceeds exact capture deadline')
-        scope=pilot._binding_scope(bounds.copy(scope),store.limits)
+        scope=store.binding_scope(bounds.copy(scope),store.limits)
         need(scope==store.scope['binding_scope'],'Store/retention scope differs')
         need(scope['window_start_monotonic_ns']<=time.monotonic_ns()<deadline<=scope['window_end_monotonic_ns'],
              'capture deadline outside original window')

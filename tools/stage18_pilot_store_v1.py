@@ -110,16 +110,18 @@ def _regular(s):
          and not s.st_mode&0o022,'private singly-linked regular file required')
 
 
-def _binding_scope(value,limits):
+def _profile_binding_scope(value,limits,cap_ns):
     _fields(value,SCOPE_FIELDS);value=_snapshot(value,limits)
     need(type(value['session_id']) is str and 0<len(value['session_id'])<=256,'bounded session identity required')
     for key in SCOPE_FIELDS:
         if key.endswith('_sha256'):archive.sha(value[key])
     for key in ('window_start_monotonic_ns','window_end_monotonic_ns'):archive.uint(value[key],key)
-    need(value['window_end_monotonic_ns']-value['window_start_monotonic_ns']==604800000000000,
-         'one original seven-day scope required')
+    need(value['window_end_monotonic_ns']-value['window_start_monotonic_ns']==cap_ns,
+         'one original closed-profile scope required')
     return value
 
+
+def _binding_scope(value,limits):return _profile_binding_scope(value,limits,604800000000000)
 
 class PublishedTransaction:
     def __init__(self,token,store,manifest,reference):
@@ -149,6 +151,14 @@ class VerifiedTransaction:
 class Store:
     SCOPE=SCOPE
     DIRECTORIES=DIRECTORIES
+    POLICY=POLICY
+    GOVERNANCE=GOVERNANCE
+    OPERATIONAL_CAP_NS=604800000000000
+    CAPTURE_COUNT=1440
+
+    @classmethod
+    def binding_scope(cls,value,limits):
+        return _profile_binding_scope(value,limits,cls.OPERATIONAL_CAP_NS)
 
     @classmethod
     def initialize(cls,root,*,store_id,binding_scope,codec,reference_joiner,limits):
@@ -157,8 +167,8 @@ class Store:
         need(type(store_id) is str and 0<len(store_id)<=256,'bounded store identity required')
         root=Path(root);_path(root.parent)
         need(root.is_absolute() and root.name not in ('.','..'),'absolute fresh root required')
-        binding_scope=_binding_scope(binding_scope,limits)
-        profile=_profile(codec,reference_joiner);policy=_approval(POLICY);governance=_approval(GOVERNANCE)
+        binding_scope=cls.binding_scope(binding_scope,limits)
+        profile=_profile(codec,reference_joiner);policy=_approval(cls.POLICY);governance=_approval(cls.GOVERNANCE)
         root.mkdir(mode=0o700) # Never adopt even an empty pre-existing root.
         fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
         try:
@@ -222,10 +232,10 @@ class Store:
                 self._dir_ids[name]=(s.st_dev,s.st_ino)
             self.scope=self._record(None,'scope.json')
             _fields(self.scope,('schema_version','store_id','nonce','root_identity','binding_scope','policy','governance','profile','limits',*FLAGS))
-            _binding_scope(self.scope['binding_scope'],self.limits)
+            self.binding_scope(self.scope['binding_scope'],self.limits)
             self._profile=_profile(self.codec,self.reference_joiner)
             need(self.scope['schema_version']==self.SCOPE and self.scope['root_identity']==list(self._root_identity)
-                 and self.scope['policy']==_approval(POLICY) and self.scope['governance']==_approval(GOVERNANCE)
+                 and self.scope['policy']==_approval(self.POLICY) and self.scope['governance']==_approval(self.GOVERNANCE)
                  and self.scope['profile']==self._profile
                  and self.scope['limits']=={k:v for k,v in vars(self.limits).items() if k!='deadline_ns'}
                  and all(self.scope[k] is False for k in FLAGS),'production scope/profile/limits differ')
@@ -459,13 +469,13 @@ class Store:
             self._busy=True
             value=_snapshot(dict(binding=binding,originals=originals,joined=joined,source_dependencies=list(source_dependencies)),self.limits)
             binding=value['binding'];_fields(binding,BINDING)
-            need(_binding_scope({k:binding[k] for k in SCOPE_FIELDS},self.limits)==self.scope['binding_scope'],
+            need(self.binding_scope({k:binding[k] for k in SCOPE_FIELDS},self.limits)==self.scope['binding_scope'],
                  'foreign pilot binding scope')
             for key in BINDING:
                 if key.endswith('_sha256'):archive.sha(binding[key])
             for key in ('execution_ordinal','window_start_monotonic_ns','window_end_monotonic_ns'):archive.uint(binding[key],key)
-            need(binding['execution_ordinal']<1440 and binding['execution_ordinal'] not in self._bindings
-                 and binding['window_end_monotonic_ns']-binding['window_start_monotonic_ns']==604800000000000,
+            need(binding['execution_ordinal']<self.CAPTURE_COUNT and binding['execution_ordinal'] not in self._bindings
+                 and binding['window_end_monotonic_ns']-binding['window_start_monotonic_ns']==self.OPERATIONAL_CAP_NS,
                  'pilot ordinal/window differs or repeats')
             for key in ('session_id','run_id','warmup_run_id'):
                 need(type(binding[key]) is str and 0<len(binding[key])<=4096,'bounded binding text required')

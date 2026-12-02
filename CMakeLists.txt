@@ -1844,6 +1844,10 @@ if(BUILD_TESTING)
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_isolation_v1.py" EnvironmentTests)
     set_tests_properties(analysis.stage18_demo_isolation_v1 PROPERTIES
       LABELS "analysis;demo;synthetic;python" TIMEOUT 120)
+    add_test(NAME analysis.stage18_demo_platform_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_platform_v1.py")
+    set_tests_properties(analysis.stage18_demo_platform_v1 PROPERTIES
+      LABELS "analysis;archive;demo;synthetic;python" TIMEOUT 120)
     set(CPU_PREFETCH_STAGE18_PRESTART_IMAGE "" CACHE FILEPATH "Explicit clean production worker for no-grant process integration")
     set(CPU_PREFETCH_STAGE18_PRESTART_REVISION "" CACHE STRING "Exact source revision of the explicit prestart worker")
     if(CPU_PREFETCH_STAGE18_PRESTART_IMAGE OR CPU_PREFETCH_STAGE18_PRESTART_REVISION)

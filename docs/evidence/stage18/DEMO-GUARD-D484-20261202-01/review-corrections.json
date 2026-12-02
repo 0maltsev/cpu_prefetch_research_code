@@ -1,0 +1,46 @@
+{
+  "additional_guard_regression": "test_lease_replaced_between_capsule_and_lock_rejects_before_control_mutation",
+  "code_and_fixtures_are_software_only": true,
+  "corrections": [
+    {
+      "finding": "Failed guard entry could clear its lease before OS/MSR restoration",
+      "tests": [
+        "test_setup_receipt_failure_restores_whole_platform_before_clearing_lease",
+        "test_setup_failure_with_failed_os_cleanup_leaves_lease_occupied"
+      ]
+    },
+    {
+      "finding": "Escaped recorded worker or incomplete unit stop could allow restoration while native still live",
+      "tests": [
+        "test_escaped_recorded_worker_prevents_recovery_even_with_empty_partition",
+        "test_actual_pidfd_must_report_worker_exit_after_systemd_stop"
+      ]
+    },
+    {
+      "finding": "Loaded executable/error handling/timeout and staged dependencies insufficiently checked",
+      "tests": [
+        "test_loaded_executable_ignore_errors_and_timeout_are_checked_before_activation",
+        "test_missing_recovery_implementation_is_rejected_before_activation",
+        "test_actual_staged_source_and_asset_closure_is_checked_and_pinned"
+      ]
+    },
+    {
+      "finding": "Owner death after mask removal caused the frozen core to repeat an already completed action",
+      "tests": [
+        "test_partial_normal_mask_removal_resumes_actual_frozen_core_without_repeating_completed_step",
+        "test_absent_mask_with_wrong_enablement_is_not_assumed_restored"
+      ]
+    },
+    {
+      "finding": "Import shadow package or bytecode could supersede a verified source file",
+      "tests": [
+        "test_import_shadow_packages_bytecode_and_writable_directories_block_activation"
+      ]
+    }
+  ],
+  "followup_findings": 1,
+  "original_findings": 4,
+  "physical_qualification_verified": false,
+  "scope": "READ_ONLY_SOFTWARE_RECOVERY_REVIEW",
+  "stand_mutations": 0
+}

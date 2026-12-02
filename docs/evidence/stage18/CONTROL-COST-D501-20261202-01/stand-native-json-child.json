@@ -1,0 +1,34 @@
+{
+  "cleanup": {
+    "cleanup_deadline_overrun": false,
+    "cleanup_diagnostics": [],
+    "descendants_detected_after_leader_exit": false,
+    "leader_reaped": true,
+    "leader_wait_timed_out": false,
+    "maximum_descendant_count": 0,
+    "namespace_snapshot": {
+      "local_pgid": 552035,
+      "local_pid": 552035,
+      "namespace_inode": "4026531836",
+      "nspgid": [
+        552035
+      ],
+      "nspid": [
+        552035
+      ],
+      "procfs_namespace_inode": "4026531836",
+      "visible_pgid": 552035,
+      "visible_pid": 552035
+    },
+    "process_group_gone": true,
+    "returncode": 0,
+    "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+  },
+  "console_complete": true,
+  "execution_authority": false,
+  "failure": null,
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "{\"schema_version\":\"cpu-prefetch-software-json-volume-cost/1\",\"engineering_only\":true,\"input_bytes\":234133415,\"output_bytes\":234133415,\"read_ns\":268877749,\"parse_ns\":13414123593,\"canonicalize_ns\":1685872159,\"compare_and_destroy_ns\":303291932,\"elapsed_ns\":15672165433,\"peak_rss_kib\":4042848,\"canonical_equal_input\":true,\"scientific_measurements\":0,\"input_buffer_release_in_parent_elapsed_only\":true,\"execution_authority\":false}\n",
+  "supervisor_released": true
+}

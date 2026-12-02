@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "input": "tiny-valid.json",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"schema_version\":\"cpu-prefetch-software-json-volume-cost/1\",\"engineering_only\":true,\"input_bytes\":79,\"output_bytes\":79,\"read_ns\":23187,\"parse_ns\":22139,\"canonicalize_ns\":11524,\"compare_and_destroy_ns\":1955,\"elapsed_ns\":58805,\"peak_rss_kib\":21984,\"canonical_equal_input\":true,\"scientific_measurements\":0,\"input_buffer_release_in_parent_elapsed_only\":true,\"execution_authority\":false}\n",
+      "tool": "native-json-volume"
+    },
+    {
+      "input": "missing-marker.json",
+      "returncode": 8,
+      "stderr": "",
+      "stdout": "",
+      "tool": "native-json-volume"
+    },
+    {
+      "input": "malformed.json",
+      "returncode": 7,
+      "stderr": "",
+      "stdout": "",
+      "tool": "native-json-volume"
+    },
+    {
+      "input": "fifo",
+      "returncode": 4,
+      "stderr": "",
+      "stdout": "",
+      "tool": "native-json-volume"
+    },
+    {
+      "input": "link",
+      "returncode": 3,
+      "stderr": "",
+      "stdout": "",
+      "tool": "native-json-volume"
+    },
+    {
+      "input": "tiny-valid.json",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"schema_version\":\"cpu-prefetch-software-json-volume-cost/1\",\"engineering_only\":true,\"input_bytes\":79,\"output_bytes\":79,\"read_ns\":282504,\"parse_ns\":1697954,\"canonicalize_ns\":97706,\"compare_and_destroy_ns\":26260,\"elapsed_ns\":2104424,\"peak_rss_kib\":21984,\"canonical_equal_input\":true,\"scientific_measurements\":0,\"input_buffer_release_in_parent_elapsed_only\":true,\"execution_authority\":false}\n",
+      "tool": "native-json-volume-asan"
+    },
+    {
+      "input": "missing-marker.json",
+      "returncode": 8,
+      "stderr": "",
+      "stdout": "",
+      "tool": "native-json-volume-asan"
+    },
+    {
+      "input": "malformed.json",
+      "returncode": 7,
+      "stderr": "",
+      "stdout": "",
+      "tool": "native-json-volume-asan"
+    },
+    {
+      "input": "fifo",
+      "returncode": 4,
+      "stderr": "",
+      "stdout": "",
+      "tool": "native-json-volume-asan"
+    },
+    {
+      "input": "link",
+      "returncode": 3,
+      "stderr": "",
+      "stdout": "",
+      "tool": "native-json-volume-asan"
+    },
+    {
+      "input": "huge",
+      "returncode": 1,
+      "rlimit_as_bytes": 67108864,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-demo-volume-prep/generate_control_volume.py\", line 40, in <module>\n    request=bound(a.request,6020103,'5dafc3afdb40fbe3d59b61fd3f1191b773812050e7f421161ccfa99c9a3349da')\n  File \"/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-demo-volume-prep/generate_control_volume.py\", line 30, in bound\n    if not stat.S_ISREG(info.st_mode) or info.st_size!=size:raise ValueError('regular bounded retained input required')\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: regular bounded retained input required\n",
+      "tool": "generate_control_volume.py"
+    },
+    {
+      "input": "fifo",
+      "returncode": 1,
+      "rlimit_as_bytes": 67108864,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-demo-volume-prep/generate_control_volume.py\", line 40, in <module>\n    request=bound(a.request,6020103,'5dafc3afdb40fbe3d59b61fd3f1191b773812050e7f421161ccfa99c9a3349da')\n  File \"/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-demo-volume-prep/generate_control_volume.py\", line 30, in bound\n    if not stat.S_ISREG(info.st_mode) or info.st_size!=size:raise ValueError('regular bounded retained input required')\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: regular bounded retained input required\n",
+      "tool": "generate_control_volume.py"
+    },
+    {
+      "input": "link",
+      "returncode": 1,
+      "rlimit_as_bytes": 67108864,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-demo-volume-prep/generate_control_volume.py\", line 40, in <module>\n    request=bound(a.request,6020103,'5dafc3afdb40fbe3d59b61fd3f1191b773812050e7f421161ccfa99c9a3349da')\n  File \"/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-demo-volume-prep/generate_control_volume.py\", line 27, in bound\n    fd=os.open(path,os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW|os.O_NONBLOCK)\nOSError: [Errno 40] Too many levels of symbolic links: '/tmp/software-volume-boundary-6dewyoq_/link'\n",
+      "tool": "generate_control_volume.py"
+    }
+  ],
+  "execution_authority": false,
+  "sanitizer_scope": "TOOL_ONLY_LINKED_RELEASE_JSON_LIBRARY_NOT_REINSTRUMENTED",
+  "scientific_measurements": 0,
+  "source_bindings": {
+    "generate_control_volume.py": "cc9fdfb2e6a749e661955fa74ce106a021c9a1798710af2eb79d5440953b2f4b",
+    "native-json-volume": "ba4f9fe637b4fbbe25cf7e4f8f9faf1b4fdec0b6a5a600f13125238709b03ddc",
+    "native-json-volume.cpp": "af373473ad90c123bab5f73f9315d52bee63cf8b91d1acbb9a902ffff1aea49f"
+  },
+  "status": "SOFTWARE_VOLUME_TOOL_SMOKE_AND_BOUNDARY_CHECKS_PASSED"
+}

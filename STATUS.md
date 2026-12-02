@@ -1,5 +1,8 @@
 # Repository Status
 
+**LARGE CONTROL COST MEASURED — D501.** A bounded stand SOFTWARE proxy processes234.1 MB of synthetic metadata: native JSON15.9s, Python reader156.8s, plus durable archive/two full readbacks; total180.2s. [Exact timings and limitations](docs/evidence/stage18/CONTROL-COST-D501-20261202-01/REPORT.md). This exposes a material omission in the old8.2-hour partial point; it is not the whole ETA. No research sources, Window, qualification or experiment started. Next complete the fixed service assembly and all-in measured admission, then qualify the stand once. Stage17 remains complete.
+
+
 **NATIVE SOFTWARE COMPONENT VERIFIED — D500.** All15 scoped strict codegen reports,33 selected CTests and four SOFTWARE self-tests pass for clean native revision `aaac33b`. The root stand passes all28 normal/debug pre-start and simulated-placement checks. [Evidence, preserved setup failure and scope](docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/REPORT.md). Verified PC transport duplicates (126.7 MB) are removed. Fixed service assembly, complete measured admission and fresh physical qualification remain before collection. No scientific bank, Window or experiment started; Stage17 stays complete.
 
 

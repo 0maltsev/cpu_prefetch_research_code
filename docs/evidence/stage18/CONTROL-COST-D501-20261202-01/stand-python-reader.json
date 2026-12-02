@@ -1,0 +1,22 @@
+{
+  "elapsed_ns": 156804894226,
+  "iterated_synthetic_page_values": 9286828,
+  "reader_limits": {
+    "deadline_ns": 2678592541099582,
+    "drain_row_bytes": 4096,
+    "input_bytes": 234133415,
+    "page_arrays": 108,
+    "resident_nodes": 32000000,
+    "scratch_bytes": 134217728
+  },
+  "semantic_hardware_validation_performed": false,
+  "usage": {
+    "execution_authority": false,
+    "input_bytes": 234133415,
+    "original_hash_verified": true,
+    "page_arrays": 108,
+    "scratch_allocated_bytes_observed": 74297344,
+    "scratch_bytes": 74294624,
+    "scratch_payload_quota_bytes": 134217728
+  }
+}

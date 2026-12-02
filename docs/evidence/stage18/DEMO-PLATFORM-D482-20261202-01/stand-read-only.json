@@ -1,0 +1,18 @@
+{
+  "active_research_units": [],
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "captured_at_utc": "2026-12-02T08:04:49.024720+00:00",
+  "execution_authority": false,
+  "existing_research_unit_count": 52,
+  "free_bytes": 5963363995648,
+  "historical_failed_research_units": 41,
+  "lease": {
+    "device": 28,
+    "empty": true,
+    "inode": 54699,
+    "size_bytes": 0
+  },
+  "observed_compact_unevictable_allowed": "1",
+  "physical_qualification_verified": false,
+  "read_only": true
+}

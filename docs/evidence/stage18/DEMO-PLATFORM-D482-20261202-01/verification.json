@@ -1,0 +1,33 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "config/stage18/proposals/d482-demo-locked-compaction-v1.json",
+      "sha256": "5e8d4df83caedc99a5b0be656cf17f59022af467adc12ebc60adf6aceefa425b",
+      "size_bytes": 1947
+    },
+    {
+      "path": "docs/decisions/0482-demo-locked-compaction-extension-proposal.md",
+      "sha256": "2a6257bad31626783b1f97a00f16d11db1197d5d478bc55d053d76436448ac6e",
+      "size_bytes": 3629
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-DEMO-LOCKED-COMPACTION-PROPOSED-v1.md",
+      "sha256": "f8c2b547232d034df22654293e94123d8e5d6ba0375ba9bee6f7d1f570893e5d",
+      "size_bytes": 1512
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PLATFORM-D482-20261202-01/REPORT.md",
+      "sha256": "f6ef325d87ef10663cfc18eb3390df9dd42324a1107df5c7356374550da72543",
+      "size_bytes": 1688
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PLATFORM-D482-20261202-01/stand-read-only.json",
+      "sha256": "b3546784d8f00c473c43aea1fc7b0ac8f168d7494ff65896d6363744e4fd62b9",
+      "size_bytes": 494
+    }
+  ],
+  "owner_approved": false,
+  "stand_mutations": 0,
+  "status": "PASSED_PROPOSED_ONLY"
+}

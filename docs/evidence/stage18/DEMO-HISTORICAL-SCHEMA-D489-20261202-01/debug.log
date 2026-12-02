@@ -1,0 +1,21 @@
+test_both_requests_satisfy_the_existing_compiled_entry_schema (__main__.AuthorityTests.test_both_requests_satisfy_the_existing_compiled_entry_schema) ... ok
+test_changed_current_runtime_or_legacy_release_alias_rejects_even_when_signed (__main__.AuthorityTests.test_changed_current_runtime_or_legacy_release_alias_rejects_even_when_signed) ... ok
+test_legacy_runtime_selection_remains_bound_to_its_original_image (__main__.AuthorityTests.test_legacy_runtime_selection_remains_bound_to_its_original_image) ... ok
+test_native_carrier_matches_original_result_validator_serialization (__main__.AuthorityTests.test_native_carrier_matches_original_result_validator_serialization) ... ok
+test_original_seven_stand_and_descriptive_scope_are_required (__main__.AuthorityTests.test_original_seven_stand_and_descriptive_scope_are_required) ... ok
+test_original_window_and_qualification_start_deadline_cannot_reset (__main__.AuthorityTests.test_original_window_and_qualification_start_deadline_cannot_reset) ... ok
+test_permissions_extra_fields_and_wrong_action_cannot_expand_scope (__main__.AuthorityTests.test_permissions_extra_fields_and_wrong_action_cannot_expand_scope) ... ok
+test_read_signature_builds_current_native_request_without_rewriting_originals (__main__.AuthorityTests.test_read_signature_builds_current_native_request_without_rewriting_originals) ... ok
+test_returned_bytes_are_immutable_and_input_mutation_cannot_change_them (__main__.AuthorityTests.test_returned_bytes_are_immutable_and_input_mutation_cannot_change_them) ... ok
+test_root_protection_and_native_r_attempt_cannot_drift (__main__.AuthorityTests.test_root_protection_and_native_r_attempt_cannot_drift) ... ok
+test_separately_signed_write_binds_complete_read_lineage_and_full_original_bits (__main__.AuthorityTests.test_separately_signed_write_binds_complete_read_lineage_and_full_original_bits) ... ok
+test_signed_input_cannot_choose_live_context_or_owner_trust (__main__.AuthorityTests.test_signed_input_cannot_choose_live_context_or_owner_trust) ... ok
+test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority (__main__.AuthorityTests.test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority) ... ok
+test_write_prestate_order_bits_shape_and_same_buffer_are_required (__main__.AuthorityTests.test_write_prestate_order_bits_shape_and_same_buffer_are_required) ... ok
+test_wrong_owner_key_namespace_and_changed_signed_bytes_reject (__main__.AuthorityTests.test_wrong_owner_key_namespace_and_changed_signed_bytes_reject) ... ok
+test_wrong_platform_cpu_page_and_unknown_llc_never_get_default_values (__main__.AuthorityTests.test_wrong_platform_cpu_page_and_unknown_llc_never_get_default_values) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.653s
+
+OK

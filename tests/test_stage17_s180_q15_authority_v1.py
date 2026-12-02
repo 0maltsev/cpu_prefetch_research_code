@@ -126,10 +126,28 @@ class AuthorityTests(unittest.TestCase):
         root=Path(__file__).resolve().parents[1]
         schema=json.loads((root/'config/schemas/stage17-s180-q15-authorization-v1.schema.json').read_bytes())
         validator=Draft202012Validator(schema)
-        for context in (self.context,self.write_context()):
-            doc=self.document(context);validator.validate(doc)
+        # D366's independent clean-release observation, committed in 7896d3f,
+        # supplies the historical image/revision, never the schema under test.
+        evidence=root/'docs/evidence/stage17/PILOT-D366-CLEAN-20261124-01/clean-runtime-identity.json'
+        raw=evidence.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+            '43e0274a2e13faf6a16f70f0bfab1ab34da5c5fa42ab93545c4cc474b43b3d9b')
+        historical_release=json.loads(raw);self.assertIs(historical_release['source_dirty'],False)
+        for current_context in (self.context,self.write_context()):
+            # Schema-only SOFTWARE context: do not pass it to the current-runtime
+            # verifier or replace self.context used by the verifier tests.
+            frozen_historical_context=copy.deepcopy(current_context)
+            frozen_historical_context['runtime_binding'].update(sha256=historical_release['sha256'],
+                size_bytes=historical_release['size_bytes'])
+            frozen_historical_context['release_binding'].update(worker_sha256=historical_release['sha256'],
+                worker_size_bytes=historical_release['size_bytes'],source_revision=historical_release['source_revision'])
+            doc=self.document(frozen_historical_context);validator.validate(doc)
             for change in (lambda x:x.update(argv=['arbitrary']),lambda x:x.update(phase18_authority=True),
                 lambda x:x['runtime_binding'].update(sha256='f'*64),
+                lambda x:x['runtime_binding'].update(size_bytes=1),
+                lambda x:x['release_binding'].update(worker_sha256='f'*64),
+                lambda x:x['release_binding'].update(worker_size_bytes=1),
+                lambda x:x['release_binding'].update(source_revision='1'*40),
                 lambda x:x['permission_scope'].update(automatic_retry=True)):
                 wrong=copy.deepcopy(doc);change(wrong)
                 self.assertFalse(validator.is_valid(wrong))

@@ -1853,6 +1853,12 @@ if(BUILD_TESTING)
         --endpoint "$<TARGET_FILE:cpu_prefetch_s180_clock_fixture>")
     set_tests_properties(runner.stage18_demo_clocks_v1 PROPERTIES
       LABELS "runner;demo;synthetic;python" TIMEOUT 240)
+    add_test(NAME runner.stage18_demo_q15_session_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_q15_session_v1.py"
+        --endpoint "$<TARGET_FILE:cpu_prefetch_s180_q15_fixture>"
+        --clock-endpoint "$<TARGET_FILE:cpu_prefetch_s180_clock_fixture>")
+    set_tests_properties(runner.stage18_demo_q15_session_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python" TIMEOUT 300)
     add_test(NAME runner.stage18_demo_q15_authority_v1
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_q15_authority_v1.py")
     set_tests_properties(runner.stage18_demo_q15_authority_v1 PROPERTIES

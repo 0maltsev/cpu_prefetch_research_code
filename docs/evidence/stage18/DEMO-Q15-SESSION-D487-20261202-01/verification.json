@@ -1,0 +1,78 @@
+{
+  "clock_compatibility_cases": 20,
+  "ctest_entries": 5,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "a3a4d6d40a0ecb83a3568e10bb35f61d59ae2c4c10a1e94efb7aceff9a66d257",
+      "size_bytes": 281811
+    },
+    {
+      "path": "tools/stage18_demo_q15_session_v1.py",
+      "sha256": "fd73be79b4511e6a368c07a9c173436dd0fee30c64525c63e62a07a2e0e54ad0",
+      "size_bytes": 33750
+    },
+    {
+      "path": "tests/test_stage18_demo_q15_session_v1.py",
+      "sha256": "4ad7678bd9a8f48a401b650b2a8cb018d389903bc0082b63b727f72b3eab2451",
+      "size_bytes": 23521
+    },
+    {
+      "path": "docs/decisions/0487-demo-persistent-q15-session.md",
+      "sha256": "d498a0ae56178ee85bba5fe79f78f90bfded462c9c8e59330ceb5fc2bb809b19",
+      "size_bytes": 4127
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/REPORT.md",
+      "sha256": "6fb2acf2b3fe7f2495e9f22edb6667664546b19f44755b42eac82c7904b39990",
+      "size_bytes": 2375
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/configure.log",
+      "sha256": "1a671857bb46d06e53e1defa9cba76eab4c5cdda856a9347e57c31648d1cf87e",
+      "size_bytes": 177
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/debug.log",
+      "sha256": "dcf801853ae1aec07b730a25957ecbbb8830a80b4cd025c2e6b343c4fa821bcb",
+      "size_bytes": 5641
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/normal-ctest.log",
+      "sha256": "b38761db91f512bc3a17108d951747e0664993ab016eb88c612e719ccd0e444f",
+      "size_bytes": 744
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/platform-ctest.log",
+      "sha256": "ced9b425c311b4996273abe6ce141c75ccf7932045f2d8026614fd5a5c5236b4",
+      "size_bytes": 655
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/repository.log",
+      "sha256": "269894cf07829f1eda0d4a732784f2d7b606ee062324c04fb5ac8863c40f2ca6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/software-endpoints.json",
+      "sha256": "38ece2a9f90b626898d265843237fb4404454a4d609ec44d643641726d4491ff",
+      "size_bytes": 629
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/write-gate.log",
+      "sha256": "afeb5f1803504dd22ce9d0a42350422a5d589bdf8d9359a697f35dd4879e5abb",
+      "size_bytes": 653
+    }
+  ],
+  "implementation_schemas": 512,
+  "isolation_compatibility_cases": 14,
+  "physical_qualification": false,
+  "platform_compatibility_cases": 34,
+  "scientific_measurements": 0,
+  "session_cases_per_mode": 37,
+  "signature_compatibility_cases": 16,
+  "source_generation_authority": false,
+  "stand_mutations": 0,
+  "status": "PASSED_SOFTWARE_ONLY",
+  "unchanged_write_gate_cases": 3
+}

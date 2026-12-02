@@ -1,0 +1,8 @@
+test_apply_readbacks_and_counter_limit_remain_required (test_stage17_s180_q15_session_v1.WriteGateTests.test_apply_readbacks_and_counter_limit_remain_required) ... ok
+test_original_native_reverse_restoration_is_accepted_without_changing_evidence (test_stage17_s180_q15_session_v1.WriteGateTests.test_original_native_reverse_restoration_is_accepted_without_changing_evidence) ... ok
+test_restore_order_identity_value_and_extent_remain_exact (test_stage17_s180_q15_session_v1.WriteGateTests.test_restore_order_identity_value_and_extent_remain_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.013s
+
+OK

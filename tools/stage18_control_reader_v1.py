@@ -4,6 +4,8 @@ All limits are explicit engineering inputs. Scratch bytes bound logical spool
 payload, not filesystem metadata/allocation overhead or process RSS. This does
 not validate a scientific control schema, qualify a writer or authorize a run.
 Scratch is ephemeral; original authoritative bytes must remain retained.
+The legacy resident-node ceiling remains the default; a qualified caller may
+freeze a different explicit resident_nodes quota without changing wire bytes.
 """
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -43,10 +45,12 @@ class Limits:
     page_arrays:int
     drain_row_bytes:int
     deadline_ns:int
+    resident_nodes:int=MAX_NODES
 
     def __post_init__(self):
         for key in ('input_bytes','scratch_bytes','page_arrays','drain_row_bytes','deadline_ns'):
             bounded(getattr(self,key),key,0 if key in ('scratch_bytes','page_arrays') else 1)
+        bounded(self.resident_nodes,'resident metadata nodes',1)
 
     def before(self):need(time.monotonic_ns()<self.deadline_ns,'deadline expired')
 
@@ -193,7 +197,7 @@ class _Reader:
         return DrainRows(self.store,offset,self.store.used-offset,count,digest.hexdigest())
 
     def value(self,key='',depth=0):
-        self.nodes+=1;need(self.nodes<=MAX_NODES and depth<64,'resident metadata node/depth limit')
+        self.nodes+=1;need(self.nodes<=self.store.limits.resident_nodes and depth<64,'resident metadata node/depth limit')
         self.ws();char=self.take();need(bool(char),'unexpected JSON EOF')
         if char=='{':
             result={};self.ws()

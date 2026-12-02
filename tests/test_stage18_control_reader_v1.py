@@ -97,12 +97,33 @@ class ReaderTests(unittest.TestCase):
             args=dict(expected_size=len(data),expected_sha256=sha(data));args.update(changes)
             with self.assertRaises(reader.Error):
                 with reader.open_control(io.BytesIO(data),limits=self.limits,scratch_parent=Path(self.temp.name),**args):pass
-        for field in ('input_bytes','scratch_bytes','page_arrays','drain_row_bytes','deadline_ns'):
+        for field in ('input_bytes','scratch_bytes','page_arrays','drain_row_bytes','deadline_ns','resident_nodes'):
             for bad in (True,-1,1.5):
                 with self.subTest(field=field,bad=bad),self.assertRaises(reader.Error):replace(self.limits,**{field:bad})
         for changes in ({'input_bytes':len(data)-1},{'deadline_ns':1}):
             with self.assertRaises(reader.Error):
                 with self.opened(data,**changes):pass
+
+    def test_explicit_resident_quota_covers_complete_environment_arrays_without_clipping(self):
+        value={'environment_samples':[{'raw_bytes':list(range(32))}]}
+        data=json.dumps(value,separators=(',',':')).encode()
+        with self.assertRaisesRegex(reader.Error,'resident metadata node'):
+            with self.opened(data,resident_nodes=16):self.fail('partial control yielded')
+        self.assertEqual(list(Path(self.temp.name).iterdir()),[])
+        with self.opened(data,resident_nodes=64) as parsed:
+            self.assertEqual(parsed.document,value)
+            self.assertTrue(parsed.usage['original_hash_verified'])
+        self.assertEqual(self.limits.resident_nodes,10_000_000)
+        with self.assertRaises(reader.Error):replace(self.limits,resident_nodes=0)
+
+    def test_spooled_page_values_keep_the_separate_scratch_quota(self):
+        value={'page_addresses':list(range(2000)),'page_status':[-2]*2000}
+        data=json.dumps(value,separators=(',',':')).encode()
+        with self.opened(data,resident_nodes=8,scratch_bytes=32000) as parsed:
+            self.assertEqual(plain(parsed.document),value)
+            self.assertEqual(parsed.usage['scratch_bytes'],32000)
+        with self.assertRaisesRegex(reader.Error,'scratch payload quota'):
+            with self.opened(data,resident_nodes=64,scratch_bytes=31999):self.fail('scratch quota bypassed')
 
     def test_vectors_expire_with_context_and_scratch_corruption_is_detected(self):
         data=b'{"page_addresses":[1,2,3]}'

@@ -1,0 +1,52 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "docs/decisions/0497-explicit-control-reader-resident-node-quota.md",
+      "sha256": "0fabcd89ec5db593999f0029dba96bfa78e0b14e145af243dd841aeb525820e7",
+      "size_bytes": 2089
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTROL-QUOTA-D497-20261202-01/REPORT.md",
+      "sha256": "9c8108679d945a5860d7099e181908a7c5835fd654aa7879f50b596536295992",
+      "size_bytes": 2176
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTROL-QUOTA-D497-20261202-01/compatibility-ctest.log",
+      "sha256": "f690816f545270843486f2b2f234bdd9a4f41c4b5abb1b8a23f09033c895a938",
+      "size_bytes": 850
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTROL-QUOTA-D497-20261202-01/debug.log",
+      "sha256": "bb6a1ad4be15b8e0af5d6d747d7123c92bfdb48a27d09334bcc910d614308595",
+      "size_bytes": 1879
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTROL-QUOTA-D497-20261202-01/normal.log",
+      "sha256": "8af3e727fff7a5dd231ccdd827aa5698ee0adff0c46b81bdd4233bddda709453",
+      "size_bytes": 1879
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTROL-QUOTA-D497-20261202-01/planning.json",
+      "sha256": "ba831bf313a6bd980490ef859c45d9dd0d0d3576f081c7caf257ea344ee87128",
+      "size_bytes": 220
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CONTROL-QUOTA-D497-20261202-01/verify_packet.py",
+      "sha256": "5e506ae372c7cb5bd7828ba5cdea22d6a7b3a9536fb8a4bae5dd8a72832663f6",
+      "size_bytes": 2117
+    },
+    {
+      "path": "tests/test_stage18_control_reader_v1.py",
+      "sha256": "2d414b9c3af1703272563ee5c0f24695d9e2f2cc476dafd1b3525088c5b9c42e",
+      "size_bytes": 9274
+    },
+    {
+      "path": "tools/stage18_control_reader_v1.py",
+      "sha256": "643cafee99f42d967d10326d868e7ac3f7fc4b49b9da888f3a0352d96cbaf12e",
+      "size_bytes": 11869
+    }
+  ],
+  "scientific_measurements": 0,
+  "status": "EXPLICIT_CONTROL_RESIDENT_QUOTA_VERIFIED_NO_ADMISSION"
+}

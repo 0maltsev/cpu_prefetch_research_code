@@ -1,0 +1,16 @@
+test_drain_records_share_scratch_quota_and_obey_row_extent (__main__.ReaderTests.test_drain_records_share_scratch_quota_and_obey_row_extent) ... ok
+test_empty_vectors_nulls_and_metadata_arrays_are_not_conflated (__main__.ReaderTests.test_empty_vectors_nulls_and_metadata_arrays_are_not_conflated) ... ok
+test_exact_scratch_and_array_quotas_fail_before_exceeding_them (__main__.ReaderTests.test_exact_scratch_and_array_quotas_fail_before_exceeding_them) ... ok
+test_explicit_resident_quota_covers_complete_environment_arrays_without_clipping (__main__.ReaderTests.test_explicit_resident_quota_covers_complete_environment_arrays_without_clipping) ... ok
+test_full_tree_matches_standard_json_and_legacy_and_preserves_errors (__main__.ReaderTests.test_full_tree_matches_standard_json_and_legacy_and_preserves_errors) ... ok
+test_input_size_hash_deadline_and_limit_types_fail_closed (__main__.ReaderTests.test_input_size_hash_deadline_and_limit_types_fail_closed) ... ok
+test_invalid_json_duplicate_keys_integer_ranges_and_trailing_data_fail (__main__.ReaderTests.test_invalid_json_duplicate_keys_integer_ranges_and_trailing_data_fail) ... ok
+test_repeated_and_interleaved_vector_iterators_cross_block_boundaries (__main__.ReaderTests.test_repeated_and_interleaved_vector_iterators_cross_block_boundaries) ... ok
+test_spooled_page_values_keep_the_separate_scratch_quota (__main__.ReaderTests.test_spooled_page_values_keep_the_separate_scratch_quota) ... ok
+test_truncated_reads_chunk_boundaries_and_caller_stream_ownership (__main__.ReaderTests.test_truncated_reads_chunk_boundaries_and_caller_stream_ownership) ... ok
+test_vectors_expire_with_context_and_scratch_corruption_is_detected (__main__.ReaderTests.test_vectors_expire_with_context_and_scratch_corruption_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.167s
+
+OK

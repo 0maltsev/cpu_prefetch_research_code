@@ -1,0 +1,8 @@
+{
+  "environment_byte_value_ceiling": 18407616,
+  "execution_authority": false,
+  "legacy_covers_declared_ceiling": false,
+  "legacy_resident_node_limit": 10000000,
+  "sources": 87,
+  "whole_resource_qualified": false
+}

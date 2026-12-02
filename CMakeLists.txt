@@ -1840,6 +1840,26 @@ if(BUILD_TESTING)
         --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
     set_tests_properties(analysis.stage18_demo_checkpoint_cycle_v1 PROPERTIES
       LABELS "analysis;archive;demo;synthetic;python" TIMEOUT 600)
+    set(CPU_PREFETCH_STAGE18_PRESTART_IMAGE "" CACHE FILEPATH "Explicit clean production worker for no-grant process integration")
+    set(CPU_PREFETCH_STAGE18_PRESTART_REVISION "" CACHE STRING "Exact source revision of the explicit prestart worker")
+    if(CPU_PREFETCH_STAGE18_PRESTART_IMAGE OR CPU_PREFETCH_STAGE18_PRESTART_REVISION)
+      string(LENGTH "${CPU_PREFETCH_STAGE18_PRESTART_REVISION}" stage18_prestart_revision_length)
+      if(NOT EXISTS "${CPU_PREFETCH_STAGE18_PRESTART_IMAGE}" OR NOT stage18_prestart_revision_length EQUAL 40
+          OR NOT CPU_PREFETCH_STAGE18_PRESTART_REVISION MATCHES "^[0-9a-f]+$")
+        message(FATAL_ERROR "Prestart integration requires an existing explicit production image and exact 40-character revision")
+      endif()
+      add_test(NAME analysis.stage18_demo_native_process_v1
+        COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_native_process_v1.py"
+          --native "${CPU_PREFETCH_STAGE18_PRESTART_IMAGE}" --revision "${CPU_PREFETCH_STAGE18_PRESTART_REVISION}"
+          --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+          --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+          --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+          --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+          --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+          --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+      set_tests_properties(analysis.stage18_demo_native_process_v1 PROPERTIES
+        LABELS "analysis;archive;demo;synthetic;python;artifact-integration" TIMEOUT 600)
+    endif()
     add_test(NAME analysis.stage18_demo_checkpoint_controller_v1
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_channels_v1.py"
         --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"

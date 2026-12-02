@@ -1,0 +1,27 @@
+{
+  "actual_git_status_clean": true,
+  "clean_release_qualified": false,
+  "configure_metadata": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "generator": "Ninja",
+    "language_standard": "C++20",
+    "protocol_version": "2.0.0-pre.3",
+    "schema_version": "cpu-prefetch-build-metadata/1",
+    "source_dirty": false,
+    "source_revision": "f39e42e778565eae23c208d54dd07dd2b4676d8d",
+    "source_revision_short": "f39e42e",
+    "standard_library": "libstdc++"
+  },
+  "execution_authority": false,
+  "image": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-prestart-verified-image/cpu_prefetch_stage18_worker-f39e42e",
+    "sha256": "678ec8cb19eb7e9d57246f19212afabdc485129391e2527a2843577142a794da",
+    "size_bytes": 6997560
+  },
+  "software_prestart_only": true,
+  "source_revision": "f39e42e778565eae23c208d54dd07dd2b4676d8d"
+}

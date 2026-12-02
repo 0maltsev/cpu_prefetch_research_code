@@ -1,0 +1,87 @@
+{
+  "actual_production_cases_per_mode": 9,
+  "clean_release_qualified": false,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "bb7e08360a297fca5d94e376bcde88494768247217ebc3af0ec019fe85e4f66e",
+      "size_bytes": 279211
+    },
+    {
+      "path": "tools/stage18_demo_native_process_v1.py",
+      "sha256": "8a608afaff40a5dc4fdeb8be219ff6094bcd118dcb0b1d0ec84b282e385b7b7b",
+      "size_bytes": 17981
+    },
+    {
+      "path": "tests/test_stage18_demo_native_process_v1.py",
+      "sha256": "84a48854bf97d3d829e3ae331b6c5b68e674cdc32cd13da849ceeff216efb887",
+      "size_bytes": 8842
+    },
+    {
+      "path": "config/schemas/stage18-demo-native-process-prestart-v1.schema.json",
+      "sha256": "46c373c99e51e868d14cd7b44f5a56227f99f4422d80f1b2b127ef66a64f4477",
+      "size_bytes": 4426
+    },
+    {
+      "path": "docs/decisions/0479-demo-owned-production-prestart-boundary.md",
+      "sha256": "63a3477be0a1e58d8c79eb5b0face6557d318abc9427bacf292d4619ce03eff8",
+      "size_bytes": 4270
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PRESTART-D479-20261202-01/normal-ctest.log",
+      "sha256": "f3fa8c0e1292bcbe362c7aec1f253f559b8fe37ebc10dec613583a99b460be89",
+      "size_bytes": 643
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PRESTART-D479-20261202-01/temporary-cleanup.json",
+      "sha256": "61d96ce0f3ad8904556bd61dc9113e86aa888843ad9f9b5714fe15e78c7aa367",
+      "size_bytes": 513
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PRESTART-D479-20261202-01/clean-build.log",
+      "sha256": "4670b3fa7080ff18272d2fbf1306745947d038e88dff1234370ad11550d25f6e",
+      "size_bytes": 396
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PRESTART-D479-20261202-01/clean-configure.log",
+      "sha256": "1baed9133726b7ba08a9d58da3f019b933f9573e7acafd1a6be0fd2349ce90ed",
+      "size_bytes": 188
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PRESTART-D479-20261202-01/debug.log",
+      "sha256": "f634ae19cf7294ee13028c8d5c22cef4ab6702cb8eb5bf9963e0309a6df28354",
+      "size_bytes": 1482
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PRESTART-D479-20261202-01/repository.log",
+      "sha256": "78770dfd915379166cbf7e2ed1cd547c6ff2d2419c66644b4fc1b9f802ec19ba",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PRESTART-D479-20261202-01/stand-status.json",
+      "sha256": "97a1ca1cb881e9f56cea87be6821bf630f421023a167dd02e533fc7aa6be4fdb",
+      "size_bytes": 141
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PRESTART-D479-20261202-01/image-record.json",
+      "sha256": "2c14f825d8c23ccc770f42b315fa69474c634ba33c122d0d11f7be345487d95e",
+      "size_bytes": 925
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PRESTART-D479-20261202-01/preserved-image.log",
+      "sha256": "302ce7bf98ca47829140c061d6434e598f53e47746af6a7496a5551df1573832",
+      "size_bytes": 270
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-PRESTART-D479-20261202-01/REPORT.md",
+      "sha256": "63a3477be0a1e58d8c79eb5b0face6557d318abc9427bacf292d4619ce03eff8",
+      "size_bytes": 4270
+    }
+  ],
+  "native_start_grants_sent": 0,
+  "normal_ctest_entries": 1,
+  "readiness_state": "BLOCKED_DEMO_OUTER_ENVIRONMENT_AND_EXACT_ADMISSION",
+  "scientific_measurements": 0,
+  "source_generation_authority": false
+}

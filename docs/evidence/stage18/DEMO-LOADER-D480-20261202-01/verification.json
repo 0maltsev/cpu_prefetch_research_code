@@ -1,0 +1,14 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "docs/evidence/stage18/DEMO-LOADER-D480-20261202-01/stand-loader-report.json",
+      "sha256": "72a80d3b36849e7afdc76bdfcd1e47c9bc552bd7671cbb74765eff19ac022145",
+      "size_bytes": 1415
+    }
+  ],
+  "native_start_grants_sent": 0,
+  "scientific_measurements": 0,
+  "status": "PASSED_LOADER_ONLY",
+  "whole_release_qualified": false
+}

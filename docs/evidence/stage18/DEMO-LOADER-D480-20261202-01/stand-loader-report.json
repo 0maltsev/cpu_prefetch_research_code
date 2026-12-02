@@ -1,0 +1,21 @@
+{
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "data_kind": "SOFTWARE_STAND_LOADER_CHECK_ONLY",
+  "elapsed_ns": 3645496,
+  "execution_authority": false,
+  "experimental_inputs_supplied": false,
+  "image_sha256": "678ec8cb19eb7e9d57246f19212afabdc485129391e2527a2843577142a794da",
+  "image_size_bytes": 6997560,
+  "loader_returncode": 0,
+  "loader_stderr": "",
+  "loader_stdout": "\tlinux-vdso.so.1 (0x00007e45165d5000)\n\tlibcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007e4515600000)\n\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007e4516503000)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007e4515200000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007e45163dd000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007e4515dd2000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007e4514e00000)\n\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007e4515db4000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007e45165d7000)\n",
+  "native_start_grants_sent": 0,
+  "observed_epoch_seconds": 1796196898,
+  "returncode": 1,
+  "scientific_measurements": 0,
+  "source_revision": "f39e42e778565eae23c208d54dd07dd2b4676d8d",
+  "status": "PASSED_EXPECTED_ARGUMENT_REJECTION",
+  "stderr": "Stage18 native worker rejected: Stage18 fixed worker argument count differs\n",
+  "stdout": "",
+  "whole_release_qualified": false
+}

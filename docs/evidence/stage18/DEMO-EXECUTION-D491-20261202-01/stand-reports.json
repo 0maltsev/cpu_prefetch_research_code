@@ -1,0 +1,106 @@
+{
+  "execution_authority": false,
+  "files": {
+    "execution-v8-debug.log": {
+      "path": "/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/execution-v8-debug.log",
+      "sha256": "2a5b8ec46737f71fbf439e91ca581f53938f46ba0bd9e47f0137b43186f1c805",
+      "size_bytes": 2593,
+      "text": "test_exit_observation_at_deadline_is_failure_even_if_child_has_exited (__main__.AccountingTests.test_exit_observation_at_deadline_is_failure_even_if_child_has_exited) ... ok\ntest_full_after_several_successes_retains_stopping_capture_without_completing_it (__main__.AccountingTests.test_full_after_several_successes_retains_stopping_capture_without_completing_it) ... ok\ntest_plot_boundary_wait_includes_controls_and_recovery_with_setup_only_once (__main__.AccountingTests.test_plot_boundary_wait_includes_controls_and_recovery_with_setup_only_once) ... ok\ntest_body_failure_keeps_precedence_over_cleanup_and_restore_failures (__main__.ExecutionTests.test_body_failure_keeps_precedence_over_cleanup_and_restore_failures) ... ok\ntest_capture_publication_failure_keeps_already_acknowledged_full (__main__.ExecutionTests.test_capture_publication_failure_keeps_already_acknowledged_full) ... ok\ntest_changed_prospective_analysis_rejects_before_any_grant (__main__.ExecutionTests.test_changed_prospective_analysis_rejects_before_any_grant) ... ok\ntest_child_exit_interrupts_long_source_wait_and_restores (__main__.ExecutionTests.test_child_exit_interrupts_long_source_wait_and_restores) ... ok\ntest_foreign_thread_cannot_consume_attempt_or_close_actual_native (__main__.ExecutionTests.test_foreign_thread_cannot_consume_attempt_or_close_actual_native) ... ok\ntest_full_capture_is_granted_transferred_archived_released_and_stopped (__main__.ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped) ... ok\ntest_low_effective_count_does_not_stop_at_first_checkpoint (__main__.ExecutionTests.test_low_effective_count_does_not_stop_at_first_checkpoint) ... ok\ntest_native_marks_second_source_after_parent_wait_begins (__main__.ExecutionTests.test_native_marks_second_source_after_parent_wait_begins) ... ok\ntest_release_failure_keeps_originals_and_stops_without_ack_or_retry (__main__.ExecutionTests.test_release_failure_keeps_originals_and_stops_without_ack_or_retry) ... ok\ntest_repeated_signal_during_cleanup_cannot_skip_reap_and_restoration (__main__.ExecutionTests.test_repeated_signal_during_cleanup_cannot_skip_reap_and_restoration) ... ok\ntest_saved_authority_and_unarmed_channel_cannot_construct_driver (__main__.ExecutionTests.test_saved_authority_and_unarmed_channel_cannot_construct_driver) ... ok\ntest_terminal_failure_preserves_prefix_and_never_returns_success (__main__.ExecutionTests.test_terminal_failure_preserves_prefix_and_never_returns_success) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 417.763s\n\nOK\n"
+    },
+    "execution-v8-focused.log": {
+      "path": "/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/execution-v8-focused.log",
+      "sha256": "60834c951c94bec3d3408e6dfbf6ae8a23ada59df0d330e15adaf27f0d3028b6",
+      "size_bytes": 273,
+      "text": "test_full_capture_is_granted_transferred_archived_released_and_stopped (__main__.ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 32.012s\n\nOK\n"
+    },
+    "execution-v8.log": {
+      "path": "/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/execution-v8.log",
+      "sha256": "202d929e858b70dbe2c3b9bc796fdbe173cf1fbc742f017a04fb2f8750134c93",
+      "size_bytes": 2593,
+      "text": "test_exit_observation_at_deadline_is_failure_even_if_child_has_exited (__main__.AccountingTests.test_exit_observation_at_deadline_is_failure_even_if_child_has_exited) ... ok\ntest_full_after_several_successes_retains_stopping_capture_without_completing_it (__main__.AccountingTests.test_full_after_several_successes_retains_stopping_capture_without_completing_it) ... ok\ntest_plot_boundary_wait_includes_controls_and_recovery_with_setup_only_once (__main__.AccountingTests.test_plot_boundary_wait_includes_controls_and_recovery_with_setup_only_once) ... ok\ntest_body_failure_keeps_precedence_over_cleanup_and_restore_failures (__main__.ExecutionTests.test_body_failure_keeps_precedence_over_cleanup_and_restore_failures) ... ok\ntest_capture_publication_failure_keeps_already_acknowledged_full (__main__.ExecutionTests.test_capture_publication_failure_keeps_already_acknowledged_full) ... ok\ntest_changed_prospective_analysis_rejects_before_any_grant (__main__.ExecutionTests.test_changed_prospective_analysis_rejects_before_any_grant) ... ok\ntest_child_exit_interrupts_long_source_wait_and_restores (__main__.ExecutionTests.test_child_exit_interrupts_long_source_wait_and_restores) ... ok\ntest_foreign_thread_cannot_consume_attempt_or_close_actual_native (__main__.ExecutionTests.test_foreign_thread_cannot_consume_attempt_or_close_actual_native) ... ok\ntest_full_capture_is_granted_transferred_archived_released_and_stopped (__main__.ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped) ... ok\ntest_low_effective_count_does_not_stop_at_first_checkpoint (__main__.ExecutionTests.test_low_effective_count_does_not_stop_at_first_checkpoint) ... ok\ntest_native_marks_second_source_after_parent_wait_begins (__main__.ExecutionTests.test_native_marks_second_source_after_parent_wait_begins) ... ok\ntest_release_failure_keeps_originals_and_stops_without_ack_or_retry (__main__.ExecutionTests.test_release_failure_keeps_originals_and_stops_without_ack_or_retry) ... ok\ntest_repeated_signal_during_cleanup_cannot_skip_reap_and_restoration (__main__.ExecutionTests.test_repeated_signal_during_cleanup_cannot_skip_reap_and_restoration) ... ok\ntest_saved_authority_and_unarmed_channel_cannot_construct_driver (__main__.ExecutionTests.test_saved_authority_and_unarmed_channel_cannot_construct_driver) ... ok\ntest_terminal_failure_preserves_prefix_and_never_returns_success (__main__.ExecutionTests.test_terminal_failure_preserves_prefix_and_never_returns_success) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 348.154s\n\nOK\n"
+    },
+    "native-prestart-v8.log": {
+      "path": "/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/native-prestart-v8.log",
+      "sha256": "e660f7ad049c41ebd6885f41caa9bc4cdd1f5d84d111901808d6a687ef8a08b1",
+      "size_bytes": 1980,
+      "text": "test_actual_production_worker_waits_and_eof_exits_without_measurements (__main__.ProcessTests.test_actual_production_worker_waits_and_eof_exits_without_measurements) ... ok\ntest_ambient_loader_injection_is_not_inherited_by_native_child (__main__.ProcessTests.test_ambient_loader_injection_is_not_inherited_by_native_child) ... ok\ntest_body_failure_is_not_replaced_by_secondary_cleanup_error (__main__.ProcessTests.test_body_failure_is_not_replaced_by_secondary_cleanup_error) ... ok\ntest_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved (__main__.ProcessTests.test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved) ... ok\ntest_expired_epoch_context_rejects_before_waiting (__main__.ProcessTests.test_expired_epoch_context_rejects_before_waiting) ... ok\ntest_foreign_thread_close_cannot_send_eof_or_drop_owned_pin (__main__.ProcessTests.test_foreign_thread_close_cannot_send_eof_or_drop_owned_pin) ... ok\ntest_full_profile_and_wrong_window_refuse_before_native_launch (__main__.ProcessTests.test_full_profile_and_wrong_window_refuse_before_native_launch) ... ok\ntest_output_added_after_preparation_is_preserved_and_refused (__main__.ProcessTests.test_output_added_after_preparation_is_preserved_and_refused) ... ok\ntest_owned_request_mutation_is_rejected_before_spawn (__main__.ProcessTests.test_owned_request_mutation_is_rejected_before_spawn) ... ok\ntest_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error (__main__.ProcessTests.test_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error) ... ok\ntest_rejected_native_closes_process_and_pidfd_without_leaks (__main__.ProcessTests.test_rejected_native_closes_process_and_pidfd_without_leaks) ... ok\ntest_wrong_compiled_revision_rejects_before_waiting_or_hardware (__main__.ProcessTests.test_wrong_compiled_revision_rejects_before_waiting_or_hardware) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 66.690s\n\nOK\n"
+    },
+    "prestart-tests-v8.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/prestart-tests-v8.json",
+      "sha256": "7d625dcdfca7d3ef90f313886a51998ae146fe0af2bcd6795217c2df4983a3a6",
+      "size_bytes": 439,
+      "text": "{\n  \"elapsed_ns\": 67217992189,\n  \"execution_authority\": false,\n  \"hardware_controls_changed\": false,\n  \"kind\": \"PRODUCTION_WAITING_ONLY_NO_NATIVE_GRANT\",\n  \"log\": {\n    \"path\": \"/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/native-prestart-v8.log\",\n    \"sha256\": \"e660f7ad049c41ebd6885f41caa9bc4cdd1f5d84d111901808d6a687ef8a08b1\",\n    \"size_bytes\": 1980\n  },\n  \"returncode\": 0,\n  \"scientific_measurements\": 0\n}\n"
+    },
+    "tests-v8-debug.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/tests-v8-debug.json",
+      "sha256": "dce85591176a91ea391463afdf055dda68cbc3cfadebb94c93989e614fb4c4aa",
+      "size_bytes": 442,
+      "text": "{\n  \"elapsed_ns\": 419428234883,\n  \"execution_authority\": false,\n  \"hardware_controls_changed\": false,\n  \"kind\": \"SOFTWARE_PYTHON_PEER_ONLY_NO_NATIVE_GRANT\",\n  \"log\": {\n    \"path\": \"/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/execution-v8-debug.log\",\n    \"sha256\": \"2a5b8ec46737f71fbf439e91ca581f53938f46ba0bd9e47f0137b43186f1c805\",\n    \"size_bytes\": 2593\n  },\n  \"returncode\": 0,\n  \"scientific_measurements\": 0\n}\n"
+    },
+    "tests-v8.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/tests-v8.json",
+      "sha256": "807fda957db2e5a8e44706f4e9b831537ff2749896a392eb21c4e72197767dae",
+      "size_bytes": 436,
+      "text": "{\n  \"elapsed_ns\": 349540082171,\n  \"execution_authority\": false,\n  \"hardware_controls_changed\": false,\n  \"kind\": \"SOFTWARE_PYTHON_PEER_ONLY_NO_NATIVE_GRANT\",\n  \"log\": {\n    \"path\": \"/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/execution-v8.log\",\n    \"sha256\": \"202d929e858b70dbe2c3b9bc796fdbe173cf1fbc742f017a04fb2f8750134c93\",\n    \"size_bytes\": 2593\n  },\n  \"returncode\": 0,\n  \"scientific_measurements\": 0\n}\n"
+    },
+    "verification-v8.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/verification-v8.json",
+      "sha256": "10486f586160c424ebce74575f0f483c5df1a7ea74caaabc39e6a698251886aa",
+      "size_bytes": 157,
+      "text": "{\n  \"execution_authority\": false,\n  \"files\": 1981,\n  \"scientific_measurements\": 0,\n  \"source_clean_qualified\": false,\n  \"status\": \"VERIFIED_SOFTWARE_ONLY\"\n}\n"
+    }
+  },
+  "kind": "SOFTWARE_ONLY_CONTROLLER_VERIFICATION",
+  "manifest_files": 1981,
+  "packages": [
+    {
+      "name": "overlay-v1.tar.gz",
+      "sha256": "f21ec1f36574c9d281ee9f978742266b853f7fd60fbc54d6dfac8006ec719d9c",
+      "size_bytes": 119102
+    },
+    {
+      "name": "overlay-v2.tar.gz",
+      "sha256": "4e1f4bfa66326a61a64ae21f40b9aa2ac8e4f4d2bc631f4e715b03ae34c0ea03",
+      "size_bytes": 120734
+    },
+    {
+      "name": "overlay-v3.tar.gz",
+      "sha256": "230982392652412f78c00c1787aaa6066af78160851459df9db685bc46b21e91",
+      "size_bytes": 124895
+    },
+    {
+      "name": "overlay-v4.tar.gz",
+      "sha256": "949ac4e2fe95923e947a944b506277306130a1b2d53c47e29afd960023f6656c",
+      "size_bytes": 125161
+    },
+    {
+      "name": "overlay-v5.tar.gz",
+      "sha256": "b1c4c5723b60a4ddbcbd95c7515ae45fca8b8bcdebfe9a6c7fd50b1185c8ab46",
+      "size_bytes": 125228
+    },
+    {
+      "name": "overlay-v6.tar.gz",
+      "sha256": "d49f718b88c8339991780ce5f597a0124a91b5ab8d914cc03fba421813ae23df",
+      "size_bytes": 125251
+    },
+    {
+      "name": "overlay-v7.tar.gz",
+      "sha256": "077e951d34b80f411e7bc8b6a0608bbda9eb9d21d91e081ad8d94b2278101f50",
+      "size_bytes": 126670
+    },
+    {
+      "name": "overlay-v8.tar.gz",
+      "sha256": "d7d231357419aff8050583a46deda1fdf95bc5ca73c854bcfb297f470b243f5d",
+      "size_bytes": 134515
+    }
+  ],
+  "physical_qualification": false,
+  "post_test_state": {
+    "active_test_processes": [],
+    "demo_operator_state": "inactive",
+    "observed_compact_unevictable_allowed": "1",
+    "observed_lease_bytes": 0
+  },
+  "production_positive_grants": 0,
+  "scientific_measurements": 0
+}

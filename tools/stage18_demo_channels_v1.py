@@ -4,6 +4,7 @@ Counts and informational effective-count continuation come from the complete
 strictly replayed and sealed demo declaration. Full public classes stay full.
 """
 from weakref import WeakKeyDictionary
+import select
 
 import stage18_checkpoint_channel_v2 as checkpoints
 import stage18_demo_store_v1 as custody
@@ -11,9 +12,40 @@ import stage18_source_channel_v1 as sources
 
 
 _PLATFORM_BINDINGS=WeakKeyDictionary()
+_LIFETIMES=WeakKeyDictionary()
 
 
 class _Guarded:
+    def bind_lifetime(self,waiting):
+        """Use the already acquired child owner; never acquire a second lease."""
+        import stage18_demo_native_process_v1 as native
+        checkpoints.need(type(waiting) is native.WaitingWorker and waiting._worker is self._worker
+            and self not in _LIFETIMES and self._ordinal==0 and not self.failed and not self.stopped,
+            'fresh matching actual native lifetime required')
+        waiting._lifetime._identity()
+        checkpoints.need(not waiting._closed,'native lifetime already closed')
+        _LIFETIMES[self]=waiting
+
+    def _wait_owned(self,event,deadline):
+        waiting=_LIFETIMES.get(self)
+        if waiting is None:return False
+        while True:
+            checkpoints.need(waiting._worker is self._worker and not waiting._closed,
+                             'original native wait ownership required')
+            waiting._lifetime.drain()
+            checkpoints.need(not waiting._lifetime.exited(),'native exited before channel completion')
+            remaining=deadline-self._window(deadline)
+            poll=select.poll();poll.register(self._channel,event)
+            events=poll.poll(min(100,(remaining+999999)//1000000))
+            self._window(deadline)
+            if not events:continue
+            checkpoints.need(len(events)==1 and events[0][0]==self._channel.fileno() and events[0][1]&event
+                and not events[0][1]&(select.POLLERR|select.POLLHUP|select.POLLNVAL),
+                'channel closed or interrupted')
+            waiting._lifetime.drain()
+            checkpoints.need(not waiting._lifetime.exited(),'native exited before channel completion')
+            return True
+
     def bind_platform(self,platform_owner):
         """Qualified outer only; bind before the first transfer/ACK, no grant."""
         import stage18_demo_channel_guard_v1 as guard
@@ -53,7 +85,7 @@ class SourceParent(_Guarded,sources.SourceParent):
         super()._guard(deadline);self.check_platform(boundary='ADMISSION')
 
     def _wait(self,event,deadline):
-        super()._wait(event,deadline)
+        if not self._wait_owned(event,deadline):super()._wait(event,deadline)
         # The inherited send performs its actual sendmsg immediately afterward.
         self.check_platform(boundary='FAMILY_ENTRY');self._window(deadline)
 
@@ -68,6 +100,9 @@ class CheckpointParent(_Guarded,checkpoints.CheckpointParent):
 
     def _guard(self,deadline,*,quiescent=True):
         super()._guard(deadline,quiescent=quiescent);self.check_platform(boundary='ADMISSION')
+
+    def _wait(self,event,deadline):
+        if not self._wait_owned(event,deadline):super()._wait(event,deadline)
 
     def _released(self,completed,deadline):
         facts=super()._released(completed,deadline)

@@ -1,0 +1,127 @@
+{
+  "adjacent_ctest_entries": 3,
+  "complete_release_qualified": false,
+  "controller_cases_per_mode": 15,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "26223d454785f44510f748ca90a1a9294a9f72170e91068abe786a295c847f51",
+      "size_bytes": 283737
+    },
+    {
+      "path": "docs/decisions/0491-demo-fixed-execution-controller.md",
+      "sha256": "f954d3346f2c85f9d10f60e10a72a0896876f01bba08b4fbbea3cfc2f7828c4f",
+      "size_bytes": 6122
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/REPORT.md",
+      "sha256": "5429978fc73f0b3afeba7391b3d3ff2ee75b0a3d1e95043123d2cf7c96b36319",
+      "size_bytes": 4257
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/adjacent-ctest.log",
+      "sha256": "d867286a5379f1b77a8f542270f8a14cade18ea7a28f92c449bd60c708f85bd2",
+      "size_bytes": 852
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/configure.log",
+      "sha256": "1a671857bb46d06e53e1defa9cba76eab4c5cdda856a9347e57c31648d1cf87e",
+      "size_bytes": 177
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/execution-v8-debug.log",
+      "sha256": "2a5b8ec46737f71fbf439e91ca581f53938f46ba0bd9e47f0137b43186f1c805",
+      "size_bytes": 2593
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/execution-v8-focused.log",
+      "sha256": "60834c951c94bec3d3408e6dfbf6ae8a23ada59df0d330e15adaf27f0d3028b6",
+      "size_bytes": 273
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/execution-v8.log",
+      "sha256": "202d929e858b70dbe2c3b9bc796fdbe173cf1fbc742f017a04fb2f8750134c93",
+      "size_bytes": 2593
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/native-prestart-v8.log",
+      "sha256": "e660f7ad049c41ebd6885f41caa9bc4cdd1f5d84d111901808d6a687ef8a08b1",
+      "size_bytes": 1980
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/pc-cleanup.json",
+      "sha256": "63644805c75c642b1e9bf6b06a53690373b4aed3a7d8288af1d6f9de98c6de86",
+      "size_bytes": 1599
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/prestart-tests-v8.json",
+      "sha256": "7d625dcdfca7d3ef90f313886a51998ae146fe0af2bcd6795217c2df4983a3a6",
+      "size_bytes": 439
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/repository.log",
+      "sha256": "269894cf07829f1eda0d4a732784f2d7b606ee062324c04fb5ac8863c40f2ca6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/software-package-manifest.json",
+      "sha256": "d83b0cb7d1728cdbd8a181a67e9a2a911db28239ce984c017949722d7e750c1d",
+      "size_bytes": 376868
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/stand-reports.json",
+      "sha256": "a284984d8ceac954af83b540208a8a8e2cb420f772bf662c77c85364b3ee6ebb",
+      "size_bytes": 13013
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/tests-v8-debug.json",
+      "sha256": "dce85591176a91ea391463afdf055dda68cbc3cfadebb94c93989e614fb4c4aa",
+      "size_bytes": 442
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/tests-v8.json",
+      "sha256": "807fda957db2e5a8e44706f4e9b831537ff2749896a392eb21c4e72197767dae",
+      "size_bytes": 436
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/verification-v8.json",
+      "sha256": "10486f586160c424ebce74575f0f483c5df1a7ea74caaabc39e6a698251886aa",
+      "size_bytes": 157
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXECUTION-D491-20261202-01/verify_packet.py",
+      "sha256": "977300a1eb6394a5d34ecc7a76435eb68e0bb4272f579e8d100421916e141e87",
+      "size_bytes": 2325
+    },
+    {
+      "path": "tests/stage18_demo_execution_peer.py",
+      "sha256": "2a8e0c3412715439554a76e16ff372c738be947880ffd6db8d19857c115f2b6d",
+      "size_bytes": 6563
+    },
+    {
+      "path": "tests/test_stage18_demo_execution_v1.py",
+      "sha256": "f018d3b2dd261e536cd798b733625ed717f3818f318bee89a768bdf3c6439456",
+      "size_bytes": 22117
+    },
+    {
+      "path": "tools/stage18_demo_channels_v1.py",
+      "sha256": "4970b359051cb499aab61e3b917e4911ae45be734f51cfdf753a306f974412cc",
+      "size_bytes": 6431
+    },
+    {
+      "path": "tools/stage18_demo_execution_v1.py",
+      "sha256": "819ae86e01c98d82f9e7da83ef952f7f5aaf0ec1b24b5133e59dd00e95ece682",
+      "size_bytes": 21751
+    },
+    {
+      "path": "tools/stage18_demo_native_process_v1.py",
+      "sha256": "64c97b9ca8967b66ec22edce089a8eeb45a823b61d5dceba69ec4ada5e336ceb",
+      "size_bytes": 19142
+    }
+  ],
+  "physical_qualification": false,
+  "production_no_grant_cases": 12,
+  "scientific_measurements": 0,
+  "status": "SOFTWARE_VERIFIED_NO_PRODUCTION_LAUNCH"
+}

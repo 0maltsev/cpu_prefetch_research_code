@@ -1,8 +1,8 @@
 """Sealed production demo worker preparation and owned pre-start observation.
 
-No start-grant method or execution/readiness issuer exists here. The qualified
-outer must independently admit the complete programme before it may start native
-work. The accepted production worker cannot measure or touch hardware before a grant.
+No start-grant method or execution/readiness issuer exists here. The separate
+fixed driver consumes the internal qualified-outer boundary; the outer must admit
+the complete programme first. The worker cannot measure or touch hardware before a grant.
 The qualified outer must authenticate image provenance; a hash binding alone does
 not qualify an arbitrary executable.
 """
@@ -225,6 +225,7 @@ class WaitingWorker:
         self._preparation=preparation;self.process=process;self._channels=channels;self._lifetime=lifetime
         self._request=request;self._context=context;self._context_raw=context_raw
         self._pid=os.getpid();self._closed=False;self._failed=False;self._entry_epoch=None;self._entry_raw=None
+        self._grant_attempted=False;self._grant_sent=False
         self._worker=wire.PinnedWorker(process.pid);self.output=None
 
     def observe_waiting(self):
@@ -233,6 +234,7 @@ class WaitingWorker:
         except BaseException:self._failed=True;raise
 
     def _observe_waiting(self):
+        need(not self._grant_attempted,'waiting boundary consumed by start attempt')
         p=self._preparation;p._guard();need(not self._closed and os.getpid()==self._pid,'waiting owner is closed or foreign')
         path=p._root/'s18-native-worker-entry.json'
         while not path.exists():
@@ -273,7 +275,7 @@ class WaitingWorker:
         if self._closed:return
         self._lifetime._identity() # Validate BEFORE changing sockets, pin or ownership.
         primary=None
-        # Closing the grant socket sends EOF. This class constructs no grant.
+        # Closing an unused grant socket sends EOF. This class constructs no grant.
         for a,b in self._channels:
             for channel in (a,b):
                 try:channel.close()
@@ -283,7 +285,9 @@ class WaitingWorker:
             if primary is None:primary=error
             else:primary.add_note('mandatory native cleanup also failed: '+str(error))
         finally:
-            if self._lifetime._result is not None:self.output=dict(self._lifetime._result,native_start_grant_sent=False,**FLAGS)
+            if self._lifetime._result is not None:
+                self.output=dict(self._lifetime._result,native_start_grant_sent=self._grant_sent,
+                    native_start_grant_attempted=self._grant_attempted,**FLAGS)
             if self._lifetime._closed:
                 self._worker.close();self._closed=True
         if primary is not None:raise primary

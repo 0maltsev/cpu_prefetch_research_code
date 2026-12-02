@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "5080c905d29b46399ca1e6d172bd6c031ebb7195cae442341892f59b56427a81",
+      "size_bytes": 5382
+    },
+    {
+      "path": "installation.json",
+      "sha256": "9bec14ee270f437f3f7e86bc968eee9cc11c331661dc9fc6915f581348f39984",
+      "size_bytes": 65336
+    },
+    {
+      "path": "launch-observation.json",
+      "sha256": "ac01df6f76c1fe855d0fa5de01e1f08d28da20f82cb50136cbb958789ef03fdf",
+      "size_bytes": 26594
+    },
+    {
+      "path": "pc-cleanup.json",
+      "sha256": "fe338a8034399924ecdda35474f7d2e82459e33d622f152bfc2575210cbe4bcf",
+      "size_bytes": 533
+    },
+    {
+      "path": "run-unit.json",
+      "sha256": "c3b683708448132fc3ffa9f6f1dfc587263e16ee3a26515f3f81c477514b7fef",
+      "size_bytes": 1508
+    },
+    {
+      "path": "stand-operator-tests.json",
+      "sha256": "006799b4c5c947aad23af29b0a008f7fe9ceb0d97059cc65f19198137e9ca747",
+      "size_bytes": 4269
+    },
+    {
+      "path": "successful-check.json",
+      "sha256": "f0af1d1c0d0140293fb7063736ee91aac01de926593ea34986cd849b35451a2f",
+      "size_bytes": 2266
+    },
+    {
+      "path": "verify_packet.py",
+      "sha256": "5f346a2324646d96ee139ca02dcdeb88a467a7ace0e9c568616dff39f2d2bf88",
+      "size_bytes": 3973
+    }
+  ],
+  "observed_scope": "SOURCE_PREPARATION_LAUNCHED_NOT_MEASUREMENT_COLLECTION"
+}

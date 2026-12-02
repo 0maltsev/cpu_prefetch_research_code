@@ -1840,6 +1840,10 @@ if(BUILD_TESTING)
         --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
     set_tests_properties(analysis.stage18_demo_checkpoint_cycle_v1 PROPERTIES
       LABELS "analysis;archive;demo;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_demo_isolation_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_isolation_v1.py" EnvironmentTests)
+    set_tests_properties(analysis.stage18_demo_isolation_v1 PROPERTIES
+      LABELS "analysis;demo;synthetic;python" TIMEOUT 120)
     set(CPU_PREFETCH_STAGE18_PRESTART_IMAGE "" CACHE FILEPATH "Explicit clean production worker for no-grant process integration")
     set(CPU_PREFETCH_STAGE18_PRESTART_REVISION "" CACHE STRING "Exact source revision of the explicit prestart worker")
     if(CPU_PREFETCH_STAGE18_PRESTART_IMAGE OR CPU_PREFETCH_STAGE18_PRESTART_REVISION)
@@ -1859,6 +1863,17 @@ if(BUILD_TESTING)
           --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
       set_tests_properties(analysis.stage18_demo_native_process_v1 PROPERTIES
         LABELS "analysis;archive;demo;synthetic;python;artifact-integration" TIMEOUT 600)
+      add_test(NAME analysis.stage18_demo_isolation_process_v1
+        COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_isolation_v1.py"
+          --native "${CPU_PREFETCH_STAGE18_PRESTART_IMAGE}" --revision "${CPU_PREFETCH_STAGE18_PRESTART_REVISION}"
+          --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+          --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+          --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+          --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+          --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+          --zstd "$<TARGET_FILE:zstd::libzstd_shared>" NativePlacementTests)
+      set_tests_properties(analysis.stage18_demo_isolation_process_v1 PROPERTIES
+        LABELS "analysis;demo;synthetic;python;artifact-integration" TIMEOUT 600)
     endif()
     add_test(NAME analysis.stage18_demo_checkpoint_controller_v1
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_channels_v1.py"

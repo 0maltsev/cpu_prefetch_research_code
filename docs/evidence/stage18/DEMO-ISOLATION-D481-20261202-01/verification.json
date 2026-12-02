@@ -1,0 +1,70 @@
+{
+  "compatibility_cases": 9,
+  "ctest_entries": 2,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "11de841fd0b048e0242e433479ae00850086904d4c1aa235e8077851a694bd04",
+      "size_bytes": 280451
+    },
+    {
+      "path": "tools/stage18_demo_isolation_v1.py",
+      "sha256": "6d50c93f22f53fc872a7801110d47bde8a4233b200f26d311f396ee877685f84",
+      "size_bytes": 16420
+    },
+    {
+      "path": "tests/test_stage18_demo_isolation_v1.py",
+      "sha256": "03c6e6bf1d27fcbee798e3e28452ad2160b445c86cd3175684dcb4746e3e8f6e",
+      "size_bytes": 16639
+    },
+    {
+      "path": "config/schemas/stage18-demo-isolation-restoration-v1.schema.json",
+      "sha256": "9ae9b7f12e8d5c0cd8549c39e14586babcc793dc2194fe982b56675b9e8c2d2f",
+      "size_bytes": 3662
+    },
+    {
+      "path": "docs/decisions/0481-demo-owned-isolation-and-waiting-placement.md",
+      "sha256": "0ea2984afb4014babdbc7faf9a292a6cd5b79d86d40067d492fb85fc1a32b251",
+      "size_bytes": 3387
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-ISOLATION-D481-20261202-01/REPORT.md",
+      "sha256": "d9b6c70534bac264cfbd78ceee7b021070d049c7722ddd8a87ad49d84ea69b74",
+      "size_bytes": 2272
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-ISOLATION-D481-20261202-01/compatibility.log",
+      "sha256": "fc2be1f4ccd3d2a9a408d41a7c7343c3c7e8124c82aa8df7152f9780a437d5a7",
+      "size_bytes": 643
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-ISOLATION-D481-20261202-01/configure.log",
+      "sha256": "8555b55720f85afcbcffd7c3dd1fcd636796f80404a5bdfeadc1a3ce87b5c131",
+      "size_bytes": 177
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-ISOLATION-D481-20261202-01/debug.log",
+      "sha256": "aed3ffe400b34d9d9be860e079af09259269f8a06b9bd9384a9cc503c84cd6f7",
+      "size_bytes": 2774
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-ISOLATION-D481-20261202-01/normal-ctest.log",
+      "sha256": "89aaec916c0b1f4b7726d2d8337b27180fc9526ab95088af42a89dba9afc3f0d",
+      "size_bytes": 735
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-ISOLATION-D481-20261202-01/repository.log",
+      "sha256": "2b7b4709b3181a41189a2ce158f131f1cf762af825b668bb65c8027d57f48aa2",
+      "size_bytes": 462
+    }
+  ],
+  "implementation_schemas": 509,
+  "native_start_grants_sent": 0,
+  "physical_isolation_qualified": false,
+  "schema_version": "D481-SOFTWARE-EVIDENCE-v1",
+  "scientific_measurements": 0,
+  "software_cases_per_mode": 16,
+  "source_generation_authority": false,
+  "stand_os_mutations": 0
+}

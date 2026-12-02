@@ -1,0 +1,128 @@
+{
+  "ctest_entries": 3,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "00fa8450ba8729d4bc3e85631c53b1d86acafbb2ca90867a6beee6d0ee504123",
+      "size_bytes": 282973
+    },
+    {
+      "path": "tools/stage18_demo_child_supervision_v1.py",
+      "sha256": "7eea82ccc9919b80ab4c15cab44420f51cdee351207954da7cd0f35e9965d0db",
+      "size_bytes": 11991
+    },
+    {
+      "path": "tools/stage18_demo_native_process_v1.py",
+      "sha256": "817ffada6ae98dd7a1cf91fd1ebc5189c609b5a654bcd7387414cfd9576fb2b3",
+      "size_bytes": 18888
+    },
+    {
+      "path": "tools/stage18_demo_isolation_v1.py",
+      "sha256": "8c8d7d66b9b43c7d92b1efcab513679cc9692628db131378ff34538598ddc0ce",
+      "size_bytes": 16702
+    },
+    {
+      "path": "tests/test_stage18_demo_child_supervision_v1.py",
+      "sha256": "372437f36adae487fb571b582fadc62e2c783cc9a2eeeccfcc81059e0640c3d2",
+      "size_bytes": 10060
+    },
+    {
+      "path": "tests/test_stage18_demo_native_process_v1.py",
+      "sha256": "c6785362f2d4411c015292c9416ea233da57a89ca9030c374664e76a6af2b160",
+      "size_bytes": 11443
+    },
+    {
+      "path": "tests/test_stage18_demo_isolation_v1.py",
+      "sha256": "9f0a62e262c740a98fbdccd082caa9e2ccaeace966cea795743cdaf4da449022",
+      "size_bytes": 17188
+    },
+    {
+      "path": "docs/decisions/0490-demo-owned-native-child-lifetime.md",
+      "sha256": "42e35a44854a45bc135d2b4ac3ca6a93a642700edc7889ae280b52d826ecc2b6",
+      "size_bytes": 4358
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/REPORT.md",
+      "sha256": "9bcb71957c4e57824f970bf9687ddb90b0b3e192aac598bf5c785c1003a91165",
+      "size_bytes": 3391
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/configure.log",
+      "sha256": "1a671857bb46d06e53e1defa9cba76eab4c5cdda856a9347e57c31648d1cf87e",
+      "size_bytes": 177
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/debug.log",
+      "sha256": "bf01a8f90cfbad191c8ad90f38fe06a08fa5bb07f0c10cfac38ca30366fc12bd",
+      "size_bytes": 2693
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/isolation-process-v3.log",
+      "sha256": "901e4b164b5c047c4e56dd2908a548ad6f12355d70faf1e3352cb13064e37ad9",
+      "size_bytes": 479
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/native-prestart-v3-debug.log",
+      "sha256": "883882105d3b10297d2d68f4eb8a88052b3c591ba4ac91c9d3e9558f5368d9ef",
+      "size_bytes": 1980
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/native-prestart-v3.log",
+      "sha256": "31f48f409cc58ecaa4c16f9b817cc26cb7cf63a672440cf77c881ac2592b7e03",
+      "size_bytes": 1980
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/normal-ctest.log",
+      "sha256": "6dbedff7929f3f92d3cff8dc4cae47c5d055b134fdbb7cbc360016200551c629",
+      "size_bytes": 852
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/owned-child-v3.log",
+      "sha256": "d9e0d763bd3c75ccdaee5603f486a1368648f259b6cad5c5eb5a77c48be7085e",
+      "size_bytes": 2693
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/repository.log",
+      "sha256": "269894cf07829f1eda0d4a732784f2d7b606ee062324c04fb5ac8863c40f2ca6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/software-package-manifest.json",
+      "sha256": "31a961a9239d3e1392e3915c96d82fc122d4b6870c994d5a35a21fadd822147c",
+      "size_bytes": 374713
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/software-package-verification-v3.json",
+      "sha256": "190225198bde5c919fbece9e82fc52ae410731db16f0dec0b3f2e55ea7ea5f27",
+      "size_bytes": 245
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/software-tests-v3-debug.json",
+      "sha256": "38a8448b1c610dafb077c096854dbe3efef68f574f77ac6dc45d7ddb78c946ac",
+      "size_bytes": 538
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/software-tests-v3.json",
+      "sha256": "3bd52efc33bbd710fb32742f66423458d0d71564a9b9e423798c71abd85b6d96",
+      "size_bytes": 1250
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CHILD-D490-20261202-01/stand-reports.json",
+      "sha256": "af789b164f58a820ba2366b609c92090fd43ab5201e543a767e52abba67b9e0f",
+      "size_bytes": 16393
+    }
+  ],
+  "hardware_controls_changed": false,
+  "implementation_schemas": 512,
+  "isolation_cases": 15,
+  "lifetime_cases_per_mode": 17,
+  "physical_qualification": false,
+  "platform_cases": 34,
+  "scientific_measurements": 0,
+  "source_generation_authority": false,
+  "stand_lifetime_cases": 17,
+  "stand_native_cases_per_mode": 12,
+  "stand_placement_cases": 2,
+  "status": "PASSED_SOFTWARE_ONLY"
+}

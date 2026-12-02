@@ -189,6 +189,14 @@ class EnvironmentTests(unittest.TestCase):
                     with self.assertRaisesRegex(isolation.Error,'restoration incomplete'):self.owner().restore()
                 self.assertFalse(self.retained[-1]['cpu_isolation_restoration_verified'])
 
+    def test_os_restore_never_polls_or_reaps_a_still_owned_native_leader(self):
+        with self.os_double():
+            owner=self.owner()
+            def forbidden():raise AssertionError('must not reap a supervised leader')
+            owner._native=SimpleNamespace(_closed=False,process=SimpleNamespace(poll=forbidden))
+            with self.assertRaisesRegex(isolation.Error,'restoration incomplete'):owner.restore()
+            self.assertEqual(self.restores,[]);self.assertIn('native is still live or owned',self.retained[-1]['errors'][0])
+
 
 class NativePlacementTests(unittest.TestCase):
     options=None;revision=None

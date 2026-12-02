@@ -21,6 +21,7 @@ import stage18_demo_contract_v1 as contract
 import stage18_demo_store_v1 as custody
 import stage18_pilot_layout_v1 as layouts
 import stage18_checkpoint_channel_v1 as wire
+import stage18_demo_child_supervision_v1 as supervision
 
 base=custody.prior.base
 FLAGS=dict(execution_authority=False,measurement_authority=False,source_generation_authority=False,
@@ -166,7 +167,7 @@ class Preparation:
         need(store.scope['binding_scope']==self._scope,'actual Store/programme scope differs')
         base.archive.sha(execution_admission_sha256)
         self._image_guard();need(not list(self._root.iterdir()),'output namespace ceased being empty')
-        channels=[];fds=[];process=None;worker=None
+        channels=[];fds=[];process=None;worker=None;lifetime=None
         try:
             for _ in range(3):channels.append(wire.create_channel())
             request=_copy(self._request,self._until);request['custody']['store_scope_sha256']=store.scope_sha256
@@ -181,27 +182,31 @@ class Preparation:
             _validate('request',request);_validate('context',context)
             context_raw=base.archive.canonical(context);context_fd=_sealed(context_raw);fds.append(context_fd)
             self._guard();self._image_guard()
-            process=subprocess.Popen([str(self._image.path),'--execute-stage18-demo360-v1','--request-fd',str(request_fd),
+            lifetime=supervision.Lifetime()
+            process=lifetime.spawn([str(self._image.path),'--execute-stage18-demo360-v1','--request-fd',str(request_fd),
                 '--context-fd',str(context_fd),'--output-dir-fd',str(self._output_fd),'--fixed-dispatch-end'],
-                stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                pass_fds=(request_fd,context_fd,self._output_fd,*[child.fileno() for _,child in channels]),start_new_session=True,
-                env=self._environment)
+                pass_fds=(request_fd,context_fd,self._output_fd,*[child.fileno() for _,child in channels]),
+                environment=self._environment)
             for _,child in channels:child.close()
-            for fd in fds:os.close(fd)
-            fds=[]
-            worker=WaitingWorker(self,process,channels,request,context,context_raw)
+            while fds:os.close(fds.pop())
+            worker=WaitingWorker(self,process,channels,request,context,context_raw,lifetime)
             worker.observe_waiting();return worker
         except BaseException as error:
-            for fd in fds:os.close(fd)
-            for a,b in channels:a.close();b.close()
+            while fds:
+                try:os.close(fds.pop())
+                except BaseException as cleanup:error.add_note('prestart input close also failed: '+str(cleanup))
+            for a,b in channels:
+                for channel in (a,b):
+                    try:channel.close()
+                    except BaseException as cleanup:error.add_note('prestart channel close also failed: '+str(cleanup))
             if worker is not None:
                 try:worker.close()
                 except BaseException as cleanup:error.add_note('waiting worker cleanup also failed: '+str(cleanup))
                 if worker.output is not None:error.add_note('prestart child rc='+str(worker.output['returncode'])+' stderr='+worker.output['stderr'][-2048:])
-            elif process is not None:
-                if process.poll() is None:process.kill()
-                out,err=process.communicate(timeout=10)
-                error.add_note('prestart child rc='+str(process.returncode)+' stderr='+err[-2048:].decode(errors='replace'))
+            elif lifetime is not None:
+                try:lifetime.close(force_stop=True)
+                except BaseException as cleanup:error.add_note('prestart child cleanup also failed: '+str(cleanup))
+                if lifetime._result is not None:error.add_note('prestart child rc='+str(lifetime._result['returncode'])+' stderr='+lifetime._result['stderr'][-2048:])
             raise
 
     def close(self):
@@ -216,8 +221,8 @@ class Preparation:
 
 class WaitingWorker:
     """Owned actual child before a grant; closing preserves its output evidence."""
-    def __init__(self,preparation,process,channels,request,context,context_raw):
-        self._preparation=preparation;self.process=process;self._channels=channels
+    def __init__(self,preparation,process,channels,request,context,context_raw,lifetime):
+        self._preparation=preparation;self.process=process;self._channels=channels;self._lifetime=lifetime
         self._request=request;self._context=context;self._context_raw=context_raw
         self._pid=os.getpid();self._closed=False;self._failed=False;self._entry_epoch=None;self._entry_raw=None
         self._worker=wire.PinnedWorker(process.pid);self.output=None
@@ -231,7 +236,7 @@ class WaitingWorker:
         p=self._preparation;p._guard();need(not self._closed and os.getpid()==self._pid,'waiting owner is closed or foreign')
         path=p._root/'s18-native-worker-entry.json'
         while not path.exists():
-            need(self.process.poll() is None,'native worker rejected before waiting entry')
+            self._lifetime.drain();need(not self._lifetime.exited(),'native worker rejected before waiting entry')
             p._guard();time.sleep(.01)
         self._worker._alive();p._image_guard()
         need(base.stamp(os.stat('/proc/'+str(self.process.pid)+'/exe'))==p._image_epoch,
@@ -257,7 +262,7 @@ class WaitingWorker:
         rows=environment[:-1].split(b'\0')
         observed={key.decode():value.decode() for key,value in (row.split(b'=',1) for row in rows)}
         need(len(rows)==len(observed) and observed==p._environment,'actual native loader environment differs')
-        need(self.process.poll() is None,'native exited at waiting boundary')
+        self._lifetime.drain();need(not self._lifetime.exited(),'native exited at waiting boundary')
         self._entry_epoch=epoch;self._entry_raw=raw
         result=_copy(dict(schema_version=SCHEMA,entry=entry,observed_launch_environment_sha256=sha(observed),native_start_grant_sent=False,**FLAGS),p._until)
         schema=json.loads((contract.ROOT/'config/schemas/stage18-demo-native-process-prestart-v1.schema.json').read_bytes())
@@ -266,17 +271,28 @@ class WaitingWorker:
 
     def close(self):
         if self._closed:return
-        self._closed=True
-        # Closing the grant socket sends EOF; this class never constructs/sends a grant.
-        for a,b in self._channels:a.close();b.close()
-        try:
-            try:out,error=self.process.communicate(timeout=20)
-            except subprocess.TimeoutExpired:
-                self._worker._alive();self.process.kill();out,error=self.process.communicate(timeout=10)
-            need(len(out)+len(error)<=65536,'native prestart console bound exceeded')
-            self.output=dict(returncode=self.process.returncode,stdout=out.decode(errors='replace'),stderr=error.decode(errors='replace'),
-                             native_start_grant_sent=False,**FLAGS)
-        finally:self._worker.close()
+        self._lifetime._identity() # Validate BEFORE changing sockets, pin or ownership.
+        primary=None
+        # Closing the grant socket sends EOF. This class constructs no grant.
+        for a,b in self._channels:
+            for channel in (a,b):
+                try:channel.close()
+                except BaseException as error:primary=primary or error
+        try:self._lifetime.close(force_stop=self._failed or primary is not None)
+        except BaseException as error:
+            if primary is None:primary=error
+            else:primary.add_note('mandatory native cleanup also failed: '+str(error))
+        finally:
+            if self._lifetime._result is not None:self.output=dict(self._lifetime._result,native_start_grant_sent=False,**FLAGS)
+            if self._lifetime._closed:
+                self._worker.close();self._closed=True
+        if primary is not None:raise primary
 
     def __enter__(self):self.observe_waiting();return self
-    def __exit__(self,*exception):self.close();return False
+    def __exit__(self,kind,error,traceback):
+        if error is not None:self._failed=True
+        try:self.close()
+        except BaseException as cleanup:
+            if error is None:raise
+            error.add_note('mandatory native cleanup also failed: '+str(cleanup))
+        return False

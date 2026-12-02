@@ -187,7 +187,11 @@ class Isolation:
         isolated=False;maintenance=False;affinity=False
         try:
             need(self._placement is None,'placement context still active; do not restore')
-            need(self._native is None or self._native.process.poll() is not None,'native is still live; cleanup must precede restoration')
+            need(self._native is None or (getattr(self._native,'_closed',False)
+                and self._native._lifetime._closed and self._native.process.returncode is not None
+                and self._native.output['cleanup']['leader_reaped'] is True
+                and self._native.output['cleanup']['process_group_gone'] is True),
+                'native is still live or owned; cleanup must precede restoration')
             self._empty(pre)
             self._core.restore(pre['prestate'])
             path=self._core.Q/'restoration.json'

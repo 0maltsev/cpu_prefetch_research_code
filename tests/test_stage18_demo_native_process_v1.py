@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest.mock import patch
@@ -131,6 +132,45 @@ class ProcessTests(unittest.TestCase):
             p._request['session']['budgets']['worker_ns']=1
             with self.assertRaisesRegex(native.Error,'metadata changed'):self.spawn(p,store)
             self.assertEqual(list(root.iterdir()),[])
+
+    def test_foreign_thread_close_cannot_send_eof_or_drop_owned_pin(self):
+        with self.prepared() as (p,store,root):
+            with self.spawn(p,store) as worker:
+                errors=[]
+                def close():
+                    try:worker.close()
+                    except native.supervision.Error as error:errors.append(str(error))
+                t=threading.Thread(target=close);t.start();t.join(3)
+                self.assertEqual(len(errors),1);self.assertFalse(worker._closed)
+                self.assertIsNotNone(worker._worker.descriptor);worker.observe_waiting()
+            self.assertTrue(worker.output['cleanup']['leader_reaped'])
+            self.assertTrue(worker.output['supervisor_released'])
+
+    def test_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error(self):
+        with self.prepared() as (p,store,root):
+            sealed=native._sealed;real_close=os.close;captured=[];injected=[];owned=[];ctor=native.supervision.Lifetime
+            def input_fd(raw):
+                fd=sealed(raw);captured.append(fd);return fd
+            def close(fd):
+                if captured and fd==captured[0] and not injected:
+                    injected.append(fd);real_close(fd);raise OSError('SOFTWARE input descriptor close failure')
+                return real_close(fd)
+            def lifetime():
+                value=ctor();owned.append(value);return value
+            with patch.object(native,'_sealed',side_effect=input_fd),patch.object(os,'close',side_effect=close), \
+                 patch.object(native.supervision,'Lifetime',side_effect=lifetime):
+                with self.assertRaisesRegex(OSError,'SOFTWARE input descriptor close failure'):self.spawn(p,store)
+            self.assertEqual(len(owned),1);self.assertTrue(owned[0]._closed)
+            self.assertTrue(owned[0]._result['cleanup']['leader_reaped'])
+            self.assertFalse(native.supervision.processes.ProcfsIdentityModel().direct_children())
+
+    def test_body_failure_is_not_replaced_by_secondary_cleanup_error(self):
+        with self.prepared() as (p,store,root):
+            worker=self.spawn(p,store);real=worker.close
+            def close():real();raise OSError('SOFTWARE secondary close failure')
+            with patch.object(worker,'close',side_effect=close),self.assertRaisesRegex(ValueError,'SOFTWARE original body') as caught:
+                with worker:raise ValueError('SOFTWARE original body')
+            self.assertTrue(worker._closed);self.assertTrue(any('secondary close failure' in x for x in caught.exception.__notes__))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--native',type=Path,required=True);parser.add_argument('--revision',required=True)

@@ -1,0 +1,38 @@
+{
+  "baseline_error": "jsonschema ValidationError: 6152256 was expected",
+  "baseline_reproduced_without_new_demo_module": true,
+  "baseline_test": "AuthorityTests.test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority",
+  "legacy_compatibility_cases": 16,
+  "legacy_compatibility_failures": 1,
+  "legacy_compatibility_passes": 15,
+  "legacy_files_modified": false,
+  "new_demo_depends_on_legacy_pinned_schema": false,
+  "preexisting_commit": "4e05510",
+  "unchanged_files": [
+    {
+      "path": "tools/stage17_s180_q15_authority_v1.py",
+      "sha256": "40bb3dd8255ea14495befbf5c18a71e2dcfef1619de9787d97947b2a76b4c64d",
+      "unchanged_from_preexisting_commit": true
+    },
+    {
+      "path": "tools/stage17_s180_resource_admission_v1.py",
+      "sha256": "7a9078523b6551262fa95830f0b111aeeb52c7b266e50e5fc648dc5ddc1d4488",
+      "unchanged_from_preexisting_commit": true
+    },
+    {
+      "path": "tools/stage17_s180_environment_v1.py",
+      "sha256": "211e8a11de9abf731b2cad6198df1bb5a55e2b87ab39e3e18627c74a14bed8c3",
+      "unchanged_from_preexisting_commit": true
+    },
+    {
+      "path": "tests/test_stage17_s180_q15_authority_v1.py",
+      "sha256": "ac1f382d4755785028565124714d6165da361e7b40938a7dce2e5a438a96463c",
+      "unchanged_from_preexisting_commit": true
+    },
+    {
+      "path": "config/schemas/stage17-s180-q15-authorization-v1.schema.json",
+      "sha256": "a553b3921eb4f0debdaee5ff18552d8250ddf0ab7a4d85995f13bc4f4ad6ed3a",
+      "unchanged_from_preexisting_commit": true
+    }
+  ]
+}

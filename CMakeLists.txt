@@ -1853,6 +1853,10 @@ if(BUILD_TESTING)
         --endpoint "$<TARGET_FILE:cpu_prefetch_s180_clock_fixture>")
     set_tests_properties(runner.stage18_demo_clocks_v1 PROPERTIES
       LABELS "runner;demo;synthetic;python" TIMEOUT 240)
+    add_test(NAME runner.stage18_demo_q15_authority_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_q15_authority_v1.py")
+    set_tests_properties(runner.stage18_demo_q15_authority_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python" TIMEOUT 120)
     set(CPU_PREFETCH_STAGE18_PRESTART_IMAGE "" CACHE FILEPATH "Explicit clean production worker for no-grant process integration")
     set(CPU_PREFETCH_STAGE18_PRESTART_REVISION "" CACHE STRING "Exact source revision of the explicit prestart worker")
     if(CPU_PREFETCH_STAGE18_PRESTART_IMAGE OR CPU_PREFETCH_STAGE18_PRESTART_REVISION)

@@ -1,0 +1,516 @@
+{
+  "$defs": {
+    "resolution": {
+      "additionalProperties": false,
+      "properties": {
+        "input_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "type": "string"
+        },
+        "resolution_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_id",
+        "resolution_id",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "program_scope_sha256",
+        "source_bank_report_sha256",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://cpu-prefetch.example/schemas/stage18-demo-q15-authorization-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "action_id": {
+          "const": "Q15-R"
+        },
+        "action_inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "attempt_id": {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$",
+              "type": "string"
+            },
+            "probe_platform_binding": {
+              "additionalProperties": false,
+              "properties": {
+                "cpu": {
+                  "const": 0
+                },
+                "numa_node": {
+                  "const": 0
+                },
+                "verified_base_page_bytes": {
+                  "const": 4096
+                },
+                "verified_local_llc_bytes": {
+                  "minimum": 4096,
+                  "multipleOf": 4096,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "cpu",
+                "numa_node",
+                "verified_local_llc_bytes",
+                "verified_base_page_bytes"
+              ],
+              "type": "object"
+            },
+            "qualification_id": {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$",
+              "type": "string"
+            },
+            "session_id": {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "qualification_id",
+            "attempt_id",
+            "session_id",
+            "probe_platform_binding"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "properties": {
+        "action_id": {
+          "const": "Q15-W"
+        },
+        "action_inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "prestate": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "complete_value_hex": {
+                      "pattern": "^[0-9a-f]{15}0$",
+                      "type": "string"
+                    },
+                    "cpu": {
+                      "const": 0
+                    }
+                  },
+                  "required": [
+                    "cpu",
+                    "complete_value_hex"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "complete_value_hex": {
+                      "pattern": "^[0-9a-f]{15}0$",
+                      "type": "string"
+                    },
+                    "cpu": {
+                      "const": 1
+                    }
+                  },
+                  "required": [
+                    "cpu",
+                    "complete_value_hex"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "complete_value_hex": {
+                      "pattern": "^[0-9a-f]{15}0$",
+                      "type": "string"
+                    },
+                    "cpu": {
+                      "const": 8
+                    }
+                  },
+                  "required": [
+                    "cpu",
+                    "complete_value_hex"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "q15_r_attempt_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "q15_r_result_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "session_id": {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "q15_r_attempt_sha256",
+            "q15_r_result_sha256",
+            "session_id",
+            "prestate"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "action_id": {
+      "enum": [
+        "Q15-R",
+        "Q15-W"
+      ]
+    },
+    "action_inputs": {
+      "type": "object"
+    },
+    "actor": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+      "type": "string"
+    },
+    "attempt_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$",
+      "type": "string"
+    },
+    "authorization_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$",
+      "type": "string"
+    },
+    "base_resolutions": {
+      "items": {
+        "$ref": "#/$defs/resolution"
+      },
+      "maxItems": 7,
+      "minItems": 7,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "binding_scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "evidence_root_binding": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_path": {
+          "const": "/home/omaltsev/stage17-owner-evidence/stage18-demo-01/q15-qualification"
+        },
+        "device": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "inode": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mode": {
+          "const": "0700"
+        },
+        "owner_uid": {
+          "const": 0
+        }
+      },
+      "required": [
+        "absolute_path",
+        "device",
+        "inode",
+        "owner_uid",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "expires_at_epoch_seconds": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "issued_at_epoch_seconds": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "permission_scope": {
+      "const": {
+        "automatic_retry": false,
+        "pilot_execution": false,
+        "q15_r_max": 1,
+        "q15_w_max": 1,
+        "replace_completed_calibration": false,
+        "reset_window": false,
+        "same_process_and_buffer": true,
+        "stage18_execution": false
+      }
+    },
+    "phase18_authority": {
+      "const": false
+    },
+    "platform_owner_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "qualification_deadline_monotonic_ns": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "qualification_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$",
+      "type": "string"
+    },
+    "qualification_started_monotonic_ns": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "release_binding": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_role": {
+          "const": "STAGE17_FIXED_ACTION_WORKER"
+        },
+        "runtime_profile": {
+          "const": "STAGE17-FIXED-ACTION-WORKER-v4"
+        },
+        "source_resolution_id": {
+          "const": "STAGE18-DEMO-Q15-QUALIFIED-PROFILE-v1"
+        },
+        "source_resolution_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_revision": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "worker_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "worker_size_bytes": {
+          "maximum": 268435456,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_resolution_id",
+        "source_resolution_sha256",
+        "artifact_role",
+        "runtime_profile",
+        "worker_size_bytes",
+        "worker_sha256",
+        "source_revision"
+      ],
+      "type": "object"
+    },
+    "request_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$",
+      "type": "string"
+    },
+    "runtime_binding": {
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "STAGE17-FIXED-ACTION-WORKER-v4"
+        },
+        "role": {
+          "const": "STAGE17_FIXED_ACTION_WORKER"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "size_bytes": {
+          "maximum": 268435456,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role",
+        "profile",
+        "size_bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-demo-q15-authorization/1"
+    },
+    "session_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$",
+      "type": "string"
+    },
+    "stand_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$",
+      "type": "string"
+    },
+    "synthetic_test_only": {
+      "const": false
+    },
+    "trust_context": {
+      "additionalProperties": false,
+      "properties": {
+        "ext002_resolution": {
+          "$ref": "#/$defs/resolution"
+        },
+        "ext003_resolution": {
+          "$ref": "#/$defs/resolution"
+        }
+      },
+      "required": [
+        "ext002_resolution",
+        "ext003_resolution"
+      ],
+      "type": "object"
+    },
+    "window_binding": {
+      "additionalProperties": false,
+      "properties": {
+        "boot_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "type": "string"
+        },
+        "end_monotonic_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "start_monotonic_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "boot_id",
+        "start_monotonic_ns",
+        "end_monotonic_ns"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "authorization_id",
+    "session_id",
+    "request_id",
+    "attempt_id",
+    "stand_id",
+    "actor",
+    "trust_context",
+    "runtime_binding",
+    "release_binding",
+    "evidence_root_binding",
+    "window_binding",
+    "issued_at_epoch_seconds",
+    "expires_at_epoch_seconds",
+    "permission_scope",
+    "synthetic_test_only",
+    "phase18_authority",
+    "action_id",
+    "qualification_id",
+    "qualification_started_monotonic_ns",
+    "qualification_deadline_monotonic_ns",
+    "base_resolutions",
+    "action_inputs",
+    "binding_scope",
+    "platform_owner_sha256"
+  ],
+  "title": "Demo-only Q15 signatures and native carrier; no launch authority",
+  "type": "object"
+}

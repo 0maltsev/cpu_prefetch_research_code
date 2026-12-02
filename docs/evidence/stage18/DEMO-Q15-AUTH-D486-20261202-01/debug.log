@@ -1,0 +1,21 @@
+test_authorization_cannot_select_independent_scope_platform_or_profile (__main__.AuthorityTests.test_authorization_cannot_select_independent_scope_platform_or_profile) ... ok
+test_both_signed_requests_and_contexts_match_existing_native_v4_grammar (__main__.AuthorityTests.test_both_signed_requests_and_contexts_match_existing_native_v4_grammar) ... ok
+test_changed_context_image_source_or_operator_leaf_cannot_match_expected_release (__main__.AuthorityTests.test_changed_context_image_source_or_operator_leaf_cannot_match_expected_release) ... ok
+test_invalid_key_namespace_and_modified_signed_bytes_reject (__main__.AuthorityTests.test_invalid_key_namespace_and_modified_signed_bytes_reject) ... ok
+test_new_signed_grammar_rejects_added_authority_and_legacy_image_aliases (__main__.AuthorityTests.test_new_signed_grammar_rejects_added_authority_and_legacy_image_aliases) ... ok
+test_old_s180_context_is_not_accepted_under_demo_authority (__main__.AuthorityTests.test_old_s180_context_is_not_accepted_under_demo_authority) ... ok
+test_original_four_day_window_and_qualification_deadline_cannot_reset (__main__.AuthorityTests.test_original_four_day_window_and_qualification_deadline_cannot_reset) ... ok
+test_original_seven_stand_and_descriptive_calibration_scope_are_required (__main__.AuthorityTests.test_original_seven_stand_and_descriptive_calibration_scope_are_required) ... ok
+test_permissions_actions_and_extra_signed_fields_cannot_expand_scope (__main__.AuthorityTests.test_permissions_actions_and_extra_signed_fields_cannot_expand_scope) ... ok
+test_returned_bytes_and_proof_do_not_alias_caller_dictionaries (__main__.AuthorityTests.test_returned_bytes_and_proof_do_not_alias_caller_dictionaries) ... ok
+test_short_epoch_authority_cannot_cover_remaining_qualification (__main__.AuthorityTests.test_short_epoch_authority_cannot_cover_remaining_qualification) ... ok
+test_signed_read_uses_current_demo_image_and_preserves_original_lineage (__main__.AuthorityTests.test_signed_read_uses_current_demo_image_and_preserves_original_lineage) ... ok
+test_signed_write_binds_same_buffer_read_attempt_result_and_complete_values (__main__.AuthorityTests.test_signed_write_binds_same_buffer_read_attempt_result_and_complete_values) ... ok
+test_unknown_cpu_page_or_llc_gets_no_default (__main__.AuthorityTests.test_unknown_cpu_page_or_llc_gets_no_default) ... ok
+test_unprotected_or_foreign_root_cannot_be_chosen_by_signed_context (__main__.AuthorityTests.test_unprotected_or_foreign_root_cannot_be_chosen_by_signed_context) ... ok
+test_wrong_prestate_cpu_order_and_disable_bits_never_get_default_values (__main__.AuthorityTests.test_wrong_prestate_cpu_order_and_disable_bits_never_get_default_values) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.859s
+
+OK

@@ -1,5 +1,7 @@
 # Stage18 preparation from the completed descriptive pilot
 
+**DEMO Q15 SIGNATURES VERIFIED — D486.** All16 demo carrier/signature checks pass normally/debug;512 schemas and protocol/fixture/canonical/format checks pass. [Evidence and disclosed legacy failure](evidence/stage18/DEMO-Q15-AUTH-D486-20261202-01/REPORT.md). One adjacent Stage17 compatibility case fails independently on an obsolete pinned-image schema; its files and completed results remain unchanged. The new demo verifier uses independently qualified current image/source/profile bindings. Next connect persistent Q15-R/W, guarded controller/phase checks, exact admission/family/exit, complete measured ETA/resources and exact clean-release/stand qualification. No physical qualification, source bank or measurements started; all180 settings,360 captures and the four-day cap remain fixed.
+
 As of29 November2026, Stage17 is **scoped operationally complete**. Stage18
 confirmatory execution remains **PROHIBITED** pending scientific freezes and
 separate authority. This plan introduces no new experiment or rerun. The

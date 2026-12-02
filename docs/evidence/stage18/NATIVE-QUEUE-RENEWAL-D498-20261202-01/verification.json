@@ -1,0 +1,82 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "config/queue-provenance/linked-spsc.json",
+      "sha256": "a2717b3f16b76ff0c89461d60d08ca4da6b8f23567beccf3db0931a33621b986",
+      "size_bytes": 7210
+    },
+    {
+      "path": "config/queue-provenance/ring-spsc.json",
+      "sha256": "0a5ae1c9f99bf9a0435d260c628ad6b794ae08fc4ac80c7ff11d89566d5d5ac9",
+      "size_bytes": 6697
+    },
+    {
+      "path": "docs/decisions/0498-renew-queue-build-receipt-for-identical-reviewed-code.md",
+      "sha256": "51fd703f90651a20875e04b27bf9d69a822b3afb29c93fc66612549a24ef957b",
+      "size_bytes": 2819
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/REPORT.md",
+      "sha256": "ad59c2b51d1676072b8896d993e9074976f4c347e9d754a0a64b7263c13ebf1c",
+      "size_bytes": 2616
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/compiler-comments.json",
+      "sha256": "10640a53cd3290a8bae331ab104f0f5640814979fe70b9141f909cc6e7148e14",
+      "size_bytes": 680
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/prior/linked-spsc.json",
+      "sha256": "02eae674a915f725e4ffa52a8462153fa38389da01d3d7861bd61c9f32d4bbce",
+      "size_bytes": 7170
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/prior/ring-spsc.json",
+      "sha256": "f9aeaa8e099d0b4b00cf5205f348c868e51c2a44acbafe6b485254a48d579387",
+      "size_bytes": 6657
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/prior-queue-report.json",
+      "sha256": "a6002c05e69ab37f23489418aa56d802c5c5b40879c2b9628be028dc0ab1779c",
+      "size_bytes": 3810
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/proposed/linked-spsc.json",
+      "sha256": "949bff54114e9d29219e6010bd6ef4c84447120fdf284857d4d1d8801c74bba7",
+      "size_bytes": 7438
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/proposed/ring-spsc.json",
+      "sha256": "9f0554c1a5b457113bceb43206223b2113adafad598466aaa6198669f261d892",
+      "size_bytes": 6925
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/queue_codegen_report.json",
+      "sha256": "8c69b88a278791ef631c4c0e15709191050e6a8dfd57bb849daf2f40f2ef93ef",
+      "size_bytes": 4094
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/repository.log",
+      "sha256": "f53f62524d00f5e46bc914a843157ede2ca49198472ea8d9646bdf256d9fd8e6",
+      "size_bytes": 606
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/review-basis.json",
+      "sha256": "b4f9f550a27dac976b40c20203ae4db6c58d4a06a13c1b484ddf3b1648d94e5d",
+      "size_bytes": 4472
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/strict-check.log",
+      "sha256": "3d77353be0b3c73c51004345ab6d9446741b509bb1655fb46a5f1d69241e7ca6",
+      "size_bytes": 75
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/verify_packet.py",
+      "sha256": "e78d73421e56c2b4f6e95e18c9359ca5846ba6eba87ec831e4adda127d56ef1d",
+      "size_bytes": 2461
+    }
+  ],
+  "scientific_measurements": 0,
+  "status": "QUEUE_RECEIPTS_RENEWED_FOR_IDENTICAL_REVIEWED_DISASSEMBLY_PENDING_RELEASE_REBUILD"
+}

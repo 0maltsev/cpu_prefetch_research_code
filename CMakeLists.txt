@@ -1889,6 +1889,13 @@ if(BUILD_TESTING)
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_operator_v1.py")
     set_tests_properties(runner.stage18_demo_operator_v1 PROPERTIES
       LABELS "runner;demo;synthetic;python;artifact-integration" TIMEOUT 600)
+    foreach(_demo_prestart_test IN ITEMS requests namespace)
+      add_test(NAME runner.stage18_demo_${_demo_prestart_test}_v1
+        COMMAND "${Python3_EXECUTABLE}" -B
+          "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_${_demo_prestart_test}_v1.py")
+      set_tests_properties(runner.stage18_demo_${_demo_prestart_test}_v1 PROPERTIES
+        LABELS "runner;demo;synthetic;python" TIMEOUT 180)
+    endforeach()
     add_test(NAME analysis.stage18_demo_child_supervision_v1
       COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_child_supervision_v1.py")
     set_tests_properties(analysis.stage18_demo_child_supervision_v1 PROPERTIES

@@ -391,7 +391,7 @@ class PlatformTests(unittest.TestCase):
         self.assertFalse(self.cg.exists());self.assertEqual(self.control.read_text(),'0\n');self.assertTrue(self.lease.read_bytes())
 
     def test_partial_normal_mask_removal_resumes_actual_frozen_core_without_repeating_completed_step(self):
-        path=R/'tools/stage17_recovery_isolation_core_v1.py';raw=path.read_bytes()
+        path=R/'tools/stage18_demo_isolation_core_v1.py';raw=path.read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),platform.isolation.CORE_SHA)
         core=types.ModuleType('SOFTWARE_frozen_recovery');core.__file__=str(path)
         exec(compile(raw,str(path),'exec'),core.__dict__)

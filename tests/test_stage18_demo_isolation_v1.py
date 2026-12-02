@@ -65,7 +65,16 @@ class EnvironmentTests(unittest.TestCase):
 
     def test_original_core_bytes_remain_unchanged(self):
         raw=(ROOT/'tools/stage17_recovery_isolation_core_v1.py').read_bytes()
-        self.assertEqual(len(raw),isolation.CORE_SIZE);self.assertEqual(hashlib.sha256(raw).hexdigest(),isolation.CORE_SHA)
+        self.assertEqual(len(raw),23863)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),'49e20041be148142898e46bb6bc72d15cbb4b23859aee12403c5586594358a8a')
+        old=b'and evidence.is_relative_to("/home/omaltsev/stage17-owner-evidence"), "owned evidence root required")'
+        new=b'and evidence.is_relative_to("/var/lib/cpu-prefetch-stage18"), "owned evidence root required")'
+        self.assertEqual(raw.count(old),1)
+        demo=(ROOT/'tools/stage18_demo_isolation_core_v1.py').read_bytes()
+        self.assertEqual(demo,raw.replace(old,new,1))
+        self.assertEqual(len(demo),isolation.CORE_SIZE)
+        self.assertEqual(hashlib.sha256(demo).hexdigest(),isolation.CORE_SHA)
+        self.assertEqual(sum(a!=b for a,b in zip(raw.splitlines(),demo.splitlines(),strict=True)),1)
 
     def test_prospective_config_preserves_exact_four_day_end_and_new_namespace(self):
         self.assertEqual(self.config['unit_name'],'cpu-prefetch-recovery-stage18-demo-01.service')

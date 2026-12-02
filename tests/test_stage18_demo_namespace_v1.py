@@ -1,0 +1,127 @@
+"""Demo deployment namespace checks; no deployment directory or OS mutation."""
+import copy
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+import types
+import unittest
+from unittest.mock import patch
+
+from jsonschema import Draft202012Validator
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'tests')]
+import stage18_demo_campaign_budget_v1 as campaign
+import stage18_demo_isolation_v1 as isolation
+import stage18_demo_platform_v1 as platform
+import stage18_demo_clocks_v1 as clocks
+import stage18_demo_q15_authority_v1 as authority
+import test_stage18_demo_q15_authority_v1 as authority_tests
+
+OLD_ROOT='/home/omaltsev/stage17-owner-evidence/stage18-demo-01'
+NEW_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-01'
+
+
+class NamespaceTests(unittest.TestCase):
+    def test_demo_core_configures_new_prefix_and_rejects_old_home_or_outside_prefix(self):
+        path=ROOT/'tools/stage18_demo_isolation_core_v1.py'
+        core=types.ModuleType('SOFTWARE_demo_isolation_core');core.__file__=str(path)
+        exec(compile(path.read_bytes(),str(path),'exec'),core.__dict__)
+        config=dict(unit_name=isolation.UNIT,source_revision='a'*40,boot_id='01234567-89ab-cdef-0123-456789abcdef',
+                    lifecycle_seconds=1000,stop_seconds=120,protected_work_ns=100*10**9,
+                    evidence_root=NEW_ROOT+'/isolation')
+        with patch.object(core,'command',side_effect=AssertionError('OS command forbidden')), \
+             patch.object(core,'write_control',side_effect=AssertionError('OS write forbidden')):
+            core.configure(dict(operator_config=config))
+            self.assertEqual(core.Q,isolation.EVIDENCE)
+            self.assertEqual(core.CG,isolation.CG)
+            self.assertEqual(core.CONFIG,config)
+            for root in (OLD_ROOT+'/isolation','/var/lib/cpu-prefetch-stage18-other/isolation','/tmp/isolation'):
+                with self.subTest(root=root),self.assertRaisesRegex(ValueError,'owned evidence root'):
+                    core.configure(dict(operator_config=dict(config,evidence_root=root)))
+
+    def test_all_demo_roots_and_recovery_dependency_use_the_new_namespace(self):
+        self.assertEqual(isolation.EVIDENCE,Path(NEW_ROOT)/'isolation')
+        self.assertEqual(platform.ROOT,Path(NEW_ROOT)/'platform')
+        self.assertEqual(clocks.ROOT,Path(NEW_ROOT)/'clock-qualification')
+        self.assertEqual(authority.ROOT,Path(NEW_ROOT)/'q15-qualification')
+        self.assertIn(ROOT/'tools/stage18_demo_isolation_core_v1.py',platform._dependency_sources())
+
+    def test_real_protected_temporary_window_and_foreign_owned_ancestor_rejection(self):
+        def budget():
+            bindings=dict(zip(campaign.BINDINGS,('a'*64,'b'*64,'c'*64,'d'*64,'e'*64)))
+            return campaign.prepare(bindings=bindings,allowances_ns={stage:10**9 for stage in campaign.STAGES})
+
+        actual_stat=Path.stat
+
+        def mapped_stat(path,*args,**kwargs):
+            info=actual_stat(path,*args,**kwargs)
+            # Only managed ancestor UID mapping is modeled; all modes and
+            # private parents/files retain the actual filesystem checks.
+            if str(path) in ('/','/tmp','/home') and info.st_uid==65534:
+                return SimpleNamespace(st_mode=info.st_mode,st_uid=0)
+            return info
+
+        with tempfile.TemporaryDirectory(prefix='demo-namespace-SOFTWARE-') as name, \
+             patch.object(Path,'stat',mapped_stat):
+            parent=Path(name);parent.chmod(0o700)
+            platform._namespace_ancestors(parent/'prospective-leaf')
+            with campaign.Window(root=parent/'window',budget=budget()) as window:
+                self.assertEqual((window.root/'start.json').read_bytes(),window._identity().raw)
+                window.check()
+            foreign_uid=1 if os.geteuid()==0 else os.geteuid()+1
+
+            def foreign_stat(path,*args,**kwargs):
+                info=mapped_stat(path,*args,**kwargs)
+                if path==parent:return SimpleNamespace(st_mode=info.st_mode,st_uid=foreign_uid)
+                return info
+
+            with patch.object(Path,'stat',foreign_stat):
+                with self.assertRaisesRegex(campaign.Error,'ancestors'):
+                    campaign.Window(root=parent/'denied',budget=budget())
+                with self.assertRaisesRegex(platform.Error,'namespace ancestor'):
+                    platform._namespace_ancestors(parent/'denied')
+            self.assertFalse((parent/'denied').exists())
+
+    def test_schema_v1_preserved_and_v2_changes_only_deployment_version_and_path(self):
+        directory=ROOT/'config/schemas'
+        old=(directory/'stage18-demo-q15-authorization-v1.schema.json').read_bytes()
+        self.assertEqual(len(old),13183)
+        self.assertEqual(hashlib.sha256(old).hexdigest(),'0e62bcbd62db116cdfaeb12cd252d230ccf949706b854ee2e281fa95a8701dd4')
+        expected=old
+        for before,after in (
+            (b'stage18-demo-q15-authorization-v1.schema.json',b'stage18-demo-q15-authorization-v2.schema.json'),
+            (b'cpu-prefetch-stage18-demo-q15-authorization/1',b'cpu-prefetch-stage18-demo-q15-authorization/2'),
+            ((OLD_ROOT+'/q15-qualification').encode(),(NEW_ROOT+'/q15-qualification').encode()),
+        ):
+            self.assertEqual(expected.count(before),1);expected=expected.replace(before,after,1)
+        new=(directory/'stage18-demo-q15-authorization-v2.schema.json').read_bytes()
+        self.assertEqual(new,expected)
+        Draft202012Validator.check_schema(json.loads(new))
+        self.assertEqual(authority._schema().schema,json.loads(new))
+        self.assertEqual(authority.CONTEXT,'cpu-prefetch-stage18-demo-q15-input-context/1')
+
+    def test_schema_v2_accepts_new_root_and_rejects_old_root_or_schema1(self):
+        fixture=authority_tests.AuthorityTests('runTest');fixture.setUp();self.addCleanup(fixture.doCleanups)
+        validator=authority._schema()
+        for context in (fixture.context,fixture.write_context()):
+            value=fixture.document(context)
+            self.assertEqual(value['schema_version'],'cpu-prefetch-stage18-demo-q15-authorization/2')
+            validator.validate(value)
+            for field in ('path','version'):
+                altered=copy.deepcopy(value)
+                if field=='path':altered['evidence_root_binding']['absolute_path']=OLD_ROOT+'/q15-qualification'
+                else:altered['schema_version']='cpu-prefetch-stage18-demo-q15-authorization/1'
+                with self.subTest(action=context['action_id'],field=field):self.assertFalse(validator.is_valid(altered))
+        old_context=copy.deepcopy(fixture.context)
+        old_context['evidence_root_binding']['absolute_path']=OLD_ROOT+'/q15-qualification'
+        with self.assertRaises(authority.Error):
+            authority._context(old_context,qualified_image=fixture.image,source_revision=fixture.revision,
+                               operator_profile_sha256=fixture.profile)
+
+
+if __name__=='__main__':unittest.main()

@@ -25,11 +25,11 @@ import stage17_formal_archive_v1 as records
 base=native.base
 UNIT='cpu-prefetch-recovery-stage18-demo-01.service'
 CG=Path('/sys/fs/cgroup')/UNIT/'reserved'
-# The preserved core deliberately confines its records to this evidence parent.
-# This fresh leaf has no relationship to any historical Stage17 attempt.
-EVIDENCE=Path('/home/omaltsev/stage17-owner-evidence/stage18-demo-01/isolation')
-CORE_SHA='49e20041be148142898e46bb6bc72d15cbb4b23859aee12403c5586594358a8a'
-CORE_SIZE=23863
+# The demo-only core changes the allowed evidence prefix; all recovery
+# primitives and the original Stage17 core bytes remain unchanged.
+EVIDENCE=Path('/var/lib/cpu-prefetch-stage18/stage18-demo-01/isolation')
+CORE_SHA='5671e794488aa2d82ee1f3c63e7542d82a5e7ddb747a810eb5ccb2e9e0ac0ce0'
+CORE_SIZE=23855
 STOP_NS=120*10**9
 PREPARE_NS=120*10**9
 FLAGS=dict(execution_authority=False,measurement_authority=False,
@@ -68,15 +68,15 @@ def _scope(scope):
 
 
 def _load_core():
-    path=Path(__file__).with_name('stage17_recovery_isolation_core_v1.py')
+    path=Path(__file__).with_name('stage18_demo_isolation_core_v1.py')
     with records.open_regular(path) as stream:
         st=os.fstat(stream.fileno());raw=stream.read(CORE_SIZE+1)
         need(st.st_uid==0 and st.st_nlink==1 and not st.st_mode&0o022 and len(raw)==CORE_SIZE
              and hashlib.sha256(raw).hexdigest()==CORE_SHA
              and records.file_stamp(os.fstat(stream.fileno()))==records.file_stamp(st)
              ==records.file_stamp(path.stat(follow_symlinks=False)),
-             'unchanged root-owned recovery core required')
-    core=types.ModuleType('_stage18_demo_original_isolation');core.__file__=str(path)
+             'pinned root-owned demo recovery core required')
+    core=types.ModuleType('_stage18_demo_relocated_isolation');core.__file__=str(path)
     exec(compile(raw,str(path),'exec'),core.__dict__)
     return core
 

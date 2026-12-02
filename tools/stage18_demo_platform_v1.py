@@ -170,7 +170,7 @@ def _script(image):
 
 def _dependency_sources():
     """The active qualified package supplies the expected relocation bytes."""
-    root=isolation.contract.ROOT;tools=root/'tools';paths={tools/'stage17_recovery_isolation_core_v1.py'}
+    root=isolation.contract.ROOT;tools=root/'tools';paths={tools/'stage18_demo_isolation_core_v1.py'}
     for module in list(sys.modules.values()):
         name=getattr(module,'__file__',None)
         if name:

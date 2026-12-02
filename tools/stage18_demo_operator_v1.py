@@ -11,15 +11,19 @@ bank factory, and retain that actual owner through downstream work. This code
 never selects seeds, ceilings, rates, observations, retries or replacements.
 """
 from contextlib import contextmanager
+import copy
 from dataclasses import asdict,dataclass
 import hashlib
 import os
+from pathlib import Path
 import threading
 import time
 from weakref import WeakKeyDictionary
 
 import stage18_demo_campaign_budget_v1 as campaign
 import stage18_demo_input_v1 as inputs
+import stage18_demo_isolation_v1 as isolation
+import stage18_demo_retained_compaction_v1 as compaction
 import stage18_pilot_owned_sources_v1 as owned
 import stage18_pilot_sources_v2 as parallel
 
@@ -308,3 +312,117 @@ class _SourcePhase:
         self.closed=True
         if self._fd is not None:
             fd=self._fd;self._fd=None;os.close(fd)
+
+
+_REQUEST_ROOT=Path(__file__).resolve().parents[1]
+_REQUEST_ANCESTRY=(
+    ('config/stage17/d310-s180-blueprint-v1.json',228428,
+     'e95183365023a06b9da0d6cdff042bce556b9eb60c701dfb0f9e6df6ca22685c'),
+    ('config/stage17/d386-s180-retained-sizing-v1.json',3099778,
+     'd31e18b66a111e6b36677bea5bd9f7fbd3c287a9c86872d97b3f838b844b1777'),
+)
+_OLD_REQUEST_CGROUP='/sys/fs/cgroup/cpu-prefetch-recovery-s180-12.service/reserved'
+_REQUEST_CPUSET_FILES=('cpuset.cpus','cpuset.cpus.effective','cpuset.cpus.exclusive',
+                       'cpuset.cpus.partition','cpuset.mems.effective')
+
+
+def _request_original(binding,deadline):
+    relative,size,digest=binding;path=_REQUEST_ROOT/relative
+    inputs.prior.policy._before(deadline)
+    with archive.open_regular(path) as stream:
+        before=campaign._stamp(os.fstat(stream.fileno()))
+        need(before[6]==size,'request ancestry file extent differs')
+        raw=stream.read(size+1)
+        need(campaign._stamp(os.fstat(stream.fileno()))==before
+             ==campaign._stamp(path.stat(follow_symlinks=False)), 'request ancestry file epoch changed')
+    need(len(raw)==size and hashlib.sha256(raw).hexdigest()==digest,'request ancestry physical hash differs')
+    result=archive.parse_json(raw);inputs.prior.policy._before(deadline)
+    return result
+
+
+def _request_monitoring(original):
+    monitoring=copy.deepcopy(original);seen=set();monitors=0
+    paths={_OLD_REQUEST_CGROUP+'/'+name:str(isolation.CG/name) for name in _REQUEST_CPUSET_FILES}
+    for source in monitoring['environment_sources']:
+        path=source['path']
+        need(type(path) is str,'request environment path must be text')
+        if path.startswith('/sys/fs/cgroup'):
+            need(path in paths and path not in seen,'unknown or repeated historical request scope path')
+            seen.add(path);source['path']=paths[path]
+        if path==compaction.PATH:
+            need(archive.canonical(source)==archive.canonical(compaction.PLAN),
+                 'request ancestry D482 monitor differs')
+            source.clear();source.update(copy.deepcopy(compaction.PLAN));monitors+=1
+    need(seen==set(paths),'all five inherited cpuset monitor paths required')
+    need(monitors==1,'exactly one accepted D482 monitor required')
+    return monitoring
+
+
+def compile_requests(declaration,*,declared_prestate,deadline_ns):
+    """Compile requested controls from pinned D310/D386 and one demo declaration.
+
+    Pure metadata/file verification only: inherited geometry, page sizes and
+    caller-supplied H0 MSR words are REQUESTED, never observed hardware facts.
+    No source generation, namespace reservation, launch or admission is issued.
+    Returned JSON copies share no mutable inputs or ancestry objects.
+    """
+    try:
+        verified=inputs.verify(declaration,deadline_ns=deadline_ns)
+        need(type(declared_prestate) is list and len(declared_prestate)==3,
+             'explicit CPU0/1/8 declared H0 prestate required')
+        prestate=[]
+        for expected,row in zip((0,1,8),declared_prestate,strict=True):
+            need(type(row) is dict and set(row)=={'cpu','value'},'exact declared prestate fields required')
+            cpu=archive.uint(row['cpu'],'declared prestate CPU');value=archive.uint(row['value'],'declared MSR word')
+            need(cpu==expected and value&15==0,'ordered CPU0/1/8 prestate with H0 bits required')
+            prestate.append(dict(cpu=cpu,value=value))
+        blueprint,sizing=(_request_original(binding,deadline_ns) for binding in _REQUEST_ANCESTRY)
+        need(archive.canonical(sizing['blueprint'])==archive.canonical(blueprint),
+             'D386 embedded blueprint differs from pinned D310')
+        rows=blueprint['captures'];entries=sizing['captures']
+        need(len(rows)==len(entries)==180,'complete inherited180-cell request controls required')
+        by_cell={};contexts={}
+        for row in rows:
+            cell=row['cell_ordinal'];ordinal=row['execution_ordinal']
+            need(cell not in by_cell and type(ordinal) is int and 0<=ordinal<180,
+                 'unique inherited cell/order required')
+            entry=entries[ordinal]
+            need(entry['cell_ordinal']==cell and entry['execution_ordinal']==ordinal,
+                 'D386 controls and inherited cell differ')
+            by_cell[cell]=entry
+            key=(row['placement'],row['working_set_class'])
+            context=dict(requested_geometry=row['requested_geometry'],r2_distance=dict(
+                cache_lines=row['distance']['d2_cache_lines'],calibration_sha256=blueprint['calibration_freeze']['sha256']))
+            need(key not in contexts or contexts[key]==context,'inherited context geometry/distance differs')
+            contexts[key]=context
+        need(set(by_cell)==set(range(180)) and len(contexts)==6,'exact inherited cells/six contexts required')
+        context_requests=[];capture_requests=[]
+        for row in verified['shared_contexts']:
+            context_requests.append(dict(shared_context_ordinal=row['shared_context_ordinal'],
+                **copy.deepcopy(contexts[row['placement'],row['working_set_class']])))
+        for row in verified['captures']:
+            inputs.prior.policy._before(deadline_ns)
+            original=by_cell[row['cell_ordinal']];resources=copy.deepcopy(original['resources'])
+            stacks=[resources['controller_stack'],*resources['workers'].values()]
+            for stack in stacks:
+                need(set(stack)=={'bytes','owner_cpu','requested_node','verified_base_page_bytes'},
+                     'exact inherited requested stack fields required')
+                stack['requested_base_page_bytes']=stack.pop('verified_base_page_bytes')
+            phases=[];capacities=[]
+            for window,phase in zip(row['native_phase_windows'],original['phases'],strict=True):
+                ceiling=window['count_ceiling']
+                phases.append(dict(producer_attempt_limit=ceiling,consumer_poll_limit=phase['consumer_poll_limit'],
+                                   drain_duration_ticks=phase['drain_duration_ticks']))
+                capacities.append(dict(producer_primary_rows=ceiling,consumer_primary_rows=ceiling))
+            resources['phase_capacity']=capacities
+            hardware=dict(identity=copy.deepcopy(sizing['hardware']['identity']),declared_prestate=copy.deepcopy(prestate),
+                          software_prefetch_mapping_id=sizing['hardware']['software_prefetch_mapping_id'])
+            capture_requests.append(dict(execution_ordinal=row['execution_ordinal'],resources=resources,
+                monitoring=_request_monitoring(original['monitoring']),hardware=hardware,phases=phases,
+                barrier_poll_limit=original['execution_budget']['barrier_poll_limit']))
+        frozen=owned.layouts._metadata(dict(contexts=context_requests,captures=capture_requests),deadline_ns)
+        inputs.prior.policy._before(deadline_ns)
+        return frozen['contexts'],frozen['captures']
+    except Error:raise
+    except (ValueError,TypeError,KeyError,OSError,ArithmeticError) as error:
+        raise Error('Stage18 demo request compilation: '+str(error)) from error

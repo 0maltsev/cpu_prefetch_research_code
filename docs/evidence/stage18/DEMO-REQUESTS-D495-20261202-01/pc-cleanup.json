@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "path": "build/stage18-demo-native-plan-prep/native-request-arguments.json",
+      "sha256": "86072810ee5ae920614a0b415b920002e77308a8e28f24b1b6362afe29ae93d8",
+      "size_bytes": 6537550
+    },
+    {
+      "path": "build/stage18-demo-native-plan-prep/native-ceiling-request.json",
+      "sha256": "5dafc3afdb40fbe3d59b61fd3f1191b773812050e7f421161ccfa99c9a3349da",
+      "size_bytes": 6020103
+    },
+    {
+      "path": "build/demo-prestart-overlay-v1.tar.gz",
+      "sha256": "69ce270aeff3ba8cc20f6e79d840d91fa51eee62c11b020b1347b5f56a65e5c1",
+      "size_bytes": 181023
+    },
+    {
+      "path": "build/demo-prestart-manifest-v1.json",
+      "sha256": "4a4c898cd5b7ee4e230a321294915de558411a2c23087b44e72faf3a12bb6618",
+      "size_bytes": 380606
+    }
+  ],
+  "kind": "VERIFIED_SOFTWARE_TRANSPORT_AND_REPRODUCIBLE_METADATA_DUPLICATES_ONLY",
+  "scientific_data_deleted": false,
+  "stand_originals_deleted": false,
+  "total_bytes": 13119282
+}

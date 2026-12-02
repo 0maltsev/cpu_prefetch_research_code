@@ -1,0 +1,171 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "da9f808ed24aee26733ce17cf587d6f15f4185fcaec6adb0d809c19b2fec5df8",
+      "size_bytes": 286279
+    },
+    {
+      "path": "config/schemas/stage18-demo-q15-authorization-v2.schema.json",
+      "sha256": "45ff629659b211aa31b3ea5c6b54b2d37fa42b049e39bc007d555e1dd78a2db6",
+      "size_bytes": 13175
+    },
+    {
+      "path": "docs/decisions/0495-demo-native-requests-and-protected-deployment-root.md",
+      "sha256": "aa84598c030a272d30f3f54e5a4eb8d68ce3ce86bbf12d6871e43732d7849bc6",
+      "size_bytes": 4351
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/REPORT.md",
+      "sha256": "16c4e0863daf158fa76cea2d98cff67d0f0f2ca5efe4c2933131f965f17c7518",
+      "size_bytes": 5554
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/adjacent-ctest.log",
+      "sha256": "106fbfd9bbd41861c9ec8201e4796870b95313ac64968a5470a3185b6fed7741",
+      "size_bytes": 1078
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/cold-planning.json",
+      "sha256": "0fbec79d21710d079abe96f7d40ce3d9909e3c56714de13ccf00db8b732f67a8",
+      "size_bytes": 353266
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/derive_planning.py",
+      "sha256": "2845ce60e6449c9f6bef230364d860c572aee1de3b80193371cf4e5fc48571c3",
+      "size_bytes": 6630
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/development-native-layouts.json",
+      "sha256": "57e35e219f384bb3969c26b64397e84e615a4b076933217d5b8ea2cdba3e55b4",
+      "size_bytes": 264627
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/initial-residency-envelope.json",
+      "sha256": "3a19607169a6f82d6e3de78616df4a073bb6c9effce32ce948051e2ca1d2ccf2",
+      "size_bytes": 88672
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/local-debug.log",
+      "sha256": "98d4dddd9b0b1a12fc18ff12bcfc43a5fd71a4aab3618edb506cecda6d46cdf6",
+      "size_bytes": 14420
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/local-normal.log",
+      "sha256": "2d17847b50e7f43c67febf681a83d1f1de962e347a06115bf172d9cab64cf2c7",
+      "size_bytes": 14420
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/metadata-symbolic-model.json",
+      "sha256": "5ff18c429d04018e0a7b0695655e504296dd3267e9891353c2b3e053c13d8219",
+      "size_bytes": 98400
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/owner-stand-check-acceptance.json",
+      "sha256": "e409dab1a9d90eb5a98f5cb505c86c2b41e1e336f20ebb0729457e312f41da8f",
+      "size_bytes": 258
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/pc-cleanup.json",
+      "sha256": "51acd766f6e002175470728a67b06bbd5101d7a2a20229eca8801c5fd2632a25",
+      "size_bytes": 973
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/prestart-debug.log",
+      "sha256": "28cf99723fc1d3613b7363a46fadf184471c946a0276153b8c3b36158a8b89ff",
+      "size_bytes": 14420
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/prestart-normal.log",
+      "sha256": "08d7c9e3087bea8f01ade97912da81e393e11f8c506d0d6043bfc18aef026c99",
+      "size_bytes": 14420
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/repository.log",
+      "sha256": "0e2183c0978fb553616d21e32b52fbc829cb76c22bc4c80bc204fab232dce3c8",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/software-package-manifest.json",
+      "sha256": "4a4c898cd5b7ee4e230a321294915de558411a2c23087b44e72faf3a12bb6618",
+      "size_bytes": 380606
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/stand-planning-observation.json",
+      "sha256": "53843e94e3705fb98b0be802221423a54f0e1d2719e9fd69058b40473aaa45eb",
+      "size_bytes": 1810
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/stand-reports.json",
+      "sha256": "a85f4d1c0d71db03f63d1d98bcd981a1480e9e1953b2c724d7dc22d919278ac5",
+      "size_bytes": 32342
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/verify_packet.py",
+      "sha256": "0fbc4fd703fd6f8894ea9a33fe648817c130091ef757f3152d4acc9af0004084",
+      "size_bytes": 3695
+    },
+    {
+      "path": "tests/test_stage18_demo_isolation_v1.py",
+      "sha256": "4847474f846c8fae9883ffaf10a0b4378380b0a67af9ed6d557c7fd51529ef86",
+      "size_bytes": 17863
+    },
+    {
+      "path": "tests/test_stage18_demo_namespace_v1.py",
+      "sha256": "02191732274334f7232f9fa23e577b787ea1c9df39aa77d7e3381f1510370cb6",
+      "size_bytes": 7073
+    },
+    {
+      "path": "tests/test_stage18_demo_platform_v1.py",
+      "sha256": "fbf8b39f6cad9ca1150454e6be484bb1ba9ac942af846bf95407f8be38330429",
+      "size_bytes": 28498
+    },
+    {
+      "path": "tests/test_stage18_demo_requests_v1.py",
+      "sha256": "76f297fdafad10f645675616e8706d2cfdf8251e220eeda0dc177c099d9570fb",
+      "size_bytes": 11495
+    },
+    {
+      "path": "tools/stage18_demo_isolation_core_v1.py",
+      "sha256": "5671e794488aa2d82ee1f3c63e7542d82a5e7ddb747a810eb5ccb2e9e0ac0ce0",
+      "size_bytes": 23855
+    },
+    {
+      "path": "tools/stage18_demo_isolation_v1.py",
+      "sha256": "66c9aee705884f726a38a63bf77f547409ea9e99bbc4c7abfd28db9b5844eed1",
+      "size_bytes": 16678
+    },
+    {
+      "path": "tools/stage18_demo_operator_v1.py",
+      "sha256": "aaa4255d82261ab8f831ec67c828da25d9d7b2a71355e5d2879dd583ff589a6b",
+      "size_bytes": 25905
+    },
+    {
+      "path": "tools/stage18_demo_platform_v1.py",
+      "sha256": "fa7f4325138253faa4a2e7838ef4a5597b4dc1632c0bc1ad61034ba703f8966e",
+      "size_bytes": 38504
+    },
+    {
+      "path": "tools/stage18_demo_q15_authority_v1.py",
+      "sha256": "c5ee80635633adbd931c48520d09471707d172e24045be64f7fb7fce0025e839",
+      "size_bytes": 9977
+    }
+  ],
+  "physical_qualification": false,
+  "scientific_measurements": 0,
+  "status": "DEMO_REQUESTS_AND_PROTECTED_NAMESPACE_VERIFIED_NO_LAUNCH",
+  "tested_source_files": [
+    "CMakeLists.txt",
+    "tools/stage18_demo_operator_v1.py",
+    "tools/stage18_demo_isolation_v1.py",
+    "tools/stage18_demo_isolation_core_v1.py",
+    "tools/stage18_demo_platform_v1.py",
+    "tools/stage18_demo_q15_authority_v1.py",
+    "config/schemas/stage18-demo-q15-authorization-v2.schema.json",
+    "tests/test_stage18_demo_requests_v1.py",
+    "tests/test_stage18_demo_namespace_v1.py",
+    "tests/test_stage18_demo_isolation_v1.py",
+    "tests/test_stage18_demo_platform_v1.py"
+  ]
+}

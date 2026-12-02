@@ -1,0 +1,2897 @@
+{
+  "captures": 360,
+  "contexts": 12,
+  "development_layout_elapsed_ns": null,
+  "execution_authority": false,
+  "hardware_state_verified": false,
+  "kind": "DEVELOPMENT_CEILINGS_ONLY_NOT_RESOURCE_OR_LAUNCH_ADMISSION",
+  "maximum_capture_mapping_bytes": 4829786112,
+  "maximum_residency_json_array_upper_bytes": 195023496,
+  "maximum_residency_packed_heap_bytes": 80478208,
+  "rows": [
+    {
+      "cell_ordinal": 126,
+      "execution_ordinal": 0,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 98,
+      "execution_ordinal": 1,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 34,
+      "execution_ordinal": 2,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 35,
+      "execution_ordinal": 3,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 173,
+      "execution_ordinal": 4,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 19,
+      "execution_ordinal": 5,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 24,
+      "execution_ordinal": 6,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 105,
+      "execution_ordinal": 7,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 58,
+      "execution_ordinal": 8,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 29,
+      "execution_ordinal": 9,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 33,
+      "execution_ordinal": 10,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 104,
+      "execution_ordinal": 11,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 96,
+      "execution_ordinal": 12,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 27,
+      "execution_ordinal": 13,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 141,
+      "execution_ordinal": 14,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 163,
+      "execution_ordinal": 15,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 168,
+      "execution_ordinal": 16,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 30,
+      "execution_ordinal": 17,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 131,
+      "execution_ordinal": 18,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 61,
+      "execution_ordinal": 19,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 94,
+      "execution_ordinal": 20,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 31,
+      "execution_ordinal": 21,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 99,
+      "execution_ordinal": 22,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 172,
+      "execution_ordinal": 23,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 102,
+      "execution_ordinal": 24,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 164,
+      "execution_ordinal": 25,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 170,
+      "execution_ordinal": 26,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 56,
+      "execution_ordinal": 27,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 167,
+      "execution_ordinal": 28,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 139,
+      "execution_ordinal": 29,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 134,
+      "execution_ordinal": 30,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 132,
+      "execution_ordinal": 31,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 71,
+      "execution_ordinal": 32,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 65,
+      "execution_ordinal": 33,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 106,
+      "execution_ordinal": 34,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 25,
+      "execution_ordinal": 35,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 179,
+      "execution_ordinal": 36,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 107,
+      "execution_ordinal": 37,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 138,
+      "execution_ordinal": 38,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 133,
+      "execution_ordinal": 39,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 166,
+      "execution_ordinal": 40,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 95,
+      "execution_ordinal": 41,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 169,
+      "execution_ordinal": 42,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 90,
+      "execution_ordinal": 43,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 178,
+      "execution_ordinal": 44,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 174,
+      "execution_ordinal": 45,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 142,
+      "execution_ordinal": 46,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 162,
+      "execution_ordinal": 47,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 28,
+      "execution_ordinal": 48,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 140,
+      "execution_ordinal": 49,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 67,
+      "execution_ordinal": 50,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 171,
+      "execution_ordinal": 51,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 177,
+      "execution_ordinal": 52,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 129,
+      "execution_ordinal": 53,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 175,
+      "execution_ordinal": 54,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 60,
+      "execution_ordinal": 55,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 143,
+      "execution_ordinal": 56,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 63,
+      "execution_ordinal": 57,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 68,
+      "execution_ordinal": 58,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 20,
+      "execution_ordinal": 59,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 64,
+      "execution_ordinal": 60,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 137,
+      "execution_ordinal": 61,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 136,
+      "execution_ordinal": 62,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 66,
+      "execution_ordinal": 63,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 59,
+      "execution_ordinal": 64,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 21,
+      "execution_ordinal": 65,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 22,
+      "execution_ordinal": 66,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 128,
+      "execution_ordinal": 67,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 32,
+      "execution_ordinal": 68,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 26,
+      "execution_ordinal": 69,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 92,
+      "execution_ordinal": 70,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 103,
+      "execution_ordinal": 71,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 91,
+      "execution_ordinal": 72,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 69,
+      "execution_ordinal": 73,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 100,
+      "execution_ordinal": 74,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 18,
+      "execution_ordinal": 75,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 97,
+      "execution_ordinal": 76,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 62,
+      "execution_ordinal": 77,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 135,
+      "execution_ordinal": 78,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 101,
+      "execution_ordinal": 79,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 70,
+      "execution_ordinal": 80,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 176,
+      "execution_ordinal": 81,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 93,
+      "execution_ordinal": 82,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 55,
+      "execution_ordinal": 83,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 165,
+      "execution_ordinal": 84,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 23,
+      "execution_ordinal": 85,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 130,
+      "execution_ordinal": 86,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 127,
+      "execution_ordinal": 87,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 54,
+      "execution_ordinal": 88,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 57,
+      "execution_ordinal": 89,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 72,
+      "execution_ordinal": 90,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 41,
+      "execution_ordinal": 91,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 14,
+      "execution_ordinal": 92,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 85,
+      "execution_ordinal": 93,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 2,
+      "execution_ordinal": 94,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 87,
+      "execution_ordinal": 95,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 153,
+      "execution_ordinal": 96,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 83,
+      "execution_ordinal": 97,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 52,
+      "execution_ordinal": 98,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 15,
+      "execution_ordinal": 99,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 38,
+      "execution_ordinal": 100,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 78,
+      "execution_ordinal": 101,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 116,
+      "execution_ordinal": 102,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 119,
+      "execution_ordinal": 103,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 75,
+      "execution_ordinal": 104,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 154,
+      "execution_ordinal": 105,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 155,
+      "execution_ordinal": 106,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 36,
+      "execution_ordinal": 107,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 10,
+      "execution_ordinal": 108,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 6,
+      "execution_ordinal": 109,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 120,
+      "execution_ordinal": 110,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 84,
+      "execution_ordinal": 111,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 86,
+      "execution_ordinal": 112,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 118,
+      "execution_ordinal": 113,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 77,
+      "execution_ordinal": 114,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 152,
+      "execution_ordinal": 115,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 149,
+      "execution_ordinal": 116,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 13,
+      "execution_ordinal": 117,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 151,
+      "execution_ordinal": 118,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 112,
+      "execution_ordinal": 119,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 43,
+      "execution_ordinal": 120,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 0,
+      "execution_ordinal": 121,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 76,
+      "execution_ordinal": 122,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 110,
+      "execution_ordinal": 123,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 125,
+      "execution_ordinal": 124,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 45,
+      "execution_ordinal": 125,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 12,
+      "execution_ordinal": 126,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 81,
+      "execution_ordinal": 127,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 123,
+      "execution_ordinal": 128,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 156,
+      "execution_ordinal": 129,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 42,
+      "execution_ordinal": 130,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 124,
+      "execution_ordinal": 131,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 88,
+      "execution_ordinal": 132,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 4,
+      "execution_ordinal": 133,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 145,
+      "execution_ordinal": 134,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 89,
+      "execution_ordinal": 135,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 159,
+      "execution_ordinal": 136,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 121,
+      "execution_ordinal": 137,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 73,
+      "execution_ordinal": 138,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 50,
+      "execution_ordinal": 139,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 147,
+      "execution_ordinal": 140,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 37,
+      "execution_ordinal": 141,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 144,
+      "execution_ordinal": 142,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 53,
+      "execution_ordinal": 143,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 11,
+      "execution_ordinal": 144,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 16,
+      "execution_ordinal": 145,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 82,
+      "execution_ordinal": 146,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 114,
+      "execution_ordinal": 147,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 113,
+      "execution_ordinal": 148,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 146,
+      "execution_ordinal": 149,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 7,
+      "execution_ordinal": 150,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 48,
+      "execution_ordinal": 151,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 80,
+      "execution_ordinal": 152,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 158,
+      "execution_ordinal": 153,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 39,
+      "execution_ordinal": 154,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 115,
+      "execution_ordinal": 155,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 3,
+      "execution_ordinal": 156,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 1,
+      "execution_ordinal": 157,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 117,
+      "execution_ordinal": 158,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 111,
+      "execution_ordinal": 159,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 5,
+      "execution_ordinal": 160,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 46,
+      "execution_ordinal": 161,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 79,
+      "execution_ordinal": 162,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 160,
+      "execution_ordinal": 163,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 148,
+      "execution_ordinal": 164,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 74,
+      "execution_ordinal": 165,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 150,
+      "execution_ordinal": 166,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 122,
+      "execution_ordinal": 167,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 47,
+      "execution_ordinal": 168,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 40,
+      "execution_ordinal": 169,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 109,
+      "execution_ordinal": 170,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 161,
+      "execution_ordinal": 171,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 49,
+      "execution_ordinal": 172,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 51,
+      "execution_ordinal": 173,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 8,
+      "execution_ordinal": 174,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 44,
+      "execution_ordinal": 175,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 108,
+      "execution_ordinal": 176,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 157,
+      "execution_ordinal": 177,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 9,
+      "execution_ordinal": 178,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 17,
+      "execution_ordinal": 179,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 44,
+      "execution_ordinal": 180,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 113,
+      "execution_ordinal": 181,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 12,
+      "execution_ordinal": 182,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 78,
+      "execution_ordinal": 183,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 160,
+      "execution_ordinal": 184,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 46,
+      "execution_ordinal": 185,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 47,
+      "execution_ordinal": 186,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 158,
+      "execution_ordinal": 187,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 89,
+      "execution_ordinal": 188,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 82,
+      "execution_ordinal": 189,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 2,
+      "execution_ordinal": 190,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 50,
+      "execution_ordinal": 191,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 145,
+      "execution_ordinal": 192,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 16,
+      "execution_ordinal": 193,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 83,
+      "execution_ordinal": 194,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 41,
+      "execution_ordinal": 195,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 120,
+      "execution_ordinal": 196,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 37,
+      "execution_ordinal": 197,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 52,
+      "execution_ordinal": 198,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 14,
+      "execution_ordinal": 199,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 150,
+      "execution_ordinal": 200,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 43,
+      "execution_ordinal": 201,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 124,
+      "execution_ordinal": 202,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 74,
+      "execution_ordinal": 203,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 45,
+      "execution_ordinal": 204,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 119,
+      "execution_ordinal": 205,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 115,
+      "execution_ordinal": 206,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 153,
+      "execution_ordinal": 207,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 53,
+      "execution_ordinal": 208,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 79,
+      "execution_ordinal": 209,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 13,
+      "execution_ordinal": 210,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 15,
+      "execution_ordinal": 211,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 159,
+      "execution_ordinal": 212,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 118,
+      "execution_ordinal": 213,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 17,
+      "execution_ordinal": 214,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 157,
+      "execution_ordinal": 215,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 36,
+      "execution_ordinal": 216,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 147,
+      "execution_ordinal": 217,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 112,
+      "execution_ordinal": 218,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 121,
+      "execution_ordinal": 219,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 152,
+      "execution_ordinal": 220,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 86,
+      "execution_ordinal": 221,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 125,
+      "execution_ordinal": 222,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 116,
+      "execution_ordinal": 223,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 123,
+      "execution_ordinal": 224,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 80,
+      "execution_ordinal": 225,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 7,
+      "execution_ordinal": 226,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 109,
+      "execution_ordinal": 227,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 48,
+      "execution_ordinal": 228,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 4,
+      "execution_ordinal": 229,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 39,
+      "execution_ordinal": 230,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 84,
+      "execution_ordinal": 231,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 8,
+      "execution_ordinal": 232,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 75,
+      "execution_ordinal": 233,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 10,
+      "execution_ordinal": 234,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 114,
+      "execution_ordinal": 235,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 5,
+      "execution_ordinal": 236,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 161,
+      "execution_ordinal": 237,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 9,
+      "execution_ordinal": 238,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 111,
+      "execution_ordinal": 239,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 38,
+      "execution_ordinal": 240,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 76,
+      "execution_ordinal": 241,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 117,
+      "execution_ordinal": 242,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 148,
+      "execution_ordinal": 243,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 88,
+      "execution_ordinal": 244,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 85,
+      "execution_ordinal": 245,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 0,
+      "execution_ordinal": 246,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 49,
+      "execution_ordinal": 247,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 77,
+      "execution_ordinal": 248,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 40,
+      "execution_ordinal": 249,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 154,
+      "execution_ordinal": 250,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 122,
+      "execution_ordinal": 251,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 1,
+      "execution_ordinal": 252,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 72,
+      "execution_ordinal": 253,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 87,
+      "execution_ordinal": 254,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 42,
+      "execution_ordinal": 255,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 156,
+      "execution_ordinal": 256,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 144,
+      "execution_ordinal": 257,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 81,
+      "execution_ordinal": 258,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 146,
+      "execution_ordinal": 259,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 3,
+      "execution_ordinal": 260,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 110,
+      "execution_ordinal": 261,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 73,
+      "execution_ordinal": 262,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 155,
+      "execution_ordinal": 263,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 51,
+      "execution_ordinal": 264,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 108,
+      "execution_ordinal": 265,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 6,
+      "execution_ordinal": 266,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 149,
+      "execution_ordinal": 267,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 11,
+      "execution_ordinal": 268,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 151,
+      "execution_ordinal": 269,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 166,
+      "execution_ordinal": 270,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 23,
+      "execution_ordinal": 271,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 27,
+      "execution_ordinal": 272,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 65,
+      "execution_ordinal": 273,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 135,
+      "execution_ordinal": 274,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 70,
+      "execution_ordinal": 275,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 127,
+      "execution_ordinal": 276,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 97,
+      "execution_ordinal": 277,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 164,
+      "execution_ordinal": 278,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 26,
+      "execution_ordinal": 279,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 129,
+      "execution_ordinal": 280,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 167,
+      "execution_ordinal": 281,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 18,
+      "execution_ordinal": 282,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 91,
+      "execution_ordinal": 283,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 35,
+      "execution_ordinal": 284,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 66,
+      "execution_ordinal": 285,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 100,
+      "execution_ordinal": 286,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 22,
+      "execution_ordinal": 287,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 25,
+      "execution_ordinal": 288,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 98,
+      "execution_ordinal": 289,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 170,
+      "execution_ordinal": 290,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 69,
+      "execution_ordinal": 291,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 179,
+      "execution_ordinal": 292,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 90,
+      "execution_ordinal": 293,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 171,
+      "execution_ordinal": 294,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 163,
+      "execution_ordinal": 295,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 128,
+      "execution_ordinal": 296,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 140,
+      "execution_ordinal": 297,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 60,
+      "execution_ordinal": 298,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 134,
+      "execution_ordinal": 299,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 102,
+      "execution_ordinal": 300,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 177,
+      "execution_ordinal": 301,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 99,
+      "execution_ordinal": 302,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 21,
+      "execution_ordinal": 303,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 131,
+      "execution_ordinal": 304,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 20,
+      "execution_ordinal": 305,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 92,
+      "execution_ordinal": 306,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 106,
+      "execution_ordinal": 307,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 130,
+      "execution_ordinal": 308,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 173,
+      "execution_ordinal": 309,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 30,
+      "execution_ordinal": 310,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 57,
+      "execution_ordinal": 311,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 142,
+      "execution_ordinal": 312,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 126,
+      "execution_ordinal": 313,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 175,
+      "execution_ordinal": 314,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 58,
+      "execution_ordinal": 315,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 96,
+      "execution_ordinal": 316,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 64,
+      "execution_ordinal": 317,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 55,
+      "execution_ordinal": 318,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 103,
+      "execution_ordinal": 319,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 104,
+      "execution_ordinal": 320,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 107,
+      "execution_ordinal": 321,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 29,
+      "execution_ordinal": 322,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 176,
+      "execution_ordinal": 323,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 136,
+      "execution_ordinal": 324,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 59,
+      "execution_ordinal": 325,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 101,
+      "execution_ordinal": 326,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 137,
+      "execution_ordinal": 327,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 68,
+      "execution_ordinal": 328,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 28,
+      "execution_ordinal": 329,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 178,
+      "execution_ordinal": 330,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 143,
+      "execution_ordinal": 331,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 33,
+      "execution_ordinal": 332,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 93,
+      "execution_ordinal": 333,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 105,
+      "execution_ordinal": 334,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 139,
+      "execution_ordinal": 335,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 169,
+      "execution_ordinal": 336,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 162,
+      "execution_ordinal": 337,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 172,
+      "execution_ordinal": 338,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 24,
+      "execution_ordinal": 339,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 174,
+      "execution_ordinal": 340,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 165,
+      "execution_ordinal": 341,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 19,
+      "execution_ordinal": 342,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125269056,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3109175296
+    },
+    {
+      "cell_ordinal": 62,
+      "execution_ordinal": 343,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 141,
+      "execution_ordinal": 344,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 168,
+      "execution_ordinal": 345,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    },
+    {
+      "cell_ordinal": 94,
+      "execution_ordinal": 346,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 67,
+      "execution_ordinal": 347,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 32,
+      "execution_ordinal": 348,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 54,
+      "execution_ordinal": 349,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 138,
+      "execution_ordinal": 350,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 63229848,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1578876928
+    },
+    {
+      "cell_ordinal": 61,
+      "execution_ordinal": 351,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 95,
+      "execution_ordinal": 352,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 188209416,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4661706752
+    },
+    {
+      "cell_ordinal": 34,
+      "execution_ordinal": 353,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 71,
+      "execution_ordinal": 354,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 195023496,
+      "residency_packed_heap_bytes": 80478208,
+      "total_mapping_bytes": 4829786112
+    },
+    {
+      "cell_ordinal": 63,
+      "execution_ordinal": 355,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 62779104,
+      "residency_packed_heap_bytes": 30670848,
+      "total_mapping_bytes": 1567756288
+    },
+    {
+      "cell_ordinal": 133,
+      "execution_ordinal": 356,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 132533880,
+      "residency_packed_heap_bytes": 56885248,
+      "total_mapping_bytes": 3288375296
+    },
+    {
+      "cell_ordinal": 56,
+      "execution_ordinal": 357,
+      "raw_capacity_bytes": 4451012608,
+      "residency_json_upper_bytes": 187758672,
+      "residency_packed_heap_bytes": 77856768,
+      "total_mapping_bytes": 4650586112
+    },
+    {
+      "cell_ordinal": 31,
+      "execution_ordinal": 358,
+      "raw_capacity_bytes": 2967547904,
+      "residency_json_upper_bytes": 125719800,
+      "residency_packed_heap_bytes": 54263808,
+      "total_mapping_bytes": 3120295936
+    },
+    {
+      "cell_ordinal": 132,
+      "execution_ordinal": 359,
+      "raw_capacity_bytes": 1484079104,
+      "residency_json_upper_bytes": 70043928,
+      "residency_packed_heap_bytes": 33292288,
+      "total_mapping_bytes": 1746956288
+    }
+  ],
+  "whole_archive_upper_bytes": null,
+  "whole_control_upper_bytes": null,
+  "whole_family_raw_capacity_bytes": 1068316753920,
+  "whole_operational_eta_qualified": false
+}

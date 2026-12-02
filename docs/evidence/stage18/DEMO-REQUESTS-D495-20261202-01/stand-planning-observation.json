@@ -1,0 +1,112 @@
+{
+  "available_bytes": 5962591424512,
+  "available_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "cache_observations": [
+    {
+      "coherency_line_size": "64",
+      "level": "1",
+      "shared_cpu_list": "0,16",
+      "size": "32K",
+      "type": "Data"
+    },
+    {
+      "coherency_line_size": "64",
+      "level": "1",
+      "shared_cpu_list": "0,16",
+      "size": "32K",
+      "type": "Instruction"
+    },
+    {
+      "coherency_line_size": "64",
+      "level": "2",
+      "shared_cpu_list": "0,16",
+      "size": "256K",
+      "type": "Unified"
+    },
+    {
+      "coherency_line_size": "64",
+      "level": "3",
+      "shared_cpu_list": "0-7,16-23",
+      "size": "25600K",
+      "type": "Unified"
+    }
+  ],
+  "control": 1,
+  "cpu_identity": {
+    "cpu family": "6",
+    "model": "62",
+    "model name": "Intel(R) Xeon(R) CPU E5-2667 v2 @ 3.30GHz",
+    "vendor_id": "GenuineIntel"
+  },
+  "execution_authority": false,
+  "finished_monotonic_ns": 2664855580750193,
+  "hardware_prestate": [
+    {
+      "cpu": 0,
+      "device": [
+        7,
+        171,
+        51712
+      ],
+      "value": 0
+    },
+    {
+      "cpu": 1,
+      "device": [
+        7,
+        173,
+        51713
+      ],
+      "value": 0
+    },
+    {
+      "cpu": 8,
+      "device": [
+        7,
+        187,
+        51720
+      ],
+      "value": 0
+    }
+  ],
+  "hardware_state_qualified": false,
+  "kind": "READ_ONLY_PLANNING_NOT_QUALIFICATION",
+  "lease_bytes": 0,
+  "page_bytes": 4096,
+  "scientific_measurements": 0,
+  "started_monotonic_ns": 2664855575203779
+}

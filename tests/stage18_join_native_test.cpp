@@ -82,7 +82,7 @@ void golden() {
           "all FULL");
   for (const auto offset : {8U, 8U + 13U * 8U, 8U + 14U * 8U, 0U, 8U + 4U * 8U}) {
     auto bad = p0;
-    bad[offset] = offset == 8U + 4U * 8U ? 0U : 255U;
+    bad.at(offset) = offset == 8U + 4U * 8U ? 0U : 255U;
     b = {bad.data(),
          bad.size(),
          q0.data(),

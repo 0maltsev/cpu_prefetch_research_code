@@ -1,0 +1,17 @@
+test_expired_family_prelude_cannot_receive_a_fresh_first_capture_budget (__main__.BudgetTests.test_expired_family_prelude_cannot_receive_a_fresh_first_capture_budget) ... ok
+test_inventory_scan_crossing_stage_deadline_cannot_return_a_live_guard (__main__.BudgetTests.test_inventory_scan_crossing_stage_deadline_cannot_return_a_live_guard) ... ok
+test_changed_native_receipt_is_not_accepted_as_original_ack (__main__.FinalTests.test_changed_native_receipt_is_not_accepted_as_original_ack) ... ok
+test_changed_terminal_cannot_substitute_successful_closed_owner (__main__.FinalTests.test_changed_terminal_cannot_substitute_successful_closed_owner) ... ok
+test_closed_platform_metadata_cannot_change_its_expected_restore_value (__main__.FinalTests.test_closed_platform_metadata_cannot_change_its_expected_restore_value) ... ok
+test_coherent_ledger_change_after_completion_is_not_a_new_baseline (__main__.FinalTests.test_coherent_ledger_change_after_completion_is_not_a_new_baseline) ... ok
+test_collection_deadline_must_leave_the_entire_reserved_final_pass (__main__.FinalTests.test_collection_deadline_must_leave_the_entire_reserved_final_pass) ... ok
+test_deleting_final_validation_after_frame_derivation_prevents_success (__main__.FinalTests.test_deleting_final_validation_after_frame_derivation_prevents_success) ... ok
+test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis (__main__.FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis) ... ok
+test_saved_session_cannot_prepare_final_validation (__main__.FinalTests.test_saved_session_cannot_prepare_final_validation) ... ok
+test_terminal_failure_after_write_retains_failed_completion (__main__.FinalTests.test_terminal_failure_after_write_retains_failed_completion) ... ok
+test_uncertain_native_worker_is_rejected_even_when_sealed_and_schema_valid (__main__.FinalTests.test_uncertain_native_worker_is_rejected_even_when_sealed_and_schema_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 289.779s
+
+OK

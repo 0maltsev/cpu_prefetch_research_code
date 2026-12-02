@@ -7,8 +7,10 @@ the physical subset below do not replace those checks. Tests use the private
 boundary on constructed SOFTWARE observations and explicit qualification doubles.
 """
 from dataclasses import replace
+from weakref import WeakKeyDictionary
 import os
 from pathlib import Path
+import re
 import select
 import signal
 import socket
@@ -24,6 +26,7 @@ import stage18_demo_q15_session_v1 as qualification
 
 base=native.base
 _TOKEN=object()
+_COMPLETIONS=WeakKeyDictionary()
 SCHEMA='cpu-prefetch-stage18-demo-execution/1'
 RECOVERY_NS=60*10**9
 # One normal child grace, owned-family cleanup and final console allowance;
@@ -68,6 +71,45 @@ def _native_return(output,*,acknowledged,full):
     return summary
 
 
+def _completion_inventory(session):
+    """Seal only bounded remaining publications, never reread archived raw data."""
+    p=session.waiting._preparation;root=execution_root=p._root
+    need(_directory(root)[1]==p._output and _directory(session.root)[1]==session._root_identity,
+         'original completion directories required')
+    capsule=session.platform.raw
+    need(base.archive.canonical(session.platform.owner)==capsule
+         and base.digest(capsule)==channels._PLATFORM_BINDINGS[session.checkpoint].capsule,
+         'original guarded platform capsule changed')
+    platform=guards.platform
+    paths=[(session.root/'terminal.json',platform.LIMIT),
+           (platform.ROOT/'owner.json',platform.LIMIT),(platform.ROOT/'normal-restoration.json',platform.LIMIT)]
+    paths.extend((session.root/f'capture-{i}.json',platform.LIMIT) for i in range(session._completed))
+    for path in root.iterdir():
+        if path.name=='s18-native-worker-entry.json':maximum=65536
+        elif path.name=='s18-native-session-ledger.json':maximum=session._budgets['ledger_bytes']
+        else:
+            match=re.fullmatch(r's18-e([0-9]{1,3})-(attempt|native-record)\.json',path.name)
+            need(match is not None and int(match[1])<session._completed,'unexpected remaining native publication')
+            maximum=session._budgets['attempt_bytes' if match[2]=='attempt' else 'capture_record_bytes']
+        paths.append((path,maximum))
+    snapshots=[]
+    for path,maximum in paths:
+        path=base._path(path)
+        with path.open('rb') as stream:
+            info=os.fstat(stream.fileno());base._regular(info);epoch=base.stamp(info)
+            need(info.st_nlink==1 and info.st_uid==os.geteuid() and info.st_mode&0o777==0o400
+                 and 0<info.st_size<=maximum,'bounded immutable completion publication required')
+            digest=base.hashlib.sha256();size=0
+            while block:=stream.read(min(1024**2,maximum+1-size)):
+                need(time.monotonic_ns()<session.scope['window_end_monotonic_ns'],'original window exhausted during completion sealing')
+                size+=len(block);need(size<=maximum,'completion publication grew');digest.update(block)
+            need(size==info.st_size and base.stamp(os.fstat(stream.fileno()))==epoch
+                 ==base.stamp(path.stat(follow_symlinks=False)),'completion publication changed while sealing')
+        snapshots.append((str(path),epoch,size,digest.hexdigest()))
+    need(_directory(execution_root)[1]==p._output,'completion native root replaced')
+    return capsule,tuple(snapshots)
+
+
 class Session:
     """Internal once-only driver, deliberately not a JSON-to-execution factory."""
     def __init__(self,token,*,waiting,source_parent,checkpoint_parent,q15,root,
@@ -83,6 +125,7 @@ class Session:
         self.platform=q15.prepared.owner;self.store=checkpoint_parent._store;self.owner=source_parent._owner
         self._pid=os.getpid();self._thread=threading.get_ident();self.used=False;self.failed=False;self.result=None
         self._last=0;self._completed=0;self._full=False;self._summary=None
+        self._completion=None;self._finalization_used=False
         self.root,self._root_identity=_directory(root)
         need(not list(self.root.iterdir()),'fresh controller namespace required; no resume or retry')
         p=waiting._preparation;self.scope=dict(p._scope);self._deadline=completion_deadline_ns
@@ -307,9 +350,22 @@ class Session:
                 failure=None if primary is None else str(primary)[:4096],**FLAGS)
             try:self._save('terminal.json',self.result)
             except BaseException as error:secondary(error,'terminal publication also failed: ')
+            if primary is None:
+                try:
+                    path=self.root/'terminal.json';raw=base.archive.canonical(self.result)
+                    with path.open('rb') as stream:
+                        epoch=base.stamp(os.fstat(stream.fileno()))
+                        need(stream.read(len(raw)+1)==raw and base.stamp(os.fstat(stream.fileno()))==epoch
+                             ==base.stamp(path.stat(follow_symlinks=False)),'completed terminal readback differs')
+                    capsule,inventory=_completion_inventory(self)
+                    self._completion=(raw,epoch,id(self.waiting),id(self.waiting._lifetime),id(self.platform),bytes(self.platform._restoration),capsule,inventory)
+                    _COMPLETIONS[self]=self._completion
+                except BaseException as error:secondary(error,'terminal completion readback also failed: ')
             # Include a late publication error or signal without rewriting a
             # possibly durable terminal prefix. No completion may escape it.
             if primary is not None:
+                self._completion=None
+                _COMPLETIONS.pop(self,None)
                 self.failed=True;self.result.update(status='FAILED_STOPPED',failure=str(primary)[:4096])
                 try:self._save('completion-failure.json',dict(schema_version=SCHEMA,status='FAILED_STOPPED',
                     failure=str(primary)[:4096],terminal_prefix_must_be_retained=True,**FLAGS))

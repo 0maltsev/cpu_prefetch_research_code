@@ -1,0 +1,87 @@
+{
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "execution_authority": false,
+  "files": {
+    "execution-compat-tests-v5.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/execution-compat-tests-v5.json",
+      "sha256": "be0edabbe964979c137663ac486da5dc397c98376e282e27a209e25ec0e65416",
+      "size_bytes": 445,
+      "text": "{\n  \"elapsed_ns\": 131411225010,\n  \"execution_authority\": false,\n  \"hardware_controls_changed\": false,\n  \"kind\": \"SOFTWARE_PYTHON_PEER_ONLY_NO_NATIVE_GRANT\",\n  \"log\": {\n    \"path\": \"/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/execution-compat-v5.log\",\n    \"sha256\": \"f7c44c6faa72e9b5b6f5d655319f04809f02d8f200618edbbe4f9009e2f04b82\",\n    \"size_bytes\": 603\n  },\n  \"returncode\": 0,\n  \"scientific_measurements\": 0\n}\n"
+    },
+    "execution-compat-v5.log": {
+      "path": "/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/execution-compat-v5.log",
+      "sha256": "f7c44c6faa72e9b5b6f5d655319f04809f02d8f200618edbbe4f9009e2f04b82",
+      "size_bytes": 603,
+      "text": "test_full_capture_is_granted_transferred_archived_released_and_stopped (__main__.ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped) ... ok\ntest_terminal_failure_preserves_prefix_and_never_returns_success (__main__.ExecutionTests.test_terminal_failure_preserves_prefix_and_never_returns_success) ... ok\ntest_foreign_thread_cannot_consume_attempt_or_close_actual_native (__main__.ExecutionTests.test_foreign_thread_cannot_consume_attempt_or_close_actual_native) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 130.092s\n\nOK\n"
+    },
+    "finalization-v6-debug.log": {
+      "path": "/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/finalization-v6-debug.log",
+      "sha256": "d64fa575a983ba66f3737f3fd6760173be95230dabf918f5245423f7f75e5d69",
+      "size_bytes": 2069,
+      "text": "test_expired_family_prelude_cannot_receive_a_fresh_first_capture_budget (__main__.BudgetTests.test_expired_family_prelude_cannot_receive_a_fresh_first_capture_budget) ... ok\ntest_inventory_scan_crossing_stage_deadline_cannot_return_a_live_guard (__main__.BudgetTests.test_inventory_scan_crossing_stage_deadline_cannot_return_a_live_guard) ... ok\ntest_changed_native_receipt_is_not_accepted_as_original_ack (__main__.FinalTests.test_changed_native_receipt_is_not_accepted_as_original_ack) ... ok\ntest_changed_terminal_cannot_substitute_successful_closed_owner (__main__.FinalTests.test_changed_terminal_cannot_substitute_successful_closed_owner) ... ok\ntest_closed_platform_metadata_cannot_change_its_expected_restore_value (__main__.FinalTests.test_closed_platform_metadata_cannot_change_its_expected_restore_value) ... ok\ntest_coherent_ledger_change_after_completion_is_not_a_new_baseline (__main__.FinalTests.test_coherent_ledger_change_after_completion_is_not_a_new_baseline) ... ok\ntest_collection_deadline_must_leave_the_entire_reserved_final_pass (__main__.FinalTests.test_collection_deadline_must_leave_the_entire_reserved_final_pass) ... ok\ntest_deleting_final_validation_after_frame_derivation_prevents_success (__main__.FinalTests.test_deleting_final_validation_after_frame_derivation_prevents_success) ... ok\ntest_real_archived_control_frame_and_stopped_family_without_second_raw_analysis (__main__.FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis) ... ok\ntest_saved_session_cannot_prepare_final_validation (__main__.FinalTests.test_saved_session_cannot_prepare_final_validation) ... ok\ntest_terminal_failure_after_write_retains_failed_completion (__main__.FinalTests.test_terminal_failure_after_write_retains_failed_completion) ... ok\ntest_uncertain_native_worker_is_rejected_even_when_sealed_and_schema_valid (__main__.FinalTests.test_uncertain_native_worker_is_rejected_even_when_sealed_and_schema_valid) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 343.289s\n\nOK\n"
+    },
+    "finalization-v6.log": {
+      "path": "/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/finalization-v6.log",
+      "sha256": "9a8d3144dae67ba534687a5fd9b15ce831b425852d362fb9c73a1c1dae313805",
+      "size_bytes": 2069,
+      "text": "test_expired_family_prelude_cannot_receive_a_fresh_first_capture_budget (__main__.BudgetTests.test_expired_family_prelude_cannot_receive_a_fresh_first_capture_budget) ... ok\ntest_inventory_scan_crossing_stage_deadline_cannot_return_a_live_guard (__main__.BudgetTests.test_inventory_scan_crossing_stage_deadline_cannot_return_a_live_guard) ... ok\ntest_changed_native_receipt_is_not_accepted_as_original_ack (__main__.FinalTests.test_changed_native_receipt_is_not_accepted_as_original_ack) ... ok\ntest_changed_terminal_cannot_substitute_successful_closed_owner (__main__.FinalTests.test_changed_terminal_cannot_substitute_successful_closed_owner) ... ok\ntest_closed_platform_metadata_cannot_change_its_expected_restore_value (__main__.FinalTests.test_closed_platform_metadata_cannot_change_its_expected_restore_value) ... ok\ntest_coherent_ledger_change_after_completion_is_not_a_new_baseline (__main__.FinalTests.test_coherent_ledger_change_after_completion_is_not_a_new_baseline) ... ok\ntest_collection_deadline_must_leave_the_entire_reserved_final_pass (__main__.FinalTests.test_collection_deadline_must_leave_the_entire_reserved_final_pass) ... ok\ntest_deleting_final_validation_after_frame_derivation_prevents_success (__main__.FinalTests.test_deleting_final_validation_after_frame_derivation_prevents_success) ... ok\ntest_real_archived_control_frame_and_stopped_family_without_second_raw_analysis (__main__.FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis) ... ok\ntest_saved_session_cannot_prepare_final_validation (__main__.FinalTests.test_saved_session_cannot_prepare_final_validation) ... ok\ntest_terminal_failure_after_write_retains_failed_completion (__main__.FinalTests.test_terminal_failure_after_write_retains_failed_completion) ... ok\ntest_uncertain_native_worker_is_rejected_even_when_sealed_and_schema_valid (__main__.FinalTests.test_uncertain_native_worker_is_rejected_even_when_sealed_and_schema_valid) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 289.779s\n\nOK\n"
+    },
+    "tests-v6-debug.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/tests-v6-debug.json",
+      "sha256": "b933a2c07b38061469e8ffed4ef0f8690524442ec3bdeb950a1df18a81683755",
+      "size_bytes": 448,
+      "text": "{\n  \"elapsed_ns\": 345430300234,\n  \"execution_authority\": false,\n  \"hardware_controls_changed\": false,\n  \"kind\": \"SOFTWARE_PYTHON_PEER_ONLY_NO_NATIVE_GRANT\",\n  \"log\": {\n    \"path\": \"/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/finalization-v6-debug.log\",\n    \"sha256\": \"d64fa575a983ba66f3737f3fd6760173be95230dabf918f5245423f7f75e5d69\",\n    \"size_bytes\": 2069\n  },\n  \"returncode\": 0,\n  \"scientific_measurements\": 0\n}\n"
+    },
+    "tests-v6.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/tests-v6.json",
+      "sha256": "887bc7c925d8ff9cb888a42bb56e7852e9bedd2744701f51519ded01e0ca3130",
+      "size_bytes": 442,
+      "text": "{\n  \"elapsed_ns\": 291588611784,\n  \"execution_authority\": false,\n  \"hardware_controls_changed\": false,\n  \"kind\": \"SOFTWARE_PYTHON_PEER_ONLY_NO_NATIVE_GRANT\",\n  \"log\": {\n    \"path\": \"/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/finalization-v6.log\",\n    \"sha256\": \"9a8d3144dae67ba534687a5fd9b15ce831b425852d362fb9c73a1c1dae313805\",\n    \"size_bytes\": 2069\n  },\n  \"returncode\": 0,\n  \"scientific_measurements\": 0\n}\n"
+    },
+    "verification-v6.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/verification-v6.json",
+      "sha256": "a98db5c8eb304dae39fee660c12df9951db77e8a615d7fa4cbe3b10787b4b49d",
+      "size_bytes": 157,
+      "text": "{\n  \"execution_authority\": false,\n  \"files\": 1987,\n  \"scientific_measurements\": 0,\n  \"source_clean_qualified\": false,\n  \"status\": \"VERIFIED_SOFTWARE_ONLY\"\n}\n"
+    }
+  },
+  "kind": "SOFTWARE_ONLY_FINALIZER_VERIFICATION",
+  "manifest_files": 1987,
+  "packages": [
+    {
+      "name": "overlay-v1.tar.gz",
+      "sha256": "1367b693a2094e440e10942447379125aebd058f03ee1f2023af4e1d60042ac5",
+      "size_bytes": 133929
+    },
+    {
+      "name": "overlay-v2.tar.gz",
+      "sha256": "a19088811b969023b35e952d518737aa3ffdd33c749fc7044533c8620cda388e",
+      "size_bytes": 133946
+    },
+    {
+      "name": "overlay-v4.tar.gz",
+      "sha256": "c183390e48f0cee15ab0df129103b2f405363e7ec33f4e4d11ce0a9d936c5ce2",
+      "size_bytes": 136169
+    },
+    {
+      "name": "overlay-v5.tar.gz",
+      "sha256": "115e1ad8061bea9c9d715232a944e40a45947b7676e23d36ed9e4a4a0a5e50fd",
+      "size_bytes": 136560
+    },
+    {
+      "name": "overlay-v6.tar.gz",
+      "sha256": "33edb0460b5ce1ccacf6b9029f363655fce4e34a93855a3a8e5eabb4ea4cd0dd",
+      "size_bytes": 137246
+    }
+  ],
+  "physical_qualification": false,
+  "post_test_state": {
+    "active_test_processes": [],
+    "demo_operator_state": "inactive",
+    "observed_compact_unevictable_allowed": "1",
+    "observed_lease_bytes": 0
+  },
+  "production_positive_grants": 0,
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "scientific_measurements": 0
+}

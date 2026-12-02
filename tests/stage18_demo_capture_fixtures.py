@@ -28,7 +28,7 @@ def deadline():return time.monotonic_ns()+90*10**9
 
 
 @contextmanager
-def case(*,full=False,dense_measurement=False,compaction_samples=(b'0\n',)*6):
+def case(*,full=False,dense_measurement=False,compaction_samples=(b'0\n',)*6,clock_offset_ns=0):
     with tempfile.TemporaryDirectory(prefix='demo-original-software-') as name:
         base=Path(name);bank=base/'bank';bank.mkdir(mode=0o700);built=base/'constructed';built.mkdir(mode=0o700)
         root=base/'originals';root.mkdir(mode=0o700);scratch=base/'scratch';scratch.mkdir(mode=0o700)
@@ -45,6 +45,33 @@ def case(*,full=False,dense_measurement=False,compaction_samples=(b'0\n',)*6):
                 replay=arena.compile_context(d,shared_context_ordinal=d['captures'][0]['shared_context_ordinal'],geometry=dict(capacity=4096,cache_line_bytes=64,base_page_bytes=4096),
                     maximum_record_count=4096,maximum_replay_payload_bytes=32*4096+12,maximum_record_bytes=4096*64,deadline_ns=deadline(),valid_until_ns=time.monotonic_ns()+300*10**9)
                 f=capture(built,d,records,replay,full=full)
+                if clock_offset_ns:
+                    # Preserve every relative interval and count. A positive
+                    # SOFTWARE epoch leaves room for the real 60s recovery rule.
+                    from stage17_raw_stream_decoder_v1 import row_layout
+                    seen=set()
+                    def shift(value):
+                        if id(value) in seen:return
+                        if type(value) is dict:
+                            seen.add(id(value))
+                            for key,item in value.items():
+                                if key=='absolute_nanoseconds':value[key]+=clock_offset_ns
+                                else:shift(item)
+                        elif type(value) is list:
+                            seen.add(id(value))
+                            for item in value:shift(item)
+                    for value in (f.control,f.final,f.cleanup):shift(value)
+                    for phase,run in zip(f.control['phases'],(d['captures'][0]['warmup_run_id'],d['captures'][0]['run_id']),strict=True):
+                        prefix,pwidth,cwidth,_=row_layout(run)
+                        for role,width,words,indices in (('producer',pwidth,15,(3,5,7,9,11)),('consumer',cwidth,10,(2,4,6,8))):
+                            ref=phase[role];path=built/ref['file_name'];raw=path.read_bytes();blocks=[]
+                            for pos in range(0,len(raw),width):
+                                row=list(struct.unpack('<'+'Q'*words,raw[pos+prefix:pos+width]))
+                                for index in indices:
+                                    if role=='producer' and index==9 and row[14]==1:continue
+                                    row[index]+=clock_offset_ns
+                                blocks.append(raw[pos:pos+prefix]+struct.pack('<'+'Q'*words,*row))
+                            out=b''.join(blocks);path.write_bytes(out);ref['sha256']=hashlib.sha256(out).hexdigest()
                 # Accepted D482 SOFTWARE retained monitor, no actual sysctl read.
                 import copy
                 import stage18_demo_retained_compaction_v1 as compaction

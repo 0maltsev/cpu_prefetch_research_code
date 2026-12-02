@@ -1,0 +1,36 @@
+{
+  "bytes_released": 812329,
+  "removed": [
+    {
+      "basis": "stand byte/hash-verified duplicate SOFTWARE package",
+      "path": "build/demo-finalization-overlay-v1.tar.gz",
+      "size_bytes": 133929
+    },
+    {
+      "basis": "stand byte/hash-verified duplicate SOFTWARE package",
+      "path": "build/demo-finalization-overlay-v2.tar.gz",
+      "size_bytes": 133946
+    },
+    {
+      "basis": "owned unused SOFTWARE overlay superseded before transfer",
+      "path": "build/demo-finalization-overlay-v3.tar.gz",
+      "size_bytes": 134479
+    },
+    {
+      "basis": "stand byte/hash-verified duplicate SOFTWARE package",
+      "path": "build/demo-finalization-overlay-v4.tar.gz",
+      "size_bytes": 136169
+    },
+    {
+      "basis": "stand byte/hash-verified duplicate SOFTWARE package",
+      "path": "build/demo-finalization-overlay-v5.tar.gz",
+      "size_bytes": 136560
+    },
+    {
+      "basis": "stand byte/hash-verified duplicate SOFTWARE package",
+      "path": "build/demo-finalization-overlay-v6.tar.gz",
+      "size_bytes": 137246
+    }
+  ],
+  "scientific_data_deleted": false
+}

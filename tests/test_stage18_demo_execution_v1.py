@@ -41,8 +41,8 @@ class ExecutionTests(unittest.TestCase):
         cls.image=driver.native.layouts.runtime.ImageBinding(path,len(raw),hashlib.sha256(raw).hexdigest())
 
     @contextmanager
-    def running(self,*,full=True,mode='normal',dense=False):
-        with case(full=full,dense_measurement=dense) as c,ExitStack() as stack:
+    def running(self,*,full=True,mode='normal',dense=False,case_arguments=None):
+        with case(full=full,dense_measurement=dense,**(case_arguments or {})) as c,ExitStack() as stack:
             pf=platform_fixture.PlatformTests('runTest');pf.setUp();stack.callback(pf.doCleanups)
             stack.enter_context(patch.object(driver.native.supervision.processes,'ProcfsIdentityModel',REAL_MODEL))
             self.declaration=c.declaration;self.family=family_fixture(True)

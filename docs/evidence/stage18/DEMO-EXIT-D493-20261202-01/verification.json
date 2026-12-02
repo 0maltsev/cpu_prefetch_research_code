@@ -1,0 +1,141 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "99e53a4b69ffa9c33a8eb52f70e1ae83582e1a305353f9cbe4cab52f5e661c9d",
+      "size_bytes": 285560
+    },
+    {
+      "path": "tools/stage18_demo_exit_v1.py",
+      "sha256": "a49286df38060aef4b4d3923c21972bd545937ad89d878f4c8f18625a9e441a1",
+      "size_bytes": 25847
+    },
+    {
+      "path": "tools/stage18_demo_campaign_budget_v1.py",
+      "sha256": "1dc018fdb21637b29cabbbb3faff8e84b4269ef79f998cff22dcf2725e9645c5",
+      "size_bytes": 16489
+    },
+    {
+      "path": "tests/test_stage18_demo_exit_v1.py",
+      "sha256": "f9d50fe1be05fe743d1d7456e950cf8a6632cc0345c4d7507240476652a00b2d",
+      "size_bytes": 17102
+    },
+    {
+      "path": "tests/test_stage18_demo_campaign_budget_v1.py",
+      "sha256": "0eddc3eb8f84b6cffca289e2789c23070b430b05cfdad034ff7375942887b273",
+      "size_bytes": 15143
+    },
+    {
+      "path": "tests/test_stage18_demo_finalization_v1.py",
+      "sha256": "1d492e3e075f134a65eeb543cba9dc0285095430260711437f2ea47abbc0a007",
+      "size_bytes": 11346
+    },
+    {
+      "path": "README.md",
+      "sha256": "36ce6073311eefba08286915c6d2b9d4659af1e868b16904129ad3df5b6807b6",
+      "size_bytes": 251218
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "e269593197e46df2fbfb03cbbd01dd17a1c2c0c36f07d2adfaf5883b23f383fb",
+      "size_bytes": 270135
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "30c7a426b4e3e8b53fcd102ac691bd68345aa9aebc86f8f053d9d7d31a866a26",
+      "size_bytes": 244306
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "9d2eabe4d78301cc419547233df968abf285b8415f36856a4836e022aba5c18d",
+      "size_bytes": 74529
+    },
+    {
+      "path": "docs/decisions/0493-demo-original-campaign-window-and-external-exit.md",
+      "sha256": "4a21c7ee7e6d0cddd0705cd95b2a3fedf22738c02189c391e608e1eb1e9d9f11",
+      "size_bytes": 6134
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/REPORT.md",
+      "sha256": "cd5442f624f5f845faa8690ee360dacad8b945bcb71a096f7abecf8e25d823c1",
+      "size_bytes": 4830
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/adjacent-ctest.log",
+      "sha256": "6ce223b2fe6c7d39ffc486944db6d00620109c2bc2334217d69fb37a1828fc80",
+      "size_bytes": 990
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/budget-debug.log",
+      "sha256": "c4f3457f08358994596b6a0df1f208eac351dcebb6ffc797d0d9897336a44add",
+      "size_bytes": 4039
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/budget-normal.log",
+      "sha256": "71edb834142ba7acb4eae136c4708cedab709feebad1036d941e774d62caa797",
+      "size_bytes": 4039
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/exit-v7-debug.log",
+      "sha256": "2004866749abe586a82e0e2b06fe42b6b1b8c6dbc8a3f4920e4762ac75a882d3",
+      "size_bytes": 2979
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/exit-v7-normal.log",
+      "sha256": "b6695bec1e5f25c46d412631bcadb0b226fa00d2d8c2147243f8d30f45ea3e5b",
+      "size_bytes": 2979
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/pc-cleanup.json",
+      "sha256": "ee8e9f46b62d514dbca7c6eeb74f4789956129ebd518b32ca8ac8bf532857e45",
+      "size_bytes": 2128
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/repository.log",
+      "sha256": "269894cf07829f1eda0d4a732784f2d7b606ee062324c04fb5ac8863c40f2ca6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/software-package-manifest.json",
+      "sha256": "252ee2bbbbd4f5d5bb5b12c0514a034b04bc42bf8a30a85b6ae598b201ec234f",
+      "size_bytes": 378907
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/stand-reports.json",
+      "sha256": "2995168c3e8a16ec7535d966167f8cf04fb23c04f790fd403c01c4fa8910700c",
+      "size_bytes": 20509
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/stand-systemd-install.py",
+      "sha256": "76edfb3a80f253e76f7e34eadde70bdf90a14677d7d280d8a16ae1dafa752605",
+      "size_bytes": 2474
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/stand-systemd-probe.py",
+      "sha256": "3e3f0f08283e2380140d1ea59abf78bb102373d25631db5ec01c9df044733298",
+      "size_bytes": 3809
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/stand-transport-hashes.json",
+      "sha256": "dd90bf0939747b77aca699d7ffe2e745393481369eea03d9994d017b15b3d4a4",
+      "size_bytes": 1655
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-EXIT-D493-20261202-01/verify_packet.py",
+      "sha256": "4faf42c22d3cbabaf306bcf57e6b4b27a8731f386ceddee497a9ddc8b2c15bd2",
+      "size_bytes": 3373
+    }
+  ],
+  "physical_qualification": false,
+  "scientific_measurements": 0,
+  "status": "SOFTWARE_CAMPAIGN_WINDOW_AND_EXTERNAL_EXIT_VERIFIED_NOT_LAUNCH_ADMISSION",
+  "tested_source_files": [
+    "CMakeLists.txt",
+    "tools/stage18_demo_exit_v1.py",
+    "tools/stage18_demo_campaign_budget_v1.py",
+    "tests/test_stage18_demo_exit_v1.py",
+    "tests/test_stage18_demo_campaign_budget_v1.py",
+    "tests/test_stage18_demo_finalization_v1.py"
+  ]
+}

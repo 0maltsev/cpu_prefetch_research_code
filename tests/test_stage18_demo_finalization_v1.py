@@ -20,16 +20,17 @@ from stage18_demo_finalization_fixtures import publish
 class FinalTests(fixtures.ExecutionTests):
     """Inherit helper methods only; base regressions are a separate invocation."""
     @contextmanager
-    def completed(self,*,before_seal=None):
+    def completed(self,*,before_seal=None,before_collection=None,external_exit_ns=0):
         with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
             final_runtime=(30+360*30+30)*10**9
-            f.args['completion_deadline_ns']=f.p._scope['window_end_monotonic_ns']-final.execution.EXIT_RESERVE_NS-final_runtime
+            f.args['completion_deadline_ns']=f.p._scope['window_end_monotonic_ns']-final.execution.EXIT_RESERVE_NS-final_runtime-external_exit_ns
             session=self.session(f);root=f.c.base/'final';root.mkdir(mode=0o700)
             controls=tuple(dict(requested_geometry=f.c.f.geometry,resources=f.c.f.resources,monitoring=f.c.f.monitoring,
                 hardware_control=f.c.f.hardware,expected_layout=f.c.f.expected_layout,expected_hardware_cpus=f.c.f.cpus) for _ in range(360))
             prepared=final.Preparation(session=session,root=root,controls_by_capture=controls,
-                limits=final.capture.Limits(8*1024**2,8*1024**2,1000000,64*1024**2,2048,0,4096,1024**2,session.scope['window_end_monotonic_ns']),
+                limits=final.capture.Limits(8*1024**2,8*1024**2,1000000,64*1024**2,2048,0,4096,1024**2,session.scope['window_end_monotonic_ns']-external_exit_ns),
                 per_capture_ns=30*10**9,setup_ns=30*10**9,finish_ns=30*10**9,maximum_frame_bytes=1024**2,maximum_total_frame_bytes=128*1024**2)
+            if before_collection:before_collection(f,session,prepared)
             collect=session._collect
             def software_publication():
                 collect();publish(f,session)

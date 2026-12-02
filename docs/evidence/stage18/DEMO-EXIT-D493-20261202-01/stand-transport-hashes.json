@@ -1,0 +1,44 @@
+[
+  {
+    "path": "/home/omaltsev/stage18-software-preparation/exit-3df119a-20261202-01/overlay-v1.tar.gz",
+    "sha256": "e1eafb8b93f53607aa987f8b667bd31f64e3e02c4828267a600f7f57d36dd7e9",
+    "size_bytes": 116606,
+    "version": 1
+  },
+  {
+    "path": "/home/omaltsev/stage18-software-preparation/exit-3df119a-20261202-01/overlay-v2.tar.gz",
+    "sha256": "b1bbcbbe25d43e2c6ea17962e9c48cddc0c93dd303aea71053c24ce176192fbc",
+    "size_bytes": 116655,
+    "version": 2
+  },
+  {
+    "path": "/home/omaltsev/stage18-software-preparation/exit-3df119a-20261202-01/overlay-v3.tar.gz",
+    "sha256": "849d2c916a1f4ae4893b0370c90e31fda77299d51e3f9c20902decaec4339df3",
+    "size_bytes": 116947,
+    "version": 3
+  },
+  {
+    "path": "/home/omaltsev/stage18-software-preparation/exit-3df119a-20261202-01/overlay-v4.tar.gz",
+    "sha256": "02bdc6318ef1c1e2fd8907f4d4f9795c342e9dbf2b2d111926f04787c5af10ca",
+    "size_bytes": 125015,
+    "version": 4
+  },
+  {
+    "path": "/home/omaltsev/stage18-software-preparation/exit-3df119a-20261202-01/overlay-v5.tar.gz",
+    "sha256": "4188c299924c8d98517f6e43dd41b1c618ecedd90434c5da99a5ff3643af0ce2",
+    "size_bytes": 125449,
+    "version": 5
+  },
+  {
+    "path": "/home/omaltsev/stage18-software-preparation/exit-3df119a-20261202-01/overlay-v6.tar.gz",
+    "sha256": "411fad56948c5856ae685de525b44f2341927703dfc804e57c1fc7554077b6e2",
+    "size_bytes": 154830,
+    "version": 6
+  },
+  {
+    "path": "/home/omaltsev/stage18-software-preparation/exit-3df119a-20261202-01/overlay-v7.tar.gz",
+    "sha256": "c1fb5926ca0ea0b243fbda50041de88250eafd51a44884dc727175309b666c3f",
+    "size_bytes": 155404,
+    "version": 7
+  }
+]

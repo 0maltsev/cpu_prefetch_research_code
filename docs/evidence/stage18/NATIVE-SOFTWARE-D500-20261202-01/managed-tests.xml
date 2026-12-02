@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-g++"
+	tests="29"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="archlinux"
+	time="30"
+	timestamp="2026-12-02T21:56:30"
+	>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes" classname="analysis.stage18_sink.DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes" time="0.00500611" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes
+[       OK ] DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening" classname="analysis.stage18_sink.DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening" time="0.00480678" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening
+[       OK ] DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails" classname="analysis.stage18_sink.DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails" time="0.00614535" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails
+[       OK ] DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner" classname="analysis.stage18_sink.DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner" time="0.00524364" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner
+[       OK ] DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication" classname="analysis.stage18_sink.DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication" time="0.00375289" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication
+[       OK ] DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication (0 ms)
+[----------] 1 test from DirectorySinkSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted" classname="analysis.stage18_sink.DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted" time="0.00549283" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted
+[       OK ] DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation" classname="analysis.stage18_sink.DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation" time="0.005614" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation
+[       OK ] DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation" classname="analysis.stage18_sink.DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation" time="0.00520041" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation
+[       OK ] DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile" classname="analysis.stage18_sink.DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile" time="0.0037869" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile
+[       OK ] DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile (0 ms)
+[----------] 1 test from DirectorySinkSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation" classname="analysis.stage18_sink.DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation" time="0.00388021" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation
+[       OK ] DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation (0 ms)
+[----------] 1 test from DirectorySinkSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.PermissionDriftStopsBeforeCreation" classname="analysis.stage18_sink.DirectorySinkSoftware.PermissionDriftStopsBeforeCreation" time="0.0043494" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.PermissionDriftStopsBeforeCreation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.PermissionDriftStopsBeforeCreation
+[       OK ] DirectorySinkSoftware.PermissionDriftStopsBeforeCreation (0 ms)
+[----------] 1 test from DirectorySinkSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles" classname="analysis.stage18_sink.DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles" time="0.00407995" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles
+[       OK ] DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles (0 ms)
+[----------] 1 test from DirectorySinkSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication" classname="analysis.stage18_sink.DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication" time="0.00500932" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication
+[       OK ] DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner" classname="analysis.stage18_sink.DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner" time="0.00589008" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner
+[       OK ] DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent" classname="analysis.stage18_sink.DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent" time="0.00586075" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent
+[       OK ] DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent (2 ms)
+[----------] 1 test from DirectorySinkSoftware (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/&quot;partial&quot;" classname="analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/&quot;partial&quot;" time="0.0048901" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0 (1 ms)
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/&quot;file-fsync&quot;" classname="analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/&quot;file-fsync&quot;" time="0.00494374" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1 (1 ms)
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/&quot;close&quot;" classname="analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/&quot;close&quot;" time="0.00506939" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2 (1 ms)
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/&quot;directory-fsync&quot;" classname="analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/&quot;directory-fsync&quot;" time="0.00588093" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3 (1 ms)
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_predictor_native" classname="analysis.stage18_predictor_native" time="0.0975399" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;archive;synthetic"/>
+		</properties>
+		<system-out>stage18 native predictor: PASS (593 checks)
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_zigzag_native" classname="analysis.stage18_zigzag_native" time="0.0307054" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;archive;synthetic"/>
+		</properties>
+		<system-out>stage18 zigzag byteplanes: PASS (6702725 checks)
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_reference_native" classname="analysis.stage18_reference_native" time="0.144086" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;archive;synthetic"/>
+		</properties>
+		<system-out>independent reference inverse: PASS (296 checks)
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_join_native" classname="analysis.stage18_join_native" time="0.00697687" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;archive;synthetic"/>
+		</properties>
+		<system-out>native joined reconstruction: PASS (26 checks)
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_reference_join_native" classname="analysis.stage18_reference_join_native" time="0.00502811" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;archive;synthetic"/>
+		</properties>
+		<system-out>independent reference joined reconstruction: PASS (37 checks)
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_clocks_v1" classname="runner.stage18_demo_clocks_v1" time="4.20465" status="run">
+		<properties>
+			<property name="cmake_labels" value="demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>............................
+----------------------------------------------------------------------
+Ran 28 tests in 3.623s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_q15_session_v1" classname="runner.stage18_demo_q15_session_v1" time="15.3783" status="run">
+		<properties>
+			<property name="cmake_labels" value="demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>......................................
+----------------------------------------------------------------------
+Ran 38 tests in 14.605s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_demo_layout_v1" classname="analysis.stage18_demo_layout_v1" time="9.8613" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;control;demo;python;synthetic"/>
+		</properties>
+		<system-out>.......
+----------------------------------------------------------------------
+Ran 7 tests in 9.501s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_native_publication_v1" classname="analysis.stage18_native_publication_v1" time="0.322959" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;pilot;publication;python;synthetic"/>
+		</properties>
+		<system-out>{
+  "accepted_deterministic_arena_and_nodes_matched": true,
+  "artifacts": [
+    {
+      "file_name": "s18-e0-control.json",
+      "sha256": "9fa3412bfdd2f64ca90439667080d249d96895b4f5b6ab1754a841c22eb7f4d5",
+      "size_bytes": 18205
+    },
+    {
+      "file_name": "s18-e0-measurement-consumer.bin",
+      "sha256": "3d9b519880ffd374ed63d085ba30c5448d247fab1f0e76d74d22929b5cd21898",
+      "size_bytes": 864
+    },
+    {
+      "file_name": "s18-e0-measurement-producer.bin",
+      "sha256": "571220b0b2815f6c9d1862be515cc23021f382c7e068d2db0c737c49d526c219",
+      "size_bytes": 1024
+    },
+    {
+      "file_name": "s18-e0-node-order.bin",
+      "sha256": "d6597ed19d358be4e15fcd8a02d4a4c92da187fad21f5ff71ecf1f726fb99678",
+      "size_bytes": 32776
+    },
+    {
+      "file_name": "s18-e0-warmup-consumer.bin",
+      "sha256": "ec65e8833a50aa3e80dc26228af9f698fcff975a8a989a30e654221a36a500fc",
+      "size_bytes": 896
+    },
+    {
+      "file_name": "s18-e0-warmup-producer.bin",
+      "sha256": "5613203a9d8f057a1c75a7...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_native_worker_v1" classname="analysis.stage18_native_worker_v1" time="0.310813" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;pilot;python;synthetic;worker"/>
+		</properties>
+		<system-out>{
+  "accepted_research_sources_generated": false,
+  "artifacts": [
+    {
+      "file_name": "s18-e0-checkpoint.json",
+      "sha256": "a60c55172e5e8226d1a827060a740f08d17afd918efb549f9282c043cce7669e",
+      "size_bytes": 7898
+    },
+    {
+      "file_name": "s18-e0-control.json",
+      "sha256": "0b95bda7bac679b638aaf2d81d537d0852dc70249372539617e738d1a18302d3",
+      "size_bytes": 18205
+    },
+    {
+      "file_name": "s18-e0-measurement-consumer.bin",
+      "sha256": "f83b021915d0f624fdb09b6cec4733f5877400bc4a9c887dfdc742db27b1bb1b",
+      "size_bytes": 864
+    },
+    {
+      "file_name": "s18-e0-measurement-producer.bin",
+      "sha256": "d4b6f4d00f3a65fdbf5e5f47b782e78a08d14077669f3b8bc6060bc1d9254080",
+      "size_bytes": 1024
+    },
+    {
+      "file_name": "s18-e0-node-order.bin",
+      "sha256": "d6597ed19d358be4e15fcd8a02d4a4c92da187fad21f5ff71ecf1f726fb99678",
+      "size_bytes": 32776
+    },
+    {
+      "file_name": "s18-e0-warmup-consumer.bin",
+      "sha256": "ec65e8833a50aa3e80dc26228af9f698fcf...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+</testsuite>

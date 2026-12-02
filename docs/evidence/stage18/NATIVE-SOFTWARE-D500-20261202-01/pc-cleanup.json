@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "file_name": "native-software-aaac33b.tar.gz",
+      "removed": true,
+      "sha256": "84aa2f8559961bc8e01883119fe4d34406a37eb712bc56583cf8665a8836de77",
+      "size_bytes": 17933429,
+      "stand_copy_verified": true
+    },
+    {
+      "file_name": "source-aaac33b.tar.gz",
+      "removed": true,
+      "sha256": "7b0c901164c9b9e04044e690bd7162bf402138693dcbf9119ca7d5b8166b8b0b",
+      "size_bytes": 42714416,
+      "stand_copy_verified": true
+    },
+    {
+      "file_name": "source-full-aaac33b.tar.gz",
+      "removed": true,
+      "sha256": "1c9741ea76e8c26e79b7db4dbbf6b2fe57d3dc2f59c78bd2ad45a9b9d97baac9",
+      "size_bytes": 66058643,
+      "stand_copy_verified": true
+    }
+  ],
+  "scientific_data_deleted": false,
+  "total_removed_bytes": 126706488
+}

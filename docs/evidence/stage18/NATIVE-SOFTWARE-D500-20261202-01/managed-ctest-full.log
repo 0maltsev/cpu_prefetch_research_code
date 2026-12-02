@@ -1,0 +1,844 @@
+Start testing: Dec 02 21:56 MSK
+----------------------------------------------------------
+34/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes
+34/454 Test: analysis.stage18_sink.DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes
+[       OK ] DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening
+35/454 Test: analysis.stage18_sink.DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening
+[       OK ] DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails
+36/454 Test: analysis.stage18_sink.DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails
+[       OK ] DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner
+37/454 Test: analysis.stage18_sink.DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner
+[       OK ] DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication
+38/454 Test: analysis.stage18_sink.DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication
+[       OK ] DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication (0 ms)
+[----------] 1 test from DirectorySinkSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted
+39/454 Test: analysis.stage18_sink.DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted
+[       OK ] DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation
+40/454 Test: analysis.stage18_sink.DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation
+[       OK ] DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation
+41/454 Test: analysis.stage18_sink.DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation
+[       OK ] DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile
+42/454 Test: analysis.stage18_sink.DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile
+[       OK ] DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile (0 ms)
+[----------] 1 test from DirectorySinkSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation
+43/454 Test: analysis.stage18_sink.DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation
+[       OK ] DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation (0 ms)
+[----------] 1 test from DirectorySinkSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.PermissionDriftStopsBeforeCreation
+44/454 Test: analysis.stage18_sink.DirectorySinkSoftware.PermissionDriftStopsBeforeCreation
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.PermissionDriftStopsBeforeCreation" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.PermissionDriftStopsBeforeCreation" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.PermissionDriftStopsBeforeCreation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.PermissionDriftStopsBeforeCreation
+[       OK ] DirectorySinkSoftware.PermissionDriftStopsBeforeCreation (0 ms)
+[----------] 1 test from DirectorySinkSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.PermissionDriftStopsBeforeCreation" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.PermissionDriftStopsBeforeCreation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles
+45/454 Test: analysis.stage18_sink.DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles
+[       OK ] DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles (0 ms)
+[----------] 1 test from DirectorySinkSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication
+46/454 Test: analysis.stage18_sink.DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication
+[       OK ] DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication" time elapsed: 00:00:00
+----------------------------------------------------------
+
+47/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner
+47/454 Test: analysis.stage18_sink.DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner
+[       OK ] DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner (1 ms)
+[----------] 1 test from DirectorySinkSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner" time elapsed: 00:00:00
+----------------------------------------------------------
+
+48/454 Testing: analysis.stage18_sink.DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent
+48/454 Test: analysis.stage18_sink.DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent
+[       OK ] DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent (2 ms)
+[----------] 1 test from DirectorySinkSoftware (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/454 Testing: analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"partial"
+49/454 Test: analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"partial"
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"partial"" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0 (1 ms)
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"partial"" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"partial"" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/454 Testing: analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"file-fsync"
+50/454 Test: analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"file-fsync"
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"file-fsync"" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1 (1 ms)
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"file-fsync"" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"file-fsync"" time elapsed: 00:00:00
+----------------------------------------------------------
+
+51/454 Testing: analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"close"
+51/454 Test: analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"close"
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"close"" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2 (1 ms)
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"close"" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"close"" time elapsed: 00:00:00
+----------------------------------------------------------
+
+52/454 Testing: analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"directory-fsync"
+52/454 Test: analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"directory-fsync"
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_directory_sink_tests" "--gtest_filter=ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3" "--gtest_also_run_disabled_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"directory-fsync"" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3 (1 ms)
+[----------] 1 test from ColdSyscalls/DirectorySinkFailureSoftware (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"directory-fsync"" end time: Dec 02 21:56 MSK
+"analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/"directory-fsync"" time elapsed: 00:00:00
+----------------------------------------------------------
+
+178/454 Testing: analysis.stage18_predictor_native
+178/454 Test: analysis.stage18_predictor_native
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_predictor_native_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_predictor_native" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+stage18 native predictor: PASS (593 checks)
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_predictor_native" end time: Dec 02 21:56 MSK
+"analysis.stage18_predictor_native" time elapsed: 00:00:00
+----------------------------------------------------------
+
+180/454 Testing: analysis.stage18_zigzag_native
+180/454 Test: analysis.stage18_zigzag_native
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_zigzag_native_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_zigzag_native" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+stage18 zigzag byteplanes: PASS (6702725 checks)
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_zigzag_native" end time: Dec 02 21:56 MSK
+"analysis.stage18_zigzag_native" time elapsed: 00:00:00
+----------------------------------------------------------
+
+181/454 Testing: analysis.stage18_reference_native
+181/454 Test: analysis.stage18_reference_native
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_reference_native_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_reference_native" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+independent reference inverse: PASS (296 checks)
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_reference_native" end time: Dec 02 21:56 MSK
+"analysis.stage18_reference_native" time elapsed: 00:00:00
+----------------------------------------------------------
+
+182/454 Testing: analysis.stage18_join_native
+182/454 Test: analysis.stage18_join_native
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_join_native_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_join_native" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+native joined reconstruction: PASS (26 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_join_native" end time: Dec 02 21:56 MSK
+"analysis.stage18_join_native" time elapsed: 00:00:00
+----------------------------------------------------------
+
+183/454 Testing: analysis.stage18_reference_join_native
+183/454 Test: analysis.stage18_reference_join_native
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_reference_join_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_reference_join_native" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+independent reference joined reconstruction: PASS (37 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_reference_join_native" end time: Dec 02 21:56 MSK
+"analysis.stage18_reference_join_native" time elapsed: 00:00:00
+----------------------------------------------------------
+
+199/454 Testing: runner.stage18_demo_clocks_v1
+199/454 Test: runner.stage18_demo_clocks_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75/tests/test_stage18_demo_clocks_v1.py" "--endpoint" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_s180_clock_fixture"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"runner.stage18_demo_clocks_v1" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 3.623s
+
+OK
+<end of output>
+Test time =   4.20 sec
+----------------------------------------------------------
+Test Passed.
+"runner.stage18_demo_clocks_v1" end time: Dec 02 21:56 MSK
+"runner.stage18_demo_clocks_v1" time elapsed: 00:00:04
+----------------------------------------------------------
+
+200/454 Testing: runner.stage18_demo_q15_session_v1
+200/454 Test: runner.stage18_demo_q15_session_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75/tests/test_stage18_demo_q15_session_v1.py" "--endpoint" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_s180_q15_fixture" "--clock-endpoint" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_s180_clock_fixture"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"runner.stage18_demo_q15_session_v1" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+......................................
+----------------------------------------------------------------------
+Ran 38 tests in 14.605s
+
+OK
+<end of output>
+Test time =  15.38 sec
+----------------------------------------------------------
+Test Passed.
+"runner.stage18_demo_q15_session_v1" end time: Dec 02 21:56 MSK
+"runner.stage18_demo_q15_session_v1" time elapsed: 00:00:15
+----------------------------------------------------------
+
+358/454 Testing: analysis.stage18_demo_layout_v1
+358/454 Test: analysis.stage18_demo_layout_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75/tests/test_stage18_demo_layout_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_pilot_layout_tool" "--exact" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_pilot_exact_tool" "--session" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_demo_session_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_demo_layout_v1" start time: Dec 02 21:56 MSK
+Output:
+----------------------------------------------------------
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 9.501s
+
+OK
+<end of output>
+Test time =   9.86 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_demo_layout_v1" end time: Dec 02 21:57 MSK
+"analysis.stage18_demo_layout_v1" time elapsed: 00:00:09
+----------------------------------------------------------
+
+359/454 Testing: analysis.stage18_native_publication_v1
+359/454 Test: analysis.stage18_native_publication_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75/tests/test_stage18_native_publication_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_pilot_publication_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_native_publication_v1" start time: Dec 02 21:57 MSK
+Output:
+----------------------------------------------------------
+{
+  "accepted_deterministic_arena_and_nodes_matched": true,
+  "artifacts": [
+    {
+      "file_name": "s18-e0-control.json",
+      "sha256": "9fa3412bfdd2f64ca90439667080d249d96895b4f5b6ab1754a841c22eb7f4d5",
+      "size_bytes": 18205
+    },
+    {
+      "file_name": "s18-e0-measurement-consumer.bin",
+      "sha256": "3d9b519880ffd374ed63d085ba30c5448d247fab1f0e76d74d22929b5cd21898",
+      "size_bytes": 864
+    },
+    {
+      "file_name": "s18-e0-measurement-producer.bin",
+      "sha256": "571220b0b2815f6c9d1862be515cc23021f382c7e068d2db0c737c49d526c219",
+      "size_bytes": 1024
+    },
+    {
+      "file_name": "s18-e0-node-order.bin",
+      "sha256": "d6597ed19d358be4e15fcd8a02d4a4c92da187fad21f5ff71ecf1f726fb99678",
+      "size_bytes": 32776
+    },
+    {
+      "file_name": "s18-e0-warmup-consumer.bin",
+      "sha256": "ec65e8833a50aa3e80dc26228af9f698fcff975a8a989a30e654221a36a500fc",
+      "size_bytes": 896
+    },
+    {
+      "file_name": "s18-e0-warmup-producer.bin",
+      "sha256": "5613203a9d8f057a1c75a7b76e07302131f9efe79d85bb95cd5065f80a544787",
+      "size_bytes": 1056
+    }
+  ],
+  "control_header_and_prospective_row_verified": true,
+  "control_sha256": "9fa3412bfdd2f64ca90439667080d249d96895b4f5b6ab1754a841c22eb7f4d5",
+  "data_kind": "TEST_LINKED_NATIVE_PUBLICATION_BYTES_ONLY",
+  "execution_authority": false,
+  "hardware_observed": false,
+  "joined_phases": [
+    {
+      "joined_sha256": "d8635ac62d84e0b4638a6d3d71fc93553d89efd5fa48b8c810755998be099f07",
+      "joined_size_bytes": 1344,
+      "phase": "WARMUP",
+      "rows": 4
+    },
+    {
+      "joined_sha256": "e4acdfdfe0ad7ad97f6f18f0822515bf3cd41b6f6a4948d9d41b29a42a37aa1b",
+      "joined_size_bytes": 1312,
+      "phase": "MEASUREMENT",
+      "rows": 4
+    }
+  ],
+  "live_controller_admitted": false,
+  "native_envelope_executed": false,
+  "native_image_sha256": "45910a75c48d214a9ffd6967c37479b2cb6420c1c025f80c2f85f6d1e7a964a4",
+  "native_image_size_bytes": 2601936,
+  "native_publisher_qualified": false,
+  "operational_window_started": false,
+  "original_artifact_count": 6,
+  "original_sources_republished": false,
+  "phase18_authority": false,
+  "raw_rows_and_checksums_checked": true,
+  "research_measurements": 0,
+  "schema_version": "cpu-prefetch-stage18-native-publication-software-proof/1",
+  "stand_commands": 0,
+  "whole_process_memory_qualified": false
+}
+<end of output>
+Test time =   0.32 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_native_publication_v1" end time: Dec 02 21:57 MSK
+"analysis.stage18_native_publication_v1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+374/454 Testing: analysis.stage18_native_worker_v1
+374/454 Test: analysis.stage18_native_worker_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75/tests/test_stage18_native_worker_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_pilot_worker_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75
+"analysis.stage18_native_worker_v1" start time: Dec 02 21:57 MSK
+Output:
+----------------------------------------------------------
+{
+  "accepted_research_sources_generated": false,
+  "artifacts": [
+    {
+      "file_name": "s18-e0-checkpoint.json",
+      "sha256": "a60c55172e5e8226d1a827060a740f08d17afd918efb549f9282c043cce7669e",
+      "size_bytes": 7898
+    },
+    {
+      "file_name": "s18-e0-control.json",
+      "sha256": "0b95bda7bac679b638aaf2d81d537d0852dc70249372539617e738d1a18302d3",
+      "size_bytes": 18205
+    },
+    {
+      "file_name": "s18-e0-measurement-consumer.bin",
+      "sha256": "f83b021915d0f624fdb09b6cec4733f5877400bc4a9c887dfdc742db27b1bb1b",
+      "size_bytes": 864
+    },
+    {
+      "file_name": "s18-e0-measurement-producer.bin",
+      "sha256": "d4b6f4d00f3a65fdbf5e5f47b782e78a08d14077669f3b8bc6060bc1d9254080",
+      "size_bytes": 1024
+    },
+    {
+      "file_name": "s18-e0-node-order.bin",
+      "sha256": "d6597ed19d358be4e15fcd8a02d4a4c92da187fad21f5ff71ecf1f726fb99678",
+      "size_bytes": 32776
+    },
+    {
+      "file_name": "s18-e0-warmup-consumer.bin",
+      "sha256": "ec65e8833a50aa3e80dc26228af9f698fcff975a8a989a30e654221a36a500fc",
+      "size_bytes": 896
+    },
+    {
+      "file_name": "s18-e0-warmup-producer.bin",
+      "sha256": "5613203a9d8f057a1c75a7b76e07302131f9efe79d85bb95cd5065f80a544787",
+      "size_bytes": 1056
+    }
+  ],
+  "capture_and_final_checkpoint_bindings_checked": true,
+  "checkpoint_schema_mutants_rejected": 8,
+  "cleanup_observations_constructed": true,
+  "data_kind": "TEST_LINKED_WORKER_AND_ORIGINAL_CHECKPOINT_ONLY",
+  "durable_archive_custody_verified": false,
+  "execution_authority": false,
+  "joined_phases": [
+    {
+      "joined_sha256": "d8635ac62d84e0b4638a6d3d71fc93553d89efd5fa48b8c810755998be099f07",
+      "joined_size_bytes": 1344,
+      "rows": 4
+    },
+    {
+      "joined_sha256": "1b3ca97f6f84b1e50c58901eb123f6abb305a8ca011df8b3e70c9e5bf6b61a60",
+      "joined_size_bytes": 1312,
+      "rows": 4
+    }
+  ],
+  "native_envelope_executed": false,
+  "native_envelope_explicitly_link_wrapped": true,
+  "native_image_sha256": "a1c07132d4c42b66fba6df5627a6d1006499a0f467a9f3ed6c3758c2e7bc3228",
+  "operational_window_started": false,
+  "original_artifact_count": 7,
+  "phase18_authority": false,
+  "physical_cleanup_verified": false,
+  "primary_effective_count_qualified": false,
+  "research_measurements": 0,
+  "stand_commands": 0,
+  "whole_process_memory_qualified": false
+}
+<end of output>
+Test time =   0.31 sec
+----------------------------------------------------------
+Test Passed.
+"analysis.stage18_native_worker_v1" end time: Dec 02 21:57 MSK
+"analysis.stage18_native_worker_v1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 02 21:57 MSK
+
+analysis =  10.87 sec*proc
+
+archive =   0.28 sec*proc
+
+control =   9.86 sec*proc
+
+demo =  29.44 sec*proc
+
+pilot =   0.63 sec*proc
+
+publication =   0.32 sec*proc
+
+python =  30.08 sec*proc
+
+runner =  19.58 sec*proc
+
+synthetic =  30.36 sec*proc
+
+worker =   0.31 sec*proc
+

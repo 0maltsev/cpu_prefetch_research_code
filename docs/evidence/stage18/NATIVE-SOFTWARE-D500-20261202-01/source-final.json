@@ -1,0 +1,7 @@
+{
+  "revision": "aaac33b769c525698e450766a400c70fc6b21815",
+  "status_porcelain": "",
+  "production_inputs_unchanged": true,
+  "sole_changed_native_input": "tests/stage18_join_native_test.cpp",
+  "source_files_modified_by_agent": false
+}

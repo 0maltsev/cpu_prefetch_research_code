@@ -1,0 +1,228 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "docs/decisions/0500-stage18-native-software-component-qualification.md",
+      "sha256": "9b1995e4f86704e459cc10f6cf09a760179b5c1a68a293a98069f29a503585e4",
+      "size_bytes": 2806
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/CMakeCache.txt",
+      "sha256": "f284650baf3190b437a827de24e817713adc8dcc5b96093612335fc35349cce5",
+      "size_bytes": 28522
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/REPORT.md",
+      "sha256": "6a1e767274427a67874155b77f27551f03cfab8b9254e19322eee810d0a46de2",
+      "size_bytes": 2651
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/cli-and-support-inventory.json",
+      "sha256": "957e2b01cca37d498057ec27ec90b28011c1edbd115e038346cda769e694ac84",
+      "size_bytes": 2330
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/commands.json",
+      "sha256": "99a699d152708fb8573cec98423415effdaf7451c2917749da7e3a6ea3e7f515",
+      "size_bytes": 28984
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/compile_commands.json",
+      "sha256": "55b34539e25bd84b75cec7b1ce8827087d9aed677fd3f8dc97a5edfc4f6755e2",
+      "size_bytes": 285304
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/compiler-version.txt",
+      "sha256": "74fb653a8c33ddc1b648d877f97ee850fb65f9c21052f7d34a41a5a13b70f3bd",
+      "size_bytes": 228
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/discovery_codegen_report.json",
+      "sha256": "58aedd1de33a88e720c5a3a805f85cc54cc0593f8adc74db094ce1d63b8b4739",
+      "size_bytes": 130478
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/ipc-ctest-full.log",
+      "sha256": "e75f95445c17c1109bde89cb2afbf4cd5fd7ac9d61f2af0f08cc9a4c24b12139",
+      "size_bytes": 1117478
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/ipc-tests.xml",
+      "sha256": "b82e54b3afabb851ae84afac69cbea48ac4f4cb61895c7641e093b505cccbee8",
+      "size_bytes": 3839
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/managed-ctest-full.log",
+      "sha256": "9937d6e3941f326385a5eafcf541c3394bf98584620fde9569459ec9b8f516f5",
+      "size_bytes": 50242
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/managed-tests.xml",
+      "sha256": "da55ff8cce4f13e15ee58aae8cb66bb07971e3feee240be96e2bdfbb77357f9a",
+      "size_bytes": 25928
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/package-images.json",
+      "sha256": "60b50c30a951ff7773ac48a8891024e228241f75eef1bd6ba312466bbc1c20f3",
+      "size_bytes": 9275
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/pc-cleanup.json",
+      "sha256": "50a217cb241a78cc3898d085a4d972ba9aba94af7e62c991899b8bf6b2601e43",
+      "size_bytes": 790
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/q15_controller_codegen_report.json",
+      "sha256": "a2ccc976fab43c73cb7f09b850e4072d316089e11dc142831a27327223e51d57",
+      "size_bytes": 3093
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/q15_probe_codegen_report.json",
+      "sha256": "95411f54540833ee58984e39ed2191bc09d77cc90e6529e3194e0b7ed9aa926c",
+      "size_bytes": 2999
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/q15_runtime_codegen_report.json",
+      "sha256": "cb75a304b1395085a18633aafd26755f5c4cbec7fb8d2c6d85ba3fb7b783a15f",
+      "size_bytes": 4071
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/qualification-scope.json",
+      "sha256": "ff6c235e4d239b5c3f4778c4cc2bb1a1864267e597afa0bc4dbb306b7dd700d2",
+      "size_bytes": 504
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/queue_codegen_report.json",
+      "sha256": "69c1dc94540a9a0223639baddc3dc370dcbeeab9c7d6bf700eef7abeb067cfbb",
+      "size_bytes": 4056
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/results.json",
+      "sha256": "f2b9272ea48892e86233871625e866a1d5a0254bf6bc9e2188276206f0070f17",
+      "size_bytes": 29766
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/root-native-full-source.json",
+      "sha256": "014cf03b82bc97a28580f7101572ef43c0d851111164c46630e3a838a0853383",
+      "size_bytes": 276
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/root-native-test-inputs-v2.json",
+      "sha256": "5211bbd78bdc8ab8a6bfaa116d67c106b20088500563260ade341ff31afdad1c",
+      "size_bytes": 531
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/runner_combined_codegen_report.json",
+      "sha256": "c1030f89c7685bb747df944510468913b297009fa275a3ddd2c045fab3fbb0c2",
+      "size_bytes": 38486
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/runner_relax_codegen_report.json",
+      "sha256": "52733defb500fcbe089bb217eacbb6ca2112b702ff739d5292d218305f3d6f7b",
+      "size_bytes": 2069
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/s180_codegen_report.json",
+      "sha256": "9cf86a62f1575b2040e9c0bc9d388edfdfc19fba6fad29e7609872b2dc8a6e72",
+      "size_bytes": 4009858
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/software_prefetch_mapping_codegen_report.json",
+      "sha256": "b5678919bca126d85b8f0ae6f5b044c42d1726d8b69234087479f02f5a673088",
+      "size_bytes": 3516
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/software_prefetch_t0_mapping_codegen_report.json",
+      "sha256": "766a10a67a030892a48b13a916ed84c25261e93de0aba5ca264e23d1f9e49d18",
+      "size_bytes": 6942
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/source-final.json",
+      "sha256": "1f970664be5c3e97a0f0abd23ac71fad9d97d6095965ed229c7ffb6cadf5b4da",
+      "size_bytes": 238
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/source-manifest.json",
+      "sha256": "e9854a8f4e534c2420c640d5373d911d1b87ee69f01c08a8f79ee12ab6feba13",
+      "size_bytes": 650003
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/stage18_worker_discovery_codegen_report.json",
+      "sha256": "bec95183b29483734e46612cc7fc8289463b69160f4cb4dad498a4fab86c2332",
+      "size_bytes": 130478
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/stage18_worker_s180_codegen_report.json",
+      "sha256": "a3a7c860609839c41961f8913eeaaa1a762caa7731c432fc03a0e6c5345b3ec4",
+      "size_bytes": 4009858
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/stand-completion.json",
+      "sha256": "0d6ce5da585c15ec0a3b6f0c233151a81c739bc6e33f4c2300622f3b4473a7d7",
+      "size_bytes": 2260
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/stand-initial-filtered-source-failure.log",
+      "sha256": "df5126e2b0f4b4e8f5cd126f5ebf65d42afc4c4a357e22732ddd784b4385ce62",
+      "size_bytes": 2908
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/stand-results.json",
+      "sha256": "8c6b4982201a4d0569820c6f9f7050fc4505459eeb2dd72e960cd429d2b787ef",
+      "size_bytes": 10041
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/stand-stage18_demo_isolation_process_v1-debug.log",
+      "sha256": "38d58b081e05dae37b427ab0c1b299e76a73fc23e50d1ec29abfe49cf429bed2",
+      "size_bytes": 101
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/stand-stage18_demo_isolation_process_v1-normal.log",
+      "sha256": "e8cbbcaeb5ff426698166dd4e0844a6bcd853d8ebf64bd3ae0cc782c6124c922",
+      "size_bytes": 101
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/stand-stage18_demo_native_process_v1-debug.log",
+      "sha256": "39364f371f8b4c6b782de968ee6472380fa100f1bf0841bb6e9deff404d2e923",
+      "size_bytes": 112
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/stand-stage18_demo_native_process_v1-normal.log",
+      "sha256": "29b17aaa431e49eb1b85b949df67a385e4ea26a8796c7496b648931c6fa0efdc",
+      "size_bytes": 112
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/stand-test-results.json",
+      "sha256": "c30f676eb9197e7d666aacc9ebb754289ae7ed96acba6d46d95578f92243a60c",
+      "size_bytes": 1904
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/storage_codegen_report.json",
+      "sha256": "ccd740cd83ef58f23f1bda6a38e89a16601ebbf5af4246456cbb62aca16d772a",
+      "size_bytes": 4037
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/timing_codegen_report.json",
+      "sha256": "8fcf62f1e6a7eedf7dfa8e12b5a069d1fe6a80a8583922b5c045db339f73f504",
+      "size_bytes": 11627
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/verify_packet.py",
+      "sha256": "96596bc44b4ebdcf6dd7dbb17f1c5a04ab487859683b20ebbc7a9d594a33eb5f",
+      "size_bytes": 2937
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/version_metadata.json",
+      "sha256": "4348f206975e7c03d4dac5cb4e704f250e894034284019cf1d70515526283f01",
+      "size_bytes": 401
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/workload_codegen_report.json",
+      "sha256": "b000174647a5d31ebeb0ee6ede5648fb2c54801e73355ebcef2b28516952ff2b",
+      "size_bytes": 4636
+    }
+  ],
+  "native_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+  "scientific_measurements": 0,
+  "status": "CLEAN_NATIVE_SOFTWARE_AND_ROOT_CHECKS_VERIFIED_NO_LAUNCH"
+}

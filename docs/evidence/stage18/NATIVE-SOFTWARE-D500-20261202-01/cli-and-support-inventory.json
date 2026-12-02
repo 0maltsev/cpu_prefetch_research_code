@@ -1,0 +1,51 @@
+{
+  "demo_api_dependencies": {
+    "clocks": "direct fixed clock endpoint images via --qualify-pair; no evidence-helper process launched by stage18_demo_clocks_v1",
+    "q15": "actual runner persistent session; no evidence-helper process launched by stage18_demo_q15_session_v1"
+  },
+  "general_build_metadata_cli": false,
+  "qualification_executed": false,
+  "revision": "aaac33b769c525698e450766a400c70fc6b21815",
+  "scientific_measurements": 0,
+  "targets": {
+    "cpu_prefetch_q15_clock_qualification_tool": {
+      "help_argv": [
+        "--help"
+      ],
+      "metadata_only_argv": [],
+      "qualification_argv": "--qualify-pair near|far --output PATH",
+      "qualification_not_executed": true,
+      "source": "tools/q15_clock_qualification_tool_main.cpp:259"
+    },
+    "cpu_prefetch_q15_qualification_evidence_tool": {
+      "help_argv": [
+        "--help"
+      ],
+      "historical_publisher": "tools/stage17_s180_qualification_evidence_v1.py:31 pins HELPER_SHA/HELPER_SIZE and old D338 support inputs; a new helper is not accepted automatically",
+      "metadata_only_argv": [],
+      "role": "pure builder for already-produced raw qualification artifacts; requires independently authenticated identity and support facts",
+      "source": "tools/q15_qualification_evidence_tool_main.cpp:50"
+    },
+    "cpu_prefetch_q15_tool": {
+      "help_argv": [
+        "--help"
+      ],
+      "metadata_only_argv": [],
+      "role": "standalone platform qualification tool; built as support only, not executed"
+    },
+    "cpu_prefetch_runner": {
+      "metadata_only_argv": [
+        "--stage17-runtime-identity-v4",
+        "--stage17-s180-runtime-identity-v1"
+      ],
+      "qualification_argv": "--execute-stage17-q15-session-v1 --q15-r-request-fd FD --q15-r-context-fd FD --q15-w-control-fd FD --output-dir-fd FD --fixed-dispatch-end",
+      "source": "tools/runner_main.cpp:215 and :243"
+    },
+    "cpu_prefetch_stage18_worker": {
+      "execution_argv": "--execute-stage18-demo360-v1 --request-fd FD --context-fd FD --output-dir-fd FD --fixed-dispatch-end",
+      "identity_evidence": "generated build metadata, clean native source inputs, and actual pre-grant entry when qualified external owner can observe it",
+      "metadata_only_argv": [],
+      "source": "src/runner/stage18_native_worker.cpp:270"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-g++"
+	tests="4"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="archlinux"
+	time="61"
+	timestamp="2026-12-02T21:57:39"
+	>
+	<testcase name="analysis.stage18_demo_native_source_channel_v1" classname="analysis.stage18_demo_native_source_channel_v1" time="2.61611" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;control;demo;python;schedule;synthetic"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 32 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 11 tests from Stage18SourceSoftware
+[ RUN      ] Stage18SourceSoftware.LoadsOwnedVectorsClosesBeforeLoadedAndWaitsForRelease
+STAGE18_SOURCE_PACKET {"binding":{"declaration_sha256":"bc2842b6bfa5d8d424699ec016fe126187e3925db4baadd5482c455efd84c53b","exact_request_sha256":"8842515e09511b4c0b5562493238492581351e81f3b3736292ad0378c97ed58f","execution_ordinal":0,"program_scope_sha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","prospective_capture_sha256":"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","run_id":"RS3xMnaUk9yRdQmU6QE7sLaxsCg0lvV-GOLmGbmjCZe0","session_id":"SOFTWARE-stage18-source-channel","source_bank_report_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","warmup_run_id":"R26XvurJjONggZfChw79KNusolatmff0dpnPlWo550o4","window_end_monotonic_...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_native_entry_v1" classname="analysis.stage18_native_entry_v1" time="36.4463" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;control;pilot;python;synthetic"/>
+		</properties>
+		<system-out>................
+----------------------------------------------------------------------
+Ran 16 tests in 36.137s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_demo_native_backend_v1" classname="analysis.stage18_demo_native_backend_v1" time="3.90473" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;control;pilot;python;synthetic"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = NativeDemoBackendSoftware.*
+[==========] Running 8 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 8 tests from NativeDemoBackendSoftware
+[ RUN      ] NativeDemoBackendSoftware.All360UnresolvedCapturesHaveTwelveContextsFourPlots
+STAGE18_NATIVE_PACKET {"artifacts":[{"file_name":"s18-e0-attempt.json","media_type":"application/json","role":"STAGE18_NATIVE_ATTEMPT","schema_identity":"cpu-prefetch-stage18-native-attempt/1","sha256":"071f8995ca66afd68d2bb932592c28376afb1f998dc386333297d3a64a6bbcb8","size_bytes":1309},{"file_name":"s18-e0-software-original-0.json","media_type":"application/json","role":"SOFTWARE_ORIGINAL","schema_identity":"SOFTWARE_ONLY/1","sha256":"03d05a5b645cb63b7a2201db4bdcc1658252e2c4458cc6671425825c8c996363","size_bytes":20},{"file_name":"s18-e0-software-original-1.json","media_type":"application/json","role":"SOFTWARE_ORIGINAL","schema_identity...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_demo_entry_v1" classname="analysis.stage18_demo_entry_v1" time="18.283" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;control;pilot;python;synthetic"/>
+		</properties>
+		<system-out>.......................
+----------------------------------------------------------------------
+Ran 23 tests in 18.013s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

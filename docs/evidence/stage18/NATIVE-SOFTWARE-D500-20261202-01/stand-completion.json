@@ -1,0 +1,72 @@
+{
+  "execution_authority": false,
+  "hardware_qualification": false,
+  "post_state": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "control": 1,
+    "fresh_campaign_leaf_absent": true,
+    "lease_bytes": 0
+  },
+  "production_start_grant_sent": false,
+  "records": [
+    {
+      "cases": 12,
+      "elapsed_ns": 65967937592,
+      "hardware_qualification": false,
+      "log": {
+        "file_name": "stage18_demo_native_process_v1-normal.log",
+        "sha256": "29b17aaa431e49eb1b85b949df67a385e4ea26a8796c7496b648931c6fa0efdc",
+        "size_bytes": 112
+      },
+      "mode": "normal",
+      "production_start_grant_sent": false,
+      "returncode": 0,
+      "test": "analysis.stage18_demo_native_process_v1"
+    },
+    {
+      "cases": 2,
+      "elapsed_ns": 17512137141,
+      "hardware_qualification": false,
+      "log": {
+        "file_name": "stage18_demo_isolation_process_v1-normal.log",
+        "sha256": "e8cbbcaeb5ff426698166dd4e0844a6bcd853d8ebf64bd3ae0cc782c6124c922",
+        "size_bytes": 101
+      },
+      "mode": "normal",
+      "production_start_grant_sent": false,
+      "returncode": 0,
+      "test": "analysis.stage18_demo_isolation_process_v1"
+    },
+    {
+      "cases": 12,
+      "elapsed_ns": 76783634212,
+      "hardware_qualification": false,
+      "log": {
+        "file_name": "stage18_demo_native_process_v1-debug.log",
+        "sha256": "39364f371f8b4c6b782de968ee6472380fa100f1bf0841bb6e9deff404d2e923",
+        "size_bytes": 112
+      },
+      "mode": "debug",
+      "production_start_grant_sent": false,
+      "returncode": 0,
+      "test": "analysis.stage18_demo_native_process_v1"
+    },
+    {
+      "cases": 2,
+      "elapsed_ns": 20346279988,
+      "hardware_qualification": false,
+      "log": {
+        "file_name": "stage18_demo_isolation_process_v1-debug.log",
+        "sha256": "38d58b081e05dae37b427ab0c1b299e76a73fc23e50d1ec29abfe49cf429bed2",
+        "size_bytes": 101
+      },
+      "mode": "debug",
+      "production_start_grant_sent": false,
+      "returncode": 0,
+      "test": "analysis.stage18_demo_isolation_process_v1"
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+  "status": "ROOT_SOFTWARE_PRESTART_AND_PLACEMENT_PASSED"
+}

@@ -20,6 +20,7 @@ import time
 from jsonschema import Draft202012Validator
 
 import stage18_demo_platform_v1 as platform
+import stage18_demo_child_supervision_v1 as bounded
 import stage17_s180_clock_qualification_v1 as method
 
 records=platform.records
@@ -39,6 +40,9 @@ RECORD_LIMITS={'attempt.json':4096,'intent.json':16384,'result.json':65536,'comp
 FLAGS=dict(full_qualification=False,execution_authority=False,source_generation_authority=False,
            physical_qualification_verified=False,operational_exit_verified=False)
 _TOKEN=object()
+# Strong references are intentional: uncertain children must not be reaped by
+# Popen destruction or lose their subreaper lease/pidfd while the owner lives.
+_QUARANTINED={}
 
 
 class Error(ValueError):pass
@@ -66,6 +70,29 @@ def _validate(kind,value):
 
 
 def _stop(owner):owner.failed=True;owner.environment._failed=True
+
+
+def _transport_available():
+    need(not _QUARANTINED and not supervisor._SUPERVISOR_LOCK.locked(),
+         'qualification supervision already active or quarantined; no new transport')
+
+
+def _spawn_identity(process,lease):
+    bounded._peek(process.pid)
+    leader=lease.identity_model.identity_for_local_pid(process.pid)
+    need(leader.local_pgid==process.pid,'original spawned qualification group differs')
+    bounded._peek(process.pid)
+    return leader
+
+
+def _secondary(primary,error,label):
+    if primary is None:return error
+    primary.add_note(label+str(error));return primary
+
+
+def _quarantine(owner,lease,process,leader,worker,role,deadline):
+    _QUARANTINED[lease]=(owner,process,leader,worker,role,deadline)
+    _stop(owner)
 
 
 def _mkdir(path):
@@ -102,37 +129,43 @@ def _place(entry):
     method._place(entry)
 
 
-def _capture(owner,*,pair,started,deadline):
+def _capture(owner,*,pair,started,deadline,pair_deadline=None):
+    operation_end=deadline if pair_deadline is None else pair_deadline
+    if pair_deadline is not None:_before(operation_end)
     owner.check(boundary='FAMILY_ENTRY');environment=owner.environment;image=_image(owner,pair)
-    directory=ROOT/pair;_mkdir(directory);raw_path=directory/'clock-raw.json'
-    now=time.monotonic_ns();end=min(deadline-CLEANUP_NS,now+PAIR_NS)
+    if pair_deadline is not None:_before(operation_end)
+    now=time.monotonic_ns();end=min(operation_end-CLEANUP_NS,now+PAIR_NS)
     need(end>now,'original qualification budget omits cleanup')
+    directory=ROOT/pair;_mkdir(directory);raw_path=directory/'clock-raw.json'
     before=environment.observe_idle()
     intent=_record(directory/'intent.json',dict(pair=pair,binding_scope=owner.owner['binding_scope'],
         platform_owner_sha256=hashlib.sha256(owner.raw).hexdigest(),worker_sha256=image.sha256,worker_size_bytes=image.size_bytes,
         started_monotonic_ns=now,capture_deadline_monotonic_ns=end,qualification_started_monotonic_ns=started,
         qualification_deadline_monotonic_ns=deadline,environment_before=before,automatic_retries=0,**FLAGS))
-    process=None;worker=None;cleanup=None;failure=None;raw_binding=None;after=None
-    console=bytearray();diagnostics=[];lease=supervisor.SupervisorLease();previous={}
+    process=None;worker=None;leader=None;cleanup=None;failure=None;raw_binding=None;after=None;quiescent=False
+    console=bytearray();lease=supervisor.SupervisorLease();previous={};cleanup_end=operation_end
     def interrupted(number,frame):raise Error('clock qualification interrupted by signal '+str(number))
     with contextlib.ExitStack() as stack:
         selector=selectors.DefaultSelector();stack.callback(selector.close)
         try:
             executable=runtime._pin_image(image,end,stack)
+            _transport_available()
             lease.enter()
             for number in (signal.SIGTERM,signal.SIGINT,signal.SIGHUP):previous[number]=signal.signal(number,interrupted)
             with environment.qualification_entry(role=pair) as entry:
                 try:
+                    if pair_deadline is not None:_before(end)
                     process=subprocess.Popen([f'/proc/self/fd/{executable}','--qualify-pair',pair,'--output',str(raw_path)],
                         stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                         close_fds=True,pass_fds=(executable,entry['descriptor']),start_new_session=True,
                         preexec_fn=lambda:_place(entry),env={'PATH':'/usr/bin:/bin','LC_ALL':'C','LANG':'C','TZ':'UTC'})
+                    leader=_spawn_identity(process,lease)
                     worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
                     for stream in (process.stdout,process.stderr):
                         os.set_blocking(stream.fileno(),False);selector.register(stream,selectors.EVENT_READ)
                     exited=False
                     while not exited or selector.get_map():
-                        _before(end);exited=supervisor._peek_leader_exit_held(process.pid,diagnostics) is not None
+                        _before(end);exited=bounded._peek(process.pid) is not None
                         for key,_ in selector.select(timeout=.05):
                             block=os.read(key.fd,min(4096,CONSOLE_BYTES-len(console)+1))
                             if block:
@@ -146,29 +179,41 @@ def _capture(owner,*,pair,started,deadline):
                     for number in previous:signal.signal(number,cleanup_interrupted)
                     if process is not None:
                         try:
-                            cleanup=supervisor.cleanup_process_group(process,force_stop=failure is not None,
-                                leader_wait_deadline_ns=min(end,time.monotonic_ns()+supervisor.predecessor.TERM_GRACE_NS),
-                                global_deadline_ns=time.monotonic_ns()+CLEANUP_NS,identity_model=lease.identity_model)
-                            need(cleanup.leader_reaped and cleanup.process_group_gone,'clock cleanup incomplete')
+                            cleanup_end=min(operation_end,time.monotonic_ns()+CLEANUP_NS)
+                            cleanup=bounded._cleanup(process,lease.identity_model,leader=leader,
+                                force_stop=failure is not None,deadline_ns=cleanup_end)
+                            quiescent=cleanup.leader_reaped and cleanup.process_group_gone
+                            need(quiescent,'clock cleanup incomplete')
                             need(cleanup.returncode==0 and not cleanup.descendants_detected_after_leader_exit
                                  and not cleanup.cleanup_deadline_overrun and not cleanup.leader_wait_timed_out,
                                  'clock helper failed or required abnormal cleanup')
-                        except BaseException as error:failure=failure or error
-                        for stream in (process.stdout,process.stderr):
-                            if stream:stream.close()
-                    if worker is not None:worker.close()
+                        except BaseException as error:failure=_secondary(failure,error,'clock cleanup also failed: ')
+                        if quiescent:
+                            for stream in (process.stdout,process.stderr):
+                                if stream:
+                                    try:stream.close()
+                                    except BaseException as error:failure=_secondary(failure,error,'clock console close also failed: ')
+                    if worker is not None and quiescent:
+                        try:worker.close()
+                        except BaseException as error:failure=_secondary(failure,error,'clock pin close also failed: ')
                 if failure is not None:raise failure
-                _before(deadline);raw_binding,raw=_binding(raw_path,FILE_BYTES)
+                _before(operation_end);raw_binding,raw=_binding(raw_path,FILE_BYTES)
                 method.verify_raw(records.parse_json(raw),pair)
-            after=environment.observe_idle();owner.check(boundary='FINAL');_before(deadline)
+            after=environment.observe_idle();owner.check(boundary='FINAL');_before(operation_end)
         except BaseException as error:failure=failure or error
         finally:
             for number,handler in previous.items():signal.signal(number,handler)
-            try:lease.close()
-            except BaseException as error:failure=failure or error
+            if process is not None and not quiescent:
+                _quarantine(owner,lease,process,leader,worker,pair,cleanup_end)
+            else:
+                try:lease.close()
+                except BaseException as error:failure=_secondary(failure,error,'clock lease close also failed: ')
         if raw_binding is None and raw_path.exists():
             try:raw_binding,_=_binding(raw_path,FILE_BYTES)
             except BaseException as error:failure=failure or error
+        if failure is None:
+            try:_before(operation_end)
+            except BaseException as error:failure=error
         result=dict(schema_version=SCHEMA,pair=pair,binding_scope=owner.owner['binding_scope'],
             platform_owner_sha256=hashlib.sha256(owner.raw).hexdigest(),started_monotonic_ns=now,
             completed_monotonic_ns=time.monotonic_ns(),capture_deadline_monotonic_ns=end,qualification_deadline_monotonic_ns=deadline,
@@ -179,6 +224,7 @@ def _capture(owner,*,pair,started,deadline):
             environment_after=after if failure is None else None,**FLAGS)
         try:
             _validate('pair',result);binding=_record(directory/'result.json',result)
+            if failure is None:_before(operation_end)
         except BaseException as error:
             if failure is not None:
                 failure.add_note('clock result publication failed: '+str(error));raise failure from error
@@ -188,11 +234,12 @@ def _capture(owner,*,pair,started,deadline):
 
 
 class VerifiedClocks:
-    def __init__(self,token,*,owner,completion,bindings,started,deadline):
+    def __init__(self,token,*,owner,completion,bindings,started,deadline,pair_deadlines=None):
         need(token is _TOKEN,'only fresh ordered collection constructs live clocks')
         self._owner=owner;self._owner_sha=hashlib.sha256(owner.raw).hexdigest()
         self._completion=records.canonical(completion);self._bindings=records.canonical(dict(files=bindings))
         self._pid=os.getpid();self._thread=threading.get_ident();self._failed=False;self._started=started;self._deadline=deadline
+        self._pair_deadlines=None if pair_deadlines is None else tuple((role,pair_deadlines[role]) for role in ('near','far'))
         self._directories={str(p):records.file_stamp(p.stat(follow_symlinks=False)) for p in (ROOT,ROOT/'near',ROOT/'far')}
         self._seal=_sha(self._state())
 
@@ -202,6 +249,7 @@ class VerifiedClocks:
     def _state(self):
         return dict(owner_sha256=self._owner_sha,completion=records.parse_json(self._completion),
             bindings=records.parse_json(self._bindings),started=self._started,deadline=self._deadline,
+            pair_deadlines=None if self._pair_deadlines is None else dict(self._pair_deadlines),
             directories={k:list(v) for k,v in self._directories.items()})
 
     def proof(self):
@@ -231,6 +279,18 @@ class VerifiedClocks:
              and finished['binding_scope']==self.owner.owner['binding_scope']
              and finished['qualification_deadline_monotonic_ns']==self._deadline
              and finished['clock_pairs_qualified'] is True,'clock completion/programme differs from original deadline')
+        if self._pair_deadlines is not None:
+            cutoffs=dict(self._pair_deadlines)
+            attempt=records.parse_json(observed[ROOT/'attempt.json'])
+            need(attempt.get('pair_deadlines_monotonic_ns')==finished.get('pair_deadlines_monotonic_ns')==cutoffs
+                 and finished['completed_monotonic_ns']<cutoffs['far'],'original cumulative clock cutoffs changed')
+            for role,end in self._pair_deadlines:
+                result=records.parse_json(observed[ROOT/role/'result.json'])
+                need(result['status']=='CLOCK_PAIR_QUALIFIED' and result['pair']==role
+                     and result['started_monotonic_ns']<=result['completed_monotonic_ns']<end
+                     and result['capture_deadline_monotonic_ns']<=end-CLEANUP_NS
+                     and result['qualification_deadline_monotonic_ns']==self._deadline,
+                     'clock endpoint did not finish inside its original cumulative cutoff')
         for role in ('near','far'):
             image=_image(self.owner,role)
             need(records.hash_file(image.path,max_bytes=image.size_bytes,deadline_ns=min(time.monotonic_ns()+60*10**9,
@@ -243,14 +303,26 @@ class VerifiedClocks:
         _validate('proof',proof);return proof
 
 
-def qualify_clocks(*,platform_owner,deadline_ns):
-    """One near/far family. First failure stops, reaps and attempts restoration."""
+def qualify_clocks(*,platform_owner,deadline_ns,near_deadline_ns=None,far_deadline_ns=None):
+    """One near/far family, optionally bounded by original cumulative cutoffs.
+
+    Supply both absolute pair cutoffs or neither. They include endpoint cleanup
+    and publication; deadline_ns remains the shared clock/Q15 qualification end.
+    First failure stops, reaps and attempts restoration without a new window.
+    """
     need(type(platform_owner) is platform.Platform,'actual accepted demo platform owner required')
     owner=platform_owner;started=time.monotonic_ns();created_identity=None
     try:
+        _transport_available()
         owner.check(boundary='ADMISSION');scope=owner.owner['binding_scope']
         need(type(deadline_ns) is int and started+CLEANUP_NS<deadline_ns<=scope['window_end_monotonic_ns']
              and deadline_ns-started<=QUALIFICATION_NS,'original qualification budget/window required')
+        pair_deadlines=None
+        if near_deadline_ns is not None or far_deadline_ns is not None:
+            need(type(near_deadline_ns) is int and type(far_deadline_ns) is int
+                 and started+CLEANUP_NS<near_deadline_ns<far_deadline_ns<deadline_ns,
+                 'ordered original near/far cutoffs before shared qualification deadline required')
+            pair_deadlines=dict(near=near_deadline_ns,far=far_deadline_ns)
         need(threading.current_thread() is threading.main_thread() and threading.active_count()==1
              and len(list(Path('/proc/self/task').iterdir()))==1,'single-threaded owned qualifier required')
         need(owner.environment._roles==[],'fresh ordered qualification roles required')
@@ -258,15 +330,24 @@ def qualify_clocks(*,platform_owner,deadline_ns):
         need((near.sha256,near.size_bytes)==(far.sha256,far.size_bytes),'one exact accepted clock evaluator required')
         need(ROOT.parent.resolve(strict=True)==ROOT.parent and ROOT.parent==platform.ROOT.parent,'fixed clock evidence namespace required')
         _mkdir(ROOT);created_identity=platform._identity(ROOT)
+        extra={} if pair_deadlines is None else dict(pair_deadlines_monotonic_ns=pair_deadlines)
         attempt=_record(ROOT/'attempt.json',dict(binding_scope=scope,platform_owner_sha256=hashlib.sha256(owner.raw).hexdigest(),
-            started_monotonic_ns=started,deadline_monotonic_ns=deadline_ns,automatic_retries=0,**FLAGS))
+            started_monotonic_ns=started,deadline_monotonic_ns=deadline_ns,automatic_retries=0,**extra,**FLAGS))
         bindings=[attempt]
         for pair in ('near','far'):
-            intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns);bindings.extend((intent,result,raw))
+            end=deadline_ns if pair_deadlines is None else pair_deadlines[pair]
+            if pair_deadlines is not None:_before(end)
+            intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                                       pair_deadline=None if pair_deadlines is None else end)
+            if pair_deadlines is not None:_before(end)
+            bindings.extend((intent,result,raw))
+        clock_end=deadline_ns if pair_deadlines is None else pair_deadlines['far']
+        _before(clock_end)
         completion=_record(ROOT/'completion.json',dict(clock_pairs_qualified=True,completed_monotonic_ns=time.monotonic_ns(),
-            pair_results=bindings[1:],binding_scope=scope,qualification_deadline_monotonic_ns=deadline_ns,**FLAGS))
-        live=VerifiedClocks(_TOKEN,owner=owner,completion=completion,bindings=bindings,started=started,deadline=deadline_ns)
-        live.proof();_before(deadline_ns);return live
+            pair_results=bindings[1:],binding_scope=scope,qualification_deadline_monotonic_ns=deadline_ns,**extra,**FLAGS))
+        live=VerifiedClocks(_TOKEN,owner=owner,completion=completion,bindings=bindings,started=started,deadline=deadline_ns,
+                            pair_deadlines=pair_deadlines)
+        live.proof();_before(clock_end);_before(deadline_ns);return live
     except BaseException as error:
         _stop(owner)
         if created_identity is not None and not ROOT.is_symlink() and ROOT.is_dir() and platform._identity(ROOT)==created_identity:

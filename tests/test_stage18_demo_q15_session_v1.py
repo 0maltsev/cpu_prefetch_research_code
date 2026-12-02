@@ -54,14 +54,17 @@ class SessionTests(unittest.TestCase):
         self.stack.enter_context(mock.patch.object(session.method,'CACHE',self.cache))
         self.image=session.runtime.ImageBinding(self.endpoint,self.endpoint.stat().st_size,hashlib.sha256(self.endpoint.read_bytes()).hexdigest())
         images={role:self.cf.image if role in ('near','far') else self.image if role=='q15' else self.f.image for role in session.platform.ROLES}
-        self.owner=self.cf.owner=self.f.prepare(images);self.clock=self.cf.qualify()
+        self.owner=self.cf.owner=self.f.prepare(images)
+        # Exercise the launcher's cumulative clock cutoffs while the shared
+        # later qualification deadline remains available to the Q15 session.
+        self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
         self.production_place=session._place;self.stack.enter_context(mock.patch.object(session,'_place',side_effect=self.place))
-        original_cleanup=session.supervisor.cleanup_process_group
+        original_cleanup=session.bounded._cleanup;self.actual_cleanup=original_cleanup
         def cleanup(*args,**kwargs):
             value=original_cleanup(*args,**kwargs)
             if value.leader_reaped and value.process_group_gone and self.f.cg.exists():(self.f.cg/'cgroup.procs').write_text('')
             return value
-        self.stack.enter_context(mock.patch.object(session.supervisor,'cleanup_process_group',side_effect=cleanup))
+        self.stack.enter_context(mock.patch.object(session.bounded,'_cleanup',side_effect=cleanup))
         self.signatures=signatures.AuthorityTests('runTest');self.signatures.setUp();self.addCleanup(self.signatures.doCleanups)
         self.base=self.signatures.base;self.signed=[];self.revision='b'*40;self.profile='e'*64
         self.data=old.templates();self.fixture_root=self.f.root/'q15-fixtures';self.fixture_root.mkdir()
@@ -200,6 +203,58 @@ class SessionTests(unittest.TestCase):
         with mock.patch.object(session,'_before',side_effect=before):
             with self.assertRaisesRegex(session.SessionError,'original Q15 timeout'):self.execute()
         self.stopped()
+
+    def test_uncertain_q15_cleanup_retains_lease_and_cannot_claim_restoration(self):
+        self.mode('timeout');prepared=self.prepare()
+        control_before=(str(self.owner.owner['control_prestate'])+'\n').encode()
+        original_before=session._before;child=session.bounded
+        deadline=session.archive.parse_json(prepared._context)['qualification_deadline_monotonic_ns']
+        primary=session.SessionError('SOFTWARE first Q15 deadline expired')
+        captured=[]
+        def before(deadline):
+            if (self.hardware.root/'q15-write-entered').exists():raise primary
+            original_before(deadline)
+        def uncertain(process,model,*,leader,force_stop,deadline_ns):
+            self.assertEqual(leader.local_pid,process.pid)
+            self.assertLessEqual(deadline_ns,deadline)
+            captured.append((process,model,leader))
+            raise child.Error('SOFTWARE bounded Q15 cleanup uncertainty')
+        actual_cleanup=self.actual_cleanup
+        try:
+            with mock.patch.object(session,'_before',side_effect=before), \
+                 mock.patch.object(session.bounded,'_cleanup',side_effect=uncertain), \
+                 self.assertRaises(session.SessionError) as raised:
+                self.execute(prepared)
+            self.assertIs(raised.exception,primary)
+            self.assertTrue(any('bounded Q15 cleanup uncertainty' in note for note in primary.__notes__))
+            held=[(lease,row) for lease,row in session.clocks._QUARANTINED.items() if row[0] is self.owner]
+            self.assertEqual(len(held),1);lease,row=held[0]
+            _,process,leader,worker,role,original_end=row
+            self.assertEqual(role,'q15');self.assertEqual(captured[0][0],process)
+            self.assertTrue(lease._active);self.assertTrue(session.supervisor._SUPERVISOR_LOCK.locked())
+            self.assertIsNone(process.returncode);self.assertIsNone(child._peek(process.pid));os.fstat(worker.descriptor)
+            self.assertLessEqual(original_end,deadline)
+            self.assertEqual(self.terminal()['status'],'STOPPED');self.assertIsNone(self.terminal()['cleanup'])
+            self.assertTrue(self.owner.closed);self.assertTrue(self.f.lease.read_bytes())
+            self.assertEqual(self.f.control.read_text(),'0\n')
+            with mock.patch.object(session.supervisor.SupervisorLease,'enter',side_effect=AssertionError('blocking enter forbidden')):
+                with self.assertRaisesRegex(session.clocks.Error,'quarantined'):session.clocks._transport_available()
+            with self.assertRaises(session.SessionError):prepared.completed()
+        finally:
+            # Explicit test-only retirement of the known SOFTWARE worker. The
+            # production path retains ownership for independent StopPost recovery.
+            for lease,row in list(session.clocks._QUARANTINED.items()):
+                if row[0] is not self.owner:continue
+                _,process,leader,worker,_,_=row
+                proof=actual_cleanup(process,lease.identity_model,leader=leader,force_stop=True,
+                                     deadline_ns=time.monotonic_ns()+5*10**9)
+                self.assertTrue(proof.leader_reaped and proof.process_group_gone)
+                if worker is not None:worker.close()
+                for stream in (process.stdout,process.stderr):stream.close()
+                lease.close();del session.clocks._QUARANTINED[lease]
+                # Reset only temporary OS doubles after actual family cleanup.
+                (self.f.cg/'cgroup.procs').write_text('')
+                self.f.control.write_bytes(control_before);self.f.lease.write_bytes(b'')
 
     def test_escaped_child_is_reaped_and_rejects_success(self):
         self.mode('escape')

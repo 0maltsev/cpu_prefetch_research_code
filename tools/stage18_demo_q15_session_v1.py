@@ -28,6 +28,7 @@ isolation=platform.isolation
 archive=clocks.records
 runtime=clocks.runtime
 supervisor=clocks.supervisor
+bounded=clocks.bounded
 ROOT=authority.ROOT
 FILE_BYTES=method.FILE_BYTES
 TOTAL_FILES=method.TOTAL_FILES
@@ -346,13 +347,14 @@ def _inventory():
 
 def _execute(prepared,*,signer):
     require(type(prepared) is PreparedQ15 and not prepared.used,'original Q15 attempt already consumed')
+    clocks._transport_available()
     context=prepared._guard();window=context['window_binding'];deadline=context['qualification_deadline_monotonic_ns']
     native_image=prepared.image
     require(callable(signer) and threading.current_thread() is threading.main_thread() and threading.active_count()==1
         and len(list(Path('/proc/self/task').iterdir()))==1,'fixed single-threaded owner signer required')
-    prepared.used=True;process=None;worker=None;cleanup=None;failure=None;read_result=None;write_result=None
+    prepared.used=True;process=None;worker=None;leader=None;cleanup=None;failure=None;read_result=None;write_result=None;quiescent=False
     read_binding=None;write_binding=None;hardware=None;bindings=[];console=bytearray();previous={};write_fd=None
-    lease=supervisor.SupervisorLease();guard=prepared.owner;write_sent=False
+    lease=supervisor.SupervisorLease();guard=prepared.owner;write_sent=False;cleanup_end=deadline
     read_barrier=None;write_barrier=None
     def interrupted(number,frame):raise SessionError('Q15 interrupted by signal '+str(number))
     with contextlib.ExitStack() as stack:
@@ -365,7 +367,7 @@ def _execute(prepared,*,signer):
             output_fd=os.open(ROOT,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC);stack.callback(os.close,output_fd)
             read_fd,write_fd=os.pipe2(os.O_CLOEXEC);stack.callback(os.close,read_fd)
             selector=selectors.DefaultSelector();stack.callback(selector.close)
-            lease.enter()
+            clocks._transport_available();lease.enter()
             for number in (signal.SIGINT,signal.SIGTERM,signal.SIGHUP):previous[number]=signal.signal(number,interrupted)
             with prepared.owner.environment.qualification_entry(role='q15') as entry:
                 try:
@@ -377,10 +379,11 @@ def _execute(prepared,*,signer):
                     process=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                         close_fds=True,pass_fds=inherited,start_new_session=True,preexec_fn=lambda:_place(entry),
                         env={'PATH':'/usr/bin:/bin','LANG':'C','LC_ALL':'C','TZ':'UTC'})
+                    leader=clocks._spawn_identity(process,lease)
                     worker=isolation.native.wire.PinnedWorker(process.pid);guard.register_worker(worker,role='q15')
                     for stream in (process.stdout,process.stderr):
                         os.set_blocking(stream.fileno(),False);selector.register(stream,selectors.EVENT_READ,'console')
-                    os.set_blocking(write_fd,False);queue=b'';offset=0;stage_end=deadline-CLEANUP_NS;diagnostics=[]
+                    os.set_blocking(write_fd,False);queue=b'';offset=0;stage_end=deadline-CLEANUP_NS
                     while True:
                         _before(stage_end)
                         if read_result is None and (waiting:=_waiting(worker,read_fd)):
@@ -408,7 +411,7 @@ def _execute(prepared,*,signer):
                             require(all(0<len(p)<=FILE_BYTES for p in packets),'Q15-W control packet bound')
                             guard.check(boundary='FAMILY_ENTRY');queue=b''.join(len(p).to_bytes(4,'big')+p for p in packets)
                             selector.register(write_fd,selectors.EVENT_WRITE,'control');stage_end=min(stage_end,time.monotonic_ns()+WRITE_NS)
-                        exited=supervisor._peek_leader_exit_held(process.pid,diagnostics) is not None
+                        exited=bounded._peek(process.pid) is not None
                         if exited and not selector.get_map():break
                         if exited and read_result is None:raise SessionError('Q15 worker exited before its sealed read barrier')
                         for key,_ in selector.select(timeout=.02):
@@ -430,18 +433,23 @@ def _execute(prepared,*,signer):
                     for number in previous:signal.signal(number,cleanup_interrupted)
                     if process is not None:
                         try:
-                            cleanup=supervisor.cleanup_process_group(process,force_stop=failure is not None,
-                                leader_wait_deadline_ns=min(deadline,time.monotonic_ns()+supervisor.predecessor.TERM_GRACE_NS),
-                                global_deadline_ns=time.monotonic_ns()+CLEANUP_NS,
-                                identity_model=lease.identity_model)
-                            require(cleanup.leader_reaped and cleanup.process_group_gone,'Q15 worker quiescence is incomplete')
+                            cleanup_end=min(deadline,time.monotonic_ns()+CLEANUP_NS)
+                            cleanup=bounded._cleanup(process,lease.identity_model,leader=leader,
+                                force_stop=failure is not None,deadline_ns=cleanup_end)
+                            quiescent=cleanup.leader_reaped and cleanup.process_group_gone
+                            require(quiescent,'Q15 worker quiescence is incomplete')
                             require(cleanup.returncode==0 and not cleanup.descendants_detected_after_leader_exit
                                 and not cleanup.cleanup_deadline_overrun and not cleanup.leader_wait_timed_out,
                                 'Q15 worker failed or required abnormal cleanup')
-                        except BaseException as error:failure=failure or error
-                        for stream in (process.stdout,process.stderr):
-                            if stream:stream.close()
-                    if worker is not None:worker.close()
+                        except BaseException as error:failure=clocks._secondary(failure,error,'Q15 cleanup also failed: ')
+                        if quiescent:
+                            for stream in (process.stdout,process.stderr):
+                                if stream:
+                                    try:stream.close()
+                                    except BaseException as error:failure=clocks._secondary(failure,error,'Q15 console close also failed: ')
+                    if worker is not None and quiescent:
+                        try:worker.close()
+                        except BaseException as error:failure=clocks._secondary(failure,error,'Q15 pin close also failed: ')
                 if failure is not None:raise failure
                 require(write_sent,'separate Q15-W control was not fully delivered')
                 write_result,documents,write_bindings=_result(write,prepared.validators)
@@ -452,8 +460,11 @@ def _execute(prepared,*,signer):
         finally:
             if write_fd is not None:os.close(write_fd)
             for number,handler in previous.items():signal.signal(number,handler)
-            try:lease.close()
-            except BaseException as error:failure=failure or error
+            if process is not None and not quiescent:
+                clocks._quarantine(guard,lease,process,leader,worker,'q15',cleanup_end)
+            else:
+                try:lease.close()
+                except BaseException as error:failure=clocks._secondary(failure,error,'Q15 lease close also failed: ')
         prepared.failed=failure is not None
         if failure is not None:clocks._stop(prepared.owner)
         terminal=dict(schema_version=SCHEMA,binding_scope=context['binding_scope'],platform_owner_sha256=context['platform_owner_sha256'],window_binding=window,

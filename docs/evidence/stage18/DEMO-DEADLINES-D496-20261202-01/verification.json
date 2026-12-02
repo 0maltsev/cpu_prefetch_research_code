@@ -1,0 +1,92 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "docs/decisions/0496-demo-cumulative-clock-stage-deadlines.md",
+      "sha256": "0fd7c112d3942928bccccaa66b70a393d6e95d7859b88ec385a24402abe0349c",
+      "size_bytes": 4124
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-DEADLINES-D496-20261202-01/REPORT.md",
+      "sha256": "d7191ec2e1381eb6e3c6de755d4e069562b96b8215768e95fc8425469eaf028d",
+      "size_bytes": 3012
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-DEADLINES-D496-20261202-01/child-regression.log",
+      "sha256": "09ea8bbee67d0a5afe9f82ad9b5988dae6afa5c74cb9fc2afb9885220c889528",
+      "size_bytes": 2693
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-DEADLINES-D496-20261202-01/final-debug-clocks.log",
+      "sha256": "cc0ac9ff22cc6b99b8855882b7369603e290a09bc624219c82ffa4bbbdd306ff",
+      "size_bytes": 4471
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-DEADLINES-D496-20261202-01/final-debug-q15_session.log",
+      "sha256": "06c0b58d9330a5ba0ab1ca4c0f7222dd66ceeee0e986da793e1dfce1e7e79f8e",
+      "size_bytes": 5812
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-DEADLINES-D496-20261202-01/final-normal-clocks.log",
+      "sha256": "1482a3410cf8a8bee9795901a02848ee9a8c8caf343a3b9ca8a62b4b3c1d996f",
+      "size_bytes": 4471
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-DEADLINES-D496-20261202-01/final-normal-q15_session.log",
+      "sha256": "469d737c73337aafcb20eb68e27306544821c73f652d6d70bff7172bf7fd6aea",
+      "size_bytes": 5812
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-DEADLINES-D496-20261202-01/final-verification.json",
+      "sha256": "46f72f56de62a145a564746402c28ee53c6144a4acf867c677d3b53e2bbd51f4",
+      "size_bytes": 1873
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-DEADLINES-D496-20261202-01/repository.log",
+      "sha256": "0e2183c0978fb553616d21e32b52fbc829cb76c22bc4c80bc204fab232dce3c8",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-DEADLINES-D496-20261202-01/verify_packet.py",
+      "sha256": "60ca77b97cc7ca907a497358af50e5a0ec8a298c20e78881935f883dada2af00",
+      "size_bytes": 1955
+    },
+    {
+      "path": "tests/test_stage18_demo_clocks_v1.py",
+      "sha256": "c62589f8117497826a94217947181bfde6aeec55378e02dd14c1b3b23e3bc773",
+      "size_bytes": 22970
+    },
+    {
+      "path": "tests/test_stage18_demo_q15_session_v1.py",
+      "sha256": "7a98ad2ec6033866c6af48c6a71e1fd821f233345a084af23e9f604ef5315800",
+      "size_bytes": 27359
+    },
+    {
+      "path": "tools/stage18_demo_clocks_v1.py",
+      "sha256": "2acd5e7c64b517d9146b8fcd623e01a7f3231f60f67b038c849f918ec2191101",
+      "size_bytes": 21102
+    },
+    {
+      "path": "tools/stage18_demo_q15_session_v1.py",
+      "sha256": "3184f43300b5c1c47ba0cbcbaaaf4a6f4188fd00796eab1f3f772e6f05923fc8",
+      "size_bytes": 34489
+    }
+  ],
+  "physical_qualification": false,
+  "scientific_measurements": 0,
+  "status": "DEMO_QUALIFICATION_CUTOFFS_AND_BOUNDED_CLEANUP_VERIFIED_NO_LAUNCH",
+  "unchanged_ownership_sources": [
+    {
+      "path": "tools/stage17_process_group_supervisor_v2.py",
+      "sha256": "e32016e241822c5066519b66dff7553eaa57b2f487dbc605f8c7aff95f1cccc9"
+    },
+    {
+      "path": "tools/stage17_process_group_supervisor_v3.py",
+      "sha256": "37e3fb93fe2176f24d560608fd6d8fb3bcb02ef744ea6afa75db44b1d7be553b"
+    },
+    {
+      "path": "tools/stage18_demo_child_supervision_v1.py",
+      "sha256": "7eea82ccc9919b80ab4c15cab44420f51cdee351207954da7cd0f35e9965d0db"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+test_already_forked_child_prevents_late_supervisor_lease (__main__.LifetimeTests.test_already_forked_child_prevents_late_supervisor_lease) ... ok
+test_close_releases_unused_lifetime_without_spawning (__main__.LifetimeTests.test_close_releases_unused_lifetime_without_spawning) ... ok
+test_console_overflow_is_bounded_and_child_family_reaped (__main__.LifetimeTests.test_console_overflow_is_bounded_and_child_family_reaped) ... ok
+test_escaped_descendant_is_reaped_and_abnormal_success_rejected (__main__.LifetimeTests.test_escaped_descendant_is_reaped_and_abnormal_success_rejected) ... ok
+test_exited_observation_keeps_leader_unreaped_until_cleanup (__main__.LifetimeTests.test_exited_observation_keeps_leader_unreaped_until_cleanup) ... ok
+test_failed_spawn_cannot_retry_and_empty_lease_is_restored (__main__.LifetimeTests.test_failed_spawn_cannot_retry_and_empty_lease_is_restored) ... ok
+test_forced_cleanup_preserves_all_pending_eight_kibibyte_diagnostics (__main__.LifetimeTests.test_forced_cleanup_preserves_all_pending_eight_kibibyte_diagnostics) ... ok
+test_foreign_sigchld_handler_is_not_overwritten_or_used (__main__.LifetimeTests.test_foreign_sigchld_handler_is_not_overwritten_or_used) ... ok
+test_foreign_thread_cannot_observe_or_close_owned_lifetime (__main__.LifetimeTests.test_foreign_thread_cannot_observe_or_close_owned_lifetime) ... ok
+test_lost_leader_wait_ownership_fails_promptly_and_quarantines (__main__.LifetimeTests.test_lost_leader_wait_ownership_fails_promptly_and_quarantines) ... ok
+test_nested_lifetime_fails_instead_of_waiting_for_its_own_lock (__main__.LifetimeTests.test_nested_lifetime_fails_instead_of_waiting_for_its_own_lock) ... ok
+test_public_poll_observes_exit_without_reaping_reserved_leader (__main__.LifetimeTests.test_public_poll_observes_exit_without_reaping_reserved_leader) ... ok
+test_reaped_quiescence_after_deadline_retains_facts_but_rejects_success (__main__.LifetimeTests.test_reaped_quiescence_after_deadline_retains_facts_but_rejects_success) ... ok
+test_reused_foreign_identity_cannot_receive_any_cleanup_signal (__main__.LifetimeTests.test_reused_foreign_identity_cannot_receive_any_cleanup_signal) ... ok
+test_second_spawn_cannot_replace_the_owned_process (__main__.LifetimeTests.test_second_spawn_cannot_replace_the_owned_process) ... ok
+test_subreaper_owned_before_real_fork_and_restored_after_exit (__main__.LifetimeTests.test_subreaper_owned_before_real_fork_and_restored_after_exit) ... ok
+test_unresponsive_native_is_killed_after_finite_grace (__main__.LifetimeTests.test_unresponsive_native_is_killed_after_finite_grace) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.153s
+
+OK

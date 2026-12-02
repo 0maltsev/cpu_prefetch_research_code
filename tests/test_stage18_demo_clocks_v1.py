@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import sys
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -52,11 +53,161 @@ class ClockTests(unittest.TestCase):
 
     def qualify(self,**kwargs):
         if self.owner is None:self.prepare()
-        return clocks.qualify_clocks(platform_owner=self.owner,deadline_ns=kwargs.get('deadline_ns',time.monotonic_ns()+300*10**9))
+        arguments=dict(deadline_ns=time.monotonic_ns()+300*10**9);arguments.update(kwargs)
+        return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+
+    def cumulative_cutoffs(self):
+        start=time.monotonic_ns()
+        return dict(near_deadline_ns=start+130*10**9,far_deadline_ns=start+260*10**9,
+                    deadline_ns=start+500*10**9)
 
     def mode(self,value):(self.f.root/'test-mode').write_text(value)
 
     def result(self,pair):return json.loads((clocks.ROOT/pair/'result.json').read_bytes())
+
+    def test_cumulative_cutoffs_preserve_shared_q15_deadline_and_bound_each_cleanup(self):
+        cutoffs=self.cumulative_cutoffs()
+        with patch.object(clocks.bounded,'_cleanup',wraps=clocks.bounded._cleanup) as cleanup:
+            live=self.qualify(**cutoffs)
+        proof=live.proof()
+        self.assertEqual(proof['qualification_deadline_monotonic_ns'],cutoffs['deadline_ns'])
+        expected=dict(near=cutoffs['near_deadline_ns'],far=cutoffs['far_deadline_ns'])
+        for name in ('attempt.json','completion.json'):
+            value=json.loads((clocks.ROOT/name).read_bytes())
+            self.assertEqual(value['pair_deadlines_monotonic_ns'],expected)
+        self.assertEqual(cleanup.call_count,2)
+        for pair,call in zip(('near','far'),cleanup.call_args_list,strict=True):
+            row=self.result(pair);end=expected[pair]
+            self.assertEqual(row['qualification_deadline_monotonic_ns'],cutoffs['deadline_ns'])
+            self.assertLessEqual(row['capture_deadline_monotonic_ns'],end-clocks.CLEANUP_NS)
+            self.assertLess(row['completed_monotonic_ns'],end)
+            self.assertLessEqual(call.kwargs['deadline_ns'],end)
+        # Retired clock-stage cutoffs do not expire the shared proof needed by
+        # Q15. Only this module's clock is modeled; kernel/cleanup clocks stay real.
+        with patch.object(clocks,'time',SimpleNamespace(monotonic_ns=lambda:cutoffs['far_deadline_ns']+1)):
+            self.assertEqual(live.proof()['qualification_deadline_monotonic_ns'],cutoffs['deadline_ns'])
+        self.owner.restore()
+
+    def test_partial_cumulative_cutoffs_reject_before_namespace_or_spawn(self):
+        self.prepare();cutoffs=self.cumulative_cutoffs();del cutoffs['far_deadline_ns']
+        with patch.object(clocks.subprocess,'Popen') as spawn,self.assertRaisesRegex(clocks.Error,'ordered original near/far'):
+            self.qualify(**cutoffs)
+        spawn.assert_not_called();self.assertFalse(clocks.ROOT.exists());self.assertTrue(self.owner.closed)
+
+    def test_reversed_cumulative_cutoffs_reject_before_namespace_or_spawn(self):
+        self.prepare();cutoffs=self.cumulative_cutoffs()
+        cutoffs['near_deadline_ns'],cutoffs['far_deadline_ns']=cutoffs['far_deadline_ns'],cutoffs['near_deadline_ns']
+        with patch.object(clocks.subprocess,'Popen') as spawn,self.assertRaisesRegex(clocks.Error,'ordered original near/far'):
+            self.qualify(**cutoffs)
+        spawn.assert_not_called();self.assertFalse(clocks.ROOT.exists());self.assertTrue(self.owner.closed)
+
+    def test_cumulative_capture_timeout_reaps_inside_original_pair_cleanup_cutoff(self):
+        self.prepare();self.mode('timeout');cutoffs=self.cumulative_cutoffs()
+        clock=SimpleNamespace(monotonic_ns=time.monotonic_ns)
+        register=self.owner.register_worker
+        def registered(worker,*,role):
+            register(worker,role=role)
+            if role=='near':clock.monotonic_ns=lambda:cutoffs['near_deadline_ns']-clocks.CLEANUP_NS+1
+        with patch.object(clocks,'time',clock),patch.object(self.owner,'register_worker',side_effect=registered), \
+             patch.object(clocks.bounded,'_cleanup',wraps=clocks.bounded._cleanup) as cleanup, \
+             self.assertRaisesRegex(clocks.Error,'deadline expired'):
+            self.qualify(**cutoffs)
+        self.assertEqual(cleanup.call_count,1)
+        self.assertLessEqual(cleanup.call_args.kwargs['deadline_ns'],cutoffs['near_deadline_ns'])
+        row=self.result('near');self.assertEqual(row['status'],'STOPPED')
+        self.assertTrue(row['cleanup']['leader_reaped'] and row['cleanup']['process_group_gone'])
+        self.assertFalse((clocks.ROOT/'far').exists());self.assertTrue(self.owner.closed)
+
+    def test_uncertain_deadline_cleanup_retains_live_owner_and_rejects_new_transport(self):
+        control_before=self.f.control.read_bytes();lease_before=self.f.lease.read_bytes()
+        self.prepare();self.mode('timeout');cutoffs=self.cumulative_cutoffs()
+        actual_cleanup=clocks.bounded._cleanup;register=self.owner.register_worker
+        clock=SimpleNamespace(monotonic_ns=time.monotonic_ns)
+        def registered(worker,*,role):
+            register(worker,role=role)
+            clock.monotonic_ns=lambda:cutoffs['near_deadline_ns']-clocks.CLEANUP_NS+1
+        def uncertain(process,model,*,leader,force_stop,deadline_ns):
+            self.assertEqual(leader.local_pid,process.pid)
+            self.assertLessEqual(deadline_ns,cutoffs['near_deadline_ns'])
+            raise clocks.bounded.Error('SOFTWARE cleanup deadline expired; ownership retained')
+        try:
+            with patch.object(clocks,'time',clock),patch.object(self.owner,'register_worker',side_effect=registered), \
+                 patch.object(clocks.bounded,'_cleanup',side_effect=uncertain), \
+                 self.assertRaisesRegex(clocks.Error,'original clock capture deadline expired') as raised:
+                self.qualify(**cutoffs)
+            self.assertTrue(any('SOFTWARE cleanup deadline' in note for note in raised.exception.__notes__))
+            held=[(lease,row) for lease,row in clocks._QUARANTINED.items() if row[0] is self.owner]
+            self.assertEqual(len(held),1);lease,row=held[0]
+            _,process,leader,worker,role,original_end=row
+            self.assertEqual(role,'near');self.assertEqual(leader.local_pid,process.pid)
+            self.assertTrue(lease._active);self.assertTrue(clocks.supervisor._SUPERVISOR_LOCK.locked())
+            self.assertIsNone(process.returncode);self.assertIsNone(clocks.bounded._peek(process.pid))
+            os.fstat(worker.descriptor)
+            self.assertLessEqual(original_end,cutoffs['near_deadline_ns'])
+            self.assertIsNone(self.result('near')['cleanup'])
+            self.assertFalse((clocks.ROOT/'far').exists());self.assertFalse((clocks.ROOT/'completion.json').exists())
+            self.assertTrue(self.owner.closed);self.assertTrue(self.f.lease.read_bytes())
+            self.assertEqual(self.f.control.read_text(),'0\n')
+            with patch.object(clocks.supervisor.SupervisorLease,'enter',side_effect=AssertionError('blocking enter forbidden')):
+                with self.assertRaisesRegex(clocks.Error,'quarantined'):self.qualify(**cutoffs)
+        finally:
+            # Test-only teardown of this known SOFTWARE child, after checking
+            # production quarantine. This fresh allowance is never a retry API.
+            for lease,row in list(clocks._QUARANTINED.items()):
+                if row[0] is not self.owner:continue
+                _,process,leader,worker,_,_=row
+                proof=actual_cleanup(process,lease.identity_model,leader=leader,force_stop=True,
+                                     deadline_ns=time.monotonic_ns()+5*10**9)
+                self.assertTrue(proof.leader_reaped and proof.process_group_gone)
+                if worker is not None:worker.close()
+                for stream in (process.stdout,process.stderr):stream.close()
+                lease.close();del clocks._QUARANTINED[lease]
+                # Reset only the fixture's temporary OS doubles, after proof.
+                (self.f.cg/'cgroup.procs').write_text('')
+                self.f.control.write_bytes(control_before);self.f.lease.write_bytes(lease_before)
+
+    def test_near_cleanup_crossing_cumulative_cutoff_stops_before_far(self):
+        cutoffs=self.cumulative_cutoffs();clock=SimpleNamespace(monotonic_ns=time.monotonic_ns)
+        cleanup_actual=clocks.bounded._cleanup
+        def cleanup(*args,**kwargs):
+            self.assertLessEqual(kwargs['deadline_ns'],cutoffs['near_deadline_ns'])
+            result=cleanup_actual(*args,**kwargs)
+            clock.monotonic_ns=lambda:cutoffs['near_deadline_ns']
+            return result
+        with patch.object(clocks,'time',clock),patch.object(clocks.bounded,'_cleanup',side_effect=cleanup), \
+             self.assertRaisesRegex(clocks.Error,'deadline expired'):
+            self.qualify(**cutoffs)
+        row=self.result('near');self.assertEqual(row['status'],'STOPPED')
+        self.assertTrue(row['cleanup']['leader_reaped'] and row['cleanup']['process_group_gone'])
+        self.assertFalse((clocks.ROOT/'far').exists());self.assertFalse((clocks.ROOT/'completion.json').exists())
+        self.assertTrue(self.owner.closed)
+
+    def test_near_result_publication_crossing_cutoff_cannot_start_far(self):
+        cutoffs=self.cumulative_cutoffs();clock=SimpleNamespace(monotonic_ns=time.monotonic_ns)
+        record_actual=clocks._record
+        def record(path,value):
+            binding=record_actual(path,value)
+            if path==clocks.ROOT/'near/result.json':clock.monotonic_ns=lambda:cutoffs['near_deadline_ns']
+            return binding
+        with patch.object(clocks,'time',clock),patch.object(clocks,'_record',side_effect=record), \
+             self.assertRaisesRegex(clocks.Error,'deadline expired'):
+            self.qualify(**cutoffs)
+        self.assertTrue((clocks.ROOT/'near/clock-raw.json').is_file())
+        self.assertFalse((clocks.ROOT/'far').exists());self.assertFalse((clocks.ROOT/'completion.json').exists())
+        self.assertTrue((clocks.ROOT/'failure.json').is_file());self.assertTrue(self.owner.closed)
+
+    def test_final_completion_publication_crossing_far_cutoff_cannot_mint_live_proof(self):
+        cutoffs=self.cumulative_cutoffs();clock=SimpleNamespace(monotonic_ns=time.monotonic_ns)
+        record_actual=clocks._record
+        def record(path,value):
+            binding=record_actual(path,value)
+            if path==clocks.ROOT/'completion.json':clock.monotonic_ns=lambda:cutoffs['far_deadline_ns']
+            return binding
+        with patch.object(clocks,'time',clock),patch.object(clocks,'_record',side_effect=record), \
+             self.assertRaisesRegex(clocks.Error,'deadline expired'):
+            self.qualify(**cutoffs)
+        self.assertTrue((clocks.ROOT/'completion.json').is_file())
+        self.assertTrue((clocks.ROOT/'failure.json').is_file());self.assertTrue(self.owner.closed)
 
     def test_real_sealed_helpers_order_reap_and_bind_only_demo_clock_subset(self):
         live=self.qualify();proof=live.proof();self.assertTrue(proof['clock_pairs_qualified'])

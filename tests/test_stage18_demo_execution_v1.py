@@ -4,6 +4,7 @@ The Python peer only copies constructed observations. It never dispatches native
 capture code. The private Session constructor is not a production admission.
 """
 import argparse
+import base64
 from contextlib import contextmanager,ExitStack
 import copy
 from dataclasses import replace
@@ -126,6 +127,44 @@ class ExecutionTests(unittest.TestCase):
                 if not platform.closed:platform.restore()
 
     def session(self,f):return driver.Session(driver._TOKEN,**f.args)
+
+    @contextmanager
+    def raw_backend(self):
+        import _ctypes
+        from stage18_reconcile_native_v1 import NativeReconciler
+        raw=self.options.raw_library.read_bytes()
+        backend=NativeReconciler(base64.b85encode(raw),len(raw),hashlib.sha256(raw).hexdigest(),
+            maximum_array_bytes=16*1024**2)
+        try:yield backend
+        finally:
+            _ctypes.dlclose(backend._image.library._handle);os.close(backend._image.descriptor)
+
+    def test_native_raw_backend_reaches_original_derived_retention_before_ack(self):
+        with self.raw_backend() as backend,self.running() as f:
+            f.args['raw_backend']=backend;session=self.session(f)
+            calls=[];original=backend.derive
+            def observed(*args,**kwargs):
+                result=original(*args,**kwargs);calls.append(result);return result
+            with patch.object(backend,'derive',side_effect=observed):result=session.run()
+            self.assertEqual(len(calls),2)
+            self.assertEqual(result['status'],'STOPPED_MEASUREMENT_FULL')
+            self.assertEqual(result['captures_acknowledged'],1)
+            self.assertEqual(len(list((f.store.root/'objects').iterdir())),8)
+            self.assertIsNone(backend._candidate_guard)
+
+    def test_changed_native_raw_budget_fails_before_start_grant(self):
+        with self.raw_backend() as backend,self.running() as f:
+            f.args['raw_backend']=backend;session=self.session(f);backend.maximum_array_bytes-=1
+            with self.assertRaisesRegex(driver.Error,'changed'):session.run()
+            self.assertFalse(f.waiting._grant_attempted)
+            self.assertTrue(f.waiting._closed);self.assertTrue(f.platform.closed)
+            self.assertEqual(list((f.store.root/'objects').iterdir()),[])
+
+    def test_saved_raw_backend_dictionary_cannot_construct_session(self):
+        with self.running() as f:
+            f.args['raw_backend']={'image_sha256':'a'*64}
+            with self.assertRaisesRegex(driver.Error,'actual owned native'):self.session(f)
+            self.assertFalse(f.waiting._grant_attempted)
 
     def test_full_capture_is_granted_transferred_archived_released_and_stopped(self):
         with self.running() as f:
@@ -295,6 +334,6 @@ class AccountingTests(unittest.TestCase):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    for key in ('library','zigzag-library','reference-library','join-library','reference-join-library','zstd'):parser.add_argument('--'+key,type=Path,required=True)
+    for key in ('library','zigzag-library','reference-library','join-library','reference-join-library','raw-library','zstd'):parser.add_argument('--'+key,type=Path,required=True)
     options,remaining=parser.parse_known_args();ExecutionTests.options=options
     unittest.main(argv=[sys.argv[0],*remaining])

@@ -1,0 +1,18 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+    Start 319: analysis.stage18_reconcile.Stage18RawNative.ExactIndependentGoldenAndFullObservationAreRetained
+1/5 Test #319: analysis.stage18_reconcile.Stage18RawNative.ExactIndependentGoldenAndFullObservationAreRetained ...........   Passed    0.02 sec
+    Start 320: analysis.stage18_reconcile.Stage18RawNative.EveryPrimaryObservationWordMutationRejects
+2/5 Test #320: analysis.stage18_reconcile.Stage18RawNative.EveryPrimaryObservationWordMutationRejects ....................   Passed    0.01 sec
+    Start 321: analysis.stage18_reconcile.Stage18RawNative.GeometryOverflowAliasAndIndexBoundsRejectBeforeUnsafeAccess
+3/5 Test #321: analysis.stage18_reconcile.Stage18RawNative.GeometryOverflowAliasAndIndexBoundsRejectBeforeUnsafeAccess ...   Passed    0.01 sec
+    Start 322: analysis.stage18_reconcile.Stage18RawNative.SourceTranslationAndPayloadChecksumRemainSeparateChecks
+4/5 Test #322: analysis.stage18_reconcile.Stage18RawNative.SourceTranslationAndPayloadChecksumRemainSeparateChecks .......   Passed    0.01 sec
+    Start 323: analysis.stage18_reconcile.Stage18RawNative.WarmupSuppliesNoNumericalLatencyAndMalformedStateStops
+5/5 Test #323: analysis.stage18_reconcile.Stage18RawNative.WarmupSuppliesNoNumericalLatencyAndMalformedStateStops ........   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Label Time Summary:
+analysis    =   0.06 sec*proc (5 tests)
+
+Total Test time (real) =   0.08 sec

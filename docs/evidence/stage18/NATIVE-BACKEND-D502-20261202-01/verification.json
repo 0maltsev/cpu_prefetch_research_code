@@ -1,0 +1,90 @@
+{
+  "files": [
+    {
+      "path": "docs/decisions/0502-stage18-demo-native-raw-backend-binding.md",
+      "sha256": "e53ba5eaef60cd7bbeb7c31da291797cddd4017bae70ee8ff7d29aa93ad08f8a",
+      "size_bytes": 2422
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/REPORT.md",
+      "sha256": "e41b40b333b449c5ea322048a260a4ec2ee84dbf6a27f2136dc5b342cdb844a2",
+      "size_bytes": 1650
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/build-asan.log",
+      "sha256": "803a6c1d325348f4c79adae68f16332d8293126a11a34ad8508c54a437ac7d9f",
+      "size_bytes": 230
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/build.log",
+      "sha256": "50ffdb94ae0edc61925c0f1ad8d0c02c7a2be414e943241eaf529ca5a1b27b2e",
+      "size_bytes": 496
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/initial-rejected-stand-results.json",
+      "sha256": "0092b99bdcb98b19c56e1823d46ab9e6f4eca28806b6c4f27cd326a46cb748aa",
+      "size_bytes": 5671
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/post-state.json",
+      "sha256": "e1138bb539f008c7d711e4846adecf1f8210f6d406ab204908840949fbcaeacb",
+      "size_bytes": 132
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/qualification.json",
+      "sha256": "1566033eb2ff54a5b9a4616d7ccb43fae2fe5a5a90724edf88f09d2554a3b38f",
+      "size_bytes": 1604
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/reconcile-asan.log",
+      "sha256": "2a07ec96872bc39337c75628e961103bf83182be593fe533c69d71d77198c1bd",
+      "size_bytes": 1528
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/reconcile-asan.xml",
+      "sha256": "3d67c28b2b8ecb6c5587ef22278072beefbcd2ff5874b345be1744fba5e442b6",
+      "size_bytes": 5460
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/reconcile-release.log",
+      "sha256": "7ddc6c89a0b1f4a2ac29cc7c25d898f5cdf5d952382c55f7f69ded7a43a65a43",
+      "size_bytes": 1887
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/reconcile-release.xml",
+      "sha256": "1a13a5b6dee4b28db0c666deadcfd285ac15ee67dae75b70976da3266c506531",
+      "size_bytes": 5860
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/reconciler-image.json",
+      "sha256": "c0cafc0c76215f57c04c2da83ca1e3cb505be436b1cf6db5457e59c6294cfb67",
+      "size_bytes": 387
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/stand-results.json",
+      "sha256": "3d8a9b879ac7813e2c3a9331e3b924fc7a1da102fcc5e042b32a63c2d122fe1c",
+      "size_bytes": 4146
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/stand-software-check.py",
+      "sha256": "01342ce2d7ec5a1835bc43001e33e4d1dd6b87dd226daadb7fb2e01ec57eaaef",
+      "size_bytes": 2739
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/verify_packet.py",
+      "sha256": "ce2d657ebcc922940914da0ef762578de1d6698a57ad5d351c7842b79a39d841",
+      "size_bytes": 2030
+    },
+    {
+      "path": "tests/test_stage18_demo_execution_v1.py",
+      "sha256": "d11db5bd30807f4e8ac05efd6bdb235a621623289266758ecc68b25538682385",
+      "size_bytes": 24287
+    },
+    {
+      "path": "tools/stage18_demo_execution_v1.py",
+      "sha256": "602c8bd6acd7a51878e14ddc786e374f9e806971e87055b67641a77a0e04a0a4",
+      "size_bytes": 26521
+    }
+  ],
+  "schema_version": "cpu-prefetch-software-evidence-binding/1"
+}

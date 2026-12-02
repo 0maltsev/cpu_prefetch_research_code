@@ -1,5 +1,7 @@
 # Stage A Implementation Plan
 
+**NATIVE RAW BACKEND BOUND — D502.** The extra cold reconciler passes six Release CTests and five native sanitizer cases; the actual stand controller passes18 normal and18 debug checks. The initial wrong-library failure is retained, and the stand remains restored. [Evidence and remaining gates](docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/REPORT.md). Fixed service/admission integration and complete runtime/resource admission remain before fresh physical qualification and360 captures. No scientific bank, Window or experiment started; Stage17 stays complete.
+
 **LARGE CONTROL COST MEASURED — D501.** A bounded stand SOFTWARE proxy processes234.1 MB of synthetic metadata: native JSON15.9s, Python reader156.8s, plus durable archive/two full readbacks; total180.2s. [Exact timings and limitations](docs/evidence/stage18/CONTROL-COST-D501-20261202-01/REPORT.md). This exposes a material omission in the old8.2-hour partial point; it is not the whole ETA. No research sources, Window, qualification or experiment started. Next complete the fixed service assembly and all-in measured admission, then qualify the stand once. Stage17 remains complete.
 
 

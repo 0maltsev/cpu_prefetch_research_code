@@ -1858,6 +1858,7 @@ if(BUILD_TESTING)
         --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
         --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
         --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --raw-library "$<TARGET_FILE:cpu_prefetch_stage18_reconcile_native>"
         --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
     set_tests_properties(runner.stage18_demo_execution_v1 PROPERTIES
       LABELS "runner;archive;demo;synthetic;python;artifact-integration" TIMEOUT 600)

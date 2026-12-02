@@ -1,0 +1,51 @@
+{
+  "hardware_qualification": false,
+  "production_start_grant": false,
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/demo-native-backend-07ffc13-20261202-01/source/tests/test_stage18_demo_execution_v1.py",
+        "--library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "elapsed_ns": 370978565503,
+      "log": {
+        "file_name": "normal.log",
+        "sha256": "a5343b39aaf09eb6c748177add2d7255b1b29ede871ad0bb16e17bba1ec1cf0a",
+        "size_bytes": 3592,
+        "text": ".....E......E.....\n======================================================================\nERROR: test_changed_native_raw_budget_fails_before_start_grant (__main__.ExecutionTests.test_changed_native_raw_budget_fails_before_start_grant)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/omaltsev/stage18-software-preparation/demo-native-backend-07ffc13-20261202-01/source/tests/test_stage18_demo_execution_v1.py\", line 156, in test_changed_native_raw_budget_fails_before_start_grant\n    with self.raw_backend() as backend,self.running() as f:\n         ~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/home/omaltsev/stage18-software-preparation/demo-native-backend-07ffc13-20261202-01/source/tests/test_stage18_demo_execution_v1.py\", line 136, in raw_backend\n    backend=NativeReconciler(base64.b85encode(raw),len(raw),hashlib.sha256(raw).hexdigest(),\n        maximum_array_bytes=16*1024**2)\n  File \"/home/omaltsev/stage18-software-preparation/demo-native-backend-07ffc13-20261202-01/source/tools/stage18_reconcile_native_v1.py\", line 35, in __init__\n    lib=self._image.library;marker=lib.cpu_prefetch_stage18_reconcile_marker_v1\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ctypes/__init__.py\", line 486, in __getattr__\n    func = self.__getitem__(name)\n  File \"/usr/lib/python3.14/ctypes/__init__.py\", line 491, in __getitem__\n    func = self._FuncPtr((name_or_ordinal, self))\nAttributeError: /proc/self/fd/10: undefined symbol: cpu_prefetch_stage18_reconcile_marker_v1. Did you mean: 'cpu_prefetch_stage18_join_abi_v1'?\n\n======================================================================\nERROR: test_native_raw_backend_reaches_original_derived_retention_before_ack (__main__.ExecutionTests.test_native_raw_backend_reaches_original_derived_retention_before_ack)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/omaltsev/stage18-software-preparation/demo-native-backend-07ffc13-20261202-01/source/tests/test_stage18_demo_execution_v1.py\", line 143, in test_native_raw_backend_reaches_original_derived_retention_before_ack\n    with self.raw_backend() as backend,self.running() as f:\n         ~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/home/omaltsev/stage18-software-preparation/demo-native-backend-07ffc13-20261202-01/source/tests/test_stage18_demo_execution_v1.py\", line 136, in raw_backend\n    backend=NativeReconciler(base64.b85encode(raw),len(raw),hashlib.sha256(raw).hexdigest(),\n        maximum_array_bytes=16*1024**2)\n  File \"/home/omaltsev/stage18-software-preparation/demo-native-backend-07ffc13-20261202-01/source/tools/stage18_reconcile_native_v1.py\", line 35, in __init__\n    lib=self._image.library;marker=lib.cpu_prefetch_stage18_reconcile_marker_v1\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ctypes/__init__.py\", line 486, in __getattr__\n    func = self.__getitem__(name)\n  File \"/usr/lib/python3.14/ctypes/__init__.py\", line 491, in __getitem__\n    func = self._FuncPtr((name_or_ordinal, self))\nAttributeError: /proc/self/fd/10: undefined symbol: cpu_prefetch_stage18_reconcile_marker_v1. Did you mean: 'cpu_prefetch_stage18_join_abi_v1'?\n\n----------------------------------------------------------------------\nRan 18 tests in 369.585s\n\nFAILED (errors=2)\n"
+      },
+      "mode": "normal",
+      "returncode": 1
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_overlay": {
+    "execution_authority": false,
+    "files": [
+      {
+        "path": "tools/stage18_demo_execution_v1.py",
+        "sha256": "602c8bd6acd7a51878e14ddc786e374f9e806971e87055b67641a77a0e04a0a4",
+        "size_bytes": 26521
+      },
+      {
+        "path": "tests/test_stage18_demo_execution_v1.py",
+        "sha256": "c0d0646b854722d1574e3322d661a00f5dbff3e0dc041badd2dcd7959b5ac3a5",
+        "size_bytes": 24274
+      }
+    ],
+    "scientific_measurements": 0
+  }
+}

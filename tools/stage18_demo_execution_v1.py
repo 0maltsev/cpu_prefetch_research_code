@@ -56,6 +56,18 @@ def _analysis_binding(args):
         population=id(args['population']),replay=id(args['replay']),reader=vars(args['reader_limits']))
 
 
+def _raw_binding(backend):
+    if backend is None:return None
+    from stage18_reconcile_native_v1 import NativeReconciler
+    need(type(backend) is NativeReconciler,'actual owned native raw reconciler required')
+    need(type(backend.maximum_array_bytes) is int and 0<backend.maximum_array_bytes<=256*1024**3,
+         'bounded native packed-copy allowance required')
+    need(backend.image_sha256==backend._image.image_sha256,'native raw image binding changed')
+    return dict(owner=id(backend),image=id(backend._image),image_sha256=backend.image_sha256,
+        maximum_array_bytes=backend.maximum_array_bytes,entry=id(backend._run),
+        descriptor=backend._image.descriptor,epoch=list(base.stamp(os.fstat(backend._image.descriptor))))
+
+
 def _native_return(output,*,acknowledged,full):
     raw=output['stdout'].encode();need(raw.endswith(b'\n'),'terminated native return required')
     summary=base.archive.prior.parse_json(raw[:-1])
@@ -114,7 +126,7 @@ class Session:
     """Internal once-only driver, deliberately not a JSON-to-execution factory."""
     def __init__(self,token,*,waiting,source_parent,checkpoint_parent,q15,root,
                  completion_deadline_ns,plot_control_ns,native_exit_ns,analysis_by_capture,workspace_limits,
-                 maximum_metadata_bytes,maximum_metadata_nodes,metadata_quota_bytes,reserve_bytes):
+                 maximum_metadata_bytes,maximum_metadata_nodes,metadata_quota_bytes,reserve_bytes,raw_backend=None):
         need(token is _TOKEN,'qualified outer admission required; no public issuer')
         need(type(waiting) is native.WaitingWorker and type(waiting._preparation) is native.Preparation,
              'actual owned native waiting child required')
@@ -126,6 +138,7 @@ class Session:
         self._pid=os.getpid();self._thread=threading.get_ident();self.used=False;self.failed=False;self.result=None
         self._last=0;self._completed=0;self._full=False;self._summary=None
         self._completion=None;self._finalization_used=False
+        self._raw_backend=raw_backend;self._raw_backend_binding=_raw_binding(raw_backend)
         self.root,self._root_identity=_directory(root)
         need(not list(self.root.iterdir()),'fresh controller namespace required; no resume or retry')
         p=waiting._preparation;self.scope=dict(p._scope);self._deadline=completion_deadline_ns
@@ -172,7 +185,7 @@ class Session:
             plot_control_ns=self._plot_control_ns,native_exit_ns=self._native_exit_ns,runtime_ns=self._runtime_ns,
             workspace=vars(self._workspace_limits),retention=self._retention,root=str(self.root),root_identity=list(self._root_identity),
             waiting=id(self.waiting),source=id(self.source),checkpoint=id(self.checkpoint),q15=id(self.q15),
-            platform=id(self.platform),store=id(self.store),owner=id(self.owner))
+            platform=id(self.platform),store=id(self.store),owner=id(self.owner),raw_backend=_raw_binding(self._raw_backend))
 
     def _validate(self,*,start=False):
         need(self._pid==os.getpid() and self._thread==threading.get_ident() and not self.failed,
@@ -248,6 +261,7 @@ class Session:
 
     def _retain(self,pending):
         need(pending.ordinal==self._completed and pending.deadline_ns<=self._deadline,'pending order/deadline differs')
+        need(_raw_binding(self._raw_backend)==self._raw_backend_binding,'original native raw backend changed')
         c=self.checkpoint;c._guard(pending.deadline_ns)
         need(c._seal_pending()==c._pending_seal,'authenticated original pending checkpoint changed')
         admission=cycle.release.ExactReleaseAdmission(cycle.release._TOKEN,store=self.store,worker=c._worker,
@@ -257,6 +271,7 @@ class Session:
         need(native.sha(_analysis_binding(args))==self._analysis_bindings[pending.ordinal],
              'prospective analysis inputs changed')
         args['reader_limits']=replace(args['reader_limits'],deadline_ns=pending.deadline_ns)
+        if self._raw_backend is not None:args['raw_backend']=self._raw_backend
         root=self.root/f'e{pending.ordinal}';root.mkdir(mode=0o700)
         return cycle.finish_pending(c,owner=self.owner,admission=admission,workspace_root=root,
             workspace_limits=replace(self._workspace_limits,deadline_ns=pending.deadline_ns),

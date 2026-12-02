@@ -1,0 +1,337 @@
+"""SOFTWARE orchestration: real Window/files, explicit source/physical doubles.
+
+No schedules are generated, native production grant is sent, or OS controls
+changed. Native IPC/qualification/custody components have their separate tests;
+these cases check the fixed outer's ordering and ownership across their APIs.
+"""
+from contextlib import contextmanager
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from types import SimpleNamespace as NS
+import unittest
+from unittest.mock import patch
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
+import stage18_demo_service_v1 as service
+import stage18_demo_campaign_budget_v1 as campaign
+
+DIGEST='a'*64
+NSHA='b'*64
+
+
+def sha(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
+class Fixture:
+    def __init__(self,root,*,failure=None,cleanup_failure=False):
+        self.root=root;self.events=[];self.failure=failure;self.cleanup_failure=cleanup_failure
+        self.error=ValueError('SOFTWARE first '+str(failure));self.seen_source_error=None
+        events=self.events;fixture=self
+        self.declaration=dict(captures=[dict(execution_ordinal=ordinal) for ordinal in range(360)],block_inputs=[{},{}])
+        allowances={key:600*10**9 for key in campaign.STAGES}
+        allowances.update(clock_near=100*10**9,clock_far=100*10**9,q15=200*10**9,
+                          collection=60_000*10**9,finalization=10_000*10**9)
+        self.plan=dict(allowances_ns=allowances,source_pool=dict(cpus=[3],worker_address_space_bytes=512*1024**2,
+            worker_cpu_seconds=30,descriptor_limit=128,broker_address_space_bytes=512*1024**2,cleanup_reserve_ns=5*10**9),
+            source_limits=dict(maximum_source_bytes=8192,maximum_metadata_bytes=1024**2,maximum_sealed_pair_bytes=2048,
+                maximum_vector_bytes=4096,maximum_pair_loading_ns=30*10**9,descriptor_reserve=16),
+            declared_prestate=[dict(cpu=ordinal,value=0) for ordinal in (0,1,8)],capacity_policy='TIGHT_EXACT_COUNTS_V1',
+            native_budgets=dict(setup_ns=10**9,source_loading_ns=10**9,worker_ns=10**9,checkpoint_ns=10**9,
+                               feedback_ns=10**9,finalization_ns=10**9),sink_limits={},store_limits={},
+            reader_limits=dict(resident_nodes=32_000_000),workspace_limits=dict(maximum_metadata_bytes=1024**2,
+                maximum_metadata_nodes=10000,metadata_quota_bytes=2*1024**2,reserve_bytes=0),final_limits={},
+            retention_limits=dict(maximum_metadata_bytes=8*1024**2,maximum_metadata_nodes=10000,
+                metadata_quota_bytes=4*1024**3,reserve_bytes=0),
+            analysis=dict(maximum_checkpoint_bytes=1024,maximum_original_bytes=8192,maximum_metadata_bytes=4096,
+                maximum_metadata_nodes=10000,maximum_record_count=4096,maximum_schedule_payload_bytes=8192),
+            finalization=dict(per_capture_ns=2*10**9,setup_ns=10**9,finish_ns=10**9,
+                maximum_frame_bytes=4096,maximum_total_frame_bytes=4096*360),
+            runtime=dict(plot_control_ns=10**9,native_exit_ns=2*10**9,external_exit_ns=30*10**9),
+            startup_ns=100*10**9,identity=dict(session_id='SOFTWARE_SERVICE',family_id='SOFTWARE_FAMILY',namespace_id='SOFTWARE_NAMESPACE'),
+            authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+        bindings=dict(profile_sha256=DIGEST,declaration_sha256=sha(self.declaration),source_revision_sha256='c'*64,
+                      original_seven_sha256='d'*64,measured_budget_sha256='e'*64)
+        budget=campaign.prepare(bindings=bindings,allowances_ns=allowances)
+        self.profile={'_plan':self.plan}
+        class Backend:pass
+        class Phase:
+            def __init__(self,*args,**kwargs):
+                events.append('source.prepare');assert kwargs['namespace_admission_sha256']==NSHA
+            @contextmanager
+            def open(self):
+                events.append('source.open')
+                try:yield NS()
+                except BaseException as error:
+                    fixture.seen_source_error=error;events.append('source.failure');raise
+                else:events.append('source.bank_closed')
+                finally:
+                    events.append('source.close')
+                    if fixture.cleanup_failure:raise OSError('SOFTWARE source cleanup')
+            def close(self):events.append('source.close')
+        class Preparation:
+            def __init__(self,**kwargs):
+                events.append('native.prepare');self._root=kwargs['output_root'];self._until=kwargs['deadline_ns'];self._output_fd=17
+                self.scope=dict(scope='SOFTWARE');fixture.preparation=self
+            def spawn_waiting(self,**kwargs):
+                events.append('native.spawn');assert kwargs['execution_admission_sha256']=='f'*64
+                fixture.waiting=Waiting();return fixture.waiting
+            def close(self):events.append('native.preparation.close')
+        class Waiting:
+            def __init__(self):self._worker=object();self._channels=[('source',None),('checkpoint',None)];self._closed=False
+            def close(self):
+                if not self._closed:events.append('native.close');self._closed=True
+        class Store:
+            @classmethod
+            def initialize(cls,root,**kwargs):events.append('store.initialize');root.mkdir();return '1'*64
+            def __init__(self,*args,**kwargs):events.append('store.open')
+            def close(self):events.append('store.close')
+        class Environment:
+            def place_waiting(self,worker):events.append('native.place')
+            def restore(self):events.append('environment.restore')
+        class Platform:
+            closed=False
+            def register_worker(self,worker,**kwargs):events.append('native.register')
+            def restore(self):
+                events.append('platform.restore');self.closed=True
+                if fixture.cleanup_failure:raise OSError('SOFTWARE restore cleanup')
+        class Parent:
+            def __init__(self,*args,**kwargs):
+                self.role='checkpoint' if 'store' in kwargs else 'source';events.append(self.role+'.parent')
+                if self.role=='checkpoint':
+                    assert kwargs['maximum_retention_ns']==sum(fixture.plan['native_budgets'][key]
+                        for key in ('worker_ns','checkpoint_ns','feedback_ns'))
+                self.armed=False;self.lifetime=None
+            def bind_platform(self,value):self.armed=True;events.append(self.role+'.arm')
+            def bind_lifetime(self,value):self.lifetime=value;events.append(self.role+'.lifetime')
+            def close(self):events.append(self.role+'.channel.close')
+        class Session:
+            def __init__(self,token,**kwargs):
+                events.append('session.prepare');self.kwargs=kwargs;self.ran=False;fixture.session=self
+                assert kwargs['raw_backend'] is fixture.admitted.raw_backend
+                assert {key:kwargs[key] for key in fixture.plan['retention_limits']}==fixture.plan['retention_limits']
+                assert len(kwargs['analysis_by_capture'])==360
+                assert all(kwargs[key].armed and kwargs[key].lifetime is fixture.waiting for key in ('source_parent','checkpoint_parent'))
+            def run(self):
+                events.append('session.run')
+                if fixture.failure=='body':raise fixture.error
+                self.ran=True;fixture.waiting.close();fixture.platform.restore();return {'status':'RETAINED_PENDING_FINAL_CUSTODY'}
+        class Final:
+            def __init__(self,**kwargs):
+                events.append('final.prepare');assert not kwargs['session'].ran;assert len(kwargs['controls_by_capture'])==360
+        class Exit:
+            def __init__(self,**kwargs):events.append('exit.prepare')
+            def execute(self):
+                events.append('exit.execute');assert fixture.session.ran and fixture.platform.closed and fixture.waiting._closed
+                return dict(status='STOPPED',final_family_complete=False,controller_process_exit_verified=False)
+        def q15_prepare(**kwargs):
+            events.append('q15.prepare');return NS(execute=q15_execute)
+        def q15_execute(**kwargs):
+            events.append('q15.complete')
+            assert kwargs['signer']==fixture.admitted.sign
+            if fixture.failure=='q15':raise fixture.error
+            return NS(prepared=NS(owner=fixture.platform))
+        def admit(preparation,store,q15):
+            events.append('execution.admit');assert 'q15.complete' in events and 'native.spawn' not in events
+            return 'f'*64
+        def close_admitted():
+            events.append('admission.close')
+            if fixture.cleanup_failure:raise OSError('SOFTWARE admission cleanup')
+        self.admitted=NS(profile=self.profile,plan=self.plan,base=NS(view=lambda:NS()),declaration=self.declaration,
+            images={key:object() for key in ('cpu_prefetch_stage18_worker','cpu_prefetch_stage18_pilot_exact_tool',
+                                        'cpu_prefetch_q15_clock_qualification_tool','cpu_prefetch_runner')},
+            codec=object(),reference_joiner=object(),codec_owners=(object(),),budget=budget,
+            namespace_admission_sha256=NSHA,profile_sha256=DIGEST,operator_revision='a'*40,native_revision='b'*40,
+            source_revision_sha256=bindings['source_revision_sha256'],original_seven_sha256=bindings['original_seven_sha256'],
+            raw_backend=Backend(),close=close_admitted,admit_execution=admit,sign=lambda path:path,q15_deadline_ns=None,
+            observed_resources=dict(page_bytes=4096))
+        contexts=[dict(shared_context_ordinal=ordinal,requested_geometry=dict(capacity=4,cache_line_bytes=64,base_page_bytes=4096)) for ordinal in range(12)]
+        captures=[dict(execution_ordinal=ordinal,phases=[dict(producer_attempt_limit=8,consumer_poll_limit=20,drain_duration_ticks=1000)]*2) for ordinal in range(360)]
+        def resources():
+            return dict(controller_stack=dict(requested_base_page_bytes=4096),workers={
+                key:dict(requested_base_page_bytes=4096) for key in ('producer_stack','consumer_stack')})
+        family=dict(ceiling_request=dict(captures=[dict(execution_ordinal=ordinal,shared_context_ordinal=ordinal%12,
+            resources=resources(),monitoring={},hardware=dict(declared_prestate=self.plan['declared_prestate'])) for ordinal in range(360)]))
+        def platform_prepare(**kwargs):events.append('platform.prepare');fixture.platform=Platform();return fixture.platform
+        def environment_prepare(**kwargs):events.append('environment.prepare');return Environment()
+        def qualify(**kwargs):events.append('clocks');fixture.clock_args=kwargs;assert fixture.admitted.q15_deadline_ns==kwargs['deadline_ns'];return NS()
+        self.components=NS(campaign=campaign,operator=NS(_TOKEN=object(),_SourcePhase=Phase,SourceLimits=lambda **options:NS(**options),
+            parallel=NS(Resources=lambda cpus,limits:NS(cpus=cpus,limits=limits)),pool=NS(Limits=lambda **options:NS(**options)),
+            compile_requests=lambda *arguments,**options:(contexts,captures),inputs=NS(verify=lambda declaration,**options:declaration),archive=NS(sha=lambda value:service.need(type(value)is str and len(value)==64,'SHA'))),
+            exact=NS(prepare=lambda **options:family,describe=lambda **options:dict(report=dict(captures=[dict(producer_attempt_limits=[3,3],
+                phase_capacity=[dict(producer_primary_rows=3,consumer_primary_rows=3)]*2,expected_layout={})]*360))),
+            arena=NS(compile_context=lambda *arguments,**options:NS()),tail=NS(compile_population=lambda *arguments,**options:NS()),
+            native=NS(Preparation=Preparation,sha=sha),store=NS(Store=Store,prior=NS(base=NS(Limits=lambda **options:NS(**options)))),
+            isolation=NS(EVIDENCE=root/'campaign'/'isolation',prepare=environment_prepare),
+            platform=NS(monitored_family=lambda value:value,RECOVERY_SCRIPT=root/'stop.py',stop_post_script=lambda:b'SOFTWARE',
+                runtime=NS(ImageBinding=lambda *arguments:NS()),hashlib=hashlib,verify_supervision=lambda **options:NS(),prepare=platform_prepare),
+            clocks=NS(QUALIFICATION_NS=1800*10**9,CLEANUP_NS=60*10**9,qualify_clocks=qualify),q15=NS(prepare=q15_prepare),
+            channels=NS(SourceParent=Parent,CheckpointParent=Parent),
+            driver=NS(RECOVERY_NS=60*10**9,EXIT_RESERVE_NS=600*10**9,_TOKEN=object(),Session=Session,
+                cycle=NS(joined=NS(Limits=lambda **options:NS(**options),encoded=NS(live=NS(reader=NS(Limits=lambda **options:NS(**options))))))),
+            final=NS(Preparation=Final,capture=NS(Limits=lambda **options:NS(**options))),exit=NS(Preparation=Exit),reconcile=NS(NativeReconciler=Backend))
+        def authenticate(digest,action):events.append('authenticate');assert digest==DIGEST;return self.profile
+        def preflight(profile,deadline_ns):events.append('preflight');return self.admitted
+        self.admission=NS(authenticate=authenticate,preflight=preflight)
+
+    @contextmanager
+    def patched(self):
+        with patch.object(service,'_load_admission',return_value=self.admission),patch.object(service,'_activate_source'),patch.object(service,'_components',return_value=self.components):yield
+
+
+class ServiceTests(unittest.TestCase):
+    def setUp(self):
+        actual=campaign._ancestor_info
+        def ancestor(path):
+            info=actual(path)
+            if str(path) in ('/','/tmp','/home') and info.st_uid==65534:
+                return NS(st_uid=0,st_mode=info.st_mode)
+            return info
+        guard=patch.object(campaign,'_ancestor_info',side_effect=ancestor)
+        guard.start();self.addCleanup(guard.stop)
+
+    def fixture(self,**kwargs):
+        temporary=tempfile.TemporaryDirectory(prefix='stage18-service-SOFTWARE-');self.addCleanup(temporary.cleanup)
+        return Fixture(Path(temporary.name),**kwargs)
+
+    def test_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run(self):
+        fixture=self.fixture()
+        with fixture.patched():result=service.execute('run',DIGEST)
+        self.assertEqual(result['status'],'STOPPED');events=fixture.events
+        for earlier,later in (('authenticate','preflight'),('q15.complete','execution.admit'),('execution.admit','native.spawn'),
+                              ('native.register','source.arm'),('checkpoint.lifetime','session.prepare'),
+                              ('session.prepare','final.prepare'),('final.prepare','exit.prepare'),('exit.prepare','session.run'),
+                              ('session.run','exit.execute'),('exit.execute','store.close'),('exit.execute','source.close'),('source.close','admission.close')):
+            self.assertLess(events.index(earlier),events.index(later),(earlier,later,events))
+        start=json.loads((fixture.root/'campaign/start.json').read_bytes())
+        self.assertEqual(start['end_monotonic_ns']-start['started_monotonic_ns'],campaign.CAP_NS)
+        self.assertEqual(events.count('execution.admit'),1);self.assertEqual(events.count('native.spawn'),1)
+
+    def test_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances(self):
+        fixture=self.fixture()
+        with fixture.patched():service.execute('run',DIGEST)
+        args=fixture.clock_args;plan=fixture.plan
+        self.assertLess(args['near_deadline_ns'],args['far_deadline_ns']);self.assertLess(args['far_deadline_ns'],args['deadline_ns'])
+        self.assertGreaterEqual(args['deadline_ns']-args['far_deadline_ns'],plan['allowances_ns']['q15'])
+        self.assertEqual(fixture.admitted.q15_deadline_ns,args['deadline_ns'])
+
+    def test_qualification_failure_restores_without_fork_or_execution_admission(self):
+        fixture=self.fixture(failure='q15')
+        with fixture.patched(),self.assertRaises(ValueError) as caught:service.execute('run',DIGEST)
+        self.assertIs(caught.exception,fixture.error);self.assertNotIn('native.spawn',fixture.events)
+        self.assertNotIn('execution.admit',fixture.events);self.assertIn('platform.restore',fixture.events)
+        self.assertIs(fixture.seen_source_error,fixture.error);self.assertNotIn('source.bank_closed',fixture.events)
+
+    def test_first_body_failure_survives_restoration_source_and_admission_cleanup_failures(self):
+        fixture=self.fixture(failure='body',cleanup_failure=True)
+        with fixture.patched(),self.assertRaises(ValueError) as caught:service.execute('run',DIGEST)
+        self.assertIs(caught.exception,fixture.error);self.assertTrue(fixture.waiting._closed)
+        self.assertIs(fixture.seen_source_error,fixture.error);self.assertIn('admission.close',fixture.events)
+        self.assertNotIn('exit.execute',fixture.events);self.assertNotIn('source.bank_closed',fixture.events)
+        self.assertTrue(any('restore cleanup' in note for note in fixture.error.__notes__))
+        self.assertTrue(any('source cleanup' in note for note in fixture.error.__notes__))
+        self.assertTrue(any('admission cleanup' in note for note in fixture.error.__notes__))
+
+    def test_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure(self):
+        fixture=self.fixture(failure='body');original=signal.getsignal(signal.SIGTERM)
+        original_close=fixture.components.store.Store.close
+        def store_close(self):os.kill(os.getpid(),signal.SIGTERM);original_close(self)
+        with fixture.patched(),patch.object(fixture.components.store.Store,'close',store_close),self.assertRaises(ValueError) as caught:service.execute('run',DIGEST)
+        self.assertIs(caught.exception,fixture.error);self.assertTrue(fixture.waiting._closed);self.assertTrue(fixture.platform.closed)
+        self.assertIs(signal.getsignal(signal.SIGTERM),original)
+
+    def test_first_signal_remains_primary_when_repeated_during_body_unwind(self):
+        fixture=self.fixture();original=signal.getsignal(signal.SIGTERM)
+        def interrupted_run(self):
+            try:os.kill(os.getpid(),signal.SIGTERM)
+            finally:os.kill(os.getpid(),signal.SIGHUP)
+        with fixture.patched(),patch.object(fixture.components.driver.Session,'run',interrupted_run),self.assertRaises(service.Error) as caught:
+            service.execute('run',DIGEST)
+        self.assertIn('signal '+str(signal.SIGTERM),str(caught.exception))
+        self.assertTrue(any(str(signal.SIGHUP) in note for note in caught.exception.__notes__))
+        self.assertTrue(fixture.waiting._closed);self.assertTrue(fixture.platform.closed)
+        self.assertIs(fixture.seen_source_error,caught.exception)
+        self.assertIs(signal.getsignal(signal.SIGTERM),original)
+
+    def test_unauthenticated_or_incomplete_admission_never_constructs_window(self):
+        fixture=self.fixture();fixture.admission.authenticate=lambda *arguments:(unused for unused in ()).throw(ValueError('SOFTWARE unauthenticated'))
+        with fixture.patched(),self.assertRaisesRegex(ValueError,'unauthenticated'):service.execute('run',DIGEST)
+        self.assertFalse((fixture.root/'campaign').exists());self.assertNotIn('preflight',fixture.events)
+        fixture=self.fixture();fixture.admitted.raw_backend=None
+        with fixture.patched(),self.assertRaisesRegex(service.Error,'native reconciler'):service.execute('run',DIGEST)
+        self.assertFalse((fixture.root/'campaign').exists());self.assertEqual(fixture.events[-1],'admission.close')
+        fixture=self.fixture();del fixture.admitted.close
+        with fixture.patched(),self.assertRaisesRegex(service.Error,'complete actual admission') as caught:
+            service.execute('run',DIGEST)
+        self.assertFalse((fixture.root/'campaign').exists())
+        self.assertTrue(any('admission owner close' in note for note in caught.exception.__notes__))
+        fixture=self.fixture();fixture.plan['source_limits']['maximum_pair_loading_ns']=2*10**9
+        with fixture.patched(),self.assertRaisesRegex(service.Error,'source-pair lifetime'):
+            service.execute('run',DIGEST)
+        self.assertFalse((fixture.root/'campaign').exists())
+
+    def test_check_authenticates_and_closes_without_window_or_source_permission_consumption(self):
+        fixture=self.fixture()
+        with fixture.patched():result=service.execute('check',DIGEST)
+        self.assertFalse(result['operational_window_started']);self.assertFalse((fixture.root/'campaign').exists())
+        self.assertEqual(fixture.events,['authenticate','preflight','admission.close'])
+
+    def test_complete_component_imports_precede_supervised_preflight(self):
+        fixture=self.fixture()
+        def components():
+            fixture.events.append('complete.components')
+            return fixture.components
+        with fixture.patched(),patch.object(service,'_components',side_effect=components):
+            service.execute('check',DIGEST)
+        self.assertEqual(fixture.events,['authenticate','complete.components','preflight','admission.close'])
+
+    def test_expired_epoch_authority_stops_before_window_and_sources(self):
+        fixture=self.fixture();fixture.plan['authorization']['expires_at_epoch_seconds']=int(time.time())+323120
+        with fixture.patched(),self.assertRaisesRegex(ValueError,'original four-day window'):
+            service.execute('run',DIGEST)
+        self.assertFalse((fixture.root/'campaign').exists())
+        self.assertNotIn('source.author',fixture.events)
+
+    def test_exit_authenticates_but_does_not_replay_preflight_or_start_any_window(self):
+        fixture=self.fixture();fixture.components.exit.observe=lambda **options:dict(status='EXIT_CHECKED',**options)
+        with fixture.patched():result=service.execute('exit',DIGEST)
+        self.assertEqual(result['operator_profile_sha256'],DIGEST);self.assertEqual(fixture.events,['authenticate'])
+
+    def test_working_directory_and_pythonpath_cannot_shadow_cli_stdlib(self):
+        with tempfile.TemporaryDirectory(prefix='service-shadow-SOFTWARE-') as name:
+            for module in ('json','argparse'):(Path(name)/(module+'.py')).write_text("raise RuntimeError('SOFTWARE SHADOW EXECUTED')\n")
+            result=subprocess.run([sys.executable,'-B',str(ROOT/'tools/stage18_demo_service_v1.py'),'--help'],cwd=name,
+                env=dict(os.environ,PYTHONPATH=name,PYTHONDONTWRITEBYTECODE='1'),capture_output=True,timeout=10)
+            self.assertEqual(result.returncode,0,result.stderr);self.assertNotIn(b'SHADOW EXECUTED',result.stderr)
+
+    def test_real_compiled_requests_project_exact_capacities_without_changing_family(self):
+        import copy
+        import time
+        import stage18_demo_operator_v1 as operator
+        from test_stage18_demo_input_v1 import fixture
+        until=time.monotonic_ns()+60*10**9
+        declaration=operator.inputs.build(**fixture(),deadline_ns=until)
+        contexts,captures=operator.compile_requests(declaration,declared_prestate=[dict(cpu=ordinal,value=0) for ordinal in (0,1,8)],deadline_ns=until)
+        row=captures[0];saved=copy.deepcopy(row)
+        exact=dict(phase_capacity=[dict(producer_primary_rows=row_capacity,consumer_primary_rows=row_capacity)
+                                  for row_capacity in (3,7)],expected_layout={})
+        geometry=contexts[declaration['captures'][0]['shared_context_ordinal']]['requested_geometry']
+        result=service._control_request(row,exact,geometry,4096)
+        self.assertEqual(row,saved)
+        self.assertEqual(result['resources']['phase_capacity'],exact['phase_capacity'])
+        for stack in (result['resources']['controller_stack'],*result['resources']['workers'].values()):
+            self.assertIn('verified_base_page_bytes',stack);self.assertNotIn('requested_base_page_bytes',stack)
+        self.assertEqual(result['hardware_control']['prestate'],saved['hardware']['declared_prestate'])
+        self.assertEqual(result['expected_hardware_cpus'],[0,1,8])
+        with self.assertRaisesRegex(service.Error,'actual OS readback'):service._control_request(row,exact,geometry,8192)
+        with self.assertRaisesRegex(service.Error,'readback required'):service._control_request(row,exact,geometry,None)
+
+
+if __name__=='__main__':unittest.main()

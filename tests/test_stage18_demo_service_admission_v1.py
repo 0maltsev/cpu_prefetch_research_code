@@ -1,0 +1,180 @@
+"""Bounded pre-Window admission tests; original trust/signer are explicit doubles."""
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
+import stage18_demo_service_admission_v1 as admission
+
+
+class AdmissionTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary=tempfile.TemporaryDirectory();self.addCleanup(self.temporary.cleanup)
+        self.root=Path(self.temporary.name);self.deadline=time.monotonic_ns()+10*10**9
+
+    def permission(self,action):
+        declaration=json.loads((ROOT/admission.DECLARATION).read_bytes())
+        declaration_sha=admission.sha(admission.canonical(declaration))
+        budget=SimpleNamespace(sha256='b'*64,snapshot=lambda:{'bindings':{'declaration_sha256':declaration_sha}})
+        return SimpleNamespace(declaration=declaration,budget=budget,profile={'_action':action},
+            profile_sha256='a'*64,original_seven_sha256='c'*64,observed_resources={'SOFTWARE_BOUNDARY_DOUBLE':True},
+            trust={'SOFTWARE_BOUNDARY_DOUBLE':True},permit_epoch=None)
+
+    def test_check_does_not_reserve_or_sign_and_uses_actual_parent_identity(self):
+        owner=self.permission('check')
+        with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed') as signer:
+            admission._source_permission(owner,self.root.stat(),self.deadline)
+        self.assertEqual(list(self.root.iterdir()),[]);signer.assert_not_called()
+        self.assertIsNone(owner.permit_epoch)
+        self.assertRegex(owner.namespace_admission_sha256,'^[0-9a-f]{64}$')
+
+    def test_run_durably_reserves_all_101_namespaces_once_before_window(self):
+        owner=self.permission('run');info=self.root.stat()
+        with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed') as signer:
+            admission._source_permission(owner,info,self.deadline)
+            file=self.root/'source-admission-01.json';raw=file.read_bytes();record=json.loads(raw)
+            self.assertEqual(record['data_parent_identity'],[info.st_dev,info.st_ino])
+            self.assertEqual(len(record['prospective_namespace_ids']),101)
+            self.assertEqual(len(set(record['prospective_namespace_ids'])),101)
+            self.assertFalse(record['automatic_retry_allowed'])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),owner.namespace_admission_sha256)
+            self.assertEqual(file.stat().st_mode&0o777,0o400)
+            self.assertEqual(admission.epoch(file.stat()),owner.permit_epoch)
+            signer.assert_called_once_with(file,owner.trust,self.deadline)
+            with self.assertRaises(FileExistsError):admission._source_permission(owner,info,self.deadline)
+            self.assertEqual(file.read_bytes(),raw)
+
+    def test_signing_failure_retains_the_attempt_and_does_not_return_admission(self):
+        owner=self.permission('run')
+        with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed',side_effect=ValueError('SOFTWARE signer failed')):
+            with self.assertRaisesRegex(ValueError,'signer failed'):
+                admission._source_permission(owner,self.root.stat(),self.deadline)
+        self.assertTrue((self.root/'source-admission-01.json').exists())
+        self.assertIsNone(owner.permit_epoch)
+
+    def test_duplicate_namespace_wrong_declaration_and_expired_scope_do_not_reserve(self):
+        for failure in ('namespace','declaration','deadline'):
+            with self.subTest(failure=failure):
+                owner=self.permission('run');deadline=self.deadline
+                if failure=='namespace':
+                    owner.declaration['schedules'][1]['namespace_id']=owner.declaration['schedules'][0]['namespace_id']
+                    owner.budget.snapshot=lambda:{'bindings':{'declaration_sha256':admission.sha(admission.canonical(owner.declaration))}}
+                elif failure=='declaration':owner.budget.snapshot=lambda:{'bindings':{'declaration_sha256':'d'*64}}
+                else:deadline=1
+                with patch.object(admission,'DATA',self.root),self.assertRaises(admission.Error):
+                    admission._source_permission(owner,self.root.stat(),deadline)
+                self.assertEqual(list(self.root.iterdir()),[])
+
+    def test_exclusive_save_never_replaces_existing_evidence(self):
+        file=self.root/'evidence.json';digest=admission._save(file,{'status':'SOFTWARE'})
+        self.assertEqual(digest,hashlib.sha256(file.read_bytes()).hexdigest())
+        with self.assertRaises(FileExistsError):admission._save(file,{'status':'changed'})
+        self.assertEqual(json.loads(file.read_bytes()),{'status':'SOFTWARE'})
+
+    def test_json_duplicate_keys_nonfinite_and_escape_paths_reject(self):
+        for raw in (b'{"a":1,"a":2}',b'{"value":NaN}'):
+            with self.subTest(raw=raw),self.assertRaises(admission.Error):admission.parse(raw)
+        for name in ('../escape','/absolute','parent/../escape','./relative'):
+            with self.subTest(name=name),self.assertRaises(admission.Error):admission._leaf(name)
+
+    def test_namespace_lease_owner_rejects_replaced_profile_and_changed_permission(self):
+        package=self.root/'package';package.mkdir();profile=package/'profile.json';profile.write_bytes(b'profile')
+        lock=self.root/'admission.lock';descriptor=os.open(lock,os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
+        self.addCleanup(os.close,descriptor);fcntl.flock(descriptor,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        owner=admission.Prepared();owner.pid=os.getpid();owner.thread=threading.get_ident();owner.closed=False
+        owner.lock=descriptor;owner.lock_epoch=admission.epoch(os.fstat(descriptor));owner.permit_epoch=None
+        owner.profile={'_profile_epoch':list(admission.epoch(profile.stat()))};owner.base=SimpleNamespace(view=lambda:None)
+        owner.plan={'SOFTWARE_LIMIT':123};owner.trust={'SOFTWARE_TRUST':'original'};owner._state_raw=owner._state()
+        with patch.object(admission,'DATA',self.root),patch.object(admission,'PACKAGE',package):
+            owner._guard()
+            owner.plan['SOFTWARE_LIMIT']=124
+            with self.assertRaisesRegex(admission.Error,'binding changed'):owner._guard()
+            owner.plan['SOFTWARE_LIMIT']=123;owner.trust['SOFTWARE_TRUST']='changed'
+            with self.assertRaisesRegex(admission.Error,'binding changed'):owner._guard()
+            owner.trust['SOFTWARE_TRUST']='original'
+            owner.thread=-1
+            with self.assertRaises(admission.Error):owner._guard()
+            owner.thread=threading.get_ident()
+            permit=self.root/'source-admission-01.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
+            owner._guard();permit.write_bytes(b'changed')
+            with self.assertRaisesRegex(admission.Error,'permission changed'):owner._guard()
+            owner.permit_epoch=None;profile.write_bytes(b'changed')
+            with self.assertRaisesRegex(admission.Error,'profile changed'):owner._guard()
+
+    def test_authorization_covers_original_window_not_only_allocated_work(self):
+        now=1_000_000*admission.NS
+        plan={'authorization':{'issued_at_epoch_seconds':999_999,'expires_at_epoch_seconds':1_346_203}}
+        admission._window_coverage(plan,now,600*admission.NS)
+        for field,value in (('issued_at_epoch_seconds',1_000_001),('expires_at_epoch_seconds',1_346_202),
+                            ('expires_at_epoch_seconds',1_323_120)):
+            with self.subTest(field=field,value=value):
+                changed={'authorization':dict(plan['authorization'],**{field:value})}
+                with self.assertRaisesRegex(admission.Error,'original four-day window'):
+                    admission._window_coverage(changed,now,600*admission.NS)
+
+    def test_fixed_signer_uses_original_verifier_and_rejects_saved_signature(self):
+        import stage17_s180_q15_authority_v1 as authority
+        file=self.root/'permission.json';file.write_bytes(b'permission');signature=Path(str(file)+'.sig')
+        result=SimpleNamespace(returncode=0,stdout=b'',stderr=b'')
+        def signed(*arguments,**keywords):
+            signature.write_bytes(b'SOFTWARE signature, not cryptographic authority')
+            return result
+        with patch.object(admission.subprocess,'run',side_effect=signed) as process,\
+             patch.object(admission,'read',return_value=b'permission'),\
+             patch.object(authority.pilot.signatures,'_verify_signature') as verify:
+            self.assertEqual(admission._signed(file,{'SOFTWARE_TRUST':True},self.deadline),signature)
+            verify.assert_called_once_with(b'permission',signature,{'SOFTWARE_TRUST':True})
+            self.assertEqual(signature.stat().st_mode&0o777,0o400)
+            self.assertEqual(process.call_args.args[0][:4],['/usr/bin/ssh-keygen','-Y','sign','-f'])
+            self.assertLessEqual(process.call_args.kwargs['timeout'],30)
+            with self.assertRaisesRegex(admission.Error,'existing signature'):admission._signed(file,{},self.deadline)
+            self.assertEqual(process.call_count,1)
+
+    def test_hard_preflight_deadline_exits_without_proceeding_or_starting_window(self):
+        code="import sys,time;sys.path.insert(0,sys.argv[1]);import stage18_demo_service_admission_v1 as admission\nwith admission._hard_preflight_deadline(time.monotonic_ns()+50_000_000):time.sleep(10)\nprint('SHOULD_NOT_PROCEED')"
+        result=subprocess.run([sys.executable,'-B','-c',code,str(ROOT/'tools')],capture_output=True,timeout=5)
+        self.assertEqual(result.returncode,124)
+        self.assertIn(b'no Window/source/qualification admitted',result.stderr)
+        self.assertNotIn(b'SHOULD_NOT_PROCEED',result.stdout)
+
+    def test_successful_preflight_alarm_is_restored_and_existing_alarm_rejects(self):
+        with admission._hard_preflight_deadline(self.deadline):pass
+        self.assertEqual(signal.getsignal(signal.SIGALRM),signal.SIG_DFL)
+        self.assertEqual(signal.getitimer(signal.ITIMER_REAL),(0.0,0.0))
+        previous=signal.signal(signal.SIGALRM,lambda number,frame:None)
+        try:
+            with self.assertRaisesRegex(admission.Error,'unowned alarm'):
+                with admission._hard_preflight_deadline(self.deadline):pass
+        finally:signal.signal(signal.SIGALRM,previous)
+
+    def test_dependency_versions_and_loaded_modules_must_use_private_qualified_package(self):
+        import importlib
+        import importlib.metadata
+        versions={'jsonschema':'4.26.0','attrs':'26.1.0','rpds-py':'2026.5.1',
+                  'referencing':'0.37.0','jsonschema-specifications':'2025.9.1'}
+        directory=self.root/'python';directory.mkdir();module_file=directory/'SOFTWARE.py';module_file.write_bytes(b'')
+        with patch.object(admission,'PACKAGE',self.root),patch.object(importlib.metadata,'version',side_effect=versions.__getitem__),\
+             patch.object(importlib,'import_module',return_value=SimpleNamespace(__file__=str(module_file))):
+            result=admission._python_dependencies()
+            self.assertEqual(result['versions'],versions);self.assertEqual(len(result['module_paths']),7)
+            self.assertFalse(result['system_packages_modified'])
+            versions['rpds-py']='0.27.1'
+            with self.assertRaisesRegex(admission.Error,'version differs'):admission._python_dependencies()
+            versions['rpds-py']='2026.5.1'
+            with patch.object(importlib,'import_module',return_value=SimpleNamespace(__file__=__file__)),\
+                 self.assertRaisesRegex(admission.Error,'escaped qualified private'):admission._python_dependencies()
+
+
+if __name__=='__main__':unittest.main()

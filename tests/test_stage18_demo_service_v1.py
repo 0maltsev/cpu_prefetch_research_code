@@ -292,6 +292,11 @@ class ServiceTests(unittest.TestCase):
             service.execute('check',DIGEST)
         self.assertEqual(fixture.events,['authenticate','complete.components','preflight','admission.close'])
 
+    def test_cold_reference_join_is_in_the_original_recovery_import_closure(self):
+        code="import sys;from pathlib import Path;sys.path.insert(0,sys.argv[1]+'/tools');import stage18_demo_service_v1 as service;service.SOURCE=sys.argv[1];components=service._components();assert components.reference_join is sys.modules['stage18_reference_join_v1'];before=set(components.platform._dependency_sources());from stage18_reference_join_v1 import ReferenceJoiner;assert set(components.platform._dependency_sources())==before"
+        result=subprocess.run([sys.executable,'-B','-c',code,str(ROOT)],capture_output=True,timeout=10)
+        self.assertEqual(result.returncode,0,result.stderr)
+
     def test_expired_epoch_authority_stops_before_window_and_sources(self):
         fixture=self.fixture();fixture.plan['authorization']['expires_at_epoch_seconds']=int(time.time())+323120
         with fixture.patched(),self.assertRaisesRegex(ValueError,'original four-day window'):

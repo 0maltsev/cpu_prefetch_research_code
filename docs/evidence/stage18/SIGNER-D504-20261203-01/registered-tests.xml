@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-g++"
+	tests="3"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="archlinux"
+	time="5"
+	timestamp="2026-12-03T00:33:07"
+	>
+	<testcase name="runner.stage18_demo_service_plan_v1" classname="runner.stage18_demo_service_plan_v1" time="0.344598" status="run">
+		<properties>
+			<property name="cmake_labels" value="admission;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.213s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_service_admission_v1" classname="runner.stage18_demo_service_admission_v1" time="0.550976" status="run">
+		<properties>
+			<property name="cmake_labels" value="admission;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.417s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_service_v1" classname="runner.stage18_demo_service_v1" time="4.42209" status="run">
+		<properties>
+			<property name="cmake_labels" value="admission;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>..............
+----------------------------------------------------------------------
+Ran 14 tests in 4.270s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

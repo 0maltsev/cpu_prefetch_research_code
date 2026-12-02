@@ -91,6 +91,7 @@ def _components():
     import stage18_demo_finalization_v1 as final
     import stage18_demo_exit_v1 as exit_check
     import stage18_reconcile_native_v1 as reconcile
+    import stage18_reference_join_v1 as reference_join
     for name, module in tuple(sys.modules.items()):
         if name.startswith(('stage17_', 'stage18_')):
             path = getattr(module, '__file__', None)
@@ -99,7 +100,7 @@ def _components():
     return SimpleNamespace(operator=operator, campaign=operator.campaign, exact=exact,
         arena=arena, tail=tail, native=native, store=store, platform=platform,
         isolation=platform.isolation, clocks=clocks, q15=q15, channels=channels,
-        driver=driver, final=final, exit=exit_check, reconcile=reconcile)
+        driver=driver, final=final, exit=exit_check, reconcile=reconcile, reference_join=reference_join)
 
 
 def _uint(value, label):

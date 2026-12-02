@@ -32,7 +32,8 @@ NATIVE_REVISION='aaac33b769c525698e450766a400c70fc6b21815'
 QUALIFIED='docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01'
 PYTHON=Path('/usr/bin/python3.14')
 KEY=Path('/home/omaltsev/.ssh/id_ed25519')
-SIGNATURE_NAMESPACE='cpu-prefetch-stage17'
+SIGNATURE_NAMESPACE='stage17-owner-acceptance'
+SIGNATURE_PRINCIPAL='maltsev.oiu@phystech.edu'
 PROFILE_SCHEMA='cpu-prefetch-stage18-demo-service-profile/1'
 PLAN_SCHEMA='cpu-prefetch-stage18-demo-service-plan/1'
 MAX_PROFILE=8*1024**2
@@ -193,6 +194,10 @@ def _save(path,value):
 
 def _signed(path,trust,deadline):
     before(deadline)
+    measurements=trust.get('measurements',{})
+    need(measurements.get('principal')==SIGNATURE_PRINCIPAL
+         and measurements.get('sshsig_namespace')==SIGNATURE_NAMESPACE,
+         'original admitted signer principal/namespace differs')
     signature=Path(str(path)+'.sig')
     need(not os.path.lexists(signature),'existing signature cannot be adopted or overwritten')
     result=subprocess.run(['/usr/bin/ssh-keygen','-Y','sign','-f',str(KEY),'-n',SIGNATURE_NAMESPACE,str(path)],

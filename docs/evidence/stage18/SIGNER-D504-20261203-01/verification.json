@@ -1,0 +1,101 @@
+{
+  "actual_repaired_admission": false,
+  "files": [
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/plan-normal.log",
+      "sha256": "f982d11ba94b6db145c7532b14817be16bb6c52146a2d3853a97492f51899490",
+      "size_bytes": 112
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/admission-normal.log",
+      "sha256": "48ce8912ec1680231b63dcb3abad1577b048f12daa8168f2e0c40adb5a17e663",
+      "size_bytes": 112
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/service-normal.log",
+      "sha256": "b94f3fa43aa236535f14e707ee371cc50e4674d16869e7a4d811a5c32849886a",
+      "size_bytes": 113
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/plan-debug.log",
+      "sha256": "bddfe78f8fc08e1777955b2728038bf671a80dfbd5058c46d4fee32cc1050b5d",
+      "size_bytes": 112
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/admission-debug.log",
+      "sha256": "a15407564cedbbfba84bb0597820de42314cca2569ad151a1a7a0378cc7e07fb",
+      "size_bytes": 112
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/service-debug.log",
+      "sha256": "848976692754001707c8172eb7d488144d10e9337b8ae77f075387c5ca2c883d",
+      "size_bytes": 113
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/registered-tests.xml",
+      "sha256": "572b899a13c7bf6e9a7ed6e8f7d796e8e3733e9f1ead0920ec0a5c7476697e8e",
+      "size_bytes": 1394
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/registered-tests.log",
+      "sha256": "159d49afc6218c00335f328e85c2eba22e74242e423a69865550c567817b5d56",
+      "size_bytes": 803
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/failed-check-01.json",
+      "sha256": "6d48945a335f2135ca4b2a02ec4107b131fe3ba9ee3f0f79bf83b81922b7353a",
+      "size_bytes": 3567
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/initial-local-owner-fixture.log",
+      "sha256": "38d88ca65d87ed8e9fd2d94a0e41969c8ab7fe3d3f7eaa617180203e2a0fc3d1",
+      "size_bytes": 1909
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/stand-operator-tests.json",
+      "sha256": "2af0af59be5b09abf773c95d59b8eb186added1fe7b85406c2b163bd0886d881",
+      "size_bytes": 4265
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/stand-installation.json",
+      "sha256": "d51e9afe05ea381b81552e0c84b9c92dae455f1da1231ad184f491054819deb7",
+      "size_bytes": 64985
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/REPORT.md",
+      "sha256": "e075ec5139c84668cb336947058a2dc9ec0d6955157d5d83a603bfcf0db3081a",
+      "size_bytes": 2483
+    },
+    {
+      "path": "docs/evidence/stage18/SIGNER-D504-20261203-01/verify_packet.py",
+      "sha256": "a36d3343e95f7ea7b12ace34e1bd8d6218cbde02db3dc1630088114262fd908f",
+      "size_bytes": 1571
+    },
+    {
+      "path": "docs/decisions/0504-stage18-demo-original-signature-namespace.md",
+      "sha256": "2b96af8ec416e1f652ad07dec07f7bf22ef8968160b8f20870923f5bc698fead",
+      "size_bytes": 2612
+    },
+    {
+      "path": "tools/stage18_demo_service_v1.py",
+      "sha256": "6304c4be421bd7c16fb05bb0b6c4c36beff00a39d8b87475d3deaf971f845eed",
+      "size_bytes": 24980
+    },
+    {
+      "path": "tools/stage18_demo_service_admission_v1.py",
+      "sha256": "e4ff5f94d41ec113df127e380c51cbd463149d9fce777c38c7cabae379f2d231",
+      "size_bytes": 24856
+    },
+    {
+      "path": "tests/test_stage18_demo_service_v1.py",
+      "sha256": "c24f6f763842028139655af918d904e15f7782b233edf5fcd510a8819631ed42",
+      "size_bytes": 25017
+    },
+    {
+      "path": "tests/test_stage18_demo_service_admission_v1.py",
+      "sha256": "cb4308b2a2c9f36cfb8761330d2e8abaedd339a083b64d759567c4feb7c2fe2e",
+      "size_bytes": 14104
+    }
+  ],
+  "scientific_measurements": 0
+}

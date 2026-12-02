@@ -131,16 +131,45 @@ class AdmissionTests(unittest.TestCase):
         def signed(*arguments,**keywords):
             signature.write_bytes(b'SOFTWARE signature, not cryptographic authority')
             return result
+        trust={'measurements':{'principal':'maltsev.oiu@phystech.edu','sshsig_namespace':'stage17-owner-acceptance'}}
         with patch.object(admission.subprocess,'run',side_effect=signed) as process,\
              patch.object(admission,'read',return_value=b'permission'),\
              patch.object(authority.pilot.signatures,'_verify_signature') as verify:
-            self.assertEqual(admission._signed(file,{'SOFTWARE_TRUST':True},self.deadline),signature)
-            verify.assert_called_once_with(b'permission',signature,{'SOFTWARE_TRUST':True})
+            self.assertEqual(admission._signed(file,trust,self.deadline),signature)
+            verify.assert_called_once_with(b'permission',signature,trust)
             self.assertEqual(signature.stat().st_mode&0o777,0o400)
             self.assertEqual(process.call_args.args[0][:4],['/usr/bin/ssh-keygen','-Y','sign','-f'])
+            self.assertEqual(process.call_args.args[0][6],'stage17-owner-acceptance')
             self.assertLessEqual(process.call_args.kwargs['timeout'],30)
-            with self.assertRaisesRegex(admission.Error,'existing signature'):admission._signed(file,{},self.deadline)
+            with self.assertRaisesRegex(admission.Error,'existing signature'):admission._signed(file,trust,self.deadline)
             self.assertEqual(process.call_count,1)
+
+    def test_real_signer_uses_the_original_namespace_and_rejects_another_trust_role(self):
+        import stage17_s180_q15_authority_v1 as authority
+        key=self.root/'software-key'
+        subprocess.run(['/usr/bin/ssh-keygen','-q','-t','ed25519','-N','','-f',str(key)],check=True,timeout=10)
+        allowed=self.root/'allowed-signers'
+        allowed.write_text('maltsev.oiu@phystech.edu '+Path(str(key)+'.pub').read_text())
+        file=self.root/'challenge';file.write_bytes(b'SOFTWARE SIGNER TEST ONLY; NO AUTHORIZATION\n');file.chmod(0o600)
+        trust={'measurements':{'principal':'maltsev.oiu@phystech.edu','sshsig_namespace':'stage17-owner-acceptance'}}
+        def verify(payload,signature,original):
+            self.assertEqual(original,trust)
+            result=subprocess.run(['/usr/bin/ssh-keygen','-Y','verify','-f',str(allowed),'-I','maltsev.oiu@phystech.edu',
+                '-n','stage17-owner-acceptance','-s',str(signature)],input=payload,capture_output=True,timeout=10)
+            self.assertEqual(result.returncode,0,result.stderr)
+        def fixture_read(path,maximum,deadline):
+            self.assertLess(time.monotonic_ns(),deadline)
+            self.assertTrue(path.is_relative_to(self.root))
+            raw=path.read_bytes();self.assertLessEqual(len(raw),maximum)
+            return raw
+        with patch.object(admission,'KEY',key),patch.object(admission,'read',side_effect=fixture_read),\
+             patch.object(authority.pilot.signatures,'_verify_signature',side_effect=verify) as verifier:
+            signature=admission._signed(file,trust,self.deadline)
+            self.assertTrue(signature.exists());verifier.assert_called_once()
+            wrong=self.root/'wrong';wrong.write_bytes(b'SOFTWARE WRONG ROLE')
+            with self.assertRaisesRegex(admission.Error,'principal/namespace differs'):
+                admission._signed(wrong,{'measurements':dict(trust['measurements'],sshsig_namespace='cpu-prefetch-stage17')},self.deadline)
+            self.assertFalse(Path(str(wrong)+'.sig').exists())
 
     def test_hard_preflight_deadline_exits_without_proceeding_or_starting_window(self):
         code="import sys,time;sys.path.insert(0,sys.argv[1]);import stage18_demo_service_admission_v1 as admission\nwith admission._hard_preflight_deadline(time.monotonic_ns()+50_000_000):time.sleep(10)\nprint('SHOULD_NOT_PROCEED')"

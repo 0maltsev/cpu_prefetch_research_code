@@ -1,0 +1,19 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from Stage18Capture
+[ RUN      ] Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution
+[       OK ] Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution (10 ms)
+[ RUN      ] Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles
+[       OK ] Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles (9 ms)
+[ RUN      ] Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages
+[       OK ] Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages (9 ms)
+[ RUN      ] Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation
+[       OK ] Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation (9 ms)
+[ RUN      ] Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement
+[       OK ] Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement (9 ms)
+[----------] 5 tests from Stage18Capture (48 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (48 ms total)
+[  PASSED  ] 5 tests.

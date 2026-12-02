@@ -131,8 +131,10 @@ auto PilotCaptureDefinition::create(c::NativePilotCapturePlan plan,
       controls.environment_sources[i].path = state->paths[i];
     // The generic prospective seam rejects live shared views and inline sources.
     state->layout = c::prospective_native_pilot_layout(state->plan, state->data);
-    return Result::success(std::shared_ptr<const PilotCaptureDefinition>(
-        new PilotCaptureDefinition(std::move(state))));
+    auto definition = std::unique_ptr<PilotCaptureDefinition>(
+        new PilotCaptureDefinition(std::move(state)));
+    return Result::success(
+        std::shared_ptr<const PilotCaptureDefinition>(std::move(definition)));
   } catch (const std::exception& e) {
     return failure<std::shared_ptr<const PilotCaptureDefinition>>(e);
   }

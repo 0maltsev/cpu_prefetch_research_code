@@ -28,7 +28,7 @@ def deadline():return time.monotonic_ns()+90*10**9
 
 
 @contextmanager
-def case(*,full=False,dense_measurement=False):
+def case(*,full=False,dense_measurement=False,compaction_samples=(b'0\n',)*6):
     with tempfile.TemporaryDirectory(prefix='demo-original-software-') as name:
         base=Path(name);bank=base/'bank';bank.mkdir(mode=0o700);built=base/'constructed';built.mkdir(mode=0o700)
         root=base/'originals';root.mkdir(mode=0o700);scratch=base/'scratch';scratch.mkdir(mode=0o700)
@@ -45,6 +45,17 @@ def case(*,full=False,dense_measurement=False):
                 replay=arena.compile_context(d,shared_context_ordinal=d['captures'][0]['shared_context_ordinal'],geometry=dict(capacity=4096,cache_line_bytes=64,base_page_bytes=4096),
                     maximum_record_count=4096,maximum_replay_payload_bytes=32*4096+12,maximum_record_bytes=4096*64,deadline_ns=deadline(),valid_until_ns=time.monotonic_ns()+300*10**9)
                 f=capture(built,d,records,replay,full=full)
+                # Accepted D482 SOFTWARE retained monitor, no actual sysctl read.
+                import copy
+                import stage18_demo_retained_compaction_v1 as compaction
+                from test_stage17_discovery_environment import sample,call
+                if compaction_samples:
+                    index=len(f.monitoring['environment_sources']);plan=copy.deepcopy(compaction.PLAN)
+                    f.monitoring['environment_sources'].append(plan)
+                    normalized=copy.deepcopy(plan);normalized['path_bytes']=list(normalized.pop('path').encode())
+                    f.control['environment_preparations'].append(dict(attempted=True,released=True,stop=4,
+                        open=call(100),close=call(0),plan=normalized))
+                    f.control['environment_samples'].extend(sample(raw,plan,index,group) for group,raw in enumerate(compaction_samples))
                 if dense_measurement:
                     # Predetermined SOFTWARE service-latency ramp creates finite
                     # tail variance. It is not a hardware timing observation.

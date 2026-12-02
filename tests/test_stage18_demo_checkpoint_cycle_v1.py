@@ -24,8 +24,8 @@ class CycleTests(unittest.TestCase):
     def setUpClass(cls):old.DemoCaptureTests.setUpClass.__func__(cls)
 
     @contextmanager
-    def prepared(self,*,full=False,dense=False,admission_changes=None):
-        with case(full=full,dense_measurement=dense) as c:
+    def prepared(self,*,full=False,dense=False,admission_changes=None,compaction_samples=(b'0\n',)*6):
+        with case(full=full,dense_measurement=dense,compaction_samples=compaction_samples) as c:
             # This placeholder supplies only a prospective SOFTWARE timeout to
             # the old peer helper. The real cycle owns its actual live pair.
             until=SimpleNamespace(deadline_ns=deadline())

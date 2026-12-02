@@ -1,0 +1,23 @@
+test_bad_retained_phase_value_stops_analysis_before_archive_or_release (__main__.CycleGuardTests.test_bad_retained_phase_value_stops_analysis_before_archive_or_release) ... ok
+test_changed_control_at_last_ack_check_keeps_archives_and_never_acknowledges (__main__.CycleGuardTests.test_changed_control_at_last_ack_check_keeps_archives_and_never_acknowledges) ... ok
+test_changed_control_before_primary_release_preserves_originals_and_archive (__main__.CycleGuardTests.test_changed_control_before_primary_release_preserves_originals_and_archive) ... ok
+test_last_guard_crossing_checkpoint_deadline_never_sends_ack (__main__.CycleGuardTests.test_last_guard_crossing_checkpoint_deadline_never_sends_ack) ... ok
+test_live_guard_allows_original_archive_release_and_both_ack_checks (__main__.CycleGuardTests.test_live_guard_allows_original_archive_release_and_both_ack_checks) ... ok
+test_missing_retained_monitor_stops_demo_analysis_without_touching_originals (__main__.CycleGuardTests.test_missing_retained_monitor_stops_demo_analysis_without_touching_originals) ... ok
+test_enabled_readback_at_any_group_fails (__main__.RetainedTests.test_enabled_readback_at_any_group_fails) ... ok
+test_exact_approved_monitor_and_six_zero_snapshots (__main__.RetainedTests.test_exact_approved_monitor_and_six_zero_snapshots) ... ok
+test_failed_or_false_typed_raw_delivery_cannot_be_zero (__main__.RetainedTests.test_failed_or_false_typed_raw_delivery_cannot_be_zero) ... ok
+test_missing_duplicate_or_changed_plan_fails (__main__.RetainedTests.test_missing_duplicate_or_changed_plan_fails) ... ok
+test_no_whole_phase_or_continuous_state_claim_from_six_snapshots (__main__.RetainedTests.test_no_whole_phase_or_continuous_state_claim_from_six_snapshots) ... ok
+test_bound_parent_cannot_disable_guard_by_clearing_both_mutable_fields (__main__.SourceGuardTests.test_bound_parent_cannot_disable_guard_by_clearing_both_mutable_fields) ... ok
+test_changed_native_witness_permanently_rejects_source_transfer (__main__.SourceGuardTests.test_changed_native_witness_permanently_rejects_source_transfer) ... ok
+test_control_failure_before_offer_sends_no_handles_or_continuation (__main__.SourceGuardTests.test_control_failure_before_offer_sends_no_handles_or_continuation) ... ok
+test_control_failure_before_release_keeps_native_blocked_after_source_close (__main__.SourceGuardTests.test_control_failure_before_release_keeps_native_blocked_after_source_close) ... ok
+test_guard_crossing_loading_deadline_never_sends_offer (__main__.SourceGuardTests.test_guard_crossing_loading_deadline_never_sends_offer) ... ok
+test_registered_actual_peer_transfers_under_live_matching_platform (__main__.SourceGuardTests.test_registered_actual_peer_transfers_under_live_matching_platform) ... ok
+test_saved_owner_cannot_arm_a_guarded_source_channel (__main__.SourceGuardTests.test_saved_owner_cannot_arm_a_guarded_source_channel) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 73.867s
+
+OK

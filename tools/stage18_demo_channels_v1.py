@@ -3,22 +3,71 @@
 Counts and informational effective-count continuation come from the complete
 strictly replayed and sealed demo declaration. Full public classes stay full.
 """
+from weakref import WeakKeyDictionary
+
 import stage18_checkpoint_channel_v2 as checkpoints
 import stage18_demo_store_v1 as custody
 import stage18_source_channel_v1 as sources
 
 
-class SourceParent(sources.SourceParent):
+_PLATFORM_BINDINGS=WeakKeyDictionary()
+
+
+class _Guarded:
+    def bind_platform(self,platform_owner):
+        """Qualified outer only; bind before the first transfer/ACK, no grant."""
+        import stage18_demo_channel_guard_v1 as guard
+        try:
+            checkpoints.need(self not in _PLATFORM_BINDINGS and not self._platform_armed and self._ordinal==0 and not self.failed and not self.stopped,
+                             'fresh once-only guarded channel binding required')
+            self._platform_armed=True;self._platform_binding=guard.bind(self,platform_owner)
+            _PLATFORM_BINDINGS[self]=self._platform_binding
+            return self.check_platform(boundary='ADMISSION')
+        except BaseException:self._stop();raise
+
+    def check_platform(self,*,boundary):
+        import stage18_demo_channel_guard_v1 as guard
+        bound=_PLATFORM_BINDINGS.get(self)
+        try:
+            if bound is None:
+                checkpoints.need(self._platform_armed is False and self._platform_binding is None,
+                                 'guarded channel arming was altered')
+                return None # existing software-only transport, never an issuer
+            checkpoints.need(self._platform_armed is True and self._platform_binding is bound
+                and type(bound) is guard.Binding,'original live platform binding required')
+            return bound.check(scope=self._scope,worker=self._worker,boundary=boundary,ordinal=self._ordinal)
+        except BaseException:
+            if type(bound) is guard.Binding:
+                bound._failed=True;bound.owner.failed=True;bound.owner.environment._failed=True
+            self._stop();raise
+
+
+class SourceParent(_Guarded,sources.SourceParent):
     _DEMO=True
 
+    def __init__(self,*args,**kwargs):
+        self._platform_armed=False;self._platform_binding=None
+        super().__init__(*args,**kwargs)
 
-class CheckpointParent(checkpoints.CheckpointParent):
+    def _guard(self,deadline):
+        super()._guard(deadline);self.check_platform(boundary='ADMISSION')
+
+    def _wait(self,event,deadline):
+        super()._wait(event,deadline)
+        # The inherited send performs its actual sendmsg immediately afterward.
+        self.check_platform(boundary='FAMILY_ENTRY');self._window(deadline)
+
+
+class CheckpointParent(_Guarded,checkpoints.CheckpointParent):
     _DEMO=True
 
     def __init__(self,channel,*,store,**kwargs):
-        self._joined_ack_workspace=None
+        self._joined_ack_workspace=None;self._platform_armed=False;self._platform_binding=None
         checkpoints.need(type(store) is custody.Store,'exact demo Store required')
         super().__init__(channel,store=store,**kwargs)
+
+    def _guard(self,deadline,*,quiescent=True):
+        super()._guard(deadline,quiescent=quiescent);self.check_platform(boundary='ADMISSION')
 
     def _released(self,completed,deadline):
         facts=super()._released(completed,deadline)
@@ -28,6 +77,7 @@ class CheckpointParent(checkpoints.CheckpointParent):
             checkpoints.need(workspace._capture is completed._capture and workspace._store is self._store
                 and proof['checkpoint_binding']==facts['binding'] and proof['joined_scratch_retired'] is True,
                 'actual joined scratch completion belongs to another pending capture')
+        self.check_platform(boundary='BEFORE_ACK');self._window(deadline)
         return facts
 
     def acknowledge_after_workspace(self,completed,*,workspace,deadline_ns):

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_demo_checkpoint_peer",
+    "sha256": "5bf12fcdfb83b2693c7cf4233c6287e8e4d0c63a8d452f8faef2ce33031278d5",
+    "size_bytes": 2786192,
+    "software_only": true
+  },
+  {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_demo_checkpoint_peer",
+    "sha256": "c04cb588d20237c10b33ac57072b9676ce71f8a58e1755c6d55cd44bb2e007f7",
+    "size_bytes": 7938568,
+    "software_only": true
+  }
+]

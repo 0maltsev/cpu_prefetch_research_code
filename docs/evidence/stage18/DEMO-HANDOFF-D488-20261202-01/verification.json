@@ -1,0 +1,118 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "281d45a0715213ba4b622d1bc6877af917f9b73f993d8a2b68fd66ac01af1bca",
+      "size_bytes": 282662
+    },
+    {
+      "path": "tools/stage18_demo_channel_guard_v1.py",
+      "sha256": "7fca75d108be7b5d191856563c706004e6d48a34344104ead9e049a0acf13cb8",
+      "size_bytes": 4496
+    },
+    {
+      "path": "tools/stage18_demo_retained_compaction_v1.py",
+      "sha256": "77d2837c7c891e040240b58b8449726c94f7964a60dd7f91585f41c21503203a",
+      "size_bytes": 2811
+    },
+    {
+      "path": "tools/stage18_demo_channels_v1.py",
+      "sha256": "283ceea94d7f1578d05e41c6c529fe0c2e025f7cc9725eee2b157347bd546e2f",
+      "size_bytes": 4538
+    },
+    {
+      "path": "tools/stage18_demo_checkpoint_cycle_v1.py",
+      "sha256": "590872ba0ce4b1f1b2afee34281852a851e81e9e712672a7295d875bdd895e55",
+      "size_bytes": 5283
+    },
+    {
+      "path": "tools/stage18_pilot_controls_v1.py",
+      "sha256": "58e451a785a32fdbca98ac1625dabebfa7f69cb33388e13ccf197fb13dee1993",
+      "size_bytes": 25327
+    },
+    {
+      "path": "tools/stage18_session_archive_v1.py",
+      "sha256": "ee41587c3a5305d0467f8184c082d6d701d526738503759dfc0841ddb580d8cb",
+      "size_bytes": 18245
+    },
+    {
+      "path": "tests/test_stage18_demo_guarded_channels_v1.py",
+      "sha256": "b8099425a532ecb8312da8a99f52a00feb02bbf7220c8679efbeafd6d0252242",
+      "size_bytes": 15782
+    },
+    {
+      "path": "tests/stage18_demo_capture_fixtures.py",
+      "sha256": "b3dba9e699af58a7b0f70399415cfad603754570c4b57a27e3b8a2eb68990265",
+      "size_bytes": 6275
+    },
+    {
+      "path": "tests/test_stage18_demo_capture_v1.py",
+      "sha256": "01ba52e01f34801924b8d2a430524d6910a8c12588e40835f5fc2e2ed05c7238",
+      "size_bytes": 13525
+    },
+    {
+      "path": "tests/test_stage18_demo_checkpoint_cycle_v1.py",
+      "sha256": "a0411a5553d25527958cc71896173d5a49248cec3501b3c641cffa676a177958",
+      "size_bytes": 8575
+    },
+    {
+      "path": "docs/decisions/0488-demo-guarded-handoffs-and-retained-compaction.md",
+      "sha256": "32aba66a6674e02f9722e50497918e5cead6e661d2dffb1f91e233783dbe03c4",
+      "size_bytes": 3984
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HANDOFF-D488-20261202-01/REPORT.md",
+      "sha256": "36416a1fed17940dad5fddc4dbd22fd655450f29cafdd963fc1ef6ff10de5df5",
+      "size_bytes": 3149
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HANDOFF-D488-20261202-01/configure.log",
+      "sha256": "1a671857bb46d06e53e1defa9cba76eab4c5cdda856a9347e57c31648d1cf87e",
+      "size_bytes": 177
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HANDOFF-D488-20261202-01/debug-asan.log",
+      "sha256": "51c2b8b681b6aabc45bf9f90143799d39669ab1f87ae63d583e7e811cd267edf",
+      "size_bytes": 2989
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HANDOFF-D488-20261202-01/development-regressions.log",
+      "sha256": "945d7529d5221fa1a68e795add7d4748ade030aefd6ae575783b05d61cafc052",
+      "size_bytes": 3323
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HANDOFF-D488-20261202-01/normal-ctest.log",
+      "sha256": "c1ad2bd3e58bba2272b680746bae3973d4624ca7372e1cfd1c42114915de28e3",
+      "size_bytes": 1201
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HANDOFF-D488-20261202-01/normal-targeted.log",
+      "sha256": "1650b8d5d693705cf65b5a35c66c15b48df6061f41f264c4fd04a19d2d1f09b5",
+      "size_bytes": 2989
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HANDOFF-D488-20261202-01/pc-log-cleanup.json",
+      "sha256": "195a8eeddeadc12f801b25f98a3e6e76de8f69b12f2cf7ac70cbf3a5018c2e54",
+      "size_bytes": 4749
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HANDOFF-D488-20261202-01/repository.log",
+      "sha256": "269894cf07829f1eda0d4a732784f2d7b606ee062324c04fb5ac8863c40f2ca6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HANDOFF-D488-20261202-01/software-endpoints.json",
+      "sha256": "ddf736bd6377dec232b3876f04f294d3048a7df9878bf7c5a6745ac36e3e1c6a",
+      "size_bytes": 584
+    }
+  ],
+  "final_ctest_entries": 5,
+  "guarded_cases_per_mode": 18,
+  "implementation_schemas": 512,
+  "physical_qualification": false,
+  "scientific_measurements": 0,
+  "source_generation_authority": false,
+  "stand_mutations": 0,
+  "status": "PASSED_SOFTWARE_ONLY"
+}

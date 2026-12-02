@@ -152,6 +152,9 @@ def validated_capture(root,*,declaration,population,owner,pair,execution_ordinal
                     arena.exact(control[key],expected,'control '+key)
                 for flag in ('execution_authority','inferential_validity_established','phase18_authority'):
                     arena.exact(control[flag],False,'control grants no '+flag)
+                if phase.sources.layouts._demo(verified):
+                    import stage18_demo_retained_compaction_v1 as demo_compaction
+                    demo_compaction.verify_original(parsed.document)
                 pubs=control['phases'];need(type(pubs) is list and len(pubs)==2,'two original phase publications required')
                 expected=[dict(p[w],media_type='application/octet-stream') for p in pubs for w in ('producer','consumer')]
                 expected.extend([dict(control['node_order'],media_type='application/octet-stream'),control_ref])

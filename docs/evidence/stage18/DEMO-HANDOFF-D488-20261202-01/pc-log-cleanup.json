@@ -1,0 +1,109 @@
+{
+  "bytes_released": 21824,
+  "scientific_data_deleted": false,
+  "stand_changes": 0,
+  "verified_duplicate_logs_removed": [
+    {
+      "path": "build/demo-clock-configure.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-CLOCKS-D485-20261202-01/configure.log",
+      "sha256": "8555b55720f85afcbcffd7c3dd1fcd636796f80404a5bdfeadc1a3ce87b5c131",
+      "size_bytes": 177
+    },
+    {
+      "path": "build/demo-clock-debug.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-CLOCKS-D485-20261202-01/debug.log",
+      "sha256": "139338bc77ac6d81c7e620b600df78d42c90c13ea2ab0c88e4b1a0d3df8d2b65",
+      "size_bytes": 3121
+    },
+    {
+      "path": "build/demo-clock-normal-ctest.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-CLOCKS-D485-20261202-01/normal-ctest.log",
+      "sha256": "dde65b63cb7508b106e9a25b8532828b8cdec99236a9369e0fa17ad1778f0f02",
+      "size_bytes": 815
+    },
+    {
+      "path": "build/demo-clock-repository.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-CLOCKS-D485-20261202-01/repository.log",
+      "sha256": "aa0df7fb7eaa42ae8fce422415e94e14317e65f40931faa6977a429510c915cf",
+      "size_bytes": 462
+    },
+    {
+      "path": "build/demo-q15-authority-configure.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-AUTH-D486-20261202-01/configure.log",
+      "sha256": "3a1cb68dded010d50c6d86540bde1c8a1b1e9c40bc82885aa4a80be0a77e0c0c",
+      "size_bytes": 177
+    },
+    {
+      "path": "build/demo-q15-authority-debug.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-AUTH-D486-20261202-01/debug.log",
+      "sha256": "ca7532dcc5203f458d51303dce10c8d94a399a323575b130a45b71a37227ca71",
+      "size_bytes": 2803
+    },
+    {
+      "path": "build/demo-q15-authority-repository.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-AUTH-D486-20261202-01/repository.log",
+      "sha256": "269894cf07829f1eda0d4a732784f2d7b606ee062324c04fb5ac8863c40f2ca6",
+      "size_bytes": 462
+    },
+    {
+      "path": "build/demo-q15-authority-new-only.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-AUTH-D486-20261202-01/normal-ctest.log",
+      "sha256": "04edb2279a2fb6d02f6da88f852ffdb63946d1585cb0c3750630bab45375d026",
+      "size_bytes": 491
+    },
+    {
+      "path": "build/demo-q15-authority-normal-ctest.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-AUTH-D486-20261202-01/legacy-compatibility.log",
+      "sha256": "0e7d39b937991a032ed486749c26c168530d0d3b2aa9ccf65b2c97a8d1c86257",
+      "size_bytes": 2034
+    },
+    {
+      "path": "build/demo-q15-authority-legacy-baseline.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-AUTH-D486-20261202-01/legacy-baseline.log",
+      "sha256": "db88b76e01d2656392be0636e4712568913d9c6a8a49bd354ecc0b97e2861903",
+      "size_bytes": 1410
+    },
+    {
+      "path": "build/demo-q15-authority-legacy-source-proof.json",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-AUTH-D486-20261202-01/legacy-source-proof.json",
+      "sha256": "e4b0ff6e8b338a87031e610e591ceebb9b8d736147089486cba20ee357a6394b",
+      "size_bytes": 1540
+    },
+    {
+      "path": "build/demo-q15-session-configure.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/configure.log",
+      "sha256": "1a671857bb46d06e53e1defa9cba76eab4c5cdda856a9347e57c31648d1cf87e",
+      "size_bytes": 177
+    },
+    {
+      "path": "build/demo-q15-session-debug.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/debug.log",
+      "sha256": "dcf801853ae1aec07b730a25957ecbbb8830a80b4cd025c2e6b343c4fa821bcb",
+      "size_bytes": 5641
+    },
+    {
+      "path": "build/demo-q15-session-repository.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/repository.log",
+      "sha256": "269894cf07829f1eda0d4a732784f2d7b606ee062324c04fb5ac8863c40f2ca6",
+      "size_bytes": 462
+    },
+    {
+      "path": "build/demo-q15-session-normal-ctest.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/normal-ctest.log",
+      "sha256": "b38761db91f512bc3a17108d951747e0664993ab016eb88c612e719ccd0e444f",
+      "size_bytes": 744
+    },
+    {
+      "path": "build/demo-q15-session-platform-ctest.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/platform-ctest.log",
+      "sha256": "ced9b425c311b4996273abe6ce141c75ccf7932045f2d8026614fd5a5c5236b4",
+      "size_bytes": 655
+    },
+    {
+      "path": "build/demo-q15-session-write-gate.log",
+      "retained_copy": "docs/evidence/stage18/DEMO-Q15-SESSION-D487-20261202-01/write-gate.log",
+      "sha256": "afeb5f1803504dd22ce9d0a42350422a5d589bdf8d9359a697f35dd4879e5abb",
+      "size_bytes": 653
+    }
+  ]
+}

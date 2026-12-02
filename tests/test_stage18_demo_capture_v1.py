@@ -46,10 +46,10 @@ class DemoCaptureTests(unittest.TestCase):
                 maximum_record_count=4096,maximum_schedule_payload_bytes=1024**2,candidates=candidates,deadline_ns=pair.deadline_ns)
 
     @contextmanager
-    def pending(self,c,pair):
+    def pending(self,c,pair,*,exact_request_sha256='1'*64):
         start=time.monotonic_ns()-10**9
         scope=dict(session_id='SOFTWARE_DEMO_LIVE',declaration_sha256=c.owner._declaration_sha,
-            exact_request_sha256='1'*64,program_scope_sha256='2'*64,source_bank_report_sha256=c.owner._report_sha,
+            exact_request_sha256=exact_request_sha256,program_scope_sha256='2'*64,source_bank_report_sha256=c.owner._report_sha,
             window_start_monotonic_ns=start,window_end_monotonic_ns=start+345600000000000)
         limits=release.base.Limits(128*1024**2,0,8*1024**2,64*1024**2,512,8*1024**2,1000000,pair.deadline_ns+10**9)
         scope_sha=channels.custody.Store.initialize(c.base/'encoded',store_id='SOFTWARE_DEMO',binding_scope=scope,codec=self.codec,reference_joiner=self.reference,limits=limits)

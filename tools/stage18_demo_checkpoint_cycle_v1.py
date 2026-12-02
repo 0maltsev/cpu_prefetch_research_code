@@ -61,6 +61,7 @@ def finish_pending(parent,*,owner,admission,workspace_root,workspace_limits,feed
                     probe=release.aliases.RetirementProbe(capture,worker=parent._worker,
                         limits=release.aliases.Limits(workspace_limits.maximum_fd_entries,workspace_limits.maximum_maps_bytes,deadline))
                     scratch=workspace.retire(admission=admission,probe=probe)
+                    parent.check_platform(boundary='BEFORE_RELEASE')
                     completed=release.release_capture(capture,admission=admission,probe=probe)
                 need(owner._active is None,'analysis source pair still active before ACK')
             need(store._operation_limits is None,'bounded Store work still active before ACK')

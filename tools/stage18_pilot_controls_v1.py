@@ -229,6 +229,9 @@ def _validated_control_file(root,*,declaration,owner,pair,execution_ordinal,cont
                 final_view=dict(post,session=equivalent)
                 namespace=SimpleNamespace(geometry=SimpleNamespace(**g),measurement_ns=capture['measurement_ns'],hardware_state=capture['requested_hardware_state'])
                 regions=legacy.common.validate_controls(view,final_view,namespace,resource_view,monitor_view,hardware_view,s180_shared_regions=shared_regions)
+                if layouts._demo(verified):
+                    import stage18_demo_retained_compaction_v1 as demo_compaction
+                    demo_compaction.verify(control,parameters['monitoring']['environment_sources'])
                 origin=pre['clock_origin']['absolute_nanoseconds']
                 for i,state in enumerate(session['phases']):
                     ends=[legacy.common.clock(r['end'],origin,'AFTER query') for r in control['residency'] if r['request']['phase']==i and r['request']['moment']==2]

@@ -159,7 +159,7 @@ def _admitted(components, admitted, profile, digest, deadline_ns):
          'actual frozen Budget and qualified native reconciler required; no fallback')
     for value in (digest, admitted.namespace_admission_sha256, admitted.source_revision_sha256,
                   admitted.original_seven_sha256):
-        components.operator.archive.sha(value)
+        components.operator.archive.sha(value,'fixed service admission binding')
     budget = admitted.budget.snapshot();bindings = budget['bindings']
     need(bindings['profile_sha256'] == digest
          and bindings['source_revision_sha256'] == admitted.source_revision_sha256
@@ -284,7 +284,7 @@ def _run(components, admitted):
             source_revision=admitted.native_revision,operator_profile_sha256=admitted.profile_sha256).execute(signer=admitted.sign)
         window.deadline('q15')
         admission_sha = admitted.admit_execution(preparation,store,q15)
-        components.operator.archive.sha(admission_sha)
+        components.operator.archive.sha(admission_sha,'exact execution admission')
         waiting = preparation.spawn_waiting(store=store,execution_admission_sha256=admission_sha,**plan['authorization'])
         environment.place_waiting(waiting);platform.register_worker(waiting._worker,role='native')
         source = components.channels.SourceParent(waiting._channels[0][0],worker=waiting._worker,owner=source_owner,declaration=admitted.declaration,

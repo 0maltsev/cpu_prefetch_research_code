@@ -21,6 +21,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import stage18_demo_service_v1 as service
+import stage17_formal_archive_v1 as archive
 import stage18_demo_campaign_budget_v1 as campaign
 
 DIGEST='a'*64
@@ -164,7 +165,7 @@ class Fixture:
         def qualify(**kwargs):events.append('clocks');fixture.clock_args=kwargs;assert fixture.admitted.q15_deadline_ns==kwargs['deadline_ns'];return NS()
         self.components=NS(campaign=campaign,operator=NS(_TOKEN=object(),_SourcePhase=Phase,SourceLimits=lambda **options:NS(**options),
             parallel=NS(Resources=lambda cpus,limits:NS(cpus=cpus,limits=limits)),pool=NS(Limits=lambda **options:NS(**options)),
-            compile_requests=lambda *arguments,**options:(contexts,captures),inputs=NS(verify=lambda declaration,**options:declaration),archive=NS(sha=lambda value:service.need(type(value)is str and len(value)==64,'SHA'))),
+            compile_requests=lambda *arguments,**options:(contexts,captures),inputs=NS(verify=lambda declaration,**options:declaration),archive=archive),
             exact=NS(prepare=lambda **options:family,describe=lambda **options:dict(report=dict(captures=[dict(producer_attempt_limits=[3,3],
                 phase_capacity=[dict(producer_primary_rows=3,consumer_primary_rows=3)]*2,expected_layout={})]*360))),
             arena=NS(compile_context=lambda *arguments,**options:NS()),tail=NS(compile_population=lambda *arguments,**options:NS()),

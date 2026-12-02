@@ -1,0 +1,66 @@
+{
+  "actual_new_admission": false,
+  "files": [
+    {
+      "path": "docs/evidence/stage18/GUARD-API-D505-20261203-01/service-normal.log",
+      "sha256": "5f29f88e118e5455c8ab3565d3454db1724cb75b834e9604eee61a894b934d5f",
+      "size_bytes": 113
+    },
+    {
+      "path": "docs/evidence/stage18/GUARD-API-D505-20261203-01/service-debug.log",
+      "sha256": "dc7ca5cf1f04aa6dead83745c785fad470a18724369d95d9c78091c5b648c9ed",
+      "size_bytes": 113
+    },
+    {
+      "path": "docs/evidence/stage18/GUARD-API-D505-20261203-01/registered-tests.xml",
+      "sha256": "820187b48d7d7675493d5743a85006a2905b766adcd840ad3bcfdbf7f1ca68a0",
+      "size_bytes": 1393
+    },
+    {
+      "path": "docs/evidence/stage18/GUARD-API-D505-20261203-01/registered-tests.log",
+      "sha256": "6e2c8a6fcbdd03e9aa21943d54aed7d29ae491c6d1b23ff9ffdf3477917e9730",
+      "size_bytes": 803
+    },
+    {
+      "path": "docs/evidence/stage18/GUARD-API-D505-20261203-01/failed-check-02.json",
+      "sha256": "df2e24ae3cb88601ec142031c9ce14c8775ae2a3f440d04b3293b82825c07b46",
+      "size_bytes": 1798
+    },
+    {
+      "path": "docs/evidence/stage18/GUARD-API-D505-20261203-01/stand-installation.json",
+      "sha256": "afd4f91dec983f4ca9801fc9acbf4580b2ac4a91072f1b8c7b1123d9aaba6c6b",
+      "size_bytes": 65336
+    },
+    {
+      "path": "docs/evidence/stage18/GUARD-API-D505-20261203-01/stand-operator-tests.json",
+      "sha256": "66660b4ec1ad001f51806f37681e4df1e7904a42fc6e4f3b713d7945003b54e9",
+      "size_bytes": 4275
+    },
+    {
+      "path": "docs/evidence/stage18/GUARD-API-D505-20261203-01/REPORT.md",
+      "sha256": "a3e7283a5b36311354194801b99e67fd2475eaca82e03ed14202f3ab66ee185d",
+      "size_bytes": 1284
+    },
+    {
+      "path": "docs/evidence/stage18/GUARD-API-D505-20261203-01/verify_packet.py",
+      "sha256": "f4020e504aee26018e3ba799dbd28b1e5a8f710d65eb48ea82619e20881c3211",
+      "size_bytes": 1222
+    },
+    {
+      "path": "docs/decisions/0505-stage18-demo-artifact-guard-api.md",
+      "sha256": "1849df73f0c9557e3cf9675cc187020881eb1058ebb0689841f255a214837f53",
+      "size_bytes": 1037
+    },
+    {
+      "path": "tools/stage18_demo_service_v1.py",
+      "sha256": "b8c029885d9a3baa4109e7b395688ec0fa6ad2bde4519bca65069f810cf34f44",
+      "size_bytes": 25042
+    },
+    {
+      "path": "tests/test_stage18_demo_service_v1.py",
+      "sha256": "9887d8728190ca382b0bfffb3aab72cd4c3abd98cea8bda61b70629a6eda8e96",
+      "size_bytes": 24991
+    }
+  ],
+  "scientific_measurements": 0
+}

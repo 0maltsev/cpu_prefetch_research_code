@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "f05ecb40fa744f8f60e93d2c3873c56bc99f2f40112a79572d6a7c0144437c16",
+      "size_bytes": 1790
+    },
+    {
+      "path": "pc-cleanup.json",
+      "sha256": "f6a8c887e6ea65e23d5f5c1862c8f6d2ebb1fa14f65f7ba277e0b596cb5e8c17",
+      "size_bytes": 537
+    },
+    {
+      "path": "stand-results.json",
+      "sha256": "9934c1fa9630cf98426a6e06e53e2b980a58abafb3ed6b35a2c4ff775dc7408b",
+      "size_bytes": 4190
+    }
+  ],
+  "operator_revision": "20952586fb85648995a32a3d1a6be7a181149e3a",
+  "restart_authority": false
+}

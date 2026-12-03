@@ -1,0 +1,10 @@
+{
+  "deleted_at_utc": "2026-12-03T09:41:23.370135+00:00",
+  "raw_research_deleted": false,
+  "removed_pc_path": "build/stage18-q15-handoff-d506/source-20952586.tar.gz",
+  "sha256": "8e664c09d871a3dea604a8e725aa5e465b2ff9501876ebf0f4e93c4659f0cc9f",
+  "size_bytes": 67176402,
+  "stand_retained_path": "/home/omaltsev/stage18-software-preparation/operator-20952586-20261203-01/source-20952586.tar.gz",
+  "stand_sha256_readback": "8e664c09d871a3dea604a8e725aa5e465b2ff9501876ebf0f4e93c4659f0cc9f",
+  "stand_size_bytes_readback": 67176402
+}

@@ -1,0 +1,232 @@
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tarfile
+import time
+from types import SimpleNamespace
+
+CLOCK_REVISION='33912bd856352dab6b0a9588e35cbd48ddeeba12'
+EXPECTED_LABELS=[part+'-'+mode for mode in ('normal','debug') for part in
+    ('isolation','namespace','service_admission','service_plan','q15_authority','platform','exit','service','retained_sources','clocks','q15_session')]
+EXPECTED_LABELS.extend(('protocol','corrected-clock-self-test','private-runtime-resolution'))
+
+parser=argparse.ArgumentParser(description='Install fresh runtime04 in check mode; never start a service.')
+parser.add_argument('--operator-revision',required=True)
+parser.add_argument('--clock-revision',default=CLOCK_REVISION)
+parser.add_argument('--expected-record-count',type=int,default=25)
+parser.add_argument('--expected-label',action='append')
+parser.add_argument('--stage',required=True,type=Path)
+parser.add_argument('--archive-sha256',required=True)
+parser.add_argument('--clock-image',required=True,type=Path)
+parser.add_argument('--qualification-sha256',required=True)
+parser.add_argument('--source-archive',type=Path)
+parser.add_argument('--qualified-report',type=Path)
+parser.add_argument('--native-stage',type=Path)
+parser.add_argument('--native-archive',type=Path)
+parser.add_argument('--dependency-stage',type=Path)
+parser.add_argument('--reconciler-image',type=Path)
+arguments=parser.parse_args()
+assert re.fullmatch('[0-9a-f]{40}',arguments.operator_revision)
+assert re.fullmatch('[0-9a-f]{40}',arguments.clock_revision)
+assert arguments.clock_revision==CLOCK_REVISION
+assert arguments.expected_record_count==25
+if arguments.expected_label is None:arguments.expected_label=list(EXPECTED_LABELS)
+assert arguments.expected_label==EXPECTED_LABELS and len(set(arguments.expected_label))==25
+for digest in (arguments.archive_sha256,arguments.qualification_sha256):
+    assert re.fullmatch('[0-9a-f]{64}',digest)
+assert os.getresuid()==(0,0,0) and not sys.flags.optimize
+sys.dont_write_bytecode=True
+stage=arguments.stage.resolve(strict=True)
+archive=(arguments.source_archive or stage/'source.tar.gz').resolve(strict=True)
+clock_image=arguments.clock_image.resolve(strict=True)
+qualification_path=(arguments.qualified_report or stage/'results-qualified.json').resolve(strict=True)
+package=Path('/opt/cpu-prefetch-stage18-demo-04')
+recovery=Path('/run/cpu-prefetch-stage18-demo-operator-04')
+native_stage=(arguments.native_stage or stage.parent/'native-aaac33b-20261202-02/package').resolve(strict=True)
+dependency_stage=(arguments.dependency_stage or stage.parent/'dependencies-d503-20261202-01').resolve(strict=True)
+native_archive=(arguments.native_archive or stage.parent/'native-software-aaac33b.tar.gz').resolve(strict=True)
+reconciler_image=(arguments.reconciler_image or stage.parent/'reconcile-d502-20261202-01/libcpu_prefetch_stage18_reconcile_native.so').resolve(strict=True)
+unit_root=Path('/run/systemd/system')
+operator='cpu-prefetch-stage18-demo-operator-04.service'
+observer='cpu-prefetch-stage18-demo-exit-04.service'
+native_revision='aaac33b769c525698e450766a400c70fc6b21815'
+clock_revision=arguments.clock_revision
+clock_name='cpu_prefetch_q15_clock_qualification_tool'
+data=Path('/var/lib/cpu-prefetch-stage18')
+expected_data={'admission.lock','source-admission-01.json','source-admission-01.json.sig','stage18-demo-01',
+               'source-admission-02.json','source-admission-02.json.sig','stage18-demo-02',
+               'source-admission-03.json','source-admission-03.json.sig','stage18-demo-03','diagnostics-d513'}
+assert set(os.listdir(data))==expected_data
+assert Path('/proc/sys/vm/compact_unevictable_allowed').read_text().strip()=='1'
+assert Path('/run/cpu-prefetch-locked-compaction-v1.lease').stat().st_size==0
+state=subprocess.run(['/usr/bin/systemctl','show','cpu-prefetch-stage18-demo-operator-03.service',
+    '--property=MainPID,ControlPID,ActiveState,InvocationID,ExecMainStatus'],capture_output=True,text=True,check=True,timeout=30).stdout
+assert dict(line.split('=',1) for line in state.splitlines())==dict(MainPID='0',ControlPID='0',ActiveState='failed',
+    InvocationID='6ff0c248105e47df8980bdd3b7f10a6f',ExecMainStatus='1')
+for target in (package,recovery,unit_root/operator,unit_root/observer,data/'stage18-demo-04',
+               data/'source-admission-04.json',data/'source-admission-04.json.sig',stage/'installation.json'):
+    assert not os.path.lexists(target),str(target)
+qualification_raw=qualification_path.read_bytes()
+assert hashlib.sha256(qualification_raw).hexdigest()==arguments.qualification_sha256
+assert qualification_path.stat().st_uid==0 and not qualification_path.stat().st_mode&0o022
+qualification=json.loads(qualification_raw)
+assert qualification['operator_revision']==arguments.operator_revision
+assert qualification['source_archive_sha256']==arguments.archive_sha256
+assert len(qualification['records'])==arguments.expected_record_count
+assert all(row['returncode']==0 for row in qualification['records'])
+assert [row['label'] for row in qualification['records']]==arguments.expected_label
+assert 'corrected-clock-self-test' in arguments.expected_label
+clock_test=next(row for row in qualification['records'] if row['label']=='corrected-clock-self-test')
+assert len(clock_test['argv'])==2 and clock_test['argv'][1]=='--self-test'
+assert Path(clock_test['argv'][0]).resolve(strict=True)==clock_image
+assert qualification['scientific_measurements']==0 and qualification['operational_window_started'] is False
+assert qualification['source_bank_generated'] is False and qualification['hardware_qualification'] is False
+assert qualification['production_start_grant'] is False
+
+def sha(path):
+    digest=hashlib.sha256()
+    with path.open('rb') as stream:
+        while block:=stream.read(1024**2):digest.update(block)
+    return digest.hexdigest()
+
+def write(path,raw,mode=0o444):
+    path.parent.mkdir(mode=0o755,parents=True,exist_ok=True)
+    descriptor=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,mode)
+    with os.fdopen(descriptor,'wb') as stream:
+        stream.write(raw);stream.flush();os.fsync(stream.fileno())
+
+assert sha(archive)==arguments.archive_sha256
+package.mkdir(mode=0o755)
+source=package/'source';source.mkdir(mode=0o755)
+with tarfile.open(archive) as transport:
+    assert transport.pax_headers.get('comment')==arguments.operator_revision
+    members=transport.getmembers()
+    assert 0<len(members)<20000 and sum(member.size for member in members)<1024**3
+    for member in members:
+        relative=Path(member.name)
+        assert not relative.is_absolute() and '..' not in relative.parts
+        if member.isdir():(source/relative).mkdir(mode=0o755,parents=True,exist_ok=True)
+        else:
+            assert member.isreg()
+            write(source/relative,transport.extractfile(member).read(),0o555 if member.mode&0o111 else 0o444)
+manifest_raw=(dependency_stage/'python-dependencies.json').read_bytes()
+assert hashlib.sha256(manifest_raw).hexdigest()=='1266ba9d3097d1e51087e845966d771eb5bc9c8aaa978c0dcbb5bc3a357f8cc5'
+dependencies=json.loads(manifest_raw)
+assert len(dependencies['files'])==134
+for row in dependencies['files']:
+    relative=Path(row['path']);assert not relative.is_absolute() and '..' not in relative.parts and relative.parts[0]=='python'
+    raw=(dependency_stage/relative).read_bytes()
+    assert len(raw)==row['size_bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256']
+    write(package/relative,raw)
+native=package/'native'
+images=json.loads((source/'docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01/package-images.json').read_bytes())
+supplement=json.loads((source/'docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/reconciler-image.json').read_bytes())
+assert len(images)==13 and len(supplement)==1 and not set(images).intersection(supplement)
+images.update(supplement)
+corrected=json.loads((source/'docs/evidence/stage18/CLOCK-D514-20261203-01/clock-image.json').read_bytes())
+assert set(corrected)=={clock_name} and clock_name in images
+images[clock_name]=corrected[clock_name]
+assert len(images)==14
+for name,row in images.items():
+    origin=clock_image if name==clock_name else reconciler_image if name in supplement else native_stage/'bin'/name
+    raw=origin.read_bytes()
+    assert len(raw)==row['size_bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256']
+    assert row['qualification_source_revision']==(clock_revision if name==clock_name else native_revision)
+    assert row['source_clean'] is True
+    write(native/'bin'/name,raw,0o444 if name.endswith('.so') else 0o555)
+assert sha(native_archive)=='84aa2f8559961bc8e01883119fe4d34406a37eb712bc56583cf8665a8836de77'
+with tarfile.open(native_archive) as transport:
+    for name in ('libstdc++.so.6','libgcc_s.so.1'):
+        candidates=[member for member in transport.getmembers() if member.name.endswith('runtime/'+name)]
+        assert len(candidates)==1 and candidates[0].isreg()
+        raw=transport.extractfile(candidates[0]).read()
+        assert raw==(native_stage/'runtime'/name).read_bytes()
+        write(native/'runtime'/name,raw)
+write(native/'manifest/package-images.json',(json.dumps(images,sort_keys=True,indent=2)+'\n').encode())
+entry=package/'stage18_demo_service_v1.py';write(entry,(source/'tools/stage18_demo_service_v1.py').read_bytes())
+files=[]
+for path in sorted(package.rglob('*')):
+    assert not path.is_symlink()
+    if path.is_file():files.append(dict(path=str(path.relative_to(package)),size_bytes=path.stat().st_size,sha256=sha(path)))
+interpreter=Path('/usr/bin/python3.14')
+profile=dict(schema_version='cpu-prefetch-stage18-demo-service-profile/1',
+    operator_revision=arguments.operator_revision,
+    native_revision='aaac33b769c525698e450766a400c70fc6b21815',files=files,
+    interpreter=dict(size_bytes=interpreter.stat().st_size,sha256=sha(interpreter)),
+    plan_sha256=sha(source/'config/stage18/candidates/demo360-restart04-20261203/service-plan.json'))
+profile_raw=(json.dumps(profile,sort_keys=True,separators=(',',':'))+'\n').encode()
+assert len(profile_raw)<8*1024**2
+write(package/'profile.json',profile_raw);profile_sha=hashlib.sha256(profile_raw).hexdigest()
+spec=importlib.util.spec_from_file_location('_fixed_entry',entry)
+module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+helper=module._load_admission();helper.authenticate(profile_sha,'check')
+importlib.invalidate_caches()
+module._activate_source();components=module._components()
+import stage18_demo_service_plan_v1 as plans
+import stage17_s180_owner_replay_v1
+plans.validate(json.loads((source/helper.PLAN).read_bytes()))
+components.operator.inputs.verify(json.loads((source/helper.DECLARATION).read_bytes()),deadline_ns=time.monotonic_ns()+60*10**9)
+helper._python_dependencies()
+assert helper.CLOCK_REVISION==clock_revision and helper.NATIVE_REVISION==native_revision
+assert helper._qualified_images(time.monotonic_ns()+60*10**9)==images
+loader_environment=dict(PATH='/usr/bin:/bin',LC_ALL='C',LANG='C',TZ='UTC',LD_LIBRARY_PATH=str(native/'runtime'))
+loader_records=[]
+for name in (clock_name,'cpu_prefetch_runner'):
+    image=components.clocks.runtime.ImageBinding(native/'bin'/name,images[name]['size_bytes'],images[name]['sha256'])
+    assert components.clocks._child_environment(image)==loader_environment
+    loaded=subprocess.run(['/usr/bin/ldd',str(image.path)],stdin=subprocess.DEVNULL,capture_output=True,
+        timeout=30,env=loader_environment,check=False)
+    assert loaded.returncode==0 and len(loaded.stdout)<=65536 and len(loaded.stderr)<=65536
+    output=loaded.stdout.decode();assert 'not found' not in output
+    bindings={}
+    for library in ('libstdc++.so.6','libgcc_s.so.1'):
+        matches=re.findall(r'^\s*'+re.escape(library)+r'\s+=>\s+(\S+)\s+\(',output,re.MULTILINE)
+        assert len(matches)==1 and Path(matches[0]).resolve(strict=True)==native/'runtime'/library
+        bindings[library]=dict(path=matches[0],sha256=sha(native/'runtime'/library))
+    loader_records.append(dict(image=name,returncode=loaded.returncode,stdout=output,stderr=loaded.stderr.decode(),
+        environment=loader_environment,private_libraries=bindings))
+write(stage/'private-runtime-loader.json',(json.dumps(loader_records,sort_keys=True,indent=2)+'\n').encode(),0o600)
+predecessor=SimpleNamespace(declaration=json.loads((source/helper.DECLARATION).read_bytes()),prior_epochs={},retained_bank=None)
+probe_started=time.monotonic_ns()
+helper._retained_predecessor(predecessor,probe_started+180*10**9)
+assert predecessor.retained_bank is not None and len(predecessor.prior_epochs)==len(helper.PRIOR_FILES)+1
+predecessor.retained_bank.check(time.monotonic_ns()+30*10**9)
+assert set(os.listdir(data))==expected_data
+probe=dict(status='ACTUAL_ROOT_CAPSULE_AND_RETAINED_PREDECESSOR_VERIFIED',
+    elapsed_ns=time.monotonic_ns()-probe_started,bindings=len(predecessor.prior_epochs),
+    source_generation=False,window_started=False,execution_authority=False)
+write(stage/'retained-predecessor-readonly.json',(json.dumps(probe,sort_keys=True,indent=2)+'\n').encode(),0o600)
+recovery.mkdir(mode=0o755)
+write(recovery/'stop_post.py',components.platform.stop_post_script())
+recovery_files=[]
+for origin in components.platform._dependency_sources():
+    relative=origin.relative_to(source);raw=origin.read_bytes();write(recovery/relative,raw)
+    recovery_files.append(dict(path=str(relative),size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+components.platform._recovery_dependencies()
+environment=f'Environment="PYTHONPATH={package}/python" "PYTHONDONTWRITEBYTECODE=1" "LD_LIBRARY_PATH={native}/runtime" "LC_ALL=C"\n'
+common='Slice=-.slice\nUser=root\nGroup=root\nType=exec\nRestart=no\nKillMode=control-group\nSendSIGKILL=yes\nUMask=0077\nLimitAS=34359738368\nLimitMEMLOCK=34359738368\nLimitNOFILE=8192\nMemoryMax=137438953472\nCPUAffinity=0-15\nWorkingDirectory=/\n'+environment
+operator_text='[Unit]\nDescription=CPU Prefetch Stage18 exploratory demo (software admission check)\n\n[Service]\n'+common+f'RemainAfterExit=no\nTimeoutStopSec=240\nRuntimeMaxSec=344700\nExecStart={interpreter} -B {entry} check --profile-sha256 {profile_sha}\nExecStopPost={interpreter} -B {recovery}/stop_post.py\n'
+observer_text='[Unit]\nDescription=CPU Prefetch Stage18 independent operational exit observer\n\n[Service]\n'+common+f'RemainAfterExit=yes\nTimeoutStopSec=60\nRuntimeMaxSec=600\nExecStart={interpreter} -B {entry} exit --profile-sha256 {profile_sha}\n'
+write(unit_root/operator,operator_text.encode());write(unit_root/observer,observer_text.encode())
+verified=subprocess.run(['/usr/bin/systemd-analyze','verify',str(unit_root/operator),str(unit_root/observer)],capture_output=True,timeout=30)
+assert verified.returncode==0,(verified.stdout,verified.stderr)
+subprocess.run(['/usr/bin/systemctl','daemon-reload'],check=True,timeout=30)
+assert set(os.listdir(data))==expected_data
+report=dict(preserved_predecessors=[str(data/'stage18-demo-01'),str(data/'stage18-demo-02'),str(data/'stage18-demo-03')],
+    predecessor_invocation='6ff0c248105e47df8980bdd3b7f10a6f',status='INSTALLED_NOT_STARTED',
+    operator_revision=profile['operator_revision'],native_revision=profile['native_revision'],
+    clock_revision=clock_revision,clock_image=images[clock_name],source_archive_sha256=arguments.archive_sha256,
+    qualification_sha256=arguments.qualification_sha256,predecessor_readonly=probe,
+    qualification_record_count=arguments.expected_record_count,qualification_labels=arguments.expected_label,
+    private_runtime_verified=True,private_runtime_loaders=loader_records,
+    profile_sha256=profile_sha,profile_file_count=len(files),profile_size_bytes=len(profile_raw),
+    recovery_files=recovery_files,units={operator:operator_text,observer:observer_text},scientific_measurements=0,
+    source_bank_generated=False,hardware_qualification=False,operational_window_started=False,production_start_grant=False)
+write(stage/'installation.json',(json.dumps(report,sort_keys=True,indent=2)+'\n').encode(),0o600)
+print(json.dumps(dict(status=report['status'],profile_sha256=profile_sha,files=len(files),recovery_files=len(recovery_files),scientific_measurements=0)),flush=True)

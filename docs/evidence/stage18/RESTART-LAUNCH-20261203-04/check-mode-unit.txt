@@ -1,0 +1,24 @@
+[Unit]
+Description=CPU Prefetch Stage18 exploratory demo (software admission check)
+
+[Service]
+Slice=-.slice
+User=root
+Group=root
+Type=exec
+Restart=no
+KillMode=control-group
+SendSIGKILL=yes
+UMask=0077
+LimitAS=34359738368
+LimitMEMLOCK=34359738368
+LimitNOFILE=8192
+MemoryMax=137438953472
+CPUAffinity=0-15
+WorkingDirectory=/
+Environment="PYTHONPATH=/opt/cpu-prefetch-stage18-demo-04/python" "PYTHONDONTWRITEBYTECODE=1" "LD_LIBRARY_PATH=/opt/cpu-prefetch-stage18-demo-04/native/runtime" "LC_ALL=C"
+RemainAfterExit=no
+TimeoutStopSec=240
+RuntimeMaxSec=344700
+ExecStart=/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-04/stage18_demo_service_v1.py check --profile-sha256 d9f6090b29378859e0bfa98cb541982c6b477b1dc8907a7268c5d0aba7043cab
+ExecStopPost=/usr/bin/python3.14 -B /run/cpu-prefetch-stage18-demo-operator-04/stop_post.py

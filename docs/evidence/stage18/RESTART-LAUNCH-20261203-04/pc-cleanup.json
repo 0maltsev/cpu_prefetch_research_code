@@ -1,0 +1,11 @@
+{
+  "failed_evidence_deleted": false,
+  "observed_realtime_ns": 1796315712213308014,
+  "reason": "Verified PC transport duplicate; clean operator git revision and root archive remain retained",
+  "removed": "build/stage18-runtime04/source.tar.gz",
+  "root_retained_archive": "/home/omaltsev/stage18-software-preparation/operator-d516-20261203-04/source.tar.gz",
+  "scientific_raw_deleted": false,
+  "sha256": "e5bf9268e258ac1e64efb3c8a98b93560ecb2a597c283b521d136be4b49e6e34",
+  "size_bytes": 67477049,
+  "verified_installation_sha256": "72a26b10d462dd3dc2b259e8d1cdc32185006bc25787c9f1486722a92435b979"
+}

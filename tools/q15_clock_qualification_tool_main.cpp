@@ -253,6 +253,8 @@ auto qualify_pair(std::string_view pair_name, std::optional<std::string> output_
       };
   print_per_core("producer", producer);
   print_per_core("consumer", consumer);
+  cpu_prefetch::qualification::write_clock_pair_cross_core_diagnostics(std::cout,
+                                                                       result);
   return result.passes ? 0 : 1;
 }
 

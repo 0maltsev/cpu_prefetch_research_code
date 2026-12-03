@@ -610,6 +610,105 @@ TEST(TimingCrossCoreExchange, InitiatorTimesOutWhenResponderNeverAnswers) {
   EXPECT_FALSE(result.has_value());
 }
 
+TEST(TimingCrossCoreExchange, ActiveWaitIsOptInAndPreservesLegacyInitializers) {
+  constexpr cpu_prefetch::timing::CrossCoreExchangeTimeoutPolicy defaults{};
+  constexpr cpu_prefetch::timing::CrossCoreExchangeTimeoutPolicy legacy{123U, 456U};
+  EXPECT_FALSE(defaults.active_wait);
+  EXPECT_FALSE(legacy.active_wait);
+  EXPECT_EQ(defaults.fast_spin_iterations, 2'000'000'000U);
+  EXPECT_EQ(defaults.max_wait_ticks, 0U);
+  EXPECT_EQ(legacy.fast_spin_iterations, 123U);
+  EXPECT_EQ(legacy.max_wait_ticks, 456U);
+}
+
+TEST(TimingCrossCoreExchange, ActiveFallbackReceivesDeterministicallyDelayedPayload) {
+  CrossCoreExchangeSlot slot;
+  std::uint64_t reads = 0U;
+  const auto now = [&] {
+    const auto tick = reads++;
+    if (tick == 2U) {
+      slot.publish(9U, 333U, 444U);
+    }
+    return tick;
+  };
+  const auto payload = slot.wait_for(
+      9U, now,
+      cpu_prefetch::timing::CrossCoreExchangeTimeoutPolicy{
+          .fast_spin_iterations = 0U, .max_wait_ticks = 10U, .active_wait = true});
+  ASSERT_TRUE(payload.has_value());
+  EXPECT_EQ(payload->first, 333U);
+  EXPECT_EQ(payload->second, 444U);
+  EXPECT_EQ(reads, 3U);
+}
+
+TEST(TimingCrossCoreExchange, ActiveFallbackTimesOutAtTheSameWallTickBoundary) {
+  CrossCoreExchangeSlot slot;
+  constexpr std::array<std::uint64_t, 5> ticks{1'000U, 1'000U, 1'001U, 1'003U, 1'004U};
+  std::size_t reads = 0U;
+  const auto now = [&] {
+    if (reads >= ticks.size()) {
+      throw std::logic_error("active fallback ignored its wall timeout");
+    }
+    return ticks[reads++];
+  };
+  const auto payload = slot.wait_for(
+      9U, now,
+      cpu_prefetch::timing::CrossCoreExchangeTimeoutPolicy{
+          .fast_spin_iterations = 0U, .max_wait_ticks = 4U, .active_wait = true});
+  EXPECT_FALSE(payload.has_value());
+  EXPECT_EQ(reads, ticks.size());
+}
+
+TEST(TimingCrossCoreExchange, ActiveWaitWithoutWallBudgetStillFailsImmediately) {
+  CrossCoreExchangeSlot slot;
+  std::size_t reads = 0U;
+  const auto now = [&] { return reads++; };
+  const auto payload = slot.wait_for(
+      9U, now,
+      cpu_prefetch::timing::CrossCoreExchangeTimeoutPolicy{
+          .fast_spin_iterations = 0U, .max_wait_ticks = 0U, .active_wait = true});
+  EXPECT_FALSE(payload.has_value());
+  EXPECT_EQ(reads, 0U);
+}
+
+TEST(TimingCrossCoreExchange, ActiveFallbackSupportsBothExchangeEndpoints) {
+  constexpr cpu_prefetch::timing::CrossCoreExchangeTimeoutPolicy policy{
+      .fast_spin_iterations = 0U, .max_wait_ticks = 10U, .active_wait = true};
+  CrossCoreExchangeChannel initiator_channel;
+  std::uint64_t initiator_tick = 100U;
+  const auto initiator_now = [&] {
+    const auto tick = initiator_tick++;
+    if (tick == 102U) {
+      initiator_channel.backward.publish(1U, 101U, 102U);
+    }
+    return tick;
+  };
+  const auto sample = cpu_prefetch::timing::initiate_cross_core_round_trip(
+      initiator_channel, 1U, initiator_now, policy);
+  ASSERT_TRUE(sample.has_value());
+  EXPECT_EQ(sample->request_send, 100U);
+  EXPECT_EQ(sample->request_receive, 101U);
+  EXPECT_EQ(sample->response_send, 102U);
+  EXPECT_EQ(sample->response_receive, 103U);
+
+  CrossCoreExchangeChannel responder_channel;
+  std::uint64_t responder_tick = 200U;
+  const auto responder_now = [&] {
+    const auto tick = responder_tick++;
+    if (tick == 201U) {
+      responder_channel.forward.publish(1U, 199U, 0U);
+    }
+    return tick;
+  };
+  EXPECT_TRUE(cpu_prefetch::timing::respond_to_cross_core_round_trip(
+      responder_channel, 1U, responder_now, policy));
+  const auto reply = responder_channel.backward.wait_for(
+      1U, cpu_prefetch::timing::CrossCoreExchangeSpinLimit{1U});
+  ASSERT_TRUE(reply.has_value());
+  EXPECT_EQ(reply->first, 202U);
+  EXPECT_EQ(reply->second, 203U);
+}
+
 // Regression test for the real bug this fallback fixes: at accepted scale,
 // run_direction_initiator can legitimately sleep for real seconds between
 // qualification windows while the responder side has already exhausted its

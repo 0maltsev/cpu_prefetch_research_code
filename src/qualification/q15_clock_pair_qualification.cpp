@@ -4,8 +4,10 @@
 #include "cpu_prefetch/timing/clock.hpp"
 #include "cpu_prefetch/timing/cross_core_exchange.hpp"
 
-#include <chrono>
+#include <ostream>
+#include <string_view>
 #include <thread>
+#include <utility>
 #include <vector>
 
 namespace cpu_prefetch::qualification {
@@ -68,6 +70,13 @@ void ClockDirectionCapture::record_exchange(
     return;
   }
   exchanges[window].push_back(*converted);
+}
+
+auto ClockDirectionCapture::window_target(std::size_t window, std::uint64_t spacing,
+                                          std::uint64_t phase_start) const noexcept
+    -> std::uint64_t {
+  const auto anchor = window == 0U ? phase_start : starts.front();
+  return anchor + static_cast<std::uint64_t>(window) * spacing;
 }
 
 auto ClockDirectionCapture::windows() const
@@ -208,7 +217,7 @@ struct PerCoreCapture final {
           : 0U;
   std::uint64_t sequence = 0U;
   for (std::size_t window = 0U; window < counts.window_count; ++window) {
-    const auto target = phase_start + static_cast<std::uint64_t>(window) * spacing;
+    const auto target = capture.window_target(window, spacing, phase_start);
     while (true) {
       const auto observed = now();
       if (!clock_valid) {
@@ -218,7 +227,7 @@ struct PerCoreCapture final {
       if (observed >= target) {
         break;
       }
-      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+      runner::X86PauseRelax{}.relax();
     }
     capture.starts[window] = now();
     if (!clock_valid) {
@@ -228,16 +237,12 @@ struct PerCoreCapture final {
     capture.exchanges[window].reserve(counts.exchanges_per_window);
     for (std::size_t index = 0U; index < counts.exchanges_per_window; ++index) {
       ++sequence;
-      // max_wait_ticks = the real span this same counts value paces windows
-      // over: the initiator itself can legitimately be asleep, mid-pacing,
-      // for close to that long between window starts, and the responder
-      // side (below) must survive waiting through exactly that real gap
-      // without desynchronizing -- see CrossCoreExchangeSlot::wait_for.
       const auto sample = timing::initiate_cross_core_round_trip(
           channel, sequence, now,
           timing::CrossCoreExchangeTimeoutPolicy{
-              timing::kCrossCoreExchangeMaximumSpinIterations,
-              counts.minimum_window_start_span_nanoseconds});
+              .fast_spin_iterations = timing::kCrossCoreExchangeMaximumSpinIterations,
+              .max_wait_ticks = counts.minimum_window_start_span_nanoseconds,
+              .active_wait = true});
       capture.record_exchange(sample, origin, window);
       if (!capture.valid || !clock_valid) {
         capture.valid = false;
@@ -256,14 +261,12 @@ struct PerCoreCapture final {
   const auto now = [&] { return now_absolute_nanoseconds(clock_valid); };
   const auto total = counts.window_count * counts.exchanges_per_window;
   for (std::uint64_t sequence = 1U; sequence <= total; ++sequence) {
-    // See the matching comment in run_direction_initiator: this side has no
-    // pacing schedule of its own, so it must be able to wait out the
-    // initiator's real inter-window sleeps too.
     const bool responded = timing::respond_to_cross_core_round_trip(
         channel, sequence, now,
         timing::CrossCoreExchangeTimeoutPolicy{
-            timing::kCrossCoreExchangeMaximumSpinIterations,
-            counts.minimum_window_start_span_nanoseconds});
+            .fast_spin_iterations = timing::kCrossCoreExchangeMaximumSpinIterations,
+            .max_wait_ticks = counts.minimum_window_start_span_nanoseconds,
+            .active_wait = true});
     if (!responded || !clock_valid) {
       return false;
     }
@@ -272,6 +275,57 @@ struct PerCoreCapture final {
 }
 
 } // namespace
+
+void write_clock_pair_cross_core_diagnostics(
+    std::ostream& output, const ClockPairQualificationResult& result) {
+  if (!result.cross_core.has_value()) {
+    return;
+  }
+  const auto write_direction = [&](std::string_view name,
+                                   const timing::CrossCoreDirectionEvidence& direction,
+                                   const std::vector<std::uint64_t>& starts) {
+    output << "q15-clock-pair-qualification: cross_core direction=" << name
+           << " exchange_count_per_window=" << direction.exchange_count_per_window
+           << " causal_regressions=" << direction.causal_regressions
+           << " accepted_policy_sample_count=" << direction.accepted_policy_sample_count
+           << " window_start_span_nanoseconds=";
+    if (starts.size() == direction.windows.size() && starts.back() >= starts.front()) {
+      output << starts.back() - starts.front();
+    } else {
+      output << "UNAVAILABLE";
+    }
+    output << " window_span_passes=" << direction.window_span_passes
+           << " interval_limits_pass=" << direction.interval_limits_pass
+           << " midpoint_range_twice_picoseconds="
+           << direction.midpoint_range_twice_picoseconds
+           << " midpoint_drift_passes=" << direction.midpoint_drift_passes
+           << " limits_pass=" << direction.limits_pass << " passes=" << direction.passes
+           << '\n';
+    for (std::size_t window = 0U; window < direction.windows.size(); ++window) {
+      const auto& evidence = direction.windows[window];
+      output << "q15-clock-pair-qualification: cross_core_window direction=" << name
+             << " window=" << window
+             << " exchange_count=" << direction.exchange_count_per_window
+             << " start_absolute_nanoseconds=";
+      if (window < starts.size()) {
+        output << starts[window];
+      } else {
+        output << "UNAVAILABLE";
+      }
+      output << " lower_picoseconds=" << evidence.lower_picoseconds
+             << " upper_picoseconds=" << evidence.upper_picoseconds
+             << " width_picoseconds=" << evidence.width_picoseconds
+             << " midpoint_twice_picoseconds=" << evidence.midpoint_twice_picoseconds
+             << " interval_nonempty=" << evidence.interval_nonempty
+             << " bounds_pass=" << evidence.bounds_pass
+             << " width_pass=" << evidence.width_pass << '\n';
+    }
+  };
+  write_direction("producer_to_consumer", result.cross_core->producer_to_consumer,
+                  result.producer_to_consumer_window_starts_nanoseconds);
+  write_direction("consumer_to_producer", result.cross_core->consumer_to_producer,
+                  result.consumer_to_producer_window_starts_nanoseconds);
+}
 
 auto run_clock_pair_qualification(runner::WorkerPair pair,
                                   const ClockPairQualificationCounts& counts)
@@ -377,6 +431,10 @@ auto run_clock_pair_qualification(runner::WorkerPair pair,
   result.cross_core = detail::evaluate_captured_clock_pair(
       *producer_to_consumer_capture, *consumer_to_producer_capture,
       producer_responses_complete, consumer_responses_complete);
+  result.producer_to_consumer_window_starts_nanoseconds =
+      std::move(producer_to_consumer_capture->starts);
+  result.consumer_to_producer_window_starts_nanoseconds =
+      std::move(consumer_to_producer_capture->starts);
   result.complete = result.producer_per_core.has_value() &&
                     result.consumer_per_core.has_value() &&
                     result.cross_core.has_value();

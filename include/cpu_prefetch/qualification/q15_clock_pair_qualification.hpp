@@ -8,6 +8,7 @@
 #include <barrier>
 #include <cstddef>
 #include <cstdint>
+#include <iosfwd>
 #include <optional>
 #include <vector>
 
@@ -36,7 +37,12 @@ struct ClockPairQualificationResult final {
   std::optional<timing::CrossCorePairEvidence> cross_core;
   bool complete;
   bool passes;
+  std::vector<std::uint64_t> producer_to_consumer_window_starts_nanoseconds;
+  std::vector<std::uint64_t> consumer_to_producer_window_starts_nanoseconds;
 };
+
+void write_clock_pair_cross_core_diagnostics(
+    std::ostream& output, const ClockPairQualificationResult& result);
 
 namespace detail {
 
@@ -72,6 +78,9 @@ struct ClockDirectionCapture final {
 
   void record_exchange(const std::optional<timing::CrossCoreExchangeSample>& sample,
                        timing::ClockOrigin origin, std::size_t window);
+  [[nodiscard]] auto window_target(std::size_t window, std::uint64_t spacing,
+                                   std::uint64_t phase_start) const noexcept
+      -> std::uint64_t;
   [[nodiscard]] auto windows() const -> std::vector<timing::CrossCoreWindowInput>;
 };
 

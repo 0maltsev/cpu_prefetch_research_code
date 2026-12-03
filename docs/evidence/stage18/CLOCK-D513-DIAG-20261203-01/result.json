@@ -1,0 +1,25 @@
+{
+  "elapsed_ns": 951794106,
+  "interrupt_delta": {
+    "87:": [
+      0,
+      1
+    ],
+    "CAL:": [
+      12,
+      13
+    ],
+    "LOC:": [
+      943,
+      947
+    ],
+    "TLB:": [
+      11,
+      7
+    ]
+  },
+  "qualification_authority": false,
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "[{\"cpu\":0,\"diagnostic_only\":true,\"qualification_authority\":false,\"rusage_before_status\":0,\"rusage_after_status\":0,\"minor_faults\":0,\"major_faults\":0,\"voluntary_switches\":0,\"involuntary_switches\":0,\"sampling_span_picoseconds\":257438037000,\"first_large_gaps\":[],\"gaps_above_10us\":0},{\"cpu\":1,\"diagnostic_only\":true,\"qualification_authority\":false,\"rusage_before_status\":0,\"rusage_after_status\":0,\"minor_faults\":0,\"major_faults\":0,\"voluntary_switches\":0,\"involuntary_switches\":0,\"sampling_span_picoseconds\":257475022000,\"first_large_gaps\":[{\"index\":3874819,\"gap_picoseconds\":11261000,\"page_offset\":40,\"relative_picoseconds\":156724928000},{\"index\":4185604,\"gap_picoseconds\":13121000,\"page_offset\":48,\"relative_picoseconds\":164726989000},{\"index\":5120118,\"gap_picoseconds\":12727000,\"page_offset\":960,\"relative_picoseconds\":188727149000},{\"index\":6051151,\"gap_picoseconds\":13617000,\"page_offset\":2696,\"relative_picoseconds\":212728579000}],\"gaps_above_10us\":4}]\n"
+}

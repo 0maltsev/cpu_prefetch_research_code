@@ -3,19 +3,24 @@
 #include "cpu_prefetch/qualification/q15_clock_pair_qualification.hpp"
 #include "cpu_prefetch/timing/cross_core_exchange.hpp"
 
+#include <algorithm>
 #include <array>
 #include <chrono>
 #include <future>
 #include <latch>
 #include <limits>
 #include <optional>
+#include <sstream>
 #include <stdexcept>
+#include <string>
 #include <thread>
 
 namespace {
 
 using cpu_prefetch::qualification::ClockPairQualificationCounts;
+using cpu_prefetch::qualification::ClockPairQualificationResult;
 using cpu_prefetch::qualification::run_clock_pair_qualification;
+using cpu_prefetch::qualification::write_clock_pair_cross_core_diagnostics;
 using cpu_prefetch::runner::WorkerPair;
 namespace detail = cpu_prefetch::qualification::detail;
 namespace timing = cpu_prefetch::timing;
@@ -115,6 +120,107 @@ TEST(Q15ClockPairQualification, ConvertedIntervalsRetainPublishedPicosecondSeman
   EXPECT_EQ(interval.width_picoseconds, 40'000U);
   EXPECT_TRUE(evidence->producer_to_consumer.interval_limits_pass);
   EXPECT_FALSE(evidence->passes);
+}
+
+TEST(Q15ClockPairQualification, DelayedFirstWindowAnchorsLaterStartsToActualCapture) {
+  auto capture = synthetic_direction();
+  constexpr std::uint64_t phase_start = 1'000'000'000U;
+  constexpr std::uint64_t first_delay = 10'000'000U;
+  constexpr std::uint64_t spacing = 30'000'000'000U;
+  EXPECT_EQ(capture.window_target(0U, spacing, phase_start), phase_start);
+  capture.starts[0] = phase_start + first_delay;
+  capture.starts[1] = capture.window_target(1U, spacing, phase_start);
+  capture.starts[2] = capture.window_target(2U, spacing, phase_start);
+  EXPECT_EQ(capture.starts[1], 31'010'000'000U);
+  EXPECT_EQ(capture.starts[2], 61'010'000'000U);
+  const auto evidence =
+      detail::evaluate_captured_clock_pair(capture, capture, true, true);
+  ASSERT_TRUE(evidence.has_value());
+  EXPECT_TRUE(evidence->producer_to_consumer.window_span_passes);
+  EXPECT_TRUE(evidence->consumer_to_producer.window_span_passes);
+  EXPECT_EQ(capture.starts.back() - capture.starts.front(), 60'000'000'000U);
+}
+
+TEST(Q15ClockPairQualification, UndelayedFirstWindowRetainsNominalTargets) {
+  auto capture = synthetic_direction();
+  constexpr std::uint64_t phase_start = 1'000'000'000U;
+  constexpr std::uint64_t spacing = 100'000'000U;
+  capture.starts[0] = phase_start;
+  EXPECT_EQ(capture.window_target(0U, spacing, phase_start), 1'000'000'000U);
+  EXPECT_EQ(capture.window_target(1U, spacing, phase_start), 1'100'000'000U);
+  EXPECT_EQ(capture.window_target(2U, spacing, phase_start), 1'200'000'000U);
+}
+
+[[nodiscard]] auto synthetic_pair_result() -> ClockPairQualificationResult {
+  const auto capture = synthetic_direction();
+  ClockPairQualificationResult result{};
+  result.cross_core =
+      detail::evaluate_captured_clock_pair(capture, capture, true, true);
+  result.producer_to_consumer_window_starts_nanoseconds = capture.starts;
+  result.consumer_to_producer_window_starts_nanoseconds = capture.starts;
+  return result;
+}
+
+TEST(Q15ClockPairQualification, CrossCoreDiagnosticsRetainWindowStartsAndGateDetails) {
+  auto result = synthetic_pair_result();
+  ASSERT_TRUE(result.cross_core.has_value());
+  auto& forward = result.cross_core->producer_to_consumer;
+  forward.windows[1] = {-120'000, 80'000, 200'000U, -40'000, true, false, true};
+  forward.interval_limits_pass = false;
+  forward.limits_pass = false;
+  std::ostringstream output;
+  write_clock_pair_cross_core_diagnostics(output, result);
+  const auto text = output.str();
+  for (const auto* expected :
+       {"cross_core direction=producer_to_consumer",
+        "cross_core direction=consumer_to_producer", "exchange_count_per_window=1",
+        "causal_regressions=0", "accepted_policy_sample_count=0",
+        "window_start_span_nanoseconds=60000000000", "window_span_passes=1",
+        "interval_limits_pass=0", "midpoint_range_twice_picoseconds=0",
+        "midpoint_drift_passes=1", "limits_pass=0", "passes=0",
+        "window=1 exchange_count=1 start_absolute_nanoseconds=30000000000",
+        "window=2 exchange_count=1 start_absolute_nanoseconds=60000000000",
+        "lower_picoseconds=-120000 upper_picoseconds=80000 width_picoseconds=200000",
+        "midpoint_twice_picoseconds=-40000 interval_nonempty=1 bounds_pass=0 "
+        "width_pass=1"}) {
+    EXPECT_NE(text.find(expected), std::string::npos) << expected;
+  }
+  EXPECT_EQ(std::count(text.begin(), text.end(), '\n'), 8);
+}
+
+TEST(Q15ClockPairQualification, MaximumCrossCoreDiagnosticsFitReservedConsoleHeadroom) {
+  auto result = synthetic_pair_result();
+  ASSERT_TRUE(result.cross_core.has_value());
+  constexpr auto maximum = std::numeric_limits<std::uint64_t>::max();
+  result.producer_to_consumer_window_starts_nanoseconds = {0U, maximum, maximum};
+  result.consumer_to_producer_window_starts_nanoseconds = {0U, maximum, maximum};
+  for (auto* direction : {&result.cross_core->producer_to_consumer,
+                          &result.cross_core->consumer_to_producer}) {
+    direction->exchange_count_per_window = std::numeric_limits<std::size_t>::max();
+    direction->causal_regressions = std::numeric_limits<std::size_t>::max();
+    direction->midpoint_range_twice_picoseconds = maximum;
+    for (auto& window : direction->windows) {
+      window.lower_picoseconds = std::numeric_limits<std::int64_t>::min();
+      window.upper_picoseconds = std::numeric_limits<std::int64_t>::max();
+      window.width_picoseconds = maximum;
+      window.midpoint_twice_picoseconds = std::numeric_limits<std::int64_t>::min();
+    }
+  }
+  std::ostringstream output;
+  write_clock_pair_cross_core_diagnostics(output, result);
+  const auto text = output.str();
+  EXPECT_NE(text.find("window_start_span_nanoseconds=18446744073709551615"),
+            std::string::npos);
+  EXPECT_NE(text.find("lower_picoseconds=-9223372036854775808"), std::string::npos);
+  EXPECT_EQ(std::count(text.begin(), text.end(), '\n'), 8);
+  EXPECT_LE(text.size(), 8'192U);
+  RecordProperty("cross_core_diagnostic_bytes", std::to_string(text.size()));
+}
+
+TEST(Q15ClockPairQualification, MissingCrossCoreEvidenceProducesNoInventedDiagnostics) {
+  std::ostringstream output;
+  write_clock_pair_cross_core_diagnostics(output, ClockPairQualificationResult{});
+  EXPECT_TRUE(output.str().empty());
 }
 
 TEST(Q15ClockPairQualification, ConvertedIntervalsRejectExcessiveOffset) {
@@ -265,6 +371,15 @@ TEST(Q15ClockPairQualification,
   ASSERT_TRUE(result.producer_pinned);
   ASSERT_TRUE(result.consumer_pinned);
   ASSERT_TRUE(result.complete);
+
+  ASSERT_EQ(result.producer_to_consumer_window_starts_nanoseconds.size(), 3U);
+  ASSERT_EQ(result.consumer_to_producer_window_starts_nanoseconds.size(), 3U);
+  EXPECT_GE(result.producer_to_consumer_window_starts_nanoseconds.back() -
+                result.producer_to_consumer_window_starts_nanoseconds.front(),
+            kReducedCounts.minimum_window_start_span_nanoseconds);
+  EXPECT_GE(result.consumer_to_producer_window_starts_nanoseconds.back() -
+                result.consumer_to_producer_window_starts_nanoseconds.front(),
+            kReducedCounts.minimum_window_start_span_nanoseconds);
 
   const auto& producer = require_optional(result.producer_per_core);
   EXPECT_EQ(producer.sequence.regression_count, 0U);

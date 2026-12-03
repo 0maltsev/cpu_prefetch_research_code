@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "main-asan-tests.log": {
+      "passed": 32,
+      "sha256": "e727d23165b27b50165fc942bbfca25f8591bb0284d96bf369ccc0791e04c047"
+    },
+    "main-dev-cross.log": {
+      "passed": 11,
+      "sha256": "9e375f2f4ecc7171f5f90e3592661f7e7b0a6a1781f1f7076345b529e6cc8aec"
+    },
+    "main-dev-pair.log": {
+      "passed": 21,
+      "sha256": "36d4dde047db36460e73f100b64bbf521c0a8a262250e197554234c11d580b02"
+    },
+    "main-tsan-tests.log": {
+      "passed": 32,
+      "sha256": "edc45dabd29e236c269d66dd481267044865371e7475622969d2fb2337b43c5c"
+    }
+  },
+  "physical_qualification": false,
+  "status": "PASS"
+}

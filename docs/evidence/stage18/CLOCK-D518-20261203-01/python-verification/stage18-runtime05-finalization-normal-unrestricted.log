@@ -1,0 +1,486 @@
+..E/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=25, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=24, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=23, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=22, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=21, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=20, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+EEEEEE.EE
+======================================================================
+ERROR: test_changed_native_receipt_is_not_accepted_as_original_ack (__main__.FinalTests.test_changed_native_receipt_is_not_accepted_as_original_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 103, in _namespace_inode
+    target = os.readlink(path)
+PermissionError: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 84, in running
+    lifetime=driver.native.supervision.Lifetime()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_child_supervision_v1.py", line 120, in __init__
+    try:self._lease.enter()
+        ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 170, in _capture_self
+    procfs_namespace_inode = _namespace_inode(self.proc_root / "1/ns/pid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 105, in _namespace_inode
+    raise SupervisorError(f"cannot read PID namespace identity: {exception}") from exception
+stage17_process_group_supervisor_v2.SupervisorError: cannot read PID namespace identity: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 71, in test_changed_native_receipt_is_not_accepted_as_original_ack
+    with self.completed() as (f,s,p):
+         ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 132, in running
+    if not platform.closed:platform.restore()
+                           ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 548, in restore
+    need(not errors and result['compaction_restoration_verified'],'platform restoration failed; retained lease remains quarantined')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: platform restoration failed; retained lease remains quarantined
+
+======================================================================
+ERROR: test_changed_terminal_cannot_substitute_successful_closed_owner (__main__.FinalTests.test_changed_terminal_cannot_substitute_successful_closed_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 103, in _namespace_inode
+    target = os.readlink(path)
+PermissionError: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 84, in running
+    lifetime=driver.native.supervision.Lifetime()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_child_supervision_v1.py", line 120, in __init__
+    try:self._lease.enter()
+        ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 170, in _capture_self
+    procfs_namespace_inode = _namespace_inode(self.proc_root / "1/ns/pid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 105, in _namespace_inode
+    raise SupervisorError(f"cannot read PID namespace identity: {exception}") from exception
+stage17_process_group_supervisor_v2.SupervisorError: cannot read PID namespace identity: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 65, in test_changed_terminal_cannot_substitute_successful_closed_owner
+    with self.completed() as (f,s,p):
+         ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 132, in running
+    if not platform.closed:platform.restore()
+                           ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 548, in restore
+    need(not errors and result['compaction_restoration_verified'],'platform restoration failed; retained lease remains quarantined')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: platform restoration failed; retained lease remains quarantined
+
+======================================================================
+ERROR: test_closed_platform_metadata_cannot_change_its_expected_restore_value (__main__.FinalTests.test_closed_platform_metadata_cannot_change_its_expected_restore_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 103, in _namespace_inode
+    target = os.readlink(path)
+PermissionError: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 84, in running
+    lifetime=driver.native.supervision.Lifetime()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_child_supervision_v1.py", line 120, in __init__
+    try:self._lease.enter()
+        ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 170, in _capture_self
+    procfs_namespace_inode = _namespace_inode(self.proc_root / "1/ns/pid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 105, in _namespace_inode
+    raise SupervisorError(f"cannot read PID namespace identity: {exception}") from exception
+stage17_process_group_supervisor_v2.SupervisorError: cannot read PID namespace identity: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 85, in test_closed_platform_metadata_cannot_change_its_expected_restore_value
+    with self.completed() as (f,s,p):
+         ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 132, in running
+    if not platform.closed:platform.restore()
+                           ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 548, in restore
+    need(not errors and result['compaction_restoration_verified'],'platform restoration failed; retained lease remains quarantined')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: platform restoration failed; retained lease remains quarantined
+
+======================================================================
+ERROR: test_coherent_ledger_change_after_completion_is_not_a_new_baseline (__main__.FinalTests.test_coherent_ledger_change_after_completion_is_not_a_new_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 103, in _namespace_inode
+    target = os.readlink(path)
+PermissionError: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 84, in running
+    lifetime=driver.native.supervision.Lifetime()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_child_supervision_v1.py", line 120, in __init__
+    try:self._lease.enter()
+        ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 170, in _capture_self
+    procfs_namespace_inode = _namespace_inode(self.proc_root / "1/ns/pid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 105, in _namespace_inode
+    raise SupervisorError(f"cannot read PID namespace identity: {exception}") from exception
+stage17_process_group_supervisor_v2.SupervisorError: cannot read PID namespace identity: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 78, in test_coherent_ledger_change_after_completion_is_not_a_new_baseline
+    with self.completed() as (f,s,p):
+         ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 132, in running
+    if not platform.closed:platform.restore()
+                           ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 548, in restore
+    need(not errors and result['compaction_restoration_verified'],'platform restoration failed; retained lease remains quarantined')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: platform restoration failed; retained lease remains quarantined
+
+======================================================================
+ERROR: test_collection_deadline_must_leave_the_entire_reserved_final_pass (__main__.FinalTests.test_collection_deadline_must_leave_the_entire_reserved_final_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 103, in _namespace_inode
+    target = os.readlink(path)
+PermissionError: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 84, in running
+    lifetime=driver.native.supervision.Lifetime()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_child_supervision_v1.py", line 120, in __init__
+    try:self._lease.enter()
+        ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 170, in _capture_self
+    procfs_namespace_inode = _namespace_inode(self.proc_root / "1/ns/pid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 105, in _namespace_inode
+    raise SupervisorError(f"cannot read PID namespace identity: {exception}") from exception
+stage17_process_group_supervisor_v2.SupervisorError: cannot read PID namespace identity: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 127, in test_collection_deadline_must_leave_the_entire_reserved_final_pass
+    with self.running() as f:
+         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 132, in running
+    if not platform.closed:platform.restore()
+                           ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 548, in restore
+    need(not errors and result['compaction_restoration_verified'],'platform restoration failed; retained lease remains quarantined')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: platform restoration failed; retained lease remains quarantined
+
+======================================================================
+ERROR: test_deleting_final_validation_after_frame_derivation_prevents_success (__main__.FinalTests.test_deleting_final_validation_after_frame_derivation_prevents_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 103, in _namespace_inode
+    target = os.readlink(path)
+PermissionError: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 84, in running
+    lifetime=driver.native.supervision.Lifetime()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_child_supervision_v1.py", line 120, in __init__
+    try:self._lease.enter()
+        ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 170, in _capture_self
+    procfs_namespace_inode = _namespace_inode(self.proc_root / "1/ns/pid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 105, in _namespace_inode
+    raise SupervisorError(f"cannot read PID namespace identity: {exception}") from exception
+stage17_process_group_supervisor_v2.SupervisorError: cannot read PID namespace identity: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 92, in test_deleting_final_validation_after_frame_derivation_prevents_success
+    with self.completed() as (f,s,p):
+         ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 132, in running
+    if not platform.closed:platform.restore()
+                           ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 548, in restore
+    need(not errors and result['compaction_restoration_verified'],'platform restoration failed; retained lease remains quarantined')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: platform restoration failed; retained lease remains quarantined
+
+======================================================================
+ERROR: test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis (__main__.FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 103, in _namespace_inode
+    target = os.readlink(path)
+PermissionError: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 84, in running
+    lifetime=driver.native.supervision.Lifetime()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_child_supervision_v1.py", line 120, in __init__
+    try:self._lease.enter()
+        ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 170, in _capture_self
+    procfs_namespace_inode = _namespace_inode(self.proc_root / "1/ns/pid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 105, in _namespace_inode
+    raise SupervisorError(f"cannot read PID namespace identity: {exception}") from exception
+stage17_process_group_supervisor_v2.SupervisorError: cannot read PID namespace identity: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 42, in test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis
+    with self.completed() as (f,s,p):
+         ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 132, in running
+    if not platform.closed:platform.restore()
+                           ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 548, in restore
+    need(not errors and result['compaction_restoration_verified'],'platform restoration failed; retained lease remains quarantined')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: platform restoration failed; retained lease remains quarantined
+
+======================================================================
+ERROR: test_terminal_failure_after_write_retains_failed_completion (__main__.FinalTests.test_terminal_failure_after_write_retains_failed_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 103, in _namespace_inode
+    target = os.readlink(path)
+PermissionError: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 84, in running
+    lifetime=driver.native.supervision.Lifetime()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_child_supervision_v1.py", line 120, in __init__
+    try:self._lease.enter()
+        ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 170, in _capture_self
+    procfs_namespace_inode = _namespace_inode(self.proc_root / "1/ns/pid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 105, in _namespace_inode
+    raise SupervisorError(f"cannot read PID namespace identity: {exception}") from exception
+stage17_process_group_supervisor_v2.SupervisorError: cannot read PID namespace identity: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 112, in test_terminal_failure_after_write_retains_failed_completion
+    with self.completed() as (f,s,p):
+         ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 132, in running
+    if not platform.closed:platform.restore()
+                           ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 548, in restore
+    need(not errors and result['compaction_restoration_verified'],'platform restoration failed; retained lease remains quarantined')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: platform restoration failed; retained lease remains quarantined
+
+======================================================================
+ERROR: test_uncertain_native_worker_is_rejected_even_when_sealed_and_schema_valid (__main__.FinalTests.test_uncertain_native_worker_is_rejected_even_when_sealed_and_schema_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 103, in _namespace_inode
+    target = os.readlink(path)
+PermissionError: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 84, in running
+    lifetime=driver.native.supervision.Lifetime()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_child_supervision_v1.py", line 120, in __init__
+    try:self._lease.enter()
+        ~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 132, in enter
+    self.identity_model = ProcfsIdentityModel()
+                          ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 149, in __init__
+    self.snapshot = self._capture_self()
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 170, in _capture_self
+    procfs_namespace_inode = _namespace_inode(self.proc_root / "1/ns/pid")
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 105, in _namespace_inode
+    raise SupervisorError(f"cannot read PID namespace identity: {exception}") from exception
+stage17_process_group_supervisor_v2.SupervisorError: cannot read PID namespace identity: [Errno 13] Permission denied: '/proc/1/ns/pid'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 108, in test_uncertain_native_worker_is_rejected_even_when_sealed_and_schema_valid
+    with self.completed(before_seal=mutate) as (f,s,p):
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 132, in running
+    if not platform.closed:platform.restore()
+                           ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 548, in restore
+    need(not errors and result['compaction_restoration_verified'],'platform restoration failed; retained lease remains quarantined')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: platform restoration failed; retained lease remains quarantined
+
+----------------------------------------------------------------------
+Ran 12 tests in 69.607s
+
+FAILED (errors=9)

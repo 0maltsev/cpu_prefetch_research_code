@@ -1,6 +1,6 @@
 """Prospective engineering admission for the fixed 360-capture demo.
 
-This module changes no scientific settings. Requested limits are not observations;
+This module binds the accepted demo clock policy. Requested limits are not observations;
 the actual service must read back sufficient resources before creating a Window.
 An operational ceiling is not a statistical guarantee of successful completion.
 """
@@ -17,8 +17,8 @@ import time
 NS=10**9
 GIB=1024**3
 CAP_NS=345600*NS
-SCHEMA='cpu-prefetch-stage18-demo-service-plan/1'
-FIELDS=frozenset('schema_version allowances_ns source_pool source_limits declared_prestate native_budgets sink_limits store_limits reader_limits workspace_limits retention_limits final_limits finalization analysis runtime startup_ns capacity_policy raw_maximum_array_bytes measured_budget_sha256 process_limits identity isolation authorization'.split())
+SCHEMA='cpu-prefetch-stage18-demo-service-plan/2'
+FIELDS=frozenset('clock_policy clock_policy_sha256 schema_version allowances_ns source_pool source_limits declared_prestate native_budgets sink_limits store_limits reader_limits workspace_limits retention_limits final_limits finalization analysis runtime startup_ns capacity_policy raw_maximum_array_bytes measured_budget_sha256 process_limits identity isolation authorization'.split())
 STAGES=tuple('preflight source_author source_verify exact_layout platform_prepare clock_near clock_far q15 collection child_platform_cleanup collection_sealing finalization external_exit_publication'.split())
 GROUPS={
     'source_pool':'cpus worker_address_space_bytes worker_cpu_seconds descriptor_limit broker_address_space_bytes cleanup_reserve_ns',
@@ -57,6 +57,8 @@ def keys(value,expected,label):
 
 def validate(value):
     keys(value,FIELDS,'plan');plan_document=copy.deepcopy(value)
+    import stage18_demo_clock_policy_v2 as clock_policy
+    clock_policy.verify_binding(plan_document['clock_policy'],plan_document['clock_policy_sha256'])
     need(plan_document['schema_version']==SCHEMA and plan_document['capacity_policy']=='TIGHT_EXACT_COUNTS_V1','fixed demo method required')
     need(type(plan_document['measured_budget_sha256']) is str and re.fullmatch('[0-9a-f]{64}',plan_document['measured_budget_sha256']),
          'bound measured-component budget required')
@@ -159,7 +161,7 @@ def _bound_file(path,maximum,deadline):
 
 def verify_evidence(value,root,deadline):
     plan_document=validate(value);root=Path(root)
-    file=root/'config/stage18/candidates/demo360-restart04-20261203/measured-budget.json'
+    file=root/'config/stage18/candidates/demo360-restart05-20261203/measured-budget.json'
     raw=_bound_file(file,8*1024**2,deadline)
     need(hashlib.sha256(raw).hexdigest()==plan_document['measured_budget_sha256'],'measured budget bytes differ')
     evidence=json.loads(raw)

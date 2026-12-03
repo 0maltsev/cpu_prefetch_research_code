@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="49" failures="0" disabled="0" errors="0" time="2.058" timestamp="2026-12-03T20:55:28.468" name="AllTests">
+  <testsuite name="Q15ClockPairQualification" tests="30" failures="0" disabled="0" skipped="0" errors="0" time="1.587" timestamp="2026-12-03T20:55:28.469">
+    <testcase name="ExchangeConversionUsesSharedOriginAndPicoseconds" file="tests/q15_clock_pair_qualification_test.cpp" line="61" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="ExchangeConversionChecksEveryTimestamp" file="tests/q15_clock_pair_qualification_test.cpp" line="74" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="ConvertedIntervalsRetainPublishedPicosecondSemantics" file="tests/q15_clock_pair_qualification_test.cpp" line="114" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="DelayedFirstWindowAnchorsLaterStartsToActualCapture" file="tests/q15_clock_pair_qualification_test.cpp" line="127" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="UndelayedFirstWindowRetainsNominalTargets" file="tests/q15_clock_pair_qualification_test.cpp" line="146" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="CrossCoreDiagnosticsRetainWindowStartsAndGateDetails" file="tests/q15_clock_pair_qualification_test.cpp" line="166" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="MaximumCrossCoreDiagnosticsFitReservedConsoleHeadroom" file="tests/q15_clock_pair_qualification_test.cpp" line="193" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification">
+      <properties>
+        <property name="cross_core_diagnostic_bytes" value="3032"/>
+      </properties>
+    </testcase>
+    <testcase name="MissingCrossCoreEvidenceProducesNoInventedDiagnostics" file="tests/q15_clock_pair_qualification_test.cpp" line="222" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="ConvertedIntervalsRejectExcessiveOffset" file="tests/q15_clock_pair_qualification_test.cpp" line="228" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="MissingInitiatorExchangeInvalidatesWholeCapture" file="tests/q15_clock_pair_qualification_test.cpp" line="245" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="OverflowInvalidatesWholeCapture" file="tests/q15_clock_pair_qualification_test.cpp" line="260" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="BothResponderFailuresInvalidateWholeCapture" file="tests/q15_clock_pair_qualification_test.cpp" line="272" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="TimeoutCannotBecomeAPassingZeroExchange" file="tests/q15_clock_pair_qualification_test.cpp" line="280" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="PreparationAndSamplingAreIsolatedFromPeerAnalysis" file="tests/q15_clock_pair_qualification_test.cpp" line="302" status="run" result="completed" time="0.061" timestamp="2026-12-03T20:55:28.469" classname="Q15ClockPairQualification" />
+    <testcase name="EarlyPreparationFailureDropsBothBarriers" file="tests/q15_clock_pair_qualification_test.cpp" line="342" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.531" classname="Q15ClockPairQualification" />
+    <testcase name="FailureAfterPreparationDropsSamplingBarrier" file="tests/q15_clock_pair_qualification_test.cpp" line="355" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.532" classname="Q15ClockPairQualification" />
+    <testcase name="RealTwoThreadRunOnNearPairCompletesWithNoFailuresOrRegressions" file="tests/q15_clock_pair_qualification_test.cpp" line="369" status="run" result="completed" time="0.416" timestamp="2026-12-03T20:55:28.532" classname="Q15ClockPairQualification" />
+    <testcase name="PinningFailsClosedForACpuOutsideTheAffinityRange" file="tests/q15_clock_pair_qualification_test.cpp" line="416" status="run" result="completed" time="0.008" timestamp="2026-12-03T20:55:28.949" classname="Q15ClockPairQualification" />
+    <testcase name="InvalidProducerDropsBothBarriers" file="tests/q15_clock_pair_qualification_test.cpp" line="425" status="run" result="completed" time="0.008" timestamp="2026-12-03T20:55:28.958" classname="Q15ClockPairQualification" />
+    <testcase name="BothInvalidCpusDropBothBarriers" file="tests/q15_clock_pair_qualification_test.cpp" line="434" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:28.967" classname="Q15ClockPairQualification" />
+    <testcase name="RegisteredV5PairCompletesBothCapturePhases" file="tests/q15_clock_pair_qualification_test.cpp" line="443" status="run" result="completed" time="0.414" timestamp="2026-12-03T20:55:28.967" classname="Q15ClockPairQualification" />
+    <testcase name="DemoAndStrictEvidenceUseTheSameCapturedWindows" file="tests/q15_clock_pair_qualification_test.cpp" line="501" status="run" result="completed" time="0.042" timestamp="2026-12-03T20:55:29.382" classname="Q15ClockPairQualification" />
+    <testcase name="InvalidPolicyRejectsBeforeStartingAnyCapture" file="tests/q15_clock_pair_qualification_test.cpp" line="519" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:29.425" classname="Q15ClockPairQualification" />
+    <testcase name="ExactDemoCliSuffixSelectsPolicyWithoutHardware" file="tests/q15_clock_pair_qualification_test.cpp" line="530" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:29.425" classname="Q15ClockPairQualification" />
+    <testcase name="InvalidCliOrdersPoliciesAndDiagnosticMixesFailBeforeHardware" file="tests/q15_clock_pair_qualification_test.cpp" line="553" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:29.425" classname="Q15ClockPairQualification" />
+    <testcase name="StrictDefaultRawV1IsByteIdenticalToOriginalContract" file="tests/q15_clock_pair_qualification_test.cpp" line="579" status="run" result="completed" time="0.043" timestamp="2026-12-03T20:55:29.425" classname="Q15ClockPairQualification" />
+    <testcase name="DemoRawV2UsesExactFrozenFieldsAndStrictFlags" file="tests/q15_clock_pair_qualification_test.cpp" line="600" status="run" result="completed" time="0.044" timestamp="2026-12-03T20:55:29.468" classname="Q15ClockPairQualification" />
+    <testcase name="DemoRawV2ExtremeValuesRemainBelow8192Bytes" file="tests/q15_clock_pair_qualification_test.cpp" line="644" status="run" result="completed" time="0.042" timestamp="2026-12-03T20:55:29.513" classname="Q15ClockPairQualification">
+      <properties>
+        <property name="demo_raw_v2_extreme_bytes" value="2461"/>
+      </properties>
+    </testcase>
+    <testcase name="DemoRawV2RejectsMissingStrictOrStartEvidence" file="tests/q15_clock_pair_qualification_test.cpp" line="670" status="run" result="completed" time="0.085" timestamp="2026-12-03T20:55:29.556" classname="Q15ClockPairQualification" />
+    <testcase name="DemoReducedCaptureRetainsBothPolicyViewsWithoutResampling" file="tests/q15_clock_pair_qualification_test.cpp" line="683" status="run" result="completed" time="0.414" timestamp="2026-12-03T20:55:29.641" classname="Q15ClockPairQualification" />
+  </testsuite>
+  <testsuite name="TimingQualification" tests="8" failures="0" disabled="0" skipped="0" errors="0" time="0.402" timestamp="2026-12-03T20:55:30.056">
+    <testcase name="SequenceAndStaticGatesAreExactAndSampleCountAware" file="/tmp/clock-policy-timing-tests.cpp" line="44" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:30.056" classname="TimingQualification" />
+    <testcase name="CrossCoreIntervalsRetainHalfPicosecondMidpoints" file="/tmp/clock-policy-timing-tests.cpp" line="102" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:30.056" classname="TimingQualification" />
+    <testcase name="DemoPolicyIncludesItsExactWidthAndOffsetEdges" file="/tmp/clock-policy-timing-tests.cpp" line="174" status="run" result="completed" time="0.033" timestamp="2026-12-03T20:55:30.056" classname="TimingQualification" />
+    <testcase name="DemoPolicyRejectsWidthAndOffsetBeyondItsEdges" file="/tmp/clock-policy-timing-tests.cpp" line="195" status="run" result="completed" time="0.087" timestamp="2026-12-03T20:55:30.090" classname="TimingQualification" />
+    <testcase name="DemoMidpointRangeIsInclusiveAndRejectsOnePicosecondBeyond" file="/tmp/clock-policy-timing-tests.cpp" line="213" status="run" result="completed" time="0.035" timestamp="2026-12-03T20:55:30.177" classname="TimingQualification" />
+    <testcase name="StrictDefaultRetainsOriginalInclusiveEdgesAndFlags" file="/tmp/clock-policy-timing-tests.cpp" line="231" status="run" result="completed" time="0.038" timestamp="2026-12-03T20:55:30.212" classname="TimingQualification" />
+    <testcase name="DemoDoesNotRelaxSampleWindowSpanOrCausalGates" file="/tmp/clock-policy-timing-tests.cpp" line="256" status="run" result="completed" time="0.182" timestamp="2026-12-03T20:55:30.251" classname="TimingQualification" />
+    <testcase name="InvalidCrossCorePolicyFailsClosed" file="/tmp/clock-policy-timing-tests.cpp" line="294" status="run" result="completed" time="0.024" timestamp="2026-12-03T20:55:30.433" classname="TimingQualification" />
+  </testsuite>
+  <testsuite name="TimingCrossCoreExchange" tests="11" failures="0" disabled="0" skipped="0" errors="0" time="0.068" timestamp="2026-12-03T20:55:30.458">
+    <testcase name="AtomicSlotsAreAlwaysLockFreeAndCacheLineSeparated" file="/tmp/clock-policy-timing-tests.cpp" line="306" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:30.458" classname="TimingCrossCoreExchange" />
+    <testcase name="SlotWaitForReturnsAlreadyPublishedPayloadWithoutSpinning" file="/tmp/clock-policy-timing-tests.cpp" line="316" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:30.458" classname="TimingCrossCoreExchange" />
+    <testcase name="InitiatorTimesOutWhenResponderNeverAnswers" file="/tmp/clock-policy-timing-tests.cpp" line="326" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:30.458" classname="TimingCrossCoreExchange" />
+    <testcase name="ActiveWaitIsOptInAndPreservesLegacyInitializers" file="/tmp/clock-policy-timing-tests.cpp" line="335" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:30.459" classname="TimingCrossCoreExchange" />
+    <testcase name="ActiveFallbackReceivesDeterministicallyDelayedPayload" file="/tmp/clock-policy-timing-tests.cpp" line="346" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:30.459" classname="TimingCrossCoreExchange" />
+    <testcase name="ActiveFallbackTimesOutAtTheSameWallTickBoundary" file="/tmp/clock-policy-timing-tests.cpp" line="366" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:30.459" classname="TimingCrossCoreExchange" />
+    <testcase name="ActiveWaitWithoutWallBudgetStillFailsImmediately" file="/tmp/clock-policy-timing-tests.cpp" line="384" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:30.459" classname="TimingCrossCoreExchange" />
+    <testcase name="ActiveFallbackSupportsBothExchangeEndpoints" file="/tmp/clock-policy-timing-tests.cpp" line="396" status="run" result="completed" time="0." timestamp="2026-12-03T20:55:30.459" classname="TimingCrossCoreExchange" />
+    <testcase name="SlotWaitForSurvivesADelayedPublishViaWallClockFallback" file="/tmp/clock-policy-timing-tests.cpp" line="440" status="run" result="completed" time="0.03" timestamp="2026-12-03T20:55:30.459" classname="TimingCrossCoreExchange" />
+    <testcase name="SlotWaitForStillTimesOutWhenPeerNeverPublishesWithinMaxWaitTicks" file="/tmp/clock-policy-timing-tests.cpp" line="463" status="run" result="completed" time="0.03" timestamp="2026-12-03T20:55:30.489" classname="TimingCrossCoreExchange" />
+    <testcase name="TwoThreadsCompleteManyCausallyOrderedRoundTripsInBothDirections" file="/tmp/clock-policy-timing-tests.cpp" line="478" status="run" result="completed" time="0.006" timestamp="2026-12-03T20:55:30.520" classname="TimingCrossCoreExchange" />
+  </testsuite>
+</testsuites>

@@ -22,7 +22,7 @@ carrier=prior.carrier
 ROOT=clocks.platform.isolation.EVIDENCE.parent/'q15-qualification'
 ROLE=prior.ROLE
 PROFILE=prior.PROFILE
-SCHEMA='cpu-prefetch-stage18-demo-q15-authorization/5'
+SCHEMA='cpu-prefetch-stage18-demo-q15-authorization/6'
 CONTEXT='cpu-prefetch-stage18-demo-q15-input-context/1'
 RELEASE_ID='STAGE18-DEMO-Q15-QUALIFIED-PROFILE-v1'
 LIMIT=1024**2
@@ -50,7 +50,7 @@ def same(a,b,label):need(records.canonical(a)==records.canonical(b),label+' diff
 
 @lru_cache(maxsize=1)
 def _schema():
-    value=json.loads((clocks.platform.isolation.contract.ROOT/'config/schemas/stage18-demo-q15-authorization-v5.schema.json').read_bytes())
+    value=json.loads((clocks.platform.isolation.contract.ROOT/'config/schemas/stage18-demo-q15-authorization-v6.schema.json').read_bytes())
     Draft202012Validator.check_schema(value);return Draft202012Validator(value)
 
 

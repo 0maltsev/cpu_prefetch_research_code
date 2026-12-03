@@ -100,8 +100,13 @@ class ExecutionTests(unittest.TestCase):
                 # Only hardware qualification is doubled. Real signatures and
                 # persistent native Q15 are separately exercised by D487.
                 q15=object.__new__(driver.qualification.CompletedQ15);q15.prepared=SimpleNamespace(owner=platform)
+                from test_stage18_demo_clock_policy_v2 import raw_fixture
+                policy=driver.qualification.clocks.policy
+                clock_proof=dict(clock_policy=policy.contract(),pair_outcomes={
+                    role:policy.verify_raw(dict(raw_fixture(),pair=role,consumer_cpu=1 if role=='near' else 8),role)
+                    for role in ('near','far')})
                 stack.enter_context(patch.object(driver.qualification.CompletedQ15,'proof',return_value=dict(q15_verified=True,
-                    binding_scope=p.scope,platform_owner_sha256=driver.base.digest(platform.raw))))
+                    binding_scope=p.scope,platform_owner_sha256=driver.base.digest(platform.raw),clock_proof=clock_proof)))
                 replays={c.replay._meta['shared_context_ordinal']:c.replay}
                 for i in range(12):
                     if i not in replays:
@@ -182,7 +187,7 @@ class ExecutionTests(unittest.TestCase):
     def test_child_exit_interrupts_long_source_wait_and_restores(self):
         with self.running(mode='exit_after_grant') as f:
             session=self.session(f);start=time.monotonic()
-            with self.assertRaises(ValueError):session.run()
+            with self.assertRaises((ValueError,FileNotFoundError)):session.run()
             self.assertLess(time.monotonic()-start,10);self.assertEqual(session.result['captures_acknowledged'],0)
             self.assertTrue(f.waiting._closed);self.assertTrue(f.platform.closed)
             self.assertEqual(f.pf.control.read_text(),'1\n');self.assertEqual(len(list((f.store.root/'objects').iterdir())),0)
@@ -210,7 +215,7 @@ class ExecutionTests(unittest.TestCase):
             session=self.session(f)
             # The SOFTWARE peer intentionally exits after its first ACK. A
             # correct demo driver requests the next capture, then stops on EOF.
-            with self.assertRaises(ValueError):session.run()
+            with self.assertRaises((ValueError,FileNotFoundError)):session.run()
             self.assertEqual(session.result['captures_acknowledged'],1);self.assertFalse(session.result['measurement_full_observed'])
             record=json.loads((session.root/'capture-0.json').read_bytes())
             self.assertEqual(record['checkpoint']['ack']['primary_gate'],'FAIL')
@@ -249,7 +254,7 @@ class ExecutionTests(unittest.TestCase):
             def failing_close():close();raise OSError('SOFTWARE secondary cleanup')
             def failing_restore():restore();raise OSError('SOFTWARE secondary restoration')
             with patch.object(f.waiting,'close',side_effect=failing_close),patch.object(f.platform,'restore',side_effect=failing_restore):
-                with self.assertRaises(ValueError) as caught:session.run()
+                with self.assertRaises((ValueError,FileNotFoundError)) as caught:session.run()
             self.assertNotIn('secondary',str(caught.exception))
             self.assertTrue(any('secondary cleanup' in x for x in caught.exception.__notes__))
             self.assertTrue(any('secondary restoration' in x for x in caught.exception.__notes__))

@@ -1,0 +1,52 @@
+{
+  "clang-format": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/clang-format",
+    "sha256": "bc1ea4d0974140b99a9b41b92dfaf2b8760d3222b50c9049ad3f5e97cbff7f7d",
+    "version_output": "clang-format version 22.1.6\n"
+  },
+  "clang-tidy": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/clang-tidy",
+    "sha256": "f70543e93270da67576c60a2aea1493ced701f76339e3dfc9129605b069e3d03",
+    "version_output": "LLVM (http://llvm.org/):\n  LLVM version 22.1.6\n  Optimized build.\n"
+  },
+  "cmake": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+    "sha256": "4142cb2f568f0e439cd0d7ae4302eb5c067aedaa0ab16b1e5d8ffb1104add6c6",
+    "version_output": "cmake version 4.3.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+  },
+  "gcc": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/gcc",
+    "sha256": "896eb442ada77eb5d7db92a83ddb234926a46e5fa238e23cc2e190588e5aef01",
+    "version_output": "gcc (GCC) 16.1.1 20260430\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  "git": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/git",
+    "sha256": "bb6007e89e15dad35cf623a203db26dde9e042cb2df844320055cad3cd2eb5d0",
+    "version_output": "git version 2.54.0\n"
+  },
+  "gnu-objdump": {
+    "path": "/usr/bin/objdump",
+    "sha256": "9273687d5b7323cb103300f4facb847276657995ea6d5e5e6e25c97f4fc4594e",
+    "version_output": "GNU objdump (GNU Binutils) 2.47\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n"
+  },
+  "gxx": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++",
+    "sha256": "f1ed0991022368fbb1b9c3fc4e56a5f6c44d45158589308cdbe7f56fdf07cb82",
+    "version_output": "g++ (GCC) 16.1.1 20260430\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  "llvm-objdump": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/llvm-objdump",
+    "sha256": "40a416684d9c60b9f1ca88352a71c9c60888fb4b61234d9f24848bd75edde78b",
+    "version_output": "LLVM (http://llvm.org/):\n  LLVM version 22.1.6\n  Optimized build.\n\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - AMD GCN GPUs\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+  },
+  "ninja": {
+    "path": "/usr/bin/ninja",
+    "sha256": "386e7381e7664302b9add6890de5f09a37513bb8c1d034210ac757332898f5ab",
+    "version_output": "1.13.2\n"
+  },
+  "python": {
+    "path": "/usr/bin/python3.14",
+    "sha256": "122ce07db306cd111fd10e27125460362610452983a64903c470afd66b6403bd",
+    "version_output": "Python 3.14.9\n"
+  }
+}

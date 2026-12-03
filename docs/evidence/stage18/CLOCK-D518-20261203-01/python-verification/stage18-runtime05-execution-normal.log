@@ -1,0 +1,277 @@
+...EEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_body_failure_keeps_precedence_over_cleanup_and_restore_failures (__main__.ExecutionTests.test_body_failure_keeps_precedence_over_cleanup_and_restore_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 252, in test_body_failure_keeps_precedence_over_cleanup_and_restore_failures
+    with self.running(mode='exit_after_grant') as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_capture_publication_failure_keeps_already_acknowledged_full (__main__.ExecutionTests.test_capture_publication_failure_keeps_already_acknowledged_full)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 275, in test_capture_publication_failure_keeps_already_acknowledged_full
+    with self.running() as f:
+         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_changed_native_raw_budget_fails_before_start_grant (__main__.ExecutionTests.test_changed_native_raw_budget_fails_before_start_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 161, in test_changed_native_raw_budget_fails_before_start_grant
+    with self.raw_backend() as backend,self.running() as f:
+                                       ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_changed_prospective_analysis_rejects_before_any_grant (__main__.ExecutionTests.test_changed_prospective_analysis_rejects_before_any_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 245, in test_changed_prospective_analysis_rejects_before_any_grant
+    with self.running() as f:
+         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_child_exit_interrupts_long_source_wait_and_restores (__main__.ExecutionTests.test_child_exit_interrupts_long_source_wait_and_restores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 188, in test_child_exit_interrupts_long_source_wait_and_restores
+    with self.running(mode='exit_after_grant') as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_foreign_thread_cannot_consume_attempt_or_close_actual_native (__main__.ExecutionTests.test_foreign_thread_cannot_consume_attempt_or_close_actual_native)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 234, in test_foreign_thread_cannot_consume_attempt_or_close_actual_native
+    with self.running() as f:
+         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_full_capture_is_granted_transferred_archived_released_and_stopped (__main__.ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 175, in test_full_capture_is_granted_transferred_archived_released_and_stopped
+    with self.running() as f:
+         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_low_effective_count_does_not_stop_at_first_checkpoint (__main__.ExecutionTests.test_low_effective_count_does_not_stop_at_first_checkpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 214, in test_low_effective_count_does_not_stop_at_first_checkpoint
+    with self.running(full=False,dense=True) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_native_marks_second_source_after_parent_wait_begins (__main__.ExecutionTests.test_native_marks_second_source_after_parent_wait_begins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 225, in test_native_marks_second_source_after_parent_wait_begins
+    with self.running(full=False,mode='delayed_second_source') as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_native_raw_backend_reaches_original_derived_retention_before_ack (__main__.ExecutionTests.test_native_raw_backend_reaches_original_derived_retention_before_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 148, in test_native_raw_backend_reaches_original_derived_retention_before_ack
+    with self.raw_backend() as backend,self.running() as f:
+                                       ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_release_failure_keeps_originals_and_stops_without_ack_or_retry (__main__.ExecutionTests.test_release_failure_keeps_originals_and_stops_without_ack_or_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 205, in test_release_failure_keeps_originals_and_stops_without_ack_or_retry
+    with self.running() as f:
+         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_repeated_signal_during_cleanup_cannot_skip_reap_and_restoration (__main__.ExecutionTests.test_repeated_signal_during_cleanup_cannot_skip_reap_and_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 264, in test_repeated_signal_during_cleanup_cannot_skip_reap_and_restoration
+    with self.running() as f:
+         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_saved_authority_and_unarmed_channel_cannot_construct_driver (__main__.ExecutionTests.test_saved_authority_and_unarmed_channel_cannot_construct_driver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 196, in test_saved_authority_and_unarmed_channel_cannot_construct_driver
+    with self.running() as f:
+         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_saved_raw_backend_dictionary_cannot_construct_session (__main__.ExecutionTests.test_saved_raw_backend_dictionary_cannot_construct_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 169, in test_saved_raw_backend_dictionary_cannot_construct_session
+    with self.running() as f:
+         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_terminal_failure_preserves_prefix_and_never_returns_success (__main__.ExecutionTests.test_terminal_failure_preserves_prefix_and_never_returns_success) (after_write=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 287, in test_terminal_failure_preserves_prefix_and_never_returns_success
+    with self.subTest(after_write=after),self.running() as f:
+                                         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_terminal_failure_preserves_prefix_and_never_returns_success (__main__.ExecutionTests.test_terminal_failure_preserves_prefix_and_never_returns_success) (after_write=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_execution_v1.py", line 287, in test_terminal_failure_preserves_prefix_and_never_returns_success
+    with self.subTest(after_write=after),self.running() as f:
+                                         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 18 tests in 103.253s
+
+FAILED (errors=16)

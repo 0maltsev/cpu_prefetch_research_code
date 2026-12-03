@@ -79,15 +79,41 @@ class ClockTests(unittest.TestCase):
     def result(self,pair):return json.loads((clocks.ROOT/pair/'result.json').read_bytes())
 
     def test_both_clock_children_use_private_runtime_and_strip_external_loader_environment(self):
-        self.prepare();original=clocks.subprocess.Popen;environments=[]
+        self.prepare();original=clocks.subprocess.Popen;environments=[];commands=[]
         def spawn(*args,**kwargs):
-            if '--qualify-pair' in args[0]:environments.append(dict(kwargs['env']))
+            if '--qualify-pair' in args[0]:
+                environments.append(dict(kwargs['env']));commands.append(args[0])
             return original(*args,**kwargs)
         with patch.dict(os.environ,LD_LIBRARY_PATH='/SOFTWARE-foreign',LD_PRELOAD='/SOFTWARE-preload.so',
                         LD_AUDIT='/SOFTWARE-audit.so',LD_DEBUG='libs'),patch.object(clocks.subprocess,'Popen',side_effect=spawn):
             self.qualify()
         self.assertEqual(environments,[dict(PATH='/usr/bin:/bin',LC_ALL='C',LANG='C',TZ='UTC',
             LD_LIBRARY_PATH=str(self.private_runtime))]*2)
+        for role,command in zip(('near','far'),commands,strict=True):
+            self.assertEqual(command[1:],['--qualify-pair',role,'--output',str(clocks.ROOT/role/'clock-raw.json'),
+                '--clock-policy',clocks.policy.POLICY_ID])
+        self.owner.restore()
+
+    def test_receipts_completion_and_live_proof_bind_policy_and_recomputed_outcomes(self):
+        live=self.qualify();proof=live.proof()
+        self.assertEqual(proof['schema_version'],'cpu-prefetch-stage18-demo-clock-proof/2')
+        self.assertEqual(proof['clock_policy'],clocks.policy.contract())
+        for name in ('attempt.json','completion.json'):
+            self.assertEqual(json.loads((clocks.ROOT/name).read_bytes())['clock_policy'],clocks.policy.contract())
+        for role in ('near','far'):
+            raw=json.loads((clocks.ROOT/role/'clock-raw.json').read_bytes())
+            expected=clocks.policy.verify_raw(raw,role)
+            self.assertEqual(proof['pair_outcomes'][role],expected)
+            self.assertEqual(self.result(role)['outcomes'],expected)
+            self.assertEqual(self.result(role)['clock_policy'],clocks.policy.contract())
+        self.owner.restore()
+
+    def test_strict_failure_demo_pass_is_explicit_in_fresh_live_proof(self):
+        self.mode('strict-fail-demo-pass');live=self.qualify();proof=live.proof()
+        for role in ('near','far'):
+            self.assertFalse(proof['pair_outcomes'][role]['strict_cross_core_passed'])
+            self.assertFalse(proof['pair_outcomes'][role]['strict_pair_passed'])
+            self.assertTrue(proof['pair_outcomes'][role]['selected_pair_passed'])
         self.owner.restore()
 
     def test_missing_private_library_never_spawns_or_falls_back_to_parent_runtime(self):
@@ -296,7 +322,7 @@ class ClockTests(unittest.TestCase):
 
     def test_malformed_raw_is_retained_and_never_counted_as_success(self):
         self.mode('malformed')
-        with self.assertRaises(clocks.records.ArchiveError):self.qualify()
+        with self.assertRaises(clocks.policy.Error):self.qualify()
         self.assertEqual((clocks.ROOT/'near/clock-raw.json').read_bytes(),b'{partial')
         self.assertIsNotNone(self.result('near')['raw']);self.assertFalse((clocks.ROOT/'far').exists());self.assertTrue(self.owner.closed)
 
@@ -350,11 +376,12 @@ class ClockTests(unittest.TestCase):
         with self.assertRaisesRegex(clocks.runtime.RuntimeError,'pinned executable hash'):self.qualify()
         self.assertFalse((clocks.platform.ROOT/'worker-near.json').exists());self.assertTrue(self.owner.closed)
 
-    def test_raw_shape_counts_and_types_use_original_accepted_method(self):
+    def test_raw_shape_counts_and_types_use_selected_policy_without_legacy_fallback(self):
         live=self.qualify();good=json.loads((clocks.ROOT/'near/clock-raw.json').read_bytes())
         for key,value in [('consumer_cpu',26),('producer_delta_count',1),('producer_prime_read_count',True),('cross_core_passed',1)]:
             wrong=copy.deepcopy(good);wrong[key]=value
-            with self.assertRaises(clocks.method.ClockError):clocks.method.verify_raw(wrong,'near')
+            with self.assertRaises(clocks.policy.Error):clocks.policy.verify_raw(wrong,'near')
+        with self.assertRaises(clocks.method.ClockError):clocks.method.verify_raw(good,'near')
         self.owner.restore()
 
     def test_saved_reports_cannot_construct_live_clock_capability(self):

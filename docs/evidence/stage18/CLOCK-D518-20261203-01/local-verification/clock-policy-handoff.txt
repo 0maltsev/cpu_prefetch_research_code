@@ -1,0 +1,61 @@
+D518 native handoff — source edits stopped; no commit or seal performed.
+
+Final source SHA256 (eight owned files):
+7eb1a0274c5e5e591103da96e8aa3fdc83a43a15d070f77cd4237227405be679  include/cpu_prefetch/timing/qualification.hpp
+deae386dd147e9efddc86f7031c621a369be22c81b0dfea0cbb45bff28114b65  src/timing/qualification.cpp
+1a1b6dfb5b6b29e26ea6e2415b22f6f2e0868808c4476ebddb889ed20630f8bb  include/cpu_prefetch/qualification/q15_clock_pair_qualification.hpp
+d8ee823aeedc7048c7dc6d4f5ce4ccf8e36b833abb69be824fa0cc03c0ac6c43  src/qualification/q15_clock_pair_qualification.cpp
+888a58e0a62b3b97493509b491dc3e05fc045856c400e8989dd421d6746d6366  tools/q15_clock_qualification_tool_main.cpp
+2db333abbcb9185b82383bd419fcbc87a6a0a8bf8e00d14bfd12de42e5f6869d  tests/timing_model_test.cpp
+e9f243f6b9011189b778d4e9bd213a15bcc1301183395bbc8a0ec8ee4548f582  tests/q15_clock_pair_qualification_test.cpp
+87cf88ef6446e03f2e0549a53a0d2222ad6154e6870ff20c263453dd7c0a43d0  tests/stage17_s180_clock_fixture.cpp
+
+Fixture target: cpu_prefetch_s180_clock_fixture.
+Current development fixture: build/dev-gcc/cpu_prefetch_s180_clock_fixture
+Development fixture SHA256: 39061889258f03a9b285408c98cb21e61fc1efbd8ad635ea799b099a70b081b4
+Software-only mode: strict-fail-demo-pass. This produces demo PASS, strict cross-core FAIL, strict pair FAIL, with intervals [-150000,+150000] ps. The fixture accepts only the exact explicit demo-policy suffix, keeps strict raw-v1 by default, and now emits canonical JSON at every level. The previous unsorted fixture source hash acb9bfc39b505a4d9e6e94cdb544d8fbafc4bda4b3b773b495aeb711e0b15d0a is superseded and must not be sealed.
+
+Fresh results:
+Normal: 30/30 Q15ClockPairQualification + 19/19 TimingQualification/TimingCrossCoreExchange.
+ASan+UBSan: 49/49 PASS, no findings.
+TSan: 49/49 PASS, no findings.
+Canonical fixture matrix: 12/12 normal + 12/12 standalone ASan+UBSan PASS, including strict/default, demo, strict-fail-demo-pass, and selected rejection for both pairs. Every raw byte string equals canonical parsed JSON; recomputed geometry and strict/demo flags match.
+Real CLI invalid policy/order/diagnostic mixes: 3/3 fail before hardware, exit 2.
+CLI --self-test: PASS, clock=NOT_READ, threads=NOT_PINNED, device=NOT_OPENED.
+Extreme raw-v2 integer fixture: 2461 bytes (<8192).
+Selected cross-core console fixture: 3032 bytes, leaving space under 16384 for existing lines and the demo strict-aggregate line.
+Whitespace and formatting checks pass with FixNamespaceComments=false under the no-new-inline-comments instruction.
+
+Artifacts:
+/tmp/clock-policy-dev-build.log
+/tmp/clock-policy-final-dev-build.log
+/tmp/clock-policy-dev-pair.log
+/tmp/clock-policy-dev-pair.xml
+/tmp/clock-policy-dev-timing.log
+/tmp/clock-policy-dev-timing.xml
+/tmp/clock-policy-asan-build.log
+/tmp/clock-policy-asan-tests.log
+/tmp/clock-policy-asan-tests.xml
+/tmp/clock-policy-tsan-build.log
+/tmp/clock-policy-tsan-tests.log
+/tmp/clock-policy-tsan-tests.xml
+/tmp/clock-policy-timing-extraction.json
+/tmp/clock-policy-timing-tests.cpp
+/tmp/clock-policy-cli-self-test.log
+/tmp/clock-policy-fixture-check.json
+/tmp/clock-policy-canonical-fixture-build.log
+/tmp/clock-policy-fixture-check.py
+/tmp/clock-policy-canonical-fixture-check.json
+/tmp/clock-policy-asan-fixture-build.log
+/tmp/clock-policy-canonical-asan-fixture-check.json
+
+Strict codegen software check: PASS with GNU Binutils 2.47 and LLVM 22.1.6; 11 operations, 6 source mutants, 3 machine mutants. Unsealed workspace software evidence only; clean N build/codegen remains main-owned.
+Report: build/stage18-clock-d518-codegen-software/timing_codegen_report.json
+Original failure retained: /tmp/clock-policy-codegen-build.log — old ext007-runtime/lib/libm.so.6 caused a Python math GLIBC_2.44 ImportError.
+Fixed success log: /tmp/clock-policy-codegen-fixed-build.log
+Fixed command, executed from /home/omaltsev/research/cpu_prefetch_research_code, exit 0:
+env PATH="$PWD/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin" LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib" PYTHONPATH="$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages" build/ext007-toolchain-20261101/root/usr/bin/cmake --build build/stage18-clock-d518-codegen-software --target timing-codegen-check -j 2
+Initial configure with BUILD_TESTING=OFF failed because existing unconditional package targets reference test workers. Failure retained: /tmp/clock-policy-codegen-configure.log. Reconfiguring this software-only tree with testing/property tests ON passed: /tmp/clock-policy-codegen-configure-testing.log. No CMake source change was needed.
+
+Policy scope:
+Strict remains the default; raw-v1 golden bytes are unchanged. Only the exact demo CLI suffix selects raw-v2 and the three approved limits. Both policies evaluate the same captured windows after capture, without resampling. Invalid policy enums/CLI combinations fail closed before hardware/capture. Capture/read/pacing/transport code is unchanged. Transport candidate headers, production cross_core_exchange.hpp, Q15 fixture, old aaac fixtures/archives, protocol/doc/operator files were not edited by this native task. No CMake change was required. No stand run, new qualification, deployment, commit, or seal was performed. Main owns combined review, commit, fresh independent verification, clean N image/fixture build and packet.

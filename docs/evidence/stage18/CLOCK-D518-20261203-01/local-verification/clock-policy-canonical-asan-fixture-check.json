@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "endpoint": "/tmp/clock-policy-asan-fixture",
+  "canonical_cases": 12,
+  "cases": [
+    {
+      "pair": "near",
+      "demo": false,
+      "mode": "",
+      "returncode": 0,
+      "bytes": 485
+    },
+    {
+      "pair": "near",
+      "demo": false,
+      "mode": "strict-fail-demo-pass",
+      "returncode": 7,
+      "bytes": 486
+    },
+    {
+      "pair": "near",
+      "demo": false,
+      "mode": "fail-near",
+      "returncode": 7,
+      "bytes": 486
+    },
+    {
+      "pair": "near",
+      "demo": true,
+      "mode": "",
+      "returncode": 0,
+      "bytes": 1958
+    },
+    {
+      "pair": "near",
+      "demo": true,
+      "mode": "strict-fail-demo-pass",
+      "returncode": 0,
+      "bytes": 1972
+    },
+    {
+      "pair": "near",
+      "demo": true,
+      "mode": "fail-near",
+      "returncode": 7,
+      "bytes": 1973
+    },
+    {
+      "pair": "far",
+      "demo": false,
+      "mode": "",
+      "returncode": 0,
+      "bytes": 484
+    },
+    {
+      "pair": "far",
+      "demo": false,
+      "mode": "strict-fail-demo-pass",
+      "returncode": 7,
+      "bytes": 485
+    },
+    {
+      "pair": "far",
+      "demo": false,
+      "mode": "fail-far",
+      "returncode": 7,
+      "bytes": 485
+    },
+    {
+      "pair": "far",
+      "demo": true,
+      "mode": "",
+      "returncode": 0,
+      "bytes": 1957
+    },
+    {
+      "pair": "far",
+      "demo": true,
+      "mode": "strict-fail-demo-pass",
+      "returncode": 0,
+      "bytes": 1971
+    },
+    {
+      "pair": "far",
+      "demo": true,
+      "mode": "fail-far",
+      "returncode": 7,
+      "bytes": 1972
+    }
+  ]
+}

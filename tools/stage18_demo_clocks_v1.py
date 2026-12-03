@@ -2,7 +2,8 @@
 
 The qualified outer authenticates the complete release, actual helper provenance,
 ETA and resources before entry. An image hash alone cannot qualify arbitrary code.
-The accepted evaluator/counts are unchanged; no Stage17 evidence is adopted.
+D518 selects the explicit exploratory policy and retains strict outcomes from
+the same captured windows. Counts are unchanged; no saved evidence is adopted.
 """
 import contextlib
 from dataclasses import asdict
@@ -23,13 +24,14 @@ from jsonschema import Draft202012Validator
 import stage18_demo_platform_v1 as platform
 import stage18_demo_child_supervision_v1 as bounded
 import stage17_s180_clock_qualification_v1 as method
+import stage18_demo_clock_policy_v2 as policy
 
 records=platform.records
 runtime=platform.runtime
 supervisor=platform.processes
 ROOT=platform.isolation.EVIDENCE.parent/'clock-qualification'
-SCHEMA='cpu-prefetch-stage18-demo-clock-pair/1'
-PROOF='cpu-prefetch-stage18-demo-clock-proof/1'
+SCHEMA='cpu-prefetch-stage18-demo-clock-pair/2'
+PROOF='cpu-prefetch-stage18-demo-clock-proof/2'
 QUALIFICATION_NS=1800*10**9
 PAIR_NS=600*10**9
 CLEANUP_NS=120*10**9
@@ -61,7 +63,7 @@ def _sha(value):return hashlib.sha256(records.canonical(value)).hexdigest()
 
 @lru_cache(maxsize=1)
 def _schema():
-    value=json.loads((platform.isolation.contract.ROOT/'config/schemas/stage18-demo-clocks-v1.schema.json').read_bytes())
+    value=json.loads((platform.isolation.contract.ROOT/'config/schemas/stage18-demo-clocks-v2.schema.json').read_bytes())
     Draft202012Validator.check_schema(value);return value
 
 
@@ -159,9 +161,9 @@ def _capture(owner,*,pair,started,deadline,pair_deadline=None):
     intent=_record(directory/'intent.json',dict(pair=pair,binding_scope=owner.owner['binding_scope'],
         platform_owner_sha256=hashlib.sha256(owner.raw).hexdigest(),worker_sha256=image.sha256,worker_size_bytes=image.size_bytes,
         started_monotonic_ns=now,capture_deadline_monotonic_ns=end,qualification_started_monotonic_ns=started,
-        qualification_deadline_monotonic_ns=deadline,environment_before=before,automatic_retries=0,**FLAGS))
+        qualification_deadline_monotonic_ns=deadline,environment_before=before,automatic_retries=0,clock_policy=policy.contract(),**FLAGS))
     process=None;worker=None;leader=None;cleanup=None;failure=None;raw_binding=None;after=None;quiescent=False
-    console=bytearray();lease=supervisor.SupervisorLease();previous={};cleanup_end=operation_end
+    console=bytearray();lease=supervisor.SupervisorLease();previous={};cleanup_end=operation_end;outcomes=None
     def interrupted(number,frame):raise Error('clock qualification interrupted by signal '+str(number))
     with contextlib.ExitStack() as stack:
         selector=selectors.DefaultSelector();stack.callback(selector.close)
@@ -174,7 +176,8 @@ def _capture(owner,*,pair,started,deadline,pair_deadline=None):
             with environment.qualification_entry(role=pair) as entry:
                 try:
                     if pair_deadline is not None:_before(end)
-                    process=subprocess.Popen([f'/proc/self/fd/{executable}','--qualify-pair',pair,'--output',str(raw_path)],
+                    process=subprocess.Popen([f'/proc/self/fd/{executable}','--qualify-pair',pair,'--output',str(raw_path),
+                        '--clock-policy',policy.POLICY_ID],
                         stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                         close_fds=True,pass_fds=(executable,entry['descriptor']),start_new_session=True,
                         preexec_fn=lambda:_place(entry),env=child_environment)
@@ -217,7 +220,7 @@ def _capture(owner,*,pair,started,deadline,pair_deadline=None):
                         except BaseException as error:failure=_secondary(failure,error,'clock pin close also failed: ')
                 if failure is not None:raise failure
                 _before(operation_end);raw_binding,raw=_binding(raw_path,FILE_BYTES)
-                method.verify_raw(records.parse_json(raw),pair)
+                outcomes=policy.verify_raw(policy.parse_raw(raw),pair)
             after=environment.observe_idle();owner.check(boundary='FINAL');_before(operation_end)
         except BaseException as error:failure=failure or error
         finally:
@@ -228,7 +231,9 @@ def _capture(owner,*,pair,started,deadline,pair_deadline=None):
                 try:lease.close()
                 except BaseException as error:failure=_secondary(failure,error,'clock lease close also failed: ')
         if raw_binding is None and raw_path.exists():
-            try:raw_binding,_=_binding(raw_path,FILE_BYTES)
+            try:
+                raw_binding,raw=_binding(raw_path,FILE_BYTES)
+                outcomes=policy.verify_raw(policy.parse_raw(raw),pair,require_pass=False)
             except BaseException as error:failure=failure or error
         if failure is None:
             try:_before(operation_end)
@@ -240,7 +245,7 @@ def _capture(owner,*,pair,started,deadline,pair_deadline=None):
             native_pid=None if process is None else process.pid,native_start_ticks=None if worker is None else worker.start_ticks,
             cleanup=None if cleanup is None else runtime._jsonable(asdict(cleanup)),console_hex=console.hex(),
             status='CLOCK_PAIR_QUALIFIED' if failure is None else 'STOPPED',failure=None if failure is None else str(failure)[:4096],
-            environment_after=after if failure is None else None,**FLAGS)
+            environment_after=after if failure is None else None,clock_policy=policy.contract(),outcomes=outcomes,**FLAGS)
         try:
             _validate('pair',result);binding=_record(directory/'result.json',result)
             if failure is None:_before(operation_end)
@@ -298,6 +303,9 @@ class VerifiedClocks:
              and finished['binding_scope']==self.owner.owner['binding_scope']
              and finished['qualification_deadline_monotonic_ns']==self._deadline
              and finished['clock_pairs_qualified'] is True,'clock completion/programme differs from original deadline')
+        need(finished['clock_policy']==policy.contract(),'clock completion policy differs')
+        attempt=records.parse_json(observed[ROOT/'attempt.json'])
+        need(attempt['clock_policy']==policy.contract(),'clock attempt policy differs')
         if self._pair_deadlines is not None:
             cutoffs=dict(self._pair_deadlines)
             attempt=records.parse_json(observed[ROOT/'attempt.json'])
@@ -310,7 +318,15 @@ class VerifiedClocks:
                      and result['capture_deadline_monotonic_ns']<=end-CLEANUP_NS
                      and result['qualification_deadline_monotonic_ns']==self._deadline,
                      'clock endpoint did not finish inside its original cumulative cutoff')
+        pair_outcomes={}
         for role in ('near','far'):
+            result=records.parse_json(observed[ROOT/role/'result.json'])
+            intent=records.parse_json(observed[ROOT/role/'intent.json'])
+            outcome=policy.verify_raw(policy.parse_raw(observed[ROOT/role/'clock-raw.json']),role)
+            need(result['clock_policy']==intent['clock_policy']==policy.contract()
+                 and result['outcomes']==outcome and result['status']=='CLOCK_PAIR_QUALIFIED',
+                 'clock receipt policy or recomputed outcomes differ')
+            pair_outcomes[role]=outcome
             image=_image(self.owner,role)
             need(records.hash_file(image.path,max_bytes=image.size_bytes,deadline_ns=min(time.monotonic_ns()+60*10**9,
                  self.owner.owner['binding_scope']['window_end_monotonic_ns']))==records.PhysicalBinding(image.size_bytes,image.sha256),
@@ -318,7 +334,8 @@ class VerifiedClocks:
         proof=dict(schema_version=PROOF,binding_scope=records.parse_json(records.canonical(self.owner.owner['binding_scope'])),
             platform_owner_sha256=hashlib.sha256(self.owner.raw).hexdigest(),completion=completion,selected_pairs=['near','far'],
             clock_pairs_qualified=True,qualification_started_monotonic_ns=self._started,qualification_deadline_monotonic_ns=self._deadline,
-            clocks_completed_monotonic_ns=finished['completed_monotonic_ns'],**FLAGS)
+            clocks_completed_monotonic_ns=finished['completed_monotonic_ns'],clock_policy=policy.contract(),
+            pair_outcomes=pair_outcomes,**FLAGS)
         _validate('proof',proof);return proof
 
 
@@ -351,7 +368,8 @@ def qualify_clocks(*,platform_owner,deadline_ns,near_deadline_ns=None,far_deadli
         _mkdir(ROOT);created_identity=platform._identity(ROOT)
         extra={} if pair_deadlines is None else dict(pair_deadlines_monotonic_ns=pair_deadlines)
         attempt=_record(ROOT/'attempt.json',dict(binding_scope=scope,platform_owner_sha256=hashlib.sha256(owner.raw).hexdigest(),
-            started_monotonic_ns=started,deadline_monotonic_ns=deadline_ns,automatic_retries=0,**extra,**FLAGS))
+            started_monotonic_ns=started,deadline_monotonic_ns=deadline_ns,automatic_retries=0,
+            clock_policy=policy.contract(),**extra,**FLAGS))
         bindings=[attempt]
         for pair in ('near','far'):
             end=deadline_ns if pair_deadlines is None else pair_deadlines[pair]
@@ -363,7 +381,8 @@ def qualify_clocks(*,platform_owner,deadline_ns,near_deadline_ns=None,far_deadli
         clock_end=deadline_ns if pair_deadlines is None else pair_deadlines['far']
         _before(clock_end)
         completion=_record(ROOT/'completion.json',dict(clock_pairs_qualified=True,completed_monotonic_ns=time.monotonic_ns(),
-            pair_results=bindings[1:],binding_scope=scope,qualification_deadline_monotonic_ns=deadline_ns,**extra,**FLAGS))
+            pair_results=bindings[1:],binding_scope=scope,qualification_deadline_monotonic_ns=deadline_ns,
+            clock_policy=policy.contract(),**extra,**FLAGS))
         live=VerifiedClocks(_TOKEN,owner=owner,completion=completion,bindings=bindings,started=started,deadline=deadline_ns,
                             pair_deadlines=pair_deadlines)
         live.proof();_before(clock_end);_before(deadline_ns);return live

@@ -26,8 +26,8 @@ import stage18_pilot_store_v1 as stores
 platform=final.platform
 records=platform.records
 ROOT=platform.isolation.EVIDENCE.parent/'exit'
-OBSERVER='cpu-prefetch-stage18-demo-exit-04.service'
-PACKAGE=Path('/opt/cpu-prefetch-stage18-demo-04')
+OBSERVER='cpu-prefetch-stage18-demo-exit-05.service'
+PACKAGE=Path('/opt/cpu-prefetch-stage18-demo-05')
 ENTRY=PACKAGE/'stage18_demo_service_v1.py'
 SCHEMA='cpu-prefetch-stage18-demo-controller-handoff/1'
 RESULT='cpu-prefetch-stage18-demo-operational-exit/1'

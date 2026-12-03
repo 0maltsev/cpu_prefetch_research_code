@@ -23,7 +23,7 @@ import stage18_demo_family_v1 as family
 
 base=execution.base
 platform=execution.guards.platform
-SCHEMA='cpu-prefetch-stage18-demo-finalization/1'
+SCHEMA='cpu-prefetch-stage18-demo-finalization/2'
 FIELDS=frozenset(('requested_geometry','resources','monitoring','hardware_control','expected_layout','expected_hardware_cpus'))
 FLAGS=dict(execution_authority=False,formal_d402_credit=False,controller_process_exit_verified=False,
            operational_exit_verified=False,automatic_retry_allowed=False)
@@ -139,6 +139,7 @@ class Preparation:
         need(base.archive.canonical(terminal)==raw==base.archive.canonical(s.result)
              and self._epochs[str(s.root/'terminal.json')]==epoch and s.result['failure'] is None
              and not (s.root/'completion-failure.json').exists(),'original collection terminal completion changed or failed')
+        need(terminal['clock_evidence']==s._clock_evidence,'original qualified policy and outcomes changed')
         need(w._closed and w._lifetime._closed and not w._lifetime._lease._active
              and w.process.returncode==w.output['returncode'] and w.output==s.result['native_process']
              and all(w.output[k]==w._lifetime._result[k] for k in w._lifetime._result),
@@ -349,6 +350,7 @@ class Preparation:
             # Recheck the small original native/parent records; never another raw pass.
             for name,reference in tuple(self._references.items()):self._read(Path(name),reference['size_bytes'],reference=reference)
             self.result=dict(schema_version=SCHEMA,scope=self.session.scope,status=report['status'],family=report,
+                clock_evidence=self.session._clock_evidence,
                 native_ledger_sha256=projected['native_ledger_sha256'],transactions=self._transactions,
                 all_acknowledged_controls_revalidated=True,raw_analyses_performed=0,native_process_exit_verified=True,
                 final_capture_custody_verified=True,final_family_complete=report['status']=='COMPLETE',**FLAGS)

@@ -8,7 +8,7 @@ and permissions. This file provides no JSON-to-admission or retry interface.
 import os
 import sys
 
-PACKAGE = '/opt/cpu-prefetch-stage18-demo-04'
+PACKAGE = '/opt/cpu-prefetch-stage18-demo-05'
 SOURCE = PACKAGE + '/source'
 NATIVE = PACKAGE + '/native'
 SCHEMA = 'cpu-prefetch-stage18-demo-fixed-service/1'
@@ -146,6 +146,10 @@ def _control_request(row, exact, geometry, observed_base_page_bytes):
 
 
 def _admitted(components, admitted, profile, digest, deadline_ns):
+    import stage18_demo_clock_policy_v2 as clock_policy
+    clock_policy.verify_binding(profile['clock_policy'],profile['clock_policy_sha256'])
+    need(profile['clock_policy']==admitted.plan['clock_policy']
+         and profile['clock_policy_sha256']==admitted.plan['clock_policy_sha256'],'same protected plan clock policy required')
     required=('profile','plan','base','declaration','images','codec','reference_joiner','codec_owners','budget',
               'namespace_admission_sha256','profile_sha256','operator_revision','native_revision',
               'source_revision_sha256','original_seven_sha256','raw_backend','close','admit_execution','sign','q15_deadline_ns',
@@ -368,7 +372,8 @@ def execute(action, profile_sha256):
         _admitted(components,admitted,profile,profile_sha256,preflight_deadline_ns)
         if action=='check':
             result=dict(schema_version=SCHEMA,status='CHECKED_NO_WINDOW',profile_sha256=profile_sha256,
-                budget_sha256=admitted.budget.sha256,operational_window_started=False,execution_authority=False)
+                budget_sha256=admitted.budget.sha256,operational_window_started=False,execution_authority=False,
+                clock_policy=profile['clock_policy'],clock_policy_sha256=profile['clock_policy_sha256'])
         else:result=_run(components,admitted)
     except BaseException as error:errors[0]=error
     finally:

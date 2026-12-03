@@ -1,0 +1,8 @@
+{
+  "source": "/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp",
+  "source_sha256": "2db333abbcb9185b82383bd419fcbc87a6a0a8bf8e00d14bfd12de42e5f6869d",
+  "destination": "/tmp/clock-policy-timing-tests.cpp",
+  "destination_sha256": "b8b3740a3c24f521bed008c6cf840019321ec16c4048e1dce95146cb9ba44c7b",
+  "test_count": 19,
+  "test_bodies_copied_verbatim": true
+}

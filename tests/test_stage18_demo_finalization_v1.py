@@ -51,6 +51,12 @@ class FinalTests(fixtures.ExecutionTests):
             self.assertTrue(result['final_capture_custody_verified']);self.assertFalse(result['final_family_complete'])
             self.assertTrue(result['native_process_exit_verified']);self.assertFalse(result['operational_exit_verified'])
             self.assertEqual(result['raw_analyses_performed'],0);self.assertEqual(len(result['transactions']),1)
+            disclosure=result['clock_evidence']
+            self.assertTrue(disclosure['outcome_informed_policy'])
+            self.assertFalse(disclosure['clock_policy']['continuous_latency_error_guarantee'])
+            self.assertFalse(disclosure['pair_outcomes']['far']['strict_pair_passed'])
+            self.assertTrue(disclosure['pair_outcomes']['far']['selected_pair_passed'])
+            self.assertEqual(disclosure,s.result['clock_evidence'])
             self.assertEqual(len(list((f.store.root/'objects').iterdir())),8)
             self.assertTrue((p.root/'reports/terminal.json').is_file())
             with self.assertRaisesRegex(final.Error,'consumed'):p.execute()

@@ -27,7 +27,7 @@ import stage18_demo_q15_session_v1 as qualification
 base=native.base
 _TOKEN=object()
 _COMPLETIONS=WeakKeyDictionary()
-SCHEMA='cpu-prefetch-stage18-demo-execution/1'
+SCHEMA='cpu-prefetch-stage18-demo-execution/2'
 RECOVERY_NS=60*10**9
 # One normal child grace, owned-family cleanup and final console allowance;
 # platform restoration has a separate fixed 240-second supervisor allowance.
@@ -134,6 +134,7 @@ class Session:
              'actual fixed demo channels required')
         need(type(q15) is qualification.CompletedQ15,'actual successful physical subset owner required')
         self.waiting=waiting;self.source=source_parent;self.checkpoint=checkpoint_parent;self.q15=q15
+        self._clock_evidence=qualification.clocks.policy.disclosure(q15.proof()['clock_proof'])
         self.platform=q15.prepared.owner;self.store=checkpoint_parent._store;self.owner=source_parent._owner
         self._pid=os.getpid();self._thread=threading.get_ident();self.used=False;self.failed=False;self.result=None
         self._last=0;self._completed=0;self._full=False;self._summary=None
@@ -182,6 +183,7 @@ class Session:
 
     def _state(self):
         return dict(scope=self.scope,deadline=self._deadline,budgets=self._budgets,analysis=list(self._analysis_bindings),
+            clock_evidence=self._clock_evidence,
             plot_control_ns=self._plot_control_ns,native_exit_ns=self._native_exit_ns,runtime_ns=self._runtime_ns,
             workspace=vars(self._workspace_limits),retention=self._retention,root=str(self.root),root_identity=list(self._root_identity),
             waiting=id(self.waiting),source=id(self.source),checkpoint=id(self.checkpoint),q15=id(self.q15),
@@ -223,6 +225,8 @@ class Session:
                  'prospective analysis inputs changed before grant')
             need(proof['q15_verified'] is True and proof['binding_scope']==self.scope
                  and proof['platform_owner_sha256']==base.digest(self.platform.raw),'same programme physical subset required')
+            need(qualification.clocks.policy.disclosure(proof['clock_proof'])==self._clock_evidence,
+                 'original qualified clock policy or outcomes changed before native grant')
 
     def _save(self,name,value):
         need(_directory(self.root)[1]==self._root_identity,'original controller directory replaced')
@@ -359,6 +363,7 @@ class Session:
             if primary is not None and output is not None:
                 primary.add_note('native returncode='+str(output['returncode'])+' stderr='+output['stderr'][-2048:])
             self.result=dict(schema_version=SCHEMA,scope=self.scope,
+                clock_evidence=self._clock_evidence,
                 status='FAILED_STOPPED' if primary else ('STOPPED_MEASUREMENT_FULL' if self._full else 'RETAINED_PENDING_FINAL_CUSTODY'),
                 captures_acknowledged=self._completed,measurement_full_observed=self._full,
                 native_summary=self._summary,native_process=output,platform_restoration=restoration,

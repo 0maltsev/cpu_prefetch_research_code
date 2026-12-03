@@ -1,0 +1,98 @@
+{"software_verification_only": true, "stand_execution": false, "interpreter_identity_fixture_mapping": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/python3.14", "procfs_discovery_fixture_mapping": {"/proc/1/ns/pid": "/proc/self/ns/pid"}, "foreign_process_discovery_fixture": "unrelated foreign UID or inaccessible namespace entries excluded", "actual_child_identity_checks": true, "debug": false}
+...E...E..E.......
+======================================================================
+ERROR: test_body_failure_keeps_precedence_over_cleanup_and_restore_failures (__main__.ExecutionTests.test_body_failure_keeps_precedence_over_cleanup_and_restore_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 257, in test_body_failure_keeps_precedence_over_cleanup_and_restore_failures
+    with self.assertRaises(ValueError) as caught:session.run()
+                                                 ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 393, in run
+    raise primary
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 344, in run
+    self._collect()
+    ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 288, in _collect
+    self._validate()
+    ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 217, in _validate
+    parent.check_platform(boundary='ADMISSION')
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_channels_v1.py", line 70, in check_platform
+    return bound.check(scope=self._scope,worker=self._worker,boundary=boundary,ordinal=self._ordinal)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_channel_guard_v1.py", line 69, in check
+    need(records.file_stamp(Path(f'/proc/{worker.pid}/exe').stat())==self._exe_stamp,
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/pathlib/__init__.py", line 654, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/615931/exe'
+mandatory native/channel cleanup also failed: SOFTWARE secondary cleanup
+mandatory platform restoration also failed: SOFTWARE secondary restoration
+native returncode=1 stderr=
+
+======================================================================
+ERROR: test_child_exit_interrupts_long_source_wait_and_restores (__main__.ExecutionTests.test_child_exit_interrupts_long_source_wait_and_restores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 190, in test_child_exit_interrupts_long_source_wait_and_restores
+    with self.assertRaises(ValueError):session.run()
+                                       ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 393, in run
+    raise primary
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 344, in run
+    self._collect()
+    ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 288, in _collect
+    self._validate()
+    ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 217, in _validate
+    parent.check_platform(boundary='ADMISSION')
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_channels_v1.py", line 70, in check_platform
+    return bound.check(scope=self._scope,worker=self._worker,boundary=boundary,ordinal=self._ordinal)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_channel_guard_v1.py", line 69, in check
+    need(records.file_stamp(Path(f'/proc/{worker.pid}/exe').stat())==self._exe_stamp,
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/pathlib/__init__.py", line 654, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/616158/exe'
+native returncode=1 stderr=
+
+======================================================================
+ERROR: test_low_effective_count_does_not_stop_at_first_checkpoint (__main__.ExecutionTests.test_low_effective_count_does_not_stop_at_first_checkpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 218, in test_low_effective_count_does_not_stop_at_first_checkpoint
+    with self.assertRaises(ValueError):session.run()
+                                       ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 393, in run
+    raise primary
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 344, in run
+    self._collect()
+    ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 288, in _collect
+    self._validate()
+    ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_execution_v1.py", line 217, in _validate
+    parent.check_platform(boundary='ADMISSION')
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_channels_v1.py", line 70, in check_platform
+    return bound.check(scope=self._scope,worker=self._worker,boundary=boundary,ordinal=self._ordinal)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_channel_guard_v1.py", line 69, in check
+    need(records.file_stamp(Path(f'/proc/{worker.pid}/exe').stat())==self._exe_stamp,
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/pathlib/__init__.py", line 654, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/616288/exe'
+native returncode=0 stderr=
+
+----------------------------------------------------------------------
+Ran 18 tests in 310.590s
+
+FAILED (errors=3)

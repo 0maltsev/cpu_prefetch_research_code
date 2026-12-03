@@ -1,0 +1,30 @@
+E
+======================================================================
+ERROR: test_original_pretty_metadata_is_preserved_without_reencoding (__main__.RetainedBankTests.test_original_pretty_metadata_is_preserved_without_reencoding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_retained_sources_v1.py", line 55, in call
+    return function(*args, **kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_retained_sources_v1.py", line 294, in __init__
+    archive.parse_json(raw)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_retained_sources_v1.py", line 346, in test_original_pretty_metadata_is_preserved_without_reencoding
+    bank=self.capture()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_retained_sources_v1.py", line 132, in capture
+    return retained.RetainedBank(**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_retained_sources_v1.py", line 59, in call
+    raise Error('Stage18 retained sources: ' + str(error)) from error
+stage18_demo_retained_sources_v1.Error: Stage18 retained sources: JSON is not exact JCS-I64-v1 object bytes
+
+----------------------------------------------------------------------
+Ran 1 test in 0.525s
+
+FAILED (errors=1)

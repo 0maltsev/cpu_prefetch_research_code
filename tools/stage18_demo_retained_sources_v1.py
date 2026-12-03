@@ -289,9 +289,7 @@ class RetainedBank:
         for path, file in self._files.items():
             if path.parent == self._bank:
                 with _reader(file, deadline_ns) as fd:
-                    raw = _read(fd, file, deadline_ns, collect=path.suffix == '.json')
-                if raw is not None:
-                    archive.parse_json(raw)
+                    _read(fd, file, deadline_ns)
         _STATES[self] = self._state()
         self.check(deadline_ns)
 

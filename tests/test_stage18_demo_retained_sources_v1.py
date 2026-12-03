@@ -7,6 +7,7 @@ managed filesystem; modes, links, inode identities and timestamps remain real.
 """
 import copy
 import hashlib
+import json
 import os
 from pathlib import Path
 import stat
@@ -332,6 +333,21 @@ class RetainedBankTests(unittest.TestCase):
         self.uid_model = False
         with self.assertRaisesRegex(retained.Error, 'root-owned'):
             self.capture()
+
+    def test_original_pretty_metadata_is_preserved_without_reencoding(self):
+        for kind in ('envelope','derivation'):
+            binding=self.rows[0][kind]
+            path=Path(binding['path'])
+            raw=(json.dumps(dict(software_only=True,kind=kind),indent=2)+'\n').encode()
+            path.chmod(0o600);path.write_bytes(raw);path.chmod(0o400)
+            binding['size_bytes']=len(raw);binding['sha256']=digest(raw)
+        self.author['actual_process_observation']['results']=self.result_rows()
+        self.save_author()
+        bank=self.capture()
+        bank.copy_into(self.destination,deadline())
+        for kind in ('envelope','derivation'):
+            source=Path(self.rows[0][kind]['path'])
+            self.assertEqual(source.read_bytes(),(self.destination/source.name).read_bytes())
 
     def test_finite_positive_deadlines_and_expiration(self):
         for bad in (0, -1, True, 1.5, float('inf'), 1 << 64, 1):

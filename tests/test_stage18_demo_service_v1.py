@@ -3,6 +3,8 @@
 No schedules are generated, native production grant is sent, or OS controls
 changed. Native IPC/qualification/custody components have their separate tests;
 these cases check the fixed outer's ordering and ownership across their APIs.
+Q15 construction, dispatch and proof are SOFTWARE doubles; completed() is the
+real public method and distinguishes its live result from the terminal receipt.
 """
 from contextlib import contextmanager
 import hashlib
@@ -23,6 +25,7 @@ sys.path.insert(0,str(ROOT/'tools'))
 import stage18_demo_service_v1 as service
 import stage17_formal_archive_v1 as archive
 import stage18_demo_campaign_budget_v1 as campaign
+import stage18_demo_q15_session_v1 as physical
 
 DIGEST='a'*64
 NSHA='b'*64
@@ -133,14 +136,31 @@ class Fixture:
                 events.append('exit.execute');assert fixture.session.ran and fixture.platform.closed and fixture.waiting._closed
                 return dict(status='STOPPED',final_family_complete=False,controller_process_exit_verified=False)
         def q15_prepare(**kwargs):
-            events.append('q15.prepare');return NS(execute=q15_execute)
+            events.append('q15.prepare')
+            completed=object.__new__(physical.CompletedQ15)
+            def proof():
+                events.append('q15.proof')
+                if fixture.failure=='q15-proof':raise fixture.error
+                return dict(q15_verified=True)
+            completed.proof=proof
+            prepared=object.__new__(physical.PreparedQ15)
+            prepared._completion=None
+            def execute(**options):
+                receipt=q15_execute(**options)
+                if fixture.failure!='q15-missing-completion':prepared._completion=completed
+                return receipt
+            prepared.execute=execute
+            fixture.q15_completion=completed
+            return prepared
         def q15_execute(**kwargs):
             events.append('q15.complete')
             assert kwargs['signer']==fixture.admitted.sign
             if fixture.failure=='q15':raise fixture.error
-            return NS(prepared=NS(owner=fixture.platform))
+            return dict(document=dict(status='Q15_RW_VERIFIED'),execution_authority=False)
         def admit(preparation,store,q15):
             events.append('execution.admit');assert 'q15.complete' in events and 'native.spawn' not in events
+            assert q15 is fixture.q15_completion and type(q15) is physical.CompletedQ15
+            assert 'q15.proof' in events
             return 'f'*64
         def close_admitted():
             events.append('admission.close')
@@ -229,6 +249,22 @@ class ServiceTests(unittest.TestCase):
         self.assertIs(caught.exception,fixture.error);self.assertNotIn('native.spawn',fixture.events)
         self.assertNotIn('execution.admit',fixture.events);self.assertIn('platform.restore',fixture.events)
         self.assertIs(fixture.seen_source_error,fixture.error);self.assertNotIn('source.bank_closed',fixture.events)
+
+    def test_completion_proof_failure_restores_without_admission_or_spawn(self):
+        fixture=self.fixture(failure='q15-proof')
+        with fixture.patched(),self.assertRaises(ValueError) as caught:service.execute('run',DIGEST)
+        self.assertIs(caught.exception,fixture.error)
+        self.assertIn('q15.complete',fixture.events);self.assertIn('q15.proof',fixture.events)
+        self.assertNotIn('execution.admit',fixture.events);self.assertNotIn('native.spawn',fixture.events)
+        self.assertIn('platform.restore',fixture.events)
+
+    def test_receipt_without_live_completion_never_admits_or_spawns(self):
+        fixture=self.fixture(failure='q15-missing-completion')
+        with fixture.patched(),self.assertRaisesRegex(physical.SessionError,'actual successful owned Q15 required'):
+            service.execute('run',DIGEST)
+        self.assertIn('q15.complete',fixture.events)
+        self.assertNotIn('execution.admit',fixture.events);self.assertNotIn('native.spawn',fixture.events)
+        self.assertIn('platform.restore',fixture.events)
 
     def test_first_body_failure_survives_restoration_source_and_admission_cleanup_failures(self):
         fixture=self.fixture(failure='body',cleanup_failure=True)

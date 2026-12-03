@@ -280,8 +280,10 @@ def _run(components, admitted):
         clocks = components.clocks.qualify_clocks(platform_owner=platform,deadline_ns=qualification_deadline_ns,
             near_deadline_ns=near_deadline_ns,far_deadline_ns=far_deadline_ns)
         window.deadline('q15')
-        q15 = components.q15.prepare(platform_owner=platform,clock_owner=clocks,base_validation=admitted.base.view(),
-            source_revision=admitted.native_revision,operator_profile_sha256=admitted.profile_sha256).execute(signer=admitted.sign)
+        q15_prepared = components.q15.prepare(platform_owner=platform,clock_owner=clocks,base_validation=admitted.base.view(),
+            source_revision=admitted.native_revision,operator_profile_sha256=admitted.profile_sha256)
+        q15_prepared.execute(signer=admitted.sign)
+        q15 = q15_prepared.completed()
         window.deadline('q15')
         admission_sha = admitted.admit_execution(preparation,store,q15)
         components.operator.archive.sha(admission_sha,'exact execution admission')

@@ -1,0 +1,439 @@
+{
+  "author_complete_exists": true,
+  "compaction_control": "1",
+  "execution_admission_exists": false,
+  "journal": "2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]: Traceback (most recent call last):\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:   File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 384, in <module>\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:     if __name__=='__main__':main()\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:                             ~~~~^^\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:   File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 381, in main\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:     print(json.dumps(execute(arguments.action,arguments.profile_sha256),sort_keys=True))\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:   File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 371, in execute\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:     if errors[0] is not None:raise errors[0]\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:                              ^^^^^^^^^^^^^^^\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:   File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 367, in execute\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:     else:result=_run(components,admitted)\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:                 ~~~~^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:   File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 342, in _run\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:     if errors[0] is not None:raise errors[0]\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:                              ^^^^^^^^^^^^^^^\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:   File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 286, in _run\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:     admission_sha = admitted.admit_execution(preparation,store,q15)\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:   File \"/opt/cpu-prefetch-stage18-demo-01/source/tools/stage18_demo_service_admission_v1.py\", line 248, in admit_execution\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:     need(type(preparation) is native.Preparation and type(store) is custody.Store and type(q15) is physical.CompletedQ15,\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:          'actual native, Store and successful physical owners required')\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:   File \"/opt/cpu-prefetch-stage18-demo-01/source/tools/stage18_demo_service_admission_v1.py\", line 49, in need\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:     if not ok:raise Error('Stage18 fixed admission: '+message)\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T02:10:08+03:00 cpu-prefetch-v5 python3.14[559720]: stage18_demo_service_admission_v1.Error: Stage18 fixed admission: actual native, Store and successful physical owners required\n",
+  "lease_bytes": 0,
+  "native_files": [],
+  "observed_realtime_ns": 1796281159269946720,
+  "records": {
+    "clock-qualification/completion.json": {
+      "record": {
+        "binding_scope": {
+          "declaration_sha256": "60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97",
+          "exact_request_sha256": "a2f223ee44e7f4231f41e1e19b7b4dc23af94f00a534a18d7ae5556f9c095db3",
+          "program_scope_sha256": "7d0ccecfcc3a2bcaf531ba25c42dcaf8ec514f3fecb629aa525358fc00086e22",
+          "session_id": "STAGE18-DEMO360-20261202-01",
+          "source_bank_report_sha256": "43634e42f4c1677f8edfdeb1ed781b6ae0e851537a95fd0a450fade4bdad7ce7",
+          "window_end_monotonic_ns": 3031286863926781,
+          "window_start_monotonic_ns": 2685686863926781
+        },
+        "clock_pairs_qualified": true,
+        "completed_monotonic_ns": 2689535756795114,
+        "execution_authority": false,
+        "full_qualification": false,
+        "operational_exit_verified": false,
+        "pair_deadlines_monotonic_ns": {
+          "far": 2690733010155924,
+          "near": 2690013010155924
+        },
+        "pair_results": [
+          {
+            "file_epoch": [
+              2307,
+              64881126,
+              3403,
+              1796252758761076305,
+              1796252758761076305,
+              1
+            ],
+            "path": "/var/lib/cpu-prefetch-stage18/stage18-demo-01/clock-qualification/near/intent.json",
+            "sha256": "52d29997f42aa90e862267dab2413dd0344269dc45d1de3304c9566dbaab959d",
+            "size_bytes": 3403
+          },
+          {
+            "file_epoch": [
+              2307,
+              64881129,
+              6483,
+              1796252880071760139,
+              1796252880071760139,
+              1
+            ],
+            "path": "/var/lib/cpu-prefetch-stage18/stage18-demo-01/clock-qualification/near/result.json",
+            "sha256": "7e64207d6a50e339c57c3fbac2b436dc0aec6e0f2f53299112c874e2f6480e13",
+            "size_bytes": 6483
+          },
+          {
+            "file_epoch": [
+              2307,
+              64881128,
+              485,
+              1796252879808767253,
+              1796252879808767253,
+              1
+            ],
+            "path": "/var/lib/cpu-prefetch-stage18/stage18-demo-01/clock-qualification/near/clock-raw.json",
+            "sha256": "a02cecc776c43aef4969ef40cc1f6b6aac170e5117947fd0afa5341d6916632c",
+            "size_bytes": 485
+          },
+          {
+            "file_epoch": [
+              2307,
+              64881131,
+              3402,
+              1796252880102759301,
+              1796252880102759301,
+              1
+            ],
+            "path": "/var/lib/cpu-prefetch-stage18/stage18-demo-01/clock-qualification/far/intent.json",
+            "sha256": "6e1cb29a3b38d46e4455abfd4bdac0b0bc9115f93aac8ed9fd65d4ee6699c6be",
+            "size_bytes": 3402
+          },
+          {
+            "file_epoch": [
+              2307,
+              64881134,
+              6473,
+              1796253001457507117,
+              1796253001457507117,
+              1
+            ],
+            "path": "/var/lib/cpu-prefetch-stage18/stage18-demo-01/clock-qualification/far/result.json",
+            "sha256": "3aedc45f03353a6c49ae719ce153a71a5dee6a8540107cd5b82fd159318928d4",
+            "size_bytes": 6473
+          },
+          {
+            "file_epoch": [
+              2307,
+              64881133,
+              484,
+              1796253001252512564,
+              1796253001252512564,
+              1
+            ],
+            "path": "/var/lib/cpu-prefetch-stage18/stage18-demo-01/clock-qualification/far/clock-raw.json",
+            "sha256": "b2b7a9febe4a9a46dece2ae63def2e8e9f8dfaa7a95a1e4c524775458560daa3",
+            "size_bytes": 484
+          }
+        ],
+        "physical_qualification_verified": false,
+        "qualification_deadline_monotonic_ns": 2691093010155924,
+        "source_generation_authority": false
+      },
+      "sha256": "dc4355a6f6b669494ecbb19b03e6e2c56f6b0bf597777740af00575051748f9a"
+    },
+    "isolation/demo-isolation-restoration.json": {
+      "record": {
+        "binding_scope": {
+          "declaration_sha256": "60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97",
+          "exact_request_sha256": "a2f223ee44e7f4231f41e1e19b7b4dc23af94f00a534a18d7ae5556f9c095db3",
+          "program_scope_sha256": "7d0ccecfcc3a2bcaf531ba25c42dcaf8ec514f3fecb629aa525358fc00086e22",
+          "session_id": "STAGE18-DEMO360-20261202-01",
+          "source_bank_report_sha256": "43634e42f4c1677f8edfdeb1ed781b6ae0e851537a95fd0a450fade4bdad7ce7",
+          "window_end_monotonic_ns": 3031286863926781,
+          "window_start_monotonic_ns": 2685686863926781
+        },
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "cleanup_deadline_monotonic_ns": 2689659681872451,
+        "compaction_restoration_verified": false,
+        "controller_affinity_restoration_verified": true,
+        "cpu_isolation_restoration_verified": true,
+        "errors": [],
+        "execution_authority": false,
+        "finished_monotonic_ns": 2689542090447485,
+        "hardware_restoration_verified": false,
+        "maintenance_restoration_verified": true,
+        "measurement_authority": false,
+        "native_start_grant_sent": false,
+        "operational_deadline_overrun": false,
+        "operational_exit_verified": false,
+        "physical_qualification_verified": false,
+        "schema_version": "cpu-prefetch-stage18-demo-isolation-restoration/1",
+        "started_monotonic_ns": 2689539681872451
+      },
+      "sha256": "8a217c8312cfc24c72f924dbe34143e586f9f21c83dc53ad3040470101a702c0"
+    },
+    "platform/normal-restoration.json": {
+      "record": {
+        "compaction": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "intent_sha256": "4dfbe88f155fe17828be74e0481dec5a454afbc60352d47cf5c14b3f158d5312",
+          "observed_value": 1,
+          "requested_value": 1,
+          "schema_version": "cpu-prefetch-locked-compaction-restoration/1",
+          "verified": true
+        },
+        "compaction_restoration_verified": true,
+        "errors": [],
+        "execution_authority": false,
+        "hardware": [
+          {
+            "cpu": 8,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true
+          },
+          {
+            "cpu": 1,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true
+          },
+          {
+            "cpu": 0,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true
+          }
+        ],
+        "isolation": {
+          "binding_scope": {
+            "declaration_sha256": "60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97",
+            "exact_request_sha256": "a2f223ee44e7f4231f41e1e19b7b4dc23af94f00a534a18d7ae5556f9c095db3",
+            "program_scope_sha256": "7d0ccecfcc3a2bcaf531ba25c42dcaf8ec514f3fecb629aa525358fc00086e22",
+            "session_id": "STAGE18-DEMO360-20261202-01",
+            "source_bank_report_sha256": "43634e42f4c1677f8edfdeb1ed781b6ae0e851537a95fd0a450fade4bdad7ce7",
+            "window_end_monotonic_ns": 3031286863926781,
+            "window_start_monotonic_ns": 2685686863926781
+          },
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "cleanup_deadline_monotonic_ns": 2689659681872451,
+          "compaction_restoration_verified": false,
+          "controller_affinity_restoration_verified": true,
+          "cpu_isolation_restoration_verified": true,
+          "errors": [],
+          "execution_authority": false,
+          "finished_monotonic_ns": 2689542090447485,
+          "hardware_restoration_verified": false,
+          "maintenance_restoration_verified": true,
+          "measurement_authority": false,
+          "native_start_grant_sent": false,
+          "operational_deadline_overrun": false,
+          "operational_exit_verified": false,
+          "physical_qualification_verified": false,
+          "schema_version": "cpu-prefetch-stage18-demo-isolation-restoration/1",
+          "started_monotonic_ns": 2689539681872451
+        },
+        "measurement_authority": false,
+        "operational_exit_verified": false,
+        "physical_qualification_verified": false,
+        "schema_version": "cpu-prefetch-stage18-demo-platform-restoration/1",
+        "source_generation_authority": false
+      },
+      "sha256": "0ac4707944b89e717c22aadb7471c28ea4b7958b4c44219b70c2a4a2b9724069"
+    },
+    "q15-qualification/terminal.json": {
+      "record": {
+        "automatic_retries": 0,
+        "binding_scope": {
+          "declaration_sha256": "60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97",
+          "exact_request_sha256": "a2f223ee44e7f4231f41e1e19b7b4dc23af94f00a534a18d7ae5556f9c095db3",
+          "program_scope_sha256": "7d0ccecfcc3a2bcaf531ba25c42dcaf8ec514f3fecb629aa525358fc00086e22",
+          "session_id": "STAGE18-DEMO360-20261202-01",
+          "source_bank_report_sha256": "43634e42f4c1677f8edfdeb1ed781b6ae0e851537a95fd0a450fade4bdad7ce7",
+          "window_end_monotonic_ns": 3031286863926781,
+          "window_start_monotonic_ns": 2685686863926781
+        },
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 559720,
+            "local_pid": 559720,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              559720
+            ],
+            "nspid": [
+              559720
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 559720,
+            "visible_pid": 559720
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "clock_and_q15_evidence_complete": true,
+        "completed_monotonic_ns": 2689539538027857,
+        "console_hex": "5331372d513135522d4350552d44494147206964656e746974795f70726573656e743d312066616d696c793d36206d6f64656c3d30783365206d617070696e675f726567697374657265643d31206370755f7365745f61636365707465643d310a",
+        "execution_authority": false,
+        "failure": null,
+        "native_pid": 561160,
+        "native_start_ticks": 268953651,
+        "original_msr_readbacks": [
+          {
+            "complete_value_hex": "0000000000000000",
+            "cpu": 0
+          },
+          {
+            "complete_value_hex": "0000000000000000",
+            "cpu": 1
+          },
+          {
+            "complete_value_hex": "0000000000000000",
+            "cpu": 8
+          }
+        ],
+        "phase18_authority": false,
+        "platform_owner_sha256": "2346c9d5271c5b8d0c3d041bd57a489a2373aa7a635b3aaec1b115a0b755b419",
+        "qualification_deadline_monotonic_ns": 2691093010155924,
+        "read_barrier": {
+          "descriptor": 23,
+          "msr_readbacks": [
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 0
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 1
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 8
+            }
+          ],
+          "observed_monotonic_ns": 2689537792296580,
+          "observed_syscall": [
+            "0",
+            "0x17",
+            "0x7ffce81110c4",
+            "0x4",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x7ffce8111080",
+            "0x762985ca03a6"
+          ],
+          "pid": 561160,
+          "pipe_device": 16,
+          "pipe_inode": 6479800,
+          "quiescence": {
+            "child_pids": [],
+            "measurement_authority": false,
+            "pid": 561160,
+            "start_ticks": 268953651,
+            "task_ids": [
+              561160
+            ]
+          },
+          "start_ticks": 268953651
+        },
+        "read_result": {
+          "file_epoch": [
+            2307,
+            64881149,
+            3988,
+            1796253003484453268,
+            1796253003484453268,
+            1
+          ],
+          "path": "/var/lib/cpu-prefetch-stage18/stage18-demo-01/q15-qualification/stage17-q15-r-result-v4.json",
+          "sha256": "6275abafad12b1053d21a085e9890491b0ca14fed6dddb88d761a84407ec32bb",
+          "size_bytes": 3988
+        },
+        "schema_version": "cpu-prefetch-stage18-demo-q15-session/1",
+        "status": "Q15_RW_VERIFIED",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 3031286863926781,
+          "start_monotonic_ns": 2685686863926781
+        },
+        "write_barrier": {
+          "descriptor": 23,
+          "msr_readbacks": [
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 0
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 1
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 8
+            }
+          ],
+          "observed_monotonic_ns": 2689538151830014,
+          "observed_syscall": [
+            "0",
+            "0x17",
+            "0x7ffce81110c4",
+            "0x4",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x7ffce8111080",
+            "0x762985ca03a6"
+          ],
+          "pid": 561160,
+          "pipe_device": 16,
+          "pipe_inode": 6479800,
+          "quiescence": {
+            "child_pids": [],
+            "measurement_authority": false,
+            "pid": 561160,
+            "start_ticks": 268953651,
+            "task_ids": [
+              561160
+            ]
+          },
+          "start_ticks": 268953651
+        },
+        "write_result": {
+          "file_epoch": [
+            2307,
+            64881157,
+            2863,
+            1796253005068411196,
+            1796253005068411196,
+            1
+          ],
+          "path": "/var/lib/cpu-prefetch-stage18/stage18-demo-01/q15-qualification/stage17-q15-w-result-v4.json",
+          "sha256": "768c607fb6493809150b34d25d8fe63dfc4a0e109545a4ec08da987b38867cc7",
+          "size_bytes": 2863
+        }
+      },
+      "sha256": "cc614a36efe1b535f2639e361f0d8062347468fd238116e3c59e93fa06de7c6d"
+    },
+    "sources/failure.json": {
+      "record": {
+        "automatic_retry_allowed": false,
+        "execution_authority": false,
+        "failure": "Stage18 fixed admission: actual native, Store and successful physical owners required",
+        "measurement_authority": false,
+        "namespace_freshness_verified": false,
+        "observed_cleanup": null,
+        "physical_qualification_verified": false,
+        "schema_version": "cpu-prefetch-stage18-demo-source-preparation/1",
+        "whole_campaign_admission_verified_here": false
+      },
+      "sha256": "4e652a744cb36491111c368cced32e9ec2dfe31d51219d5a4e65834c59fb2049"
+    }
+  },
+  "source_proof": {
+    "active_pair": false,
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "declaration_sha256": "60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97",
+    "execution_authority": false,
+    "maximum_pair_loading_ns": 600000000000,
+    "maximum_retained_pair_descriptors": 2,
+    "maximum_sealed_pair_bytes": 268435456,
+    "maximum_vector_bytes": 536870912,
+    "measurement_authority": false,
+    "namespace_freshness_verified": false,
+    "native_control_descriptor_allowance": 12,
+    "operational_window_started": false,
+    "owner_pid": 559720,
+    "pair_pinning_descriptor_allowance": 4,
+    "phase18_authority": false,
+    "requested_descriptor_reserve": 64,
+    "resource_admission_performed": false,
+    "schema_version": "cpu-prefetch-stage18-demo-live-source-owner/1",
+    "source_bank_report_sha256": "43634e42f4c1677f8edfdeb1ed781b6ae0e851537a95fd0a450fade4bdad7ce7",
+    "source_count": 72,
+    "source_generation_performed": false,
+    "valid_until_monotonic_ns": 3031286863926781,
+    "whole_bank_sealed": false,
+    "whole_process_memory_qualified": false
+  },
+  "unit": "ActiveState=failed\nSubState=failed\nInvocationID=38f3c8fb04ab4bc2a53d59b28d849748\nMainPID=0\nControlPID=0\nResult=exit-code\nExecMainStartTimestamp=Thu 2026-12-03 01:05:05 MSK\nExecMainExitTimestamp=Thu 2026-12-03 02:10:08 MSK\nExecMainStatus=1\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-stage18-demo-operator-01/stop_post.py ; ignore_errors=no ; start_time=[Thu 2026-12-03 02:10:08 MSK] ; stop_time=[Thu 2026-12-03 02:10:09 MSK] ; pid=561459 ; code=exited ; status=0 }\nControlGroup=\n"
+}

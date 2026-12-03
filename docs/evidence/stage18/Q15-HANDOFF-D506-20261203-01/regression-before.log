@@ -1,0 +1,150 @@
+...FF..FF..FF..
+======================================================================
+FAIL: test_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run (__main__.ServiceTests.test_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 223, in test_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run
+    with fixture.patched():result=service.execute('run',DIGEST)
+                                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 371, in execute
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 367, in execute
+    else:result=_run(components,admitted)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 342, in _run
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 286, in _run
+    admission_sha = admitted.admit_execution(preparation,store,q15)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 158, in admit
+    assert q15 is fixture.q15_completion and type(q15) is physical.CompletedQ15
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_completion_proof_failure_restores_without_admission_or_spawn (__main__.ServiceTests.test_completion_proof_failure_restores_without_admission_or_spawn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 251, in test_completion_proof_failure_restores_without_admission_or_spawn
+    with fixture.patched(),self.assertRaises(ValueError) as caught:service.execute('run',DIGEST)
+                                                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 371, in execute
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 367, in execute
+    else:result=_run(components,admitted)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 342, in _run
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 286, in _run
+    admission_sha = admitted.admit_execution(preparation,store,q15)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 158, in admit
+    assert q15 is fixture.q15_completion and type(q15) is physical.CompletedQ15
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_first_body_failure_survives_restoration_source_and_admission_cleanup_failures (__main__.ServiceTests.test_first_body_failure_survives_restoration_source_and_admission_cleanup_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 259, in test_first_body_failure_survives_restoration_source_and_admission_cleanup_failures
+    with fixture.patched(),self.assertRaises(ValueError) as caught:service.execute('run',DIGEST)
+                                                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 371, in execute
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 367, in execute
+    else:result=_run(components,admitted)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 342, in _run
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 73, in open
+    try:yield NS()
+        ^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 286, in _run
+    admission_sha = admitted.admit_execution(preparation,store,q15)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 158, in admit
+    assert q15 is fixture.q15_completion and type(q15) is physical.CompletedQ15
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+platform restoration: SOFTWARE restore cleanup
+source owner close: SOFTWARE source cleanup
+admission owner close: SOFTWARE admission cleanup
+
+======================================================================
+FAIL: test_first_signal_remains_primary_when_repeated_during_body_unwind (__main__.ServiceTests.test_first_signal_remains_primary_when_repeated_during_body_unwind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 281, in test_first_signal_remains_primary_when_repeated_during_body_unwind
+    service.execute('run',DIGEST)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 371, in execute
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 367, in execute
+    else:result=_run(components,admitted)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 342, in _run
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 286, in _run
+    admission_sha = admitted.admit_execution(preparation,store,q15)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 158, in admit
+    assert q15 is fixture.q15_completion and type(q15) is physical.CompletedQ15
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure (__main__.ServiceTests.test_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 271, in test_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure
+    with fixture.patched(),patch.object(fixture.components.store.Store,'close',store_close),self.assertRaises(ValueError) as caught:service.execute('run',DIGEST)
+                                                                                                                                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 371, in execute
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 367, in execute
+    else:result=_run(components,admitted)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 342, in _run
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 286, in _run
+    admission_sha = admitted.admit_execution(preparation,store,q15)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 158, in admit
+    assert q15 is fixture.q15_completion and type(q15) is physical.CompletedQ15
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+signal during mandatory cleanup: 15
+
+======================================================================
+FAIL: test_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances (__main__.ServiceTests.test_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 236, in test_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances
+    with fixture.patched():service.execute('run',DIGEST)
+                           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 371, in execute
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 367, in execute
+    else:result=_run(components,admitted)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 342, in _run
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 286, in _run
+    admission_sha = admitted.admit_execution(preparation,store,q15)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 158, in admit
+    assert q15 is fixture.q15_completion and type(q15) is physical.CompletedQ15
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.154s
+
+FAILED (failures=6)

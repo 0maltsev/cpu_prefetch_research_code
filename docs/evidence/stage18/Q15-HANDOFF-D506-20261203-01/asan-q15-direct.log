@@ -1,0 +1,1297 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_changed_actual_prestate_stops_before_read_signature (__main__.SessionTests.test_changed_actual_prestate_stops_before_read_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 187, in _capture
+    need(cleanup.returncode==0 and not cleanup.descendants_detected_after_leader_exit
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         and not cleanup.cleanup_deadline_overrun and not cleanup.leader_wait_timed_out,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'clock helper failed or required abnormal cleanup')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 52, in need
+    if not ok:raise Error('Stage18 demo clocks: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_clocks_v1.Error: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_changed_authenticated_trust_semantics_stops_before_signing (__main__.SessionTests.test_changed_authenticated_trust_semantics_stops_before_signing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_changed_completed_raw_fails_permanently_without_adoption (__main__.SessionTests.test_changed_completed_raw_fails_permanently_without_adoption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_changed_preparation_latches_restores_and_never_dispatches (__main__.SessionTests.test_changed_preparation_latches_restores_and_never_dispatches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/7/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_changed_validation_schema_stops_before_signing (__main__.SessionTests.test_changed_validation_schema_stops_before_signing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/8/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_complete_file_ceiling_fits_explicit_external_reservation (__main__.SessionTests.test_complete_file_ceiling_fits_explicit_external_reservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_completed_proof_survives_action_deadline_without_extending_it (__main__.SessionTests.test_completed_proof_survives_action_deadline_without_extending_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_console_overflow_stops_before_write (__main__.SessionTests.test_console_overflow_stops_before_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/11/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_deadline_after_terminal_publication_retains_durable_stop (__main__.SessionTests.test_deadline_after_terminal_publication_retains_durable_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/12/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_denied_read_signature_never_spawns_or_signs_write (__main__.SessionTests.test_denied_read_signature_never_spawns_or_signs_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/13/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_denied_write_signature_reaps_waiting_read_worker (__main__.SessionTests.test_denied_write_signature_reaps_waiting_read_worker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 127, in _alive
+    raise ArchiveError("worker process identity is not live")
+stage17_formal_archive_v1.ArchiveError: worker process identity is not live
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_escaped_child_is_reaped_and_rejects_success (__main__.SessionTests.test_escaped_child_is_reaped_and_rejects_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/15/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_exceeded_native_counter_tolerance_stops (__main__.SessionTests.test_exceeded_native_counter_tolerance_stops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/16/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_existing_incomplete_ready_file_waits_for_actual_pipe_barrier (__main__.SessionTests.test_existing_incomplete_ready_file_waits_for_actual_pipe_barrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 127, in _alive
+    raise ArchiveError("worker process identity is not live")
+stage17_formal_archive_v1.ArchiveError: worker process identity is not live
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_existing_native_counter_tolerance_is_retained (__main__.SessionTests.test_existing_native_counter_tolerance_is_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/18/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_failed_terminal_publication_keeps_original_failure_and_restores (__main__.SessionTests.test_failed_terminal_publication_keeps_original_failure_and_restores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/19/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_finalization_failure_preserves_success_receipt_and_durable_stop (__main__.SessionTests.test_finalization_failure_preserves_success_receipt_and_durable_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/20/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_foreign_q15_namespace_is_preserved_and_no_failure_appended (__main__.SessionTests.test_foreign_q15_namespace_is_preserved_and_no_failure_appended)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/21/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_invalid_cache_stops_before_creating_namespace (__main__.SessionTests.test_invalid_cache_stops_before_creating_namespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_live_write_timeout_reaps_without_retry (__main__.SessionTests.test_live_write_timeout_reaps_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/23/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_migrated_cpu_rejects_before_write_signature (__main__.SessionTests.test_migrated_cpu_rejects_before_write_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/24/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_mutated_programme_image_revision_or_profile_cannot_change_live_completion (__main__.SessionTests.test_mutated_programme_image_revision_or_profile_cannot_change_live_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_nonlockfree_atomic_rejects_before_write_signature (__main__.SessionTests.test_nonlockfree_atomic_rejects_before_write_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_nonzero_write_exit_retains_read_evidence (__main__.SessionTests.test_nonzero_write_exit_retains_read_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_original_low_descriptor_limit_stops_before_spawning (__main__.SessionTests.test_original_low_descriptor_limit_stops_before_spawning)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_preexisting_signature_path_is_never_adopted (__main__.SessionTests.test_preexisting_signature_path_is_never_adopted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_repeat_attempt_never_retries_or_reuses_completed_work (__main__.SessionTests.test_repeat_attempt_never_retries_or_reuses_completed_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_same_process_buffer_separate_signatures_original_budget_and_scoped_live_completion (__main__.SessionTests.test_same_process_buffer_separate_signatures_original_budget_and_scoped_live_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/31/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_saved_records_cannot_construct_live_prepared_or_completed_owner (__main__.SessionTests.test_saved_records_cannot_construct_live_prepared_or_completed_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/32/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_signal_stops_reaps_restores_original_handlers_without_retry (__main__.SessionTests.test_signal_stops_reaps_restores_original_handlers_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/33/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_signing_deadline_interrupts_callback_and_restores_timer_handler (__main__.SessionTests.test_signing_deadline_interrupts_callback_and_restores_timer_handler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_terminal_binding_failure_retains_original_terminal_and_durable_stop (__main__.SessionTests.test_terminal_binding_failure_retains_original_terminal_and_durable_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_unavailable_procfs_barrier_stops_and_reaps_without_fallback (__main__.SessionTests.test_unavailable_procfs_barrier_stops_and_reaps_without_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_uncertain_q15_cleanup_retains_lease_and_cannot_claim_restoration (__main__.SessionTests.test_uncertain_q15_cleanup_retains_lease_and_cannot_claim_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_uninformative_h0_regular_counter_never_authorizes_write (__main__.SessionTests.test_uninformative_h0_regular_counter_never_authorizes_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_wrong_full_restore_readback_fails_despite_zero_exit (__main__.SessionTests.test_wrong_full_restore_readback_fails_despite_zero_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/39/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_wrong_page_rejects_before_write_signature (__main__.SessionTests.test_wrong_page_rejects_before_write_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 519, in _register_worker
+    self.check(boundary='FAMILY_ENTRY');worker._alive()
+                                        ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+    raise ArchiveError("worker exited or pidfd is invalid")
+stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+======================================================================
+ERROR: test_wrong_prefetch_capability_rejects_before_write_signature (__main__.SessionTests.test_wrong_prefetch_capability_rejects_before_write_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 60, in setUp
+    self.clock=self.cf.qualify(**self.cf.cumulative_cutoffs())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_clocks_v1.py", line 57, in qualify
+    return clocks.qualify_clocks(platform_owner=self.owner,**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 340, in qualify_clocks
+    intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               pair_deadline=None if pair_deadlines is None else end)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 232, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 199, in _capture
+    if failure is not None:raise failure
+                           ^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_clocks_v1.py", line 163, in _capture
+    worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
+                                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 514, in register_worker
+    try:return self._register_worker(worker,role=role)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 522, in _register_worker
+    with open(f'/proc/{worker.pid}/exe','rb') as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/41/exe'
+clock cleanup also failed: Stage18 demo clocks: clock helper failed or required abnormal cleanup
+
+----------------------------------------------------------------------
+Ran 38 tests in 3.000s
+
+FAILED (errors=38)

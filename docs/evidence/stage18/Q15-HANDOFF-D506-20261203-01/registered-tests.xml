@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-g++"
+	tests="5"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="archlinux"
+	time="21"
+	timestamp="2026-12-03T10:10:12"
+	>
+	<testcase name="runner.stage18_demo_service_plan_v1" classname="runner.stage18_demo_service_plan_v1" time="0.338086" status="run">
+		<properties>
+			<property name="cmake_labels" value="admission;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.208s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_service_admission_v1" classname="runner.stage18_demo_service_admission_v1" time="0.550037" status="run">
+		<properties>
+			<property name="cmake_labels" value="admission;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.415s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_service_v1" classname="runner.stage18_demo_service_v1" time="4.54494" status="run">
+		<properties>
+			<property name="cmake_labels" value="admission;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>................
+----------------------------------------------------------------------
+Ran 16 tests in 4.168s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_q15_session_v1" classname="runner.stage18_demo_q15_session_v1" time="15.2248" status="run">
+		<properties>
+			<property name="cmake_labels" value="demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>......................................
+----------------------------------------------------------------------
+Ran 38 tests in 14.806s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_q15_authority_v1" classname="runner.stage18_demo_q15_authority_v1" time="0.849784" status="run">
+		<properties>
+			<property name="cmake_labels" value="demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>................
+----------------------------------------------------------------------
+Ran 16 tests in 0.517s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,571 @@
+{
+  "clock_revision": "8cf26350b295f586ce94576b288a1cf131609770",
+  "hardware_qualification": false,
+  "operational_window_started": false,
+  "operator_revision": "da828567aec8400307fe9ab76bc1834de2f9ec30",
+  "production_start_grant": false,
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_isolation_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--native",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/cpu_prefetch_stage18_worker",
+        "--revision",
+        "aaac33b769c525698e450766a400c70fc6b21815"
+      ],
+      "elapsed_ns": 17667427752,
+      "label": "isolation-normal",
+      "returncode": 0,
+      "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 17.112s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_namespace_v1.py"
+      ],
+      "elapsed_ns": 1124696363,
+      "label": "namespace-normal",
+      "returncode": 0,
+      "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.328s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 1048406703,
+      "label": "service_admission-normal",
+      "returncode": 0,
+      "stderr": "......................\n----------------------------------------------------------------------\nRan 22 tests in 0.919s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 623282919,
+      "label": "service_plan-normal",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.512s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_q15_authority_v1.py"
+      ],
+      "elapsed_ns": 1456417957,
+      "label": "q15_authority-normal",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.733s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_platform_v1.py"
+      ],
+      "elapsed_ns": 3594936132,
+      "label": "platform-normal",
+      "returncode": 0,
+      "stderr": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 2.872s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_exit_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "elapsed_ns": 44172766313,
+      "label": "exit-normal",
+      "returncode": 0,
+      "stderr": "...................\n----------------------------------------------------------------------\nRan 19 tests in 43.290s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 5901239677,
+      "label": "service-normal",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 5.009s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_retained_sources_v1.py"
+      ],
+      "elapsed_ns": 15000429941,
+      "label": "retained_sources-normal",
+      "returncode": 0,
+      "stderr": "s....................\n----------------------------------------------------------------------\nRan 21 tests in 14.621s\n\nOK (skipped=1)\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_clocks_v1.py",
+        "--endpoint",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/cpu_prefetch_s180_clock_fixture"
+      ],
+      "elapsed_ns": 10342211885,
+      "label": "clocks-normal",
+      "returncode": 0,
+      "stderr": ".................................\n----------------------------------------------------------------------\nRan 33 tests in 9.697s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_q15_session_v1.py",
+        "--endpoint",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/cpu_prefetch_s180_q15_fixture",
+        "--clock-endpoint",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/cpu_prefetch_s180_clock_fixture"
+      ],
+      "elapsed_ns": 33598385448,
+      "label": "q15_session-normal",
+      "returncode": 0,
+      "stderr": "........................................\n----------------------------------------------------------------------\nRan 40 tests in 32.741s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_clock_policy_v2.py"
+      ],
+      "elapsed_ns": 381187001,
+      "label": "clock_policy-normal",
+      "returncode": 0,
+      "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.058s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_execution_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--raw-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reconcile_native.so",
+        "ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped",
+        "ExecutionTests.test_child_exit_interrupts_long_source_wait_and_restores",
+        "ExecutionTests.test_low_effective_count_does_not_stop_at_first_checkpoint",
+        "ExecutionTests.test_body_failure_keeps_precedence_over_cleanup_and_restore_failures"
+      ],
+      "elapsed_ns": 106379802521,
+      "label": "execution-normal",
+      "returncode": 0,
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 105.092s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_finalization_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis"
+      ],
+      "elapsed_ns": 40383600710,
+      "label": "finalization-normal",
+      "returncode": 0,
+      "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 39.071s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_family_v1.py"
+      ],
+      "elapsed_ns": 31192697726,
+      "label": "family-normal",
+      "returncode": 0,
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 30.237s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_isolation_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--native",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/cpu_prefetch_stage18_worker",
+        "--revision",
+        "aaac33b769c525698e450766a400c70fc6b21815"
+      ],
+      "elapsed_ns": 20981937151,
+      "label": "isolation-debug",
+      "returncode": 0,
+      "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 20.325s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_namespace_v1.py"
+      ],
+      "elapsed_ns": 1303589213,
+      "label": "namespace-debug",
+      "returncode": 0,
+      "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.361s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 1231569400,
+      "label": "service_admission-debug",
+      "returncode": 0,
+      "stderr": "......................\n----------------------------------------------------------------------\nRan 22 tests in 1.088s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 737935365,
+      "label": "service_plan-debug",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.609s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_q15_authority_v1.py"
+      ],
+      "elapsed_ns": 1478798968,
+      "label": "q15_authority-debug",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.647s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_platform_v1.py"
+      ],
+      "elapsed_ns": 4287943238,
+      "label": "platform-debug",
+      "returncode": 0,
+      "stderr": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 3.430s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_exit_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "elapsed_ns": 54702102520,
+      "label": "exit-debug",
+      "returncode": 0,
+      "stderr": "...................\n----------------------------------------------------------------------\nRan 19 tests in 53.641s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 7004146901,
+      "label": "service-debug",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 5.954s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_retained_sources_v1.py"
+      ],
+      "elapsed_ns": 17866134959,
+      "label": "retained_sources-debug",
+      "returncode": 0,
+      "stderr": "s....................\n----------------------------------------------------------------------\nRan 21 tests in 17.420s\n\nOK (skipped=1)\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_clocks_v1.py",
+        "--endpoint",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/cpu_prefetch_s180_clock_fixture"
+      ],
+      "elapsed_ns": 12731593377,
+      "label": "clocks-debug",
+      "returncode": 0,
+      "stderr": ".................................\n----------------------------------------------------------------------\nRan 33 tests in 11.962s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_q15_session_v1.py",
+        "--endpoint",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/cpu_prefetch_s180_q15_fixture",
+        "--clock-endpoint",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/cpu_prefetch_s180_clock_fixture"
+      ],
+      "elapsed_ns": 40783626204,
+      "label": "q15_session-debug",
+      "returncode": 0,
+      "stderr": "........................................\n----------------------------------------------------------------------\nRan 40 tests in 39.752s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_clock_policy_v2.py"
+      ],
+      "elapsed_ns": 446374320,
+      "label": "clock_policy-debug",
+      "returncode": 0,
+      "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.066s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_execution_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--raw-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reconcile_native.so",
+        "ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped",
+        "ExecutionTests.test_child_exit_interrupts_long_source_wait_and_restores",
+        "ExecutionTests.test_low_effective_count_does_not_stop_at_first_checkpoint",
+        "ExecutionTests.test_body_failure_keeps_precedence_over_cleanup_and_restore_failures"
+      ],
+      "elapsed_ns": 128751446549,
+      "label": "execution-debug",
+      "returncode": 0,
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 127.215s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_finalization_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-04/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis"
+      ],
+      "elapsed_ns": 48088178036,
+      "label": "finalization-debug",
+      "returncode": 0,
+      "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 46.523s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tests/test_stage18_demo_family_v1.py"
+      ],
+      "elapsed_ns": 37004083580,
+      "label": "family-debug",
+      "returncode": 0,
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 35.877s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/source/tools/check_protocol.py"
+      ],
+      "elapsed_ns": 17138263650,
+      "label": "protocol",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "protocol-check: PASS (3 snapshots, 54 artifacts, 12 authoritative hashes, 21 imported and 519 implementation Draft 2020-12 schemas)\n"
+    },
+    {
+      "argv": [
+        "/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/cpu_prefetch_q15_clock_qualification_tool",
+        "--self-test"
+      ],
+      "elapsed_ns": 3007671,
+      "label": "corrected-clock-self-test",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "q15-clock-tool-self-test: PASS device=NOT_OPENED clock=NOT_READ threads=NOT_PINNED authority=NONE\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "-c",
+        "import subprocess,json;from pathlib import Path;runtime=Path('/opt/cpu-prefetch-stage18-demo-04/native/runtime');paths=[Path('/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/cpu_prefetch_q15_clock_qualification_tool'),Path('/opt/cpu-prefetch-stage18-demo-04/native/bin/cpu_prefetch_runner')];rows=[]\nfor path in paths:\n result=subprocess.run(['/usr/bin/ldd',str(path)],capture_output=True,text=True,check=True,timeout=10)\n for name in ('libstdc++.so.6','libgcc_s.so.1'):assert name+' => '+str(runtime/name) in result.stdout\n rows.append(dict(image=str(path),loader=result.stdout))\nprint(json.dumps(dict(status='PRIVATE_RUNTIME_RESOLVED',rows=rows,qualification_authority=False)))"
+      ],
+      "elapsed_ns": 55889148,
+      "label": "private-runtime-resolution",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"status\": \"PRIVATE_RUNTIME_RESOLVED\", \"rows\": [{\"image\": \"/home/omaltsev/stage18-software-preparation/operator-d519-20261203-05/cpu_prefetch_q15_clock_qualification_tool\", \"loader\": \"\\tlinux-vdso.so.1 (0x000079fe4ce33000)\\n\\tlibcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x000079fe4c600000)\\n\\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x000079fe4ccea000)\\n\\tlibstdc++.so.6 => /opt/cpu-prefetch-stage18-demo-04/native/runtime/libstdc++.so.6 (0x000079fe4c200000)\\n\\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x000079fe4c4da000)\\n\\tlibgcc_s.so.1 => /opt/cpu-prefetch-stage18-demo-04/native/runtime/libgcc_s.so.1 (0x000079fe4ccbd000)\\n\\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x000079fe4be00000)\\n\\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x000079fe4cc9d000)\\n\\t/lib64/ld-linux-x86-64.so.2 (0x000079fe4ce35000)\\n\"}, {\"image\": \"/opt/cpu-prefetch-stage18-demo-04/native/bin/cpu_prefetch_runner\", \"loader\": \"\\tlinux-vdso.so.1 (0x00007fa298786000)\\n\\tlibcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007fa297a00000)\\n\\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007fa29813d000)\\n\\tlibstdc++.so.6 => /opt/cpu-prefetch-stage18-demo-04/native/runtime/libstdc++.so.6 (0x00007fa297600000)\\n\\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007fa2978da000)\\n\\tlibgcc_s.so.1 => /opt/cpu-prefetch-stage18-demo-04/native/runtime/libgcc_s.so.1 (0x00007fa29874a000)\\n\\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007fa297200000)\\n\\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007fa29872a000)\\n\\t/lib64/ld-linux-x86-64.so.2 (0x00007fa298788000)\\n\"}], \"qualification_authority\": false}\n"
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_archive_sha256": "e6905d27092d1dab466f08b174e41bcafafbd37bbd2bca738a00aee70ffcbca7",
+  "source_bank_generated": false,
+  "system_packages_modified": false
+}

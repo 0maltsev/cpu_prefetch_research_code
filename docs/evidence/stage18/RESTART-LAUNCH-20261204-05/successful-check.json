@@ -1,0 +1,65 @@
+{
+  "check": {
+    "budget_sha256": "f06f77d80e7cd915c52fb9d91fce87bc79a0596e51a8c630ac57d8df1b429f8a",
+    "clock_policy": {
+      "accepted_offset_bound_picoseconds": 250000,
+      "continuous_latency_error_guarantee": false,
+      "exploratory_only": true,
+      "latency_correction_applied": false,
+      "owner_instruction_sha256": "59289edbfc9e2df34eb523633d460353d5aae8a7a4c35e16f1a34b5742b6d7b6",
+      "policy_id": "CLOCK-QUAL-LMRV2-DEMO-ONLY",
+      "policy_limits": {
+        "interval_width_picoseconds": 500000,
+        "midpoint_range_twice_picoseconds": 200000,
+        "offset_lower_picoseconds": -250000,
+        "offset_upper_picoseconds": 250000
+      },
+      "schema_version": "cpu-prefetch-stage18-demo-clock-policy/2",
+      "strict_policy_limits": {
+        "interval_width_picoseconds": 200000,
+        "midpoint_range_twice_picoseconds": 100000,
+        "offset_lower_picoseconds": -100000,
+        "offset_upper_picoseconds": 100000
+      }
+    },
+    "clock_policy_sha256": "c65cc8f57e7f9d16478140d8eba4df79233b89a4bea25f0e1a25217c00bb7977",
+    "execution_authority": false,
+    "operational_window_started": false,
+    "profile_sha256": "aac28ec66b6306a9a9933a2bf7f3543791beab2daff64ad825f708f3cdaba9ec",
+    "schema_version": "cpu-prefetch-stage18-demo-fixed-service/1",
+    "status": "CHECKED_NO_WINDOW"
+  },
+  "check_invocation": "d62251b6a7f2410c854eb9a26cca969d",
+  "journal": [
+    {
+      "MESSAGE": "{\"budget_sha256\": \"f06f77d80e7cd915c52fb9d91fce87bc79a0596e51a8c630ac57d8df1b429f8a\", \"clock_policy\": {\"accepted_offset_bound_picoseconds\": 250000, \"continuous_latency_error_guarantee\": false, \"exploratory_only\": true, \"latency_correction_applied\": false, \"owner_instruction_sha256\": \"59289edbfc9e2df34eb523633d460353d5aae8a7a4c35e16f1a34b5742b6d7b6\", \"policy_id\": \"CLOCK-QUAL-LMRV2-DEMO-ONLY\", \"policy_limits\": {\"interval_width_picoseconds\": 500000, \"midpoint_range_twice_picoseconds\": 200000, \"offset_lower_picoseconds\": -250000, \"offset_upper_picoseconds\": 250000}, \"schema_version\": \"cpu-prefetch-stage18-demo-clock-policy/2\", \"strict_policy_limits\": {\"interval_width_picoseconds\": 200000, \"midpoint_range_twice_picoseconds\": 100000, \"offset_lower_picoseconds\": -100000, \"offset_upper_picoseconds\": 100000}}, \"clock_policy_sha256\": \"c65cc8f57e7f9d16478140d8eba4df79233b89a4bea25f0e1a25217c00bb7977\", \"execution_authority\": false, \"operational_window_started\": false, \"profile_sha256\": \"aac28ec66b6306a9a9933a2bf7f3543791beab2daff64ad825f708f3cdaba9ec\", \"schema_version\": \"cpu-prefetch-stage18-demo-fixed-service/1\", \"status\": \"CHECKED_NO_WINDOW\"}",
+      "PRIORITY": "6",
+      "SYSLOG_FACILITY": "3",
+      "SYSLOG_IDENTIFIER": "python3.14",
+      "_BOOT_ID": "4c08cd05b36249ddb37f629e9c7ad79a",
+      "_CAP_EFFECTIVE": "1ffffffffff",
+      "_CMDLINE": "/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-05/stage18_demo_service_v1.py check --profile-sha256 aac28ec66b6306a9a9933a2bf7f3543791beab2daff64ad825f708f3cdaba9ec",
+      "_COMM": "python3.14",
+      "_EXE": "/usr/bin/python3.14",
+      "_GID": "0",
+      "_HOSTNAME": "cpu-prefetch-v5",
+      "_MACHINE_ID": "cbd480f127f6e7cb730f3daa6ad74d62",
+      "_PID": "591013",
+      "_RUNTIME_SCOPE": "system",
+      "_STREAM_ID": "b271e7c6b6824595852915d10cfc89c3",
+      "_SYSTEMD_CGROUP": "/cpu-prefetch-stage18-demo-operator-05.service",
+      "_SYSTEMD_INVOCATION_ID": "d62251b6a7f2410c854eb9a26cca969d",
+      "_SYSTEMD_SLICE": "-.slice",
+      "_SYSTEMD_UNIT": "cpu-prefetch-stage18-demo-operator-05.service",
+      "_TRANSPORT": "stdout",
+      "_UID": "0",
+      "__CURSOR": "s=0bcba2d692ef44f99f78341a2ccae04f;i=5d1d8;b=4c08cd05b36249ddb37f629e9c7ad79a;m=284b95f32ee;t=661c142a091ec;x=3fb30606d4b7fbe5",
+      "__MONOTONIC_TIMESTAMP": "2769068962542",
+      "__REALTIME_TIMESTAMP": "1796332534665708",
+      "__SEQNUM": "381400",
+      "__SEQNUM_ID": "0bcba2d692ef44f99f78341a2ccae04f"
+    }
+  ],
+  "scientific_measurements": 0,
+  "unit": "OnSuccess=\nOnFailure=\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlPID=0\nResult=success\nExecMainStatus=0\n"
+}

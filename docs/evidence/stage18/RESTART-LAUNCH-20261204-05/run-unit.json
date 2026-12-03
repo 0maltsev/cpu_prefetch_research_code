@@ -1,0 +1,34 @@
+{
+  "check_invocation": "d62251b6a7f2410c854eb9a26cca969d",
+  "clock_policy": {
+    "accepted_offset_bound_picoseconds": 250000,
+    "continuous_latency_error_guarantee": false,
+    "exploratory_only": true,
+    "latency_correction_applied": false,
+    "owner_instruction_sha256": "59289edbfc9e2df34eb523633d460353d5aae8a7a4c35e16f1a34b5742b6d7b6",
+    "policy_id": "CLOCK-QUAL-LMRV2-DEMO-ONLY",
+    "policy_limits": {
+      "interval_width_picoseconds": 500000,
+      "midpoint_range_twice_picoseconds": 200000,
+      "offset_lower_picoseconds": -250000,
+      "offset_upper_picoseconds": 250000
+    },
+    "schema_version": "cpu-prefetch-stage18-demo-clock-policy/2",
+    "strict_policy_limits": {
+      "interval_width_picoseconds": 200000,
+      "midpoint_range_twice_picoseconds": 100000,
+      "offset_lower_picoseconds": -100000,
+      "offset_upper_picoseconds": 100000
+    }
+  },
+  "clock_policy_sha256": "c65cc8f57e7f9d16478140d8eba4df79233b89a4bea25f0e1a25217c00bb7977",
+  "clock_revision": "8cf26350b295f586ce94576b288a1cf131609770",
+  "configured_realtime_ns": 1796332661207707029,
+  "loaded_unit": "OnSuccess=cpu-prefetch-stage18-demo-exit-05.service\nOnFailure=\nActiveState=inactive\nDropInPaths=\nNeedDaemonReload=no\nTimeoutStopUSec=4min\nRuntimeMaxUSec=3d 23h 45min\nMainPID=0\nControlPID=0\nExecStart={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-05/stage18_demo_service_v1.py run --profile-sha256 aac28ec66b6306a9a9933a2bf7f3543791beab2daff64ad825f708f3cdaba9ec ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-stage18-demo-operator-05/stop_post.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nSlice=-.slice\nMemoryMax=137438953472\nLimitNOFILE=8192\nLimitAS=34359738368\nLimitMEMLOCK=34359738368\n",
+  "operational_window_started": false,
+  "operator_revision": "da828567aec8400307fe9ab76bc1834de2f9ec30",
+  "profile_sha256": "aac28ec66b6306a9a9933a2bf7f3543791beab2daff64ad825f708f3cdaba9ec",
+  "run_unit_sha256": "953e8f9e40b7b8f375afc376b7660fd46927fdde0264701711dc7bc95a980d4f",
+  "scientific_measurements": 0,
+  "status": "RUN_UNIT_CONFIGURED_NOT_STARTED"
+}

@@ -36,7 +36,6 @@ PRIOR_FILES={
     'clock-qualification/completion.json':'dc4355a6f6b669494ecbb19b03e6e2c56f6b0bf597777740af00575051748f9a',
     'q15-qualification/terminal.json':'cc614a36efe1b535f2639e361f0d8062347468fd238116e3c59e93fa06de7c6d',
     'platform/normal-restoration.json':'0ac4707944b89e717c22aadb7471c28ea4b7958b4c44219b70c2a4a2b9724069',
-    'isolation/demo-isolation-restoration.json':'8a217c8312cfc24c72f924dbe34143e586f9f21c83dc53ad3040470101a702c0',
 }
 PLAN='config/stage18/candidates/demo360-restart02-20261203/service-plan.json'
 DECLARATION='config/stage18/candidates/demo360-20261202-01/declaration.json'
@@ -403,6 +402,8 @@ def _retained_predecessor(result,deadline):
          and prior['clock-qualification/completion.json']['clock_pairs_qualified'] is True,
          'expected completed predecessor qualification required')
     restored=prior['platform/normal-restoration.json']
+    need(sha(canonical(restored['isolation']))=='c5615987c3ea260d1bc39fcbfe538ce5245137cb5a5c2f8c14310261101c585f',
+         'exact root-published isolation restoration proof required')
     need(not restored['errors'] and restored['compaction_restoration_verified'] is True
          and all(row['verified'] and row['observed_value']==row['expected_value'] for row in restored['hardware'])
          and restored['isolation']['cpu_isolation_restoration_verified'] is True

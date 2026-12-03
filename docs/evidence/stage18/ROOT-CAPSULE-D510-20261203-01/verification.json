@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "path": "docs/evidence/stage18/ROOT-CAPSULE-D510-20261203-01/REPORT.md",
+      "sha256": "92292d15de932a05a51f3d154af25ac72db18ae5e341d4e744f79e5b2a68e6e5",
+      "size_bytes": 2386
+    },
+    {
+      "path": "docs/evidence/stage18/ROOT-CAPSULE-D510-20261203-01/admission-debug.log",
+      "sha256": "b83e8e2fd08f6d9c1404b5235efb276aa0ddf98a39494f90961a6998feec4b27",
+      "size_bytes": 117
+    },
+    {
+      "path": "docs/evidence/stage18/ROOT-CAPSULE-D510-20261203-01/admission-normal.log",
+      "sha256": "28a419689d501108a1ce6e21fc562b002d63806e3712bcbea25b2c4f6e36006c",
+      "size_bytes": 117
+    },
+    {
+      "path": "docs/evidence/stage18/ROOT-CAPSULE-D510-20261203-01/failed-check.json",
+      "sha256": "fdc0ca7da30efbc805f3bc2d06a7de5b36dd3259a312d87db5f70985cd651ab9",
+      "size_bytes": 4938
+    },
+    {
+      "path": "docs/evidence/stage18/ROOT-CAPSULE-D510-20261203-01/stand-baseline-4a410a49.json",
+      "sha256": "df18a0e15cf7678cc2cea00c7fdcb491d4e4b29647b3e64ec1c18c0a85724895",
+      "size_bytes": 10513
+    },
+    {
+      "path": "docs/evidence/stage18/ROOT-CAPSULE-D510-20261203-01/verify_packet.py",
+      "sha256": "963f3e456587274a0b9c54587c3b22638859e14fcf025c1a3ddad9d674e19191",
+      "size_bytes": 1237
+    },
+    {
+      "path": "tests/test_stage18_demo_service_admission_v1.py",
+      "sha256": "0184749ea3d382a2c66d5a31a7857e5de7580a41cd6739cfec26e1f322944c94",
+      "size_bytes": 19471
+    },
+    {
+      "path": "tools/stage18_demo_service_admission_v1.py",
+      "sha256": "7510ccd7c93c891fd5003a29a7c56da3a46b1ab9c9fb963b0fb0ac2ecd7d4aea",
+      "size_bytes": 29230
+    }
+  ],
+  "replacement_started": false
+}

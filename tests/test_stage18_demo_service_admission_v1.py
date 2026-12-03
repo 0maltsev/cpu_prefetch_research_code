@@ -132,7 +132,7 @@ class AdmissionTests(unittest.TestCase):
     def predecessor(self):
         prior=self.root/'prior';prior.mkdir();(prior/'native').mkdir()
         evidence=json.loads((ROOT/'docs/evidence/stage18/DEMO-STOPPED-20261203-01/stopped-status.json').read_bytes())
-        documents={name:row['record'] for name,row in evidence['records'].items()}
+        documents={name:row['record'] for name,row in evidence['records'].items() if name in admission.PRIOR_FILES}
         documents['start.json']={'SOFTWARE_BOUNDARY_DOUBLE':True}
         documents['sources/author-complete.json']={'SOFTWARE_BOUNDARY_DOUBLE':True}
         bindings={}
@@ -194,6 +194,17 @@ class AdmissionTests(unittest.TestCase):
         with held,self.assertRaisesRegex(admission.Error,'stopped original invocation'):
             admission._retained_predecessor(result,self.deadline)
         factory.assert_not_called()
+
+    def test_legacy_isolation_diagnostic_is_not_an_authority_input(self):
+        prior,bindings,reservation,fields,result=self.predecessor()
+        legacy=prior/'isolation/demo-isolation-restoration.json'
+        legacy.parent.mkdir();legacy.write_bytes(b'LEGACY SOFTWARE DIAGNOSTIC, NOT AUTHORITY')
+        legacy.chmod(0o400)
+        held,factory=self.predecessor_checks(bindings,reservation,fields)
+        with held:admission._retained_predecessor(result,self.deadline)
+        factory.assert_called_once()
+        self.assertNotIn('isolation/demo-isolation-restoration.json',result.prior_epochs)
+        self.assertEqual(legacy.read_bytes(),b'LEGACY SOFTWARE DIAGNOSTIC, NOT AUTHORITY')
 
     def test_fixed_signer_uses_original_verifier_and_rejects_saved_signature(self):
         import stage17_s180_q15_authority_v1 as authority

@@ -1,5 +1,6 @@
 """Bounded pre-Window admission tests; original trust/signer are explicit doubles."""
 import fcntl
+from contextlib import ExitStack
 import hashlib
 import json
 import os
@@ -13,6 +14,7 @@ import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+from unittest.mock import Mock
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
@@ -44,11 +46,13 @@ class AdmissionTests(unittest.TestCase):
         owner=self.permission('run');info=self.root.stat()
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed') as signer:
             admission._source_permission(owner,info,self.deadline)
-            file=self.root/'source-admission-01.json';raw=file.read_bytes();record=json.loads(raw)
+            file=self.root/'source-admission-02.json';raw=file.read_bytes();record=json.loads(raw)
             self.assertEqual(record['data_parent_identity'],[info.st_dev,info.st_ino])
             self.assertEqual(len(record['prospective_namespace_ids']),101)
             self.assertEqual(len(set(record['prospective_namespace_ids'])),101)
             self.assertFalse(record['automatic_retry_allowed'])
+            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/2')
+            self.assertEqual(record['history_scope'],'D507_RETAINED_SOURCES_FROM_PRESERVED_PRECOLLECTION_FAILURE')
             self.assertEqual(hashlib.sha256(raw).hexdigest(),owner.namespace_admission_sha256)
             self.assertEqual(file.stat().st_mode&0o777,0o400)
             self.assertEqual(admission.epoch(file.stat()),owner.permit_epoch)
@@ -61,7 +65,7 @@ class AdmissionTests(unittest.TestCase):
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed',side_effect=ValueError('SOFTWARE signer failed')):
             with self.assertRaisesRegex(ValueError,'signer failed'):
                 admission._source_permission(owner,self.root.stat(),self.deadline)
-        self.assertTrue((self.root/'source-admission-01.json').exists())
+        self.assertTrue((self.root/'source-admission-02.json').exists())
         self.assertIsNone(owner.permit_epoch)
 
     def test_duplicate_namespace_wrong_declaration_and_expired_scope_do_not_reserve(self):
@@ -94,6 +98,7 @@ class AdmissionTests(unittest.TestCase):
         lock=self.root/'admission.lock';descriptor=os.open(lock,os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
         self.addCleanup(os.close,descriptor);fcntl.flock(descriptor,fcntl.LOCK_EX|fcntl.LOCK_NB)
         owner=admission.Prepared();owner.pid=os.getpid();owner.thread=threading.get_ident();owner.closed=False
+        owner.retained_bank=None;owner.prior_epochs={}
         owner.lock=descriptor;owner.lock_epoch=admission.epoch(os.fstat(descriptor));owner.permit_epoch=None
         owner.profile={'_profile_epoch':list(admission.epoch(profile.stat()))};owner.base=SimpleNamespace(view=lambda:None)
         owner.plan={'SOFTWARE_LIMIT':123};owner.trust={'SOFTWARE_TRUST':'original'};owner._state_raw=owner._state()
@@ -107,7 +112,7 @@ class AdmissionTests(unittest.TestCase):
             owner.thread=-1
             with self.assertRaises(admission.Error):owner._guard()
             owner.thread=threading.get_ident()
-            permit=self.root/'source-admission-01.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
+            permit=self.root/'source-admission-02.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
             owner._guard();permit.write_bytes(b'changed')
             with self.assertRaisesRegex(admission.Error,'permission changed'):owner._guard()
             owner.permit_epoch=None;profile.write_bytes(b'changed')
@@ -123,6 +128,72 @@ class AdmissionTests(unittest.TestCase):
                 changed={'authorization':dict(plan['authorization'],**{field:value})}
                 with self.assertRaisesRegex(admission.Error,'original four-day window'):
                     admission._window_coverage(changed,now,600*admission.NS)
+
+    def predecessor(self):
+        prior=self.root/'prior';prior.mkdir();(prior/'native').mkdir()
+        evidence=json.loads((ROOT/'docs/evidence/stage18/DEMO-STOPPED-20261203-01/stopped-status.json').read_bytes())
+        documents={name:row['record'] for name,row in evidence['records'].items()}
+        documents['start.json']={'SOFTWARE_BOUNDARY_DOUBLE':True}
+        documents['sources/author-complete.json']={'SOFTWARE_BOUNDARY_DOUBLE':True}
+        bindings={}
+        for name,record in documents.items():
+            path=prior/name;path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes(admission.canonical(record));bindings[name]=admission.sha(path.read_bytes())
+        declaration={'SOFTWARE_BOUNDARY_DOUBLE':True}
+        reservation=self.root/'source-admission-01.json'
+        reservation.write_bytes(admission.canonical(dict(declaration_sha256=admission.sha(admission.canonical(declaration)))))
+        fields=dict(ActiveState='failed',MainPID='0',ControlPID='0',
+            InvocationID='38f3c8fb04ab4bc2a53d59b28d849748',ExecMainStatus='1')
+        result=SimpleNamespace(declaration=declaration,prior_epochs={})
+        return prior,bindings,reservation,fields,result
+
+    def predecessor_checks(self,bindings,reservation,fields):
+        import stage18_demo_platform_v1 as platform
+        import stage18_demo_retained_sources_v1 as retained
+        held=ExitStack()
+        held.enter_context(patch.object(admission,'DATA',self.root))
+        held.enter_context(patch.object(admission,'PREDECESSOR',self.root/'prior'))
+        held.enter_context(patch.object(admission,'SOURCE',ROOT))
+        held.enter_context(patch.object(admission,'PRIOR_FILES',bindings))
+        held.enter_context(patch.object(admission,'PRIOR_SOURCE_ADMISSION_SHA',admission.sha(reservation.read_bytes())))
+        held.enter_context(patch.object(admission,'protected',side_effect=lambda path,**options:path.stat()))
+        held.enter_context(patch.object(platform,'_systemctl',return_value='\n'.join(key+'='+value for key,value in fields.items())))
+        factory=held.enter_context(patch.object(retained,'RetainedBank',Mock(return_value=object())))
+        return held,factory
+
+    def test_exact_stopped_predecessor_is_bound_without_editing_it(self):
+        prior,bindings,reservation,fields,result=self.predecessor()
+        before={str(path):path.read_bytes() for path in prior.rglob('*') if path.is_file()}
+        held,factory=self.predecessor_checks(bindings,reservation,fields)
+        with held:admission._retained_predecessor(result,self.deadline)
+        factory.assert_called_once()
+        self.assertIs(result.retained_bank,factory.return_value)
+        self.assertEqual(len(result.prior_epochs),len(bindings)+1)
+        self.assertEqual(before,{str(path):path.read_bytes() for path in prior.rglob('*') if path.is_file()})
+
+    def test_changed_predecessor_rejects_before_retained_owner(self):
+        prior,bindings,reservation,fields,result=self.predecessor()
+        (prior/'sources/failure.json').write_bytes(b'changed')
+        held,factory=self.predecessor_checks(bindings,reservation,fields)
+        with held,self.assertRaisesRegex(admission.Error,'predecessor bytes differ'):
+            admission._retained_predecessor(result,self.deadline)
+        factory.assert_not_called()
+
+    def test_prior_execution_admission_or_native_data_forbids_replacement(self):
+        prior,bindings,reservation,fields,result=self.predecessor()
+        for name in ('execution-admission.json','native/unexpected'):
+            path=prior/name;path.write_bytes(b'evidence')
+            held,factory=self.predecessor_checks(bindings,reservation,fields)
+            with held,self.assertRaises(admission.Error):admission._retained_predecessor(result,self.deadline)
+            factory.assert_not_called();path.unlink()
+
+    def test_wrong_predecessor_invocation_forbids_replacement(self):
+        prior,bindings,reservation,fields,result=self.predecessor()
+        fields['InvocationID']='different'
+        held,factory=self.predecessor_checks(bindings,reservation,fields)
+        with held,self.assertRaisesRegex(admission.Error,'stopped original invocation'):
+            admission._retained_predecessor(result,self.deadline)
+        factory.assert_not_called()
 
     def test_fixed_signer_uses_original_verifier_and_rejects_saved_signature(self):
         import stage17_s180_q15_authority_v1 as authority

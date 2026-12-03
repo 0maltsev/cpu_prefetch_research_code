@@ -341,6 +341,47 @@ class RootStandIntegrationTests(SourceFixture, unittest.TestCase):
         self.assertTrue(audit['process_group_gone'])
         self.assertFalse(audit['descendants_detected_after_leader_exit'])
 
+    def test_retained_bank_is_copied_and_replayed_without_an_author(self):
+        import stat
+        import stage18_demo_retained_sources_v1 as retained
+        original_fstat=os.fstat
+        class AncestorStat:
+            def __init__(self,value):self.value=value
+            def __getattr__(self,name):return 0 if name=='st_uid' else getattr(self.value,name)
+        def mapped_fstat(descriptor):
+            value=original_fstat(descriptor)
+            if stat.S_ISDIR(value.st_mode) and value.st_uid==65534:return AncestorStat(value)
+            return value
+        with patch.object(owned.provenance,'_expected',side_effect=software_expected):
+            phase=self.phase()
+            with phase.open():pass
+            author_hash=hashlib.sha256((phase.root/'author-complete.json').read_bytes()).hexdigest()
+            with patch.object(os,'fstat',side_effect=mapped_fstat):
+                bank=retained.RetainedBank(phase.root,self.document,author_hash,time.monotonic_ns()+60*NS)
+                budget=campaign.prepare(bindings=dict(self.window.snapshot()['budget']['bindings']),
+                    allowances_ns=dict(self.window.snapshot()['budget']['allowances_ns']))
+                replacement=campaign.Window(root=self.directory/'replacement',budget=budget)
+                self.addCleanup(replacement.close)
+                source=operator._SourcePhase(operator._TOKEN,window=replacement,declaration=self.document,
+                    author_resources=operator.parallel.Resources(self.author.cpus,self.limits_for(replacement,'source_author')),
+                    verification_resources=operator.parallel.Resources(self.author.cpus,self.limits_for(replacement,'source_verify')),
+                    source_limits=self.source_limits,namespace_admission_sha256=self.namespace_sha,retained_bank=bank)
+                self.addCleanup(source.close)
+                execute=pool.execute
+                def no_author(operation,*arguments,**options):
+                    self.assertNotEqual(operation,'AUTHOR_SCHEDULES')
+                    return execute(operation,*arguments,**options)
+                with patch.object(pool,'execute',side_effect=no_author):
+                    with source.open() as owner:
+                        self.assertEqual(owner.proof()['source_count'],72)
+                        self.assertFalse(self.read(source,'author-complete.json')['source_generation_performed_here'])
+                        self.assertEqual(len(list(source.bank.iterdir())),216)
+                        for path in source.bank.iterdir():self.assertEqual(path.read_bytes(),(phase.bank/path.name).read_bytes())
+                bank.check(time.monotonic_ns()+60*NS)
+
+    def limits_for(self,window,stage):
+        return pool.Limits(512*1024**2,30,128,512*1024**2,5*NS,window.deadline(stage))
+
     def test_all72_actual_authors_single_parallel_replay_same_owner_pairs_and_close(self):
         with patch.object(owned.provenance, '_expected', side_effect=software_expected), \
              patch.object(pool, 'execute', wraps=pool.execute) as execute, \

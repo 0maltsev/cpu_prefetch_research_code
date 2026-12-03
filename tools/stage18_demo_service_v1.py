@@ -8,7 +8,7 @@ and permissions. This file provides no JSON-to-admission or retry interface.
 import os
 import sys
 
-PACKAGE = '/opt/cpu-prefetch-stage18-demo-01'
+PACKAGE = '/opt/cpu-prefetch-stage18-demo-02'
 SOURCE = PACKAGE + '/source'
 NATIVE = PACKAGE + '/native'
 SCHEMA = 'cpu-prefetch-stage18-demo-fixed-service/1'
@@ -92,6 +92,7 @@ def _components():
     import stage18_demo_exit_v1 as exit_check
     import stage18_reconcile_native_v1 as reconcile
     import stage18_reference_join_v1 as reference_join
+    import stage18_demo_retained_sources_v1
     for name, module in tuple(sys.modules.items()):
         if name.startswith(('stage17_', 'stage18_')):
             path = getattr(module, '__file__', None)
@@ -148,8 +149,9 @@ def _admitted(components, admitted, profile, digest, deadline_ns):
     required=('profile','plan','base','declaration','images','codec','reference_joiner','codec_owners','budget',
               'namespace_admission_sha256','profile_sha256','operator_revision','native_revision',
               'source_revision_sha256','original_seven_sha256','raw_backend','close','admit_execution','sign','q15_deadline_ns',
-              'observed_resources')
+              'observed_resources','retained_bank')
     need(all(hasattr(admitted,key) for key in required), 'complete actual admission owner required')
+    need(admitted.retained_bank is not None, 'D507 retained source bank required; generation fallback forbidden')
     need(admitted.profile == profile and admitted.profile_sha256 == digest,
          'same authenticated profile owner required')
     need(callable(admitted.close) and callable(admitted.admit_execution) and callable(admitted.sign),
@@ -228,7 +230,8 @@ def _run(components, admitted):
             return components.operator.parallel.Resources(cpus, components.operator.pool.Limits(**_arguments(values, stage_deadlines_ns[stage])))
         source_phase = components.operator._SourcePhase(components.operator._TOKEN, window=window, declaration=admitted.declaration,
             author_resources=resources('source_author'), verification_resources=resources('source_verify'),
-            source_limits=components.operator.SourceLimits(**plan['source_limits']), namespace_admission_sha256=admitted.namespace_admission_sha256)
+            source_limits=components.operator.SourceLimits(**plan['source_limits']), namespace_admission_sha256=admitted.namespace_admission_sha256,
+            retained_bank=admitted.retained_bank)
         source_context = source_phase.open();source_owner = source_context.__enter__()
         window.deadline('exact_layout')
         contexts, captures = components.operator.compile_requests(admitted.declaration,

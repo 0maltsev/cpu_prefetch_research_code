@@ -69,6 +69,7 @@ class Fixture:
         class Phase:
             def __init__(self,*args,**kwargs):
                 events.append('source.prepare');assert kwargs['namespace_admission_sha256']==NSHA
+                assert kwargs['retained_bank'] is fixture.admitted.retained_bank
             @contextmanager
             def open(self):
                 events.append('source.open')
@@ -171,7 +172,7 @@ class Fixture:
             codec=object(),reference_joiner=object(),codec_owners=(object(),),budget=budget,
             namespace_admission_sha256=NSHA,profile_sha256=DIGEST,operator_revision='a'*40,native_revision='b'*40,
             source_revision_sha256=bindings['source_revision_sha256'],original_seven_sha256=bindings['original_seven_sha256'],
-            raw_backend=Backend(),close=close_admitted,admit_execution=admit,sign=lambda path:path,q15_deadline_ns=None,
+            raw_backend=Backend(),close=close_admitted,admit_execution=admit,sign=lambda path:path,q15_deadline_ns=None,retained_bank=object(),
             observed_resources=dict(page_bytes=4096))
         contexts=[dict(shared_context_ordinal=ordinal,requested_geometry=dict(capacity=4,cache_line_bytes=64,base_page_bytes=4096)) for ordinal in range(12)]
         captures=[dict(execution_ordinal=ordinal,phases=[dict(producer_attempt_limit=8,consumer_poll_limit=20,drain_duration_ticks=1000)]*2) for ordinal in range(360)]
@@ -301,6 +302,10 @@ class ServiceTests(unittest.TestCase):
         fixture=self.fixture();fixture.admission.authenticate=lambda *arguments:(unused for unused in ()).throw(ValueError('SOFTWARE unauthenticated'))
         with fixture.patched(),self.assertRaisesRegex(ValueError,'unauthenticated'):service.execute('run',DIGEST)
         self.assertFalse((fixture.root/'campaign').exists());self.assertNotIn('preflight',fixture.events)
+        fixture=self.fixture();fixture.admitted.retained_bank=None
+        with fixture.patched(),self.assertRaisesRegex(service.Error,'generation fallback forbidden'):
+            service.execute('run',DIGEST)
+        self.assertFalse((fixture.root/'campaign').exists());self.assertNotIn('source.prepare',fixture.events)
         fixture=self.fixture();fixture.admitted.raw_backend=None
         with fixture.patched(),self.assertRaisesRegex(service.Error,'native reconciler'):service.execute('run',DIGEST)
         self.assertFalse((fixture.root/'campaign').exists());self.assertEqual(fixture.events[-1],'admission.close')

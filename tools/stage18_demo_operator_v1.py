@@ -103,7 +103,7 @@ def _jobs(declaration,deadline):
 class _SourcePhase:
     """One qualified-outer-owned source phase; saved records cannot create one."""
     def __init__(self,token,*,window,declaration,author_resources,verification_resources,source_limits,
-                 namespace_admission_sha256):
+                 namespace_admission_sha256,retained_bank=None):
         need(token is _TOKEN,'qualified outer source admission required; no public issuer')
         need(type(window) is campaign.Window,'same actual original campaign Window required')
         start_deadline=window.deadline('preflight');snapshot=window.snapshot()
@@ -115,6 +115,11 @@ class _SourcePhase:
         author_end=window.deadline('source_author');verify_end=window.deadline('source_verify')
         author=_resources(author_resources,author_end);verify=_resources(verification_resources,verify_end)
         expected,jobs=_jobs(declaration,start_deadline)
+        if retained_bank is not None:
+            from stage18_demo_retained_sources_v1 import RetainedBank
+            need(type(retained_bank) is RetainedBank,'actual verified retained source bank required')
+            retained_bank.check(start_deadline)
+        self.retained_bank=retained_bank
         need(8*sum(e['maximum_offered_count'] for e in expected)<=source_limits.maximum_source_bytes,
              'whole-bank source payload ceiling exceeds frozen byte admission')
         for w,m in zip(expected[::2],expected[1::2],strict=True):
@@ -164,7 +169,7 @@ class _SourcePhase:
             author=dict(cpus=list(self.author_resources.cpus),limits=asdict(self.author_resources.limits)),
             verification=dict(cpus=list(self.verification_resources.cpus),limits=asdict(self.verification_resources.limits)),
             limits=asdict(self.limits),namespace=self._namespace,root=str(self.root),bank=str(self.bank),
-            root_identity=list(self._root_identity),author_end=self._author_end,verify_end=self._verify_end,
+            root_identity=list(self._root_identity),retained_owner=id(self.retained_bank),author_end=self._author_end,verify_end=self._verify_end,
             valid_until=self._until,pid=self._pid,thread=self._thread)
 
     def _identity(self):
@@ -254,12 +259,16 @@ class _SourcePhase:
             self._save('author-attempt.json',dict(schema_version=SCHEMA,jobs_sha256=_sha(self._jobs),
                 author_deadline_monotonic_ns=self._author_end,verification_deadline_monotonic_ns=self._verify_end,
                 started_monotonic_ns=time.monotonic_ns(),**FLAGS),stage='source_author')
-            result=pool.execute('AUTHOR_SCHEDULES',self._jobs,cpus=self.author_resources.cpus,
-                limits=self.author_resources.limits,directory=self.bank)
+            if self.retained_bank is None:
+                result=pool.execute('AUTHOR_SCHEDULES',self._jobs,cpus=self.author_resources.cpus,
+                    limits=self.author_resources.limits,directory=self.bank)
+            else:
+                result=self.retained_bank.copy_into(self.bank,deadline_ns=self._author_end)
             result=pool.parse(pool.canonical(result))
             self._check('source_author');records=self._original_records(result)
             self._save('author-complete.json',dict(schema_version=SCHEMA,authored=records,actual_process_observation=result,
-                source_generation_performed_here=True,completed_monotonic_ns=time.monotonic_ns(),**FLAGS),stage='source_author')
+                source_generation_performed_here=self.retained_bank is None,
+                completed_monotonic_ns=time.monotonic_ns(),**FLAGS),stage='source_author')
             # The actual factory anchors all 216 originals BEFORE its single
             # accepted replay and owns them through the downstream context.
             stage='source_verify';self._check(stage)

@@ -23,11 +23,11 @@ import stage18_demo_native_process_v1 as native
 import stage17_formal_archive_v1 as records
 
 base=native.base
-UNIT='cpu-prefetch-recovery-stage18-demo-01.service'
+UNIT='cpu-prefetch-recovery-stage18-demo-02.service'
 CG=Path('/sys/fs/cgroup')/UNIT/'reserved'
 # The demo-only core changes the allowed evidence prefix; all recovery
 # primitives and the original Stage17 core bytes remain unchanged.
-EVIDENCE=Path('/var/lib/cpu-prefetch-stage18/stage18-demo-01/isolation')
+EVIDENCE=Path('/var/lib/cpu-prefetch-stage18/stage18-demo-02/isolation')
 CORE_SHA='5671e794488aa2d82ee1f3c63e7542d82a5e7ddb747a810eb5ccb2e9e0ac0ce0'
 CORE_SIZE=23855
 STOP_NS=120*10**9

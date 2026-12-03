@@ -23,7 +23,8 @@ import stage18_demo_q15_authority_v1 as authority
 import test_stage18_demo_q15_authority_v1 as authority_tests
 
 OLD_ROOT='/home/omaltsev/stage17-owner-evidence/stage18-demo-01'
-NEW_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-01'
+PREVIOUS_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-01'
+NEW_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-02'
 
 
 class NamespaceTests(unittest.TestCase):
@@ -96,32 +97,57 @@ class NamespaceTests(unittest.TestCase):
         for before,after in (
             (b'stage18-demo-q15-authorization-v1.schema.json',b'stage18-demo-q15-authorization-v2.schema.json'),
             (b'cpu-prefetch-stage18-demo-q15-authorization/1',b'cpu-prefetch-stage18-demo-q15-authorization/2'),
-            ((OLD_ROOT+'/q15-qualification').encode(),(NEW_ROOT+'/q15-qualification').encode()),
+            ((OLD_ROOT+'/q15-qualification').encode(),(PREVIOUS_ROOT+'/q15-qualification').encode()),
         ):
             self.assertEqual(expected.count(before),1);expected=expected.replace(before,after,1)
         new=(directory/'stage18-demo-q15-authorization-v2.schema.json').read_bytes()
         self.assertEqual(new,expected)
         Draft202012Validator.check_schema(json.loads(new))
+
+    def test_schema_v2_preserved_and_v3_changes_only_deployment_version_and_path(self):
+        directory=ROOT/'config/schemas'
+        old=(directory/'stage18-demo-q15-authorization-v2.schema.json').read_bytes()
+        expected=old
+        for before,after in (
+            (b'stage18-demo-q15-authorization-v2.schema.json',b'stage18-demo-q15-authorization-v3.schema.json'),
+            (b'cpu-prefetch-stage18-demo-q15-authorization/2',b'cpu-prefetch-stage18-demo-q15-authorization/3'),
+            ((PREVIOUS_ROOT+'/q15-qualification').encode(),(NEW_ROOT+'/q15-qualification').encode()),
+        ):
+            self.assertEqual(expected.count(before),1);expected=expected.replace(before,after,1)
+        new=(directory/'stage18-demo-q15-authorization-v3.schema.json').read_bytes()
+        self.assertEqual(new,expected)
+        Draft202012Validator.check_schema(json.loads(new))
         self.assertEqual(authority._schema().schema,json.loads(new))
+        self.assertEqual(authority.SCHEMA,'cpu-prefetch-stage18-demo-q15-authorization/3')
         self.assertEqual(authority.CONTEXT,'cpu-prefetch-stage18-demo-q15-input-context/1')
 
-    def test_schema_v2_accepts_new_root_and_rejects_old_root_or_schema1(self):
+    def test_schema_v3_accepts_root02_and_rejects_root01_legacy_home_and_old_versions(self):
         fixture=authority_tests.AuthorityTests('runTest');fixture.setUp();self.addCleanup(fixture.doCleanups)
         validator=authority._schema()
         for context in (fixture.context,fixture.write_context()):
             value=fixture.document(context)
-            self.assertEqual(value['schema_version'],'cpu-prefetch-stage18-demo-q15-authorization/2')
+            self.assertEqual(value['schema_version'],'cpu-prefetch-stage18-demo-q15-authorization/3')
+            self.assertEqual(value['evidence_root_binding']['absolute_path'],NEW_ROOT+'/q15-qualification')
             validator.validate(value)
-            for field in ('path','version'):
+            for field,replacement in (
+                ('absolute_path',PREVIOUS_ROOT+'/q15-qualification'),
+                ('absolute_path',OLD_ROOT+'/q15-qualification'),
+                ('schema_version','cpu-prefetch-stage18-demo-q15-authorization/1'),
+                ('schema_version','cpu-prefetch-stage18-demo-q15-authorization/2'),
+            ):
                 altered=copy.deepcopy(value)
-                if field=='path':altered['evidence_root_binding']['absolute_path']=OLD_ROOT+'/q15-qualification'
-                else:altered['schema_version']='cpu-prefetch-stage18-demo-q15-authorization/1'
-                with self.subTest(action=context['action_id'],field=field):self.assertFalse(validator.is_valid(altered))
-        old_context=copy.deepcopy(fixture.context)
-        old_context['evidence_root_binding']['absolute_path']=OLD_ROOT+'/q15-qualification'
-        with self.assertRaises(authority.Error):
-            authority._context(old_context,qualified_image=fixture.image,source_revision=fixture.revision,
+                if field=='absolute_path':altered['evidence_root_binding'][field]=replacement
+                else:altered[field]=replacement
+                with self.subTest(action=context['action_id'],field=field,replacement=replacement):
+                    self.assertFalse(validator.is_valid(altered))
+            authority._context(context,qualified_image=fixture.image,source_revision=fixture.revision,
                                operator_profile_sha256=fixture.profile)
+            for root in (PREVIOUS_ROOT,OLD_ROOT):
+                old_context=copy.deepcopy(context)
+                old_context['evidence_root_binding']['absolute_path']=root+'/q15-qualification'
+                with self.subTest(action=context['action_id'],root=root),self.assertRaises(authority.Error):
+                    authority._context(old_context,qualified_image=fixture.image,source_revision=fixture.revision,
+                                       operator_profile_sha256=fixture.profile)
 
 
 if __name__=='__main__':unittest.main()

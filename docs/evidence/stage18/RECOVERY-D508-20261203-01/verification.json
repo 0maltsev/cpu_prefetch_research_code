@@ -1,0 +1,161 @@
+{
+  "files": [
+    {
+      "path": "config/schemas/stage18-demo-q15-authorization-v3.schema.json",
+      "sha256": "60daeda5f1270fb42f47f98f1eb0eea977ca9314a8d9690d7a0610e0b2408041",
+      "size_bytes": 13175
+    },
+    {
+      "path": "config/stage18/candidates/demo360-restart02-20261203/measured-budget.json",
+      "sha256": "111d4991b054c3dc651c9e6becb47bbba1cbb0d0d30d899c30ad6739e83a7dca",
+      "size_bytes": 4639
+    },
+    {
+      "path": "config/stage18/candidates/demo360-restart02-20261203/service-plan.json",
+      "sha256": "9cdc50258019dd19e237a71fa1e16650d01100d86474d39b6becbcaf8c999ffb",
+      "size_bytes": 5140
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/REPORT.md",
+      "sha256": "1bc9b9efa7cf20c61b405f162542c057f0488ead0af1a35041c558d88bdb8aef",
+      "size_bytes": 3650
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/isolation-process-unsandboxed.log",
+      "sha256": "279fb7a3a812f54fb39c347ae2039ccde84cf5f5d52db69ac7b39f28f8651fac",
+      "size_bytes": 6038
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/isolation-process-unsandboxed.xml",
+      "sha256": "b49a65a0727f35284f6186752d211b91244a08e001913866ce0d08f3561927cc",
+      "size_bytes": 5816
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/namespace-debug.log",
+      "sha256": "fa9c6a537940499f352909d6851af03495e3598bf10f6e9521d7cc959eed5e82",
+      "size_bytes": 104
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/protocol.log",
+      "sha256": "e89774dfff744883c1174dbce6fce1659d34bb5f6918aeadb4dbf78112674cac",
+      "size_bytes": 132
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/registered-tests.log",
+      "sha256": "ad476d05dda4ab6deba7447cd6ef5896984b5a6851432b295c7eb8952ffa154d",
+      "size_bytes": 5573
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/registered-tests.xml",
+      "sha256": "74a29740dff0e207f19e0bceb359ae952e2f3249cd97cbd131acba2c71d1eb6a",
+      "size_bytes": 8362
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/retained_sources-debug.log",
+      "sha256": "87257e4a47108cabdbe2c0c06c542cafb161f000c282eb2cf04e0346e6fb8e60",
+      "size_bytes": 120
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/service-debug.log",
+      "sha256": "936922112cf1d998d5b33c25815badd81ecb14fb8903ba41b630a1c137c82b08",
+      "size_bytes": 115
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/service_admission-debug.log",
+      "sha256": "59de7a930ba872767aef6d279950bcbf566a50b053dcc6939473d8ca52ce80ce",
+      "size_bytes": 116
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/service_plan-debug.log",
+      "sha256": "0acceff65a8d9a7c16dcdc7c2f23637a04a9713182d21da4e4772ff9b3fa4ba7",
+      "size_bytes": 112
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D508-20261203-01/verify_packet.py",
+      "sha256": "6f6ed5d2f1fc21d711ca50b400cc42ffb1e09c02cddac6042f4583c98117d441",
+      "size_bytes": 1793
+    },
+    {
+      "path": "tests/test_stage18_demo_isolation_v1.py",
+      "sha256": "e035560fc0d3e8b5a7be7055f348b8f86f6ff60b365746b4a0bfcb85cd327dc5",
+      "size_bytes": 17863
+    },
+    {
+      "path": "tests/test_stage18_demo_namespace_v1.py",
+      "sha256": "22602480b678d4a04bf2a5f4be8f81e5d9a9d33359b913c35a7b45fd26f9577a",
+      "size_bytes": 8833
+    },
+    {
+      "path": "tests/test_stage18_demo_operator_v1.py",
+      "sha256": "8bfa1462258bbcc8756fb2d6cfb65cfc160d4eb65fded635883c462d8af9fd64",
+      "size_bytes": 30182
+    },
+    {
+      "path": "tests/test_stage18_demo_retained_sources_v1.py",
+      "sha256": "59af7fadc4f45781abd1ac33c69c4b2468007c588ef827581df5688ba4ee56e8",
+      "size_bytes": 18942
+    },
+    {
+      "path": "tests/test_stage18_demo_service_admission_v1.py",
+      "sha256": "d99e5c7d5f52187732f7a629411d0e31bf55f8b3c0f5b6052e59f41dddc37467",
+      "size_bytes": 18743
+    },
+    {
+      "path": "tests/test_stage18_demo_service_plan_v1.py",
+      "sha256": "8e643dc721b09bda7e2ce092f13e1d0cc45f30bc5b9943f21580cbcb92e34ae2",
+      "size_bytes": 8789
+    },
+    {
+      "path": "tests/test_stage18_demo_service_v1.py",
+      "sha256": "d2b7d0e9bfae385110264a55951505c5b98b23412da1138c80213ecc45963d40",
+      "size_bytes": 27502
+    },
+    {
+      "path": "tools/stage18_demo_exit_v1.py",
+      "sha256": "3f16404d434c9a109dfc704d5fc4e1aec37aa96aa378adb16898f2a7274938a6",
+      "size_bytes": 25847
+    },
+    {
+      "path": "tools/stage18_demo_isolation_v1.py",
+      "sha256": "fb82dbfd130aac4351872e20c0286f10a6ffa79f7dae4654ec2047b64d38c2f8",
+      "size_bytes": 16678
+    },
+    {
+      "path": "tools/stage18_demo_operator_v1.py",
+      "sha256": "e138e66e7ac53d02abc5321cf6b38dada91d26ef0484ce2f8b7769f3caea7df9",
+      "size_bytes": 26461
+    },
+    {
+      "path": "tools/stage18_demo_platform_v1.py",
+      "sha256": "b1cb5e64754937a63d4680e7bf1a38e48d0a039e0fa8d09442c4689619ff4955",
+      "size_bytes": 38504
+    },
+    {
+      "path": "tools/stage18_demo_q15_authority_v1.py",
+      "sha256": "ce92e577c423c272a07efe2ea355dab781659d390fa03d2fcf931471ced774ae",
+      "size_bytes": 9977
+    },
+    {
+      "path": "tools/stage18_demo_retained_sources_v1.py",
+      "sha256": "179e1813c3d93e9f7716f4a66f6d16b69293eaafaa008508353ba0b689cf0843",
+      "size_bytes": 17772
+    },
+    {
+      "path": "tools/stage18_demo_service_admission_v1.py",
+      "sha256": "711c745969185af5364c07911bbb1738531033c979861a29e919980dc12e1707",
+      "size_bytes": 29160
+    },
+    {
+      "path": "tools/stage18_demo_service_plan_v1.py",
+      "sha256": "f1b6b18702a55159b747f3903e9b82bf829f6ab1ceef4e57d184c355e7add5fb",
+      "size_bytes": 18338
+    },
+    {
+      "path": "tools/stage18_demo_service_v1.py",
+      "sha256": "1c7ed1a9dc63c6d93fdcc474d4a60788ad395a034b5522eef1a9d58d10cb686d",
+      "size_bytes": 25335
+    }
+  ],
+  "local_root_native_placement_verified": false,
+  "replacement_started": false
+}

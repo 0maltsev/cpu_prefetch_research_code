@@ -1,0 +1,18 @@
+{
+  "schema_version": "cpu-prefetch-stage18-d507-owner-acceptance/1",
+  "decision": "D507",
+  "proposal_path": "docs/decisions/0507-stage18-retained-source-restart-proposal.md",
+  "proposal_sha256": "5ae3c9cc7a046017dd170cebabcbdf5b5a221b73565fa7ba7e318f2265ac7019",
+  "question": "Approve D507: reuse all 72 verified sources unchanged, preserve attempt 01, and allow one new four-day window while keeping the December 10 deadline?",
+  "owner_reply_verbatim": "approve",
+  "accepted": true,
+  "replacement_attempts": 1,
+  "source_redraw_permitted": false,
+  "source_bytes_must_be_identical": true,
+  "new_operational_cap_seconds": 345600,
+  "article_target_utc": "2026-12-09T21:00:00Z",
+  "preserve_predecessor": true,
+  "automatic_retry_allowed": false,
+  "measurement_authority": false,
+  "qualification_and_exact_admission_required": true
+}

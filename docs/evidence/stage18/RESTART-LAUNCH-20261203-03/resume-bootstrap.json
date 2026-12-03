@@ -1,0 +1,19 @@
+{
+  "hardware_qualification": false,
+  "installer_sha256": "b37991e697234d592b3a2ab24e80ceb7259566f49681754ac96213372c37f08b",
+  "operational_window_started": false,
+  "operator_revision": "bb118e2fbf3194e9636cd716f181a4b805f3a7c2",
+  "original_failure_log": {
+    "path": "/home/omaltsev/stage18-software-preparation/operator-d511-20261203-03/install.log",
+    "sha256": "ea74a94e7ea3c3c0b3339753ce9d2bd6bd0fc0ff1374ce27c920539857e70d6a",
+    "size_bytes": 1110
+  },
+  "production_start_grant": false,
+  "profile_file_count": 10284,
+  "profile_sha256": "4d8e84881d19cb8cbf1bb333d0898d90fba23dedeabfc13ac7c89e99df85a3a4",
+  "qualification_sha256": "13f8ed6aae035f0fad20ecd5b18e33f3a7871961a40556a9112f5b5e311055f2",
+  "resumed_at": "module._activate_source()",
+  "source_archive_sha256": "552d4c4a56f3b5e71262fd1225b4d8a5d4e6d9ed0ffdf2fcdf8ddf1fda0151e4",
+  "source_bank_generated": false,
+  "status": "BOOTSTRAP_RESUMED_INSTALLED_NOT_STARTED"
+}

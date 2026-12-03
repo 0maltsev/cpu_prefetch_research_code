@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/omaltsev/stage18-software-preparation/operator-d511-20261203-03/install_stage18_operator_d511.py", line 155, in <module>
+    module._activate_source();components=module._components()
+                                         ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/cpu-prefetch-stage18-demo-03/stage18_demo_service_v1.py", line 80, in _components
+    import stage18_demo_operator_v1 as operator
+  File "/opt/cpu-prefetch-stage18-demo-03/source/tools/stage18_demo_operator_v1.py", line 24, in <module>
+    import stage18_demo_input_v1 as inputs
+  File "/opt/cpu-prefetch-stage18-demo-03/source/tools/stage18_demo_input_v1.py", line 11, in <module>
+    import stage17_discovery_validation_v3 as rng
+  File "/opt/cpu-prefetch-stage18-demo-03/source/tools/stage17_discovery_validation_v3.py", line 25, in <module>
+    import stage17_output_registry_v10 as registry
+  File "/opt/cpu-prefetch-stage18-demo-03/source/tools/stage17_output_registry_v10.py", line 13, in <module>
+    from jsonschema import Draft202012Validator
+ModuleNotFoundError: No module named 'jsonschema'

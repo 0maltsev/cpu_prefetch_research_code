@@ -1,0 +1,10 @@
+{
+  "deleted_local_path": "build/stage18-runtime03/source.tar.gz",
+  "local_transport_removed": true,
+  "observed_realtime_ns": 1796300630880665151,
+  "research_raw_deleted": false,
+  "sha256": "552d4c4a56f3b5e71262fd1225b4d8a5d4e6d9ed0ffdf2fcdf8ddf1fda0151e4",
+  "size_bytes": 67315858,
+  "stand_qualification_report_sha256": "13f8ed6aae035f0fad20ecd5b18e33f3a7871961a40556a9112f5b5e311055f2",
+  "verified_stand_copy": "/home/omaltsev/stage18-software-preparation/operator-d511-20261203-03/source.tar.gz"
+}

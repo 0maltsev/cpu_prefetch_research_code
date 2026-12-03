@@ -1,0 +1,43 @@
+{
+  "check": {
+    "budget_sha256": "7d4ee9db4a242c6810bc7621e4dd87a802e15164ce93f0efef3a6a7a65672661",
+    "execution_authority": false,
+    "operational_window_started": false,
+    "profile_sha256": "4d8e84881d19cb8cbf1bb333d0898d90fba23dedeabfc13ac7c89e99df85a3a4",
+    "schema_version": "cpu-prefetch-stage18-demo-fixed-service/1",
+    "status": "CHECKED_NO_WINDOW"
+  },
+  "check_invocation": "5d7d4b6227fe46d29a3e4a425e16bdd4",
+  "journal": [
+    {
+      "MESSAGE": "{\"budget_sha256\": \"7d4ee9db4a242c6810bc7621e4dd87a802e15164ce93f0efef3a6a7a65672661\", \"execution_authority\": false, \"operational_window_started\": false, \"profile_sha256\": \"4d8e84881d19cb8cbf1bb333d0898d90fba23dedeabfc13ac7c89e99df85a3a4\", \"schema_version\": \"cpu-prefetch-stage18-demo-fixed-service/1\", \"status\": \"CHECKED_NO_WINDOW\"}",
+      "PRIORITY": "6",
+      "SYSLOG_FACILITY": "3",
+      "SYSLOG_IDENTIFIER": "python3.14",
+      "_BOOT_ID": "4c08cd05b36249ddb37f629e9c7ad79a",
+      "_CAP_EFFECTIVE": "1ffffffffff",
+      "_CMDLINE": "/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-03/stage18_demo_service_v1.py check --profile-sha256 4d8e84881d19cb8cbf1bb333d0898d90fba23dedeabfc13ac7c89e99df85a3a4",
+      "_COMM": "python3.14",
+      "_EXE": "/usr/bin/python3.14",
+      "_GID": "0",
+      "_HOSTNAME": "cpu-prefetch-v5",
+      "_MACHINE_ID": "cbd480f127f6e7cb730f3daa6ad74d62",
+      "_PID": "573545",
+      "_RUNTIME_SCOPE": "system",
+      "_STREAM_ID": "d1b51b48d0c84bb4a5d4dea8625f255a",
+      "_SYSTEMD_CGROUP": "/cpu-prefetch-stage18-demo-operator-03.service",
+      "_SYSTEMD_INVOCATION_ID": "5d7d4b6227fe46d29a3e4a425e16bdd4",
+      "_SYSTEMD_SLICE": "-.slice",
+      "_SYSTEMD_UNIT": "cpu-prefetch-stage18-demo-operator-03.service",
+      "_TRANSPORT": "stdout",
+      "_UID": "0",
+      "__CURSOR": "s=0bcba2d692ef44f99f78341a2ccae04f;i=5b794;b=4c08cd05b36249ddb37f629e9c7ad79a;m=27d41fec702;t=661b9cb402600;x=df9ade721c8ecefd",
+      "__MONOTONIC_TIMESTAMP": "2737001383682",
+      "__REALTIME_TIMESTAMP": "1796300467086848",
+      "__SEQNUM": "374676",
+      "__SEQNUM_ID": "0bcba2d692ef44f99f78341a2ccae04f"
+    }
+  ],
+  "scientific_measurements": 0,
+  "unit": "OnSuccess=\nOnFailure=\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlPID=0\nResult=success\nExecMainStatus=0\n"
+}

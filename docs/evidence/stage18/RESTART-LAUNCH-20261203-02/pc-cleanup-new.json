@@ -1,0 +1,10 @@
+{
+  "deleted_at_utc": "2026-12-03T10:39:40.711707+00:00",
+  "raw_research_deleted": false,
+  "removed_pc_path": "build/stage18-restart-d510/source-29fe7086.tar.gz",
+  "sha256": "75049251e34b33be42d0b310611816709ea686bcd4263a612765136261891623",
+  "size_bytes": 67211003,
+  "stand_retained_path": "/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source-29fe7086.tar.gz",
+  "stand_sha256_readback": "75049251e34b33be42d0b310611816709ea686bcd4263a612765136261891623",
+  "total_bytes_removed": 67211003
+}

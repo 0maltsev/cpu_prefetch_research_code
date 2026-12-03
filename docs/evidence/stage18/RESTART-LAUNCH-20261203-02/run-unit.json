@@ -1,0 +1,9 @@
+{
+  "check_invocation": "c0449507f3b1474d9737348e0ebeba94",
+  "configured_realtime_ns": 1796293888418881116,
+  "loaded_unit": "OnSuccess=cpu-prefetch-stage18-demo-exit-02.service\nOnFailure=\nActiveState=inactive\nDropInPaths=\nNeedDaemonReload=no\nTimeoutStopUSec=4min\nRuntimeMaxUSec=3d 23h 45min\nMainPID=0\nControlPID=0\nExecStart={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-02/stage18_demo_service_v1.py run --profile-sha256 8cba42416e8208984dde9631896d74d624415c344e967387d52c8be59131ee49 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-stage18-demo-operator-02/stop_post.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nSlice=-.slice\nMemoryMax=137438953472\nLimitNOFILE=8192\nLimitAS=34359738368\nLimitMEMLOCK=34359738368\n",
+  "profile_sha256": "8cba42416e8208984dde9631896d74d624415c344e967387d52c8be59131ee49",
+  "run_unit_sha256": "e2e12d2848bd6ebc9c43867f492e3bc599b1b26345052d3b9b77b80f4728c3be",
+  "scientific_measurements": 0,
+  "status": "RUN_UNIT_CONFIGURED_NOT_STARTED"
+}

@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import selectors
 import signal
+import stat
 import subprocess
 import threading
 import time
@@ -129,6 +130,23 @@ def _place(entry):
     method._place(entry)
 
 
+def _child_environment(image):
+    path=image.path
+    need(path.is_absolute() and path.parent.name=='bin' and path.resolve(strict=True)==path,
+         'canonical qualified native bin image required')
+    directory=path.parent.parent/'runtime'
+    need(directory.resolve(strict=True)==directory,'canonical private qualification runtime required')
+    platform._namespace_ancestors(directory/'qualification-loader')
+    info=directory.stat(follow_symlinks=False)
+    need(stat.S_ISDIR(info.st_mode) and info.st_uid==os.geteuid() and not info.st_mode&0o022,
+         'protected private qualification runtime required')
+    for name in ('libstdc++.so.6','libgcc_s.so.1'):
+        info=(directory/name).stat(follow_symlinks=False)
+        need(stat.S_ISREG(info.st_mode) and info.st_uid==os.geteuid() and info.st_nlink==1
+             and info.st_size>0 and not info.st_mode&0o022,'protected qualified runtime library required')
+    return dict(PATH='/usr/bin:/bin',LC_ALL='C',LANG='C',TZ='UTC',LD_LIBRARY_PATH=str(directory))
+
+
 def _capture(owner,*,pair,started,deadline,pair_deadline=None):
     operation_end=deadline if pair_deadline is None else pair_deadline
     if pair_deadline is not None:_before(operation_end)
@@ -149,6 +167,7 @@ def _capture(owner,*,pair,started,deadline,pair_deadline=None):
         selector=selectors.DefaultSelector();stack.callback(selector.close)
         try:
             executable=runtime._pin_image(image,end,stack)
+            child_environment=_child_environment(image)
             _transport_available()
             lease.enter()
             for number in (signal.SIGTERM,signal.SIGINT,signal.SIGHUP):previous[number]=signal.signal(number,interrupted)
@@ -158,7 +177,7 @@ def _capture(owner,*,pair,started,deadline,pair_deadline=None):
                     process=subprocess.Popen([f'/proc/self/fd/{executable}','--qualify-pair',pair,'--output',str(raw_path)],
                         stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                         close_fds=True,pass_fds=(executable,entry['descriptor']),start_new_session=True,
-                        preexec_fn=lambda:_place(entry),env={'PATH':'/usr/bin:/bin','LC_ALL':'C','LANG':'C','TZ':'UTC'})
+                        preexec_fn=lambda:_place(entry),env=child_environment)
                     leader=_spawn_identity(process,lease)
                     worker=platform.isolation.native.wire.PinnedWorker(process.pid);owner.register_worker(worker,role=pair)
                     for stream in (process.stdout,process.stderr):

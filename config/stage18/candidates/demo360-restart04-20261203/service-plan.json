@@ -1,0 +1,183 @@
+{
+  "allowances_ns": {
+    "child_platform_cleanup": 280000000000,
+    "clock_far": 720000000000,
+    "clock_near": 720000000000,
+    "collection": 196000000000000,
+    "collection_sealing": 600000000000,
+    "exact_layout": 1800000000000,
+    "external_exit_publication": 600000000000,
+    "finalization": 109200000000000,
+    "platform_prepare": 240000000000,
+    "preflight": 600000000000,
+    "q15": 360000000000,
+    "source_author": 5400000000000,
+    "source_verify": 5400000000000
+  },
+  "analysis": {
+    "maximum_checkpoint_bytes": 16777216,
+    "maximum_metadata_bytes": 8388608,
+    "maximum_metadata_nodes": 2000000,
+    "maximum_original_bytes": 8589934592,
+    "maximum_record_count": 1048576,
+    "maximum_schedule_payload_bytes": 268435456
+  },
+  "authorization": {
+    "expires_at_epoch_seconds": 1796850000,
+    "issued_at_epoch_seconds": 1796169600
+  },
+  "capacity_policy": "TIGHT_EXACT_COUNTS_V1",
+  "declared_prestate": [
+    {
+      "cpu": 0,
+      "value": 0
+    },
+    {
+      "cpu": 1,
+      "value": 0
+    },
+    {
+      "cpu": 8,
+      "value": 0
+    }
+  ],
+  "final_limits": {
+    "maximum_control_bytes": 268435456,
+    "maximum_fd_entries": 8192,
+    "maximum_maps_bytes": 16777216,
+    "maximum_metadata_bytes": 67108864,
+    "maximum_metadata_files": 20000,
+    "maximum_metadata_nodes": 2000000,
+    "metadata_quota_bytes": 17179869184,
+    "reserve_bytes": 17179869184
+  },
+  "finalization": {
+    "finish_ns": 600000000000,
+    "maximum_frame_bytes": 33554432,
+    "maximum_total_frame_bytes": 12079595520,
+    "per_capture_ns": 300000000000,
+    "setup_ns": 600000000000
+  },
+  "identity": {
+    "family_id": "STAGE18-DEMO360-20261202-01/FAMILY/RESTART-04",
+    "namespace_id": "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-01/DEMO360-20261202-01",
+    "session_id": "STAGE18-DEMO360-20261202-01/RESTART-04"
+  },
+  "isolation": {
+    "cleanup_ns": 280000000000,
+    "remaining_work_ns": 197800000000000
+  },
+  "measured_budget_sha256": "712ea81ea0215a8e9cfd9c9dc311536384f59cf9fd4ec8cd44d162a999d33ca0",
+  "native_budgets": {
+    "attempt_bytes": 1048576,
+    "capture_record_bytes": 16777216,
+    "checkpoint_bytes": 16777216,
+    "checkpoint_ns": 400000000000,
+    "feedback_ns": 20000000000,
+    "feedback_receipt_bytes": 1048576,
+    "finalization_ns": 60000000000,
+    "ledger_bytes": 67108864,
+    "maximum_input_bytes": 67108864,
+    "maximum_input_nodes": 2000000,
+    "maximum_shared_mapping_bytes": 2147483648,
+    "maximum_vector_bytes": 4294967296,
+    "publication": {
+      "encoded_control_bytes": 268435456,
+      "input_items": 48000000,
+      "input_text_bytes": 268435456,
+      "total_output_bytes": 8589934592
+    },
+    "setup_ns": 300000000000,
+    "source_loading_ns": 20000000000,
+    "total_output_bytes": 3500000000000,
+    "worker_ns": 100000000000,
+    "worker_output_bytes": 8606711808
+  },
+  "process_limits": {
+    "address_space_bytes": 34359738368,
+    "descriptor_limit": 8192,
+    "filesystem_free_bytes": 5841813590016,
+    "filesystem_free_inodes": 25000,
+    "locked_memory_bytes": 34359738368,
+    "memory_available_bytes": 188978561024,
+    "service_memory_bytes": 137438953472
+  },
+  "raw_maximum_array_bytes": 1073741824,
+  "reader_limits": {
+    "drain_row_bytes": 4096,
+    "input_bytes": 268435456,
+    "page_arrays": 108,
+    "resident_nodes": 32000000,
+    "scratch_bytes": 134217728
+  },
+  "retention_limits": {
+    "maximum_metadata_bytes": 8388608,
+    "maximum_metadata_nodes": 2000000,
+    "metadata_quota_bytes": 4294967296,
+    "reserve_bytes": 17179869184
+  },
+  "runtime": {
+    "external_exit_ns": 600000000000,
+    "native_exit_ns": 60000000000,
+    "plot_control_ns": 30000000000
+  },
+  "schema_version": "cpu-prefetch-stage18-demo-service-plan/1",
+  "sink_limits": {
+    "maximum_artifact_bytes": 9663676416,
+    "maximum_files": 4096,
+    "reserve_bytes": 17179869184,
+    "total_bytes": 3500000032768
+  },
+  "source_limits": {
+    "descriptor_reserve": 64,
+    "maximum_metadata_bytes": 33554432,
+    "maximum_pair_loading_ns": 600000000000,
+    "maximum_sealed_pair_bytes": 268435456,
+    "maximum_source_bytes": 4294967296,
+    "maximum_vector_bytes": 536870912
+  },
+  "source_pool": {
+    "broker_address_space_bytes": 2147483648,
+    "cleanup_reserve_ns": 120000000000,
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "descriptor_limit": 256,
+    "worker_address_space_bytes": 2147483648,
+    "worker_cpu_seconds": 5400
+  },
+  "startup_ns": 600000000000,
+  "store_limits": {
+    "max_files": 20000,
+    "max_metadata_bytes": 67108864,
+    "max_metadata_nodes": 2000000,
+    "max_object_bytes": 9663676416,
+    "max_original_bytes": 8589934592,
+    "quota_bytes": 5000000000000,
+    "reserve_bytes": 17179869184
+  },
+  "workspace_limits": {
+    "maximum_candidate_bytes": 274877906944,
+    "maximum_fd_entries": 8192,
+    "maximum_maps_bytes": 16777216,
+    "maximum_metadata_bytes": 8388608,
+    "maximum_metadata_nodes": 2000000,
+    "metadata_quota_bytes": 33554432,
+    "reserve_bytes": 17179869184
+  }
+}

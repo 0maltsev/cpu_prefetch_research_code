@@ -1,0 +1,38 @@
+{
+  "docs/decisions/0512-stage18-clock-unit-completeness-and-phase-repair.md": {
+    "sha256": "f59f55544c89a65a3df4e9db97bbf476db869fab17ee0d3ef289253706d0fcc5",
+    "size_bytes": 2514
+  },
+  "docs/decisions/0514-clock-active-pacing-and-actual-window-anchor.md": {
+    "sha256": "708bfe884086a98fa6aa48c62ceba0b057d9529188c0245b70f53d7f3a253759",
+    "size_bytes": 2754
+  },
+  "docs/decisions/0515-qualification-private-loader-provenance.md": {
+    "sha256": "5a21aa47bb441cec3e7955395106d8fb433c0c3dacf15349de0d00ac6b853bb1",
+    "size_bytes": 1731
+  },
+  "include/cpu_prefetch/qualification/q15_clock_pair_qualification.hpp": {
+    "sha256": "b14fc315611cc6ce57f20cffafba32a98fc3ba30fdbfecd276bba2357f79ecfd",
+    "size_bytes": 4730
+  },
+  "include/cpu_prefetch/timing/cross_core_exchange.hpp": {
+    "sha256": "39dcce3a9b8ced9ecba94d01b4c4b0cebca82ea24c610965b5cce79c830b9d08",
+    "size_bytes": 9210
+  },
+  "src/qualification/q15_clock_pair_qualification.cpp": {
+    "sha256": "b7b17c1dd50601616164b3b80dc4a2cd970b58ddf821207c6da0048c4722b5fe",
+    "size_bytes": 18256
+  },
+  "tests/q15_clock_pair_qualification_test.cpp": {
+    "sha256": "c79cfd164c8eeb54c415caf47f12479b17fed835aaf1919bbbd601157c8c434a",
+    "size_bytes": 20639
+  },
+  "tests/timing_model_test.cpp": {
+    "sha256": "25290ecd3b92562a2b5920854271da904b6f4d4cd17a6ae3267c5113ca443a59",
+    "size_bytes": 34978
+  },
+  "tools/q15_clock_qualification_tool_main.cpp": {
+    "sha256": "3ca6e5419ec590eff4235995dce87c321507a2401fea740bce40ba06dd077a5c",
+    "size_bytes": 15274
+  }
+}

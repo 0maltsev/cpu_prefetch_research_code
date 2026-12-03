@@ -1,0 +1,7 @@
+commit 33912bd856352dab6b0a9588e35cbd48ddeeba12
+Author:     Oleg Maltsev <maltsev.oiu@phystech.edu>
+AuthorDate: Thu Dec 3 18:54:27 2026 +0300
+Commit:     Oleg Maltsev <maltsev.oiu@phystech.edu>
+CommitDate: Thu Dec 3 18:54:27 2026 +0300
+
+    Repair active clock pacing window anchors and cross-core diagnostics

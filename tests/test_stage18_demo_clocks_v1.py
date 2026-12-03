@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import sys
 import time
 from types import SimpleNamespace
@@ -40,8 +41,20 @@ class ClockTests(unittest.TestCase):
         self.stack.enter_context(patch.object(clocks.method.compaction,'_membership',
             return_value='/'+clocks.platform.isolation.UNIT+'/reserved'))
         self.real_place=clocks._place;self.stack.enter_context(patch.object(clocks,'_place',side_effect=self.place))
-        raw=self.endpoint.read_bytes();self.image=clocks.runtime.ImageBinding(self.endpoint,len(raw),hashlib.sha256(raw).hexdigest())
+        self.native_bin=self.f.root/'native/bin';self.native_bin.mkdir(parents=True,mode=0o700)
+        self.private_runtime=self.native_bin.parent/'runtime';self.private_runtime.mkdir(mode=0o700)
+        directories=[Path(value) for value in os.environ.get('LD_LIBRARY_PATH','').split(':') if value]
+        directories.extend((Path('/usr/lib/x86_64-linux-gnu'),Path('/usr/lib')))
+        for name in ('libstdc++.so.6','libgcc_s.so.1'):
+            origin=next((directory/name for directory in directories if (directory/name).is_file()),None)
+            self.assertIsNotNone(origin,'explicit software runtime library unavailable: '+name)
+            shutil.copyfile(origin,self.private_runtime/name);(self.private_runtime/name).chmod(0o400)
+        self.image=self.staged_image(self.endpoint)
         self.owner=None
+
+    def staged_image(self,endpoint):
+        target=self.native_bin/endpoint.name;shutil.copyfile(endpoint,target);target.chmod(0o500)
+        raw=target.read_bytes();return clocks.runtime.ImageBinding(target,len(raw),hashlib.sha256(raw).hexdigest())
 
     def place(self,entry):
         try:self.real_place(dict(entry,controller_cpu=min(os.sched_getaffinity(0))))
@@ -64,6 +77,34 @@ class ClockTests(unittest.TestCase):
     def mode(self,value):(self.f.root/'test-mode').write_text(value)
 
     def result(self,pair):return json.loads((clocks.ROOT/pair/'result.json').read_bytes())
+
+    def test_both_clock_children_use_private_runtime_and_strip_external_loader_environment(self):
+        self.prepare();original=clocks.subprocess.Popen;environments=[]
+        def spawn(*args,**kwargs):
+            if '--qualify-pair' in args[0]:environments.append(dict(kwargs['env']))
+            return original(*args,**kwargs)
+        with patch.dict(os.environ,LD_LIBRARY_PATH='/SOFTWARE-foreign',LD_PRELOAD='/SOFTWARE-preload.so',
+                        LD_AUDIT='/SOFTWARE-audit.so',LD_DEBUG='libs'),patch.object(clocks.subprocess,'Popen',side_effect=spawn):
+            self.qualify()
+        self.assertEqual(environments,[dict(PATH='/usr/bin:/bin',LC_ALL='C',LANG='C',TZ='UTC',
+            LD_LIBRARY_PATH=str(self.private_runtime))]*2)
+        self.owner.restore()
+
+    def test_missing_private_library_never_spawns_or_falls_back_to_parent_runtime(self):
+        self.prepare();(self.private_runtime/'libgcc_s.so.1').unlink()
+        with patch.object(clocks.subprocess,'Popen') as spawn,self.assertRaises((OSError,clocks.Error)):
+            self.qualify()
+        spawn.assert_not_called();self.assertTrue(self.owner.closed)
+
+    def test_symlink_or_writable_runtime_cannot_supply_loader_environment(self):
+        alias=self.private_runtime.with_name('runtime-alias');self.private_runtime.rename(alias)
+        self.private_runtime.symlink_to(alias,target_is_directory=True)
+        with self.assertRaises(clocks.Error):clocks._child_environment(self.image)
+        self.private_runtime.unlink();alias.rename(self.private_runtime)
+        self.private_runtime.chmod(0o777)
+        try:
+            with self.assertRaises(clocks.Error):clocks._child_environment(self.image)
+        finally:self.private_runtime.chmod(0o700)
 
     def test_cumulative_cutoffs_preserve_shared_q15_deadline_and_bound_each_cleanup(self):
         cutoffs=self.cumulative_cutoffs()

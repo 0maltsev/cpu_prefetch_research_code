@@ -67,13 +67,13 @@ class AdmissionTests(unittest.TestCase):
         owner=self.permission('run');info=self.root.stat()
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed') as signer:
             admission._source_permission(owner,info,self.deadline)
-            file=self.root/'source-admission-03.json';raw=file.read_bytes();record=json.loads(raw)
+            file=self.root/'source-admission-04.json';raw=file.read_bytes();record=json.loads(raw)
             self.assertEqual(record['data_parent_identity'],[info.st_dev,info.st_ino])
             self.assertEqual(len(record['prospective_namespace_ids']),101)
             self.assertEqual(len(set(record['prospective_namespace_ids'])),101)
             self.assertFalse(record['automatic_retry_allowed'])
-            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/3')
-            self.assertEqual(record['history_scope'],'D511_CLOCK_REPAIR_RETAINED_SOURCES_FROM_FAILED_RUNTIME02')
+            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/4')
+            self.assertEqual(record['history_scope'],'D516_PACING_LOADER_REPAIR_RETAINED_SOURCES_FROM_FAILED_RUNTIME03')
             self.assertEqual(hashlib.sha256(raw).hexdigest(),owner.namespace_admission_sha256)
             self.assertEqual(file.stat().st_mode&0o777,0o400)
             self.assertEqual(admission.epoch(file.stat()),owner.permit_epoch)
@@ -86,7 +86,7 @@ class AdmissionTests(unittest.TestCase):
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed',side_effect=ValueError('SOFTWARE signer failed')):
             with self.assertRaisesRegex(ValueError,'signer failed'):
                 admission._source_permission(owner,self.root.stat(),self.deadline)
-        self.assertTrue((self.root/'source-admission-03.json').exists())
+        self.assertTrue((self.root/'source-admission-04.json').exists())
         self.assertIsNone(owner.permit_epoch)
 
     def test_duplicate_namespace_wrong_declaration_and_expired_scope_do_not_reserve(self):
@@ -133,7 +133,7 @@ class AdmissionTests(unittest.TestCase):
             owner.thread=-1
             with self.assertRaises(admission.Error):owner._guard()
             owner.thread=threading.get_ident()
-            permit=self.root/'source-admission-03.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
+            permit=self.root/'source-admission-04.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
             owner._guard();permit.write_bytes(b'changed')
             with self.assertRaisesRegex(admission.Error,'permission changed'):owner._guard()
             owner.permit_epoch=None;profile.write_bytes(b'changed')
@@ -152,7 +152,7 @@ class AdmissionTests(unittest.TestCase):
 
     def predecessor(self):
         prior=self.root/'prior';prior.mkdir();(prior/'native').mkdir()
-        evidence=json.loads((ROOT/'docs/evidence/stage18/RESTART-CLOCK-STOP-20261203-02/stopped-status.json').read_bytes())
+        evidence=json.loads((ROOT/'docs/evidence/stage18/RESTART-CLOCK-STOP-20261203-03/stopped-status.json').read_bytes())
         documents={name:row['record'] for name,row in evidence['records'].items() if name in admission.PRIOR_FILES}
         documents['start.json']={'SOFTWARE_BOUNDARY_DOUBLE':True}
         documents['sources/author-complete.json']={'SOFTWARE_BOUNDARY_DOUBLE':True}
@@ -161,10 +161,10 @@ class AdmissionTests(unittest.TestCase):
             path=prior/name;path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(admission.canonical(record));bindings[name]=admission.sha(path.read_bytes())
         declaration={'SOFTWARE_BOUNDARY_DOUBLE':True}
-        reservation=self.root/'source-admission-02.json'
+        reservation=self.root/'source-admission-03.json'
         reservation.write_bytes(admission.canonical(dict(declaration_sha256=admission.sha(admission.canonical(declaration)))))
         fields=dict(ActiveState='failed',MainPID='0',ControlPID='0',
-            InvocationID='7cfb937a7db14c278ae12fe5ea2e195e',ExecMainStatus='1')
+            InvocationID='6ff0c248105e47df8980bdd3b7f10a6f',ExecMainStatus='1')
         result=SimpleNamespace(declaration=declaration,prior_epochs={})
         return prior,bindings,reservation,fields,result
 

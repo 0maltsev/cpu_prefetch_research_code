@@ -77,8 +77,8 @@ class EnvironmentTests(unittest.TestCase):
         self.assertEqual(sum(a!=b for a,b in zip(raw.splitlines(),demo.splitlines(),strict=True)),1)
 
     def test_prospective_config_preserves_exact_four_day_end_and_new_namespace(self):
-        self.assertEqual(self.config['unit_name'],'cpu-prefetch-recovery-stage18-demo-03.service')
-        self.assertIn('/stage18-demo-03/',self.config['evidence_root'])
+        self.assertEqual(self.config['unit_name'],'cpu-prefetch-recovery-stage18-demo-04.service')
+        self.assertIn('/stage18-demo-04/',self.config['evidence_root'])
         self.assertEqual(self.config['protected_work_ns'],3900*10**9)
         self.assertLess(self.config['lifecycle_seconds']*10**9+isolation.PREPARE_NS,
                         self.scope['window_end_monotonic_ns']-time.monotonic_ns())

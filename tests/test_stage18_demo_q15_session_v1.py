@@ -52,7 +52,7 @@ class SessionTests(unittest.TestCase):
         schema['properties']['evidence_root_binding']['properties']['absolute_path']['const']=str(self.root)
         self.stack.enter_context(mock.patch.object(session.authority,'_schema',return_value=session.authority.Draft202012Validator(schema)))
         self.stack.enter_context(mock.patch.object(session.method,'CACHE',self.cache))
-        self.image=session.runtime.ImageBinding(self.endpoint,self.endpoint.stat().st_size,hashlib.sha256(self.endpoint.read_bytes()).hexdigest())
+        self.image=self.cf.staged_image(self.endpoint)
         images={role:self.cf.image if role in ('near','far') else self.image if role=='q15' else self.f.image for role in session.platform.ROLES}
         self.owner=self.cf.owner=self.f.prepare(images)
         # Exercise the launcher's cumulative clock cutoffs while the shared
@@ -98,6 +98,25 @@ class SessionTests(unittest.TestCase):
         self.assertTrue(self.owner.closed);self.assertEqual(self.f.lease.read_bytes(),b'')
         self.assertEqual(self.f.control.read_text(),'1\n')
         self.assertEqual([self.f.value(cpu) for cpu in (0,1,8)],[0,0,0])
+
+    def test_persistent_read_write_child_uses_private_runtime_without_external_loader_hooks(self):
+        prepared=self.prepare();original=session.subprocess.Popen;environments=[]
+        def spawn(*args,**kwargs):
+            if '--execute-stage17-q15-session-v1' in args[0]:environments.append(dict(kwargs['env']))
+            return original(*args,**kwargs)
+        with mock.patch.dict(os.environ,LD_LIBRARY_PATH='/SOFTWARE-foreign',LD_PRELOAD='/SOFTWARE-preload.so',
+                             LD_AUDIT='/SOFTWARE-audit.so'),mock.patch.object(session.subprocess,'Popen',side_effect=spawn):
+            result=self.execute(prepared)
+        self.assertEqual(result['document']['status'],'Q15_RW_VERIFIED')
+        self.assertEqual(environments,[dict(PATH='/usr/bin:/bin',LANG='C',LC_ALL='C',TZ='UTC',
+            LD_LIBRARY_PATH=str(self.cf.private_runtime))])
+        self.assertEqual(len(self.signed),2);self.owner.restore()
+
+    def test_missing_private_runtime_stops_before_signing_or_spawning_q15(self):
+        prepared=self.prepare();(self.cf.private_runtime/'libstdc++.so.6').unlink()
+        with mock.patch.object(session.subprocess,'Popen') as spawn,self.assertRaises((OSError,session.clocks.Error)):
+            self.execute(prepared)
+        spawn.assert_not_called();self.assertEqual(self.signed,[]);self.stopped()
 
     def test_same_process_buffer_separate_signatures_original_budget_and_scoped_live_completion(self):
         prepared=self.prepare();result=self.execute(prepared);value=result['document']

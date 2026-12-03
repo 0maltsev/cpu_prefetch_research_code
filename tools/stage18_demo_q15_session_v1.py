@@ -360,6 +360,7 @@ def _execute(prepared,*,signer):
     with contextlib.ExitStack() as stack:
         try:
             executable=runtime._pin_image(native_image,deadline,stack)
+            child_environment=clocks._child_environment(native_image)
             _hardware(prepared)
             read,native,attempt=_signed(prepared,context,signer)
             request_fd=runtime._sealed_input(read.request_bytes,'demo-Q15-R-request');stack.callback(os.close,request_fd)
@@ -378,7 +379,7 @@ def _execute(prepared,*,signer):
                         '--q15-r-context-fd',str(context_fd),'--q15-w-control-fd',str(read_fd),'--output-dir-fd',str(output_fd),'--fixed-dispatch-end']
                     process=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                         close_fds=True,pass_fds=inherited,start_new_session=True,preexec_fn=lambda:_place(entry),
-                        env={'PATH':'/usr/bin:/bin','LANG':'C','LC_ALL':'C','TZ':'UTC'})
+                        env=child_environment)
                     leader=clocks._spawn_identity(process,lease)
                     worker=isolation.native.wire.PinnedWorker(process.pid);guard.register_worker(worker,role='q15')
                     for stream in (process.stdout,process.stderr):

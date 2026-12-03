@@ -1,0 +1,116 @@
+{
+  "native_source_revision": "cf72a2892db7b4cf423ada9d593c7b8004e4631c",
+  "python_commands": 18,
+  "records": [
+    {
+      "path": "local-tests/exit-debug-final.log",
+      "sha256": "12b4d3614d686ad630b16d9b5a4a0f882b02ba08b82b1e2f241f573d199f863c",
+      "skipped": true,
+      "tests": 19
+    },
+    {
+      "path": "local-tests/exit-normal-final.log",
+      "sha256": "b797fd07c86702a0051c16eae37788efb64ee35d7d0b5382308f4fd42f51cad2",
+      "skipped": true,
+      "tests": 19
+    },
+    {
+      "path": "local-tests/isolation-debug-final.log",
+      "sha256": "25fd4e9ecd57bedbf3d05568ecedebad78c5253d9ec4a5b16d026ac0849eaf13",
+      "skipped": true,
+      "tests": 15
+    },
+    {
+      "path": "local-tests/isolation-normal-final.log",
+      "sha256": "f79136811d3a6649ed509222da453022e06ea7642ebe46c486d54c92b4ffc1ba",
+      "skipped": true,
+      "tests": 15
+    },
+    {
+      "path": "local-tests/namespace-debug-final.log",
+      "sha256": "267a6edcb01f513c741346867a4a8011b9e2072191cade3496829d37708cf038",
+      "skipped": false,
+      "tests": 8
+    },
+    {
+      "path": "local-tests/namespace-normal-final.log",
+      "sha256": "c8dc8416a87706a9b08580582295edea7d6a0e6cd1a6b80d9eff1fd7205cb102",
+      "skipped": false,
+      "tests": 8
+    },
+    {
+      "path": "local-tests/platform-debug-final.log",
+      "sha256": "cf98efdd953f4961ed52dfa0d5ad38ee3e4b4febc57dc99ffb02a653871d323b",
+      "skipped": false,
+      "tests": 34
+    },
+    {
+      "path": "local-tests/platform-normal-final.log",
+      "sha256": "38fe3f37f8d521636aedd3448b525e889bbd164a50f52cdbbc825fad7b63921b",
+      "skipped": false,
+      "tests": 34
+    },
+    {
+      "path": "local-tests/q15_authority-debug-final.log",
+      "sha256": "fadc2ac1628086cb57e0d2c678b1cea8ab042467fa5de1878eddf2fd553f8539",
+      "skipped": false,
+      "tests": 16
+    },
+    {
+      "path": "local-tests/q15_authority-normal-final.log",
+      "sha256": "09808181ec2e2f67fd6164bb350bfbe2238b994b1172c164c258ef1933a09c70",
+      "skipped": false,
+      "tests": 16
+    },
+    {
+      "path": "local-tests/retained_sources-debug-final.log",
+      "sha256": "bddaeaf2ccd1ec74cbeb70a2a05f530e1e35b4e16c3dd15ae0285eb861500ee9",
+      "skipped": false,
+      "tests": 21
+    },
+    {
+      "path": "local-tests/retained_sources-normal-final.log",
+      "sha256": "5ee193d9470e3bfa57c7b8cbbff5fa1519b921a3ae8b6ab48ea786d8e01964d3",
+      "skipped": false,
+      "tests": 21
+    },
+    {
+      "path": "local-tests/service-debug-final.log",
+      "sha256": "5830faf7f48ddc17b99af31faee7d8911a359f939f298a3be19ed2f05a956ea0",
+      "skipped": false,
+      "tests": 16
+    },
+    {
+      "path": "local-tests/service-normal-final.log",
+      "sha256": "bd0559293eeb8c4cd27659de90bbd2abd78c986ad57b461bae2572e4119f80a0",
+      "skipped": false,
+      "tests": 16
+    },
+    {
+      "path": "local-tests/service_admission-debug-final.log",
+      "sha256": "3c606ebde78b258c4264e78ae8794a318291e28fa01097bac7b6add2743548f2",
+      "skipped": false,
+      "tests": 19
+    },
+    {
+      "path": "local-tests/service_admission-normal-final.log",
+      "sha256": "591dab6f214e1a1773381247eabebd12b4343d5859e404478529ad56cd375803",
+      "skipped": false,
+      "tests": 19
+    },
+    {
+      "path": "local-tests/service_plan-debug-final.log",
+      "sha256": "bddfe78f8fc08e1777955b2728038bf671a80dfbd5058c46d4fee32cc1050b5d",
+      "skipped": false,
+      "tests": 13
+    },
+    {
+      "path": "local-tests/service_plan-normal-final.log",
+      "sha256": "2cfa9edb418bd1c179182d5d49125ea649b0d19ace6143e4ced763270f72a6e5",
+      "skipped": false,
+      "tests": 13
+    }
+  ],
+  "scientific_measurements": 0,
+  "window_started": false
+}

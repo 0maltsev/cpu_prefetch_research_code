@@ -1,0 +1,248 @@
+{
+  "compaction_control": "1",
+  "compaction_lease_bytes": 0,
+  "decoded_console": "q15-clock-pair-qualification: FAIL pair=near producer_cpu=0 consumer_cpu=1 producer_per_core_passes=0 consumer_per_core_passes=0 cross_core_passes=0 independent_role=EXTERNALLY_ENFORCED output=/var/lib/cpu-prefetch-stage18/stage18-demo-03/clock-qualification/near/clock-raw.json\nq15-clock-pair-qualification: per_core role=producer prime_count_passes=1 read_status_passes=1 affinity_passes=1 sequence_delta_count=10000000 sequence_regression_count=0 sequence_equal_count=0 sequence_p999_delta_picoseconds=78000 sequence_p99999_delta_picoseconds=11841000 sequence_maximum_delta_picoseconds=17458000 sequence_accepted_policy_sample_count=1 sequence_limits_pass=0 sequence_passes=0\nq15-clock-pair-qualification: per_core role=consumer prime_count_passes=1 read_status_passes=1 affinity_passes=1 sequence_delta_count=10000000 sequence_regression_count=0 sequence_equal_count=0 sequence_p999_delta_picoseconds=78000 sequence_p99999_delta_picoseconds=11870000 sequence_maximum_delta_picoseconds=14219000 sequence_accepted_policy_sample_count=1 sequence_limits_pass=0 sequence_passes=0\n",
+  "execution_admission_exists": false,
+  "far_exists": false,
+  "journal": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:     clocks = components.clocks.qualify_clocks(platform_owner=platform,deadline_ns=qualification_deadline_ns,\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:         near_deadline_ns=near_deadline_ns,far_deadline_ns=far_deadline_ns)\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:   File \"/opt/cpu-prefetch-stage18-demo-03/source/tools/stage18_demo_clocks_v1.py\", line 340, in qualify_clocks\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:     intent,result,raw=_capture(owner,pair=pair,started=started,deadline=deadline_ns,\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:                                pair_deadline=None if pair_deadlines is None else end)\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:   File \"/opt/cpu-prefetch-stage18-demo-03/source/tools/stage18_demo_clocks_v1.py\", line 232, in _capture\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:     if failure is not None:raise failure\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:                            ^^^^^^^^^^^^^\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:   File \"/opt/cpu-prefetch-stage18-demo-03/source/tools/stage18_demo_clocks_v1.py\", line 199, in _capture\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:     if failure is not None:raise failure\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:                            ^^^^^^^^^^^^^\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:   File \"/opt/cpu-prefetch-stage18-demo-03/source/tools/stage18_demo_clocks_v1.py\", line 187, in _capture\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:     need(cleanup.returncode==0 and not cleanup.descendants_detected_after_leader_exit\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:          and not cleanup.cleanup_deadline_overrun and not cleanup.leader_wait_timed_out,\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:          'clock helper failed or required abnormal cleanup')\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:   File \"/opt/cpu-prefetch-stage18-demo-03/source/tools/stage18_demo_clocks_v1.py\", line 52, in need\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:     if not ok:raise Error('Stage18 demo clocks: '+message)\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-03T15:57:02+03:00 cpu-prefetch-v5 python3.14[574148]: stage18_demo_clocks_v1.Error: Stage18 demo clocks: clock helper failed or required abnormal cleanup\n"
+  },
+  "native_entries": [],
+  "observed_utc": "2026-12-03T15:01:11.221409+00:00",
+  "observer": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "ActiveState=inactive\nSubState=dead\nInvocationID=\nMainPID=0\nControlPID=0\nExecMainStatus=0\n"
+  },
+  "q15_exists": false,
+  "records": {
+    "clock-qualification/failure.json": {
+      "record": {
+        "automatic_retry": false,
+        "error": "Stage18 demo clocks: clock helper failed or required abnormal cleanup",
+        "execution_authority": false,
+        "full_qualification": false,
+        "operational_exit_verified": false,
+        "physical_qualification_verified": false,
+        "source_generation_authority": false
+      },
+      "sha256": "b6c0198790b4e0d7bc3a5789a2adff96ccac5d08de0baee6946ecaf68335d717"
+    },
+    "clock-qualification/near/clock-raw.json": {
+      "record": {
+        "consumer_cpu": 1,
+        "consumer_delta_count": 10000000,
+        "consumer_per_core_passed": false,
+        "consumer_pinned": true,
+        "consumer_prime_read_count": 100000,
+        "consumer_to_producer_window_count": 3,
+        "cross_core_passed": false,
+        "exchanges_per_window": 100000,
+        "pair": "near",
+        "producer_cpu": 0,
+        "producer_delta_count": 10000000,
+        "producer_per_core_passed": false,
+        "producer_pinned": true,
+        "producer_prime_read_count": 100000,
+        "producer_to_consumer_window_count": 3,
+        "schema_version": "cpu-prefetch-stage17-q15-clock-pair-raw/1"
+      },
+      "sha256": "a557b6712bc66ec20780cd532f9f1a7445f937c836e41e68a271ec21944c9492"
+    },
+    "clock-qualification/near/result.json": {
+      "record": {
+        "binding_scope": {
+          "declaration_sha256": "60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97",
+          "exact_request_sha256": "ae841d8d07fc5d60ae856c774837465c7f87b47c6b61bfe00ea71b857bab61a6",
+          "program_scope_sha256": "2d76043798d1b9e9f999052c5658d48cf07d52bad241679955fd5f86988f56ea",
+          "session_id": "STAGE18-DEMO360-20261202-01/RESTART-03",
+          "source_bank_report_sha256": "ae775e44ed35d2672743a627121a914f81f8b97d9e255ed27f05d033d9da983e",
+          "window_end_monotonic_ns": 3082719538959767,
+          "window_start_monotonic_ns": 2737119538959767
+        },
+        "capture_deadline_monotonic_ns": 2739631986030064,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 574148,
+            "local_pid": 574148,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              574148
+            ],
+            "nspid": [
+              574148
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 574148,
+            "visible_pid": 574148
+          },
+          "process_group_gone": true,
+          "returncode": 1,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "completed_monotonic_ns": 2739153225817400,
+        "console_hex": "7131352d636c6f636b2d706169722d7175616c696669636174696f6e3a204641494c20706169723d6e6561722070726f64756365725f6370753d3020636f6e73756d65725f6370753d312070726f64756365725f7065725f636f72655f7061737365733d3020636f6e73756d65725f7065725f636f72655f7061737365733d302063726f73735f636f72655f7061737365733d3020696e646570656e64656e745f726f6c653d45585445524e414c4c595f454e464f52434544206f75747075743d2f7661722f6c69622f6370752d70726566657463682d737461676531382f737461676531382d64656d6f2d30332f636c6f636b2d7175616c696669636174696f6e2f6e6561722f636c6f636b2d7261772e6a736f6e0a7131352d636c6f636b2d706169722d7175616c696669636174696f6e3a207065725f636f726520726f6c653d70726f6475636572207072696d655f636f756e745f7061737365733d3120726561645f7374617475735f7061737365733d3120616666696e6974795f7061737365733d312073657175656e63655f64656c74615f636f756e743d31303030303030302073657175656e63655f72656772657373696f6e5f636f756e743d302073657175656e63655f657175616c5f636f756e743d302073657175656e63655f703939395f64656c74615f7069636f7365636f6e64733d37383030302073657175656e63655f7039393939395f64656c74615f7069636f7365636f6e64733d31313834313030302073657175656e63655f6d6178696d756d5f64656c74615f7069636f7365636f6e64733d31373435383030302073657175656e63655f61636365707465645f706f6c6963795f73616d706c655f636f756e743d312073657175656e63655f6c696d6974735f706173733d302073657175656e63655f7061737365733d300a7131352d636c6f636b2d706169722d7175616c696669636174696f6e3a207065725f636f726520726f6c653d636f6e73756d6572207072696d655f636f756e745f7061737365733d3120726561645f7374617475735f7061737365733d3120616666696e6974795f7061737365733d312073657175656e63655f64656c74615f636f756e743d31303030303030302073657175656e63655f72656772657373696f6e5f636f756e743d302073657175656e63655f657175616c5f636f756e743d302073657175656e63655f703939395f64656c74615f7069636f7365636f6e64733d37383030302073657175656e63655f7039393939395f64656c74615f7069636f7365636f6e64733d31313837303030302073657175656e63655f6d6178696d756d5f64656c74615f7069636f7365636f6e64733d31343231393030302073657175656e63655f61636365707465645f706f6c6963795f73616d706c655f636f756e743d312073657175656e63655f6c696d6974735f706173733d302073657175656e63655f7061737365733d300a",
+        "environment_after": null,
+        "execution_authority": false,
+        "failure": "Stage18 demo clocks: clock helper failed or required abnormal cleanup",
+        "full_qualification": false,
+        "native_pid": 575806,
+        "native_start_ticks": 273903204,
+        "operational_exit_verified": false,
+        "pair": "near",
+        "physical_qualification_verified": false,
+        "platform_owner_sha256": "51684836bda37fc803af5c99dc55c541dbb9347c1f38058f566eaf8235c29f26",
+        "qualification_deadline_monotonic_ns": 2740831986030064,
+        "raw": {
+          "file_epoch": [
+            2307,
+            64881684,
+            488,
+            1796302618755661305,
+            1796302618755661305,
+            1
+          ],
+          "path": "/var/lib/cpu-prefetch-stage18/stage18-demo-03/clock-qualification/near/clock-raw.json",
+          "sha256": "a557b6712bc66ec20780cd532f9f1a7445f937c836e41e68a271ec21944c9492",
+          "size_bytes": 488
+        },
+        "schema_version": "cpu-prefetch-stage18-demo-clock-pair/1",
+        "source_generation_authority": false,
+        "started_monotonic_ns": 2739032029576552,
+        "status": "STOPPED",
+        "worker_sha256": "7f775f8e3318af6225dbd3e737c54c19ba3f18bb049193068cedd65320b7f6f9",
+        "worker_size_bytes": 494288
+      },
+      "sha256": "16c39b6ee5cfef4a53126a43346a022736fc6e55152d120a55508f55686888d1"
+    },
+    "platform/normal-restoration.json": {
+      "record": {
+        "compaction": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "intent_sha256": "cf4000ec34224a4de35df11fa6b04b9a8fc17dcf655f0427ae03a3e9f386df1e",
+          "observed_value": 1,
+          "requested_value": 1,
+          "schema_version": "cpu-prefetch-locked-compaction-restoration/1",
+          "verified": true
+        },
+        "compaction_restoration_verified": true,
+        "errors": [],
+        "execution_authority": false,
+        "hardware": [
+          {
+            "cpu": 8,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true
+          },
+          {
+            "cpu": 1,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true
+          },
+          {
+            "cpu": 0,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true
+          }
+        ],
+        "isolation": {
+          "binding_scope": {
+            "declaration_sha256": "60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97",
+            "exact_request_sha256": "ae841d8d07fc5d60ae856c774837465c7f87b47c6b61bfe00ea71b857bab61a6",
+            "program_scope_sha256": "2d76043798d1b9e9f999052c5658d48cf07d52bad241679955fd5f86988f56ea",
+            "session_id": "STAGE18-DEMO360-20261202-01/RESTART-03",
+            "source_bank_report_sha256": "ae775e44ed35d2672743a627121a914f81f8b97d9e255ed27f05d033d9da983e",
+            "window_end_monotonic_ns": 3082719538959767,
+            "window_start_monotonic_ns": 2737119538959767
+          },
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "cleanup_deadline_monotonic_ns": 2739273317207154,
+          "compaction_restoration_verified": false,
+          "controller_affinity_restoration_verified": true,
+          "cpu_isolation_restoration_verified": true,
+          "errors": [],
+          "execution_authority": false,
+          "finished_monotonic_ns": 2739156080362382,
+          "hardware_restoration_verified": false,
+          "maintenance_restoration_verified": true,
+          "measurement_authority": false,
+          "native_start_grant_sent": false,
+          "operational_deadline_overrun": false,
+          "operational_exit_verified": false,
+          "physical_qualification_verified": false,
+          "schema_version": "cpu-prefetch-stage18-demo-isolation-restoration/1",
+          "started_monotonic_ns": 2739153317207154
+        },
+        "measurement_authority": false,
+        "operational_exit_verified": false,
+        "physical_qualification_verified": false,
+        "schema_version": "cpu-prefetch-stage18-demo-platform-restoration/1",
+        "source_generation_authority": false
+      },
+      "sha256": "0587eefbe8736548adf32c6fbf810595f1244d14280fa891f497a0b6412b17bd"
+    },
+    "sources/failure.json": {
+      "record": {
+        "automatic_retry_allowed": false,
+        "execution_authority": false,
+        "failure": "Stage18 demo clocks: clock helper failed or required abnormal cleanup",
+        "measurement_authority": false,
+        "namespace_freshness_verified": false,
+        "observed_cleanup": null,
+        "physical_qualification_verified": false,
+        "schema_version": "cpu-prefetch-stage18-demo-source-preparation/1",
+        "whole_campaign_admission_verified_here": false
+      },
+      "sha256": "ed5ec46de4d1065a793b783a92e9aa8974233f66c94ffefcf93c861d4b5c83b8"
+    }
+  },
+  "service_cgroup_exists": false,
+  "source_bank_files": 216,
+  "source_verification": {
+    "actual_workers_reaped": true,
+    "kind": "DONE",
+    "observed_cleanup": {
+      "cleanup_deadline_overrun": false,
+      "cleanup_diagnostics": [],
+      "descendants_detected_after_leader_exit": false,
+      "leader_reaped": true,
+      "leader_wait_timed_out": false,
+      "maximum_descendant_count": 0,
+      "namespace_snapshot": {
+        "local_pgid": 574148,
+        "local_pid": 574148,
+        "namespace_inode": "4026531836",
+        "nspgid": [
+          574148
+        ],
+        "nspid": [
+          574148
+        ],
+        "procfs_namespace_inode": "4026531836",
+        "visible_pgid": 574148,
+        "visible_pid": 574148
+      },
+      "process_group_gone": true,
+      "returncode": 0,
+      "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+    },
+    "sha256": "ae4b7019c5e6d7fd01285b38397a8682425f3c986c0f7dd00763825aca4cb030",
+    "source_count": 72
+  },
+  "unit": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "ActiveState=failed\nSubState=failed\nInvocationID=6ff0c248105e47df8980bdd3b7f10a6f\nRestart=no\nMainPID=0\nControlPID=0\nResult=exit-code\nExecMainStartTimestamp=Thu 2026-12-03 15:22:14 MSK\nExecMainExitTimestamp=Thu 2026-12-03 15:57:02 MSK\nExecMainStatus=1\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-stage18-demo-operator-03/stop_post.py ; ignore_errors=no ; start_time=[Thu 2026-12-03 15:57:02 MSK] ; stop_time=[Thu 2026-12-03 15:57:03 MSK] ; pid=576101 ; code=exited ; status=0 }\nControlGroup=\n"
+  }
+}

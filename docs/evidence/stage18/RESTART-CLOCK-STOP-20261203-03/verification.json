@@ -1,0 +1,9 @@
+{
+  "capture_count": 0,
+  "normal_helper_cleanup_verified": true,
+  "restart_performed": false,
+  "restoration_verified": true,
+  "source_count_verified": 72,
+  "status": "PASS",
+  "stopped_status_sha256": "8be7b65fce9acdb0b480021ba61c29616e5b7c295bb32a98d5969182e1b1ac59"
+}

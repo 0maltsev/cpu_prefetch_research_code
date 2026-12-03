@@ -10,6 +10,9 @@
 #include <cstdint>
 #include <iosfwd>
 #include <optional>
+#include <span>
+#include <string>
+#include <string_view>
 #include <vector>
 
 namespace cpu_prefetch::qualification {
@@ -39,7 +42,31 @@ struct ClockPairQualificationResult final {
   bool passes;
   std::vector<std::uint64_t> producer_to_consumer_window_starts_nanoseconds;
   std::vector<std::uint64_t> consumer_to_producer_window_starts_nanoseconds;
+  timing::CrossCoreQualificationPolicy policy{
+      timing::CrossCoreQualificationPolicy::strict};
+  std::optional<timing::CrossCorePairEvidence> strict_cross_core;
+  bool strict_pair_passed{false};
 };
+
+enum class ClockPairToolAction : std::uint8_t { self_test, help, qualify_pair };
+
+struct ClockPairToolRequest final {
+  ClockPairToolAction action;
+  std::string_view pair_name;
+  std::optional<std::string_view> output_path;
+  ClockPairQualificationCounts counts{kAcceptedClockPairQualificationCounts};
+  timing::CrossCoreQualificationPolicy policy{
+      timing::CrossCoreQualificationPolicy::strict};
+};
+
+[[nodiscard]] auto
+parse_clock_pair_tool_arguments(std::span<const std::string_view> arguments)
+    -> std::optional<ClockPairToolRequest>;
+
+[[nodiscard]] auto serialize_clock_pair_raw(std::string_view pair_name,
+                                            runner::WorkerPair pair,
+                                            const ClockPairQualificationResult& result)
+    -> std::optional<std::string>;
 
 void write_clock_pair_cross_core_diagnostics(
     std::ostream& output, const ClockPairQualificationResult& result);
@@ -89,6 +116,12 @@ struct ClockDirectionCapture final {
     const ClockDirectionCapture& consumer_to_producer, bool producer_responses_complete,
     bool consumer_responses_complete) -> std::optional<timing::CrossCorePairEvidence>;
 
+[[nodiscard]] auto evaluate_captured_clock_pair(
+    const ClockDirectionCapture& producer_to_consumer,
+    const ClockDirectionCapture& consumer_to_producer, bool producer_responses_complete,
+    bool consumer_responses_complete, timing::CrossCoreQualificationPolicy policy)
+    -> std::optional<timing::CrossCorePairEvidence>;
+
 }
 
 // Runs the full ADR-0150 per-core-then-cross-core clock-pairing measurement
@@ -111,6 +144,10 @@ struct ClockDirectionCapture final {
 run_clock_pair_qualification(runner::WorkerPair pair,
                              const ClockPairQualificationCounts& counts)
     -> ClockPairQualificationResult;
+
+[[nodiscard]] auto run_clock_pair_qualification(
+    runner::WorkerPair pair, const ClockPairQualificationCounts& counts,
+    timing::CrossCoreQualificationPolicy policy) -> ClockPairQualificationResult;
 
 } // namespace cpu_prefetch::qualification
 

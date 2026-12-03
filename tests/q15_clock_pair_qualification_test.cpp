@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include "cpu_prefetch/protocol/json.hpp"
 #include "cpu_prefetch/qualification/q15_clock_pair_qualification.hpp"
 #include "cpu_prefetch/timing/cross_core_exchange.hpp"
 
@@ -24,6 +25,7 @@ using cpu_prefetch::qualification::write_clock_pair_cross_core_diagnostics;
 using cpu_prefetch::runner::WorkerPair;
 namespace detail = cpu_prefetch::qualification::detail;
 namespace timing = cpu_prefetch::timing;
+namespace json = cpu_prefetch::protocol::json;
 
 template <typename Value>
 [[nodiscard]] auto require_optional(const std::optional<Value>& value) -> const Value& {
@@ -457,6 +459,244 @@ TEST(Q15ClockPairQualification, RegisteredV5PairCompletesBothCapturePhases) {
   EXPECT_EQ(cross.producer_to_consumer.exchange_count_per_window, 200U);
   EXPECT_EQ(cross.consumer_to_producer.exchange_count_per_window, 200U);
   EXPECT_FALSE(result.passes);
+}
+
+[[nodiscard]] auto policy_result(timing::CrossCoreQualificationPolicy policy,
+                                 std::int64_t lower = -150'000,
+                                 std::int64_t upper = 150'000)
+    -> ClockPairQualificationResult {
+  auto capture = synthetic_direction();
+  const timing::CrossCoreExchangeSample sample{
+      1'000'000U, static_cast<std::uint64_t>(1'000'000 + upper), 2'000'000U,
+      static_cast<std::uint64_t>(2'000'000 - lower)};
+  for (auto& window : capture.exchanges) {
+    window.assign(timing::kCrossCoreExchangeCountPerWindow, sample);
+  }
+  ClockPairQualificationResult result{};
+  result.policy = policy;
+  result.producer_pinned = true;
+  result.consumer_pinned = true;
+  const timing::PerCoreQualificationEvidence per_core{{timing::kQualificationDeltaCount,
+                                                       0U, 0U, 1'000U, 1'000U, 1'000U,
+                                                       true, true, true},
+                                                      true,
+                                                      true,
+                                                      true,
+                                                      true};
+  result.producer_per_core = per_core;
+  result.consumer_per_core = per_core;
+  result.strict_cross_core =
+      detail::evaluate_captured_clock_pair(capture, capture, true, true);
+  result.cross_core =
+      detail::evaluate_captured_clock_pair(capture, capture, true, true, policy);
+  result.producer_to_consumer_window_starts_nanoseconds = capture.starts;
+  result.consumer_to_producer_window_starts_nanoseconds = capture.starts;
+  result.complete =
+      result.cross_core.has_value() && result.strict_cross_core.has_value();
+  result.passes = result.complete && result.cross_core->passes;
+  result.strict_pair_passed = result.complete && result.strict_cross_core->passes;
+  return result;
+}
+
+TEST(Q15ClockPairQualification, DemoAndStrictEvidenceUseTheSameCapturedWindows) {
+  const auto result = policy_result(timing::CrossCoreQualificationPolicy::demo_only);
+  ASSERT_TRUE(result.complete);
+  EXPECT_TRUE(result.passes);
+  EXPECT_FALSE(result.strict_pair_passed);
+  ASSERT_TRUE(result.strict_cross_core.has_value());
+  EXPECT_FALSE(result.strict_cross_core->passes);
+  for (std::size_t window = 0U; window < 3U; ++window) {
+    const auto& selected = result.cross_core->producer_to_consumer.windows[window];
+    const auto& strict = result.strict_cross_core->producer_to_consumer.windows[window];
+    EXPECT_EQ(selected.lower_picoseconds, strict.lower_picoseconds);
+    EXPECT_EQ(selected.upper_picoseconds, strict.upper_picoseconds);
+    EXPECT_EQ(selected.width_picoseconds, 300'000U);
+    EXPECT_EQ(selected.width_picoseconds, strict.width_picoseconds);
+    EXPECT_EQ(selected.midpoint_twice_picoseconds, strict.midpoint_twice_picoseconds);
+  }
+}
+
+TEST(Q15ClockPairQualification, InvalidPolicyRejectsBeforeStartingAnyCapture) {
+  const auto invalid = static_cast<timing::CrossCoreQualificationPolicy>(255U);
+  const auto result =
+      run_clock_pair_qualification(WorkerPair{0U, 1U}, kReducedCounts, invalid);
+  EXPECT_FALSE(result.complete);
+  EXPECT_FALSE(result.producer_pinned);
+  EXPECT_FALSE(result.consumer_pinned);
+  EXPECT_FALSE(result.producer_per_core.has_value());
+  EXPECT_FALSE(result.strict_cross_core.has_value());
+}
+
+TEST(Q15ClockPairQualification, ExactDemoCliSuffixSelectsPolicyWithoutHardware) {
+  using cpu_prefetch::qualification::parse_clock_pair_tool_arguments;
+  const std::array<std::string_view, 6> demo_args{
+      "--qualify-pair", "far",
+      "--output",       "/tmp/raw.json",
+      "--clock-policy", "CLOCK-QUAL-LMRV2-DEMO-ONLY"};
+  const auto demo = parse_clock_pair_tool_arguments(demo_args);
+  ASSERT_TRUE(demo.has_value());
+  EXPECT_EQ(demo->policy, timing::CrossCoreQualificationPolicy::demo_only);
+  EXPECT_EQ(demo->output_path, "/tmp/raw.json");
+  EXPECT_EQ(demo->counts.delta_count, timing::kQualificationDeltaCount);
+  const auto strict = parse_clock_pair_tool_arguments(std::span(demo_args).first(4U));
+  ASSERT_TRUE(strict.has_value());
+  EXPECT_EQ(strict->policy, timing::CrossCoreQualificationPolicy::strict);
+  const std::array<std::string_view, 4> diagnostic{"--qualify-pair", "near",
+                                                   "--delta-count", "5000"};
+  const auto reduced = parse_clock_pair_tool_arguments(diagnostic);
+  ASSERT_TRUE(reduced.has_value());
+  EXPECT_EQ(reduced->policy, timing::CrossCoreQualificationPolicy::strict);
+  EXPECT_EQ(reduced->counts.delta_count, 5'000U);
+  EXPECT_FALSE(reduced->output_path.has_value());
+}
+
+TEST(Q15ClockPairQualification,
+     InvalidCliOrdersPoliciesAndDiagnosticMixesFailBeforeHardware) {
+  const std::vector<std::vector<std::string_view>> invalid{
+      {},
+      {"--qualify-pair", "unknown"},
+      {"--qualify-pair", "near", "--clock-policy", "CLOCK-QUAL-LMRV2-DEMO-ONLY"},
+      {"--qualify-pair", "near", "--clock-policy", "CLOCK-QUAL-LMRV2-DEMO-ONLY",
+       "--output", "raw"},
+      {"--qualify-pair", "near", "--output", "raw", "--clock-policy",
+       "CLOCK-QUAL-LMRV1"},
+      {"--qualify-pair", "near", "--output", "raw", "--clock-policy", "unknown"},
+      {"--qualify-pair", "near", "--delta-count", "5000", "--clock-policy",
+       "CLOCK-QUAL-LMRV2-DEMO-ONLY"},
+      {"--qualify-pair", "near", "--prime-read-count", "1000", "--clock-policy",
+       "CLOCK-QUAL-LMRV2-DEMO-ONLY"},
+      {"--qualify-pair", "near", "--delta-count", "5000", "--output", "raw"},
+      {"--qualify-pair", "near", "--delta-count", ""},
+      {"--qualify-pair", "near", "--delta-count", "-1"},
+      {"--qualify-pair", "near", "--output", "raw", "--clock-policy",
+       "CLOCK-QUAL-LMRV2-DEMO-ONLY", "--delta-count", "1"}};
+  for (const auto& arguments : invalid) {
+    EXPECT_FALSE(cpu_prefetch::qualification::parse_clock_pair_tool_arguments(arguments)
+                     .has_value());
+  }
+}
+
+TEST(Q15ClockPairQualification, StrictDefaultRawV1IsByteIdenticalToOriginalContract) {
+  EXPECT_EQ(ClockPairQualificationResult{}.policy,
+            timing::CrossCoreQualificationPolicy::strict);
+  const auto result =
+      policy_result(timing::CrossCoreQualificationPolicy::strict, -60'000, 60'000);
+  const auto raw =
+      cpu_prefetch::qualification::serialize_clock_pair_raw("near", {0U, 1U}, result);
+  ASSERT_TRUE(raw.has_value());
+  const std::string expected =
+      "{\"consumer_cpu\":1,\"consumer_delta_count\":10000000,"
+      "\"consumer_per_core_passed\":true,\"consumer_pinned\":true,"
+      "\"consumer_prime_read_count\":100000,\"consumer_to_producer_window_count\":3,"
+      "\"cross_core_passed\":true,\"exchanges_per_window\":100000,\"pair\":\"near\","
+      "\"producer_cpu\":0,\"producer_delta_count\":10000000,"
+      "\"producer_per_core_passed\":true,\"producer_pinned\":true,"
+      "\"producer_prime_read_count\":100000,\"producer_to_consumer_window_count\":3,"
+      "\"schema_version\":\"cpu-prefetch-stage17-q15-clock-pair-raw/1\"}";
+  EXPECT_EQ(*raw, expected);
+  EXPECT_TRUE(result.strict_pair_passed);
+}
+
+TEST(Q15ClockPairQualification, DemoRawV2UsesExactFrozenFieldsAndStrictFlags) {
+  const auto result = policy_result(timing::CrossCoreQualificationPolicy::demo_only);
+  const auto raw =
+      cpu_prefetch::qualification::serialize_clock_pair_raw("far", {0U, 8U}, result);
+  ASSERT_TRUE(raw.has_value());
+  const auto parsed = json::parse(*raw);
+  ASSERT_TRUE(parsed);
+  const auto* object = parsed.value().as_object();
+  ASSERT_NE(object, nullptr);
+  EXPECT_EQ(object->size(), 21U);
+  EXPECT_EQ(*object->at("schema_version").as_string(),
+            "cpu-prefetch-stage18-demo-clock-pair-raw/2");
+  EXPECT_EQ(*object->at("policy_id").as_string(), "CLOCK-QUAL-LMRV2-DEMO-ONLY");
+  EXPECT_TRUE(*object->at("cross_core_passed").as_bool());
+  EXPECT_FALSE(*object->at("strict_cross_core_passed").as_bool());
+  EXPECT_FALSE(*object->at("strict_pair_passed").as_bool());
+  const auto& limits = *object->at("policy_limits").as_object();
+  EXPECT_EQ(limits.size(), 4U);
+  EXPECT_EQ(limits.at("interval_width_picoseconds").as_number()->lexical, "500000");
+  EXPECT_EQ(limits.at("offset_lower_picoseconds").as_number()->lexical, "-250000");
+  EXPECT_EQ(limits.at("offset_upper_picoseconds").as_number()->lexical, "250000");
+  EXPECT_EQ(limits.at("midpoint_range_twice_picoseconds").as_number()->lexical,
+            "200000");
+  const auto& observations = *object->at("cross_core_observations").as_object();
+  EXPECT_EQ(observations.size(), 2U);
+  for (const auto* name : {"producer_to_consumer", "consumer_to_producer"}) {
+    const auto& direction = *observations.at(name).as_object();
+    EXPECT_EQ(direction.size(), 5U);
+    EXPECT_EQ(direction.at("exchange_count_per_window").as_number()->lexical, "100000");
+    EXPECT_EQ(direction.at("causal_regressions").as_number()->lexical, "0");
+    EXPECT_EQ(direction.at("window_start_span_nanoseconds").as_number()->lexical,
+              "60000000000");
+    EXPECT_EQ(direction.at("midpoint_range_twice_picoseconds").as_number()->lexical,
+              "0");
+    const auto& windows = *direction.at("windows").as_array();
+    ASSERT_EQ(windows.size(), 3U);
+    EXPECT_EQ(windows[0].as_object()->size(), 5U);
+    EXPECT_EQ(windows[0].as_object()->at("lower_picoseconds").as_number()->lexical,
+              "-150000");
+    EXPECT_EQ(windows[0].as_object()->at("width_picoseconds").as_number()->lexical,
+              "300000");
+  }
+}
+
+TEST(Q15ClockPairQualification, DemoRawV2ExtremeValuesRemainBelow8192Bytes) {
+  auto result = policy_result(timing::CrossCoreQualificationPolicy::demo_only);
+  constexpr auto maximum = std::numeric_limits<std::uint64_t>::max();
+  result.producer_to_consumer_window_starts_nanoseconds = {0U, maximum, maximum};
+  result.consumer_to_producer_window_starts_nanoseconds = {0U, maximum, maximum};
+  for (auto* direction : {&result.cross_core->producer_to_consumer,
+                          &result.cross_core->consumer_to_producer}) {
+    direction->exchange_count_per_window = std::numeric_limits<std::size_t>::max();
+    direction->causal_regressions = std::numeric_limits<std::size_t>::max();
+    direction->midpoint_range_twice_picoseconds = maximum;
+    for (auto& window : direction->windows) {
+      window.lower_picoseconds = std::numeric_limits<std::int64_t>::min();
+      window.upper_picoseconds = std::numeric_limits<std::int64_t>::max();
+      window.width_picoseconds = maximum;
+      window.midpoint_twice_picoseconds = std::numeric_limits<std::int64_t>::min();
+    }
+  }
+  const auto raw =
+      cpu_prefetch::qualification::serialize_clock_pair_raw("far", {0U, 8U}, result);
+  ASSERT_TRUE(raw.has_value());
+  EXPECT_LT(raw->size(), 8'192U);
+  EXPECT_NE(raw->find("-9223372036854775808"), std::string::npos);
+  EXPECT_NE(raw->find("18446744073709551615"), std::string::npos);
+  RecordProperty("demo_raw_v2_extreme_bytes", std::to_string(raw->size()));
+}
+
+TEST(Q15ClockPairQualification, DemoRawV2RejectsMissingStrictOrStartEvidence) {
+  auto result = policy_result(timing::CrossCoreQualificationPolicy::demo_only);
+  result.strict_cross_core.reset();
+  EXPECT_FALSE(
+      cpu_prefetch::qualification::serialize_clock_pair_raw("far", {0U, 8U}, result)
+          .has_value());
+  result = policy_result(timing::CrossCoreQualificationPolicy::demo_only);
+  result.producer_to_consumer_window_starts_nanoseconds.pop_back();
+  EXPECT_FALSE(
+      cpu_prefetch::qualification::serialize_clock_pair_raw("far", {0U, 8U}, result)
+          .has_value());
+}
+
+TEST(Q15ClockPairQualification,
+     DemoReducedCaptureRetainsBothPolicyViewsWithoutResampling) {
+  const auto result = run_clock_pair_qualification(
+      {0U, 1U}, kReducedCounts, timing::CrossCoreQualificationPolicy::demo_only);
+  ASSERT_TRUE(result.complete);
+  ASSERT_TRUE(result.strict_cross_core.has_value());
+  EXPECT_FALSE(result.passes);
+  EXPECT_FALSE(result.strict_pair_passed);
+  for (std::size_t window = 0U; window < 3U; ++window) {
+    const auto& selected = result.cross_core->producer_to_consumer.windows[window];
+    const auto& strict = result.strict_cross_core->producer_to_consumer.windows[window];
+    EXPECT_EQ(selected.lower_picoseconds, strict.lower_picoseconds);
+    EXPECT_EQ(selected.upper_picoseconds, strict.upper_picoseconds);
+    EXPECT_EQ(selected.midpoint_twice_picoseconds, strict.midpoint_twice_picoseconds);
+    EXPECT_EQ(selected.width_picoseconds, strict.width_picoseconds);
+  }
+  EXPECT_EQ(result.producer_per_core->sequence.delta_count, kReducedCounts.delta_count);
 }
 
 } // namespace

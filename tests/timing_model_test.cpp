@@ -467,6 +467,165 @@ TEST(TimingQualification, CrossCoreIntervalsRetainHalfPicosecondMidpoints) {
   EXPECT_EQ(rejected_evidence.causal_regressions, 1U);
 }
 
+struct PolicyDirectionFixture final {
+  std::array<std::vector<CrossCoreExchangeSample>, 3> exchanges;
+  std::array<std::uint64_t, 3> starts{0U, 30'000'000'000U, 60'000'000'000U};
+
+  static auto sample(std::int64_t lower, std::int64_t upper)
+      -> CrossCoreExchangeSample {
+    return {1'000'000U, static_cast<std::uint64_t>(1'000'000 + upper), 2'000'000U,
+            static_cast<std::uint64_t>(2'000'000 - lower)};
+  }
+
+  PolicyDirectionFixture(std::int64_t lower, std::int64_t upper) {
+    for (auto& window : exchanges) {
+      window.assign(cpu_prefetch::timing::kCrossCoreExchangeCountPerWindow,
+                    sample(lower, upper));
+    }
+  }
+
+  auto evaluate(cpu_prefetch::timing::CrossCoreQualificationPolicy policy) const
+      -> std::optional<cpu_prefetch::timing::CrossCoreDirectionEvidence> {
+    const std::array windows{
+        cpu_prefetch::timing::CrossCoreWindowInput{starts[0], exchanges[0]},
+        cpu_prefetch::timing::CrossCoreWindowInput{starts[1], exchanges[1]},
+        cpu_prefetch::timing::CrossCoreWindowInput{starts[2], exchanges[2]}};
+    return cpu_prefetch::timing::evaluate_cross_core_direction(windows, policy);
+  }
+};
+
+TEST(TimingQualification, DemoPolicyIncludesItsExactWidthAndOffsetEdges) {
+  using Policy = cpu_prefetch::timing::CrossCoreQualificationPolicy;
+  const PolicyDirectionFixture fixture(-250'000, 250'000);
+  const auto demo = fixture.evaluate(Policy::demo_only);
+  const auto strict = fixture.evaluate(Policy::strict);
+  ASSERT_TRUE(demo.has_value());
+  ASSERT_TRUE(strict.has_value());
+  EXPECT_TRUE(demo->passes);
+  EXPECT_FALSE(strict->passes);
+  EXPECT_EQ(demo->windows[0].width_picoseconds, 500'000U);
+  EXPECT_TRUE(demo->windows[0].bounds_pass);
+  EXPECT_TRUE(demo->windows[0].width_pass);
+  const auto limits =
+      cpu_prefetch::timing::cross_core_qualification_limits(Policy::demo_only);
+  ASSERT_TRUE(limits.has_value());
+  EXPECT_EQ(limits->interval_width_picoseconds, 500'000U);
+  EXPECT_EQ(limits->offset_lower_picoseconds, -250'000);
+  EXPECT_EQ(limits->offset_upper_picoseconds, 250'000);
+  EXPECT_EQ(limits->midpoint_range_twice_picoseconds, 200'000U);
+}
+
+TEST(TimingQualification, DemoPolicyRejectsWidthAndOffsetBeyondItsEdges) {
+  using Policy = cpu_prefetch::timing::CrossCoreQualificationPolicy;
+  for (const auto bounds :
+       {std::pair{-250'001, 249'999}, std::pair{-249'999, 250'001}}) {
+    const PolicyDirectionFixture fixture(bounds.first, bounds.second);
+    const auto evidence = fixture.evaluate(Policy::demo_only);
+    ASSERT_TRUE(evidence.has_value());
+    EXPECT_FALSE(evidence->passes);
+    EXPECT_FALSE(evidence->windows[0].bounds_pass);
+    EXPECT_TRUE(evidence->windows[0].width_pass);
+  }
+  const PolicyDirectionFixture wider(-250'001, 250'000);
+  const auto evidence = wider.evaluate(Policy::demo_only);
+  ASSERT_TRUE(evidence.has_value());
+  EXPECT_FALSE(evidence->windows[0].width_pass);
+  EXPECT_FALSE(evidence->passes);
+}
+
+TEST(TimingQualification, DemoMidpointRangeIsInclusiveAndRejectsOnePicosecondBeyond) {
+  using Policy = cpu_prefetch::timing::CrossCoreQualificationPolicy;
+  PolicyDirectionFixture fixture(-100'000, 100'000);
+  fixture.exchanges[1].assign(fixture.exchanges[1].size(), fixture.sample(0, 200'000));
+  const auto edge = fixture.evaluate(Policy::demo_only);
+  ASSERT_TRUE(edge.has_value());
+  EXPECT_EQ(edge->midpoint_range_twice_picoseconds, 200'000U);
+  EXPECT_TRUE(edge->midpoint_drift_passes);
+  EXPECT_TRUE(edge->passes);
+  fixture.exchanges[1].assign(fixture.exchanges[1].size(), fixture.sample(0, 200'001));
+  const auto beyond = fixture.evaluate(Policy::demo_only);
+  ASSERT_TRUE(beyond.has_value());
+  EXPECT_EQ(beyond->midpoint_range_twice_picoseconds, 200'001U);
+  EXPECT_TRUE(beyond->interval_limits_pass);
+  EXPECT_FALSE(beyond->midpoint_drift_passes);
+  EXPECT_FALSE(beyond->passes);
+}
+
+TEST(TimingQualification, StrictDefaultRetainsOriginalInclusiveEdgesAndFlags) {
+  using Policy = cpu_prefetch::timing::CrossCoreQualificationPolicy;
+  PolicyDirectionFixture fixture(-100'000, 100'000);
+  fixture.exchanges[1].assign(fixture.exchanges[1].size(), fixture.sample(0, 100'000));
+  const auto edge = fixture.evaluate(Policy::strict);
+  ASSERT_TRUE(edge.has_value());
+  EXPECT_TRUE(edge->passes);
+  EXPECT_EQ(edge->midpoint_range_twice_picoseconds, 100'000U);
+  const std::array windows{cpu_prefetch::timing::CrossCoreWindowInput{
+                               fixture.starts[0], fixture.exchanges[0]},
+                           cpu_prefetch::timing::CrossCoreWindowInput{
+                               fixture.starts[1], fixture.exchanges[1]},
+                           cpu_prefetch::timing::CrossCoreWindowInput{
+                               fixture.starts[2], fixture.exchanges[2]}};
+  const auto defaults = cpu_prefetch::timing::evaluate_cross_core_direction(windows);
+  ASSERT_TRUE(defaults.has_value());
+  EXPECT_TRUE(defaults->passes);
+  EXPECT_EQ(defaults->windows[0].width_picoseconds, 200'000U);
+  fixture.exchanges[1].assign(fixture.exchanges[1].size(), fixture.sample(0, 100'001));
+  const auto beyond = fixture.evaluate(Policy::strict);
+  ASSERT_TRUE(beyond.has_value());
+  EXPECT_FALSE(beyond->midpoint_drift_passes);
+  EXPECT_FALSE(beyond->passes);
+}
+
+TEST(TimingQualification, DemoDoesNotRelaxSampleWindowSpanOrCausalGates) {
+  using Policy = cpu_prefetch::timing::CrossCoreQualificationPolicy;
+  for (const auto policy : {Policy::strict, Policy::demo_only}) {
+    PolicyDirectionFixture count(-50'000, 50'000);
+    for (auto& window : count.exchanges) {
+      window.pop_back();
+    }
+    const auto wrong_count = count.evaluate(policy);
+    ASSERT_TRUE(wrong_count.has_value());
+    EXPECT_FALSE(wrong_count->accepted_policy_sample_count);
+    EXPECT_FALSE(wrong_count->passes);
+    count.exchanges[0].pop_back();
+    EXPECT_FALSE(count.evaluate(policy).has_value());
+    PolicyDirectionFixture span(-50'000, 50'000);
+    --span.starts.back();
+    const auto short_span = span.evaluate(policy);
+    ASSERT_TRUE(short_span.has_value());
+    EXPECT_FALSE(short_span->window_span_passes);
+    EXPECT_FALSE(short_span->passes);
+    PolicyDirectionFixture causal(-50'000, 50'000);
+    causal.exchanges[0][0].request_receive = causal.exchanges[0][0].request_send - 1U;
+    const auto regression = causal.evaluate(policy);
+    ASSERT_TRUE(regression.has_value());
+    EXPECT_EQ(regression->causal_regressions, 1U);
+    EXPECT_FALSE(regression->passes);
+    causal.exchanges[0][0].response_receive = causal.exchanges[0][0].response_send;
+    const auto empty_interval = causal.evaluate(policy);
+    ASSERT_TRUE(empty_interval.has_value());
+    EXPECT_FALSE(empty_interval->windows[0].interval_nonempty);
+    EXPECT_FALSE(empty_interval->passes);
+    const std::array<cpu_prefetch::timing::CrossCoreWindowInput, 2> too_few{
+        cpu_prefetch::timing::CrossCoreWindowInput{0U, span.exchanges[0]},
+        cpu_prefetch::timing::CrossCoreWindowInput{60'000'000'000U, span.exchanges[1]}};
+    EXPECT_FALSE(cpu_prefetch::timing::evaluate_cross_core_direction(too_few, policy)
+                     .has_value());
+  }
+}
+
+TEST(TimingQualification, InvalidCrossCorePolicyFailsClosed) {
+  const auto invalid =
+      static_cast<cpu_prefetch::timing::CrossCoreQualificationPolicy>(255U);
+  EXPECT_FALSE(
+      cpu_prefetch::timing::cross_core_qualification_limits(invalid).has_value());
+  const PolicyDirectionFixture fixture(-50'000, 50'000);
+  EXPECT_FALSE(fixture.evaluate(invalid).has_value());
+  const cpu_prefetch::timing::CrossCorePairInput empty{};
+  EXPECT_FALSE(
+      cpu_prefetch::timing::evaluate_cross_core_pair(empty, invalid).has_value());
+}
+
 TEST(TimingQueueBoundary, PublicationPrecedesReleaseAndObservationPrecedesReuse) {
   std::array<std::uint64_t, 2> events{};
   const auto first = EventPointer::from(&events[0]);

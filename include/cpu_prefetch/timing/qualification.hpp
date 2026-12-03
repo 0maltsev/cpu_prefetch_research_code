@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 #include <span>
+#include <string_view>
 #include <vector>
 
 namespace cpu_prefetch::timing {
@@ -16,6 +17,22 @@ inline constexpr std::size_t kCrossCoreExchangeCountPerWindow = 100'000U;
 inline constexpr std::size_t kCrossCoreWindowCount = 3U;
 inline constexpr std::uint64_t kMinimumCrossCoreWindowStartSpanNanoseconds =
     60'000'000'000U;
+
+enum class CrossCoreQualificationPolicy : std::uint8_t { strict, demo_only };
+
+inline constexpr std::string_view kDemoClockQualificationPolicyId =
+    "CLOCK-QUAL-LMRV2-DEMO-ONLY";
+
+struct CrossCoreQualificationLimits final {
+  std::uint64_t interval_width_picoseconds;
+  std::int64_t offset_lower_picoseconds;
+  std::int64_t offset_upper_picoseconds;
+  std::uint64_t midpoint_range_twice_picoseconds;
+};
+
+[[nodiscard]] auto
+cross_core_qualification_limits(CrossCoreQualificationPolicy policy) noexcept
+    -> std::optional<CrossCoreQualificationLimits>;
 
 struct ClockSequenceEvidence final {
   std::size_t delta_count;
@@ -143,6 +160,11 @@ struct CrossCoreDirectionEvidence final {
 evaluate_cross_core_direction(std::span<const CrossCoreWindowInput> windows)
     -> std::optional<CrossCoreDirectionEvidence>;
 
+[[nodiscard]] auto
+evaluate_cross_core_direction(std::span<const CrossCoreWindowInput> windows,
+                              CrossCoreQualificationPolicy policy)
+    -> std::optional<CrossCoreDirectionEvidence>;
+
 struct CrossCorePairEvidence final {
   CrossCoreDirectionEvidence producer_to_consumer;
   CrossCoreDirectionEvidence consumer_to_producer;
@@ -155,6 +177,10 @@ struct CrossCorePairInput final {
 };
 
 [[nodiscard]] auto evaluate_cross_core_pair(const CrossCorePairInput& input)
+    -> std::optional<CrossCorePairEvidence>;
+
+[[nodiscard]] auto evaluate_cross_core_pair(const CrossCorePairInput& input,
+                                            CrossCoreQualificationPolicy policy)
     -> std::optional<CrossCorePairEvidence>;
 
 } // namespace cpu_prefetch::timing

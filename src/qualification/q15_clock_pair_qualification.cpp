@@ -1,9 +1,12 @@
 #include "cpu_prefetch/qualification/q15_clock_pair_qualification.hpp"
 
 #include "cpu_prefetch/platform/owner_mapping.hpp"
+#include "cpu_prefetch/protocol/json.hpp"
 #include "cpu_prefetch/timing/clock.hpp"
 #include "cpu_prefetch/timing/cross_core_exchange.hpp"
 
+#include <charconv>
+#include <limits>
 #include <ostream>
 #include <string_view>
 #include <thread>
@@ -94,13 +97,24 @@ auto evaluate_captured_clock_pair(const ClockDirectionCapture& producer_to_consu
                                   bool producer_responses_complete,
                                   bool consumer_responses_complete)
     -> std::optional<timing::CrossCorePairEvidence> {
+  return evaluate_captured_clock_pair(
+      producer_to_consumer, consumer_to_producer, producer_responses_complete,
+      consumer_responses_complete, timing::CrossCoreQualificationPolicy::strict);
+}
+
+auto evaluate_captured_clock_pair(const ClockDirectionCapture& producer_to_consumer,
+                                  const ClockDirectionCapture& consumer_to_producer,
+                                  bool producer_responses_complete,
+                                  bool consumer_responses_complete,
+                                  timing::CrossCoreQualificationPolicy policy)
+    -> std::optional<timing::CrossCorePairEvidence> {
   if (!producer_to_consumer.valid || !consumer_to_producer.valid ||
       !producer_responses_complete || !consumer_responses_complete) {
     return std::nullopt;
   }
   const auto producer_windows = producer_to_consumer.windows();
   const auto consumer_windows = consumer_to_producer.windows();
-  return timing::evaluate_cross_core_pair({producer_windows, consumer_windows});
+  return timing::evaluate_cross_core_pair({producer_windows, consumer_windows}, policy);
 }
 
 }
@@ -276,6 +290,186 @@ struct PerCoreCapture final {
 
 } // namespace
 
+auto parse_clock_pair_tool_arguments(std::span<const std::string_view> arguments)
+    -> std::optional<ClockPairToolRequest> {
+  if (arguments.size() == 1U) {
+    if (arguments[0] == "--self-test") {
+      return ClockPairToolRequest{ClockPairToolAction::self_test, {}, std::nullopt};
+    }
+    if (arguments[0] == "--help" || arguments[0] == "-h") {
+      return ClockPairToolRequest{ClockPairToolAction::help, {}, std::nullopt};
+    }
+    return std::nullopt;
+  }
+  if ((arguments.size() != 2U && arguments.size() != 4U && arguments.size() != 6U) ||
+      arguments[0] != "--qualify-pair" ||
+      (arguments[1] != "near" && arguments[1] != "far")) {
+    return std::nullopt;
+  }
+  ClockPairToolRequest request{ClockPairToolAction::qualify_pair, arguments[1],
+                               std::nullopt};
+  if (arguments.size() == 2U) {
+    return request;
+  }
+  if (arguments.size() == 6U) {
+    if (arguments[2] != "--output" || arguments[4] != "--clock-policy" ||
+        arguments[5] != timing::kDemoClockQualificationPolicyId) {
+      return std::nullopt;
+    }
+    request.output_path = arguments[3];
+    request.policy = timing::CrossCoreQualificationPolicy::demo_only;
+    return request;
+  }
+  if (arguments[2] == "--output") {
+    request.output_path = arguments[3];
+    return request;
+  }
+  if (arguments[2] != "--prime-read-count" && arguments[2] != "--delta-count") {
+    return std::nullopt;
+  }
+  if (arguments[3].empty()) {
+    return std::nullopt;
+  }
+  std::size_t count = 0U;
+  const auto [pointer, error] = std::from_chars(
+      arguments[3].data(), arguments[3].data() + arguments[3].size(), count);
+  if (error != std::errc{} || pointer != arguments[3].data() + arguments[3].size()) {
+    return std::nullopt;
+  }
+  if (arguments[2] == "--prime-read-count") {
+    request.counts.prime_read_count = count;
+  } else {
+    request.counts.delta_count = count;
+  }
+  return request;
+}
+
+auto serialize_clock_pair_raw(std::string_view pair_name, runner::WorkerPair pair,
+                              const ClockPairQualificationResult& result)
+    -> std::optional<std::string> {
+  namespace json = protocol::json;
+  const auto limits = timing::cross_core_qualification_limits(result.policy);
+  if (!limits.has_value() || !result.producer_per_core.has_value() ||
+      !result.consumer_per_core.has_value() || !result.cross_core.has_value()) {
+    return std::nullopt;
+  }
+  const auto unsigned_value = [](std::uint64_t value) {
+    return json::Value(json::Number{json::Number::Kind::unsigned_integer,
+                                    std::to_string(value), value});
+  };
+  const auto signed_value = [](std::int64_t value) {
+    return json::Value(
+        json::Number{json::Number::Kind::signed_integer, std::to_string(value), value});
+  };
+  const auto& cross_core = *result.cross_core;
+  json::Value::Object document{
+      {"schema_version",
+       json::Value(std::string("cpu-prefetch-stage17-q15-clock-pair-raw/1"))},
+      {"pair", json::Value(std::string(pair_name))},
+      {"producer_cpu", unsigned_value(pair.producer_cpu)},
+      {"consumer_cpu", unsigned_value(pair.consumer_cpu)},
+      {"producer_pinned", json::Value(result.producer_pinned)},
+      {"consumer_pinned", json::Value(result.consumer_pinned)},
+      {"producer_prime_read_count",
+       unsigned_value(kAcceptedClockPairQualificationCounts.prime_read_count)},
+      {"consumer_prime_read_count",
+       unsigned_value(kAcceptedClockPairQualificationCounts.prime_read_count)},
+      {"producer_delta_count",
+       unsigned_value(result.producer_per_core->sequence.delta_count)},
+      {"consumer_delta_count",
+       unsigned_value(result.consumer_per_core->sequence.delta_count)},
+      {"producer_to_consumer_window_count",
+       unsigned_value(cross_core.producer_to_consumer.windows.size())},
+      {"consumer_to_producer_window_count",
+       unsigned_value(cross_core.consumer_to_producer.windows.size())},
+      {"exchanges_per_window",
+       unsigned_value(cross_core.producer_to_consumer.exchange_count_per_window)},
+      {"producer_per_core_passed", json::Value(result.producer_per_core->passes)},
+      {"consumer_per_core_passed", json::Value(result.consumer_per_core->passes)},
+      {"cross_core_passed", json::Value(cross_core.passes)},
+  };
+  if (result.policy == timing::CrossCoreQualificationPolicy::demo_only) {
+    if (!result.strict_cross_core.has_value()) {
+      return std::nullopt;
+    }
+    const auto direction_value =
+        [&](const timing::CrossCoreDirectionEvidence& direction,
+            const std::vector<std::uint64_t>& starts) -> std::optional<json::Value> {
+      if (starts.size() != timing::kCrossCoreWindowCount) {
+        return std::nullopt;
+      }
+      json::Value span;
+      if (starts.back() >= starts.front()) {
+        span = unsigned_value(starts.back() - starts.front());
+      } else {
+        const auto difference = starts.front() - starts.back();
+        if (difference >
+            static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max())) {
+          return std::nullopt;
+        }
+        span = signed_value(-static_cast<std::int64_t>(difference));
+      }
+      json::Value::Array windows;
+      for (const auto& window : direction.windows) {
+        windows.emplace_back(json::Value::Object{
+            {"lower_picoseconds", signed_value(window.lower_picoseconds)},
+            {"upper_picoseconds", signed_value(window.upper_picoseconds)},
+            {"width_picoseconds", unsigned_value(window.width_picoseconds)},
+            {"midpoint_twice_picoseconds",
+             signed_value(window.midpoint_twice_picoseconds)},
+            {"interval_nonempty", json::Value(window.interval_nonempty)},
+        });
+      }
+      return json::Value(json::Value::Object{
+          {"exchange_count_per_window",
+           unsigned_value(direction.exchange_count_per_window)},
+          {"causal_regressions", unsigned_value(direction.causal_regressions)},
+          {"window_start_span_nanoseconds", std::move(span)},
+          {"midpoint_range_twice_picoseconds",
+           unsigned_value(direction.midpoint_range_twice_picoseconds)},
+          {"windows", json::Value(std::move(windows))},
+      });
+    };
+    auto forward =
+        direction_value(cross_core.producer_to_consumer,
+                        result.producer_to_consumer_window_starts_nanoseconds);
+    auto reverse =
+        direction_value(cross_core.consumer_to_producer,
+                        result.consumer_to_producer_window_starts_nanoseconds);
+    if (!forward.has_value() || !reverse.has_value()) {
+      return std::nullopt;
+    }
+    document["schema_version"] =
+        json::Value(std::string("cpu-prefetch-stage18-demo-clock-pair-raw/2"));
+    document.emplace("policy_id",
+                     json::Value(std::string(timing::kDemoClockQualificationPolicyId)));
+    document.emplace("policy_limits",
+                     json::Value(json::Value::Object{
+                         {"interval_width_picoseconds",
+                          unsigned_value(limits->interval_width_picoseconds)},
+                         {"offset_lower_picoseconds",
+                          signed_value(limits->offset_lower_picoseconds)},
+                         {"offset_upper_picoseconds",
+                          signed_value(limits->offset_upper_picoseconds)},
+                         {"midpoint_range_twice_picoseconds",
+                          unsigned_value(limits->midpoint_range_twice_picoseconds)},
+                     }));
+    document.emplace("strict_cross_core_passed",
+                     json::Value(result.strict_cross_core->passes));
+    document.emplace("strict_pair_passed", json::Value(result.strict_pair_passed));
+    document.emplace("cross_core_observations",
+                     json::Value(json::Value::Object{
+                         {"producer_to_consumer", std::move(*forward)},
+                         {"consumer_to_producer", std::move(*reverse)},
+                     }));
+  }
+  const auto serialized = json::canonicalize(json::Value(std::move(document)));
+  if (!serialized || serialized.value().size() > 8'192U) {
+    return std::nullopt;
+  }
+  return serialized.value();
+}
+
 void write_clock_pair_cross_core_diagnostics(
     std::ostream& output, const ClockPairQualificationResult& result) {
   if (!result.cross_core.has_value()) {
@@ -330,7 +524,19 @@ void write_clock_pair_cross_core_diagnostics(
 auto run_clock_pair_qualification(runner::WorkerPair pair,
                                   const ClockPairQualificationCounts& counts)
     -> ClockPairQualificationResult {
+  return run_clock_pair_qualification(pair, counts,
+                                      timing::CrossCoreQualificationPolicy::strict);
+}
+
+auto run_clock_pair_qualification(runner::WorkerPair pair,
+                                  const ClockPairQualificationCounts& counts,
+                                  timing::CrossCoreQualificationPolicy policy)
+    -> ClockPairQualificationResult {
   ClockPairQualificationResult result{};
+  result.policy = policy;
+  if (!timing::cross_core_qualification_limits(policy).has_value()) {
+    return result;
+  }
 
   std::optional<PerCoreCapture> producer_capture;
   std::optional<PerCoreCapture> consumer_capture;
@@ -428,18 +634,27 @@ auto run_clock_pair_qualification(runner::WorkerPair pair,
     result.passes = false;
     return result;
   }
-  result.cross_core = detail::evaluate_captured_clock_pair(
+  result.strict_cross_core = detail::evaluate_captured_clock_pair(
       *producer_to_consumer_capture, *consumer_to_producer_capture,
       producer_responses_complete, consumer_responses_complete);
+  result.cross_core =
+      policy == timing::CrossCoreQualificationPolicy::strict
+          ? result.strict_cross_core
+          : detail::evaluate_captured_clock_pair(
+                *producer_to_consumer_capture, *consumer_to_producer_capture,
+                producer_responses_complete, consumer_responses_complete, policy);
   result.producer_to_consumer_window_starts_nanoseconds =
       std::move(producer_to_consumer_capture->starts);
   result.consumer_to_producer_window_starts_nanoseconds =
       std::move(consumer_to_producer_capture->starts);
-  result.complete = result.producer_per_core.has_value() &&
-                    result.consumer_per_core.has_value() &&
-                    result.cross_core.has_value();
+  result.complete =
+      result.producer_per_core.has_value() && result.consumer_per_core.has_value() &&
+      result.cross_core.has_value() && result.strict_cross_core.has_value();
   result.passes = result.complete && result.producer_per_core->passes &&
                   result.consumer_per_core->passes && result.cross_core->passes;
+  result.strict_pair_passed = result.complete && result.producer_per_core->passes &&
+                              result.consumer_per_core->passes &&
+                              result.strict_cross_core->passes;
   return result;
 }
 

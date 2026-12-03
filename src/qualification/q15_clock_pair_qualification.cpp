@@ -9,6 +9,93 @@
 #include <vector>
 
 namespace cpu_prefetch::qualification {
+namespace detail {
+
+ClockCaptureParticipant::ClockCaptureParticipant(ClockCapturePhases& phases) noexcept
+    : phases_(phases) {}
+
+ClockCaptureParticipant::~ClockCaptureParticipant() {
+  if (!prepared_) {
+    phases_.preparation.arrive_and_drop();
+  }
+  if (!sampled_) {
+    phases_.sampling.arrive_and_drop();
+  }
+}
+
+void ClockCaptureParticipant::preparation_complete() {
+  phases_.preparation.arrive_and_wait();
+  prepared_ = true;
+}
+
+void ClockCaptureParticipant::sampling_complete() {
+  phases_.sampling.arrive_and_wait();
+  sampled_ = true;
+}
+
+auto relative_exchange_picoseconds(
+    const std::optional<timing::CrossCoreExchangeSample>& sample,
+    timing::ClockOrigin origin) noexcept
+    -> std::optional<timing::CrossCoreExchangeSample> {
+  if (!sample.has_value()) {
+    return std::nullopt;
+  }
+  const auto request_send = timing::relative_clock_sample(origin, sample->request_send);
+  const auto request_receive =
+      timing::relative_clock_sample(origin, sample->request_receive);
+  const auto response_send =
+      timing::relative_clock_sample(origin, sample->response_send);
+  const auto response_receive =
+      timing::relative_clock_sample(origin, sample->response_receive);
+  if (request_send.status != timing::ClockReadStatus::ok ||
+      request_receive.status != timing::ClockReadStatus::ok ||
+      response_send.status != timing::ClockReadStatus::ok ||
+      response_receive.status != timing::ClockReadStatus::ok) {
+    return std::nullopt;
+  }
+  return timing::CrossCoreExchangeSample{request_send.sample.relative_picoseconds,
+                                         request_receive.sample.relative_picoseconds,
+                                         response_send.sample.relative_picoseconds,
+                                         response_receive.sample.relative_picoseconds};
+}
+
+void ClockDirectionCapture::record_exchange(
+    const std::optional<timing::CrossCoreExchangeSample>& sample,
+    timing::ClockOrigin origin, std::size_t window) {
+  const auto converted = relative_exchange_picoseconds(sample, origin);
+  if (!converted.has_value()) {
+    valid = false;
+    return;
+  }
+  exchanges[window].push_back(*converted);
+}
+
+auto ClockDirectionCapture::windows() const
+    -> std::vector<timing::CrossCoreWindowInput> {
+  std::vector<timing::CrossCoreWindowInput> result;
+  result.reserve(starts.size());
+  for (std::size_t window = 0U; window < starts.size(); ++window) {
+    result.push_back(timing::CrossCoreWindowInput{starts[window], exchanges[window]});
+  }
+  return result;
+}
+
+auto evaluate_captured_clock_pair(const ClockDirectionCapture& producer_to_consumer,
+                                  const ClockDirectionCapture& consumer_to_producer,
+                                  bool producer_responses_complete,
+                                  bool consumer_responses_complete)
+    -> std::optional<timing::CrossCorePairEvidence> {
+  if (!producer_to_consumer.valid || !consumer_to_producer.valid ||
+      !producer_responses_complete || !consumer_responses_complete) {
+    return std::nullopt;
+  }
+  const auto producer_windows = producer_to_consumer.windows();
+  const auto consumer_windows = consumer_to_producer.windows();
+  return timing::evaluate_cross_core_pair({producer_windows, consumer_windows});
+}
+
+}
+
 namespace {
 
 struct PerCoreCapture final {
@@ -28,8 +115,10 @@ struct PerCoreCapture final {
 }
 
 [[nodiscard]] auto capture_per_core(std::uint32_t cpu,
-                                    const ClockPairQualificationCounts& counts)
+                                    const ClockPairQualificationCounts& counts,
+                                    detail::ClockCapturePhases& phases)
     -> PerCoreCapture {
+  detail::ClockCaptureParticipant participant(phases);
   platform::LinuxOwnerMemoryOperations operations;
   const auto bound = operations.bind_current_thread(cpu);
   if (!bound.zero_return()) {
@@ -59,6 +148,7 @@ struct PerCoreCapture final {
   // stand run found ~57,000 minor page faults during this loop, the same
   // order of magnitude as first-touching this vector's ~19,500 pages.
   std::vector<std::uint64_t> timestamps(counts.delta_count + 1U, 0U);
+  participant.preparation_complete();
   for (std::size_t index = 0U; index <= counts.delta_count; ++index) {
     const auto reading = clock.read();
     switch (reading.status) {
@@ -76,6 +166,7 @@ struct PerCoreCapture final {
     }
   }
 
+  participant.sampling_complete();
   const auto after = operations.observe_current_thread(cpu);
   const bool affinity_held = affinity_matches(after, cpu);
 
@@ -87,39 +178,30 @@ struct PerCoreCapture final {
   return {true, timing::evaluate_per_core_qualification(input)};
 }
 
-[[nodiscard]] auto now_absolute_nanoseconds() -> std::uint64_t {
+[[nodiscard]] auto now_absolute_nanoseconds(bool& valid) -> std::uint64_t {
   const auto reading = timing::read_monotonic_raw_absolute();
+  valid = valid && reading.status == timing::ClockReadStatus::ok;
   return reading.status == timing::ClockReadStatus::ok ? reading.absolute_nanoseconds
                                                        : 0U;
 }
-
-// Owns one direction's captured windows. CrossCoreWindowInput itself only
-// spans this storage, so callers must keep a DirectionCapture alive for as
-// long as any CrossCoreWindowInput built from it is used.
-struct DirectionCapture final {
-  std::vector<std::uint64_t> starts;
-  std::vector<std::vector<timing::CrossCoreExchangeSample>> exchanges;
-
-  [[nodiscard]] auto windows() const -> std::vector<timing::CrossCoreWindowInput> {
-    std::vector<timing::CrossCoreWindowInput> result;
-    result.reserve(starts.size());
-    for (std::size_t window = 0U; window < starts.size(); ++window) {
-      result.push_back(timing::CrossCoreWindowInput{starts[window], exchanges[window]});
-    }
-    return result;
-  }
-};
 
 // One direction's windows: the initiator side of `channel`, paired with a
 // concurrent run_direction_responder call on the other thread, coordinated
 // only via the channel's atomics.
 [[nodiscard]] auto run_direction_initiator(timing::CrossCoreExchangeChannel& channel,
-                                           const ClockPairQualificationCounts& counts)
-    -> DirectionCapture {
-  DirectionCapture capture{
+                                           const ClockPairQualificationCounts& counts,
+                                           timing::ClockOrigin origin)
+    -> detail::ClockDirectionCapture {
+  detail::ClockDirectionCapture capture{
       std::vector<std::uint64_t>(counts.window_count),
       std::vector<std::vector<timing::CrossCoreExchangeSample>>(counts.window_count)};
-  const auto phase_start = now_absolute_nanoseconds();
+  bool clock_valid = true;
+  const auto now = [&] { return now_absolute_nanoseconds(clock_valid); };
+  const auto phase_start = now();
+  if (!clock_valid) {
+    capture.valid = false;
+    return capture;
+  }
   const auto spacing =
       counts.window_count > 1U
           ? counts.minimum_window_start_span_nanoseconds / (counts.window_count - 1U)
@@ -127,10 +209,22 @@ struct DirectionCapture final {
   std::uint64_t sequence = 0U;
   for (std::size_t window = 0U; window < counts.window_count; ++window) {
     const auto target = phase_start + static_cast<std::uint64_t>(window) * spacing;
-    while (now_absolute_nanoseconds() < target) {
+    while (true) {
+      const auto observed = now();
+      if (!clock_valid) {
+        capture.valid = false;
+        return capture;
+      }
+      if (observed >= target) {
+        break;
+      }
       std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
-    capture.starts[window] = now_absolute_nanoseconds();
+    capture.starts[window] = now();
+    if (!clock_valid) {
+      capture.valid = false;
+      return capture;
+    }
     capture.exchanges[window].reserve(counts.exchanges_per_window);
     for (std::size_t index = 0U; index < counts.exchanges_per_window; ++index) {
       ++sequence;
@@ -140,30 +234,41 @@ struct DirectionCapture final {
       // side (below) must survive waiting through exactly that real gap
       // without desynchronizing -- see CrossCoreExchangeSlot::wait_for.
       const auto sample = timing::initiate_cross_core_round_trip(
-          channel, sequence, now_absolute_nanoseconds,
+          channel, sequence, now,
           timing::CrossCoreExchangeTimeoutPolicy{
               timing::kCrossCoreExchangeMaximumSpinIterations,
               counts.minimum_window_start_span_nanoseconds});
-      capture.exchanges[window].push_back(
-          sample.value_or(timing::CrossCoreExchangeSample{0U, 0U, 0U, 0U}));
+      capture.record_exchange(sample, origin, window);
+      if (!capture.valid || !clock_valid) {
+        capture.valid = false;
+        return capture;
+      }
     }
   }
+  capture.valid = capture.valid && clock_valid;
   return capture;
 }
 
-void run_direction_responder(timing::CrossCoreExchangeChannel& channel,
-                             const ClockPairQualificationCounts& counts) {
+[[nodiscard]] auto run_direction_responder(timing::CrossCoreExchangeChannel& channel,
+                                           const ClockPairQualificationCounts& counts)
+    -> bool {
+  bool clock_valid = true;
+  const auto now = [&] { return now_absolute_nanoseconds(clock_valid); };
   const auto total = counts.window_count * counts.exchanges_per_window;
   for (std::uint64_t sequence = 1U; sequence <= total; ++sequence) {
     // See the matching comment in run_direction_initiator: this side has no
     // pacing schedule of its own, so it must be able to wait out the
     // initiator's real inter-window sleeps too.
-    static_cast<void>(timing::respond_to_cross_core_round_trip(
-        channel, sequence, now_absolute_nanoseconds,
+    const bool responded = timing::respond_to_cross_core_round_trip(
+        channel, sequence, now,
         timing::CrossCoreExchangeTimeoutPolicy{
             timing::kCrossCoreExchangeMaximumSpinIterations,
-            counts.minimum_window_start_span_nanoseconds}));
+            counts.minimum_window_start_span_nanoseconds});
+    if (!responded || !clock_valid) {
+      return false;
+    }
   }
+  return true;
 }
 
 } // namespace
@@ -175,18 +280,27 @@ auto run_clock_pair_qualification(runner::WorkerPair pair,
 
   std::optional<PerCoreCapture> producer_capture;
   std::optional<PerCoreCapture> consumer_capture;
+  detail::ClockCapturePhases per_core_phases;
   std::atomic<bool> per_core_start{false};
   std::thread producer_per_core([&] {
     while (!per_core_start.load(std::memory_order_acquire)) {
       std::this_thread::yield();
     }
-    producer_capture = capture_per_core(pair.producer_cpu, counts);
+    try {
+      producer_capture = capture_per_core(pair.producer_cpu, counts, per_core_phases);
+    } catch (...) {
+      producer_capture = PerCoreCapture{false, std::nullopt};
+    }
   });
   std::thread consumer_per_core([&] {
     while (!per_core_start.load(std::memory_order_acquire)) {
       std::this_thread::yield();
     }
-    consumer_capture = capture_per_core(pair.consumer_cpu, counts);
+    try {
+      consumer_capture = capture_per_core(pair.consumer_cpu, counts, per_core_phases);
+    } catch (...) {
+      consumer_capture = PerCoreCapture{false, std::nullopt};
+    }
   });
   per_core_start.store(true, std::memory_order_release);
   producer_per_core.join();
@@ -198,16 +312,24 @@ auto run_clock_pair_qualification(runner::WorkerPair pair,
       producer_capture.has_value() ? producer_capture->evidence : std::nullopt;
   result.consumer_per_core =
       consumer_capture.has_value() ? consumer_capture->evidence : std::nullopt;
-  if (!result.producer_pinned || !result.consumer_pinned) {
+  if (!result.producer_pinned || !result.consumer_pinned ||
+      !result.producer_per_core.has_value() || !result.consumer_per_core.has_value()) {
     result.complete = false;
     result.passes = false;
     return result;
   }
 
+  const auto cross_core_origin = timing::MonotonicRawClock::capture_origin();
+  if (cross_core_origin.status != timing::ClockReadStatus::ok) {
+    return result;
+  }
+  const timing::ClockOrigin exchange_origin{cross_core_origin.absolute_nanoseconds};
   timing::CrossCoreExchangeChannel producer_to_consumer_channel;
   timing::CrossCoreExchangeChannel consumer_to_producer_channel;
-  std::optional<DirectionCapture> producer_to_consumer_capture;
-  std::optional<DirectionCapture> consumer_to_producer_capture;
+  std::optional<detail::ClockDirectionCapture> producer_to_consumer_capture;
+  std::optional<detail::ClockDirectionCapture> consumer_to_producer_capture;
+  bool producer_responses_complete = false;
+  bool consumer_responses_complete = false;
   std::atomic<bool> cross_core_start{false};
 
   std::thread producer_side([&] {
@@ -219,8 +341,12 @@ auto run_clock_pair_qualification(runner::WorkerPair pair,
       return;
     }
     producer_to_consumer_capture =
-        run_direction_initiator(producer_to_consumer_channel, counts);
-    run_direction_responder(consumer_to_producer_channel, counts);
+        run_direction_initiator(producer_to_consumer_channel, counts, exchange_origin);
+    if (!producer_to_consumer_capture->valid) {
+      return;
+    }
+    producer_responses_complete =
+        run_direction_responder(consumer_to_producer_channel, counts);
   });
   std::thread consumer_side([&] {
     while (!cross_core_start.load(std::memory_order_acquire)) {
@@ -230,9 +356,13 @@ auto run_clock_pair_qualification(runner::WorkerPair pair,
     if (!operations.bind_current_thread(pair.consumer_cpu).zero_return()) {
       return;
     }
-    run_direction_responder(producer_to_consumer_channel, counts);
+    consumer_responses_complete =
+        run_direction_responder(producer_to_consumer_channel, counts);
+    if (!consumer_responses_complete) {
+      return;
+    }
     consumer_to_producer_capture =
-        run_direction_initiator(consumer_to_producer_channel, counts);
+        run_direction_initiator(consumer_to_producer_channel, counts, exchange_origin);
   });
   cross_core_start.store(true, std::memory_order_release);
   producer_side.join();
@@ -244,11 +374,9 @@ auto run_clock_pair_qualification(runner::WorkerPair pair,
     result.passes = false;
     return result;
   }
-  const auto producer_to_consumer_windows = producer_to_consumer_capture->windows();
-  const auto consumer_to_producer_windows = consumer_to_producer_capture->windows();
-  const timing::CrossCorePairInput cross_core_input{producer_to_consumer_windows,
-                                                    consumer_to_producer_windows};
-  result.cross_core = timing::evaluate_cross_core_pair(cross_core_input);
+  result.cross_core = detail::evaluate_captured_clock_pair(
+      *producer_to_consumer_capture, *consumer_to_producer_capture,
+      producer_responses_complete, consumer_responses_complete);
   result.complete = result.producer_per_core.has_value() &&
                     result.consumer_per_core.has_value() &&
                     result.cross_core.has_value();

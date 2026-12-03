@@ -2,11 +2,14 @@
 #define CPU_PREFETCH_QUALIFICATION_Q15_CLOCK_PAIR_QUALIFICATION_HPP
 
 #include "cpu_prefetch/runner/runner.hpp"
+#include "cpu_prefetch/timing/clock.hpp"
 #include "cpu_prefetch/timing/qualification.hpp"
 
+#include <barrier>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 namespace cpu_prefetch::qualification {
 
@@ -34,6 +37,50 @@ struct ClockPairQualificationResult final {
   bool complete;
   bool passes;
 };
+
+namespace detail {
+
+struct ClockCapturePhases final {
+  std::barrier<> preparation{2};
+  std::barrier<> sampling{2};
+};
+
+class ClockCaptureParticipant final {
+public:
+  explicit ClockCaptureParticipant(ClockCapturePhases& phases) noexcept;
+  ~ClockCaptureParticipant();
+  ClockCaptureParticipant(const ClockCaptureParticipant&) = delete;
+  auto operator=(const ClockCaptureParticipant&) -> ClockCaptureParticipant& = delete;
+  void preparation_complete();
+  void sampling_complete();
+
+private:
+  ClockCapturePhases& phases_;
+  bool prepared_{false};
+  bool sampled_{false};
+};
+
+[[nodiscard]] auto relative_exchange_picoseconds(
+    const std::optional<timing::CrossCoreExchangeSample>& sample,
+    timing::ClockOrigin origin) noexcept
+    -> std::optional<timing::CrossCoreExchangeSample>;
+
+struct ClockDirectionCapture final {
+  std::vector<std::uint64_t> starts;
+  std::vector<std::vector<timing::CrossCoreExchangeSample>> exchanges;
+  bool valid{true};
+
+  void record_exchange(const std::optional<timing::CrossCoreExchangeSample>& sample,
+                       timing::ClockOrigin origin, std::size_t window);
+  [[nodiscard]] auto windows() const -> std::vector<timing::CrossCoreWindowInput>;
+};
+
+[[nodiscard]] auto evaluate_captured_clock_pair(
+    const ClockDirectionCapture& producer_to_consumer,
+    const ClockDirectionCapture& consumer_to_producer, bool producer_responses_complete,
+    bool consumer_responses_complete) -> std::optional<timing::CrossCorePairEvidence>;
+
+}
 
 // Runs the full ADR-0150 per-core-then-cross-core clock-pairing measurement
 // for one selected producer/consumer CPU pair: each side independently

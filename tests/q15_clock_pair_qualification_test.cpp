@@ -1,15 +1,24 @@
 #include <gtest/gtest.h>
 
 #include "cpu_prefetch/qualification/q15_clock_pair_qualification.hpp"
+#include "cpu_prefetch/timing/cross_core_exchange.hpp"
 
+#include <array>
+#include <chrono>
+#include <future>
+#include <latch>
+#include <limits>
 #include <optional>
 #include <stdexcept>
+#include <thread>
 
 namespace {
 
 using cpu_prefetch::qualification::ClockPairQualificationCounts;
 using cpu_prefetch::qualification::run_clock_pair_qualification;
 using cpu_prefetch::runner::WorkerPair;
+namespace detail = cpu_prefetch::qualification::detail;
+namespace timing = cpu_prefetch::timing;
 
 template <typename Value>
 [[nodiscard]] auto require_optional(const std::optional<Value>& value) -> const Value& {
@@ -42,6 +51,213 @@ constexpr ClockPairQualificationCounts kReducedCounts{
     /*minimum_window_start_span_nanoseconds=*/200'000'000U,
 };
 
+TEST(Q15ClockPairQualification, ExchangeConversionUsesSharedOriginAndPicoseconds) {
+  constexpr auto origin = std::numeric_limits<std::uint64_t>::max() - 1'000U;
+  const auto converted = detail::relative_exchange_picoseconds(
+      timing::CrossCoreExchangeSample{origin + 11U, origin + 23U, origin + 24U,
+                                      origin + 37U},
+      {origin});
+  ASSERT_TRUE(converted.has_value());
+  EXPECT_EQ(converted->request_send, 11'000U);
+  EXPECT_EQ(converted->request_receive, 23'000U);
+  EXPECT_EQ(converted->response_send, 24'000U);
+  EXPECT_EQ(converted->response_receive, 37'000U);
+}
+
+TEST(Q15ClockPairQualification, ExchangeConversionChecksEveryTimestamp) {
+  constexpr std::uint64_t origin = 100U;
+  constexpr auto maximum_delta = std::numeric_limits<std::uint64_t>::max() / 1'000U;
+  const auto boundary = detail::relative_exchange_picoseconds(
+      timing::CrossCoreExchangeSample{origin + maximum_delta, origin + maximum_delta,
+                                      origin + maximum_delta, origin + maximum_delta},
+      {origin});
+  ASSERT_TRUE(boundary.has_value());
+  EXPECT_EQ(boundary->response_receive, maximum_delta * 1'000U);
+  for (std::size_t field = 0U; field < 4U; ++field) {
+    auto overflow = timing::CrossCoreExchangeSample{origin, origin, origin, origin};
+    auto before_origin = overflow;
+    const std::array overflow_fields{&overflow.request_send, &overflow.request_receive,
+                                     &overflow.response_send,
+                                     &overflow.response_receive};
+    const std::array before_fields{
+        &before_origin.request_send, &before_origin.request_receive,
+        &before_origin.response_send, &before_origin.response_receive};
+    *overflow_fields[field] = origin + maximum_delta + 1U;
+    *before_fields[field] = origin - 1U;
+    EXPECT_FALSE(detail::relative_exchange_picoseconds(overflow, {origin}).has_value());
+    EXPECT_FALSE(
+        detail::relative_exchange_picoseconds(before_origin, {origin}).has_value());
+  }
+  EXPECT_FALSE(
+      detail::relative_exchange_picoseconds(std::nullopt, {origin}).has_value());
+}
+
+[[nodiscard]] auto synthetic_direction() -> detail::ClockDirectionCapture {
+  detail::ClockDirectionCapture capture{
+      {0U, 30'000'000'000U, 60'000'000'000U},
+      std::vector<std::vector<timing::CrossCoreExchangeSample>>(3U)};
+  for (std::size_t window = 0U; window < 3U; ++window) {
+    capture.record_exchange(
+        timing::CrossCoreExchangeSample{1'010U, 1'030U, 1'040U, 1'060U}, {1'000U},
+        window);
+  }
+  return capture;
+}
+
+TEST(Q15ClockPairQualification, ConvertedIntervalsRetainPublishedPicosecondSemantics) {
+  const auto capture = synthetic_direction();
+  const auto evidence =
+      detail::evaluate_captured_clock_pair(capture, capture, true, true);
+  ASSERT_TRUE(evidence.has_value());
+  const auto& interval = evidence->producer_to_consumer.windows.front();
+  EXPECT_EQ(interval.lower_picoseconds, -20'000);
+  EXPECT_EQ(interval.upper_picoseconds, 20'000);
+  EXPECT_EQ(interval.width_picoseconds, 40'000U);
+  EXPECT_TRUE(evidence->producer_to_consumer.interval_limits_pass);
+  EXPECT_FALSE(evidence->passes);
+}
+
+TEST(Q15ClockPairQualification, ConvertedIntervalsRejectExcessiveOffset) {
+  auto capture = synthetic_direction();
+  for (auto& window : capture.exchanges) {
+    window.clear();
+  }
+  for (std::size_t window = 0U; window < 3U; ++window) {
+    capture.record_exchange(
+        timing::CrossCoreExchangeSample{1'010U, 1'230U, 1'240U, 1'060U}, {1'000U},
+        window);
+  }
+  const auto evidence =
+      detail::evaluate_captured_clock_pair(capture, capture, true, true);
+  ASSERT_TRUE(evidence.has_value());
+  EXPECT_FALSE(evidence->producer_to_consumer.interval_limits_pass);
+  EXPECT_FALSE(evidence->passes);
+}
+
+TEST(Q15ClockPairQualification, MissingInitiatorExchangeInvalidatesWholeCapture) {
+  const auto valid_capture = synthetic_direction();
+  auto failed_capture = valid_capture;
+  failed_capture.record_exchange(std::nullopt, {1'000U}, 0U);
+  failed_capture.record_exchange(
+      timing::CrossCoreExchangeSample{1'010U, 1'030U, 1'040U, 1'060U}, {1'000U}, 0U);
+  EXPECT_FALSE(failed_capture.valid);
+  EXPECT_FALSE(
+      detail::evaluate_captured_clock_pair(failed_capture, valid_capture, true, true)
+          .has_value());
+  EXPECT_FALSE(
+      detail::evaluate_captured_clock_pair(valid_capture, failed_capture, true, true)
+          .has_value());
+}
+
+TEST(Q15ClockPairQualification, OverflowInvalidatesWholeCapture) {
+  const auto valid_capture = synthetic_direction();
+  auto failed_capture = valid_capture;
+  failed_capture.record_exchange(
+      timing::CrossCoreExchangeSample{1'010U, 1'030U, 1'040U,
+                                      std::numeric_limits<std::uint64_t>::max()},
+      {1'000U}, 0U);
+  EXPECT_FALSE(
+      detail::evaluate_captured_clock_pair(failed_capture, valid_capture, true, true)
+          .has_value());
+}
+
+TEST(Q15ClockPairQualification, BothResponderFailuresInvalidateWholeCapture) {
+  const auto capture = synthetic_direction();
+  EXPECT_FALSE(
+      detail::evaluate_captured_clock_pair(capture, capture, false, true).has_value());
+  EXPECT_FALSE(
+      detail::evaluate_captured_clock_pair(capture, capture, true, false).has_value());
+}
+
+TEST(Q15ClockPairQualification, TimeoutCannotBecomeAPassingZeroExchange) {
+  timing::CrossCoreExchangeChannel channel;
+  const auto now = [] { return std::uint64_t{1'000U}; };
+  const timing::CrossCoreExchangeTimeoutPolicy immediate_timeout{0U, 0U};
+  const auto missing =
+      timing::initiate_cross_core_round_trip(channel, 1U, now, immediate_timeout);
+  EXPECT_FALSE(missing.has_value());
+  const auto valid_capture = synthetic_direction();
+  auto failed_capture = valid_capture;
+  failed_capture.record_exchange(missing, {900U}, 0U);
+  EXPECT_FALSE(
+      detail::evaluate_captured_clock_pair(failed_capture, valid_capture, true, true)
+          .has_value());
+  timing::CrossCoreExchangeChannel unanswered_channel;
+  const auto responded = timing::respond_to_cross_core_round_trip(
+      unanswered_channel, 1U, now, immediate_timeout);
+  EXPECT_FALSE(responded);
+  EXPECT_FALSE(detail::evaluate_captured_clock_pair(valid_capture, valid_capture,
+                                                    responded, true)
+                   .has_value());
+}
+
+TEST(Q15ClockPairQualification, PreparationAndSamplingAreIsolatedFromPeerAnalysis) {
+  detail::ClockCapturePhases phases;
+  std::latch preparing{1};
+  std::latch release_preparation{1};
+  std::latch sampling{1};
+  std::latch release_sampling{1};
+  std::promise<void> fast_prepared;
+  auto prepared = fast_prepared.get_future();
+  std::promise<void> fast_analyzing;
+  auto analyzing = fast_analyzing.get_future();
+  std::thread fast_worker([&] {
+    detail::ClockCaptureParticipant participant(phases);
+    preparing.count_down();
+    participant.preparation_complete();
+    fast_prepared.set_value();
+    participant.sampling_complete();
+    fast_analyzing.set_value();
+  });
+  std::thread delayed_worker([&] {
+    detail::ClockCaptureParticipant participant(phases);
+    release_preparation.wait();
+    participant.preparation_complete();
+    sampling.count_down();
+    release_sampling.wait();
+    participant.sampling_complete();
+  });
+  preparing.wait();
+  EXPECT_EQ(prepared.wait_for(std::chrono::milliseconds(30)),
+            std::future_status::timeout);
+  release_preparation.count_down();
+  sampling.wait();
+  EXPECT_EQ(prepared.wait_for(std::chrono::seconds(1)), std::future_status::ready);
+  EXPECT_EQ(analyzing.wait_for(std::chrono::milliseconds(30)),
+            std::future_status::timeout);
+  release_sampling.count_down();
+  fast_worker.join();
+  delayed_worker.join();
+  EXPECT_EQ(analyzing.wait_for(std::chrono::seconds(0)), std::future_status::ready);
+}
+
+TEST(Q15ClockPairQualification, EarlyPreparationFailureDropsBothBarriers) {
+  detail::ClockCapturePhases phases;
+  std::thread survivor([&] {
+    detail::ClockCaptureParticipant participant(phases);
+    participant.preparation_complete();
+    participant.sampling_complete();
+  });
+  {
+    detail::ClockCaptureParticipant failed_origin(phases);
+  }
+  survivor.join();
+}
+
+TEST(Q15ClockPairQualification, FailureAfterPreparationDropsSamplingBarrier) {
+  detail::ClockCapturePhases phases;
+  std::thread survivor([&] {
+    detail::ClockCaptureParticipant participant(phases);
+    participant.preparation_complete();
+    participant.sampling_complete();
+  });
+  {
+    detail::ClockCaptureParticipant failed_sampling(phases);
+    failed_sampling.preparation_complete();
+  }
+  survivor.join();
+}
+
 TEST(Q15ClockPairQualification,
      RealTwoThreadRunOnNearPairCompletesWithNoFailuresOrRegressions) {
   const auto result = run_clock_pair_qualification(WorkerPair{0U, 1U}, kReducedCounts);
@@ -63,8 +279,12 @@ TEST(Q15ClockPairQualification,
   const auto& cross_core = require_optional(result.cross_core);
   EXPECT_EQ(cross_core.producer_to_consumer.causal_regressions, 0U);
   EXPECT_EQ(cross_core.consumer_to_producer.causal_regressions, 0U);
-  EXPECT_TRUE(cross_core.producer_to_consumer.interval_limits_pass);
-  EXPECT_TRUE(cross_core.consumer_to_producer.interval_limits_pass);
+  for (const auto& window : cross_core.producer_to_consumer.windows) {
+    EXPECT_TRUE(window.interval_nonempty);
+  }
+  for (const auto& window : cross_core.consumer_to_producer.windows) {
+    EXPECT_TRUE(window.interval_nonempty);
+  }
 
   // Frozen thresholds (10,000,000 deltas; 100,000 exchanges per window; a
   // 60-real-second window span) are not met at this reduced scale, so these
@@ -83,6 +303,24 @@ TEST(Q15ClockPairQualification, PinningFailsClosedForACpuOutsideTheAffinityRange
   EXPECT_FALSE(result.consumer_pinned);
   EXPECT_FALSE(result.complete);
   EXPECT_FALSE(result.passes);
+}
+
+TEST(Q15ClockPairQualification, InvalidProducerDropsBothBarriers) {
+  const auto result =
+      run_clock_pair_qualification(WorkerPair{4'000'000U, 1U}, kReducedCounts);
+  EXPECT_FALSE(result.producer_pinned);
+  EXPECT_TRUE(result.consumer_pinned);
+  EXPECT_FALSE(result.complete);
+  EXPECT_FALSE(result.cross_core.has_value());
+}
+
+TEST(Q15ClockPairQualification, BothInvalidCpusDropBothBarriers) {
+  const auto result =
+      run_clock_pair_qualification(WorkerPair{4'000'000U, 4'000'001U}, kReducedCounts);
+  EXPECT_FALSE(result.producer_pinned);
+  EXPECT_FALSE(result.consumer_pinned);
+  EXPECT_FALSE(result.complete);
+  EXPECT_FALSE(result.cross_core.has_value());
 }
 
 TEST(Q15ClockPairQualification, RegisteredV5PairCompletesBothCapturePhases) {

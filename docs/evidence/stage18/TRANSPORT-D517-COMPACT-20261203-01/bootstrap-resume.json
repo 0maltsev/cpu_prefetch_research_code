@@ -1,0 +1,13 @@
+{
+  "additional_observations": 0,
+  "new_measurement_attempt": false,
+  "observed_realtime_ns": 1796318990287643224,
+  "original_attempt_sha256": "ce9f07a61e162a96ccbaf55d7fe82dc77300f3c59cd2ec1a4b4938f8850f0fac",
+  "original_harness_sha256": "c19f7de7c7dbd25fdec6224428fbe4fb89371f37fcbb7787966cc933020b5a95",
+  "original_modes": {
+    "baseline": "0o644",
+    "candidate": "0o755"
+  },
+  "qualification_authority": false,
+  "reason": "FIRST_BASELINE_EXEC_FAILED_EACCES_BEFORE_ANY_OBSERVATION"
+}

@@ -1,0 +1,30 @@
+{
+  "observed_realtime_ns": 1796319461530476927,
+  "production_modified": false,
+  "raw_deleted": false,
+  "raw_on_stand_bytes": 51200000,
+  "removed_verified_pc_transport_binaries": [
+    {
+      "path": "build/stage18-transport-d517/baseline",
+      "sha256": "090cc6c1786258d18264dad17077a79726a416d6c6e06e5c8146b834d431e0c8",
+      "size_bytes": 28656
+    },
+    {
+      "path": "build/stage18-transport-d517/candidate-bin",
+      "sha256": "2c72f17a88b699668e312c18ee31da95b55d2ea860ca0f0aab1ce5fdafc6e862",
+      "size_bytes": 28656
+    },
+    {
+      "path": "build/stage18-transport-d517-compact/baseline",
+      "sha256": "2c72f17a88b699668e312c18ee31da95b55d2ea860ca0f0aab1ce5fdafc6e862",
+      "size_bytes": 28656
+    },
+    {
+      "path": "build/stage18-transport-d517-compact/candidate-bin",
+      "sha256": "e525233da7db7157a1e273a135dfd172661fd01e71ba19a54c1362d491c3f717",
+      "size_bytes": 28656
+    }
+  ],
+  "scientific_execution_authority": false,
+  "status": "DIAGNOSTIC_REPORTS_VERIFIED"
+}

@@ -1,0 +1,68 @@
+{
+  "diagnostic_only": true,
+  "qualification_authority": false,
+  "records": [
+    {
+      "elapsed_ns": 187022344,
+      "group_gone": true,
+      "leader_reaped": true,
+      "ordinal": 0,
+      "raw": {
+        "path": "/home/omaltsev/stage18-software-preparation/transport-d517-compact-20261203-01/observations-0.bin",
+        "sha256": "831e7008b6efbca8e134e52e9fe2b11cb4160c577d67227f9be2e081dd3c48e6",
+        "size_bytes": 6400000
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"diagnostic_only\":true,\"qualification_authority\":false,\"forward\":{\"count\":100000,\"lower_ns\":-176,\"upper_ns\":93,\"width_ns\":269,\"causal_regressions\":0},\"reverse\":{\"count\":100000,\"lower_ns\":-171,\"upper_ns\":72,\"width_ns\":243,\"causal_regressions\":0}}\n",
+      "variant": "baseline"
+    },
+    {
+      "elapsed_ns": 177537097,
+      "group_gone": true,
+      "leader_reaped": true,
+      "ordinal": 1,
+      "raw": {
+        "path": "/home/omaltsev/stage18-software-preparation/transport-d517-compact-20261203-01/observations-1.bin",
+        "sha256": "a08e3e33de49d386e8fda93dd10a1580d40519315bae29870c884ae32f108a2c",
+        "size_bytes": 6400000
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"diagnostic_only\":true,\"qualification_authority\":false,\"forward\":{\"count\":100000,\"lower_ns\":-207,\"upper_ns\":169,\"width_ns\":376,\"causal_regressions\":0},\"reverse\":{\"count\":100000,\"lower_ns\":-172,\"upper_ns\":186,\"width_ns\":358,\"causal_regressions\":0}}\n",
+      "variant": "candidate"
+    },
+    {
+      "elapsed_ns": 174627312,
+      "group_gone": true,
+      "leader_reaped": true,
+      "ordinal": 2,
+      "raw": {
+        "path": "/home/omaltsev/stage18-software-preparation/transport-d517-compact-20261203-01/observations-2.bin",
+        "sha256": "e57dce0bf6da345d2ad6b653791d6d9ed2a4541cd85befcb5e7f81de0d83ce82",
+        "size_bytes": 6400000
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"diagnostic_only\":true,\"qualification_authority\":false,\"forward\":{\"count\":100000,\"lower_ns\":-84,\"upper_ns\":157,\"width_ns\":241,\"causal_regressions\":0},\"reverse\":{\"count\":100000,\"lower_ns\":-67,\"upper_ns\":192,\"width_ns\":259,\"causal_regressions\":0}}\n",
+      "variant": "candidate"
+    },
+    {
+      "elapsed_ns": 185979850,
+      "group_gone": true,
+      "leader_reaped": true,
+      "ordinal": 3,
+      "raw": {
+        "path": "/home/omaltsev/stage18-software-preparation/transport-d517-compact-20261203-01/observations-3.bin",
+        "sha256": "029ba3fa36b072a3f512c2a7783c56b6cf16c9d08f72c81d957fe4b2e77f883b",
+        "size_bytes": 6400000
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"diagnostic_only\":true,\"qualification_authority\":false,\"forward\":{\"count\":100000,\"lower_ns\":-178,\"upper_ns\":102,\"width_ns\":280,\"causal_regressions\":0},\"reverse\":{\"count\":100000,\"lower_ns\":-168,\"upper_ns\":190,\"width_ns\":358,\"causal_regressions\":0}}\n",
+      "variant": "baseline"
+    }
+  ],
+  "scientific_execution_authority": false,
+  "stand_settings_modified": false
+}

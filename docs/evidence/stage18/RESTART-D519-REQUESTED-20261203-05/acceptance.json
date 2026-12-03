@@ -1,0 +1,12 @@
+{
+  "activation_decision": "D519",
+  "authorizes_measurements_without_qualification": false,
+  "method_accepted": true,
+  "owner_reply_verbatim": "Approve D518 exploratory clock policy",
+  "proposal_bindings": {
+    "docs/decisions/0518-exploratory-clock-uncertainty-proposal.md": "ec9ba049cbd868b60223fe0fe75cf6387722a7ce3fb749f470b9103b84b3154a",
+    "docs/evidence/stage18/RESTART-D519-REQUESTED-20261203-05/owner-instruction.json": "59289edbfc9e2df34eb523633d460353d5aae8a7a4c35e16f1a34b5742b6d7b6",
+    "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-EXPLORATORY-DEMO-v6-D518-PROPOSAL.md": "2fb2a1adf0f1c8e1c39010db32ce9b95695d785d03027be21859fb13dd66624a"
+  },
+  "recorded_realtime_ns": 1796319578190316412
+}

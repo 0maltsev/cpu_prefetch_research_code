@@ -1,0 +1,75 @@
+{
+  "commands": [
+    [
+      "env",
+      "LD_LIBRARY_PATH=$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+      "build/ext007-toolchain-20261101/root/usr/bin/g++",
+      "-std=c++20",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-Iinclude",
+      "build/stage18-transport-d517/transport.cpp",
+      "src/timing/clock.cpp",
+      "-pthread",
+      "-ldl",
+      "-o",
+      "build/stage18-transport-d517/baseline"
+    ],
+    [
+      "env",
+      "LD_LIBRARY_PATH=$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+      "build/ext007-toolchain-20261101/root/usr/bin/g++",
+      "-std=c++20",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-Ibuild/stage18-transport-d517/candidate/include",
+      "-Iinclude",
+      "build/stage18-transport-d517/transport.cpp",
+      "src/timing/clock.cpp",
+      "-pthread",
+      "-ldl",
+      "-o",
+      "build/stage18-transport-d517/candidate-bin"
+    ]
+  ],
+  "compiler": "provisioned GNU16.1.1",
+  "diagnostic_only": true,
+  "files": {
+    "baseline": {
+      "sha256": "090cc6c1786258d18264dad17077a79726a416d6c6e06e5c8146b834d431e0c8",
+      "size_bytes": 28656
+    },
+    "baseline.hpp": {
+      "sha256": "39dcce3a9b8ced9ecba94d01b4c4b0cebca82ea24c610965b5cce79c830b9d08",
+      "size_bytes": 9210
+    },
+    "candidate": {
+      "sha256": "2c72f17a88b699668e312c18ee31da95b55d2ea860ca0f0aab1ce5fdafc6e862",
+      "size_bytes": 28656
+    },
+    "candidate.hpp": {
+      "sha256": "0490b28f3a56c77c4e14fe5dee23aae0bc8411e3ef1739d29b9988a4c299788f",
+      "size_bytes": 9673
+    },
+    "prospective-plan.md": {
+      "sha256": "ad6c6d76157abfa84a52ad54ed98db9f8fb3f124de8f478ccd5976bd4cfac54c",
+      "size_bytes": 2499
+    },
+    "run_transport_d517.py": {
+      "sha256": "d63b0f8a0bf45c9a2a59829ffcdfbb7b3b89a74de5ef9e532b2e7408d2efd1ef",
+      "size_bytes": 4320
+    },
+    "transport.cpp": {
+      "sha256": "6f0bb39dad42ae44042847f279482a1a7fdc21aa0f1ef06439e3ffb040619f67",
+      "size_bytes": 4200
+    }
+  },
+  "qualification_authority": false,
+  "source_revision": "fb510fa9"
+}

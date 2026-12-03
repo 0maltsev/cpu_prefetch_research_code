@@ -1,0 +1,30 @@
+{
+  "schema_version": "cpu-prefetch-stage18-one-additional-attempt-instruction/1",
+  "decision": "D519",
+  "owner_request_verbatim": "fix it and start new run",
+  "predecessor_invocation": "24e8c0dc63a14b4695ddfef4d9edf325",
+  "source_policy": "SAME_D507_D511_BYTE_IDENTICAL_RETAINED_SOURCES",
+  "scientific_declaration_unchanged": true,
+  "source_redraw_permitted": false,
+  "replacement_attempts": 1,
+  "runtime_namespace": "05",
+  "new_operational_cap_seconds": 345600,
+  "article_target_utc": "2026-12-09T21:00:00Z",
+  "clock_limits_and_counts_unchanged": false,
+  "qualified_active_pacing_and_private_loader_required": true,
+  "preserve_all_predecessors": true,
+  "os_tuning_or_reboot_authorized_here": false,
+  "automatic_retry_allowed": false,
+  "qualification_and_exact_admission_required": true,
+  "measurement_authority": false,
+  "accepted_scientific_amendment": "D518_CLOCK-QUAL-LMRV2-DEMO-ONLY",
+  "owner_scientific_acceptance_verbatim": "Approve D518 exploratory clock policy",
+  "clock_counts_and_per_core_limits_unchanged": true,
+  "clock_policy_id": "CLOCK-QUAL-LMRV2-DEMO-ONLY",
+  "clock_policy_limits": {
+    "interval_width_picoseconds": 500000,
+    "offset_lower_picoseconds": -250000,
+    "offset_upper_picoseconds": 250000,
+    "midpoint_range_twice_picoseconds": 200000
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "baseline_image_reused_from_first_contrast": "2c72f17a88b699668e312c18ee31da95b55d2ea860ca0f0aab1ce5fdafc6e862",
+  "command": [
+    "env",
+    "LD_LIBRARY_PATH=$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "build/ext007-toolchain-20261101/root/usr/bin/g++",
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-Ibuild/stage18-transport-d517-compact/candidate/include",
+    "-Iinclude",
+    "build/stage18-transport-d517-compact/transport.cpp",
+    "src/timing/clock.cpp",
+    "-pthread",
+    "-ldl",
+    "-o",
+    "build/stage18-transport-d517-compact/candidate-bin"
+  ],
+  "comparison": "ARRIVAL_FIRST_THREE_LINE_VS_ARRIVAL_FIRST_ONE_LINE",
+  "compiler": "provisioned GNU16.1.1",
+  "diagnostic_only": true,
+  "files": {
+    "baseline": {
+      "sha256": "2c72f17a88b699668e312c18ee31da95b55d2ea860ca0f0aab1ce5fdafc6e862",
+      "size_bytes": 28656
+    },
+    "baseline.hpp": {
+      "sha256": "0490b28f3a56c77c4e14fe5dee23aae0bc8411e3ef1739d29b9988a4c299788f",
+      "size_bytes": 9673
+    },
+    "candidate": {
+      "sha256": "e525233da7db7157a1e273a135dfd172661fd01e71ba19a54c1362d491c3f717",
+      "size_bytes": 28656
+    },
+    "candidate.hpp": {
+      "sha256": "e3beb7dc7ceca36b7219d3b81472105117d006ad8c3ba014fc57b07319c991f8",
+      "size_bytes": 9142
+    },
+    "prospective-plan.md": {
+      "sha256": "adc673e0f58c96a655502099b6146ac98a149658aab862610bd04449b6c9f160",
+      "size_bytes": 3700
+    },
+    "run_transport_d517.py": {
+      "sha256": "c19f7de7c7dbd25fdec6224428fbe4fb89371f37fcbb7787966cc933020b5a95",
+      "size_bytes": 4328
+    },
+    "transport.cpp": {
+      "sha256": "6f0bb39dad42ae44042847f279482a1a7fdc21aa0f1ef06439e3ffb040619f67",
+      "size_bytes": 4200
+    }
+  },
+  "qualification_authority": false,
+  "source_revision": "fb510fa9"
+}

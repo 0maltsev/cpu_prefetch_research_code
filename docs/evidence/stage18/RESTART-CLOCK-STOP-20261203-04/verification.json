@@ -1,0 +1,18 @@
+{
+  "capture_count": 0,
+  "far_forward_midpoint_range_ns": 52,
+  "far_qualification": "FAIL",
+  "far_width_range_ns": [
+    248,
+    347
+  ],
+  "near_qualification": "PASS",
+  "normal_helper_cleanup_verified": true,
+  "reader_sha256": "b6b6aa72ac0c99a8ab37f32e0032130508ab8bf05f221855497b055dcfc1bd57",
+  "restart_performed": false,
+  "restoration_verified": true,
+  "scientific_data_deleted": false,
+  "source_count_verified": 72,
+  "status": "STOP_OBSERVATION_VERIFIED",
+  "stopped_status_sha256": "19eb6fe897980572a1e8f84b8bc53a29e6857d579cf63cff0496f58d4935f15e"
+}

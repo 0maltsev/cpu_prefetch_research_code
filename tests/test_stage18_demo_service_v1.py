@@ -87,6 +87,7 @@ class Fixture:
         class Preparation:
             def __init__(self,**kwargs):
                 assert kwargs['source_revision']=='c'*40
+                fixture.native_source_revision=kwargs['source_revision']
                 events.append('native.prepare');self._root=kwargs['output_root'];self._until=kwargs['deadline_ns'];self._output_fd=17
                 self.scope=dict(scope='SOFTWARE');fixture.preparation=self
             def spawn_waiting(self,**kwargs):
@@ -145,7 +146,8 @@ class Fixture:
                 events.append('exit.execute');assert fixture.session.ran and fixture.platform.closed and fixture.waiting._closed
                 return dict(status='STOPPED',final_family_complete=False,controller_process_exit_verified=False)
         def q15_prepare(**kwargs):
-            assert kwargs['source_revision']=='b'*40
+            assert kwargs['source_revision']=='d'*40
+            fixture.q15_source_revision=kwargs['source_revision']
             events.append('q15.prepare')
             completed=object.__new__(physical.CompletedQ15)
             def proof():
@@ -179,7 +181,7 @@ class Fixture:
             images={key:object() for key in ('cpu_prefetch_stage18_worker','cpu_prefetch_stage18_pilot_exact_tool',
                                         'cpu_prefetch_q15_clock_qualification_tool','cpu_prefetch_runner')},
             codec=object(),reference_joiner=object(),codec_owners=(object(),),budget=budget,
-            namespace_admission_sha256=NSHA,profile_sha256=DIGEST,operator_revision='a'*40,native_revision='b'*40,worker_revision='c'*40,
+            namespace_admission_sha256=NSHA,profile_sha256=DIGEST,operator_revision='a'*40,native_revision='b'*40,worker_revision='c'*40,runner_revision='d'*40,
             source_revision_sha256=bindings['source_revision_sha256'],original_seven_sha256=bindings['original_seven_sha256'],
             raw_backend=Backend(),close=close_admitted,admit_execution=admit,sign=lambda path:path,q15_deadline_ns=None,retained_bank=object(),
             observed_resources=dict(page_bytes=4096))
@@ -340,6 +342,23 @@ class ServiceTests(unittest.TestCase):
         start=json.loads((fixture.root/'campaign/start.json').read_bytes())
         self.assertEqual(start['end_monotonic_ns']-start['started_monotonic_ns'],campaign.CAP_NS)
         self.assertEqual(events.count('execution.admit'),1);self.assertEqual(events.count('native.spawn'),1)
+
+    def test_q15_uses_qualified_runner_while_native_preparation_uses_publication_worker(self):
+        fixture=self.fixture()
+        with fixture.patched():service.execute('run',DIGEST)
+        self.assertEqual(fixture.q15_source_revision,fixture.admitted.runner_revision)
+        self.assertEqual(fixture.native_source_revision,fixture.admitted.worker_revision)
+        self.assertEqual(len({fixture.q15_source_revision,fixture.native_source_revision,
+                              fixture.admitted.native_revision}),3)
+
+    def test_missing_runner_revision_rejects_before_window_or_source_permission(self):
+        fixture=self.fixture();del fixture.admitted.runner_revision
+        with fixture.patched(),self.assertRaisesRegex(service.Error,'complete actual admission'):
+            service.execute('run',DIGEST)
+        self.assertFalse((fixture.root/'campaign').exists())
+        for event in ('source.prepare','native.prepare','q15.prepare'):
+            self.assertNotIn(event,fixture.events)
+        self.assertEqual(fixture.events[-1],'admission.close')
 
     def test_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances(self):
         fixture=self.fixture()

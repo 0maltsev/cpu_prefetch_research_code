@@ -1,0 +1,97 @@
+{
+  "hardware_qualification": false,
+  "measurements": 0,
+  "operational_window_started": false,
+  "q15_fixture": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+    "sha256": "da99f0ef029318d2bf1474c35d4f73605327afe09b06a910c0b144b00b675162",
+    "size_bytes": 590848,
+    "source_clean": true
+  },
+  "q15_tests": 22,
+  "runner_image": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+    "sha256": "c8e8e077ea182bee82dafbc84cf0a27d7e324e684a446c115cb879dfc7e6101a",
+    "size_bytes": 6161400,
+    "source_clean": true
+  },
+  "source_clean": true,
+  "source_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+  "status": "CLEAN_RELEASE_RUNNER_AND_Q15_BOUNDARY_VERIFIED",
+  "strict_codegen_reports": {
+    "discovery_codegen_report.json": {
+      "sha256": "b64f92d834a4b6947ef1075df46e75ec9ad6388f3763f17e2de3b00cf9f1d1cd",
+      "status": "PASS"
+    },
+    "q15_controller_codegen_report.json": {
+      "sha256": "da80853d78faf92e36444ca49fa46de2415385d9572d134db736ee73551acc6c",
+      "status": "PASS"
+    },
+    "q15_probe_codegen_report.json": {
+      "sha256": "c01960186b1f0c5b6d8c853a21917b0621a889e6875d87384a0b052e251599e7",
+      "status": "PASS"
+    },
+    "q15_runtime_codegen_report.json": {
+      "sha256": "a2967af9693696a6b4bdcc1170e9bafade9aae396199bb0568f3f04eec81718e",
+      "status": "PASS"
+    },
+    "queue_codegen_report.json": {
+      "sha256": "34d70a519844c205bbf688a567e07f22aaf8d63ac6dd5291fd3bd3a0bcb4d3d6",
+      "status": "PASS"
+    },
+    "runner_actual_discovery_codegen_report.json": {
+      "sha256": "b64f92d834a4b6947ef1075df46e75ec9ad6388f3763f17e2de3b00cf9f1d1cd",
+      "status": "PASS"
+    },
+    "runner_actual_q15_runtime_codegen_report.json": {
+      "sha256": "d0b4433ea1742e9eb5ab0adb48a6c8a0554f3e3220b5cce0cd307bf0f86701b9",
+      "status": "PASS"
+    },
+    "runner_actual_s180_codegen_report.json": {
+      "sha256": "ee4eb6f59fa8c1daef0894ef72e1c7614f75a8c7e47c3d38a9364db652a2e2a0",
+      "status": "PASS"
+    },
+    "runner_combined_codegen_report.json": {
+      "sha256": "c1030f89c7685bb747df944510468913b297009fa275a3ddd2c045fab3fbb0c2",
+      "status": "PASS"
+    },
+    "runner_relax_codegen_report.json": {
+      "sha256": "85f51ff94b7c62e3034bae2b1cd636f2f0c7a4d1e9eb4155f5a44e165c527652",
+      "status": "PASS"
+    },
+    "s180_codegen_report.json": {
+      "sha256": "ee4eb6f59fa8c1daef0894ef72e1c7614f75a8c7e47c3d38a9364db652a2e2a0",
+      "status": "PASS"
+    },
+    "software_prefetch_mapping_codegen_report.json": {
+      "sha256": "880930d06ed6e28a6c295f5406b31c4b2d6d0087625cea92054a01246cdd78e4",
+      "status": "PASS"
+    },
+    "software_prefetch_t0_mapping_codegen_report.json": {
+      "sha256": "5a6b49397aae92ca604251b4dc9956b9a91b75212ab8067fb264d4a061300830",
+      "status": "PASS"
+    },
+    "storage_codegen_report.json": {
+      "sha256": "72c17387a68c71dd3751c2e8b084ef5cceb4944ac71191d6da06b940559b0224",
+      "status": "PASS"
+    },
+    "timing_codegen_report.json": {
+      "sha256": "19606e89961446e40ad2cb2ed62a3ed0d6e22e23c49a25683779673196768093",
+      "status": "PASS"
+    },
+    "workload_codegen_report.json": {
+      "sha256": "25fce3eac6a7f3ad3a4fdc31e39b7debb8377d1b910e6d3ca09caa06b844d7f7",
+      "status": "PASS"
+    }
+  }
+}

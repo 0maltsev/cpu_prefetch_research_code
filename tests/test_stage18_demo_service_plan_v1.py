@@ -1,5 +1,6 @@
 """Prospective admission arithmetic and bounded resource-readback SOFTWARE tests."""
 import copy
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,7 +18,27 @@ import stage18_demo_service_plan_v1 as plan
 
 class PlanTests(unittest.TestCase):
     def setUp(self):
-        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart09-20261204/service-plan.json').read_bytes())
+        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart10-20261204/service-plan.json').read_bytes())
+
+    def test_runtime10_preserves_runtime09_method_and_every_numeric_parameter(self):
+        directory=ROOT/'config/stage18/candidates'
+        previous=json.loads((directory/'demo360-restart09-20261204/service-plan.json').read_bytes())
+        expected=copy.deepcopy(previous)
+        expected['identity']['session_id']='STAGE18-DEMO360-20261202-01/RESTART-10'
+        expected['identity']['family_id']='STAGE18-DEMO360-20261202-01/FAMILY/RESTART-10'
+        expected['measured_budget_sha256']=self.value['measured_budget_sha256']
+        self.assertEqual(self.value,expected)
+        raw=(directory/'demo360-restart10-20261204/measured-budget.json').read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),self.value['measured_budget_sha256'])
+        evidence=json.loads(raw)
+        old=json.loads((directory/'demo360-restart09-20261204/measured-budget.json').read_bytes())
+        caveat=evidence['caveats'][-1]
+        self.assertIn('D527',caveat);self.assertIn('runtime10',caveat)
+        expected=copy.deepcopy(old);expected['caveats'].append(caveat)
+        parameters={key:item for key,item in self.value.items() if key!='measured_budget_sha256'}
+        expected['plan_parameters_sha256']=hashlib.sha256(json.dumps(
+            parameters,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+        self.assertEqual(evidence,expected)
 
     def test_complete_plan_and_all_bound_component_evidence(self):
         self.assertEqual(plan.validate(self.value),self.value)

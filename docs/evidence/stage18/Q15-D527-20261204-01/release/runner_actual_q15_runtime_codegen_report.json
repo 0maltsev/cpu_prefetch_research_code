@@ -1,0 +1,167 @@
+{
+  "binary_sha256": "c8e8e077ea182bee82dafbc84cf0a27d7e324e684a446c115cb879dfc7e6101a",
+  "extent_reader_sha256": "7a6911021ef04f429b3ea0a4af625dbc83243236c2db0cb0f14ea2d5e888c8d6",
+  "finished_realtime_ns": 1796414625333557469,
+  "initial_rejection_sha256": "6bb8c878fd6d182765fcffa814d17e5de7b0a4a1d3d2eaa8a1cb9216b5dcdaeb",
+  "mutant_sha256": "a880c11190bda3d05446bb33b6acf601de4d9d856a9e169109a36feb5c393c64",
+  "original_checker_sha256": "5fc6119d01cbf5d557753210ad10345bcc291d60ccfd2898c8ca4f657b0b1729",
+  "scope": "SAME_Q15_RULES_EXACT_ELF_SYMBOL_EXTENTS",
+  "started_realtime_ns": 1796414625010644622,
+  "status": "PASS",
+  "tools": {
+    "GNU_OBJDUMP": {
+      "symbols": {
+        "cpu_prefetch_q15_pointer_counted_region": {
+          "address": 4410032,
+          "argv": [
+            "/usr/bin/objdump",
+            "--disassemble",
+            "--demangle",
+            "--no-show-raw-insn",
+            "--start-address=0x434ab0",
+            "--stop-address=0x434b5b",
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_runner"
+          ],
+          "body": "  434ab0:\ttest   %rdi,%rdi\n  434ab3:\tje     434b50 <cpu_prefetch_q15_pointer_counted_region+0xa0>\n  434ab9:\tpush   %r15\n  434abb:\tmov    %rcx,%r15\n  434abe:\tpush   %r14\n  434ac0:\tmov    %rdx,%r14\n  434ac3:\tpush   %r12\n  434ac5:\tmov    %r8d,%r12d\n  434ac8:\tpush   %rbp\n  434ac9:\tmov    %esi,%ebp\n  434acb:\tpush   %rbx\n  434acc:\tmov    %rdi,%rbx\n  434acf:\tsub    $0x20,%rsp\n  434ad3:\tmov    (%rdi),%rax\n  434ad6:\tcall   *0x20(%rax)\n  434ad9:\txor    %edx,%edx\n  434adb:\txor    %ecx,%ecx\n  434add:\ttest   %al,%al\n  434adf:\tjne    434af8 <cpu_prefetch_q15_pointer_counted_region+0x48>\n  434ae1:\tadd    $0x20,%rsp\n  434ae5:\tmov    %rdx,%rax\n  434ae8:\tmov    %rcx,%rdx\n  434aeb:\tpop    %rbx\n  434aec:\tpop    %rbp\n  434aed:\tpop    %r12\n  434aef:\tpop    %r14\n  434af1:\tpop    %r15\n  434af3:\tret\n  434af4:\tnopl   0x0(%rax)\n  434af8:\tmov    %r12d,%edx\n  434afb:\tmov    %r14,%rsi\n  434afe:\tmov    %r15,%rdi\n  434b01:\tcall   40aa20 <cpu_prefetch_q15_pointer_counted_traversal>\n  434b06:\txor    %edx,%edx\n  434b08:\tmov    %ebp,%esi\n  434b0a:\tmov    %rbx,%rdi\n  434b0d:\tmov    %dx,0x14(%rsp)\n  434b12:\tmov    %eax,%eax\n  434b14:\tmovabs $0xffffffffffff,%rdx\n  434b1e:\tmovl   $0x0,0x10(%rsp)\n  434b26:\tand    0x10(%rsp),%rdx\n  434b2b:\tshl    $0x10,%rdx\n  434b2f:\tmov    %rax,(%rsp)\n  434b33:\tmov    (%rbx),%rax\n  434b36:\tmov    %rdx,%rcx\n  434b39:\tmov    $0x1,%cl\n  434b3b:\tmov    %rcx,0x8(%rsp)\n  434b40:\tcall   *0x28(%rax)\n  434b43:\tmov    0x8(%rsp),%rcx\n  434b48:\tmov    (%rsp),%rdx\n  434b4c:\tmov    %al,%ch\n  434b4e:\tjmp    434ae1 <cpu_prefetch_q15_pointer_counted_region+0x31>\n  434b50:\txor    %edx,%edx\n  434b52:\txor    %ecx,%ecx\n  434b54:\tmov    %rdx,%rax\n  434b57:\tmov    %rcx,%rdx\n  434b5a:\tret",
+          "body_sha256": "24716fc86b56f560cacb42df126a45f185be85e61a52835ef7767df87d1e0574",
+          "call_count": 3,
+          "forbidden_operation_count": 0,
+          "size_bytes": 171,
+          "status": "PASS",
+          "traversal_call_count": 1
+        },
+        "cpu_prefetch_q15_pointer_counted_region_mutant": {
+          "address": 7056,
+          "argv": [
+            "/usr/bin/objdump",
+            "--disassemble",
+            "--demangle",
+            "--no-show-raw-insn",
+            "--start-address=0x1b90",
+            "--stop-address=0x1c43",
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_q15_runtime_codegen_mutant"
+          ],
+          "body": "    1b90:\ttest   %rdi,%rdi\n    1b93:\tje     1c38 <cpu_prefetch_q15_pointer_counted_region_mutant+0xa8>\n    1b99:\tpush   %r15\n    1b9b:\tmov    %r8d,%r15d\n    1b9e:\tpush   %r14\n    1ba0:\tmov    %rcx,%r14\n    1ba3:\tpush   %r12\n    1ba5:\tmov    %esi,%r12d\n    1ba8:\tpush   %rbp\n    1ba9:\tmov    %rdx,%rbp\n    1bac:\tpush   %rbx\n    1bad:\tmov    %rdi,%rbx\n    1bb0:\tsub    $0x20,%rsp\n    1bb4:\tmov    (%rdi),%rax\n    1bb7:\tcall   *0x20(%rax)\n    1bba:\txor    %edx,%edx\n    1bbc:\txor    %ecx,%ecx\n    1bbe:\ttest   %al,%al\n    1bc0:\tjne    1bd8 <cpu_prefetch_q15_pointer_counted_region_mutant+0x48>\n    1bc2:\tadd    $0x20,%rsp\n    1bc6:\tmov    %rdx,%rax\n    1bc9:\tmov    %rcx,%rdx\n    1bcc:\tpop    %rbx\n    1bcd:\tpop    %rbp\n    1bce:\tpop    %r12\n    1bd0:\tpop    %r14\n    1bd2:\tpop    %r15\n    1bd4:\tret\n    1bd5:\tnopl   (%rax)\n    1bd8:\tmov    %r15d,%edx\n    1bdb:\tmov    %rbp,%rsi\n    1bde:\tmov    %r14,%rdi\n    1be1:\tprefetcht0 0x0(%rbp)\n    1be5:\tcall   2420 <cpu_prefetch_q15_pointer_counted_traversal>\n    1bea:\txor    %edx,%edx\n    1bec:\tmov    %r12d,%esi\n    1bef:\tmov    %rbx,%rdi\n    1bf2:\tmov    %dx,0x14(%rsp)\n    1bf7:\tmov    %eax,%eax\n    1bf9:\tmovabs $0xffffffffffff,%rdx\n    1c03:\tmovl   $0x0,0x10(%rsp)\n    1c0b:\tand    0x10(%rsp),%rdx\n    1c10:\tshl    $0x10,%rdx\n    1c14:\tmov    %rax,(%rsp)\n    1c18:\tmov    (%rbx),%rax\n    1c1b:\tmov    %rdx,%rcx\n    1c1e:\tmov    $0x1,%cl\n    1c20:\tmov    %rcx,0x8(%rsp)\n    1c25:\tcall   *0x28(%rax)\n    1c28:\tmov    0x8(%rsp),%rcx\n    1c2d:\tmov    (%rsp),%rdx\n    1c31:\tmov    %al,%ch\n    1c33:\tjmp    1bc2 <cpu_prefetch_q15_pointer_counted_region_mutant+0x32>\n    1c35:\tnopl   (%rax)\n    1c38:\txor    %edx,%edx\n    1c3a:\txor    %ecx,%ecx\n    1c3c:\tmov    %rdx,%rax\n    1c3f:\tmov    %rcx,%rdx\n    1c42:\tret",
+          "body_sha256": "eff748ba47f5ebe9d80eef846d9da6e31468857fcc9044bb08589b1ef2279194",
+          "reason": "cpu_prefetch_q15_pointer_counted_region_mutant contains forbidden operations: ['prefetcht0']",
+          "size_bytes": 179,
+          "status": "EXPECTED_REJECTION"
+        },
+        "cpu_prefetch_q15_regular_counted_region": {
+          "address": 4409856,
+          "argv": [
+            "/usr/bin/objdump",
+            "--disassemble",
+            "--demangle",
+            "--no-show-raw-insn",
+            "--start-address=0x434a00",
+            "--stop-address=0x434aa3",
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_runner"
+          ],
+          "body": "  434a00:\ttest   %rdi,%rdi\n  434a03:\tje     434a98 <cpu_prefetch_q15_regular_counted_region+0x98>\n  434a09:\tpush   %r15\n  434a0b:\tmov    %rcx,%r15\n  434a0e:\tpush   %r14\n  434a10:\tmov    %rdx,%r14\n  434a13:\tpush   %rbp\n  434a14:\tmov    %rdi,%rbp\n  434a17:\tpush   %rbx\n  434a18:\tmov    %esi,%ebx\n  434a1a:\tsub    $0x28,%rsp\n  434a1e:\tmov    (%rdi),%rax\n  434a21:\tcall   *0x20(%rax)\n  434a24:\txor    %edx,%edx\n  434a26:\txor    %ecx,%ecx\n  434a28:\ttest   %al,%al\n  434a2a:\tjne    434a40 <cpu_prefetch_q15_regular_counted_region+0x40>\n  434a2c:\tadd    $0x28,%rsp\n  434a30:\tmov    %rdx,%rax\n  434a33:\tmov    %rcx,%rdx\n  434a36:\tpop    %rbx\n  434a37:\tpop    %rbp\n  434a38:\tpop    %r14\n  434a3a:\tpop    %r15\n  434a3c:\tret\n  434a3d:\tnopl   (%rax)\n  434a40:\tmov    %r15,%rsi\n  434a43:\tmov    %r14,%rdi\n  434a46:\tcall   40a9f0 <cpu_prefetch_q15_regular_counted_traversal>\n  434a4b:\txor    %edx,%edx\n  434a4d:\tmov    %ebx,%esi\n  434a4f:\tmov    %rbp,%rdi\n  434a52:\tmov    %dx,0x14(%rsp)\n  434a57:\tmovabs $0xffffffffffff,%rdx\n  434a61:\tmovl   $0x0,0x10(%rsp)\n  434a69:\tand    0x10(%rsp),%rdx\n  434a6e:\tshl    $0x10,%rdx\n  434a72:\tmov    %rax,(%rsp)\n  434a76:\tmov    0x0(%rbp),%rax\n  434a7a:\tmov    %rdx,%rcx\n  434a7d:\tmov    $0x1,%cl\n  434a7f:\tmov    %rcx,0x8(%rsp)\n  434a84:\tcall   *0x28(%rax)\n  434a87:\tmov    0x8(%rsp),%rcx\n  434a8c:\tmov    (%rsp),%rdx\n  434a90:\tmov    %al,%ch\n  434a92:\tjmp    434a2c <cpu_prefetch_q15_regular_counted_region+0x2c>\n  434a94:\tnopl   0x0(%rax)\n  434a98:\txor    %edx,%edx\n  434a9a:\txor    %ecx,%ecx\n  434a9c:\tmov    %rdx,%rax\n  434a9f:\tmov    %rcx,%rdx\n  434aa2:\tret",
+          "body_sha256": "30fa59a4b5626183e3834b0fec32ab45c7bf1b9eedb6cd6d53e99a28cfe38c71",
+          "call_count": 3,
+          "forbidden_operation_count": 0,
+          "size_bytes": 163,
+          "status": "PASS",
+          "traversal_call_count": 1
+        },
+        "cpu_prefetch_q15_regular_counted_region_mutant": {
+          "address": 6832,
+          "argv": [
+            "/usr/bin/objdump",
+            "--disassemble",
+            "--demangle",
+            "--no-show-raw-insn",
+            "--start-address=0x1ab0",
+            "--stop-address=0x1b8b",
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_q15_runtime_codegen_mutant"
+          ],
+          "body": "    1ab0:\ttest   %rdi,%rdi\n    1ab3:\tje     1b80 <cpu_prefetch_q15_regular_counted_region_mutant+0xd0>\n    1ab9:\tsub    $0x48,%rsp\n    1abd:\tmov    (%rdi),%rax\n    1ac0:\tmov    %rbx,0x20(%rsp)\n    1ac5:\tmov    %rdi,%rbx\n    1ac8:\tmov    %rbp,0x28(%rsp)\n    1acd:\tmov    %esi,%ebp\n    1acf:\tmov    %r14,0x38(%rsp)\n    1ad4:\tmov    %rcx,%r14\n    1ad7:\tmov    %r15,0x40(%rsp)\n    1adc:\tmov    %rdx,%r15\n    1adf:\tcall   *0x20(%rax)\n    1ae2:\txor    %edx,%edx\n    1ae4:\txor    %ecx,%ecx\n    1ae6:\ttest   %al,%al\n    1ae8:\tjne    1b10 <cpu_prefetch_q15_regular_counted_region_mutant+0x60>\n    1aea:\tmov    %rdx,%rax\n    1aed:\tmov    0x20(%rsp),%rbx\n    1af2:\tmov    0x28(%rsp),%rbp\n    1af7:\tmov    %rcx,%rdx\n    1afa:\tmov    0x38(%rsp),%r14\n    1aff:\tmov    0x40(%rsp),%r15\n    1b04:\tadd    $0x48,%rsp\n    1b08:\tret\n    1b09:\tnopl   0x0(%rax)\n    1b10:\tmov    %r14,%rsi\n    1b13:\tmov    %r15,%rdi\n    1b16:\tcall   23f0 <cpu_prefetch_q15_regular_counted_traversal>\n    1b1b:\tmov    %r14,%rsi\n    1b1e:\tmov    %r15,%rdi\n    1b21:\tmov    %rax,%r14\n    1b24:\tcall   23f0 <cpu_prefetch_q15_regular_counted_traversal>\n    1b29:\txor    %edx,%edx\n    1b2b:\tmov    %ebp,%esi\n    1b2d:\tmov    %rbx,%rdi\n    1b30:\tmov    %dx,0x14(%rsp)\n    1b35:\txor    %rax,%r14\n    1b38:\tmovabs $0xffffffffffff,%rdx\n    1b42:\tmovl   $0x0,0x10(%rsp)\n    1b4a:\tand    0x10(%rsp),%rdx\n    1b4f:\tshl    $0x10,%rdx\n    1b53:\tmov    (%rbx),%rax\n    1b56:\tmov    %r14,(%rsp)\n    1b5a:\tmov    %rdx,%rcx\n    1b5d:\tmov    $0x1,%cl\n    1b5f:\tmov    %rcx,0x8(%rsp)\n    1b64:\tcall   *0x28(%rax)\n    1b67:\tmov    0x8(%rsp),%rcx\n    1b6c:\tmov    (%rsp),%rdx\n    1b70:\tmov    %al,%ch\n    1b72:\tjmp    1aea <cpu_prefetch_q15_regular_counted_region_mutant+0x3a>\n    1b77:\tnopw   0x0(%rax,%rax,1)\n    1b80:\txor    %edx,%edx\n    1b82:\txor    %ecx,%ecx\n    1b84:\tmov    %rdx,%rax\n    1b87:\tmov    %rcx,%rdx\n    1b8a:\tret",
+          "body_sha256": "f5264f11cf35d29ce7f6dabc20e266d31e88416b4d00aa37b59480c2a5e876b4",
+          "reason": "cpu_prefetch_q15_regular_counted_region_mutant must contain exactly enable/traversal/disable calls; observed calls=[(12, '*0x20(%rax)'), (28, '23f0 <cpu_prefetch_q15_regular_counted_traversal>'), (32, '23f0 <cpu_prefetch_q15_regular_counted_traversal>'), (47, '*0x28(%rax)')] traversal_calls=[(28, '23f0 <cpu_prefetch_q15_regular_counted_traversal>'), (32, '23f0 <cpu_prefetch_q15_regular_counted_traversal>')]",
+          "size_bytes": 219,
+          "status": "EXPECTED_REJECTION"
+        }
+      },
+      "version": "GNU Binutils 2.47"
+    },
+    "LLVM_OBJDUMP": {
+      "symbols": {
+        "cpu_prefetch_q15_pointer_counted_region": {
+          "address": 4410032,
+          "argv": [
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/llvm-objdump",
+            "--disassemble",
+            "--demangle",
+            "--no-show-raw-insn",
+            "--start-address=0x434ab0",
+            "--stop-address=0x434b5b",
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_runner"
+          ],
+          "body": "  434ab0:      \ttestq\t%rdi, %rdi\n  434ab3:      \tje\t0x434b50 <cpu_prefetch_q15_pointer_counted_region+0xa0>\n  434ab9:      \tpushq\t%r15\n  434abb:      \tmovq\t%rcx, %r15\n  434abe:      \tpushq\t%r14\n  434ac0:      \tmovq\t%rdx, %r14\n  434ac3:      \tpushq\t%r12\n  434ac5:      \tmovl\t%r8d, %r12d\n  434ac8:      \tpushq\t%rbp\n  434ac9:      \tmovl\t%esi, %ebp\n  434acb:      \tpushq\t%rbx\n  434acc:      \tmovq\t%rdi, %rbx\n  434acf:      \tsubq\t$0x20, %rsp\n  434ad3:      \tmovq\t(%rdi), %rax\n  434ad6:      \tcallq\t*0x20(%rax)\n  434ad9:      \txorl\t%edx, %edx\n  434adb:      \txorl\t%ecx, %ecx\n  434add:      \ttestb\t%al, %al\n  434adf:      \tjne\t0x434af8 <cpu_prefetch_q15_pointer_counted_region+0x48>\n  434ae1:      \taddq\t$0x20, %rsp\n  434ae5:      \tmovq\t%rdx, %rax\n  434ae8:      \tmovq\t%rcx, %rdx\n  434aeb:      \tpopq\t%rbx\n  434aec:      \tpopq\t%rbp\n  434aed:      \tpopq\t%r12\n  434aef:      \tpopq\t%r14\n  434af1:      \tpopq\t%r15\n  434af3:      \tretq\n  434af4:      \tnopl\t(%rax)\n  434af8:      \tmovl\t%r12d, %edx\n  434afb:      \tmovq\t%r14, %rsi\n  434afe:      \tmovq\t%r15, %rdi\n  434b01:      \tcallq\t0x40aa20 <cpu_prefetch_q15_pointer_counted_traversal>\n  434b06:      \txorl\t%edx, %edx\n  434b08:      \tmovl\t%ebp, %esi\n  434b0a:      \tmovq\t%rbx, %rdi\n  434b0d:      \tmovw\t%dx, 0x14(%rsp)\n  434b12:      \tmovl\t%eax, %eax\n  434b14:      \tmovabsq\t$0xffffffffffff, %rdx   # imm = 0xFFFFFFFFFFFF\n  434b1e:      \tmovl\t$0x0, 0x10(%rsp)\n  434b26:      \tandq\t0x10(%rsp), %rdx\n  434b2b:      \tshlq\t$0x10, %rdx\n  434b2f:      \tmovq\t%rax, (%rsp)\n  434b33:      \tmovq\t(%rbx), %rax\n  434b36:      \tmovq\t%rdx, %rcx\n  434b39:      \tmovb\t$0x1, %cl\n  434b3b:      \tmovq\t%rcx, 0x8(%rsp)\n  434b40:      \tcallq\t*0x28(%rax)\n  434b43:      \tmovq\t0x8(%rsp), %rcx\n  434b48:      \tmovq\t(%rsp), %rdx\n  434b4c:      \tmovb\t%al, %ch\n  434b4e:      \tjmp\t0x434ae1 <cpu_prefetch_q15_pointer_counted_region+0x31>\n  434b50:      \txorl\t%edx, %edx\n  434b52:      \txorl\t%ecx, %ecx\n  434b54:      \tmovq\t%rdx, %rax\n  434b57:      \tmovq\t%rcx, %rdx\n  434b5a:      \tretq",
+          "body_sha256": "555e32c48e02c7b600f1c541093dc861b2b4b7f090f752523901bb0b8985261f",
+          "call_count": 3,
+          "forbidden_operation_count": 0,
+          "size_bytes": 171,
+          "status": "PASS",
+          "traversal_call_count": 1
+        },
+        "cpu_prefetch_q15_pointer_counted_region_mutant": {
+          "address": 7056,
+          "argv": [
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/llvm-objdump",
+            "--disassemble",
+            "--demangle",
+            "--no-show-raw-insn",
+            "--start-address=0x1b90",
+            "--stop-address=0x1c43",
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_q15_runtime_codegen_mutant"
+          ],
+          "body": "    1b90:      \ttestq\t%rdi, %rdi\n    1b93:      \tje\t0x1c38 <cpu_prefetch_q15_pointer_counted_region_mutant+0xa8>\n    1b99:      \tpushq\t%r15\n    1b9b:      \tmovl\t%r8d, %r15d\n    1b9e:      \tpushq\t%r14\n    1ba0:      \tmovq\t%rcx, %r14\n    1ba3:      \tpushq\t%r12\n    1ba5:      \tmovl\t%esi, %r12d\n    1ba8:      \tpushq\t%rbp\n    1ba9:      \tmovq\t%rdx, %rbp\n    1bac:      \tpushq\t%rbx\n    1bad:      \tmovq\t%rdi, %rbx\n    1bb0:      \tsubq\t$0x20, %rsp\n    1bb4:      \tmovq\t(%rdi), %rax\n    1bb7:      \tcallq\t*0x20(%rax)\n    1bba:      \txorl\t%edx, %edx\n    1bbc:      \txorl\t%ecx, %ecx\n    1bbe:      \ttestb\t%al, %al\n    1bc0:      \tjne\t0x1bd8 <cpu_prefetch_q15_pointer_counted_region_mutant+0x48>\n    1bc2:      \taddq\t$0x20, %rsp\n    1bc6:      \tmovq\t%rdx, %rax\n    1bc9:      \tmovq\t%rcx, %rdx\n    1bcc:      \tpopq\t%rbx\n    1bcd:      \tpopq\t%rbp\n    1bce:      \tpopq\t%r12\n    1bd0:      \tpopq\t%r14\n    1bd2:      \tpopq\t%r15\n    1bd4:      \tretq\n    1bd5:      \tnopl\t(%rax)\n    1bd8:      \tmovl\t%r15d, %edx\n    1bdb:      \tmovq\t%rbp, %rsi\n    1bde:      \tmovq\t%r14, %rdi\n    1be1:      \tprefetcht0\t(%rbp)\n    1be5:      \tcallq\t0x2420 <cpu_prefetch_q15_pointer_counted_traversal>\n    1bea:      \txorl\t%edx, %edx\n    1bec:      \tmovl\t%r12d, %esi\n    1bef:      \tmovq\t%rbx, %rdi\n    1bf2:      \tmovw\t%dx, 0x14(%rsp)\n    1bf7:      \tmovl\t%eax, %eax\n    1bf9:      \tmovabsq\t$0xffffffffffff, %rdx   # imm = 0xFFFFFFFFFFFF\n    1c03:      \tmovl\t$0x0, 0x10(%rsp)\n    1c0b:      \tandq\t0x10(%rsp), %rdx\n    1c10:      \tshlq\t$0x10, %rdx\n    1c14:      \tmovq\t%rax, (%rsp)\n    1c18:      \tmovq\t(%rbx), %rax\n    1c1b:      \tmovq\t%rdx, %rcx\n    1c1e:      \tmovb\t$0x1, %cl\n    1c20:      \tmovq\t%rcx, 0x8(%rsp)\n    1c25:      \tcallq\t*0x28(%rax)\n    1c28:      \tmovq\t0x8(%rsp), %rcx\n    1c2d:      \tmovq\t(%rsp), %rdx\n    1c31:      \tmovb\t%al, %ch\n    1c33:      \tjmp\t0x1bc2 <cpu_prefetch_q15_pointer_counted_region_mutant+0x32>\n    1c35:      \tnopl\t(%rax)\n    1c38:      \txorl\t%edx, %edx\n    1c3a:      \txorl\t%ecx, %ecx\n    1c3c:      \tmovq\t%rdx, %rax\n    1c3f:      \tmovq\t%rcx, %rdx\n    1c42:      \tretq",
+          "body_sha256": "370d10a6bcc0f7cd22109fa568c7f8ae9e533bc8075a5ba84c7bfcb1779a4bae",
+          "reason": "cpu_prefetch_q15_pointer_counted_region_mutant contains forbidden operations: ['prefetcht0']",
+          "size_bytes": 179,
+          "status": "EXPECTED_REJECTION"
+        },
+        "cpu_prefetch_q15_regular_counted_region": {
+          "address": 4409856,
+          "argv": [
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/llvm-objdump",
+            "--disassemble",
+            "--demangle",
+            "--no-show-raw-insn",
+            "--start-address=0x434a00",
+            "--stop-address=0x434aa3",
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_runner"
+          ],
+          "body": "  434a00:      \ttestq\t%rdi, %rdi\n  434a03:      \tje\t0x434a98 <cpu_prefetch_q15_regular_counted_region+0x98>\n  434a09:      \tpushq\t%r15\n  434a0b:      \tmovq\t%rcx, %r15\n  434a0e:      \tpushq\t%r14\n  434a10:      \tmovq\t%rdx, %r14\n  434a13:      \tpushq\t%rbp\n  434a14:      \tmovq\t%rdi, %rbp\n  434a17:      \tpushq\t%rbx\n  434a18:      \tmovl\t%esi, %ebx\n  434a1a:      \tsubq\t$0x28, %rsp\n  434a1e:      \tmovq\t(%rdi), %rax\n  434a21:      \tcallq\t*0x20(%rax)\n  434a24:      \txorl\t%edx, %edx\n  434a26:      \txorl\t%ecx, %ecx\n  434a28:      \ttestb\t%al, %al\n  434a2a:      \tjne\t0x434a40 <cpu_prefetch_q15_regular_counted_region+0x40>\n  434a2c:      \taddq\t$0x28, %rsp\n  434a30:      \tmovq\t%rdx, %rax\n  434a33:      \tmovq\t%rcx, %rdx\n  434a36:      \tpopq\t%rbx\n  434a37:      \tpopq\t%rbp\n  434a38:      \tpopq\t%r14\n  434a3a:      \tpopq\t%r15\n  434a3c:      \tretq\n  434a3d:      \tnopl\t(%rax)\n  434a40:      \tmovq\t%r15, %rsi\n  434a43:      \tmovq\t%r14, %rdi\n  434a46:      \tcallq\t0x40a9f0 <cpu_prefetch_q15_regular_counted_traversal>\n  434a4b:      \txorl\t%edx, %edx\n  434a4d:      \tmovl\t%ebx, %esi\n  434a4f:      \tmovq\t%rbp, %rdi\n  434a52:      \tmovw\t%dx, 0x14(%rsp)\n  434a57:      \tmovabsq\t$0xffffffffffff, %rdx   # imm = 0xFFFFFFFFFFFF\n  434a61:      \tmovl\t$0x0, 0x10(%rsp)\n  434a69:      \tandq\t0x10(%rsp), %rdx\n  434a6e:      \tshlq\t$0x10, %rdx\n  434a72:      \tmovq\t%rax, (%rsp)\n  434a76:      \tmovq\t(%rbp), %rax\n  434a7a:      \tmovq\t%rdx, %rcx\n  434a7d:      \tmovb\t$0x1, %cl\n  434a7f:      \tmovq\t%rcx, 0x8(%rsp)\n  434a84:      \tcallq\t*0x28(%rax)\n  434a87:      \tmovq\t0x8(%rsp), %rcx\n  434a8c:      \tmovq\t(%rsp), %rdx\n  434a90:      \tmovb\t%al, %ch\n  434a92:      \tjmp\t0x434a2c <cpu_prefetch_q15_regular_counted_region+0x2c>\n  434a94:      \tnopl\t(%rax)\n  434a98:      \txorl\t%edx, %edx\n  434a9a:      \txorl\t%ecx, %ecx\n  434a9c:      \tmovq\t%rdx, %rax\n  434a9f:      \tmovq\t%rcx, %rdx\n  434aa2:      \tretq",
+          "body_sha256": "5bab9d8ef945ef8410d4e72477ff3de2952ae746ef2dda86662bb89782c126cc",
+          "call_count": 3,
+          "forbidden_operation_count": 0,
+          "size_bytes": 163,
+          "status": "PASS",
+          "traversal_call_count": 1
+        },
+        "cpu_prefetch_q15_regular_counted_region_mutant": {
+          "address": 6832,
+          "argv": [
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/llvm-objdump",
+            "--disassemble",
+            "--demangle",
+            "--no-show-raw-insn",
+            "--start-address=0x1ab0",
+            "--stop-address=0x1b8b",
+            "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_q15_runtime_codegen_mutant"
+          ],
+          "body": "    1ab0:      \ttestq\t%rdi, %rdi\n    1ab3:      \tje\t0x1b80 <cpu_prefetch_q15_regular_counted_region_mutant+0xd0>\n    1ab9:      \tsubq\t$0x48, %rsp\n    1abd:      \tmovq\t(%rdi), %rax\n    1ac0:      \tmovq\t%rbx, 0x20(%rsp)\n    1ac5:      \tmovq\t%rdi, %rbx\n    1ac8:      \tmovq\t%rbp, 0x28(%rsp)\n    1acd:      \tmovl\t%esi, %ebp\n    1acf:      \tmovq\t%r14, 0x38(%rsp)\n    1ad4:      \tmovq\t%rcx, %r14\n    1ad7:      \tmovq\t%r15, 0x40(%rsp)\n    1adc:      \tmovq\t%rdx, %r15\n    1adf:      \tcallq\t*0x20(%rax)\n    1ae2:      \txorl\t%edx, %edx\n    1ae4:      \txorl\t%ecx, %ecx\n    1ae6:      \ttestb\t%al, %al\n    1ae8:      \tjne\t0x1b10 <cpu_prefetch_q15_regular_counted_region_mutant+0x60>\n    1aea:      \tmovq\t%rdx, %rax\n    1aed:      \tmovq\t0x20(%rsp), %rbx\n    1af2:      \tmovq\t0x28(%rsp), %rbp\n    1af7:      \tmovq\t%rcx, %rdx\n    1afa:      \tmovq\t0x38(%rsp), %r14\n    1aff:      \tmovq\t0x40(%rsp), %r15\n    1b04:      \taddq\t$0x48, %rsp\n    1b08:      \tretq\n    1b09:      \tnopl\t(%rax)\n    1b10:      \tmovq\t%r14, %rsi\n    1b13:      \tmovq\t%r15, %rdi\n    1b16:      \tcallq\t0x23f0 <cpu_prefetch_q15_regular_counted_traversal>\n    1b1b:      \tmovq\t%r14, %rsi\n    1b1e:      \tmovq\t%r15, %rdi\n    1b21:      \tmovq\t%rax, %r14\n    1b24:      \tcallq\t0x23f0 <cpu_prefetch_q15_regular_counted_traversal>\n    1b29:      \txorl\t%edx, %edx\n    1b2b:      \tmovl\t%ebp, %esi\n    1b2d:      \tmovq\t%rbx, %rdi\n    1b30:      \tmovw\t%dx, 0x14(%rsp)\n    1b35:      \txorq\t%rax, %r14\n    1b38:      \tmovabsq\t$0xffffffffffff, %rdx   # imm = 0xFFFFFFFFFFFF\n    1b42:      \tmovl\t$0x0, 0x10(%rsp)\n    1b4a:      \tandq\t0x10(%rsp), %rdx\n    1b4f:      \tshlq\t$0x10, %rdx\n    1b53:      \tmovq\t(%rbx), %rax\n    1b56:      \tmovq\t%r14, (%rsp)\n    1b5a:      \tmovq\t%rdx, %rcx\n    1b5d:      \tmovb\t$0x1, %cl\n    1b5f:      \tmovq\t%rcx, 0x8(%rsp)\n    1b64:      \tcallq\t*0x28(%rax)\n    1b67:      \tmovq\t0x8(%rsp), %rcx\n    1b6c:      \tmovq\t(%rsp), %rdx\n    1b70:      \tmovb\t%al, %ch\n    1b72:      \tjmp\t0x1aea <cpu_prefetch_q15_regular_counted_region_mutant+0x3a>\n    1b77:      \tnopw\t(%rax,%rax)\n    1b80:      \txorl\t%edx, %edx\n    1b82:      \txorl\t%ecx, %ecx\n    1b84:      \tmovq\t%rdx, %rax\n    1b87:      \tmovq\t%rcx, %rdx\n    1b8a:      \tretq",
+          "body_sha256": "557cf748665642c1c0af1387927fd00abbf2d29ce257c173585b5c7d34e00e74",
+          "reason": "cpu_prefetch_q15_regular_counted_region_mutant must contain exactly enable/traversal/disable calls; observed calls=[(12, '*0x20(%rax)'), (28, '0x23f0 <cpu_prefetch_q15_regular_counted_traversal>'), (32, '0x23f0 <cpu_prefetch_q15_regular_counted_traversal>'), (47, '*0x28(%rax)')] traversal_calls=[(28, '0x23f0 <cpu_prefetch_q15_regular_counted_traversal>'), (32, '0x23f0 <cpu_prefetch_q15_regular_counted_traversal>')]",
+          "size_bytes": 219,
+          "status": "EXPECTED_REJECTION"
+        }
+      },
+      "version": "LLVM 22.1.6"
+    }
+  }
+}

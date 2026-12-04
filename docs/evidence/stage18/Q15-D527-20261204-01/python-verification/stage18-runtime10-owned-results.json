@@ -1,0 +1,51 @@
+[
+  {
+    "mode": "normal",
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "test_stage18_demo_isolation_v1.EnvironmentTests",
+      "test_stage18_demo_namespace_v1.NamespaceTests",
+      "test_stage18_demo_service_plan_v1.PlanTests",
+      "test_stage18_demo_service_v1.ServiceTests"
+    ],
+    "environment": {
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/tools:/home/omaltsev/research/cpu_prefetch_research_code/tests:/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_ns": 5223904079,
+    "log": "/tmp/stage18-runtime10-owned-normal.log",
+    "log_sha256": "f781f19c3aa5e025e2f90830ce1c85a23cdc3a32c94a71feac28e5cfafae7ee0"
+  },
+  {
+    "mode": "debug",
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/python3",
+      "-X",
+      "dev",
+      "-B",
+      "-m",
+      "unittest",
+      "test_stage18_demo_isolation_v1.EnvironmentTests",
+      "test_stage18_demo_namespace_v1.NamespaceTests",
+      "test_stage18_demo_service_plan_v1.PlanTests",
+      "test_stage18_demo_service_v1.ServiceTests"
+    ],
+    "environment": {
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/tools:/home/omaltsev/research/cpu_prefetch_research_code/tests:/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONMALLOC": "debug"
+    },
+    "exit_code": 0,
+    "elapsed_ns": 6083500695,
+    "log": "/tmp/stage18-runtime10-owned-debug.log",
+    "log_sha256": "a8dcfaa89e3da83932016ba5730fbcbfa1ae803b511348a1873b00689a2190e6"
+  }
+]

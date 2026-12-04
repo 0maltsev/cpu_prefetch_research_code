@@ -1,0 +1,249 @@
+{
+  "bases": [
+    {
+      "path": "/tmp/qualify_stage18_operator_d526.py",
+      "sha256": "b700282418efeac39ac508e008c3a8f19f6226520eec69f7d23c9b6f1277397d"
+    },
+    {
+      "path": "/tmp/install_stage18_operator_d526.py",
+      "sha256": "07b759d84d566584e7c2ce6ce215d1b33f4305310426331ef59176128050f441"
+    },
+    {
+      "path": "/tmp/arm_stage18_restart_d526.py",
+      "sha256": "47440260868d46c7df46694bdf5bed34e476eab5686cdbbc724145f893fc8c15"
+    },
+    {
+      "path": "/tmp/start_stage18_service_d526.py",
+      "sha256": "b1d9a3504080a3cc860d025557f68e16adf90856431daab6e052e29b31509e59"
+    },
+    {
+      "path": "/tmp/check_stage18_service_d526.py",
+      "sha256": "44fe8191638507829a96fa9a102d0235f5f254992aeb982a0d28ded24d7aa87c"
+    },
+    {
+      "path": "/tmp/capture_stage18_restart_d526.py",
+      "sha256": "6cbc56d9013ca36cf8c8d5171ad939be9cb54eb61f050a13ca13a501253826af"
+    }
+  ],
+  "clock_revision": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+  "contract_frozen": true,
+  "deployment_script_enabled": true,
+  "focused_binding_checks": [
+    "qualify_stage18_operator_d527.py: exact recorded script hash",
+    "qualify_stage18_operator_d527.py: enabled frozen contract",
+    "qualify_stage18_operator_d527.py: runner revision stays CLI/source/manifest bound",
+    "qualify_stage18_operator_d527.py: no stale current09 stage",
+    "qualify_stage18_operator_d527.py: required runner CLI",
+    "install_stage18_operator_d527.py: exact recorded script hash",
+    "install_stage18_operator_d527.py: enabled frozen contract",
+    "install_stage18_operator_d527.py: runner revision stays CLI/source/manifest bound",
+    "install_stage18_operator_d527.py: no stale current09 stage",
+    "install_stage18_operator_d527.py: required runner CLI",
+    "check_stage18_service_d527.py: exact recorded script hash",
+    "check_stage18_service_d527.py: enabled frozen contract",
+    "check_stage18_service_d527.py: runner revision stays CLI/source/manifest bound",
+    "check_stage18_service_d527.py: no stale current09 stage",
+    "arm_stage18_restart_d527.py: exact recorded script hash",
+    "arm_stage18_restart_d527.py: enabled frozen contract",
+    "arm_stage18_restart_d527.py: runner revision stays CLI/source/manifest bound",
+    "arm_stage18_restart_d527.py: no stale current09 stage",
+    "arm_stage18_restart_d527.py: required runner CLI",
+    "start_stage18_service_d527.py: exact recorded script hash",
+    "start_stage18_service_d527.py: enabled frozen contract",
+    "start_stage18_service_d527.py: runner revision stays CLI/source/manifest bound",
+    "start_stage18_service_d527.py: no stale current09 stage",
+    "start_stage18_service_d527.py: required runner CLI",
+    "capture_stage18_restart_d527.py: exact recorded script hash",
+    "capture_stage18_restart_d527.py: enabled frozen contract",
+    "capture_stage18_restart_d527.py: runner revision stays CLI/source/manifest bound",
+    "capture_stage18_restart_d527.py: no stale current09 stage",
+    "capture_stage18_restart_d527.py: required runner CLI",
+    "qualifier: full22 matches PASSED22",
+    "qualifier: all6 mandatory named cases",
+    "qualifier: exact direct fixture argv",
+    "qualifier: source runner revision bound",
+    "qualifier: no old05 runner selection",
+    "installer: full22 matches PASSED22",
+    "installer: all6 mandatory named cases",
+    "installer: exact direct fixture argv",
+    "installer: source runner revision bound",
+    "installer: no old05 runner selection",
+    "qualifier loader uses staged runner and two software fixtures",
+    "loader scopes software libraries to fixture rows",
+    "only4 fixture labels use software library path",
+    "qualifier41 commands with direct no-color GTest",
+    "installer/armer41 report contract",
+    "Q15 history follows collection08",
+    "exact70 historical bindings",
+    "exact09 history epoch prefixes",
+    "new production runner copied from staged image",
+    "four image lineages, total14",
+    "installed production environment excludes software libraries",
+    "armer: installation runner binding",
+    "armer: emitted runner receipt",
+    "starter: installation runner binding",
+    "starter: emitted runner receipt",
+    "armer exact completed check runner receipt and empty inactive invocation",
+    "check wrapper pins frozen starter",
+    "Main sealed runner revision matches provided actual commit",
+    "Main worker remains qualified N9",
+    "Main profile5/plan3 matches",
+    "Main exact9 capsule pins plus reservation",
+    "Main Q15 stopped helper exists",
+    "Main Q15 runner and worker lineage remain separate",
+    "Main OBSERVER matches cpu-prefetch-stage18-demo-exit-10.service",
+    "Main UNIT matches cpu-prefetch-stage18-demo-operator-10.service",
+    "Main UNIT matches cpu-prefetch-recovery-stage18-demo-10.service",
+    "Main SCHEMA matches cpu-prefetch-stage18-demo-q15-authorization/11"
+  ],
+  "git_used": false,
+  "historical_epochs": 70,
+  "main_source_sha256_at_review": "1bc7f87033b1695c26a8b7699890e9ce0092a7d32147e758a4d24a008b9ee6af",
+  "native_execution": false,
+  "native_release_inputs_verified": false,
+  "native_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+  "old_static_suite_run": false,
+  "production_images": {
+    "clock_5f": 1,
+    "legacy_aaac": 11,
+    "runner_new": 1,
+    "total": 14,
+    "worker_N9": 1
+  },
+  "q15_boundary_cases": [
+    "Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket",
+    "Q15DynamicFaultWindow.EnableAndDisableFaultsRemainPositiveAndDenyQualification",
+    "Q15DynamicFaultWindow.FaultReadFailureAfterSetupClosesExactlyOnce",
+    "Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce",
+    "Q15DynamicFaultWindow.EntryCpuFailureAfterSetupClosesExactlyOnce",
+    "Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots"
+  ],
+  "q15_expected_total": 22,
+  "q15_fixture": "cpu_prefetch_q15_probe_tests",
+  "q15_fixture_manifest": "docs/evidence/stage18/Q15-D527-20261204-01/software-fixtures.json",
+  "q15_pins_source": "/tmp/runtime10-stopped09-pins.json",
+  "q15_pins_source_sha256": "0971edfec61357aebb20d302397838ea4699b3cb44b73ed4578214a69fc93a32",
+  "q15_stopped_files": {
+    "clock-qualification/completion.json": "b78868f7dc26ff7a1afa1f4228196b536dc4b7f7556c27872c85dee0e764f529",
+    "clock-qualification/far/result.json": "98138965497b64f6fd8ab81a789487c70c6587783e93e7ee23fd518f4dee209f",
+    "clock-qualification/near/result.json": "8e2698c6bc060b49c15862c186316d42607f10eac5039668e0c25d2449daef17",
+    "platform/normal-restoration.json": "7085603c1d2790615e7f6186ffe7581f168802891c07ff4f1102cb6a42f9f569",
+    "q15-qualification/terminal.json": "93ba6e4a0b694aabfbc1e30470c09184c59b0d5d07ff43fb35f34ebf41535cac",
+    "sources/author-complete.json": "91f2a96776b6284613c89b5f8188e496c9492192ac5794a40bb5dadfec0bb470",
+    "sources/failure.json": "3d1630831907a192ef741749499670fc04509f44b048fc9d6974149504173294",
+    "sources/verified-bank.json": "ab9f045b5199db7bb78798a4ac7bacf73d0794e2a1eeddd2b0038121684a599e",
+    "start.json": "dbcefcacd815a589702c04fab8fe71ed83744bb6af2cf4adec4b5ca26cd12eca"
+  },
+  "q15_stopped_reservation_sha256": "12071333a56cb8eeea76a66a16735469ffcdf901a6e2f2c7c9c9030f09487e36",
+  "q15_total_rule": "observed PASSED and full run counts both22, confirmed by Main; manifest test_count agrees if supplied; all6 named cases OK; no SKIPPED",
+  "qualification_labels": [
+    "isolation-normal",
+    "namespace-normal",
+    "service_admission-normal",
+    "service_plan-normal",
+    "q15_authority-normal",
+    "platform-normal",
+    "exit-normal",
+    "service-normal",
+    "retained_sources-normal",
+    "clocks-normal",
+    "q15_session-normal",
+    "clock_policy-normal",
+    "execution-normal",
+    "finalization-normal",
+    "family-normal",
+    "isolation-debug",
+    "namespace-debug",
+    "service_admission-debug",
+    "service_plan-debug",
+    "q15_authority-debug",
+    "platform-debug",
+    "exit-debug",
+    "service-debug",
+    "retained_sources-debug",
+    "clocks-debug",
+    "q15_session-debug",
+    "clock_policy-debug",
+    "execution-debug",
+    "finalization-debug",
+    "family-debug",
+    "legacy_clock_policy-normal",
+    "legacy_clock_policy-debug",
+    "native_prestart-normal",
+    "native_prestart-debug",
+    "publication_thread-normal",
+    "publication_thread-debug",
+    "q15_boundary-normal",
+    "q15_boundary-debug",
+    "protocol",
+    "corrected-clock-self-test",
+    "private-runtime-resolution"
+  ],
+  "qualification_record_count": 41,
+  "required_runtime_inputs": [
+    "Actual runner Release image/qualified manifest for supplied sealed revision",
+    "Actual Q15 probe fixture and its separate qualified software-fixtures manifest",
+    "Staged software-runtime with the two recorded GTest libraries",
+    "Final clean operator archive and external digests",
+    "Stand41 SOFTWARE checks, root70-epoch capsule verification, actual no-Window admission and complete ETA through Main"
+  ],
+  "runner_manifest": "docs/evidence/stage18/Q15-D527-20261204-01/runner-image.json",
+  "runner_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+  "scripts": [
+    {
+      "path": "/tmp/qualify_stage18_operator_d527.py",
+      "sha256": "6cae8b4e4861307af5e2db349fd8fa394c344593d83d6c091ed64cec5a6e01d9",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/install_stage18_operator_d527.py",
+      "sha256": "86b87c7386ce9aaf318c6a958cbfe6d2ac75201398df2316ebce873665a0015f",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/check_stage18_service_d527.py",
+      "sha256": "4b876fe7d9a2f56126f94c37ded1e3a93709fe44c59424ac80c02ba0b64b3d9c",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/arm_stage18_restart_d527.py",
+      "sha256": "dd09a3e04d83b6768a1651ac642c8fc8d965e8dc19c4c4a10a96938272a8e79e",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/start_stage18_service_d527.py",
+      "sha256": "348160d845fd0b4bd4b3c66b9bc0fce74c04800e77372609a57e800a22ec24ad",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/capture_stage18_restart_d527.py",
+      "sha256": "f64f8344842715fbb5ac96e0e798910543cfc45a6e04f4bd032d99c111fd5da5",
+      "syntax": "COMPILED_ONLY"
+    }
+  ],
+  "software_ld_scope": [
+    "publication_thread-normal",
+    "publication_thread-debug",
+    "q15_boundary-normal",
+    "q15_boundary-debug",
+    "software fixture ldd rows only"
+  ],
+  "software_runtime_libraries": {
+    "libgtest.so.1.17.0": {
+      "sha256": "9c7810a49c91f259b87432fcddb791723cca25dbd6ca432e4a5fbad59524f9be",
+      "size_bytes": 489544
+    },
+    "libgtest_main.so.1.17.0": {
+      "sha256": "64c48e810e47b4763e5d99eea00f09ff6f0ce605b4e72751407073094204b4e1",
+      "size_bytes": 14208
+    }
+  },
+  "software_runtime_provenance": "/home/omaltsev/research/cpu_prefetch_research_code/docs/evidence/stage18/RESTART-LAUNCH-20261204-09/software-dependency-continuation.json",
+  "ssh_used": false,
+  "stand_actions": false,
+  "status": "FROZEN_SCRIPT_CONTRACT_SYNTAX_AND_FOCUSED_BINDINGS_PASSED",
+  "stopped09_invocation": "dfa043625ff440cfa1c514e9583aa275",
+  "tracked_source_edited": false,
+  "verification_scope": "Six syntax compiles and focused source/AST bindings. No old static suite, git, native, deployment, stand or SSH execution.",
+  "worker_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+}

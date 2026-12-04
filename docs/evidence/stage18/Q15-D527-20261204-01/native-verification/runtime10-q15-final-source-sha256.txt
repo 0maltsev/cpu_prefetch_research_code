@@ -1,0 +1,2 @@
+56a1426051c6ed94c087482883c408b28c14629de1bdba1b3bf4dc3118d0ad01  tests/q15_runtime_test.cpp
+2fbf83625223f67dd1ec783ec758253f4e935029b3f427ba2085c6efde10315d  src/platform/q15_runtime.cpp

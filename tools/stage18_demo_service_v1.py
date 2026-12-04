@@ -8,7 +8,7 @@ and permissions. This file provides no JSON-to-admission or retry interface.
 import os
 import sys
 
-PACKAGE = '/opt/cpu-prefetch-stage18-demo-09'
+PACKAGE = '/opt/cpu-prefetch-stage18-demo-10'
 SOURCE = PACKAGE + '/source'
 NATIVE = PACKAGE + '/native'
 SCHEMA = 'cpu-prefetch-stage18-demo-fixed-service/1'
@@ -151,7 +151,7 @@ def _admitted(components, admitted, profile, digest, deadline_ns):
     need(profile['clock_policy']==admitted.plan['clock_policy']
          and profile['clock_policy_sha256']==admitted.plan['clock_policy_sha256'],'same protected plan clock policy required')
     required=('profile','plan','base','declaration','images','codec','reference_joiner','codec_owners','budget',
-              'namespace_admission_sha256','profile_sha256','operator_revision','native_revision','worker_revision',
+              'namespace_admission_sha256','profile_sha256','operator_revision','native_revision','worker_revision','runner_revision',
               'source_revision_sha256','original_seven_sha256','raw_backend','close','admit_execution','sign','q15_deadline_ns',
               'observed_resources','retained_bank')
     need(all(hasattr(admitted,key) for key in required), 'complete actual admission owner required')
@@ -291,7 +291,7 @@ def _run(components, admitted):
             near_deadline_ns=near_deadline_ns,far_deadline_ns=far_deadline_ns)
         window.deadline('q15')
         q15_prepared = components.q15.prepare(platform_owner=platform,clock_owner=clocks,base_validation=admitted.base.view(),
-            source_revision=admitted.native_revision,operator_profile_sha256=admitted.profile_sha256)
+            source_revision=admitted.runner_revision,operator_profile_sha256=admitted.profile_sha256)
         q15_prepared.execute(signer=admitted.sign)
         q15 = q15_prepared.completed()
         window.deadline('q15')

@@ -1,0 +1,154 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 22 tests from 11 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from Q15ProbeDeterminism
+[ RUN      ] Q15ProbeDeterminism.AcceptedMasterSeedKeyOrderAndRawBufferHashMatchGolden
+[       OK ] Q15ProbeDeterminism.AcceptedMasterSeedKeyOrderAndRawBufferHashMatchGolden (3 ms)
+[ RUN      ] Q15ProbeDeterminism.CompleteCycleHasOneIndexPerLineAndZeroFilledRemainder
+[       OK ] Q15ProbeDeterminism.CompleteCycleHasOneIndexPerLineAndZeroFilledRemainder (0 ms)
+[----------] 2 tests from Q15ProbeDeterminism (4 ms total)
+
+[----------] 1 test from Q15ProbeTraversal
+[ RUN      ] Q15ProbeTraversal.RegularAndPointerBodiesCompleteExactDemandedLoads
+[       OK ] Q15ProbeTraversal.RegularAndPointerBodiesCompleteExactDemandedLoads (0 ms)
+[----------] 1 test from Q15ProbeTraversal (0 ms total)
+
+[----------] 1 test from Q15ProbeValidation
+[ RUN      ] Q15ProbeValidation.RejectsMalformedOrNoncyclicBuffersAndInvalidCounts
+[       OK ] Q15ProbeValidation.RejectsMalformedOrNoncyclicBuffersAndInvalidCounts (0 ms)
+[----------] 1 test from Q15ProbeValidation (0 ms total)
+
+[----------] 1 test from Q15ProbeIntegrity
+[ RUN      ] Q15ProbeIntegrity.RequiresFullHashEqualityExactCycleAndExactClosure
+[       OK ] Q15ProbeIntegrity.RequiresFullHashEqualityExactCycleAndExactClosure (0 ms)
+[----------] 1 test from Q15ProbeIntegrity (0 ms total)
+
+[----------] 2 tests from Q15ProbeClassification
+[ RUN      ] Q15ProbeClassification.AppliesRegularAndWherePossiblePointerRulesExactly
+[       OK ] Q15ProbeClassification.AppliesRegularAndWherePossiblePointerRulesExactly (0 ms)
+[ RUN      ] Q15ProbeClassification.FailsClosedOnH1FaultMultiplexOrIntegrityMismatch
+[       OK ] Q15ProbeClassification.FailsClosedOnH1FaultMultiplexOrIntegrityMismatch (0 ms)
+[----------] 2 tests from Q15ProbeClassification (0 ms total)
+
+[----------] 1 test from Q15DynamicProfile
+[ RUN      ] Q15DynamicProfile.PerfRequestAndWorkingSetAreExactAndFailClosed
+[       OK ] Q15DynamicProfile.PerfRequestAndWorkingSetAreExactAndFailClosed (0 ms)
+[----------] 1 test from Q15DynamicProfile (0 ms total)
+
+[----------] 1 test from Q15DynamicMemory
+[ RUN      ] Q15DynamicMemory.FakePreparationUsesRequiredOrderAndExternalInitializer
+[       OK ] Q15DynamicMemory.FakePreparationUsesRequiredOrderAndExternalInitializer (0 ms)
+[----------] 1 test from Q15DynamicMemory (0 ms total)
+
+[----------] 3 tests from Q15DynamicProbe
+[ RUN      ] Q15DynamicProbe.FakePassUsesOneExactCounterLifecycleAndRetainsRawEvidence
+[       OK ] Q15DynamicProbe.FakePassUsesOneExactCounterLifecycleAndRetainsRawEvidence (0 ms)
+[ RUN      ] Q15DynamicProbe.CounterFailureClosesOnceWithoutRetryOrFallback
+[       OK ] Q15DynamicProbe.CounterFailureClosesOnceWithoutRetryOrFallback (0 ms)
+[ RUN      ] Q15DynamicProbe.DisableFailureIsTerminalAndDoesNotRetryTraversal
+[       OK ] Q15DynamicProbe.DisableFailureIsTerminalAndDoesNotRetryTraversal (0 ms)
+[----------] 3 tests from Q15DynamicProbe (1 ms total)
+
+[----------] 6 tests from Q15DynamicFaultWindow
+[ RUN      ] Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket
+=================================================================
+==40==ERROR: AddressSanitizer: heap-use-after-free on address 0x7cd5767e3980 at pc 0x558fe60860f8 bp 0x7ffcdd1ef0c0 sp 0x7ffcdd1ef0b0
+WRITE of size 8 at 0x7cd5767e3980 thread T0
+    #0 0x558fe60860f7 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char>&&) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/basic_string.h:208
+    #1 0x558fe608b12d in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/basic_string.h:767
+    #2 0x558fe611a482 in _ZSt12construct_atINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EQaant20is_unbounded_array_vIT_ErqXgsnwcvPvLi0E_S6_pispcl7declvalIT0_EEEEEPS6_S9_DpOS8_ /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/stl_construct.h:110
+    #3 0x558fe60fe447 in void std::allocator_traits<std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::construct<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/alloc_traits.h:716
+    #4 0x558fe60fe447 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/vector.tcc:121
+    #5 0x558fe60f3e5a in std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::push_back(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/stl_vector.h:1424
+    #6 0x558fe60a6a20 in record /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:161
+    #7 0x558fe60a5ab5 in unmap /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:149
+    #8 0x558fe613bda9 in cpu_prefetch::platform::Q15PreparedProbeMemory::~Q15PreparedProbeMemory() /home/omaltsev/research/cpu_prefetch_research_code/src/platform/q15_runtime.cpp:446
+    #9 0x558fe60ffa8e in std::default_delete<cpu_prefetch::platform::Q15PreparedProbeMemory>::operator()(cpu_prefetch::platform::Q15PreparedProbeMemory*) const /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/unique_ptr.h:92
+    #10 0x558fe60f4b2f in std::unique_ptr<cpu_prefetch::platform::Q15PreparedProbeMemory, std::default_delete<cpu_prefetch::platform::Q15PreparedProbeMemory> >::~unique_ptr() /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/unique_ptr.h:398
+    #11 0x558fe60e722d in ~Q15DynamicFaultWindow /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:387
+    #12 0x558fe60e9266 in ~Q15DynamicFaultWindow_OpenAndResetFaultsAreOutsideTheCountedBracket_Test /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:420
+    #13 0x558fe60e9285 in ~Q15DynamicFaultWindow_OpenAndResetFaultsAreOutsideTheCountedBracket_Test /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:420
+    #14 0x7f45783e04a6  (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x594a6) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #15 0x7f45783c98ee in testing::TestInfo::Run() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x428ee) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #16 0x7f45783c9b83 in testing::TestSuite::Run() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x42b83) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #17 0x7f45783d71c8 in testing::internal::UnitTestImpl::RunAllTests() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x501c8) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #18 0x7f45783d79e8 in testing::UnitTest::Run() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x509e8) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #19 0x7f4579214069 in main (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest_main.so.1.17.0+0x1069) (BuildId: dc57fdba9a4858551763d55573c1398fb6209888)
+    #20 0x7f4577427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #21 0x7f45774278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #22 0x558fe6071924 in _start (/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_q15_probe_tests+0x2c1924) (BuildId: 3b83ec51c211d68e804ed743345dcfab9ff6af5e)
+
+0x7cd5767e3980 is located 512 bytes inside of 1024-byte region [0x7cd5767e3780,0x7cd5767e3b80)
+freed by thread T0 here:
+    #0 0x7f4578b2e4c1 in operator delete(void*, unsigned long) (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libasan.so.8+0x12e4c1) (BuildId: ee5fbab73143ab257a66a33afe0f038a4af7a74e)
+    #1 0x558fe6120b67 in std::__new_allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::deallocate(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, unsigned long) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/new_allocator.h:183
+    #2 0x558fe60ffe71 in std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::deallocate(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, unsigned long) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/allocator.h:218
+    #3 0x558fe60ffe71 in std::allocator_traits<std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::deallocate(std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, unsigned long) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/alloc_traits.h:689
+    #4 0x558fe60ffe71 in std::_Vector_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_deallocate(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, unsigned long) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/stl_vector.h:398
+    #5 0x558fe60f5273 in std::_Vector_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~_Vector_base() /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/stl_vector.h:378
+    #6 0x558fe60f115d in std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~vector() /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/stl_vector.h:795
+    #7 0x558fe60e71a4 in ~Q15DynamicFaultWindow /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:387
+    #8 0x558fe60e9266 in ~Q15DynamicFaultWindow_OpenAndResetFaultsAreOutsideTheCountedBracket_Test /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:420
+    #9 0x558fe60e9285 in ~Q15DynamicFaultWindow_OpenAndResetFaultsAreOutsideTheCountedBracket_Test /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:420
+    #10 0x7f45783e04a6  (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x594a6) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #11 0x7f45783c98ee in testing::TestInfo::Run() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x428ee) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #12 0x7f45783c9b83 in testing::TestSuite::Run() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x42b83) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #13 0x7f45783d71c8 in testing::internal::UnitTestImpl::RunAllTests() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x501c8) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #14 0x7f45783d79e8 in testing::UnitTest::Run() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x509e8) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #15 0x7f4579214069 in main (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest_main.so.1.17.0+0x1069) (BuildId: dc57fdba9a4858551763d55573c1398fb6209888)
+    #16 0x7f4577427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x7f45774278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #18 0x558fe6071924 in _start (/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_q15_probe_tests+0x2c1924) (BuildId: 3b83ec51c211d68e804ed743345dcfab9ff6af5e)
+
+previously allocated by thread T0 here:
+    #0 0x7f4578b2d341 in operator new(unsigned long) (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libasan.so.8+0x12d341) (BuildId: ee5fbab73143ab257a66a33afe0f038a4af7a74e)
+    #1 0x558fe6121a10 in std::__new_allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::allocate(unsigned long, void const*) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/new_allocator.h:162
+    #2 0x558fe6102a7e in std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::allocate(unsigned long) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/allocator.h:206
+    #3 0x558fe6102a7e in std::allocator_traits<std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::allocate(std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&, unsigned long) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/alloc_traits.h:638
+    #4 0x558fe6102a7e in std::_Vector_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_allocate(unsigned long) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/stl_vector.h:389
+    #5 0x558fe60f65d6 in std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::reserve(unsigned long) /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/vector.tcc:82
+    #6 0x558fe60bdf06 in SetUp /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:401
+    #7 0x7f45783e04a6  (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x594a6) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #8 0x7f45783c96f2 in testing::Test::Run() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x426f2) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #9 0x7f45783c996e in testing::TestInfo::Run() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x4296e) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #10 0x7f45783c9b83 in testing::TestSuite::Run() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x42b83) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #11 0x7f45783d71c8 in testing::internal::UnitTestImpl::RunAllTests() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x501c8) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #12 0x7f45783d79e8 in testing::UnitTest::Run() (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0+0x509e8) (BuildId: 8708846712e6e27f46fd50f1d3854f659cfd6600)
+    #13 0x7f4579214069 in main (/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest_main.so.1.17.0+0x1069) (BuildId: dc57fdba9a4858551763d55573c1398fb6209888)
+    #14 0x7f4577427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #15 0x7f45774278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x558fe6071924 in _start (/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_q15_probe_tests+0x2c1924) (BuildId: 3b83ec51c211d68e804ed743345dcfab9ff6af5e)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:161 in record
+Shadow bytes around the buggy address:
+  0x7cd5767e3700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7cd5767e3780: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7cd5767e3800: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7cd5767e3880: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7cd5767e3900: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+=>0x7cd5767e3980:[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7cd5767e3a00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7cd5767e3a80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7cd5767e3b00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7cd5767e3b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7cd5767e3c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==40==ABORTING

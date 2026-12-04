@@ -1,0 +1,69 @@
+{
+  "schema_version": "cpu-prefetch-q15-probe-codegen/1",
+  "profile_id": "Q15-PROBE-IMPLEMENTATION-PROFILE-v1",
+  "scope": "correctness-only; no PMU, timing, or performance observation",
+  "binary": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_q15_probe_codegen_probe",
+    "sha256": "3494ad01acf7ed7589cbff7b3c2f43a69689f77cca96e0e4475bc324ab10cda4"
+  },
+  "mutant": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_q15_probe_codegen_mutant",
+    "sha256": "a5ce4f76cb179c47cc2b73733359cc92ae58092799f8fcb2198e4675457349df"
+  },
+  "rule_set": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-d527/tools/check_q15_probe_codegen.py",
+    "sha256": "cbcfa2e470ddcc2dc2a3b79b8a2fd1e3d29117e2df383c16411ab276699e6909"
+  },
+  "tools": {
+    "GNU_OBJDUMP": {
+      "status": "PASS",
+      "path": "/usr/bin/objdump",
+      "version": "GNU Binutils 2.47",
+      "regular": {
+        "status": "PASS",
+        "static_demand_load_instruction_count": 1,
+        "forbidden_operation_count": 0,
+        "body_sha256": "5bd6e85ae7bb69e4bf055a0181265121c3d7af2f047b6a6e2d03b73a1d2afa84"
+      },
+      "pointer": {
+        "status": "PASS",
+        "static_demand_load_instruction_count": 1,
+        "forbidden_operation_count": 0,
+        "body_sha256": "e86a53ba2ee7626f1d1a64b9bf81ec5240a4b4dad709813d5f72eba173d2f1ec"
+      },
+      "mutants": {
+        "status": "EXPECTED_REJECTION",
+        "regular_static_demand_load_instruction_count": 2,
+        "pointer_prefetch_instruction_count": 1,
+        "regular_body_sha256": "1d61b889a0faefcd89ad40b7efc6774a1a52be85135abf4f6dd293c9866ceea2",
+        "pointer_body_sha256": "3e62021946497e0003772a762e3b6bd0e41b31d711f1db956fa96c7540e8a0c5"
+      }
+    },
+    "LLVM_OBJDUMP": {
+      "status": "PASS",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/llvm-objdump",
+      "version": "LLVM 22.1.6",
+      "regular": {
+        "status": "PASS",
+        "static_demand_load_instruction_count": 1,
+        "forbidden_operation_count": 0,
+        "body_sha256": "82aea6ae4c73d9481d0820adb2b27b60380d9bbab08a1213fd41153faf3b91f3"
+      },
+      "pointer": {
+        "status": "PASS",
+        "static_demand_load_instruction_count": 1,
+        "forbidden_operation_count": 0,
+        "body_sha256": "b2745b1a6c5b1f39513d59ac176fb8e9f11f87de0a0376c37fec80b6765d7126"
+      },
+      "mutants": {
+        "status": "EXPECTED_REJECTION",
+        "regular_static_demand_load_instruction_count": 2,
+        "pointer_prefetch_instruction_count": 1,
+        "regular_body_sha256": "6abb3a66f27bbce8a3606c5d769d5eb824acbec39711e650bcaafc54fd915358",
+        "pointer_body_sha256": "9119f093c3672cf460cf5032284257f4e9ea25b665e25617a846095f400ce62b"
+      }
+    }
+  },
+  "status": "PASS",
+  "missing_tools": []
+}

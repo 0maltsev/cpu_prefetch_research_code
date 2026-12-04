@@ -1,0 +1,10 @@
+{
+  "deleted_realtime_ns": 1796392722104094962,
+  "failed_evidence_deleted": false,
+  "path": "build/stage18-runtime07/source.tar.gz",
+  "scientific_raw_deleted": false,
+  "sha256": "ef77ced2f9a107a0c5ab1095c60522da36aa424c488c860ac274aa51f92acc5e",
+  "size_bytes": 68192530,
+  "stand_archive_and_installed_source_retained": true,
+  "verified_installation_sha256": "5cb75ace08ec43bcf00477aa06ac341892d16ceb6512cc7b3f0df86f55379e64"
+}

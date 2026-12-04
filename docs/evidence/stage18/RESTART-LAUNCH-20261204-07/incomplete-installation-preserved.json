@@ -1,0 +1,13 @@
+{
+  "historical_evidence_deleted": false,
+  "loader_receipt": "/home/omaltsev/stage18-software-preparation/operator-d523-20261204-07/installation-failed-custody-01/private-runtime-loader.json",
+  "loader_sha256": "f6bf793ecd7f69785e520452afc6fd4775e387c6cf7b49ba2b1f3e42abd2125f",
+  "package": "/opt/cpu-prefetch-stage18-demo-07-incomplete-receipt-20261204",
+  "profile_file_count": 10854,
+  "profile_sha256": "0da1b50752494921fec73898880bf493d52a3a3edf2c2c1ee84337e79f040efd",
+  "qualified_code_changed": false,
+  "realtime_ns": 1796392403046581067,
+  "scientific_measurements": 0,
+  "status": "UNSTARTED_PARTIAL_INSTALLATION_AND_RECEIPT_PRESERVED",
+  "window_started": false
+}

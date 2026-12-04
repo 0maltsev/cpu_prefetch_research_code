@@ -1,0 +1,22 @@
+{
+  "bytes_released": 892584678,
+  "clean_release_retained": true,
+  "deleted_realtime_ns": 1796391698106484006,
+  "failed_evidence_deleted": false,
+  "removed_software_builds": [
+    {
+      "path": "/tmp/d522-native-asan",
+      "size_bytes": 629430301
+    },
+    {
+      "path": "/tmp/d522-native-tsan",
+      "size_bytes": 258653201
+    },
+    {
+      "path": "/tmp/d522-native-wire-software",
+      "size_bytes": 4501176
+    }
+  ],
+  "scientific_raw_deleted": false,
+  "verification_logs_retained": true
+}

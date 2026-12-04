@@ -1,0 +1,9 @@
+{
+  "clean_source": true,
+  "clock_revision": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+  "operator_revision": "cc80c8c8afe0b22b32e1239feb4e17c8b08a5646",
+  "scientific_data_transferred_to_pc": false,
+  "source_archive_sha256": "ef77ced2f9a107a0c5ab1095c60522da36aa424c488c860ac274aa51f92acc5e",
+  "source_archive_size_bytes": 68192530,
+  "stand_stage": "/home/omaltsev/stage18-software-preparation/operator-d523-20261204-07"
+}

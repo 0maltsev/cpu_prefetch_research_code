@@ -1,0 +1,11 @@
+{
+  "clean_source": true,
+  "clock_revision": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+  "operator_revision": "cd1cf8f4e94c1cb4ad92121a7b273eaff9ba8787",
+  "runner_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+  "scientific_data_transferred_to_pc": false,
+  "source_archive_sha256": "efedbe06928e5284ac74c6172d37917ebd15d5e442e8a30793ba817952a05061",
+  "source_archive_size_bytes": 70066211,
+  "stand_stage": "/home/omaltsev/stage18-software-preparation/operator-d527-20261204-10",
+  "worker_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+}

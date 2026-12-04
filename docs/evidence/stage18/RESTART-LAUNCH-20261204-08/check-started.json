@@ -1,0 +1,21 @@
+{
+  "action": "check",
+  "clock_revision": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+  "installation_sha256": "4b5c05fdfa6611ddc7d261e9ef914c2baf5eed13f14ec2e2e682525ae03a306d",
+  "observed_realtime_ns": 1796402450307764479,
+  "operator_revision": "c744d3d266e53488d0acd23ef917f5a9813161a1",
+  "profile_sha256": "424602da3d631675063d6caa695ecc5c9c2843389f8b349929de49da84e3b625",
+  "unit": {
+    "ActiveState": "activating",
+    "ControlPID": "0",
+    "DropInPaths": "",
+    "ExecMainStatus": "0",
+    "ExecStart": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-08/stage18_demo_service_v1.py check --profile-sha256 424602da3d631675063d6caa695ecc5c9c2843389f8b349929de49da84e3b625 ; ignore_errors=no ; start_time=[Fri 2026-12-04 19:40:50 MSK] ; stop_time=[n/a] ; pid=618383 ; code=(null) ; status=0/0 }",
+    "FragmentPath": "/run/systemd/system/cpu-prefetch-stage18-demo-operator-08.service",
+    "InvocationID": "025708824adf42289cb8526f676b9252",
+    "MainPID": "618383",
+    "NeedDaemonReload": "no",
+    "OnFailure": "",
+    "OnSuccess": ""
+  }
+}

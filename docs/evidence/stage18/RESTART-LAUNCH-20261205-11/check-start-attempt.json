@@ -1,0 +1,24 @@
+{
+  "action": "check",
+  "automatic_retry": false,
+  "before": {
+    "ActiveState": "inactive",
+    "ControlPID": "0",
+    "DropInPaths": "",
+    "ExecMainStatus": "0",
+    "ExecStart": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-11/stage18_demo_service_v1.py check --profile-sha256 67efa1fe303f69df4f63ee0c5ffdeb9408f949e481897cc2eeb1ab2d274c3d44 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+    "FragmentPath": "/run/systemd/system/cpu-prefetch-stage18-demo-operator-11.service",
+    "InvocationID": "",
+    "MainPID": "0",
+    "NeedDaemonReload": "no",
+    "OnFailure": "",
+    "OnSuccess": ""
+  },
+  "clock_revision": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+  "installation_sha256": "4d0454c7f1afcc5e4b201a7e194fe400bb2dc543f080f8d085eede89ecf31afb",
+  "operator_revision": "8434461cd99374814e2be37920d33bd0a17f5aa3",
+  "profile_sha256": "67efa1fe303f69df4f63ee0c5ffdeb9408f949e481897cc2eeb1ab2d274c3d44",
+  "requested_realtime_ns": 1796422880877747363,
+  "runner_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+  "worker_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+}

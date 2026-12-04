@@ -1,0 +1,572 @@
+
+build/stage18-native-release-build-d518/cpu_prefetch_q15_clock_qualification_tool:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000044210 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)>:
+   44210:	sub    $0x1b8,%rsp
+   44217:	xor    %r10d,%r10d
+   4421a:	mov    %rbx,0x188(%rsp)
+   44222:	mov    %rdi,%rbx
+   44225:	lea    0x4f(%rsp),%rdi
+   4422a:	mov    %r12,0x198(%rsp)
+   44232:	mov    %esi,%r12d
+   44235:	mov    %r15,0x1b0(%rsp)
+   4423d:	mov    %rdx,%r15
+   44240:	mov    %rbp,0x190(%rsp)
+   44248:	mov    %fs:0x28,%rbp
+   44251:	mov    %rbp,0x178(%rsp)
+   44259:	mov    %rcx,%rbp
+   4425c:	mov    %rcx,0x50(%rsp)
+   44261:	mov    %r10w,0x58(%rsp)
+   44267:	call   54160 <cpu_prefetch::platform::LinuxOwnerMemoryOperations::bind_current_thread(unsigned int) const>
+   4426c:	test   %rax,%rax
+   4426f:	jne    44279 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x69>
+   44271:	test   %edx,%edx
+   44273:	je     443c8 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x1b8>
+   44279:	pxor   %xmm0,%xmm0
+   4427d:	movups %xmm0,(%rbx)
+   44280:	movups %xmm0,0x10(%rbx)
+   44284:	movups %xmm0,0x20(%rbx)
+   44288:	movups %xmm0,0x30(%rbx)
+   4428c:	movups %xmm0,0x40(%rbx)
+   44290:	lea    0x10(%rbp),%rax
+   44294:	mov    %rax,0x10(%rsp)
+   44299:	lock subq $0x1,0x10(%rbp)
+   4429f:	call   4370 <pthread_self@plt>
+   442a4:	lea    0x60(%rsp),%r12
+   442a9:	mov    $0xc70f6907,%edx
+   442ae:	mov    $0x8,%esi
+   442b3:	mov    %r12,%rdi
+   442b6:	mov    %rax,0x60(%rsp)
+   442bb:	call   4270 <std::_Hash_bytes(void const*, unsigned long, unsigned long)@plt>
+   442c0:	movzbl 0x18(%rbp),%r9d
+   442c5:	lea    0x18(%rbp),%r10
+   442c9:	lea    0x8(%rbp),%rcx
+   442cd:	mov    %rax,%r8
+   442d0:	test   %r9b,%r9b
+   442d3:	je     444f0 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x2e0>
+   442d9:	mov    %r13,0x1a0(%rsp)
+   442e1:	mov    0x0(%rbp),%rdi
+   442e5:	lea    0x2(%r9),%r13d
+   442e9:	mov    (%rcx),%r11
+   442ec:	cmp    $0x1,%rdi
+   442f0:	jbe    446a0 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x490>
+   442f6:	lea    0x1(%rdi),%rcx
+   442fa:	mov    %rdi,0x8(%rsp)
+   442ff:	mov    %r8,%rax
+   44302:	xor    %edx,%edx
+   44304:	mov    %rcx,%rsi
+   44307:	mov    %r14,0x1a8(%rsp)
+   4430f:	lea    0x1(%r9),%r15d
+   44313:	xor    %r8d,%r8d
+   44316:	sar    $1,%rsi
+   44319:	div    %rsi
+   4431c:	mov    %r10,%rsi
+   4431f:	mov    %rbx,%rax
+   44322:	shr    $1,%rcx
+   44325:	mov    %r12,%rbx
+   44328:	mov    %rbp,%r12
+   4432b:	lea    -0x1(%rcx),%r10
+   4432f:	mov    %rsi,%rbp
+   44332:	mov    %rax,%rsi
+   44335:	cmp    %rdx,%rcx
+   44338:	je     44680 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x470>
+   4433e:	mov    %rdx,%rax
+   44341:	shl    $0x6,%rax
+   44345:	add    %r8,%rax
+   44348:	lea    (%r11,%rax,1),%rdi
+   4434c:	cmp    %rdx,%r10
+   4434f:	je     44628 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x418>
+   44355:	mov    %r9d,%eax
+   44358:	lock cmpxchg %r15b,(%rdi)
+   4435d:	jne    44bdd <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x9cd>
+   44363:	mov    0x1a8(%rsp),%r14
+   4436b:	mov    %rsi,%rbx
+   4436e:	cmpb   $0x0,0x59(%rsp)
+   44373:	je     44430 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x220>
+   44379:	mov    0x178(%rsp),%rax
+   44381:	sub    %fs:0x28,%rax
+   4438a:	jne    44983 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x773>
+   44390:	mov    %rbx,%rax
+   44393:	mov    0x1a0(%rsp),%r13
+   4439b:	mov    0x188(%rsp),%rbx
+   443a3:	mov    0x190(%rsp),%rbp
+   443ab:	mov    0x198(%rsp),%r12
+   443b3:	mov    0x1b0(%rsp),%r15
+   443bb:	add    $0x1b8,%rsp
+   443c2:	ret
+   443c3:	nopl   0x0(%rax,%rax,1)
+   443c8:	lea    0xc0(%rsp),%rdi
+   443d0:	mov    %r12d,%edx
+   443d3:	lea    0x4f(%rsp),%rsi
+   443d8:	call   54240 <cpu_prefetch::platform::LinuxOwnerMemoryOperations::observe_current_thread(unsigned int) const>
+   443dd:	cmpq   $0x0,0xc0(%rsp)
+   443e6:	jne    44410 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x200>
+   443e8:	mov    0xc8(%rsp),%r9d
+   443f0:	test   %r9d,%r9d
+   443f3:	jne    44410 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x200>
+   443f5:	cmpl   $0x1,0x110(%rsp)
+   443fd:	je     44860 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x650>
+   44403:	xchg   %ax,%ax
+   44405:	data16 cs nopw 0x0(%rax,%rax,1)
+   44410:	pxor   %xmm0,%xmm0
+   44414:	movups %xmm0,(%rbx)
+   44417:	movups %xmm0,0x10(%rbx)
+   4441b:	movb   $0x1,(%rbx)
+   4441e:	movups %xmm0,0x20(%rbx)
+   44422:	movups %xmm0,0x30(%rbx)
+   44426:	movups %xmm0,0x40(%rbx)
+   4442a:	jmp    44290 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x80>
+   4442f:	nop
+   44430:	mov    0x50(%rsp),%rbp
+   44435:	lock subq $0x1,0x30(%rbp)
+   4443b:	call   4370 <pthread_self@plt>
+   44440:	mov    $0xc70f6907,%edx
+   44445:	mov    $0x8,%esi
+   4444a:	lea    0x60(%rsp),%rdi
+   4444f:	mov    %rax,0x60(%rsp)
+   44454:	call   4270 <std::_Hash_bytes(void const*, unsigned long, unsigned long)@plt>
+   44459:	movzbl 0x38(%rbp),%r8d
+   4445e:	lea    0x38(%rbp),%r10
+   44462:	lea    0x28(%rbp),%rcx
+   44466:	mov    %rax,%r11
+   44469:	test   %r8b,%r8b
+   4446c:	je     44770 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x560>
+   44472:	mov    0x20(%rbp),%rdi
+   44476:	lea    0x2(%r8),%r13d
+   4447a:	mov    0x28(%rbp),%r9
+   4447e:	cmp    $0x1,%rdi
+   44482:	jbe    44710 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x500>
+   44488:	lea    0x1(%rdi),%rcx
+   4448c:	mov    %r11,%rax
+   4448f:	xor    %edx,%edx
+   44491:	mov    %r10,0x8(%rsp)
+   44496:	mov    %rcx,%rsi
+   44499:	mov    %r14,0x1a8(%rsp)
+   444a1:	lea    0x1(%r8),%r15d
+   444a5:	xor    %r11d,%r11d
+   444a8:	sar    $1,%rsi
+   444ab:	div    %rsi
+   444ae:	shr    $1,%rcx
+   444b1:	lea    -0x1(%rcx),%r10
+   444b5:	cmp    %rdx,%rcx
+   444b8:	je     44670 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x460>
+   444be:	mov    %rdx,%rsi
+   444c1:	shl    $0x6,%rsi
+   444c5:	add    %r11,%rsi
+   444c8:	add    %r9,%rsi
+   444cb:	cmp    %rdx,%r10
+   444ce:	je     445f0 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x3e0>
+   444d4:	mov    %r8d,%eax
+   444d7:	lock cmpxchg %r15b,(%rsi)
+   444dc:	jne    44bc1 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x9b1>
+   444e2:	mov    0x1a8(%rsp),%r14
+   444ea:	jmp    44379 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x169>
+   444ef:	nop
+   444f0:	cmpq   $0x0,0x8(%rbp)
+   444f5:	jne    442d9 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0xc9>
+   444fb:	mov    0x0(%rbp),%rax
+   444ff:	lea    0x1(%rax),%rdx
+   44503:	sar    $1,%rdx
+   44506:	mov    %rdx,%rax
+   44509:	shr    $0x39,%rax
+   4450d:	jne    bf02 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&) [clone .cold]>
+   44513:	mov    %rdx,%r11
+   44516:	mov    $0x40,%esi
+   4451b:	mov    %r8,0x20(%rsp)
+   44520:	shl    $0x6,%r11
+   44524:	mov    %r10,0x28(%rsp)
+   44529:	mov    %r11,%rdi
+   4452c:	mov    %r9b,0x30(%rsp)
+   44531:	mov    %rcx,0x38(%rsp)
+   44536:	mov    %r13,0x1a0(%rsp)
+   4453e:	mov    %rdx,0x18(%rsp)
+   44543:	mov    %r11,0x8(%rsp)
+   44548:	call   45d0 <operator new[](unsigned long, std::align_val_t)@plt>
+   4454d:	cmpq   $0x0,0x18(%rsp)
+   44553:	mov    0x20(%rsp),%r8
+   44558:	mov    0x28(%rsp),%r10
+   4455d:	movzbl 0x30(%rsp),%r9d
+   44563:	mov    %rax,%rdi
+   44566:	mov    0x38(%rsp),%rcx
+   4456b:	je     445a5 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x395>
+   4456d:	mov    0x8(%rsp),%rdx
+   44572:	xor    %esi,%esi
+   44574:	mov    %rcx,0x28(%rsp)
+   44579:	mov    %r9b,0x20(%rsp)
+   4457e:	mov    %r10,0x18(%rsp)
+   44583:	mov    %r8,0x8(%rsp)
+   44588:	call   4160 <memset@plt>
+   4458d:	mov    0x28(%rsp),%rcx
+   44592:	movzbl 0x20(%rsp),%r9d
+   44598:	mov    0x18(%rsp),%r10
+   4459d:	mov    0x8(%rsp),%r8
+   445a2:	mov    %rax,%rdi
+   445a5:	xor    %eax,%eax
+   445a7:	lock cmpxchg %rdi,(%rcx)
+   445ac:	je     442e1 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0xd1>
+   445b2:	mov    $0x40,%esi
+   445b7:	mov    %rcx,0x28(%rsp)
+   445bc:	mov    %r9b,0x20(%rsp)
+   445c1:	mov    %r10,0x18(%rsp)
+   445c6:	mov    %r8,0x8(%rsp)
+   445cb:	call   4500 <operator delete[](void*, std::align_val_t)@plt>
+   445d0:	mov    0x28(%rsp),%rcx
+   445d5:	movzbl 0x20(%rsp),%r9d
+   445db:	mov    0x18(%rsp),%r10
+   445e0:	mov    0x8(%rsp),%r8
+   445e5:	jmp    442e1 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0xd1>
+   445ea:	nopw   0x0(%rax,%rax,1)
+   445f0:	test   $0x1,%dil
+   445f4:	je     444d4 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x2c4>
+   445fa:	mov    %r8d,%eax
+   445fd:	lock cmpxchg %r13b,(%rsi)
+   44602:	jne    44bd4 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x9c4>
+   44608:	shr    $1,%rdx
+   4460b:	add    $0x1,%r11
+   4460f:	cmp    $0x1,%rcx
+   44613:	jbe    446f9 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x4e9>
+   44619:	mov    %rcx,%rdi
+   4461c:	lea    0x1(%rcx),%rcx
+   44620:	jmp    444ae <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x29e>
+   44625:	nopl   (%rax)
+   44628:	testb  $0x1,0x8(%rsp)
+   4462d:	je     44355 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x145>
+   44633:	mov    %r9d,%eax
+   44636:	lock cmpxchg %r13b,(%rdi)
+   4463b:	jne    44bf0 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x9e0>
+   44641:	mov    %rsi,%rax
+   44644:	shr    $1,%rdx
+   44647:	mov    %rbp,%rsi
+   4464a:	add    $0x1,%r8
+   4464e:	mov    %r12,%rbp
+   44651:	mov    %rbx,%r12
+   44654:	mov    %rax,%rbx
+   44657:	cmp    $0x1,%rcx
+   4465b:	jbe    4468b <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x47b>
+   4465d:	mov    %rcx,0x8(%rsp)
+   44662:	add    $0x1,%rcx
+   44666:	jmp    4431f <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x10f>
+   4466b:	nopl   0x0(%rax,%rax,1)
+   44670:	lea    (%r9,%r11,1),%rsi
+   44674:	xor    %edx,%edx
+   44676:	jmp    444d4 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x2c4>
+   4467b:	nopl   0x0(%rax,%rax,1)
+   44680:	lea    (%r8,%r11,1),%rdi
+   44684:	xor    %edx,%edx
+   44686:	jmp    44355 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x145>
+   4468b:	mov    0x1a8(%rsp),%r14
+   44693:	mov    %rsi,%r10
+   44696:	cs nopw 0x0(%rax,%rax,1)
+   446a0:	mov    0x10(%rsp),%rdx
+   446a5:	mov    $0x1,%esi
+   446aa:	mov    %r10,%rdi
+   446ad:	mov    (%rdx),%rax
+   446b0:	add    %rax,0x0(%rbp)
+   446b4:	movabs $0x200000006,%rax
+   446be:	movq   $0x0,(%rdx)
+   446c5:	mov    %r12,%rdx
+   446c8:	mov    %r13b,(%r10)
+   446cb:	mov    %rax,0x60(%rsp)
+   446d0:	movq   $0x0,0x68(%rsp)
+   446d9:	movq   $0x0,0x70(%rsp)
+   446e2:	mov    %r10,0x78(%rsp)
+   446e7:	movb   $0x1,0x80(%rsp)
+   446ef:	call   4250 <std::__detail::__notify_impl(void const*, bool, std::__detail::__wait_args_base const&)@plt>
+   446f4:	jmp    4436e <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x15e>
+   446f9:	mov    0x8(%rsp),%r10
+   446fe:	mov    0x1a8(%rsp),%r14
+   44706:	cs nopw 0x0(%rax,%rax,1)
+   44710:	mov    0x30(%rbp),%rax
+   44714:	add    %rax,0x20(%rbp)
+   44718:	lea    0x60(%rsp),%rdx
+   4471d:	mov    %r10,%rdi
+   44720:	movq   $0x0,0x30(%rbp)
+   44728:	mov    $0x1,%esi
+   4472d:	movabs $0x200000006,%rax
+   44737:	mov    %r13b,0x38(%rbp)
+   4473b:	mov    %rax,0x60(%rsp)
+   44740:	movq   $0x0,0x68(%rsp)
+   44749:	movq   $0x0,0x70(%rsp)
+   44752:	mov    %r10,0x78(%rsp)
+   44757:	movb   $0x1,0x80(%rsp)
+   4475f:	call   4250 <std::__detail::__notify_impl(void const*, bool, std::__detail::__wait_args_base const&)@plt>
+   44764:	jmp    44379 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x169>
+   44769:	nopl   0x0(%rax)
+   44770:	cmpq   $0x0,0x28(%rbp)
+   44775:	jne    44472 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x262>
+   4477b:	mov    0x20(%rbp),%rax
+   4477f:	lea    0x1(%rax),%rdx
+   44783:	sar    $1,%rdx
+   44786:	mov    %rdx,%rax
+   44789:	shr    $0x39,%rax
+   4478d:	jne    bf2a <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&) [clone .cold]+0x28>
+   44793:	mov    %rdx,%r9
+   44796:	mov    $0x40,%esi
+   4479b:	mov    %r11,0x18(%rsp)
+   447a0:	shl    $0x6,%r9
+   447a4:	mov    %r10,0x20(%rsp)
+   447a9:	mov    %r9,%rdi
+   447ac:	mov    %r8b,0x28(%rsp)
+   447b1:	mov    %rcx,0x30(%rsp)
+   447b6:	mov    %rdx,0x10(%rsp)
+   447bb:	mov    %r9,0x8(%rsp)
+   447c0:	call   45d0 <operator new[](unsigned long, std::align_val_t)@plt>
+   447c5:	cmpq   $0x0,0x10(%rsp)
+   447cb:	mov    0x18(%rsp),%r11
+   447d0:	mov    0x20(%rsp),%r10
+   447d5:	movzbl 0x28(%rsp),%r8d
+   447db:	mov    %rax,%rdi
+   447de:	mov    0x30(%rsp),%rcx
+   447e3:	je     4481d <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x60d>
+   447e5:	mov    0x8(%rsp),%rdx
+   447ea:	xor    %esi,%esi
+   447ec:	mov    %rcx,0x20(%rsp)
+   447f1:	mov    %r8b,0x18(%rsp)
+   447f6:	mov    %r10,0x10(%rsp)
+   447fb:	mov    %r11,0x8(%rsp)
+   44800:	call   4160 <memset@plt>
+   44805:	mov    0x20(%rsp),%rcx
+   4480a:	movzbl 0x18(%rsp),%r8d
+   44810:	mov    0x10(%rsp),%r10
+   44815:	mov    0x8(%rsp),%r11
+   4481a:	mov    %rax,%rdi
+   4481d:	xor    %eax,%eax
+   4481f:	lock cmpxchg %rdi,(%rcx)
+   44824:	je     44472 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x262>
+   4482a:	mov    $0x40,%esi
+   4482f:	mov    %r8b,0x18(%rsp)
+   44834:	mov    %r10,0x10(%rsp)
+   44839:	mov    %r11,0x8(%rsp)
+   4483e:	call   4500 <operator delete[](void*, std::align_val_t)@plt>
+   44843:	movzbl 0x18(%rsp),%r8d
+   44849:	mov    0x10(%rsp),%r10
+   4484e:	mov    0x8(%rsp),%r11
+   44853:	jmp    44472 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x262>
+   44858:	nopl   0x0(%rax,%rax,1)
+   44860:	cmpb   $0x0,0x114(%rsp)
+   44868:	je     44410 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x200>
+   4486e:	mov    0xd0(%rsp),%rax
+   44876:	test   %rax,%rax
+   44879:	js     44410 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x200>
+   4487f:	mov    0xd8(%rsp),%r8d
+   44887:	mov    %r12d,%edi
+   4488a:	mov    %rdi,0x10(%rsp)
+   4488f:	test   %r8d,%r8d
+   44892:	jne    44410 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x200>
+   44898:	cmp    %rax,%rdi
+   4489b:	jne    44410 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x200>
+   448a1:	mov    (%r15),%rax
+   448a4:	mov    %r13,0x1a0(%rsp)
+   448ac:	lea    0x120(%rsp),%r13
+   448b4:	mov    %r14,0x1a8(%rsp)
+   448bc:	mov    %rax,0x18(%rsp)
+   448c1:	test   %rax,%rax
+   448c4:	je     44934 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x724>
+   448c6:	mov    %rbx,0x8(%rsp)
+   448cb:	mov    %rbp,%r14
+   448ce:	xor    %ebx,%ebx
+   448d0:	xor    %ebp,%ebp
+   448d2:	mov    %r12d,0x20(%rsp)
+   448d7:	mov    %r15,%r12
+   448da:	jmp    448ea <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x6da>
+   448dc:	add    $0x1,%rbx
+   448e0:	add    $0x1,%rbp
+   448e4:	cmp    (%r12),%rbp
+   448e8:	jae    44922 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x712>
+   448ea:	pxor   %xmm0,%xmm0
+   448ee:	mov    %r13,%rsi
+   448f1:	mov    $0x4,%edi
+   448f6:	movaps %xmm0,0x120(%rsp)
+   448fe:	call   4180 <clock_gettime@plt>
+   44903:	test   %eax,%eax
+   44905:	jne    448dc <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x6cc>
+   44907:	mov    0x128(%rsp),%rsi
+   4490f:	mov    0x120(%rsp),%rdi
+   44917:	call   51ea0 <cpu_prefetch::timing::absolute_nanoseconds_from_timespec(long, long)>
+   4491c:	test   %al,%al
+   4491e:	je     448e0 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x6d0>
+   44920:	jmp    448dc <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x6cc>
+   44922:	mov    %rbx,0x18(%rsp)
+   44927:	mov    0x20(%rsp),%r12d
+   4492c:	mov    %r14,%rbp
+   4492f:	mov    0x8(%rsp),%rbx
+   44934:	pxor   %xmm0,%xmm0
+   44938:	mov    %r13,%rsi
+   4493b:	mov    $0x4,%edi
+   44940:	movaps %xmm0,0x120(%rsp)
+   44948:	call   4180 <clock_gettime@plt>
+   4494d:	test   %eax,%eax
+   4494f:	je     44990 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x780>
+   44951:	pxor   %xmm0,%xmm0
+   44955:	movups %xmm0,(%rbx)
+   44958:	movups %xmm0,0x10(%rbx)
+   4495c:	movb   $0x1,(%rbx)
+   4495f:	movups %xmm0,0x20(%rbx)
+   44963:	movups %xmm0,0x30(%rbx)
+   44967:	movups %xmm0,0x40(%rbx)
+   4496b:	cmpb   $0x0,0x58(%rsp)
+   44970:	je     44b91 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x981>
+   44976:	mov    0x1a8(%rsp),%r14
+   4497e:	jmp    4436e <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x15e>
+   44983:	mov    %r14,0x1a8(%rsp)
+   4498b:	call   4150 <__stack_chk_fail@plt>
+   44990:	mov    0x128(%rsp),%rsi
+   44998:	mov    0x120(%rsp),%rdi
+   449a0:	call   51ea0 <cpu_prefetch::timing::absolute_nanoseconds_from_timespec(long, long)>
+   449a5:	mov    %rdx,0x38(%rsp)
+   449aa:	test   %al,%al
+   449ac:	jne    44951 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x741>
+   449ae:	mov    0x8(%r15),%rax
+   449b2:	lea    0x1(%rax),%rdx
+   449b6:	mov    %rax,0x8(%rsp)
+   449bb:	mov    %rdx,%rax
+   449be:	shr    $0x3c,%rax
+   449c2:	jne    bf54 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&) [clone .cold]+0x52>
+   449c8:	test   %rdx,%rdx
+   449cb:	je     44bab <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x99b>
+   449d1:	shl    $0x3,%rdx
+   449d5:	mov    %rdx,%rdi
+   449d8:	mov    %rdx,0x20(%rsp)
+   449dd:	call   40c0 <operator new(unsigned long)@plt>
+   449e2:	mov    0x20(%rsp),%rdx
+   449e7:	mov    %rax,%rdi
+   449ea:	xor    %esi,%esi
+   449ec:	mov    %rax,0x8(%rsp)
+   449f1:	lea    (%rax,%rdx,1),%r14
+   449f5:	mov    %r14,0x20(%rsp)
+   449fa:	call   4160 <memset@plt>
+   449ff:	mov    %r14,0x30(%rsp)
+   44a04:	mov    %rbp,%rdi
+   44a07:	call   4f1f0 <std::barrier<std::__empty_completion>::arrive_and_wait()>
+   44a0c:	xor    %ecx,%ecx
+   44a0e:	mov    %r12d,%r14d
+   44a11:	movb   $0x1,0x58(%rsp)
+   44a16:	mov    %rbx,%r12
+   44a19:	mov    %rcx,0x28(%rsp)
+   44a1e:	xor    %ebx,%ebx
+   44a20:	jmp    44a4c <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x83c>
+   44a22:	addq   $0x1,0x18(%rsp)
+   44a28:	xor    %eax,%eax
+   44a2a:	test   %rbx,%rbx
+   44a2d:	je     44a39 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x829>
+   44a2f:	mov    0x8(%rsp),%rax
+   44a34:	mov    -0x8(%rax,%rbx,8),%rax
+   44a39:	mov    0x8(%rsp),%rdi
+   44a3e:	mov    %rax,(%rdi,%rbx,8)
+   44a42:	add    $0x1,%rbx
+   44a46:	cmp    %rbx,0x8(%r15)
+   44a4a:	jb     44ab0 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x8a0>
+   44a4c:	pxor   %xmm0,%xmm0
+   44a50:	mov    %r13,%rsi
+   44a53:	mov    $0x4,%edi
+   44a58:	movaps %xmm0,0x120(%rsp)
+   44a60:	call   4180 <clock_gettime@plt>
+   44a65:	test   %eax,%eax
+   44a67:	jne    44a22 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x812>
+   44a69:	mov    0x120(%rsp),%rdi
+   44a71:	mov    0x128(%rsp),%rsi
+   44a79:	call   51ea0 <cpu_prefetch::timing::absolute_nanoseconds_from_timespec(long, long)>
+   44a7e:	mov    %eax,%edi
+   44a80:	test   %al,%al
+   44a82:	jne    44c34 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0xa24>
+   44a88:	mov    0x38(%rsp),%rsi
+   44a8d:	mov    %r13,%rdi
+   44a90:	call   51f00 <cpu_prefetch::timing::relative_clock_sample(cpu_prefetch::timing::ClockOrigin, unsigned long)>
+   44a95:	movzbl 0x120(%rsp),%edi
+   44a9d:	test   %dil,%dil
+   44aa0:	jne    44c34 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0xa24>
+   44aa6:	mov    0x130(%rsp),%rax
+   44aae:	jmp    44a39 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x829>
+   44ab0:	lea    0x20(%rbp),%rdi
+   44ab4:	mov    %r12,%rbx
+   44ab7:	call   4f1f0 <std::barrier<std::__empty_completion>::arrive_and_wait()>
+   44abc:	mov    %r14d,%edx
+   44abf:	lea    0x4f(%rsp),%rsi
+   44ac4:	mov    %r13,%rdi
+   44ac7:	movb   $0x1,0x59(%rsp)
+   44acc:	call   54240 <cpu_prefetch::platform::LinuxOwnerMemoryOperations::observe_current_thread(unsigned int) const>
+   44ad1:	cmpq   $0x0,0x120(%rsp)
+   44ada:	jne    44af4 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x8e4>
+   44adc:	cmpl   $0x0,0x128(%rsp)
+   44ae4:	jne    44af4 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x8e4>
+   44ae6:	cmpl   $0x1,0x170(%rsp)
+   44aee:	je     44bf9 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x9e9>
+   44af4:	xor    %eax,%eax
+   44af6:	xor    %edx,%edx
+   44af8:	mov    0x8(%rsp),%r14
+   44afd:	mov    0x18(%rsp),%rdi
+   44b02:	movb   $0x1,(%rbx)
+   44b05:	mov    %edx,0xbc(%rsp)
+   44b0c:	mov    0x30(%rsp),%rdx
+   44b11:	lea    0x90(%rsp),%rsi
+   44b19:	mov    %rdi,0xa8(%rsp)
+   44b21:	mov    0x28(%rsp),%rdi
+   44b26:	sub    %r14,%rdx
+   44b29:	movb   $0x1,0xb9(%rsp)
+   44b31:	sar    $0x3,%rdx
+   44b35:	mov    %rdi,0xb0(%rsp)
+   44b3d:	lea    0x8(%rbx),%rdi
+   44b41:	mov    %rdx,0x98(%rsp)
+   44b49:	mov    (%r15),%rdx
+   44b4c:	mov    %r14,0x90(%rsp)
+   44b54:	mov    %rdx,0xa0(%rsp)
+   44b5c:	mov    %al,0xb8(%rsp)
+   44b63:	mov    %al,0xba(%rsp)
+   44b6a:	mov    %al,0xbb(%rsp)
+   44b71:	call   53060 <cpu_prefetch::timing::evaluate_per_core_qualification(cpu_prefetch::timing::PerCoreQualificationInput const&)>
+   44b76:	mov    0x20(%rsp),%rsi
+   44b7b:	mov    %r14,%rdi
+   44b7e:	sub    %r14,%rsi
+   44b81:	call   40b0 <operator delete(void*, unsigned long)@plt>
+   44b86:	cmpb   $0x0,0x58(%rsp)
+   44b8b:	jne    444e2 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x2d2>
+   44b91:	mov    0x50(%rsp),%rbp
+   44b96:	mov    0x1a0(%rsp),%r13
+   44b9e:	mov    0x1a8(%rsp),%r14
+   44ba6:	jmp    44290 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x80>
+   44bab:	xor    %esi,%esi
+   44bad:	mov    %rsi,0x20(%rsp)
+   44bb2:	mov    %rsi,0x8(%rsp)
+   44bb7:	mov    %rsi,0x30(%rsp)
+   44bbc:	jmp    44a04 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x7f4>
+   44bc1:	cmp    %al,%r15b
+   44bc4:	jne    44bd4 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x9c4>
+   44bc6:	mov    %r15d,%eax
+   44bc9:	lock cmpxchg %r13b,(%rsi)
+   44bce:	je     44608 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x3f8>
+   44bd4:	add    $0x1,%rdx
+   44bd8:	jmp    444b5 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x2a5>
+   44bdd:	cmp    %al,%r15b
+   44be0:	jne    44bf0 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x9e0>
+   44be2:	mov    %r15d,%eax
+   44be5:	lock cmpxchg %r13b,(%rdi)
+   44bea:	je     44641 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x431>
+   44bf0:	add    $0x1,%rdx
+   44bf4:	jmp    44335 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x125>
+   44bf9:	movzbl 0x174(%rsp),%eax
+   44c01:	test   %al,%al
+   44c03:	je     44af6 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x8e6>
+   44c09:	mov    0x130(%rsp),%rdx
+   44c11:	test   %rdx,%rdx
+   44c14:	js     44af4 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x8e4>
+   44c1a:	cmpl   $0x0,0x138(%rsp)
+   44c22:	sete   %al
+   44c25:	cmp    %rdx,0x10(%rsp)
+   44c2a:	sete   %dl
+   44c2d:	and    %edx,%eax
+   44c2f:	jmp    44af6 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x8e6>
+   44c34:	sub    $0x1,%dil
+   44c38:	je     44a22 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x812>
+   44c3e:	addq   $0x1,0x28(%rsp)
+   44c44:	xor    %eax,%eax
+   44c46:	test   %rbx,%rbx
+   44c49:	je     44a39 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x829>
+   44c4f:	jmp    44a2f <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&)+0x81f>
+   44c54:	mov    %rax,%rbx
+   44c57:	jmp    bf78 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&) [clone .cold]+0x76>
+   44c5c:	mov    %rax,%rbx
+   44c5f:	jmp    bf80 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&) [clone .cold]+0x7e>
+   44c64:	jmp    bfb7 <cpu_prefetch::qualification::(anonymous namespace)::capture_per_core(unsigned int, cpu_prefetch::qualification::ClockPairQualificationCounts const&, cpu_prefetch::qualification::detail::ClockCapturePhases&) [clone .cold]+0xb5>

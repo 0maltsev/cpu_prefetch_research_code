@@ -1,0 +1,55 @@
+{
+  "actual_campaign_root_cause_established": false,
+  "conditions": [
+    {
+      "compaction_condition": 1,
+      "faults": 0,
+      "gaps_over_10us": 0,
+      "p99999_picoseconds": [
+        2396000,
+        2959000
+      ],
+      "qualification_authority": false,
+      "restoration_verified": true,
+      "sampling_spans_picoseconds": [
+        257336928000,
+        257442932000
+      ],
+      "switches": 0
+    },
+    {
+      "compaction_condition": 0,
+      "faults": 0,
+      "gaps_over_10us": 0,
+      "p99999_picoseconds": [
+        2425000,
+        2952000
+      ],
+      "qualification_authority": false,
+      "restoration_verified": true,
+      "sampling_spans_picoseconds": [
+        257190800000,
+        257263188000
+      ],
+      "switches": 0
+    }
+  ],
+  "files": {
+    "REPORT.md": "f0673d69a1c0c5086e97222af21e9ee70264cb267ebae7ad2e7dd76af3e49860",
+    "attempt-isolation-0.json": "c047c424d939b36c0fe39253cd9744c7de6589f3b010789f9698d0aac7f73135",
+    "attempt-isolation-1.json": "56a4cbc02f515f08058fab30d9f95086d81dac5fd81496f3f302d51351cdbb2f",
+    "build.json": "5220252d63d38f7aa60c0440617419173e32232f5b6d86a5a9bc6d99407eaf7f",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "diagnostic.cpp": "e22cf30abe5c580532949d717832458103bc950844107832da3145cb84bdff14",
+    "prepare_diagnostic.py": "f52b0cda8ee9ec4b2d57d1a5dcd84113236b7a070dae3ab530e584c51ce08c46",
+    "production-per-core-gnu.txt": "8867c030b17749b9000bf9b71246a14875c0dc1863013b44ad668c8da6fcecf0",
+    "result-isolation-0.json": "59a49901cee14f6a6b4abab486ac615b22be708f5991b718c2ba0f44cfafdb6b",
+    "result-isolation-1.json": "2c14c2e0d0bb647279039a367e5601a05beeccf1256e1f50b3713875a6da3b9b",
+    "run-diagnostic.py": "b15351ab49cba1a70955e5d1a0fdecdc319e82eb2cc2b637129690d220f660eb",
+    "source.json": "0eb50007e3946979e5577a26ac4b04e8b55ed3e1e5b5f83d180438cc6e1b3846"
+  },
+  "new_campaign_started": false,
+  "production_code_modified": false,
+  "repair_established": false,
+  "status": "DIAGNOSTICS_AND_RESTORATION_VERIFIED"
+}

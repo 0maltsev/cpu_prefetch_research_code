@@ -1,0 +1,12 @@
+{
+  "additional_experiment_started": false,
+  "check_identity_verified_in": "exact system journal, check-started.json and check-start-attempt.json",
+  "completed_check_invocation": "fa35659c1a8d4dd7a9cd2de021dd7285",
+  "installed_research_code_changed": false,
+  "observed_inactive_invocation_id": "",
+  "original_script_retained": true,
+  "original_unused_script_sha256": "dac684c43d1db819191d565f20afb1d3a182defdb1aca67a43f9c8433235c8bf",
+  "scientific_policy_changed": false,
+  "status": "INACTIVE_MANAGER_LIFECYCLE_EXPECTATION_CORRECTED_BEFORE_ARMING",
+  "used_script_sha256": "f446a47af212228ffda6182d33bf5310222fd0ef41997f782b45c9cdbf52cb48"
+}

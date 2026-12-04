@@ -1,0 +1,35 @@
+{
+  "check_invocation": "fa35659c1a8d4dd7a9cd2de021dd7285",
+  "clock_policy": {
+    "accepted_offset_bound_picoseconds": 250000,
+    "continuous_latency_error_guarantee": false,
+    "exploratory_only": true,
+    "latency_correction_applied": false,
+    "owner_instruction_sha256": "59289edbfc9e2df34eb523633d460353d5aae8a7a4c35e16f1a34b5742b6d7b6",
+    "policy_id": "CLOCK-QUAL-LMRV2-DEMO-ONLY",
+    "policy_limits": {
+      "interval_width_picoseconds": 500000,
+      "midpoint_range_twice_picoseconds": 200000,
+      "offset_lower_picoseconds": -250000,
+      "offset_upper_picoseconds": 250000
+    },
+    "schema_version": "cpu-prefetch-stage18-demo-clock-policy/2",
+    "strict_policy_limits": {
+      "interval_width_picoseconds": 200000,
+      "midpoint_range_twice_picoseconds": 100000,
+      "offset_lower_picoseconds": -100000,
+      "offset_upper_picoseconds": 100000
+    }
+  },
+  "clock_policy_sha256": "c65cc8f57e7f9d16478140d8eba4df79233b89a4bea25f0e1a25217c00bb7977",
+  "clock_revision": "8cf26350b295f586ce94576b288a1cf131609770",
+  "configured_realtime_ns": 1796373588545624737,
+  "installation_sha256": "ee68e7ddf09da2607ab53210215a395752a4124ac9797f356a95b290c9bb23fe",
+  "loaded_unit": "OnSuccess=cpu-prefetch-stage18-demo-exit-06.service\nOnFailure=\nActiveState=inactive\nDropInPaths=\nNeedDaemonReload=no\nTimeoutStopUSec=4min\nRuntimeMaxUSec=3d 23h 45min\nMainPID=0\nControlPID=0\nExecStart={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-06/stage18_demo_service_v1.py run --profile-sha256 67441f4ed8226ae2186358bc76e5ca7873b188bb8dd3ddceac68c5a7f6f854b6 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-stage18-demo-operator-06/stop_post.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nSlice=-.slice\nMemoryMax=137438953472\nLimitNOFILE=8192\nLimitAS=34359738368\nLimitMEMLOCK=34359738368\n",
+  "operational_window_started": false,
+  "operator_revision": "99f8907f280567d14b3a0044361f38141bd0b275",
+  "profile_sha256": "67441f4ed8226ae2186358bc76e5ca7873b188bb8dd3ddceac68c5a7f6f854b6",
+  "run_unit_sha256": "4695d4000e3543ab0833ba93e5b96662a966eea2f5b1e0a658545abf5626a646",
+  "scientific_measurements": 0,
+  "status": "RUN_UNIT_CONFIGURED_NOT_STARTED"
+}

@@ -1,0 +1,13 @@
+[1/13] Linking CXX static library libcpu_prefetch_timing.a
+[2/13] Linking CXX static library libcpu_prefetch_runner_core.a
+[3/13] Building CXX object CMakeFiles/cpu_prefetch_q15_qualification.dir/src/qualification/q15_collectors.cpp.o
+[4/13] Building CXX object CMakeFiles/cpu_prefetch_q15_qualification.dir/src/qualification/q15_clock_pair_qualification.cpp.o
+[5/13] Linking CXX static library libcpu_prefetch_q15_qualification.a
+[6/13] Building CXX object CMakeFiles/cpu_prefetch_q15_clock_qualification_tool.dir/tools/q15_clock_qualification_tool_main.cpp.o
+[7/13] Building CXX object CMakeFiles/cpu_prefetch_timing_tests.dir/tests/timing_model_test.cpp.o
+[8/13] Building CXX object CMakeFiles/cpu_prefetch_s180_clock_fixture.dir/tests/stage17_s180_clock_fixture.cpp.o
+[9/13] Linking CXX executable cpu_prefetch_q15_clock_qualification_tool
+[10/13] Linking CXX executable cpu_prefetch_timing_tests
+[11/13] Linking CXX executable cpu_prefetch_s180_clock_fixture
+[12/13] Building CXX object CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/tests/q15_clock_pair_qualification_test.cpp.o
+[13/13] Linking CXX executable cpu_prefetch_q15_clock_pair_qualification_tests

@@ -1,0 +1,2 @@
+[1/2] Building CXX object CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/tests/q15_clock_pair_qualification_test.cpp.o
+[2/2] Linking CXX executable cpu_prefetch_q15_clock_pair_qualification_tests

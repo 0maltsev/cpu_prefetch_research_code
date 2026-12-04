@@ -1,0 +1,81 @@
+{
+  "status": "NATIVE_TESTS_PASS_STATIC_ANALYSIS_FAILED",
+  "software_only": true,
+  "native_tests_per_mode": 59,
+  "native_tests_total": 177,
+  "rows": [
+    {
+      "mode": "dev",
+      "suite": "pair",
+      "tests": 37,
+      "status": "PASS",
+      "xml": "/tmp/d522-native-dev-pair.xml",
+      "log": "/tmp/d522-native-dev-pair.log"
+    },
+    {
+      "mode": "dev",
+      "suite": "timing",
+      "tests": 22,
+      "status": "PASS",
+      "xml": "/tmp/d522-native-dev-timing.xml",
+      "log": "/tmp/d522-native-dev-timing.log"
+    },
+    {
+      "mode": "asan",
+      "suite": "pair",
+      "tests": 37,
+      "status": "PASS",
+      "xml": "/tmp/d522-native-asan-pair.xml",
+      "log": "/tmp/d522-native-asan-pair.log"
+    },
+    {
+      "mode": "asan",
+      "suite": "timing",
+      "tests": 22,
+      "status": "PASS",
+      "xml": "/tmp/d522-native-asan-timing.xml",
+      "log": "/tmp/d522-native-asan-timing.log"
+    },
+    {
+      "mode": "tsan",
+      "suite": "pair",
+      "tests": 37,
+      "status": "PASS",
+      "xml": "/tmp/d522-native-tsan-pair.xml",
+      "log": "/tmp/d522-native-tsan-pair.log"
+    },
+    {
+      "mode": "tsan",
+      "suite": "timing",
+      "tests": 22,
+      "status": "PASS",
+      "xml": "/tmp/d522-native-tsan-timing.xml",
+      "log": "/tmp/d522-native-tsan-timing.log"
+    },
+    {
+      "mode": "dev",
+      "suite": "fixture",
+      "cases": 22,
+      "old_byte_cases": 12,
+      "status": "PASS",
+      "report": "/tmp/d522-native-fixture-check.json"
+    },
+    {
+      "mode": "asan",
+      "suite": "fixture",
+      "cases": 22,
+      "old_byte_cases": 12,
+      "status": "PASS",
+      "report": "/tmp/d522-native-asan-fixture-check.json"
+    }
+  ],
+  "format_check": "PASS (FixNamespaceComments=false)",
+  "static_analysis": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "diagnostics": 137,
+    "on_changed_lines": 54,
+    "log": "/tmp/d522-native-tidy.log",
+    "report": "/tmp/d522-native-tidy-diagnostics.json"
+  }
+}

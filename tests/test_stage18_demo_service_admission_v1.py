@@ -20,7 +20,7 @@ from unittest.mock import Mock
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import stage18_demo_service_admission_v1 as admission
-import stage18_demo_clock_policy_v2 as clock_policy
+import stage18_demo_clock_policy_v3 as clock_policy
 
 
 class AdmissionTests(unittest.TestCase):
@@ -92,13 +92,13 @@ class AdmissionTests(unittest.TestCase):
         owner=self.permission('run');info=self.root.stat()
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed') as signer:
             admission._source_permission(owner,info,self.deadline)
-            file=self.root/'source-admission-06.json';raw=file.read_bytes();record=json.loads(raw)
+            file=self.root/'source-admission-07.json';raw=file.read_bytes();record=json.loads(raw)
             self.assertEqual(record['data_parent_identity'],[info.st_dev,info.st_ino])
             self.assertEqual(len(record['prospective_namespace_ids']),101)
             self.assertEqual(len(set(record['prospective_namespace_ids'])),101)
             self.assertFalse(record['automatic_retry_allowed'])
-            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/6')
-            self.assertEqual(record['history_scope'],'D520_STORE_LIFECYCLE_REPAIR_RETAINED_SOURCES_FROM_STOPPED_RUNTIME04')
+            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/7')
+            self.assertEqual(record['history_scope'],'D523_EXPLORATORY_CLOCK_V3_RETAINED_SOURCES_FROM_STOPPED_RUNTIME04')
             self.assertEqual(record['clock_policy'],clock_policy.contract())
             self.assertEqual(record['clock_policy_sha256'],clock_policy.CONTRACT_SHA256)
             self.assertEqual(hashlib.sha256(raw).hexdigest(),owner.namespace_admission_sha256)
@@ -113,7 +113,7 @@ class AdmissionTests(unittest.TestCase):
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed',side_effect=ValueError('SOFTWARE signer failed')):
             with self.assertRaisesRegex(ValueError,'signer failed'):
                 admission._source_permission(owner,self.root.stat(),self.deadline)
-        self.assertTrue((self.root/'source-admission-06.json').exists())
+        self.assertTrue((self.root/'source-admission-07.json').exists())
         self.assertIsNone(owner.permit_epoch)
 
     def test_duplicate_namespace_wrong_declaration_and_expired_scope_do_not_reserve(self):
@@ -160,7 +160,7 @@ class AdmissionTests(unittest.TestCase):
             owner.thread=-1
             with self.assertRaises(admission.Error):owner._guard()
             owner.thread=threading.get_ident()
-            permit=self.root/'source-admission-06.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
+            permit=self.root/'source-admission-07.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
             owner._guard();permit.write_bytes(b'changed')
             with self.assertRaisesRegex(admission.Error,'permission changed'):owner._guard()
             owner.permit_epoch=None;profile.write_bytes(b'changed')
@@ -177,10 +177,10 @@ class AdmissionTests(unittest.TestCase):
                 with self.assertRaisesRegex(admission.Error,'original four-day window'):
                     admission._window_coverage(changed,now,600*admission.NS)
 
-    def test_retained_owner_guard_distinguishes_prior04_from_current06_reservation(self):
+    def test_retained_owner_guard_distinguishes_prior04_from_current07_reservation(self):
         package=self.root/'package';package.mkdir();profile=package/'profile.json';profile.write_bytes(b'profile')
         previous=self.root/'source-admission-04.json';previous.write_bytes(b'previous')
-        current=self.root/'source-admission-06.json';current.write_bytes(b'current')
+        current=self.root/'source-admission-07.json';current.write_bytes(b'current')
         descriptor=os.open(self.root/'admission.lock',os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
         self.addCleanup(os.close,descriptor)
         owner=admission.Prepared();owner.pid=os.getpid();owner.thread=threading.get_ident();owner.closed=False
@@ -312,6 +312,59 @@ class AdmissionTests(unittest.TestCase):
         with self.stopped_attempt(fields={'InvocationID':'different'}) as (owner,prior),\
              self.assertRaisesRegex(admission.Error,'stopped original invocation'):
             admission._stopped_attempt(owner,self.deadline)
+
+    @contextmanager
+    def last_stopped_attempt(self,*,change=None,fields=None):
+        prior=self.root/'stopped06';prior.mkdir();(prior/'native').mkdir()
+        evidence=json.loads((ROOT/'docs/evidence/stage18/RESTART-CLOCK-STOP-20261204-06/stopped-status.json').read_bytes())
+        bindings={}
+        for name in admission.LAST_STOPPED_FILES:
+            path=prior/name;path.parent.mkdir(parents=True,exist_ok=True)
+            record=evidence['records'][name]['record'] if name in evidence['records'] else {'SOFTWARE_RAW_DOUBLE':True}
+            path.write_bytes(admission.canonical(record));bindings[name]=admission.sha(path.read_bytes())
+        diagnostics={}
+        for name in admission.DIAGNOSTIC_FILES:
+            path=self.root/'diagnostics-d521'/name;path.parent.mkdir(parents=True,exist_ok=True)
+            value=dict(verified=True,errors=[],partition_absent=True,maintenance_restoration_verified=True)
+            if '/compaction/' in name:value=dict(verified=True,requested_value=1,observed_value=1)
+            path.write_bytes(admission.canonical(value));diagnostics[name]=admission.sha(path.read_bytes())
+        declaration={'SOFTWARE_DECLARATION_DOUBLE':True};reservation=self.root/'source-admission-06.json'
+        reservation.write_bytes(admission.canonical(dict(declaration_sha256=admission.sha(admission.canonical(declaration)))))
+        owner=SimpleNamespace(declaration=declaration,prior_epochs={})
+        if change is not None:change(prior,self.root/'diagnostics-d521')
+        status=dict(ActiveState='failed',MainPID='0',ControlPID='0',InvocationID='509a7293fa2946f28037928b2ef1ae2d',ExecMainStatus='1')
+        if fields is not None:status.update(fields)
+        import stage18_demo_platform_v1 as platform
+        with patch.object(admission,'DATA',self.root),patch.object(admission,'LAST_STOPPED_ATTEMPT',prior),\
+             patch.object(admission,'LAST_STOPPED_FILES',bindings),patch.object(admission,'DIAGNOSTIC_FILES',diagnostics),\
+             patch.object(admission,'LAST_STOPPED_SOURCE_ADMISSION_SHA',admission.sha(reservation.read_bytes())),\
+             patch.object(admission,'protected',side_effect=lambda path,**options:path.stat()),\
+             patch.object(platform,'_systemctl',return_value='\n'.join(k+'='+v for k,v in status.items())):
+            yield owner,prior
+
+    def test_runtime06_and_d521_restorations_bind_history_without_recreating_owners(self):
+        with self.last_stopped_attempt() as (owner,prior):
+            admission._last_stopped_attempt(owner,self.deadline)
+            self.assertEqual(len(owner.prior_epochs),len(admission.LAST_STOPPED_FILES)+len(admission.DIAGNOSTIC_FILES)+1)
+            self.assertFalse(hasattr(owner,'retained_bank'));self.assertFalse(hasattr(owner,'q15'))
+
+    def test_changed_d521_restoration_forbids_new_attempt(self):
+        def changed(prior,diagnostics):
+            (diagnostics/'condition-0/compaction/restoration.json').write_bytes(b'changed')
+        with self.last_stopped_attempt(change=changed) as (owner,prior),\
+             self.assertRaisesRegex(admission.Error,'D521 restoration bytes differ'):
+            admission._last_stopped_attempt(owner,self.deadline)
+
+    def test_runtime06_admitted_native_namespace_forbids_new_attempt(self):
+        def changed(prior,diagnostics):(prior/'execution-admission.json').write_bytes(b'evidence')
+        with self.last_stopped_attempt(change=changed) as (owner,prior),\
+             self.assertRaisesRegex(admission.Error,'continued beyond failed near clock'):
+            admission._last_stopped_attempt(owner,self.deadline)
+
+    def test_wrong_runtime06_invocation_forbids_new_attempt(self):
+        with self.last_stopped_attempt(fields={'InvocationID':'different'}) as (owner,prior),\
+             self.assertRaisesRegex(admission.Error,'runtime06 is not the stopped original invocation'):
+            admission._last_stopped_attempt(owner,self.deadline)
 
     def test_legacy_isolation_diagnostic_is_not_an_authority_input(self):
         prior,bindings,reservation,fields,result=self.predecessor()

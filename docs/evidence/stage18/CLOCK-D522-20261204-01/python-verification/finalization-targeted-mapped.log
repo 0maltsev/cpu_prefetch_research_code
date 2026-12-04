@@ -1,0 +1,28 @@
+{"software_verification_only": true, "stand_execution": false, "interpreter_identity_fixture_mapping": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/python3.14", "procfs_discovery_fixture_mapping": {"/proc/1/ns/pid": "/proc/self/ns/pid"}, "foreign_process_discovery_fixture": "foreign UID entries excluded", "actual_owned_child_identity_checks": true}
+E
+======================================================================
+ERROR: test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis (__main__.FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 42, in test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis
+    with self.completed() as (f,s,p):
+         ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 62, in running
+    pairs=[driver.native.wire.create_channel() for _ in range(3)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 1 test in 8.470s
+
+FAILED (errors=1)

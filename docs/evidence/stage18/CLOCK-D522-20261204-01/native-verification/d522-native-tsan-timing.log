@@ -1,0 +1,57 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = TimingQualification.*:TimingCrossCoreExchange.*
+[==========] Running 22 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 11 tests from TimingQualification
+[ RUN      ] TimingQualification.SequenceAndStaticGatesAreExactAndSampleCountAware
+[       OK ] TimingQualification.SequenceAndStaticGatesAreExactAndSampleCountAware (0 ms)
+[ RUN      ] TimingQualification.CrossCoreIntervalsRetainHalfPicosecondMidpoints
+[       OK ] TimingQualification.CrossCoreIntervalsRetainHalfPicosecondMidpoints (0 ms)
+[ RUN      ] TimingQualification.DemoPolicyIncludesItsExactWidthAndOffsetEdges
+[       OK ] TimingQualification.DemoPolicyIncludesItsExactWidthAndOffsetEdges (83 ms)
+[ RUN      ] TimingQualification.DemoPolicyRejectsWidthAndOffsetBeyondItsEdges
+[       OK ] TimingQualification.DemoPolicyRejectsWidthAndOffsetBeyondItsEdges (170 ms)
+[ RUN      ] TimingQualification.DemoMidpointRangeIsInclusiveAndRejectsOnePicosecondBeyond
+[       OK ] TimingQualification.DemoMidpointRangeIsInclusiveAndRejectsOnePicosecondBeyond (98 ms)
+[ RUN      ] TimingQualification.TailPolicyIncludesItsExactWidthAndOffsetEdges
+[       OK ] TimingQualification.TailPolicyIncludesItsExactWidthAndOffsetEdges (97 ms)
+[ RUN      ] TimingQualification.TailPolicyRejectsWidthAndOffsetBeyondItsEdges
+[       OK ] TimingQualification.TailPolicyRejectsWidthAndOffsetBeyondItsEdges (240 ms)
+[ RUN      ] TimingQualification.TailMidpointRangeIsInclusiveAndRejectsOnePicosecondBeyond
+[       OK ] TimingQualification.TailMidpointRangeIsInclusiveAndRejectsOnePicosecondBeyond (110 ms)
+[ RUN      ] TimingQualification.StrictDefaultRetainsOriginalInclusiveEdgesAndFlags
+[       OK ] TimingQualification.StrictDefaultRetainsOriginalInclusiveEdgesAndFlags (133 ms)
+[ RUN      ] TimingQualification.DemoDoesNotRelaxSampleWindowSpanOrCausalGates
+[       OK ] TimingQualification.DemoDoesNotRelaxSampleWindowSpanOrCausalGates (725 ms)
+[ RUN      ] TimingQualification.InvalidCrossCorePolicyFailsClosed
+[       OK ] TimingQualification.InvalidCrossCorePolicyFailsClosed (38 ms)
+[----------] 11 tests from TimingQualification (1699 ms total)
+
+[----------] 11 tests from TimingCrossCoreExchange
+[ RUN      ] TimingCrossCoreExchange.AtomicSlotsAreAlwaysLockFreeAndCacheLineSeparated
+[       OK ] TimingCrossCoreExchange.AtomicSlotsAreAlwaysLockFreeAndCacheLineSeparated (0 ms)
+[ RUN      ] TimingCrossCoreExchange.SlotWaitForReturnsAlreadyPublishedPayloadWithoutSpinning
+[       OK ] TimingCrossCoreExchange.SlotWaitForReturnsAlreadyPublishedPayloadWithoutSpinning (0 ms)
+[ RUN      ] TimingCrossCoreExchange.InitiatorTimesOutWhenResponderNeverAnswers
+[       OK ] TimingCrossCoreExchange.InitiatorTimesOutWhenResponderNeverAnswers (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveWaitIsOptInAndPreservesLegacyInitializers
+[       OK ] TimingCrossCoreExchange.ActiveWaitIsOptInAndPreservesLegacyInitializers (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveFallbackReceivesDeterministicallyDelayedPayload
+[       OK ] TimingCrossCoreExchange.ActiveFallbackReceivesDeterministicallyDelayedPayload (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveFallbackTimesOutAtTheSameWallTickBoundary
+[       OK ] TimingCrossCoreExchange.ActiveFallbackTimesOutAtTheSameWallTickBoundary (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveWaitWithoutWallBudgetStillFailsImmediately
+[       OK ] TimingCrossCoreExchange.ActiveWaitWithoutWallBudgetStillFailsImmediately (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveFallbackSupportsBothExchangeEndpoints
+[       OK ] TimingCrossCoreExchange.ActiveFallbackSupportsBothExchangeEndpoints (0 ms)
+[ RUN      ] TimingCrossCoreExchange.SlotWaitForSurvivesADelayedPublishViaWallClockFallback
+[       OK ] TimingCrossCoreExchange.SlotWaitForSurvivesADelayedPublishViaWallClockFallback (31 ms)
+[ RUN      ] TimingCrossCoreExchange.SlotWaitForStillTimesOutWhenPeerNeverPublishesWithinMaxWaitTicks
+[       OK ] TimingCrossCoreExchange.SlotWaitForStillTimesOutWhenPeerNeverPublishesWithinMaxWaitTicks (30 ms)
+[ RUN      ] TimingCrossCoreExchange.TwoThreadsCompleteManyCausallyOrderedRoundTripsInBothDirections
+[       OK ] TimingCrossCoreExchange.TwoThreadsCompleteManyCausallyOrderedRoundTripsInBothDirections (10 ms)
+[----------] 11 tests from TimingCrossCoreExchange (72 ms total)
+
+[----------] Global test environment tear-down
+[==========] 22 tests from 2 test suites ran. (1772 ms total)
+[  PASSED  ] 22 tests.

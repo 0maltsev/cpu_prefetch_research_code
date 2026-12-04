@@ -54,6 +54,14 @@ class FinalTests(fixtures.ExecutionTests):
             disclosure=result['clock_evidence']
             self.assertTrue(disclosure['outcome_informed_policy'])
             self.assertFalse(disclosure['clock_policy']['continuous_latency_error_guarantee'])
+            self.assertEqual(disclosure['clock_policy']['per_core_policy_limits']['p99999_delta_picoseconds'],20000000)
+            self.assertEqual(disclosure['clock_policy']['strict_per_core_policy_limits']['p99999_delta_picoseconds'],10000000)
+            for role in ('near','far'):
+                for worker in ('producer','consumer'):
+                    outcome=disclosure['pair_outcomes'][role]
+                    self.assertEqual(outcome['per_core_observations'][worker]['p99999_delta_picoseconds'],12000000)
+                    self.assertFalse(outcome['per_core_outcomes'][worker]['strict_passed'])
+                    self.assertTrue(outcome['per_core_outcomes'][worker]['selected_passed'])
             self.assertFalse(disclosure['pair_outcomes']['far']['strict_pair_passed'])
             self.assertTrue(disclosure['pair_outcomes']['far']['selected_pair_passed'])
             self.assertEqual(disclosure,s.result['clock_evidence'])

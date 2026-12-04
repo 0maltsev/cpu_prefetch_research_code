@@ -1,0 +1,824 @@
+[
+  {
+    "file": "src/qualification/q15_clock_pair_qualification.cpp",
+    "line": 78,
+    "diagnostic": "2 adjacent parameters of 'window_target' of similar type ('std::uint64_t') are easily swapped by mistake [bugprone-easily-swappable-parameters,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 69,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 70,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 71,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 72,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 83,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 120,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 124,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 125,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 142,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 143,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 170,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 187,
+    "diagnostic": "suspicious string literal, probably missing a comma [bugprone-suspicious-missing-comma,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 200,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 201,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 242,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 243,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 508,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 510,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 511,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 521,
+    "diagnostic": "The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy' [clang-analyzer-optin.core.EnumCastOutOfRange,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 539,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 540,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 541,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 544,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 549,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 550,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 551,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 597,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 606,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 641,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 679,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 680,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 694,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 695,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 696,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 697,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 722,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 723,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 729,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 740,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 741,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 747,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 785,
+    "diagnostic": "switching on non-enum value without default case may not cover all cases [bugprone-switch-missing-default-case,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 830,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 831,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 832,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 833,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 855,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 867,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 869,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 915,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 925,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 930,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 942,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 943,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 969,
+    "diagnostic": "The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy' [clang-analyzer-optin.core.EnumCastOutOfRange,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 992,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 993,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 994,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 995,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 996,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 997,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 998,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 999,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 1000,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 1001,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 1002,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 1003,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 1004,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/q15_clock_pair_qualification_test.cpp",
+    "line": 1005,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 504,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 505,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 506,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 507,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 508,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 512,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 513,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 514,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 515,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 525,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 526,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 527,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 532,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 533,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 542,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 543,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 544,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 548,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 549,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 550,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 551,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 561,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 562,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 563,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 564,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 565,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 569,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 570,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 571,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 572,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 582,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 583,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 584,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 589,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 590,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 599,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 600,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 601,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 605,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 606,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 607,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 608,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 617,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 618,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 627,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 628,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 632,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 633,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 646,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 647,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 654,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 655,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 660,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 661,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 665,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 666,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 677,
+    "diagnostic": "The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy' [clang-analyzer-optin.core.EnumCastOutOfRange,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 856,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 857,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 906,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 907,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 908,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 909,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 925,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tests/timing_model_test.cpp",
+    "line": 926,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": false
+  },
+  {
+    "file": "tools/q15_clock_qualification_tool_main.cpp",
+    "line": 234,
+    "diagnostic": "unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]",
+    "in_changed_lines": true
+  }
+]

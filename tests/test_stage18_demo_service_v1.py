@@ -65,7 +65,7 @@ class Fixture:
         bindings=dict(profile_sha256=DIGEST,declaration_sha256=sha(self.declaration),source_revision_sha256='c'*64,
                       original_seven_sha256='d'*64,measured_budget_sha256='e'*64)
         budget=campaign.prepare(bindings=bindings,allowances_ns=allowances)
-        import stage18_demo_clock_policy_v2 as clock_policy
+        import stage18_demo_clock_policy_v3 as clock_policy
         self.plan.update(clock_policy=clock_policy.contract(),clock_policy_sha256=clock_policy.CONTRACT_SHA256)
         self.profile={'_plan':self.plan,'clock_policy':clock_policy.contract(),'clock_policy_sha256':clock_policy.CONTRACT_SHA256}
         class Backend:pass

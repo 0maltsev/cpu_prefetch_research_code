@@ -21,13 +21,17 @@ import tempfile
 import threading
 import time
 
-PACKAGE=Path('/opt/cpu-prefetch-stage18-demo-06')
+PACKAGE=Path('/opt/cpu-prefetch-stage18-demo-07')
 SOURCE=PACKAGE/'source'
 NATIVE=PACKAGE/'native'
 DATA=Path('/var/lib/cpu-prefetch-stage18')
-CAMPAIGN=DATA/'stage18-demo-06'
+CAMPAIGN=DATA/'stage18-demo-07'
 PREDECESSOR=DATA/'stage18-demo-04'
 STOPPED_ATTEMPT=DATA/'stage18-demo-05'
+LAST_STOPPED_ATTEMPT=DATA/'stage18-demo-06'
+LAST_STOPPED_SOURCE_ADMISSION_SHA='48cefe72e6f27a041026ee40fd11b4b2e6bd1bf99a50ff74d81b0ae7f699fd9f'
+LAST_STOPPED_FILES={'clock-qualification/failure.json': 'b6c0198790b4e0d7bc3a5789a2adff96ccac5d08de0baee6946ecaf68335d717', 'clock-qualification/near/result.json': '2f74d57e6865e8a608d143325e66cfb65c081e2de63651a5078df0b0ed17ad35', 'platform/normal-restoration.json': '797fb04ce4fe1b8e7790e2bb8d5cd933eb188e547a8f745c3c1f9606e2344551', 'sources/failure.json': 'ed5ec46de4d1065a793b783a92e9aa8974233f66c94ffefcf93c861d4b5c83b8', 'sources/verified-bank.json': 'e62346d8098ff344ad0490a7a2cfafa72df6c74e8dc44143815bad5a111da5f7', 'clock-qualification/near/clock-raw.json': '41f5f4c1a4d622a21b6fa763bf84071313c84e4894886f9a4db617dfc0993772'}
+DIAGNOSTIC_FILES={'condition-1/isolation-01/restoration.json': '4fa64c6d5d05e92d0acf75e9923e61e36848304b42cafae34012cfd1cc50ee56', 'condition-0/isolation-01/restoration.json': '857a7dd01568a80ce25e88057ae0b74fe19c5e417389dbc792928d8e9f60e115', 'condition-0/compaction/restoration.json': '527f2a007f2b71ef5951f8f958d8f63c5f1b8feb8f629e9f52146f2b8eaf9179'}
 STOPPED_SOURCE_ADMISSION_SHA='3bd5394b06ce3b5831fad1d8ec5428e827bf240f0fc452ec5f4eedfe4149a39c'
 STOPPED_FILES={'sources/failure.json': 'a127df91aebb9c6a5508374cca2102cd509c71080be80a476a71b07b482fab96', 'clock-qualification/near/result.json': 'ede34d6c406e1321ef88353df208247aaf968189dec7b5cdcc167eb1961fc734', 'clock-qualification/far/result.json': '36001debcd972fa6c23babb6cc43d3d9171fa70a0e99ce2cb1b1591837c198fb', 'clock-qualification/completion.json': '2f4f75de07aaad430a3942a95eecb5061e7c9568bf1a9b5601cdc7f36de198c5', 'q15-qualification/terminal.json': 'ca7adc27f3f57be0993824f9e3b4090830cda543dc22e0cfc6dbdd7236829afc', 'platform/normal-restoration.json': 'b61c588b29eff7ed2b0b4d44a510ef5a5556f778e3491ce4d3d3cf737cffd249'}
 PRIOR_AUTHOR_SHA='7f8e73334b36a5c9d44489c4fffe72ee8b37288ae436574f77d534a121860c23'
@@ -44,19 +48,19 @@ PRIOR_FILES={
     'clock-qualification/far/clock-raw.json':'e9ec4e3d237f4ecfa9f54d4222329d59639fb27335a87eae48d756074694c3e3',
     'platform/normal-restoration.json':'d7c1314dccf395de21d0658a0226e3df46dd59cfd7d637262a22efe0e7a1da34',
 }
-PLAN='config/stage18/candidates/demo360-restart06-20261204/service-plan.json'
+PLAN='config/stage18/candidates/demo360-restart07-20261204/service-plan.json'
 DECLARATION='config/stage18/candidates/demo360-20261202-01/declaration.json'
 NATIVE_REVISION='aaac33b769c525698e450766a400c70fc6b21815'
-CLOCK_REVISION='8cf26350b295f586ce94576b288a1cf131609770'
+CLOCK_REVISION='5f7b1e85ad48479f8b148b472c5920dda9db7e52'
 CLOCK_IMAGE='cpu_prefetch_q15_clock_qualification_tool'
-CLOCK_QUALIFIED='docs/evidence/stage18/CLOCK-D518-20261203-01/clock-image.json'
+CLOCK_QUALIFIED='docs/evidence/stage18/CLOCK-D522-20261204-01/clock-image.json'
 QUALIFIED='docs/evidence/stage18/NATIVE-SOFTWARE-D500-20261202-01'
 PYTHON=Path('/usr/bin/python3.14')
 KEY=Path('/home/omaltsev/.ssh/id_ed25519')
 SIGNATURE_NAMESPACE='stage17-owner-acceptance'
 SIGNATURE_PRINCIPAL='maltsev.oiu@phystech.edu'
-PROFILE_SCHEMA='cpu-prefetch-stage18-demo-service-profile/2'
-PLAN_SCHEMA='cpu-prefetch-stage18-demo-service-plan/2'
+PROFILE_SCHEMA='cpu-prefetch-stage18-demo-service-profile/3'
+PLAN_SCHEMA='cpu-prefetch-stage18-demo-service-plan/3'
 MAX_PROFILE=8*1024**2
 MAX_ENTRIES=20000
 GIB=1024**3
@@ -162,7 +166,7 @@ def authenticate(expected,action):
             need(stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode) and info.st_nlink==1,'unsupported package entry')
             if stat.S_ISREG(info.st_mode):actual.add(str(entry_path.relative_to(PACKAGE)))
     need(actual==seen|{'profile.json'},'complete installed package inventory differs')
-    need({'source/tools/stage18_demo_clock_policy_v2.py','source/config/stage18/clock-policy-demo-v2.json'}<=seen,
+    need({'source/tools/stage18_demo_clock_policy_v3.py','source/config/stage18/clock-policy-demo-v3.json'}<=seen,
          'protected policy module and config missing')
     need('stage18_demo_service_v1.py' in seen and 'source/tools/stage18_demo_service_v1.py' in seen,
          'fixed entry source missing')
@@ -180,7 +184,7 @@ def authenticate(expected,action):
 
 def _profile_policy(profile,deadline):
     import importlib.util
-    spec=importlib.util.spec_from_file_location('protected_stage18_demo_clock_policy_v2',SOURCE/'tools/stage18_demo_clock_policy_v2.py')
+    spec=importlib.util.spec_from_file_location('protected_stage18_demo_clock_policy_v3',SOURCE/'tools/stage18_demo_clock_policy_v3.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     policy_raw=read(SOURCE/module.CONFIG,65536,deadline)
     accepted=parse(policy_raw)
@@ -271,7 +275,7 @@ class Prepared:
         need(list(epoch((PACKAGE/'profile.json').stat(follow_symlinks=False)))==self.profile['_profile_epoch'],
              'original installed profile changed')
         if self.permit_epoch is not None:
-            need(epoch((DATA/'source-admission-06.json').stat(follow_symlinks=False))==self.permit_epoch,
+            need(epoch((DATA/'source-admission-07.json').stat(follow_symlinks=False))==self.permit_epoch,
                  'original prospective source permission changed')
         self.base.view()
         if self.retained_bank is not None:
@@ -279,6 +283,9 @@ class Prepared:
             for name,binding in self.prior_epochs.items():
                 if name=='original-source-admission':path=DATA/'source-admission-04.json'
                 elif name=='stopped05-reservation':path=DATA/'source-admission-05.json'
+                elif name=='stopped06-reservation':path=DATA/'source-admission-06.json'
+                elif name.startswith('stopped06/'):path=LAST_STOPPED_ATTEMPT/name.removeprefix('stopped06/')
+                elif name.startswith('d521/'):path=DATA/'diagnostics-d521'/name.removeprefix('d521/')
                 elif name.startswith('stopped05/'):path=STOPPED_ATTEMPT/name.removeprefix('stopped05/')
                 else:path=PREDECESSOR/name
                 need(list(epoch(protected(path)))==binding,'preserved predecessor metadata changed')
@@ -302,7 +309,7 @@ class Prepared:
         need(canonical(proof['clock_proof']['clock_policy'])==canonical(self.profile['clock_policy']),
              'physical clock policy differs from protected admission')
         path=CAMPAIGN/'execution-admission.json'
-        digest=_save(path,dict(schema_version='cpu-prefetch-stage18-demo-exact-execution-admission/2',
+        digest=_save(path,dict(schema_version='cpu-prefetch-stage18-demo-exact-execution-admission/3',
             operator_profile_sha256=self.profile_sha256,native_revision=self.native_revision,
             clock_policy=self.profile['clock_policy'],clock_policy_sha256=self.profile['clock_policy_sha256'],
             namespace_admission_sha256=self.namespace_admission_sha256,program_scope=preparation._program,
@@ -345,7 +352,7 @@ def _preflight(result,deadline):
     import stage17_s180_owner_replay_v1 as original
     import stage18_pilot_layout_v1 as layouts
     plan=plans.validate(result.plan)
-    import stage18_demo_clock_policy_v2 as clock_policy
+    import stage18_demo_clock_policy_v3 as clock_policy
     clock_policy.verify_binding(result.profile['clock_policy'],result.profile['clock_policy_sha256'])
     need(canonical(result.profile['clock_policy'])==canonical(plan['clock_policy'])
          and result.profile['clock_policy_sha256']==plan['clock_policy_sha256'],'authenticated plan policy differs')
@@ -363,7 +370,8 @@ def _preflight(result,deadline):
          'source-admission-02.json','source-admission-02.json.sig','stage18-demo-02',
          'source-admission-03.json','source-admission-03.json.sig','stage18-demo-03','diagnostics-d513',
          'source-admission-04.json','source-admission-04.json.sig','stage18-demo-04',
-         'source-admission-05.json','source-admission-05.json.sig','stage18-demo-05'},
+         'source-admission-05.json','source-admission-05.json.sig','stage18-demo-05',
+         'source-admission-06.json','source-admission-06.json.sig','stage18-demo-06','diagnostics-d521'},
          'only the exact preserved predecessor and fresh replacement namespace are admissible')
     diagnostics=DATA/'diagnostics-d513'
     need(stat.S_IMODE(protected(diagnostics,directory=True).st_mode)==0o700 and
@@ -371,6 +379,7 @@ def _preflight(result,deadline):
          'retained private diagnostics and completed diagnostic restoration required')
     _retained_predecessor(result,deadline)
     _stopped_attempt(result,deadline)
+    _last_stopped_attempt(result,deadline)
     import stage18_demo_platform_v1 as platform
     script=platform.stop_post_script()
     result.preflight_supervision=platform.verify_supervision(recovery_script=layouts.runtime.ImageBinding(
@@ -443,9 +452,9 @@ def _window_coverage(plan,now_ns,start_delay_ns):
 def _retained_predecessor(result,deadline):
     import stage18_demo_platform_v1 as platform
     from stage18_demo_retained_sources_v1 import RetainedBank
-    acceptance=read(SOURCE/'docs/evidence/stage18/RESTART-D520-REQUESTED-20261204-06/owner-instruction.json',65536,deadline)
-    need(sha(acceptance)=='b52bbc2b2e76e51af56a6c59f18113b6b670d0a9a404fe1e0f2ac5c5b7e24a5d',
-         'exact D520 newly requested repaired attempt required')
+    acceptance=read(SOURCE/'docs/evidence/stage18/RESTART-D523-REQUESTED-20261204-07/owner-instruction.json',65536,deadline)
+    need(sha(acceptance)=='58197010927337ecf76b00d7cc5fff1836a274abe29d4ff1a3facd51f852a1ce',
+         'exact D523 newly approved v3 attempt required')
     prior={}
     for name,digest in PRIOR_FILES.items():
         raw=read(PREDECESSOR/name,2*1024**2,deadline)
@@ -537,6 +546,55 @@ def _stopped_attempt(result,deadline):
          'runtime05 is not the stopped original invocation')
 
 
+def _last_stopped_attempt(result,deadline):
+    """Preserve runtime06 and both completed D521 conditions; no live adoption."""
+    import stage18_demo_platform_v1 as platform
+    prior={}
+    for name,digest in LAST_STOPPED_FILES.items():
+        raw=read(LAST_STOPPED_ATTEMPT/name,2*1024**2,deadline)
+        need(sha(raw)==digest,'stopped runtime06 bytes differ: '+name)
+        prior[name]=parse(raw);result.prior_epochs['stopped06/'+name]=list(epoch(protected(LAST_STOPPED_ATTEMPT/name)))
+    reservation=DATA/'source-admission-06.json';raw=read(reservation,2*1024**2,deadline)
+    need(sha(raw)==LAST_STOPPED_SOURCE_ADMISSION_SHA,'stopped runtime06 reservation differs')
+    need(parse(raw)['declaration_sha256']==sha(canonical(result.declaration)),'runtime06 declaration differs')
+    result.prior_epochs['stopped06-reservation']=list(epoch(protected(reservation)))
+    need(not os.path.lexists(LAST_STOPPED_ATTEMPT/'execution-admission.json')
+         and not os.path.lexists(LAST_STOPPED_ATTEMPT/'q15-qualification')
+         and not os.path.lexists(LAST_STOPPED_ATTEMPT/'controller')
+         and not os.path.lexists(LAST_STOPPED_ATTEMPT/'final'),'runtime06 continued beyond failed near clock')
+    native=LAST_STOPPED_ATTEMPT/'native'
+    need(native.is_dir() and not any(native.iterdir()),'runtime06 native namespace is not empty')
+    near=prior['clock-qualification/near/result.json'];cleanup=near['cleanup']
+    need(near['status']=='STOPPED' and cleanup['returncode']==1 and cleanup['leader_reaped'] is True
+         and cleanup['process_group_gone'] is True and cleanup['cleanup_deadline_overrun'] is False
+         and cleanup['leader_wait_timed_out'] is False and near['outcomes']['strict_cross_core_passed'] is True
+         and near['outcomes']['selected_pair_passed'] is False,'original runtime06 near rejection differs')
+    restored=prior['platform/normal-restoration.json']
+    need(not restored['errors'] and restored['compaction_restoration_verified'] is True
+         and len(restored['hardware'])==3 and {row['cpu'] for row in restored['hardware']}=={0,1,8}
+         and all(row['verified'] and row['observed_value']==row['expected_value']==0 for row in restored['hardware'])
+         and restored['isolation']['cpu_isolation_restoration_verified'] is True
+         and restored['isolation']['native_start_grant_sent'] is False,'runtime06 restoration/no-grant differs')
+    for name,digest in DIAGNOSTIC_FILES.items():
+        path=DATA/'diagnostics-d521'/name;raw=read(path,2*1024**2,deadline)
+        need(sha(raw)==digest,'D521 restoration bytes differ: '+name)
+        value=parse(raw);need(value['verified'] is True,'D521 restoration unverified')
+        if '/compaction/' in name:
+            need(value['requested_value']==value['observed_value']==1,'D521 compaction restoration differs')
+        else:
+            need(not value['errors'] and value['partition_absent'] is True
+                 and value['maintenance_restoration_verified'] is True,'D521 isolation restoration differs')
+        result.prior_epochs['d521/'+name]=list(epoch(protected(path)))
+    for unit in ('cpu-prefetch-recovery-stage18-clock-diag-d521-1.service',
+                 'cpu-prefetch-recovery-stage18-clock-diag-d521-0.service'):
+        need(not Path('/sys/fs/cgroup',unit).exists(),'D521 diagnostic cgroup remains')
+    raw=platform._systemctl('show','cpu-prefetch-stage18-demo-operator-06.service',
+        '--property=ActiveState,MainPID,ControlPID,InvocationID,ExecMainStatus',deadline=deadline)
+    need(dict(line.split('=',1) for line in raw.splitlines())==dict(ActiveState='failed',MainPID='0',ControlPID='0',
+         InvocationID='509a7293fa2946f28037928b2ef1ae2d',ExecMainStatus='1'),
+         'runtime06 is not the stopped original invocation')
+
+
 def _source_permission(result,data_info,deadline):
     before(deadline)
     declaration_sha=sha(canonical(result.declaration))
@@ -545,17 +603,17 @@ def _source_permission(result,data_info,deadline):
     names=result.declaration['randomization']['namespaces']+[row['namespace_id'] for row in result.declaration['schedules']]+[
         row[key] for row in result.declaration['shared_contexts'] for key in ('arena_namespace','node_order_namespace')]
     need(len(names)==len(set(names))==101,'all prospective source and arena namespaces required')
-    permission=dict(schema_version='cpu-prefetch-stage18-demo-prospective-source-admission/6',
+    permission=dict(schema_version='cpu-prefetch-stage18-demo-prospective-source-admission/7',
         profile_sha256=result.profile_sha256,
         clock_policy=result.profile['clock_policy'],clock_policy_sha256=result.profile['clock_policy_sha256'],
         declaration_sha256=declaration_sha,original_seven_sha256=result.original_seven_sha256,
         budget_sha256=result.budget.sha256,data_parent_identity=[data_info.st_dev,data_info.st_ino],
         prospective_namespace_ids=names,
-        history_scope='D520_STORE_LIFECYCLE_REPAIR_RETAINED_SOURCES_FROM_STOPPED_RUNTIME04',source_permission='DEMO360_ONLY_ONCE',
+        history_scope='D523_EXPLORATORY_CLOCK_V3_RETAINED_SOURCES_FROM_STOPPED_RUNTIME04',source_permission='DEMO360_ONLY_ONCE',
         automatic_retry_allowed=False,observed_resources=result.observed_resources)
     result.namespace_admission_sha256=sha(canonical(permission))
     if result.profile['_action']=='run':
-        path=DATA/'source-admission-06.json'
+        path=DATA/'source-admission-07.json'
         need(_save(path,permission)==result.namespace_admission_sha256,'prospective admission bytes differ')
         _signed(path,result.trust,deadline)
         result.permit_epoch=epoch(path.stat(follow_symlinks=False))

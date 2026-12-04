@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cpu-prefetch.example/schemas/stage18-demo-clock-pair-raw-v3.schema.json",
+  "title": "D522 per-core/cross-core observations with strict and selected outcomes",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pair",
+    "producer_cpu",
+    "consumer_cpu",
+    "producer_pinned",
+    "consumer_pinned",
+    "producer_prime_read_count",
+    "consumer_prime_read_count",
+    "producer_delta_count",
+    "consumer_delta_count",
+    "producer_to_consumer_window_count",
+    "consumer_to_producer_window_count",
+    "exchanges_per_window",
+    "producer_per_core_passed",
+    "consumer_per_core_passed",
+    "cross_core_passed",
+    "policy_id",
+    "policy_limits",
+    "strict_cross_core_passed",
+    "strict_pair_passed",
+    "cross_core_observations",
+    "per_core_policy_limits",
+    "strict_per_core_policy_limits",
+    "per_core_observations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-demo-clock-pair-raw/3"
+    },
+    "pair": {
+      "enum": [
+        "near",
+        "far"
+      ]
+    },
+    "producer_cpu": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "consumer_cpu": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "producer_pinned": {
+      "type": "boolean"
+    },
+    "consumer_pinned": {
+      "type": "boolean"
+    },
+    "producer_prime_read_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "consumer_prime_read_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "producer_delta_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "consumer_delta_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "producer_to_consumer_window_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "consumer_to_producer_window_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "exchanges_per_window": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "producer_per_core_passed": {
+      "type": "boolean"
+    },
+    "consumer_per_core_passed": {
+      "type": "boolean"
+    },
+    "cross_core_passed": {
+      "type": "boolean"
+    },
+    "policy_id": {
+      "const": "CLOCK-QUAL-LMRV3-DEMO-ONLY"
+    },
+    "policy_limits": {
+      "type": "object",
+      "const": {
+        "interval_width_picoseconds": 500000,
+        "offset_lower_picoseconds": -250000,
+        "offset_upper_picoseconds": 250000,
+        "midpoint_range_twice_picoseconds": 200000
+      }
+    },
+    "strict_cross_core_passed": {
+      "type": "boolean"
+    },
+    "strict_pair_passed": {
+      "type": "boolean"
+    },
+    "cross_core_observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producer_to_consumer",
+        "consumer_to_producer"
+      ],
+      "properties": {
+        "producer_to_consumer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exchange_count_per_window": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "causal_regressions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "window_start_span_nanoseconds": {
+              "type": "integer",
+              "minimum": -9223372036854775808,
+              "maximum": 18446744073709551615
+            },
+            "midpoint_range_twice_picoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "windows": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "lower_picoseconds": {
+                    "type": "integer",
+                    "minimum": -9223372036854775808,
+                    "maximum": 9223372036854775807
+                  },
+                  "upper_picoseconds": {
+                    "type": "integer",
+                    "minimum": -9223372036854775808,
+                    "maximum": 9223372036854775807
+                  },
+                  "width_picoseconds": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "midpoint_twice_picoseconds": {
+                    "type": "integer",
+                    "minimum": -9223372036854775808,
+                    "maximum": 9223372036854775807
+                  },
+                  "interval_nonempty": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "lower_picoseconds",
+                  "upper_picoseconds",
+                  "width_picoseconds",
+                  "midpoint_twice_picoseconds",
+                  "interval_nonempty"
+                ]
+              }
+            }
+          },
+          "required": [
+            "exchange_count_per_window",
+            "causal_regressions",
+            "window_start_span_nanoseconds",
+            "midpoint_range_twice_picoseconds",
+            "windows"
+          ]
+        },
+        "consumer_to_producer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exchange_count_per_window": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "causal_regressions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "window_start_span_nanoseconds": {
+              "type": "integer",
+              "minimum": -9223372036854775808,
+              "maximum": 18446744073709551615
+            },
+            "midpoint_range_twice_picoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "windows": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "lower_picoseconds": {
+                    "type": "integer",
+                    "minimum": -9223372036854775808,
+                    "maximum": 9223372036854775807
+                  },
+                  "upper_picoseconds": {
+                    "type": "integer",
+                    "minimum": -9223372036854775808,
+                    "maximum": 9223372036854775807
+                  },
+                  "width_picoseconds": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "midpoint_twice_picoseconds": {
+                    "type": "integer",
+                    "minimum": -9223372036854775808,
+                    "maximum": 9223372036854775807
+                  },
+                  "interval_nonempty": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "lower_picoseconds",
+                  "upper_picoseconds",
+                  "width_picoseconds",
+                  "midpoint_twice_picoseconds",
+                  "interval_nonempty"
+                ]
+              }
+            }
+          },
+          "required": [
+            "exchange_count_per_window",
+            "causal_regressions",
+            "window_start_span_nanoseconds",
+            "midpoint_range_twice_picoseconds",
+            "windows"
+          ]
+        }
+      }
+    },
+    "per_core_policy_limits": {
+      "type": "object",
+      "const": {
+        "p999_delta_picoseconds": 1000000,
+        "p99999_delta_picoseconds": 20000000
+      }
+    },
+    "strict_per_core_policy_limits": {
+      "type": "object",
+      "const": {
+        "p999_delta_picoseconds": 1000000,
+        "p99999_delta_picoseconds": 10000000
+      }
+    },
+    "per_core_observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producer",
+        "consumer"
+      ],
+      "properties": {
+        "producer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "delta_count",
+            "regression_count",
+            "equal_count",
+            "p999_delta_picoseconds",
+            "p99999_delta_picoseconds",
+            "maximum_delta_picoseconds",
+            "accepted_policy_sample_count",
+            "prime_count_passes",
+            "read_status_passes",
+            "affinity_passes",
+            "strict_passed",
+            "selected_passed"
+          ],
+          "properties": {
+            "delta_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "regression_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "equal_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "p999_delta_picoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "p99999_delta_picoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "maximum_delta_picoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "accepted_policy_sample_count": {
+              "type": "boolean"
+            },
+            "prime_count_passes": {
+              "type": "boolean"
+            },
+            "read_status_passes": {
+              "type": "boolean"
+            },
+            "affinity_passes": {
+              "type": "boolean"
+            },
+            "strict_passed": {
+              "type": "boolean"
+            },
+            "selected_passed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "consumer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "delta_count",
+            "regression_count",
+            "equal_count",
+            "p999_delta_picoseconds",
+            "p99999_delta_picoseconds",
+            "maximum_delta_picoseconds",
+            "accepted_policy_sample_count",
+            "prime_count_passes",
+            "read_status_passes",
+            "affinity_passes",
+            "strict_passed",
+            "selected_passed"
+          ],
+          "properties": {
+            "delta_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "regression_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "equal_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "p999_delta_picoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "p99999_delta_picoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "maximum_delta_picoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "accepted_policy_sample_count": {
+              "type": "boolean"
+            },
+            "prime_count_passes": {
+              "type": "boolean"
+            },
+            "read_status_passes": {
+              "type": "boolean"
+            },
+            "affinity_passes": {
+              "type": "boolean"
+            },
+            "strict_passed": {
+              "type": "boolean"
+            },
+            "selected_passed": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

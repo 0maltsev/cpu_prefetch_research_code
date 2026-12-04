@@ -8,7 +8,7 @@ and permissions. This file provides no JSON-to-admission or retry interface.
 import os
 import sys
 
-PACKAGE = '/opt/cpu-prefetch-stage18-demo-06'
+PACKAGE = '/opt/cpu-prefetch-stage18-demo-07'
 SOURCE = PACKAGE + '/source'
 NATIVE = PACKAGE + '/native'
 SCHEMA = 'cpu-prefetch-stage18-demo-fixed-service/1'
@@ -146,7 +146,7 @@ def _control_request(row, exact, geometry, observed_base_page_bytes):
 
 
 def _admitted(components, admitted, profile, digest, deadline_ns):
-    import stage18_demo_clock_policy_v2 as clock_policy
+    import stage18_demo_clock_policy_v3 as clock_policy
     clock_policy.verify_binding(profile['clock_policy'],profile['clock_policy_sha256'])
     need(profile['clock_policy']==admitted.plan['clock_policy']
          and profile['clock_policy_sha256']==admitted.plan['clock_policy_sha256'],'same protected plan clock policy required')

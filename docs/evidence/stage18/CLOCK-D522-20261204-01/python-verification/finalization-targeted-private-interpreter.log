@@ -1,0 +1,31 @@
+E
+======================================================================
+ERROR: test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis (__main__.FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_finalization_v1.py", line 42, in test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis
+    with self.completed() as (f,s,p):
+         ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 59, in running
+    platform=pf.prepare({role:self.image if role=='native' else pf.image for role in driver.guards.platform.ROLES})
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+----------------------------------------------------------------------
+Ran 1 test in 6.419s
+
+FAILED (errors=1)

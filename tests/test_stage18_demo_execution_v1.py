@@ -100,10 +100,14 @@ class ExecutionTests(unittest.TestCase):
                 # Only hardware qualification is doubled. Real signatures and
                 # persistent native Q15 are separately exercised by D487.
                 q15=object.__new__(driver.qualification.CompletedQ15);q15.prepared=SimpleNamespace(owner=platform)
-                from test_stage18_demo_clock_policy_v2 import raw_fixture
+                from test_stage18_demo_clock_policy_v3 import raw_fixture
                 policy=driver.qualification.clocks.policy
+                raw=raw_fixture()
+                for stat in raw['per_core_observations'].values():
+                    stat.update(p99999_delta_picoseconds=12000000,maximum_delta_picoseconds=12000000,
+                        strict_passed=False,selected_passed=True)
                 clock_proof=dict(clock_policy=policy.contract(),pair_outcomes={
-                    role:policy.verify_raw(dict(raw_fixture(),pair=role,consumer_cpu=1 if role=='near' else 8),role)
+                    role:policy.verify_raw(dict(raw,pair=role,consumer_cpu=1 if role=='near' else 8),role)
                     for role in ('near','far')})
                 stack.enter_context(patch.object(driver.qualification.CompletedQ15,'proof',return_value=dict(q15_verified=True,
                     binding_scope=p.scope,platform_owner_sha256=driver.base.digest(platform.raw),clock_proof=clock_proof)))

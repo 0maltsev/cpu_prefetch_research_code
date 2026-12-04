@@ -23,7 +23,7 @@ import stage18_demo_family_v1 as family
 
 base=execution.base
 platform=execution.guards.platform
-SCHEMA='cpu-prefetch-stage18-demo-finalization/2'
+SCHEMA='cpu-prefetch-stage18-demo-finalization/3'
 FIELDS=frozenset(('requested_geometry','resources','monitoring','hardware_control','expected_layout','expected_hardware_cpus'))
 FLAGS=dict(execution_authority=False,formal_d402_credit=False,controller_process_exit_verified=False,
            operational_exit_verified=False,automatic_retry_allowed=False)

@@ -1,0 +1,85 @@
+130 warnings and 12 errors generated.
+Error while processing /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp.
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:187:9: error: suspicious string literal, probably missing a comma [bugprone-suspicious-missing-comma,-warnings-as-errors]
+  187 |         "midpoint_twice_picoseconds=-40000 interval_nonempty=1 bounds_pass=0 "
+      |         ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:865:44: error: cannot assign to variable 'producer' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  865 |   producer.sequence.p999_delta_picoseconds = 1'000'000U;
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:864:9: note: variable 'producer' declared const here
+  864 |   auto& producer = require_optional(result.producer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:866:46: error: cannot assign to variable 'producer' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  866 |   producer.sequence.p99999_delta_picoseconds = 20'000'000U;
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:864:9: note: variable 'producer' declared const here
+  864 |   auto& producer = require_optional(result.producer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:867:47: error: cannot assign to variable 'producer' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  867 |   producer.sequence.maximum_delta_picoseconds = 90'000'000U;
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:864:9: note: variable 'producer' declared const here
+  864 |   auto& producer = require_optional(result.producer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:868:33: error: cannot assign to variable 'producer' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  868 |   producer.sequence.equal_count = 10U;
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:864:9: note: variable 'producer' declared const here
+  864 |   auto& producer = require_optional(result.producer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:869:33: error: cannot assign to variable 'producer' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  869 |   producer.sequence.limits_pass = false;
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:864:9: note: variable 'producer' declared const here
+  864 |   auto& producer = require_optional(result.producer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:870:28: error: cannot assign to variable 'producer' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  870 |   producer.sequence.passes = false;
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:864:9: note: variable 'producer' declared const here
+  864 |   auto& producer = require_optional(result.producer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:871:19: error: cannot assign to variable 'producer' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  871 |   producer.passes = false;
+      |   ~~~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:864:9: note: variable 'producer' declared const here
+  864 |   auto& producer = require_optional(result.producer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:941:19: error: no viable overloaded '=' [clang-diagnostic-error]
+  941 |   failed.sequence = {9'999'999U, 1U,          11U,
+      |   ~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  942 |                      1'000'001U, 20'000'001U, std::numeric_limits<std::uint64_t>::max(),
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  943 |                      false,      false,       false};
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/timing/qualification.hpp:43:8: note: candidate function (the implicit copy assignment operator) not viable: 'this' argument has type 'const ClockSequenceEvidence', but method is not marked const
+   43 | struct ClockSequenceEvidence final {
+      |        ^
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/timing/qualification.hpp:43:8: note: candidate function (the implicit move assignment operator) not viable: 'this' argument has type 'const ClockSequenceEvidence', but method is not marked const
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:944:29: error: cannot assign to variable 'failed' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  944 |   failed.prime_count_passes = false;
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:940:9: note: variable 'failed' declared const here
+  940 |   auto& failed = require_optional(result.consumer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:945:29: error: cannot assign to variable 'failed' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  945 |   failed.read_status_passes = false;
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:940:9: note: variable 'failed' declared const here
+  940 |   auto& failed = require_optional(result.consumer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:946:26: error: cannot assign to variable 'failed' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  946 |   failed.affinity_passes = false;
+      |   ~~~~~~~~~~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:940:9: note: variable 'failed' declared const here
+  940 |   auto& failed = require_optional(result.consumer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:947:17: error: cannot assign to variable 'failed' with const-qualified type 'const cpu_prefetch::timing::PerCoreQualificationEvidence &' [clang-diagnostic-error]
+  947 |   failed.passes = false;
+      |   ~~~~~~~~~~~~~ ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:940:9: note: variable 'failed' declared const here
+  940 |   auto& failed = require_optional(result.consumer_per_core);
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Suppressed 129 warnings (129 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+1 warning treated as error

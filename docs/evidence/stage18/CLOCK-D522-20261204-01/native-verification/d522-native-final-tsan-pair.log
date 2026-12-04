@@ -1,0 +1,83 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 37 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 37 tests from Q15ClockPairQualification
+[ RUN      ] Q15ClockPairQualification.ExchangeConversionUsesSharedOriginAndPicoseconds
+[       OK ] Q15ClockPairQualification.ExchangeConversionUsesSharedOriginAndPicoseconds (0 ms)
+[ RUN      ] Q15ClockPairQualification.ExchangeConversionChecksEveryTimestamp
+[       OK ] Q15ClockPairQualification.ExchangeConversionChecksEveryTimestamp (0 ms)
+[ RUN      ] Q15ClockPairQualification.ConvertedIntervalsRetainPublishedPicosecondSemantics
+[       OK ] Q15ClockPairQualification.ConvertedIntervalsRetainPublishedPicosecondSemantics (0 ms)
+[ RUN      ] Q15ClockPairQualification.DelayedFirstWindowAnchorsLaterStartsToActualCapture
+[       OK ] Q15ClockPairQualification.DelayedFirstWindowAnchorsLaterStartsToActualCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.UndelayedFirstWindowRetainsNominalTargets
+[       OK ] Q15ClockPairQualification.UndelayedFirstWindowRetainsNominalTargets (0 ms)
+[ RUN      ] Q15ClockPairQualification.CrossCoreDiagnosticsRetainWindowStartsAndGateDetails
+[       OK ] Q15ClockPairQualification.CrossCoreDiagnosticsRetainWindowStartsAndGateDetails (0 ms)
+[ RUN      ] Q15ClockPairQualification.MaximumCrossCoreDiagnosticsFitReservedConsoleHeadroom
+[       OK ] Q15ClockPairQualification.MaximumCrossCoreDiagnosticsFitReservedConsoleHeadroom (0 ms)
+[ RUN      ] Q15ClockPairQualification.MissingCrossCoreEvidenceProducesNoInventedDiagnostics
+[       OK ] Q15ClockPairQualification.MissingCrossCoreEvidenceProducesNoInventedDiagnostics (0 ms)
+[ RUN      ] Q15ClockPairQualification.ConvertedIntervalsRejectExcessiveOffset
+[       OK ] Q15ClockPairQualification.ConvertedIntervalsRejectExcessiveOffset (0 ms)
+[ RUN      ] Q15ClockPairQualification.MissingInitiatorExchangeInvalidatesWholeCapture
+[       OK ] Q15ClockPairQualification.MissingInitiatorExchangeInvalidatesWholeCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.OverflowInvalidatesWholeCapture
+[       OK ] Q15ClockPairQualification.OverflowInvalidatesWholeCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.BothResponderFailuresInvalidateWholeCapture
+[       OK ] Q15ClockPairQualification.BothResponderFailuresInvalidateWholeCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.TimeoutCannotBecomeAPassingZeroExchange
+[       OK ] Q15ClockPairQualification.TimeoutCannotBecomeAPassingZeroExchange (0 ms)
+[ RUN      ] Q15ClockPairQualification.PreparationAndSamplingAreIsolatedFromPeerAnalysis
+[       OK ] Q15ClockPairQualification.PreparationAndSamplingAreIsolatedFromPeerAnalysis (61 ms)
+[ RUN      ] Q15ClockPairQualification.EarlyPreparationFailureDropsBothBarriers
+[       OK ] Q15ClockPairQualification.EarlyPreparationFailureDropsBothBarriers (0 ms)
+[ RUN      ] Q15ClockPairQualification.FailureAfterPreparationDropsSamplingBarrier
+[       OK ] Q15ClockPairQualification.FailureAfterPreparationDropsSamplingBarrier (0 ms)
+[ RUN      ] Q15ClockPairQualification.RealTwoThreadRunOnNearPairCompletesWithNoFailuresOrRegressions
+[       OK ] Q15ClockPairQualification.RealTwoThreadRunOnNearPairCompletesWithNoFailuresOrRegressions (452 ms)
+[ RUN      ] Q15ClockPairQualification.PinningFailsClosedForACpuOutsideTheAffinityRange
+[       OK ] Q15ClockPairQualification.PinningFailsClosedForACpuOutsideTheAffinityRange (28 ms)
+[ RUN      ] Q15ClockPairQualification.InvalidProducerDropsBothBarriers
+[       OK ] Q15ClockPairQualification.InvalidProducerDropsBothBarriers (16 ms)
+[ RUN      ] Q15ClockPairQualification.BothInvalidCpusDropBothBarriers
+[       OK ] Q15ClockPairQualification.BothInvalidCpusDropBothBarriers (0 ms)
+[ RUN      ] Q15ClockPairQualification.RegisteredV5PairCompletesBothCapturePhases
+[       OK ] Q15ClockPairQualification.RegisteredV5PairCompletesBothCapturePhases (446 ms)
+[ RUN      ] Q15ClockPairQualification.DemoAndStrictEvidenceUseTheSameCapturedWindows
+[       OK ] Q15ClockPairQualification.DemoAndStrictEvidenceUseTheSameCapturedWindows (190 ms)
+[ RUN      ] Q15ClockPairQualification.InvalidPolicyRejectsBeforeStartingAnyCapture
+[       OK ] Q15ClockPairQualification.InvalidPolicyRejectsBeforeStartingAnyCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.ExactDemoCliSuffixSelectsPolicyWithoutHardware
+[       OK ] Q15ClockPairQualification.ExactDemoCliSuffixSelectsPolicyWithoutHardware (0 ms)
+[ RUN      ] Q15ClockPairQualification.InvalidCliOrdersPoliciesAndDiagnosticMixesFailBeforeHardware
+[       OK ] Q15ClockPairQualification.InvalidCliOrdersPoliciesAndDiagnosticMixesFailBeforeHardware (0 ms)
+[ RUN      ] Q15ClockPairQualification.StrictDefaultRawV1IsByteIdenticalToOriginalContract
+[       OK ] Q15ClockPairQualification.StrictDefaultRawV1IsByteIdenticalToOriginalContract (187 ms)
+[ RUN      ] Q15ClockPairQualification.DemoRawV2UsesExactFrozenFieldsAndStrictFlags
+[       OK ] Q15ClockPairQualification.DemoRawV2UsesExactFrozenFieldsAndStrictFlags (186 ms)
+[ RUN      ] Q15ClockPairQualification.DemoRawV2ExtremeValuesRemainBelow8192Bytes
+[       OK ] Q15ClockPairQualification.DemoRawV2ExtremeValuesRemainBelow8192Bytes (188 ms)
+[ RUN      ] Q15ClockPairQualification.DemoRawV2RejectsMissingStrictOrStartEvidence
+[       OK ] Q15ClockPairQualification.DemoRawV2RejectsMissingStrictOrStartEvidence (349 ms)
+[ RUN      ] Q15ClockPairQualification.DemoReducedCaptureRetainsBothPolicyViewsWithoutResampling
+[       OK ] Q15ClockPairQualification.DemoReducedCaptureRetainsBothPolicyViewsWithoutResampling (426 ms)
+[ RUN      ] Q15ClockPairQualification.TailReducedCaptureRetainsBothPolicyViewsWithoutResampling
+[       OK ] Q15ClockPairQualification.TailReducedCaptureRetainsBothPolicyViewsWithoutResampling (426 ms)
+[ RUN      ] Q15ClockPairQualification.TailPolicySelectsOnlyTheApprovedPerCoreTail
+[       OK ] Q15ClockPairQualification.TailPolicySelectsOnlyTheApprovedPerCoreTail (0 ms)
+[ RUN      ] Q15ClockPairQualification.TailPolicyPreservesEveryOtherGateAndFailsClosed
+[       OK ] Q15ClockPairQualification.TailPolicyPreservesEveryOtherGateAndFailsClosed (0 ms)
+[ RUN      ] Q15ClockPairQualification.TailPolicyCliRequiresExactOutputSuffix
+[       OK ] Q15ClockPairQualification.TailPolicyCliRequiresExactOutputSuffix (0 ms)
+[ RUN      ] Q15ClockPairQualification.TailRawV3HasExactStatisticsAndSelectedRootOutcomes
+[       OK ] Q15ClockPairQualification.TailRawV3HasExactStatisticsAndSelectedRootOutcomes (213 ms)
+[ RUN      ] Q15ClockPairQualification.TailRawV3RetainsFailedStatisticsAndStaysBounded
+[       OK ] Q15ClockPairQualification.TailRawV3RetainsFailedStatisticsAndStaysBounded (194 ms)
+[ RUN      ] Q15ClockPairQualification.TailPolicyFullSequenceRetainsStrictRanksAndBoundaries
+[       OK ] Q15ClockPairQualification.TailPolicyFullSequenceRetainsStrictRanksAndBoundaries (58793 ms)
+[----------] 37 tests from Q15ClockPairQualification (62167 ms total)
+
+[----------] Global test environment tear-down
+[==========] 37 tests from 1 test suite ran. (62167 ms total)
+[  PASSED  ] 37 tests.

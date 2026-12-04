@@ -1,0 +1,11 @@
+[0/1] Re-running CMake...
+CMake Error at cmake/CompilerPolicy.cmake:16 (message):
+  Primary toolchain requires GCC 16.1.x; found 16.2.1.
+Call Stack (most recent call first):
+  CMakeLists.txt:47 (cpu_prefetch_enforce_compiler_policy)
+
+
+-- Configuring incomplete, errors occurred!
+FAILED: [code=1] build.ninja /home/omaltsev/research/cpu_prefetch_research_code/build/asan-ubsan-gcc/cmake_install.cmake /home/omaltsev/research/cpu_prefetch_research_code/build/asan-ubsan-gcc/CTestTestfile.cmake 
+/usr/bin/cmake --regenerate-during-build -S/home/omaltsev/research/cpu_prefetch_research_code -B/home/omaltsev/research/cpu_prefetch_research_code/build/asan-ubsan-gcc
+ninja: error: rebuilding 'build.ninja': subcommand failed

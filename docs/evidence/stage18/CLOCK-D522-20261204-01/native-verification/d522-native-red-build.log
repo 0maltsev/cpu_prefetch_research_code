@@ -1,0 +1,60 @@
+[1/2] Building CXX object CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/tests/q15_clock_pair_qualification_test.cpp.o
+FAILED: [code=1] CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/tests/q15_clock_pair_qualification_test.cpp.o 
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++ -DGTEST_LINKED_AS_SHARED_LIBRARY=1 -I/home/omaltsev/research/cpu_prefetch_research_code/include -I/home/omaltsev/research/cpu_prefetch_research_code/build/dev-gcc/generated/include -isystem /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include -g -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -MD -MT CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/tests/q15_clock_pair_qualification_test.cpp.o -MF CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/tests/q15_clock_pair_qualification_test.cpp.o.d -o CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/tests/q15_clock_pair_qualification_test.cpp.o -c /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp: In member function ‘virtual void {anonymous}::Q15ClockPairQualification_TailPolicySelectsOnlyTheApprovedPerCoreTail_Test::TestBody()’:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:704:38: error: ‘per_core_passes’ has not been declared in ‘cpu_prefetch::qualification’
+  704 |   using cpu_prefetch::qualification::per_core_passes;
+      |                                      ^~~~~~~~~~~~~~~
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest-printers.h:122,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest-matchers.h:49,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-death-test-internal.h:47,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest-death-test.h:43,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:64,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:1:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:709:49: error: ‘demo_tail_only’ is not a member of ‘Policy’ {aka ‘cpu_prefetch::timing::CrossCoreQualificationPolicy’}; did you mean ‘demo_only’?
+  709 |   EXPECT_TRUE(per_core_passes(evidence, Policy::demo_tail_only));
+      |                                                 ^~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:709:15: error: ‘per_core_passes’ was not declared in this scope
+  709 |   EXPECT_TRUE(per_core_passes(evidence, Policy::demo_tail_only));
+      |               ^~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:710:16: error: ‘per_core_passes’ was not declared in this scope
+  710 |   EXPECT_FALSE(per_core_passes(evidence, Policy::strict));
+      |                ^~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:711:16: error: ‘per_core_passes’ was not declared in this scope
+  711 |   EXPECT_FALSE(per_core_passes(evidence, Policy::demo_only));
+      |                ^~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:716:48: error: ‘demo_tail_only’ is not a member of ‘Policy’ {aka ‘cpu_prefetch::timing::CrossCoreQualificationPolicy’}; did you mean ‘demo_only’?
+  716 |   EXPECT_FALSE(per_core_passes(beyond, Policy::demo_tail_only));
+      |                                                ^~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:716:16: error: ‘per_core_passes’ was not declared in this scope
+  716 |   EXPECT_FALSE(per_core_passes(beyond, Policy::demo_tail_only));
+      |                ^~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:718:49: error: ‘demo_tail_only’ is not a member of ‘Policy’ {aka ‘cpu_prefetch::timing::CrossCoreQualificationPolicy’}; did you mean ‘demo_only’?
+  718 |   EXPECT_TRUE(per_core_passes(evidence, Policy::demo_tail_only));
+      |                                                 ^~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:718:15: error: ‘per_core_passes’ was not declared in this scope
+  718 |   EXPECT_TRUE(per_core_passes(evidence, Policy::demo_tail_only));
+      |               ^~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:719:16: error: ‘per_core_passes’ was not declared in this scope
+  719 |   EXPECT_FALSE(per_core_passes(evidence, Policy::strict));
+      |                ^~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp: In member function ‘virtual void {anonymous}::Q15ClockPairQualification_TailPolicyPreservesEveryOtherGateAndFailsClosed_Test::TestBody()’:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:724:38: error: ‘per_core_passes’ has not been declared in ‘cpu_prefetch::qualification’
+  724 |   using cpu_prefetch::qualification::per_core_passes;
+      |                                      ^~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:742:47: error: ‘demo_tail_only’ is not a member of ‘Policy’ {aka ‘cpu_prefetch::timing::CrossCoreQualificationPolicy’}; did you mean ‘demo_only’?
+  742 |     EXPECT_FALSE(per_core_passes(bad, Policy::demo_tail_only)) << gate;
+      |                                               ^~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:742:18: error: ‘per_core_passes’ was not declared in this scope
+  742 |     EXPECT_FALSE(per_core_passes(bad, Policy::demo_tail_only)) << gate;
+      |                  ^~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:746:15: error: ‘per_core_passes’ was not declared in this scope
+  746 |   EXPECT_TRUE(per_core_passes(strict, Policy::strict));
+      |               ^~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:747:15: error: ‘per_core_passes’ was not declared in this scope
+  747 |   EXPECT_TRUE(per_core_passes(strict, Policy::demo_only));
+      |               ^~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:748:16: error: ‘per_core_passes’ was not declared in this scope
+  748 |   EXPECT_FALSE(per_core_passes(strict, static_cast<Policy>(255U)));
+      |                ^~~~~~~~~~~~~~~
+ninja: build stopped: subcommand failed.

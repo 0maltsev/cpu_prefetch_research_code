@@ -1,0 +1,58 @@
+D522 native FINAL HANDOFF — eight owned sources FROZEN; ready for main-owned commit and clean Release N build.
+
+This supersedes /tmp/d522-native-handoff-before-final-tidy-fix.txt and prior source hashes/results. All prior failure logs are retained. No commits/SSH/physical benchmarks/stand qualification executions were performed by this native task. Only the eight authorized C++ files were edited; exact fixture is tests/stage17_s180_clock_fixture.cpp. Main's shared-workspace files were left alone.
+
+Final requested checks:
+- Normal: 37 pair + 22 selected timing/exchange =59 PASS.
+- ASan+UBSan: same59 PASS, no findings; ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 in build discovery and runtime.
+- TSan: same59 PASS, no findings.
+- 177 fresh final native test executions; zero failures/errors/disabled/skipped. Includes deterministic10m-delta percentile/rank cases at20us/+1ps, all unchanged per-core gates, v1/v2 golden bytes, v3 exact raw contract, invalid policy/CLI and bounded native integration.
+- Newly introduced tidy diagnostics:0 (formerly54). Full six-TU tidy:83 BASELINE diagnostics retained, exit1; NOT a full tidy-pass claim. Fresh changed-line attribution captured before main commit.
+- Owned-file formatting with FixNamespaceComments=false, whitespace check PASS.
+- Final real CLI self-test and7 invalid v3 suffix/order/diagnostic cases PASS before hardware; self-test clock=NOT_READ,threads=NOT_PINNED,device=NOT_OPENED.
+- Previously passed unchanged software fixture:22 canonical normal+22 ASan/UBSan cases,12 old v1/v2 byte comparisons per matrix. Fixture code was unchanged by tidy fixes.
+
+Final tidy-only changes preserve behavior:
+- New test optional reads use existing require_optional checked helper. Plain .value() after ASSERT_TRUE still triggered this clang-tidy checker; existing helper checks has_value before value(). Two synthetic fixture mutations use checked copies assigned back before serialization.
+- Numeric test-mutant switch default ADD_FAILURE; intentional raw invalid-enum case keeps negative coverage with one-line NOLINTNEXTLINE and reason.
+- CLI makes the existing strict_cross_core presence invariant explicit in its evidence guard and reads through .value().
+- No83-baseline cleanup and no changes to scientific limits, strict default evidence, v1/v2 bytes, v3 schema or counts.
+
+Native contract:
+CrossCoreQualificationPolicy::demo_tail_only; kDemoTailClockQualificationPolicyId=CLOCK-QUAL-LMRV3-DEMO-ONLY. Public qualification::per_core_passes(evidence,policy) returns evidence.passes for strict/v2, independently enforces original counts/prime/regression/ties/read-status/affinity/p999 gates with p99999<=20000000ps for v3. evaluate_per_core_qualification/evaluate_clock_sequence/ClockSequenceEvidence and strict_pair_passed remain strict. V3 cross limits exactly match v2. Exact --output PATH --clock-policy CLOCK-QUAL-LMRV3-DEMO-ONLY suffix opts in. Native raw v3 contains24 root fields and exactly12 STAT fields per role in per_core_observations; native has no per_core_outcomes. Main console uses selected helper; sequence diagnostics stay strict. Fixture modes strict-tail-fail-demo-pass and tail-over-limit retain p999=1000ps, with p99999=max=20000000ps or20000001ps respectively.
+
+Final artifacts:
+/tmp/d522-native-final-results.json
+/tmp/d522-native-final-source-sha256.json
+/tmp/d522-native-final-source-sha256.txt
+/tmp/d522-native-final-dev-pair.log and.xml
+/tmp/d522-native-final-dev-timing.log and.xml
+/tmp/d522-native-final-asan-pair.log and.xml
+/tmp/d522-native-final-asan-timing.log and.xml
+/tmp/d522-native-final-tsan-pair.log and.xml
+/tmp/d522-native-final-tsan-timing.log and.xml
+/tmp/d522-native-final-{dev,asan,tsan}-build.log
+/tmp/d522-native-final-tidy.log
+/tmp/d522-native-final-tidy-diagnostics.json
+/tmp/d522-native-final-changed-lines.json
+/tmp/d522-native-final-base-revision.txt
+/tmp/d522-native-final-cli-check.json
+/tmp/d522-native-final-format.log
+/tmp/d522-native-fixture-check.json
+/tmp/d522-native-asan-fixture-check.json
+
+Builds: existing development tree build/dev-gcc; isolated /tmp/d522-native-asan and /tmp/d522-native-tsan. Pre-provisioned build/ext007-toolchain-20261101/root/usr GCC16.1.1 toolchain with LD_LIBRARY_PATH=<prefix>/lib. Project sanitizer settings ADDRESS_UNDEFINED/THREAD. Targets cpu_prefetch_q15_clock_pair_qualification_tests,cpu_prefetch_timing_tests; production CLI additionally rebuilt normally. Pair suite unfiltered; timing filter TimingQualification.*:TimingCrossCoreExchange.*. Direct native GTest execution follows D518 pattern.
+
+Preserved failures include original intended missing-symbol test-first compile failure, preset compiler mismatch, LD_LIBRARY_PATH issue, initial shadowed golden-test variable, initial discovery LSAN ptrace failure (fixed log /tmp/d522-native-asan-final-build-fixed.log), initial137 tidy diagnostics, .value()-only checker rejections, interrupted partial tidy runs, and transient const checked-helper-copy compile failure. Final results above supersede these; no failure evidence was deleted.
+
+Main owns acceptance/docs/Python/schema/config/CMake integration, commit/seal, clean Release N/generated-code verification and all execution authority.
+
+Final source SHA256:
+b1ab0a217cb50ff41accacbf652b7181855450b2ddcb5e637a40bd0371d9f870  include/cpu_prefetch/timing/qualification.hpp
+c7300ac0a7e088964095e83f53392f16a1ca287749b4f413da638dd73e9a1eef  src/timing/qualification.cpp
+beb5fdb59b655f321cf5c83dcf61d57260d1e18fdebe99c64dd2e198d77a8f4b  include/cpu_prefetch/qualification/q15_clock_pair_qualification.hpp
+936e35846c666b781f72e052fefb270a4f8dd3b467fee88a83300268c50ddfd2  src/qualification/q15_clock_pair_qualification.cpp
+c87e02c9d02101b5d6650a9e37e8f54f7d54ceb19b5c804f9e9673991cd230cc  tools/q15_clock_qualification_tool_main.cpp
+5c28c4b6c5e33ba66dd6c956a5dd144f0af3fedd9fb95c6d03e395d1ed49bc5b  tests/q15_clock_pair_qualification_test.cpp
+d6a14e1c7a980b56635157ab39d9203336d92c26d14ccc003170fe344bac2522  tests/timing_model_test.cpp
+d44969a23b493762e66ef49a331f641cb530c5909d475c6984a572f160bf30d6  tests/stage17_s180_clock_fixture.cpp

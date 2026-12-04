@@ -27,7 +27,7 @@ import stage18_demo_q15_session_v1 as qualification
 base=native.base
 _TOKEN=object()
 _COMPLETIONS=WeakKeyDictionary()
-SCHEMA='cpu-prefetch-stage18-demo-execution/2'
+SCHEMA='cpu-prefetch-stage18-demo-execution/3'
 RECOVERY_NS=60*10**9
 # One normal child grace, owned-family cleanup and final console allowance;
 # platform restoration has a separate fixed 240-second supervisor allowance.

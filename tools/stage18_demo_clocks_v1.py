@@ -2,7 +2,7 @@
 
 The qualified outer authenticates the complete release, actual helper provenance,
 ETA and resources before entry. An image hash alone cannot qualify arbitrary code.
-D518 selects the explicit exploratory policy and retains strict outcomes from
+D522 selects the explicit exploratory policy and retains strict outcomes from
 the same captured windows. Counts are unchanged; no saved evidence is adopted.
 """
 import contextlib
@@ -24,14 +24,14 @@ from jsonschema import Draft202012Validator
 import stage18_demo_platform_v1 as platform
 import stage18_demo_child_supervision_v1 as bounded
 import stage17_s180_clock_qualification_v1 as method
-import stage18_demo_clock_policy_v2 as policy
+import stage18_demo_clock_policy_v3 as policy
 
 records=platform.records
 runtime=platform.runtime
 supervisor=platform.processes
 ROOT=platform.isolation.EVIDENCE.parent/'clock-qualification'
-SCHEMA='cpu-prefetch-stage18-demo-clock-pair/2'
-PROOF='cpu-prefetch-stage18-demo-clock-proof/2'
+SCHEMA='cpu-prefetch-stage18-demo-clock-pair/3'
+PROOF='cpu-prefetch-stage18-demo-clock-proof/3'
 QUALIFICATION_NS=1800*10**9
 PAIR_NS=600*10**9
 CLEANUP_NS=120*10**9
@@ -63,7 +63,7 @@ def _sha(value):return hashlib.sha256(records.canonical(value)).hexdigest()
 
 @lru_cache(maxsize=1)
 def _schema():
-    value=json.loads((platform.isolation.contract.ROOT/'config/schemas/stage18-demo-clocks-v2.schema.json').read_bytes())
+    value=json.loads((platform.isolation.contract.ROOT/'config/schemas/stage18-demo-clocks-v3.schema.json').read_bytes())
     Draft202012Validator.check_schema(value);return value
 
 

@@ -96,7 +96,7 @@ class ClockTests(unittest.TestCase):
 
     def test_receipts_completion_and_live_proof_bind_policy_and_recomputed_outcomes(self):
         live=self.qualify();proof=live.proof()
-        self.assertEqual(proof['schema_version'],'cpu-prefetch-stage18-demo-clock-proof/2')
+        self.assertEqual(proof['schema_version'],'cpu-prefetch-stage18-demo-clock-proof/3')
         self.assertEqual(proof['clock_policy'],clocks.policy.contract())
         for name in ('attempt.json','completion.json'):
             self.assertEqual(json.loads((clocks.ROOT/name).read_bytes())['clock_policy'],clocks.policy.contract())
@@ -115,6 +115,26 @@ class ClockTests(unittest.TestCase):
             self.assertFalse(proof['pair_outcomes'][role]['strict_pair_passed'])
             self.assertTrue(proof['pair_outcomes'][role]['selected_pair_passed'])
         self.owner.restore()
+
+    def test_selected_twenty_us_tail_retains_failed_original_ten_us_in_live_proof(self):
+        self.mode('strict-tail-fail-demo-pass');live=self.qualify();proof=live.proof()
+        for role in ('near','far'):
+            outcome=proof['pair_outcomes'][role]
+            self.assertTrue(outcome['strict_cross_core_passed'])
+            self.assertFalse(outcome['strict_pair_passed']);self.assertTrue(outcome['selected_pair_passed'])
+            for worker in ('producer','consumer'):
+                self.assertEqual(outcome['per_core_observations'][worker]['p99999_delta_picoseconds'],20000000)
+                self.assertFalse(outcome['per_core_outcomes'][worker]['strict_passed'])
+                self.assertTrue(outcome['per_core_outcomes'][worker]['selected_passed'])
+        self.owner.restore()
+
+    def test_tail_one_picosecond_above_approved_bound_stops_before_far(self):
+        self.mode('tail-over-limit')
+        with self.assertRaises(clocks.Error):self.qualify()
+        self.assertTrue(self.owner.closed)
+        self.assertFalse((clocks.ROOT/'far').exists());self.assertFalse((clocks.ROOT/'completion.json').exists())
+        result=self.result('near');self.assertEqual(result['status'],'STOPPED')
+        self.assertFalse(result['outcomes']['selected_pair_passed'])
 
     def test_missing_private_library_never_spawns_or_falls_back_to_parent_runtime(self):
         self.prepare();(self.private_runtime/'libgcc_s.so.1').unlink()

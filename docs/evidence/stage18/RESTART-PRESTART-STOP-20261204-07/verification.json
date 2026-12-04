@@ -1,0 +1,20 @@
+{
+  "artifacts": {
+    "REPORT.md": "02124c2d29156f84c5f51ac13e7f9bbf85964b3b8cf3e4b620316745eb8a68be",
+    "budget-diagnosis.json": "aae386bbb09911466cd05a7065d117f80e58bbe8de128ea673594f2973139d7a",
+    "read_status.py": "4e2fcf24fb312c687ec7b9bf96a4bfff1da0cbcb135689f0ecbae8d40ad7e858",
+    "stopped-status.json": "a2eef71dac4c62e1850b58c6aeb405641a8eef7a8fc46a8fecfbdbce0f171be3",
+    "verify_status.py": "19f5e6412dbd75e7e340d917014f1c75a21d1eb3c49545e40c3585dbc20dd168"
+  },
+  "captures": 0,
+  "invocation": "e8a4814b2cf8492cb02ec1e11511d34a",
+  "live_authority": false,
+  "observed_utc": "2026-12-04T15:44:39.289862+00:00",
+  "q15_passed": true,
+  "required_headroom_bytes": 65536,
+  "restoration_verified": true,
+  "selected_clock_pairs_passed": 2,
+  "sink_headroom_bytes": 32768,
+  "source_count": 72,
+  "status": "STOPPED_PRESTART_BUDGET_MISMATCH_AND_RESTORATION_VERIFIED"
+}

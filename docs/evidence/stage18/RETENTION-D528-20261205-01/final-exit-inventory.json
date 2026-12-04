@@ -1,0 +1,68 @@
+{
+  "exit": {
+    "entries": {
+      "preparation.json": {
+        "record": {
+          "boot": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "external_exit_ns": 600000000000,
+          "finalizer_identity": 126189611770480,
+          "finalizer_seal": "875db2139d7698063a797cce3ca4f0e81091063f1dd7a49257e35bea422b32ae",
+          "owner_pid": 633859,
+          "owner_thread": 126189651739648,
+          "profile": "cf6ebb85ccd2f354a7568de3df6e753e56d67bf7a868507fe281b41693473ba2",
+          "root": [
+            2307,
+            64883789
+          ],
+          "scope": {
+            "declaration_sha256": "60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97",
+            "exact_request_sha256": "358123fb6d9776306734be5f850e39ae61ab9f08cfd73ae712941a8d89abd504",
+            "program_scope_sha256": "5f43f1228fc13eac90ccee675ec663e0294d45db987893808198d51fe9374d3a",
+            "session_id": "STAGE18-DEMO360-20261202-01/RESTART-10",
+            "source_bank_report_sha256": "18628eaa96c4878eac593f53eb3e6315e22375fe1bababa53168447203800ec0",
+            "window_end_monotonic_ns": 3198182662021268,
+            "window_start_monotonic_ns": 2852582662021268
+          },
+          "unit": {
+            "command": {
+              "argv[]": "/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-10/stage18_demo_service_v1.py run --profile-sha256 cf6ebb85ccd2f354a7568de3df6e753e56d67bf7a868507fe281b41693473ba2",
+              "ignore_errors": "no",
+              "path": "/usr/bin/python3.14"
+            },
+            "invocation_id": "38b55c5737ea42e989a9a5caee40daec",
+            "manager_start_us": "2852530729540",
+            "pid": 633859,
+            "recovery": {
+              "argv[]": "/usr/bin/python3.14 -B /run/cpu-prefetch-stage18-demo-operator-10/stop_post.py",
+              "ignore_errors": "no",
+              "path": "/usr/bin/python3.14"
+            },
+            "stable": {
+              "DropInPaths": "",
+              "Environment": "PYTHONPATH=/opt/cpu-prefetch-stage18-demo-10/python PYTHONDONTWRITEBYTECODE=1 LD_LIBRARY_PATH=/opt/cpu-prefetch-stage18-demo-10/native/runtime LC_ALL=C",
+              "EnvironmentFiles": "",
+              "FragmentPath": "/run/systemd/system/cpu-prefetch-stage18-demo-operator-10.service",
+              "Id": "cpu-prefetch-stage18-demo-operator-10.service",
+              "KillMode": "control-group",
+              "NRestarts": "0",
+              "OnFailure": "",
+              "OnSuccess": "cpu-prefetch-stage18-demo-exit-10.service",
+              "RemainAfterExit": "no",
+              "Restart": "no",
+              "SendSIGKILL": "yes",
+              "TimeoutStopUSec": "4min"
+            },
+            "start_ticks": "285253072"
+          }
+        },
+        "sha256": "76d2e487cdb29c72eb58533aaac39d244c8a965bbd2b76b4113702f147e6aadf",
+        "size_bytes": 1946
+      }
+    },
+    "exists": true
+  },
+  "final": {
+    "entries": {},
+    "exists": true
+  }
+}

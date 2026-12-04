@@ -172,12 +172,12 @@ class AdmissionTests(unittest.TestCase):
         owner=self.permission('run');info=self.root.stat()
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed') as signer:
             admission._source_permission(owner,info,self.deadline)
-            file=self.root/'source-admission-10.json';raw=file.read_bytes();record=json.loads(raw)
+            file=self.root/'source-admission-11.json';raw=file.read_bytes();record=json.loads(raw)
             self.assertEqual(record['data_parent_identity'],[info.st_dev,info.st_ino])
             self.assertEqual(len(record['prospective_namespace_ids']),101)
             self.assertEqual(len(set(record['prospective_namespace_ids'])),101)
             self.assertFalse(record['automatic_retry_allowed'])
-            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/10')
+            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/11')
             self.assertEqual(record['history_scope'],'D523_EXPLORATORY_CLOCK_V3_RETAINED_SOURCES_FROM_STOPPED_RUNTIME04')
             self.assertEqual(record['clock_policy'],clock_policy.contract())
             self.assertEqual(record['clock_policy_sha256'],clock_policy.CONTRACT_SHA256)
@@ -193,7 +193,7 @@ class AdmissionTests(unittest.TestCase):
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed',side_effect=ValueError('SOFTWARE signer failed')):
             with self.assertRaisesRegex(ValueError,'signer failed'):
                 admission._source_permission(owner,self.root.stat(),self.deadline)
-        self.assertTrue((self.root/'source-admission-10.json').exists())
+        self.assertTrue((self.root/'source-admission-11.json').exists())
         self.assertIsNone(owner.permit_epoch)
 
     def test_duplicate_namespace_wrong_declaration_and_expired_scope_do_not_reserve(self):
@@ -240,7 +240,7 @@ class AdmissionTests(unittest.TestCase):
             owner.thread=-1
             with self.assertRaises(admission.Error):owner._guard()
             owner.thread=threading.get_ident()
-            permit=self.root/'source-admission-10.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
+            permit=self.root/'source-admission-11.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
             owner._guard();permit.write_bytes(b'changed')
             with self.assertRaisesRegex(admission.Error,'permission changed'):owner._guard()
             owner.permit_epoch=None;profile.write_bytes(b'changed')
@@ -257,10 +257,10 @@ class AdmissionTests(unittest.TestCase):
                 with self.assertRaisesRegex(admission.Error,'original four-day window'):
                     admission._window_coverage(changed,now,600*admission.NS)
 
-    def test_retained_owner_guard_distinguishes_prior04_from_current10_reservation(self):
+    def test_retained_owner_guard_distinguishes_prior04_from_current11_reservation(self):
         package=self.root/'package';package.mkdir();profile=package/'profile.json';profile.write_bytes(b'profile')
         previous=self.root/'source-admission-04.json';previous.write_bytes(b'previous')
-        current=self.root/'source-admission-10.json';current.write_bytes(b'current')
+        current=self.root/'source-admission-11.json';current.write_bytes(b'current')
         descriptor=os.open(self.root/'admission.lock',os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
         self.addCleanup(os.close,descriptor)
         owner=admission.Prepared();owner.pid=os.getpid();owner.thread=threading.get_ident();owner.closed=False
@@ -610,11 +610,11 @@ class AdmissionTests(unittest.TestCase):
             self.assertEqual(digest,recorded['sha256'],name)
         self.assertEqual(admission.Q15_STOPPED_SOURCE_ADMISSION_SHA,launch['publications']['source-admission-09.json']['sha256'])
 
-    def test_runtime10_guard_checks_each_old09_epoch_and_current10_reservation(self):
+    def test_runtime10_guard_checks_each_old09_epoch_and_current11_reservation(self):
         with self.q15_stopped_attempt() as (probe,prior,_):
             admission._q15_stopped_attempt(probe,self.deadline)
             package=self.root/'package';package.mkdir();profile=package/'profile.json';profile.write_bytes(b'profile')
-            current=self.root/'source-admission-10.json';current.write_bytes(b'current10')
+            current=self.root/'source-admission-11.json';current.write_bytes(b'current10')
             original=self.root/'source-admission-04.json';original.write_bytes(b'original04')
             descriptor=os.open(self.root/'admission.lock',os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
             self.addCleanup(os.close,descriptor);fcntl.flock(descriptor,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -727,6 +727,183 @@ class AdmissionTests(unittest.TestCase):
             with self.subTest(name=name,keys=keys),self.q15_stopped_attempt(change=changed,rehash=True) as (owner,prior,_),\
                  self.assertRaisesRegex(admission.Error,'runtime09'):
                 admission._q15_stopped_attempt(owner,self.deadline)
+
+    @contextmanager
+    def handoff_stopped_attempt(self,*,change=None,fields=None,rehash=False,raw_change=None):
+        """Actual metadata capsules; only stand-only raw streaming and systemd are doubles."""
+        prior=Path(tempfile.mkdtemp(prefix='handoff10-',dir=self.root));(prior/'native').mkdir();(prior/'final').mkdir()
+        for name in ('objects','intents','manifests','receipts','release-hold','release-intents','release-receipts'):
+            (prior/'store'/name).mkdir(parents=True,exist_ok=True)
+        for name in ('scope.json','owner.lock'):(prior/'store'/name).write_bytes(b'SOFTWARE STORE METADATA')
+        documents=json.loads((ROOT/'docs/evidence/stage18/RETENTION-D528-20261205-01/stopped-runtime10-metadata.json').read_bytes())
+        bindings=dict(admission.HANDOFF_STOPPED_FILES)
+        for name,digest in bindings.items():
+            row=documents[name];raw=admission.canonical(row['record'])
+            self.assertEqual(admission.sha(raw),digest,name);self.assertEqual(len(raw),row['size_bytes'],name)
+            path=prior/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw);path.chmod(0o400)
+        reservation=self.root/'source-admission-10.json'
+        if reservation.exists():reservation.chmod(0o600)  # Reset only the local SOFTWARE fixture between subtests.
+        reservation.write_bytes(admission.canonical(documents[reservation.name]['record']));reservation.chmod(0o400)
+        self.assertEqual(admission.sha(reservation.read_bytes()),admission.HANDOFF_STOPPED_SOURCE_ADMISSION_SHA)
+        for name in admission.HANDOFF_STOPPED_RAW:
+            path=prior/'native'/name;path.write_bytes(b'SOFTWARE RAW IO BOUNDARY ONLY');path.chmod(0o400)
+        owner=SimpleNamespace(declaration=json.loads((ROOT/admission.DECLARATION).read_bytes()),prior_epochs={})
+        if change is not None:change(prior)
+        if rehash:bindings={name:admission.sha((prior/name).read_bytes()) for name in bindings}
+        status=dict(ActiveState='failed',MainPID='0',ControlPID='0',InvocationID='38b55c5737ea42e989a9a5caee40daec',ExecMainStatus='1')
+        if fields is not None:status.update(fields)
+        def stream(path,maximum,deadline):
+            self.assertEqual(path.parent,prior/'native');self.assertEqual(deadline,self.deadline)
+            row=dict(admission.HANDOFF_STOPPED_RAW[path.name]);self.assertEqual(maximum,row['size_bytes'])
+            if raw_change is not None:row=raw_change(path,row)
+            return row
+        import stage18_demo_platform_v1 as platform
+        with patch.object(admission,'DATA',self.root),patch.object(admission,'HANDOFF_STOPPED_ATTEMPT',prior),\
+             patch.object(admission,'HANDOFF_STOPPED_FILES',bindings),\
+             patch.object(admission,'protected',side_effect=lambda path,**options:path.stat()),\
+             patch.object(admission,'_hash_file',side_effect=stream) as hashes,\
+             patch.object(platform,'_systemctl',return_value='\n'.join(k+'='+v for k,v in status.items())) as manager:
+            yield owner,prior,hashes,manager
+
+    def test_runtime10_handoff_preserves_seventy_epochs_adds_twenty_six_and_hashes_six_once(self):
+        with self.handoff_stopped_attempt() as (owner,prior,hashes,manager):
+            groups=[('',admission.PRIOR_FILES),('stopped05/',admission.STOPPED_FILES),
+                ('stopped06/',admission.LAST_STOPPED_FILES),('d521/',admission.DIAGNOSTIC_FILES),
+                ('prestart07/',admission.PRESTART_STOPPED_FILES),('collection08/',admission.COLLECTION_STOPPED_FILES),
+                ('q15stopped09/',admission.Q15_STOPPED_FILES)]
+            cold={prefix+name:['SOFTWARE COLD EPOCH',name] for prefix,files in groups for name in files}
+            cold.update({name:['SOFTWARE COLD RESERVATION'] for name in ('original-source-admission',
+                'stopped05-reservation','stopped06-reservation','prestart07-reservation','collection08-reservation',
+                'q15stopped09-reservation')})
+            self.assertEqual(len(cold),70);owner.prior_epochs=copy.deepcopy(cold)
+            before={str(p):p.read_bytes() for p in prior.rglob('*') if p.is_file()}
+            admission._handoff_stopped_attempt(owner,self.deadline)
+            self.assertEqual(len(owner.prior_epochs),96)
+            self.assertEqual({name:owner.prior_epochs[name] for name in cold},cold)
+            self.assertEqual(set(owner.prior_epochs)-set(cold),{'handoff10/'+name for name in admission.HANDOFF_STOPPED_FILES}|
+                {'handoff10-reservation'}|{'handoff10-raw/'+name for name in admission.HANDOFF_STOPPED_RAW})
+            self.assertEqual(hashes.call_count,6)
+            self.assertEqual({call.args[0].name for call in hashes.call_args_list},set(admission.HANDOFF_STOPPED_RAW))
+            self.assertEqual(sum(call.args[1] for call in hashes.call_args_list),758324765)
+            self.assertEqual(before,{str(p):p.read_bytes() for p in prior.rglob('*') if p.is_file()})
+            self.assertEqual(set(vars(owner)),{'declaration','prior_epochs'})
+            self.assertEqual(manager.call_args.args[1],'cpu-prefetch-stage18-demo-operator-10.service')
+            # The actual global grant is true while the isolation component's grant flag is false.
+            self.assertTrue(json.loads((prior/'controller/grant-sent.json').read_bytes())['native_start_grant_sent'])
+            self.assertFalse(json.loads((prior/'platform/normal-restoration.json').read_bytes())['isolation']['native_start_grant_sent'])
+
+    def test_runtime10_changed_metadata_or_reservation_rejects_without_raw_hashing(self):
+        for name in ('controller/terminal.json','reservation'):
+            def changed(prior):
+                path=self.root/'source-admission-10.json' if name=='reservation' else prior/name
+                path.chmod(0o600);path.write_bytes(b'changed original metadata')
+            with self.subTest(name=name),self.handoff_stopped_attempt(change=changed) as (owner,prior,hashes,_):
+                with self.assertRaisesRegex(admission.Error,'runtime10 (bytes|reservation) differ'):
+                    admission._handoff_stopped_attempt(owner,self.deadline)
+                hashes.assert_not_called()
+
+    def test_runtime10_unknown_raw_or_native_ledger_is_retained_and_rejected(self):
+        for name in ('unexpected.bin','s18-native-session-ledger.json'):
+            def changed(prior):(prior/'native'/name).write_bytes(b'preserved failed artifact')
+            with self.subTest(name=name),self.handoff_stopped_attempt(change=changed) as (owner,prior,hashes,_):
+                with self.assertRaisesRegex(admission.Error,'runtime10 native inventory differs'):
+                    admission._handoff_stopped_attempt(owner,self.deadline)
+                self.assertEqual((prior/'native'/name).read_bytes(),b'preserved failed artifact');hashes.assert_not_called()
+
+    def test_runtime10_changed_raw_hash_size_or_permission_rejects(self):
+        for field in ('sha256','size_bytes','permission'):
+            def stream(path,row):
+                if field=='sha256':row['sha256']='0'*64
+                elif field=='size_bytes':row['size_bytes']-=1
+                return row
+            def changed(prior):
+                if field=='permission':(prior/'native'/next(iter(admission.HANDOFF_STOPPED_RAW))).chmod(0o600)
+            with self.subTest(field=field),self.handoff_stopped_attempt(change=changed,raw_change=stream) as (owner,prior,_,_):
+                with self.assertRaisesRegex(admission.Error,'runtime10 raw (bytes|protected mode) differ'):
+                    admission._handoff_stopped_attempt(owner,self.deadline)
+
+    def test_runtime10_publication_custody_and_global_grant_contradictions_reject_with_matching_pins(self):
+        mutations=[('native/s18-e0-checkpoint.json',('archive_custody_verified',),True),
+            ('native/s18-e0-checkpoint.json',('callback_succeeded',),False),
+            ('native/s18-e0-checkpoint.json',('native_returned',),False),
+            ('native/s18-e0-checkpoint.json',('native_complete',),False),
+            ('native/s18-e0-checkpoint.json',('unconfirmed_capture_write_may_exist',),True),
+            ('native/s18-e0-checkpoint.json',('publication_write_attempts',),5),
+            ('native/s18-e0-checkpoint.json',('verified_capture_artifacts',),[]),
+            ('controller/grant-sent.json',('native_start_grant_sent',),False),
+            ('controller/terminal.json',('native_process','native_start_grant_sent'),False),
+            ('controller/terminal.json',('captures_acknowledged',),1),
+            ('controller/terminal.json',('final_custody_verified',),True)]
+        for name,keys,value in mutations:
+            def changed(prior):
+                path=prior/name;record=json.loads(path.read_bytes());target=record
+                for key in keys[:-1]:target=target[key]
+                target[keys[-1]]=value;path.chmod(0o600);path.write_bytes(admission.canonical(record));path.chmod(0o400)
+            with self.subTest(name=name,keys=keys),self.handoff_stopped_attempt(change=changed,rehash=True) as (owner,prior,hashes,_):
+                with self.assertRaisesRegex(admission.Error,'runtime10'):
+                    admission._handoff_stopped_attempt(owner,self.deadline)
+                hashes.assert_not_called()
+
+    def test_runtime10_final_exit_and_store_publications_forbid_replacement_without_deletion(self):
+        names=['final/terminal.json','exit/completion.json']+['store/'+name+'/old' for name in
+            ('objects','intents','manifests','receipts','release-hold','release-intents','release-receipts')]
+        for name in names:
+            def changed(prior):(prior/name).write_bytes(b'preserved publication')
+            with self.subTest(name=name),self.handoff_stopped_attempt(change=changed) as (owner,prior,hashes,_):
+                with self.assertRaisesRegex(admission.Error,'runtime10 (final|exit|Store)'):
+                    admission._handoff_stopped_attempt(owner,self.deadline)
+                self.assertEqual((prior/name).read_bytes(),b'preserved publication');hashes.assert_not_called()
+
+    def test_runtime10_wrong_original_invocation_or_live_process_forbids_replacement(self):
+        for fields in ({'InvocationID':'different'},{'MainPID':'17'},{'ControlPID':'19'},
+                       {'ActiveState':'active'},{'ExecMainStatus':'0'}):
+            with self.subTest(fields=fields),self.handoff_stopped_attempt(fields=fields) as (owner,prior,hashes,_):
+                with self.assertRaisesRegex(admission.Error,'runtime10 is not the stopped original invocation'):
+                    admission._handoff_stopped_attempt(owner,self.deadline)
+                hashes.assert_not_called()
+
+    def test_runtime10_history_cannot_reconstitute_qualification_or_admit_a_success_receipt(self):
+        for name,keys,value in [('q15-qualification/terminal.json',('status',),'STOPPED'),
+            ('q15-qualification/terminal.json',('read_result',),None),('q15-qualification/terminal.json',('write_result',),None),
+            ('q15-qualification/terminal.json',('cleanup','process_group_gone'),False),
+            ('clock-qualification/near/result.json',('outcomes','selected_pair_passed'),False),
+            ('clock-qualification/far/result.json',('cleanup','returncode'),1),
+            ('controller/terminal.json',('status',),'COMPLETE'),
+            ('controller/terminal.json',('native_process','supervisor_released'),False),
+            ('platform/normal-restoration.json',('isolation','maintenance_restoration_verified'),False),
+            ('platform/normal-restoration.json',('isolation','controller_affinity_restoration_verified'),False),
+            ('sources/verified-bank.json',('actual_verification_process_observation','source_count'),71)]:
+            def changed(prior):
+                path=prior/name;record=json.loads(path.read_bytes());target=record
+                for key in keys[:-1]:target=target[key]
+                target[keys[-1]]=value;path.chmod(0o600);path.write_bytes(admission.canonical(record));path.chmod(0o400)
+            with self.subTest(name=name,keys=keys),self.handoff_stopped_attempt(change=changed,rehash=True) as (owner,prior,hashes,_):
+                with self.assertRaisesRegex(admission.Error,'runtime10'):
+                    admission._handoff_stopped_attempt(owner,self.deadline)
+                self.assertEqual(set(vars(owner)),{'declaration','prior_epochs'});hashes.assert_not_called()
+
+    def test_runtime11_guard_checks_handoff_raw_epochs_without_rehashing_each_checkpoint(self):
+        with self.handoff_stopped_attempt() as (probe,prior,hashes,_):
+            admission._handoff_stopped_attempt(probe,self.deadline)
+            package=self.root/'package';package.mkdir();profile=package/'profile.json';profile.write_bytes(b'profile')
+            current=self.root/'source-admission-11.json';current.write_bytes(b'current11')
+            descriptor=os.open(self.root/'admission.lock',os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
+            self.addCleanup(os.close,descriptor);fcntl.flock(descriptor,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            owner=admission.Prepared();owner.pid=os.getpid();owner.thread=threading.get_ident();owner.closed=False
+            owner.lock=descriptor;owner.lock_epoch=admission.epoch(os.fstat(descriptor))
+            owner.permit_epoch=admission.epoch(current.stat());owner.profile={'_profile_epoch':list(admission.epoch(profile.stat()))}
+            owner.plan={};owner.trust={};owner.base=SimpleNamespace(view=Mock());owner.retained_bank=SimpleNamespace(check=Mock())
+            owner.prior_epochs=probe.prior_epochs
+            with patch.object(admission,'PACKAGE',package):
+                owner._state_raw=owner._state();owner._guard();owner._guard()
+                for name in admission.HANDOFF_STOPPED_RAW:
+                    path=prior/'native'/name;raw=path.read_bytes();path.chmod(0o600);path.write_bytes(raw+b'CHANGED');path.chmod(0o400)
+                    with self.subTest(name=name),self.assertRaisesRegex(admission.Error,'preserved predecessor metadata changed'):
+                        owner._guard()
+                    path.chmod(0o600);path.write_bytes(raw);path.chmod(0o400)
+                    owner.prior_epochs['handoff10-raw/'+name]=list(admission.epoch(path.stat()))
+                    owner._state_raw=owner._state();owner._guard()
+            self.assertEqual(hashes.call_count,6)
 
     def test_legacy_isolation_diagnostic_is_not_an_authority_input(self):
         prior,bindings,reservation,fields,result=self.predecessor()

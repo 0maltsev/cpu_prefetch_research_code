@@ -121,7 +121,7 @@ class Fixture:
                 self.role='checkpoint' if 'store' in kwargs else 'source';events.append(self.role+'.parent')
                 if self.role=='checkpoint':
                     assert kwargs['maximum_retention_ns']==sum(fixture.plan['native_budgets'][key]
-                        for key in ('worker_ns','checkpoint_ns','feedback_ns'))
+                        for key in ('source_loading_ns','worker_ns','checkpoint_ns','feedback_ns'))
                 self.armed=False;self.lifetime=None
             def bind_platform(self,value):self.armed=True;events.append(self.role+'.arm')
             def bind_lifetime(self,value):self.lifetime=value;events.append(self.role+'.lifetime')
@@ -342,6 +342,30 @@ class ServiceTests(unittest.TestCase):
         start=json.loads((fixture.root/'campaign/start.json').read_bytes())
         self.assertEqual(start['end_monotonic_ns']-start['started_monotonic_ns'],campaign.CAP_NS)
         self.assertEqual(events.count('execution.admit'),1);self.assertEqual(events.count('native.spawn'),1)
+
+    def test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds(self):
+        fixture=self.fixture()
+        fixture.plan['native_budgets'].update(source_loading_ns=20*10**9,worker_ns=100*10**9,
+            checkpoint_ns=400*10**9,feedback_ns=20*10**9)
+        fixture.plan['allowances_ns']['collection']=200000*10**9
+        fixture.plan['source_limits']['maximum_pair_loading_ns']=540*10**9
+        fixture.admitted.budget=campaign.prepare(bindings=fixture.admitted.budget.snapshot()['bindings'],
+            allowances_ns=fixture.plan['allowances_ns'])
+        captured=[]
+        original=fixture.components.channels.CheckpointParent
+        def checkpoint_parent(*args,**kwargs):
+            captured.append(dict(kwargs))
+            parent=object.__new__(original)
+            parent.role='checkpoint';parent.armed=False;parent.lifetime=None
+            fixture.events.append('checkpoint.parent')
+            return parent
+        fixture.components.channels.CheckpointParent=checkpoint_parent
+        with fixture.patched():result=service.execute('run',DIGEST)
+        self.assertEqual(result['status'],'STOPPED')
+        self.assertEqual(len(captured),1)
+        self.assertEqual(captured[0]['maximum_retention_ns'],540*10**9)
+        self.assertEqual(fixture.plan['native_budgets']['source_loading_ns'],20*10**9)
+        self.assertEqual(fixture.events.count('native.spawn'),1)
 
     def test_q15_uses_qualified_runner_while_native_preparation_uses_publication_worker(self):
         fixture=self.fixture()

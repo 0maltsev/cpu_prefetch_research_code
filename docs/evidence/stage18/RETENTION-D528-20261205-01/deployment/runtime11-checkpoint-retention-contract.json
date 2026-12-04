@@ -1,0 +1,15 @@
+{
+  "test_file": "tests/test_stage18_demo_retention_budget_v1.py",
+  "cases": [
+    "RetentionBudgetTests.test_early_checkpoint_archives_releases_and_acks_same_original_deadline",
+    "RetentionBudgetTests.test_expired_scope_rejects_without_ack_or_original_release",
+    "RetentionBudgetTests.test_request_beyond_caller_deadline_rejects_without_ack",
+    "RetentionBudgetTests.test_request_beyond_finite_composed_bound_rejects_without_ack"
+  ],
+  "codec_arguments": true,
+  "native_peer": true,
+  "extra_arguments": [],
+  "final_case_names_confirmed": true,
+  "test_source_sha256": "5b7935b98ac038b959b35721ce436cfc25446bfc8249e461574bcf9f9176fec7",
+  "service_test_source_sha256": "68a635ffa8aeb037c7bbb16a2b99d44a17fa69ba8c4785c36a0f18a80c718cbf"
+}

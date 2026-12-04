@@ -1,0 +1,56 @@
+FROZEN D528/runtime11 admission/history
+
+Owned files and final SHA256:
+tools/stage18_demo_service_admission_v1.py
+8697540c00626a4cbc10f9a0462aef0e6815781b88756d761860ef720cb8129c
+tests/test_stage18_demo_service_admission_v1.py
+ae8947bf018de875675647ca45665dd1e401b918f6e53775125b4b450e4e1c8b
+
+Fresh tests: normal63 PASS, debug63 PASS, exit0; Python compilation PASS.
+Logs /tmp/runtime11-admission-normal.log and /tmp/runtime11-admission-debug.log.
+Initial missing-helper regression: /tmp/runtime11-admission-red.log.
+
+Test environment:
+ PYTHONPATH=tools:build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages
+ LD_LIBRARY_PATH=build/ext007-toolchain-20261101/root/usr/lib
+ python3 -B tests/test_stage18_demo_service_admission_v1.py -v
+Debug additionally: PYTHONDEVMODE=1 PYTHONMALLOC=debug
+
+Active package/campaign/plan and prospective permission advanced to11, using
+config/stage18/candidates/demo360-restart11-20261205/service-plan.json.
+Profile5 and all four qualified native component lineages unchanged.
+All prior historical definitions, qualification/authentication/preflight functions,
+and previous constants (except active package/campaign/plan) match initial AST.
+
+HANDOFF_STOPPED_FILES exact19, HANDOFF_STOPPED_SOURCE_ADMISSION_SHA exact1,
+HANDOFF_STOPPED_RAW exact6 from build/stage18-retention-d528/predecessor-pins.json.
+All19 metadata capsules and reservation independently match the actual bounded
+stopped-runtime10-metadata.json records' bytes/hashes. Raw6 total758324765 bytes;
+no stand raw copied or reinterpreted as scientific custody.
+_handoff_stopped_attempt called immediately after _q15_stopped_attempt.
+70 existing epochs plus26 new =96 total. New keys:
+ handoff10/<metadata relative path> (19)
+ handoff10-reservation (1)
+ handoff10-raw/<native file name> (6)
+Later _guard checks their protected epochs and never rehashes raw per checkpoint.
+
+Actual inventory correction included: final is a protected empty directory;
+exit is a protected directory containing only pinned preparation.json. Native
+inventory is exactly four metadata+six raw with no ledger. Seven Store transaction
+directories empty. Global controller grant true is required and remains distinct
+from the isolation component's false grant flag. No final/exit completion/custody
+or scientific validity is inferred from raw native complete/FULL counts.
+
+Production helper streams/hashes six0400 singly-linked protected native artifacts
+once with each exact size as maximum and the same original admission deadline.
+Hashes must match both constant pins and checkpoint descriptors, including roles.
+The local positive fixture uses actual19 metadata capsules and mocks ONLY stand
+raw hash IO and systemd; production raw bytes are verified later by actual root
+admission. No qualification owner is recreated, raw capture reused or data deleted.
+
+Main owns service retention-limit repair (source-loading20-second budget component
+added to existing520-second maximum to total540seconds), ADR/evidence, root96pins,
+deployment and all remaining integration. This patch changes no child deadline,
+native binary, scientific design, or historical source definition.
+No native build, stand action, Git action or new run performed by this task.
+Both owned files frozen; no outstanding implementation concern identified.

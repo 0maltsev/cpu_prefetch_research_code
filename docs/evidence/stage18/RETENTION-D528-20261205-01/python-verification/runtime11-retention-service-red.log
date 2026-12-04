@@ -1,0 +1,28 @@
+test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds (__main__.ServiceTests.test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds) ... ERROR
+
+======================================================================
+ERROR: test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds (__main__.ServiceTests.test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 359, in test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds
+    with fixture.patched():result=service.execute('run',DIGEST)
+                                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 384, in execute
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 375, in execute
+    _admitted(components,admitted,profile,profile_sha256,preflight_deadline_ns)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 186, in _admitted
+    need(plan['allowances_ns']['collection'] >= plan['startup_ns'] + runtime,
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'collection budget omits original startup or complete native work')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 23, in need
+    raise Error('Stage18 demo service: ' + message)
+stage18_demo_service_v1.Error: Stage18 demo service: collection budget omits original startup or complete native work
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (errors=1)

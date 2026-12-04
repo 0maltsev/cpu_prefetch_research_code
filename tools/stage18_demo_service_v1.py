@@ -8,7 +8,7 @@ and permissions. This file provides no JSON-to-admission or retry interface.
 import os
 import sys
 
-PACKAGE = '/opt/cpu-prefetch-stage18-demo-10'
+PACKAGE = '/opt/cpu-prefetch-stage18-demo-11'
 SOURCE = PACKAGE + '/source'
 NATIVE = PACKAGE + '/native'
 SCHEMA = 'cpu-prefetch-stage18-demo-fixed-service/1'
@@ -301,10 +301,12 @@ def _run(components, admitted):
         environment.place_waiting(waiting);platform.register_worker(waiting._worker,role='native')
         source = components.channels.SourceParent(waiting._channels[0][0],worker=waiting._worker,owner=source_owner,declaration=admitted.declaration,
             scope=preparation.scope,maximum_loading_ns=plan['native_budgets']['source_loading_ns'])
+        # D528: the unchanged feedback end is anchored at the source deadline;
+        # early completion may leave its admitted loading allowance unspent.
         checkpoint = components.channels.CheckpointParent(waiting._channels[1][0],store=store,execution_admission_sha256=admission_sha,
             worker=waiting._worker,original_root=preparation._root,directory_fd=preparation._output_fd,scope=preparation.scope,
             declaration=admitted.declaration,maximum_checkpoint_bytes=plan['analysis']['maximum_checkpoint_bytes'],
-            maximum_retention_ns=sum(plan['native_budgets'][key] for key in ('worker_ns','checkpoint_ns','feedback_ns')))
+            maximum_retention_ns=sum(plan['native_budgets'][key] for key in ('source_loading_ns','worker_ns','checkpoint_ns','feedback_ns')))
         for parent in (source,checkpoint):parent.bind_platform(platform);parent.bind_lifetime(waiting)
         scratch = fresh('scratch');reader_limits = components.driver.cycle.joined.encoded.live.reader.Limits(**_arguments(plan['reader_limits'],stage_deadlines_ns['collection']))
         analysis_by_capture=[];controls_by_capture=[]

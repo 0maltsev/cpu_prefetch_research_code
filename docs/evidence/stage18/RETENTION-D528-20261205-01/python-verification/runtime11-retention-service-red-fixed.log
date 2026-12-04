@@ -1,0 +1,15 @@
+test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds (__main__.ServiceTests.test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds) ... FAIL
+
+======================================================================
+FAIL: test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds (__main__.ServiceTests.test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 366, in test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds
+    self.assertEqual(captured[0]['maximum_retention_ns'],540*10**9)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 520000000000 != 540000000000
+
+----------------------------------------------------------------------
+Ran 1 test in 0.043s
+
+FAILED (failures=1)

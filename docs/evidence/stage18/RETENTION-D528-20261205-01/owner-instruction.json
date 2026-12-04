@@ -1,0 +1,10 @@
+{
+  "admitted_allowances_changed": false,
+  "authorized_successor": "runtime11",
+  "automatic_retry_allowed": false,
+  "native_images_changed": false,
+  "new_attempts": 1,
+  "original_deadlines_changed": false,
+  "owner_instruction": "fix it and start new run",
+  "repair": "compose source_loading_ns with existing worker/checkpoint/feedback in parent maximum remaining bound"
+}

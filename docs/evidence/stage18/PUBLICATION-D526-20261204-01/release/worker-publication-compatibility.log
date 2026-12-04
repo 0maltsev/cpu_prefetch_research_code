@@ -1,0 +1,29 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from Stage18Worker
+[ RUN      ] Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint
+[       OK ] Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint (11 ms)
+[ RUN      ] Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker
+[       OK ] Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker (63 ms)
+[ RUN      ] Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite
+[       OK ] Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite (6 ms)
+[ RUN      ] Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation
+[       OK ] Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation (8 ms)
+[ RUN      ] Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion
+[       OK ] Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion (9 ms)
+[ RUN      ] Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct
+[       OK ] Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct (9 ms)
+[ RUN      ] Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty
+[       OK ] Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty (8 ms)
+[ RUN      ] Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry
+[       OK ] Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry (12 ms)
+[ RUN      ] Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence
+[       OK ] Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence (9 ms)
+[ RUN      ] Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline
+[       OK ] Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline (8 ms)
+[----------] 10 tests from Stage18Worker (148 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (148 ms total)
+[  PASSED  ] 10 tests.

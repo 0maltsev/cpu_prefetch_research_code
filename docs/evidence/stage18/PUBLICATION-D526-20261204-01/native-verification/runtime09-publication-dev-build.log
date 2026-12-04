@@ -1,0 +1,29 @@
+[1/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_sources.dir/src/runner/stage18_pilot_sources.cpp.o
+[2/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_layout.dir/src/runner/stage18_pilot_capture.cpp.o
+[3/29] Linking CXX static library libcpu_prefetch_stage18_pilot_sources.a
+[4/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_layout.dir/src/runner/stage18_pilot_layout.cpp.o
+[5/29] Linking CXX static library libcpu_prefetch_stage18_pilot_layout.a
+[6/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_session.dir/src/runner/stage18_pilot_session.cpp.o
+[7/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_publication.dir/src/runner/stage18_pilot_publication.cpp.o
+[8/29] Linking CXX static library libcpu_prefetch_stage18_pilot_publication.a
+[9/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_worker.dir/src/runner/stage18_pilot_worker.cpp.o
+[10/29] Linking CXX static library libcpu_prefetch_stage18_pilot_session.a
+[11/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_hardware.dir/src/runner/stage18_pilot_hardware.cpp.o
+[12/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_checkpoint_channel.dir/src/runner/stage18_checkpoint_channel.cpp.o
+[13/29] Linking CXX static library libcpu_prefetch_stage18_pilot_worker.a
+[14/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_source_channel.dir/src/runner/stage18_source_channel.cpp.o
+[15/29] Linking CXX static library libcpu_prefetch_stage18_pilot_hardware.a
+[16/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_contexts.dir/src/runner/stage18_pilot_contexts.cpp.o
+[17/29] Linking CXX static library libcpu_prefetch_stage18_checkpoint_channel.a
+[18/29] Linking CXX static library libcpu_prefetch_stage18_source_channel.a
+[19/29] Linking CXX static library libcpu_prefetch_stage18_pilot_contexts.a
+[20/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_recovery.dir/src/runner/stage18_pilot_recovery.cpp.o
+[21/29] Linking CXX static library libcpu_prefetch_stage18_pilot_recovery.a
+[22/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_directory_sink.dir/src/runner/stage18_directory_sink.cpp.o
+[23/29] Linking CXX static library libcpu_prefetch_stage18_directory_sink.a
+[24/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_native_session.dir/src/runner/stage18_native_session.cpp.o
+[25/29] Linking CXX static library libcpu_prefetch_stage18_native_session.a
+[26/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_directory_sink_tests.dir/tests/stage18_directory_sink_test.cpp.o
+[27/29] Linking CXX executable cpu_prefetch_stage18_directory_sink_tests
+[28/29] Building CXX object CMakeFiles/cpu_prefetch_stage18_native_session_tests.dir/tests/stage18_native_session_test.cpp.o
+[29/29] Linking CXX executable cpu_prefetch_stage18_native_session_tests

@@ -1,0 +1,19 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+[1/16] Building CXX object CMakeFiles/cpu_prefetch_timing.dir/src/timing/qualification.cpp.o
+[2/16] Building CXX object CMakeFiles/cpu_prefetch_foundation.dir/src/repository_info.cpp.o
+[3/16] Linking CXX static library libcpu_prefetch_foundation.a
+[4/16] Building CXX object CMakeFiles/cpu_prefetch_timing.dir/src/timing/cross_core_exchange.cpp.o
+[5/16] Linking CXX static library libcpu_prefetch_timing.a
+[6/16] Building CXX object CMakeFiles/cpu_prefetch_stage18_directory_sink.dir/src/runner/stage18_directory_sink.cpp.o
+[7/16] Building CXX object CMakeFiles/cpu_prefetch_runner_core.dir/src/runner/qualification.cpp.o
+[8/16] Linking CXX static library libcpu_prefetch_runner_core.a
+[9/16] Linking CXX static library libcpu_prefetch_stage18_directory_sink.a
+[10/16] Building CXX object CMakeFiles/cpu_prefetch_stage18_native_session.dir/src/runner/stage18_native_session.cpp.o
+[11/16] Linking CXX static library libcpu_prefetch_stage18_native_session.a
+[12/16] Building CXX object CMakeFiles/cpu_prefetch_stage18_directory_sink_tests.dir/tests/stage18_directory_sink_test.cpp.o
+[13/16] Linking CXX executable cpu_prefetch_stage18_directory_sink_tests
+[14/16] Building CXX object CMakeFiles/cpu_prefetch_stage18_native_session_tests.dir/tests/stage18_native_session_test.cpp.o
+[15/16] Linking CXX executable cpu_prefetch_stage18_native_session_tests

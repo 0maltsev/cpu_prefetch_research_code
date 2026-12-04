@@ -8,7 +8,7 @@ and permissions. This file provides no JSON-to-admission or retry interface.
 import os
 import sys
 
-PACKAGE = '/opt/cpu-prefetch-stage18-demo-08'
+PACKAGE = '/opt/cpu-prefetch-stage18-demo-09'
 SOURCE = PACKAGE + '/source'
 NATIVE = PACKAGE + '/native'
 SCHEMA = 'cpu-prefetch-stage18-demo-fixed-service/1'
@@ -151,7 +151,7 @@ def _admitted(components, admitted, profile, digest, deadline_ns):
     need(profile['clock_policy']==admitted.plan['clock_policy']
          and profile['clock_policy_sha256']==admitted.plan['clock_policy_sha256'],'same protected plan clock policy required')
     required=('profile','plan','base','declaration','images','codec','reference_joiner','codec_owners','budget',
-              'namespace_admission_sha256','profile_sha256','operator_revision','native_revision',
+              'namespace_admission_sha256','profile_sha256','operator_revision','native_revision','worker_revision',
               'source_revision_sha256','original_seven_sha256','raw_backend','close','admit_execution','sign','q15_deadline_ns',
               'observed_resources','retained_bank')
     need(all(hasattr(admitted,key) for key in required), 'complete actual admission owner required')
@@ -256,7 +256,7 @@ def _run(components, admitted):
                 deadline_ns=stage_deadlines_ns['exact_layout'], valid_until_ns=campaign_deadline_ns))
         window.deadline('exact_layout')
         startup_deadline_ns = stage_deadlines_ns['q15'] + plan['startup_ns']
-        preparation = components.native.Preparation(image=admitted.images['cpu_prefetch_stage18_worker'], source_revision=admitted.native_revision,
+        preparation = components.native.Preparation(image=admitted.images['cpu_prefetch_stage18_worker'], source_revision=admitted.worker_revision,
             declaration=admitted.declaration, family_input=family,
             window=dict(session_id=plan['identity']['session_id'], declaration_sha256=components.native.sha(admitted.declaration),
                 exact_request_sha256=components.native.sha(family), start_monotonic_ns=snapshot['started_monotonic_ns'],

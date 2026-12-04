@@ -37,26 +37,35 @@ class AdmissionTests(unittest.TestCase):
             profile_sha256='a'*64,original_seven_sha256='c'*64,observed_resources={'SOFTWARE_BOUNDARY_DOUBLE':True},
             trust={'SOFTWARE_BOUNDARY_DOUBLE':True},permit_epoch=None)
 
-    def test_only_exact_clean_clock_successor_replaces_legacy_image(self):
+    def test_only_exact_clean_clock_and_worker_successors_replace_legacy_images(self):
         legacy=json.loads((ROOT/admission.QUALIFIED/'package-images.json').read_bytes())
         supplement=json.loads((ROOT/'docs/evidence/stage18/NATIVE-BACKEND-D502-20261202-01/reconciler-image.json').read_bytes())
         corrected={admission.CLOCK_IMAGE:dict(legacy[admission.CLOCK_IMAGE],
             qualification_source_revision=admission.CLOCK_REVISION,sha256='e'*64,size_bytes=12345)}
-        def verify(candidate):
+        worker={admission.WORKER_IMAGE:dict(legacy[admission.WORKER_IMAGE],
+            qualification_source_revision=admission.WORKER_REVISION,sha256='f'*64,size_bytes=23456)}
+        def verify(clock_candidate=corrected,worker_candidate=worker):
             with patch.object(admission,'read',side_effect=[admission.canonical(legacy),
-                    admission.canonical(supplement),admission.canonical(candidate)]):
+                    admission.canonical(supplement),admission.canonical(clock_candidate),admission.canonical(worker_candidate)]):
                 return admission._qualified_images(self.deadline)
-        result=verify(corrected)
+        result=verify()
         self.assertEqual(len(result),14)
         self.assertEqual(result[admission.CLOCK_IMAGE],corrected[admission.CLOCK_IMAGE])
+        self.assertEqual(result[admission.WORKER_IMAGE],worker[admission.WORKER_IMAGE])
         for name,row in result.items():
-            if name!=admission.CLOCK_IMAGE:self.assertEqual(row,(legacy|supplement)[name])
+            if name not in (admission.CLOCK_IMAGE,admission.WORKER_IMAGE):self.assertEqual(row,(legacy|supplement)[name])
         for change in ({'qualification_source_revision':admission.NATIVE_REVISION},
                        {'source_clean':False},{'sha256':'invalid'},{'size_bytes':0}):
-            with self.subTest(change=change),self.assertRaises(admission.Error):
-                verify({admission.CLOCK_IMAGE:dict(corrected[admission.CLOCK_IMAGE],**change)})
-        for candidate in ({},dict(corrected,cpu_prefetch_runner=legacy['cpu_prefetch_runner'])):
-            with self.subTest(candidate=list(candidate)),self.assertRaises(admission.Error):verify(candidate)
+            for kind in ('clock','worker'):
+                with self.subTest(kind=kind,change=change),self.assertRaises(admission.Error):
+                    if kind=='clock':verify({admission.CLOCK_IMAGE:dict(corrected[admission.CLOCK_IMAGE],**change)})
+                    else:verify(worker_candidate={admission.WORKER_IMAGE:dict(worker[admission.WORKER_IMAGE],**change)})
+        for kind in ('clock','worker'):
+            base=corrected if kind=='clock' else worker
+            for candidate in ({},dict(base,cpu_prefetch_runner=legacy['cpu_prefetch_runner'])):
+                with self.subTest(kind=kind,candidate=list(candidate)),self.assertRaises(admission.Error):
+                    if kind=='clock':verify(candidate)
+                    else:verify(worker_candidate=candidate)
 
     def test_profile_v2_requires_exact_protected_policy_and_plan_binding(self):
         value=dict(clock_policy=clock_policy.contract(),clock_policy_sha256=clock_policy.CONTRACT_SHA256,
@@ -92,12 +101,12 @@ class AdmissionTests(unittest.TestCase):
         owner=self.permission('run');info=self.root.stat()
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed') as signer:
             admission._source_permission(owner,info,self.deadline)
-            file=self.root/'source-admission-08.json';raw=file.read_bytes();record=json.loads(raw)
+            file=self.root/'source-admission-09.json';raw=file.read_bytes();record=json.loads(raw)
             self.assertEqual(record['data_parent_identity'],[info.st_dev,info.st_ino])
             self.assertEqual(len(record['prospective_namespace_ids']),101)
             self.assertEqual(len(set(record['prospective_namespace_ids'])),101)
             self.assertFalse(record['automatic_retry_allowed'])
-            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/8')
+            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/9')
             self.assertEqual(record['history_scope'],'D523_EXPLORATORY_CLOCK_V3_RETAINED_SOURCES_FROM_STOPPED_RUNTIME04')
             self.assertEqual(record['clock_policy'],clock_policy.contract())
             self.assertEqual(record['clock_policy_sha256'],clock_policy.CONTRACT_SHA256)
@@ -113,7 +122,7 @@ class AdmissionTests(unittest.TestCase):
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed',side_effect=ValueError('SOFTWARE signer failed')):
             with self.assertRaisesRegex(ValueError,'signer failed'):
                 admission._source_permission(owner,self.root.stat(),self.deadline)
-        self.assertTrue((self.root/'source-admission-08.json').exists())
+        self.assertTrue((self.root/'source-admission-09.json').exists())
         self.assertIsNone(owner.permit_epoch)
 
     def test_duplicate_namespace_wrong_declaration_and_expired_scope_do_not_reserve(self):
@@ -160,7 +169,7 @@ class AdmissionTests(unittest.TestCase):
             owner.thread=-1
             with self.assertRaises(admission.Error):owner._guard()
             owner.thread=threading.get_ident()
-            permit=self.root/'source-admission-08.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
+            permit=self.root/'source-admission-09.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
             owner._guard();permit.write_bytes(b'changed')
             with self.assertRaisesRegex(admission.Error,'permission changed'):owner._guard()
             owner.permit_epoch=None;profile.write_bytes(b'changed')
@@ -177,10 +186,10 @@ class AdmissionTests(unittest.TestCase):
                 with self.assertRaisesRegex(admission.Error,'original four-day window'):
                     admission._window_coverage(changed,now,600*admission.NS)
 
-    def test_retained_owner_guard_distinguishes_prior04_from_current08_reservation(self):
+    def test_retained_owner_guard_distinguishes_prior04_from_current09_reservation(self):
         package=self.root/'package';package.mkdir();profile=package/'profile.json';profile.write_bytes(b'profile')
         previous=self.root/'source-admission-04.json';previous.write_bytes(b'previous')
-        current=self.root/'source-admission-08.json';current.write_bytes(b'current')
+        current=self.root/'source-admission-09.json';current.write_bytes(b'current')
         descriptor=os.open(self.root/'admission.lock',os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
         self.addCleanup(os.close,descriptor)
         owner=admission.Prepared();owner.pid=os.getpid();owner.thread=threading.get_ident();owner.closed=False
@@ -422,6 +431,75 @@ class AdmissionTests(unittest.TestCase):
         with self.prestart_stopped_attempt(fields={'InvocationID':'different'}) as (owner,prior),\
              self.assertRaisesRegex(admission.Error,'runtime07 is not the stopped original invocation'):
             admission._prestart_stopped_attempt(owner,self.deadline)
+
+    @contextmanager
+    def collection_stopped_attempt(self,*,change=None,fields=None,rehash=False):
+        prior=self.root/'stopped08';prior.mkdir();(prior/'native').mkdir();(prior/'final').mkdir()
+        for name in ('objects','intents','manifests','receipts','release-hold','release-intents','release-receipts'):
+            (prior/'store'/name).mkdir(parents=True,exist_ok=True)
+        evidence=json.loads((ROOT/'docs/evidence/stage18/RESTART-COLLECTION-STOP-20261204-08/stopped-status.json').read_bytes())
+        native=json.loads((ROOT/'docs/evidence/stage18/RESTART-COLLECTION-STOP-20261204-08/native-metadata.json').read_bytes())
+        launch=json.loads((ROOT/'docs/evidence/stage18/RESTART-LAUNCH-20261204-08/launch-observation-v2.json').read_bytes())
+        bindings={}
+        for name in admission.COLLECTION_STOPPED_FILES:
+            path=prior/name;path.parent.mkdir(parents=True,exist_ok=True)
+            value=(evidence['records'][name] if name in evidence['records'] else native[name]
+                   if name in native else launch['publications']['stage18-demo-08/'+name])['record']
+            path.write_bytes(admission.canonical(value));bindings[name]=admission.sha(path.read_bytes())
+        declaration={'SOFTWARE_DECLARATION_DOUBLE':True};reservation=self.root/'source-admission-08.json'
+        reservation.write_bytes(admission.canonical(dict(declaration_sha256=admission.sha(admission.canonical(declaration)))))
+        owner=SimpleNamespace(declaration=declaration,prior_epochs={})
+        if change is not None:change(prior)
+        if rehash:bindings={name:admission.sha((prior/name).read_bytes()) for name in bindings}
+        status=dict(ActiveState='failed',MainPID='0',ControlPID='0',InvocationID='138e3e09454a455ca91498803a82ade1',ExecMainStatus='1')
+        if fields is not None:status.update(fields)
+        import stage18_demo_platform_v1 as platform
+        with patch.object(admission,'DATA',self.root),patch.object(admission,'COLLECTION_STOPPED_ATTEMPT',prior),\
+             patch.object(admission,'COLLECTION_STOPPED_FILES',bindings),\
+             patch.object(admission,'COLLECTION_STOPPED_SOURCE_ADMISSION_SHA',admission.sha(reservation.read_bytes())),\
+             patch.object(admission,'protected',side_effect=lambda path,**options:path.stat()),\
+             patch.object(platform,'_systemctl',return_value='\n'.join(k+'='+v for k,v in status.items())):
+            yield owner,prior
+
+    def test_runtime08_granted_failure_remains_only_stopped_history(self):
+        with self.collection_stopped_attempt() as (owner,prior):
+            before={str(p):p.read_bytes() for p in prior.rglob('*') if p.is_file()}
+            admission._collection_stopped_attempt(owner,self.deadline)
+            self.assertEqual(len(owner.prior_epochs),len(admission.COLLECTION_STOPPED_FILES)+1)
+            self.assertFalse(hasattr(owner,'retained_bank'));self.assertFalse(hasattr(owner,'q15'))
+            self.assertEqual(before,{str(p):p.read_bytes() for p in prior.rglob('*') if p.is_file()})
+
+    def test_changed_runtime08_history_forbids_new_attempt(self):
+        def changed(prior):(prior/'controller/terminal.json').write_bytes(b'changed')
+        with self.collection_stopped_attempt(change=changed) as (owner,prior),\
+             self.assertRaisesRegex(admission.Error,'runtime08 bytes differ'):
+            admission._collection_stopped_attempt(owner,self.deadline)
+
+    def test_runtime08_unknown_native_prefix_forbids_new_attempt_without_deletion(self):
+        def changed(prior):(prior/'native/unexpected').write_bytes(b'failed prefix')
+        with self.collection_stopped_attempt(change=changed) as (owner,prior),\
+             self.assertRaisesRegex(admission.Error,'native inventory differs'):
+            admission._collection_stopped_attempt(owner,self.deadline)
+        self.assertEqual((prior/'native/unexpected').read_bytes(),b'failed prefix')
+
+    def test_runtime08_store_transaction_forbids_new_attempt(self):
+        def changed(prior):(prior/'store/intents/unexpected').write_bytes(b'evidence')
+        with self.collection_stopped_attempt(change=changed) as (owner,prior),\
+             self.assertRaisesRegex(admission.Error,'Store transactions exist'):
+            admission._collection_stopped_attempt(owner,self.deadline)
+
+    def test_wrong_runtime08_invocation_forbids_new_attempt(self):
+        with self.collection_stopped_attempt(fields={'InvocationID':'different'}) as (owner,prior),\
+             self.assertRaisesRegex(admission.Error,'runtime08 is not the stopped original invocation'):
+            admission._collection_stopped_attempt(owner,self.deadline)
+
+    def test_runtime08_grant_or_cleanup_contradiction_rejects_even_with_matching_hash(self):
+        def changed(prior):
+            path=prior/'controller/grant-sent.json';value=json.loads(path.read_bytes())
+            value['native_start_grant_sent']=False;path.write_bytes(admission.canonical(value))
+        with self.collection_stopped_attempt(change=changed,rehash=True) as (owner,prior),\
+             self.assertRaisesRegex(admission.Error,'grant/failure/native cleanup differs'):
+            admission._collection_stopped_attempt(owner,self.deadline)
 
     def test_legacy_isolation_diagnostic_is_not_an_authority_input(self):
         prior,bindings,reservation,fields,result=self.predecessor()

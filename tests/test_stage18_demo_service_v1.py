@@ -86,6 +86,7 @@ class Fixture:
             def close(self):events.append('source.close')
         class Preparation:
             def __init__(self,**kwargs):
+                assert kwargs['source_revision']=='c'*40
                 events.append('native.prepare');self._root=kwargs['output_root'];self._until=kwargs['deadline_ns'];self._output_fd=17
                 self.scope=dict(scope='SOFTWARE');fixture.preparation=self
             def spawn_waiting(self,**kwargs):
@@ -144,6 +145,7 @@ class Fixture:
                 events.append('exit.execute');assert fixture.session.ran and fixture.platform.closed and fixture.waiting._closed
                 return dict(status='STOPPED',final_family_complete=False,controller_process_exit_verified=False)
         def q15_prepare(**kwargs):
+            assert kwargs['source_revision']=='b'*40
             events.append('q15.prepare')
             completed=object.__new__(physical.CompletedQ15)
             def proof():
@@ -177,7 +179,7 @@ class Fixture:
             images={key:object() for key in ('cpu_prefetch_stage18_worker','cpu_prefetch_stage18_pilot_exact_tool',
                                         'cpu_prefetch_q15_clock_qualification_tool','cpu_prefetch_runner')},
             codec=object(),reference_joiner=object(),codec_owners=(object(),),budget=budget,
-            namespace_admission_sha256=NSHA,profile_sha256=DIGEST,operator_revision='a'*40,native_revision='b'*40,
+            namespace_admission_sha256=NSHA,profile_sha256=DIGEST,operator_revision='a'*40,native_revision='b'*40,worker_revision='c'*40,
             source_revision_sha256=bindings['source_revision_sha256'],original_seven_sha256=bindings['original_seven_sha256'],
             raw_backend=Backend(),close=close_admitted,admit_execution=admit,sign=lambda path:path,q15_deadline_ns=None,retained_bank=object(),
             observed_resources=dict(page_bytes=4096))

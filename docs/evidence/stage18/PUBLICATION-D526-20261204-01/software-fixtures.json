@@ -1,0 +1,13 @@
+{
+  "cpu_prefetch_stage18_native_session_tests": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+    "sha256": "de126c503d824053802343fb0ee568b67a048914e47c75a48d05c6b1834573f1",
+    "size_bytes": 3382552,
+    "source_clean": true
+  }
+}

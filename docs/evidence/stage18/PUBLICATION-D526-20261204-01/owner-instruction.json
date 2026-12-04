@@ -1,0 +1,9 @@
+{
+  "accepted_scope": "D526: repair controller-thread cold publication, qualify exact bytes and one fresh runtime09",
+  "automatic_retry_allowed": false,
+  "new_attempts": 1,
+  "original_sources": "runtime04 unchanged72 freshly replayed",
+  "owner_instruction": "fix it and start new run",
+  "protocol_changed": false,
+  "scientific_policy": "CLOCK-QUAL-LMRV3-DEMO-ONLY unchanged"
+}

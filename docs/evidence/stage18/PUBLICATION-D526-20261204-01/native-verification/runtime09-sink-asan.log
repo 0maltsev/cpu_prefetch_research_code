@@ -1,0 +1,73 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 29 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 21 tests from DirectorySinkSoftware
+[ RUN      ] DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes
+[       OK ] DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes (4 ms)
+[ RUN      ] DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening
+[       OK ] DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening (0 ms)
+[ RUN      ] DirectorySinkSoftware.SerializedControllerThreadPrimaryPublicationSucceeds
+[       OK ] DirectorySinkSoftware.SerializedControllerThreadPrimaryPublicationSucceeds (1 ms)
+[ RUN      ] DirectorySinkSoftware.SerializedControllerPublishesSixArtifactsThenOwnerMetadata
+[       OK ] DirectorySinkSoftware.SerializedControllerPublishesSixArtifactsThenOwnerMetadata (2 ms)
+[ RUN      ] DirectorySinkSoftware.SerializedConcurrentCallerCannotPoisonOrClearWriter
+[       OK ] DirectorySinkSoftware.SerializedConcurrentCallerCannotPoisonOrClearWriter (1 ms)
+[ RUN      ] DirectorySinkSoftware.SerializedReentryRetainsFailureLatchAndPrefix
+[       OK ] DirectorySinkSoftware.SerializedReentryRetainsFailureLatchAndPrefix (0 ms)
+[ RUN      ] DirectorySinkSoftware.SerializedForkRejectsBeforeInheritedLockedMutex
+[       OK ] DirectorySinkSoftware.SerializedForkRejectsBeforeInheritedLockedMutex (5 ms)
+[ RUN      ] DirectorySinkSoftware.SerializedInvalidNameRetainsStrictFailureBehavior
+[       OK ] DirectorySinkSoftware.SerializedInvalidNameRetainsStrictFailureBehavior (0 ms)
+[ RUN      ] DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails
+[       OK ] DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails (0 ms)
+[ RUN      ] DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner
+[       OK ] DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner (0 ms)
+[ RUN      ] DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication
+[       OK ] DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication (0 ms)
+[ RUN      ] DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted
+[       OK ] DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted (0 ms)
+[ RUN      ] DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation
+[       OK ] DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation (0 ms)
+[ RUN      ] DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation
+[       OK ] DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation (0 ms)
+[ RUN      ] DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile
+[       OK ] DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile (0 ms)
+[ RUN      ] DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation
+[       OK ] DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation (0 ms)
+[ RUN      ] DirectorySinkSoftware.PermissionDriftStopsBeforeCreation
+[       OK ] DirectorySinkSoftware.PermissionDriftStopsBeforeCreation (0 ms)
+[ RUN      ] DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles
+[       OK ] DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles (0 ms)
+[ RUN      ] DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication
+[       OK ] DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication (0 ms)
+[ RUN      ] DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner
+[       OK ] DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner (1 ms)
+[ RUN      ] DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent
+[       OK ] DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent (4 ms)
+[----------] 21 tests from DirectorySinkSoftware (30 ms total)
+
+[----------] 4 tests from ColdSyscalls/DirectorySinkFailureSoftware
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0 (0 ms)
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1 (0 ms)
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2 (0 ms)
+[ RUN      ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3
+[       OK ] ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3 (0 ms)
+[----------] 4 tests from ColdSyscalls/DirectorySinkFailureSoftware (2 ms total)
+
+[----------] 4 tests from ColdSyscalls/DirectorySerializedSinkFailureSoftware
+[ RUN      ] ColdSyscalls/DirectorySerializedSinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0
+[       OK ] ColdSyscalls/DirectorySerializedSinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/0 (0 ms)
+[ RUN      ] ColdSyscalls/DirectorySerializedSinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1
+[       OK ] ColdSyscalls/DirectorySerializedSinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/1 (0 ms)
+[ RUN      ] ColdSyscalls/DirectorySerializedSinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2
+[       OK ] ColdSyscalls/DirectorySerializedSinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/2 (0 ms)
+[ RUN      ] ColdSyscalls/DirectorySerializedSinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3
+[       OK ] ColdSyscalls/DirectorySerializedSinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/3 (0 ms)
+[----------] 4 tests from ColdSyscalls/DirectorySerializedSinkFailureSoftware (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 29 tests from 3 test suites ran. (35 ms total)
+[  PASSED  ] 29 tests.

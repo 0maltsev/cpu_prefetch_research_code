@@ -1,0 +1,96 @@
+{
+  "hardware_qualification": false,
+  "measurements": 0,
+  "operational_window_started": false,
+  "prior_tool_timeout_preserved": true,
+  "publication_fixture": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+    "sha256": "de126c503d824053802343fb0ee568b67a048914e47c75a48d05c6b1834573f1",
+    "size_bytes": 3382552,
+    "source_clean": true
+  },
+  "publication_thread_cases": 3,
+  "sink_tests": 29,
+  "source_clean": true,
+  "source_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+  "status": "CLEAN_RELEASE_WORKER_AND_PUBLICATION_VERIFIED",
+  "strict_codegen_reports": {
+    "discovery_codegen_report.json": {
+      "sha256": "fb5f7c0f9a84ed446dc008262a62c82fabca23f92c7e431e96131769fbe00d75",
+      "status": "PASS"
+    },
+    "q15_controller_codegen_report.json": {
+      "sha256": "3f6ec071cbc1aba8ac87c7f74b252c824213ed43ba81aa5b0999754b9ec15125",
+      "status": "PASS"
+    },
+    "q15_probe_codegen_report.json": {
+      "sha256": "cfaa35d8fbb4d77dada03fa98c2ebb0964c6bc0ea569c2a032b0a67c01062e06",
+      "status": "PASS"
+    },
+    "q15_runtime_codegen_report.json": {
+      "sha256": "b2653fc80c0130a081fef870dfc66ca54290dc93a78031043c08b72de3dbcb31",
+      "status": "PASS"
+    },
+    "queue_codegen_report.json": {
+      "sha256": "0fe1d18a601945eaa4bd4f3aceec3527e1d618987b33e46193fde0dd3a6db5ad",
+      "status": "PASS"
+    },
+    "runner_combined_codegen_report.json": {
+      "sha256": "c1030f89c7685bb747df944510468913b297009fa275a3ddd2c045fab3fbb0c2",
+      "status": "PASS"
+    },
+    "runner_relax_codegen_report.json": {
+      "sha256": "620ce4e3ca651bc78422d1527fd06d6012aff816d13e3ca59fbeafa052c2ece9",
+      "status": "PASS"
+    },
+    "s180_codegen_report.json": {
+      "sha256": "1443105b2bbb05b6b7da370bc5d1d1af33c85491882db1b3fcfb4219146b1d2e",
+      "status": "PASS"
+    },
+    "software_prefetch_mapping_codegen_report.json": {
+      "sha256": "8fa10879a85dbc9603b6d641e6a81429a903b9e1f6381dce910f5ab5ae7a8d26",
+      "status": "PASS"
+    },
+    "software_prefetch_t0_mapping_codegen_report.json": {
+      "sha256": "e8eb93286dae59d9f8db378f5846f2f79d8ad2ace33bffbc62895c6a052bf8fc",
+      "status": "PASS"
+    },
+    "stage18_worker_discovery_codegen_report.json": {
+      "sha256": "e5f690211f20cb31eb2de46aaf2d2da1a195ff3638328ade0ac1d8d05d09169e",
+      "status": "PASS"
+    },
+    "stage18_worker_s180_codegen_report.json": {
+      "sha256": "9ef3fbd33476ad018727409b621b71197109cc15d4b2453d3ccd999fbb15edfc",
+      "status": "PASS"
+    },
+    "storage_codegen_report.json": {
+      "sha256": "7aa4a290bd3df21908afbe42d6e67c26157f2e09f7a54535dbf98fd8e90e80fa",
+      "status": "PASS"
+    },
+    "timing_codegen_report.json": {
+      "sha256": "e2d42e17c6ecc883448d13b05020727664ce7fc375d20547f23cfa06e8318a06",
+      "status": "PASS"
+    },
+    "workload_codegen_report.json": {
+      "sha256": "69dc0f3aaabc30fa7a5661e287ff28f14779af10d8ca660d2238291ea7074505",
+      "status": "PASS"
+    }
+  },
+  "worker_image": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+    "sha256": "2c73c4b8a487945fbde84f85c6827c77c6ca8dcf00947715675afc992bcf5dbf",
+    "size_bytes": 6997880,
+    "source_clean": true
+  },
+  "worker_publication_tests": 10
+}

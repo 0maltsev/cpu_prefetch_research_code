@@ -1,0 +1,787 @@
+{
+  "clock_policy": {
+    "accepted_offset_bound_picoseconds": 250000,
+    "continuous_latency_error_guarantee": false,
+    "exploratory_only": true,
+    "latency_correction_applied": false,
+    "owner_instruction_sha256": "58197010927337ecf76b00d7cc5fff1836a274abe29d4ff1a3facd51f852a1ce",
+    "per_core_policy_limits": {
+      "p99999_delta_picoseconds": 20000000,
+      "p999_delta_picoseconds": 1000000
+    },
+    "policy_id": "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+    "policy_limits": {
+      "interval_width_picoseconds": 500000,
+      "midpoint_range_twice_picoseconds": 200000,
+      "offset_lower_picoseconds": -250000,
+      "offset_upper_picoseconds": 250000
+    },
+    "schema_version": "cpu-prefetch-stage18-demo-clock-policy/3",
+    "strict_per_core_policy_limits": {
+      "p99999_delta_picoseconds": 10000000,
+      "p999_delta_picoseconds": 1000000
+    },
+    "strict_policy_limits": {
+      "interval_width_picoseconds": 200000,
+      "midpoint_range_twice_picoseconds": 100000,
+      "offset_lower_picoseconds": -100000,
+      "offset_upper_picoseconds": 100000
+    }
+  },
+  "clock_policy_sha256": "ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc",
+  "clock_revision": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+  "expected_labels": [
+    "isolation-normal",
+    "namespace-normal",
+    "service_admission-normal",
+    "service_plan-normal",
+    "q15_authority-normal",
+    "platform-normal",
+    "exit-normal",
+    "service-normal",
+    "retained_sources-normal",
+    "clocks-normal",
+    "q15_session-normal",
+    "clock_policy-normal",
+    "execution-normal",
+    "finalization-normal",
+    "family-normal",
+    "isolation-debug",
+    "namespace-debug",
+    "service_admission-debug",
+    "service_plan-debug",
+    "q15_authority-debug",
+    "platform-debug",
+    "exit-debug",
+    "service-debug",
+    "retained_sources-debug",
+    "clocks-debug",
+    "q15_session-debug",
+    "clock_policy-debug",
+    "execution-debug",
+    "finalization-debug",
+    "family-debug",
+    "legacy_clock_policy-normal",
+    "legacy_clock_policy-debug",
+    "native_prestart-normal",
+    "native_prestart-debug",
+    "publication_thread-normal",
+    "publication_thread-debug",
+    "protocol",
+    "corrected-clock-self-test",
+    "private-runtime-resolution"
+  ],
+  "hardware_qualification": false,
+  "operational_window_started": false,
+  "operator_revision": "1d091c91aa68ba51132e088f886b7a651d4f69dc",
+  "production_start_grant": false,
+  "publication_fixture": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+    "sha256": "de126c503d824053802343fb0ee568b67a048914e47c75a48d05c6b1834573f1",
+    "size_bytes": 3382552,
+    "source_clean": true
+  },
+  "publication_fixture_path": "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_stage18_native_session_tests",
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_isolation_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--native",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_stage18_worker",
+        "--revision",
+        "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+      ],
+      "elapsed_ns": 18037023627,
+      "label": "isolation-normal",
+      "returncode": 0,
+      "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 17.212s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_namespace_v1.py"
+      ],
+      "elapsed_ns": 1356582590,
+      "label": "namespace-normal",
+      "returncode": 0,
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.515s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 1353587770,
+      "label": "service_admission-normal",
+      "returncode": 0,
+      "stderr": ".........................................\n----------------------------------------------------------------------\nRan 41 tests in 1.198s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 642392273,
+      "label": "service_plan-normal",
+      "returncode": 0,
+      "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.523s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_q15_authority_v1.py"
+      ],
+      "elapsed_ns": 1342570114,
+      "label": "q15_authority-normal",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.619s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_platform_v1.py"
+      ],
+      "elapsed_ns": 3975905782,
+      "label": "platform-normal",
+      "returncode": 0,
+      "stderr": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 2.961s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_exit_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "elapsed_ns": 44054277487,
+      "label": "exit-normal",
+      "returncode": 0,
+      "stderr": "...................\n----------------------------------------------------------------------\nRan 19 tests in 43.161s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_service_v1.py",
+        "-v"
+      ],
+      "elapsed_ns": 5981206032,
+      "label": "service-normal",
+      "returncode": 0,
+      "stderr": "test_actual_admission_rejects_closed_store_without_publication_or_spawn (__main__.ServiceTests.test_actual_admission_rejects_closed_store_without_publication_or_spawn) ... ok\ntest_check_authenticates_and_closes_without_window_or_source_permission_consumption (__main__.ServiceTests.test_check_authenticates_and_closes_without_window_or_source_permission_consumption) ... ok\ntest_cold_reference_join_is_in_the_original_recovery_import_closure (__main__.ServiceTests.test_cold_reference_join_is_in_the_original_recovery_import_closure) ... ok\ntest_complete_component_imports_precede_supervised_preflight (__main__.ServiceTests.test_complete_component_imports_precede_supervised_preflight) ... ok\ntest_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run (__main__.ServiceTests.test_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run) ... ok\ntest_completion_proof_failure_restores_without_admission_or_spawn (__main__.ServiceTests.test_completion_proof_failure_restores_without_admission_or_spawn) ... ok\ntest_exit_authenticates_but_does_not_replay_preflight_or_start_any_window (__main__.ServiceTests.test_exit_authenticates_but_does_not_replay_preflight_or_start_any_window) ... ok\ntest_expired_epoch_authority_stops_before_window_and_sources (__main__.ServiceTests.test_expired_epoch_authority_stops_before_window_and_sources) ... ok\ntest_first_body_failure_survives_restoration_source_and_admission_cleanup_failures (__main__.ServiceTests.test_first_body_failure_survives_restoration_source_and_admission_cleanup_failures) ... ok\ntest_first_signal_remains_primary_when_repeated_during_body_unwind (__main__.ServiceTests.test_first_signal_remains_primary_when_repeated_during_body_unwind) ... ok\ntest_qualification_failure_restores_without_fork_or_execution_admission (__main__.ServiceTests.test_qualification_failure_restores_without_fork_or_execution_admission) ... ok\ntest_real_compiled_requests_project_exact_capacities_without_changing_family (__main__.ServiceTests.test_real_compiled_requests_project_exact_capacities_without_changing_family) ... ok\ntest_real_store_opens_before_actual_execution_admission_and_closes_after_completion (__main__.ServiceTests.test_real_store_opens_before_actual_execution_admission_and_closes_after_completion) ... ok\ntest_receipt_without_live_completion_never_admits_or_spawns (__main__.ServiceTests.test_receipt_without_live_completion_never_admits_or_spawns) ... ok\ntest_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure (__main__.ServiceTests.test_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure) ... ok\ntest_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances (__main__.ServiceTests.test_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances) ... ok\ntest_store_open_failure_closes_before_any_platform_qualification_or_spawn (__main__.ServiceTests.test_store_open_failure_closes_before_any_platform_qualification_or_spawn) ... ok\ntest_unauthenticated_or_incomplete_admission_never_constructs_window (__main__.ServiceTests.test_unauthenticated_or_incomplete_admission_never_constructs_window) ... ok\ntest_working_directory_and_pythonpath_cannot_shadow_cli_stdlib (__main__.ServiceTests.test_working_directory_and_pythonpath_cannot_shadow_cli_stdlib) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 5.081s\n\nOK\n",
+      "stdout": "",
+      "store_regression_tests": [
+        "ServiceTests.test_real_store_opens_before_actual_execution_admission_and_closes_after_completion",
+        "ServiceTests.test_actual_admission_rejects_closed_store_without_publication_or_spawn",
+        "ServiceTests.test_store_open_failure_closes_before_any_platform_qualification_or_spawn"
+      ],
+      "store_regressions_passed": [
+        "ServiceTests.test_real_store_opens_before_actual_execution_admission_and_closes_after_completion",
+        "ServiceTests.test_actual_admission_rejects_closed_store_without_publication_or_spawn",
+        "ServiceTests.test_store_open_failure_closes_before_any_platform_qualification_or_spawn"
+      ]
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_retained_sources_v1.py"
+      ],
+      "elapsed_ns": 14828735508,
+      "label": "retained_sources-normal",
+      "returncode": 0,
+      "stderr": "s....................\n----------------------------------------------------------------------\nRan 21 tests in 14.450s\n\nOK (skipped=1)\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_clocks_v1.py",
+        "--endpoint",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_s180_clock_fixture"
+      ],
+      "elapsed_ns": 11479156570,
+      "label": "clocks-normal",
+      "returncode": 0,
+      "stderr": "...................................\n----------------------------------------------------------------------\nRan 35 tests in 10.619s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_q15_session_v1.py",
+        "--endpoint",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/cpu_prefetch_s180_q15_fixture",
+        "--clock-endpoint",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_s180_clock_fixture"
+      ],
+      "elapsed_ns": 34647126006,
+      "label": "q15_session-normal",
+      "returncode": 0,
+      "stderr": "........................................\n----------------------------------------------------------------------\nRan 40 tests in 33.758s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_clock_policy_v3.py"
+      ],
+      "elapsed_ns": 445433948,
+      "label": "clock_policy-normal",
+      "returncode": 0,
+      "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.127s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_execution_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--raw-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reconcile_native.so",
+        "ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped",
+        "ExecutionTests.test_child_exit_interrupts_long_source_wait_and_restores",
+        "ExecutionTests.test_low_effective_count_does_not_stop_at_first_checkpoint",
+        "ExecutionTests.test_body_failure_keeps_precedence_over_cleanup_and_restore_failures"
+      ],
+      "elapsed_ns": 107416017574,
+      "label": "execution-normal",
+      "returncode": 0,
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 106.129s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_finalization_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis"
+      ],
+      "elapsed_ns": 40555524292,
+      "label": "finalization-normal",
+      "returncode": 0,
+      "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 39.242s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_family_v1.py"
+      ],
+      "elapsed_ns": 31209233693,
+      "label": "family-normal",
+      "returncode": 0,
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 30.254s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_isolation_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--native",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_stage18_worker",
+        "--revision",
+        "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+      ],
+      "elapsed_ns": 21470184098,
+      "label": "isolation-debug",
+      "returncode": 0,
+      "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 20.492s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_namespace_v1.py"
+      ],
+      "elapsed_ns": 1518714945,
+      "label": "namespace-debug",
+      "returncode": 0,
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.574s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 1505567652,
+      "label": "service_admission-debug",
+      "returncode": 0,
+      "stderr": ".........................................\n----------------------------------------------------------------------\nRan 41 tests in 1.348s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 749137587,
+      "label": "service_plan-debug",
+      "returncode": 0,
+      "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.619s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_q15_authority_v1.py"
+      ],
+      "elapsed_ns": 1472047509,
+      "label": "q15_authority-debug",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.644s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_platform_v1.py"
+      ],
+      "elapsed_ns": 4756636136,
+      "label": "platform-debug",
+      "returncode": 0,
+      "stderr": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 3.572s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_exit_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "elapsed_ns": 55039931245,
+      "label": "exit-debug",
+      "returncode": 0,
+      "stderr": "...................\n----------------------------------------------------------------------\nRan 19 tests in 53.985s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_service_v1.py",
+        "-v"
+      ],
+      "elapsed_ns": 7089944741,
+      "label": "service-debug",
+      "returncode": 0,
+      "stderr": "test_actual_admission_rejects_closed_store_without_publication_or_spawn (__main__.ServiceTests.test_actual_admission_rejects_closed_store_without_publication_or_spawn) ... ok\ntest_check_authenticates_and_closes_without_window_or_source_permission_consumption (__main__.ServiceTests.test_check_authenticates_and_closes_without_window_or_source_permission_consumption) ... ok\ntest_cold_reference_join_is_in_the_original_recovery_import_closure (__main__.ServiceTests.test_cold_reference_join_is_in_the_original_recovery_import_closure) ... ok\ntest_complete_component_imports_precede_supervised_preflight (__main__.ServiceTests.test_complete_component_imports_precede_supervised_preflight) ... ok\ntest_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run (__main__.ServiceTests.test_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run) ... ok\ntest_completion_proof_failure_restores_without_admission_or_spawn (__main__.ServiceTests.test_completion_proof_failure_restores_without_admission_or_spawn) ... ok\ntest_exit_authenticates_but_does_not_replay_preflight_or_start_any_window (__main__.ServiceTests.test_exit_authenticates_but_does_not_replay_preflight_or_start_any_window) ... ok\ntest_expired_epoch_authority_stops_before_window_and_sources (__main__.ServiceTests.test_expired_epoch_authority_stops_before_window_and_sources) ... ok\ntest_first_body_failure_survives_restoration_source_and_admission_cleanup_failures (__main__.ServiceTests.test_first_body_failure_survives_restoration_source_and_admission_cleanup_failures) ... ok\ntest_first_signal_remains_primary_when_repeated_during_body_unwind (__main__.ServiceTests.test_first_signal_remains_primary_when_repeated_during_body_unwind) ... ok\ntest_qualification_failure_restores_without_fork_or_execution_admission (__main__.ServiceTests.test_qualification_failure_restores_without_fork_or_execution_admission) ... ok\ntest_real_compiled_requests_project_exact_capacities_without_changing_family (__main__.ServiceTests.test_real_compiled_requests_project_exact_capacities_without_changing_family) ... ok\ntest_real_store_opens_before_actual_execution_admission_and_closes_after_completion (__main__.ServiceTests.test_real_store_opens_before_actual_execution_admission_and_closes_after_completion) ... ok\ntest_receipt_without_live_completion_never_admits_or_spawns (__main__.ServiceTests.test_receipt_without_live_completion_never_admits_or_spawns) ... ok\ntest_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure (__main__.ServiceTests.test_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure) ... ok\ntest_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances (__main__.ServiceTests.test_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances) ... ok\ntest_store_open_failure_closes_before_any_platform_qualification_or_spawn (__main__.ServiceTests.test_store_open_failure_closes_before_any_platform_qualification_or_spawn) ... ok\ntest_unauthenticated_or_incomplete_admission_never_constructs_window (__main__.ServiceTests.test_unauthenticated_or_incomplete_admission_never_constructs_window) ... ok\ntest_working_directory_and_pythonpath_cannot_shadow_cli_stdlib (__main__.ServiceTests.test_working_directory_and_pythonpath_cannot_shadow_cli_stdlib) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 6.027s\n\nOK\n",
+      "stdout": "",
+      "store_regression_tests": [
+        "ServiceTests.test_real_store_opens_before_actual_execution_admission_and_closes_after_completion",
+        "ServiceTests.test_actual_admission_rejects_closed_store_without_publication_or_spawn",
+        "ServiceTests.test_store_open_failure_closes_before_any_platform_qualification_or_spawn"
+      ],
+      "store_regressions_passed": [
+        "ServiceTests.test_real_store_opens_before_actual_execution_admission_and_closes_after_completion",
+        "ServiceTests.test_actual_admission_rejects_closed_store_without_publication_or_spawn",
+        "ServiceTests.test_store_open_failure_closes_before_any_platform_qualification_or_spawn"
+      ]
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_retained_sources_v1.py"
+      ],
+      "elapsed_ns": 17789748635,
+      "label": "retained_sources-debug",
+      "returncode": 0,
+      "stderr": "s....................\n----------------------------------------------------------------------\nRan 21 tests in 17.347s\n\nOK (skipped=1)\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_clocks_v1.py",
+        "--endpoint",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_s180_clock_fixture"
+      ],
+      "elapsed_ns": 14075314862,
+      "label": "clocks-debug",
+      "returncode": 0,
+      "stderr": "...................................\n----------------------------------------------------------------------\nRan 35 tests in 13.044s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_q15_session_v1.py",
+        "--endpoint",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/cpu_prefetch_s180_q15_fixture",
+        "--clock-endpoint",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_s180_clock_fixture"
+      ],
+      "elapsed_ns": 41962722749,
+      "label": "q15_session-debug",
+      "returncode": 0,
+      "stderr": "........................................\n----------------------------------------------------------------------\nRan 40 tests in 40.887s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_clock_policy_v3.py"
+      ],
+      "elapsed_ns": 520989577,
+      "label": "clock_policy-debug",
+      "returncode": 0,
+      "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.143s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_execution_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--raw-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reconcile_native.so",
+        "ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped",
+        "ExecutionTests.test_child_exit_interrupts_long_source_wait_and_restores",
+        "ExecutionTests.test_low_effective_count_does_not_stop_at_first_checkpoint",
+        "ExecutionTests.test_body_failure_keeps_precedence_over_cleanup_and_restore_failures"
+      ],
+      "elapsed_ns": 129728539870,
+      "label": "execution-debug",
+      "returncode": 0,
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 128.196s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_finalization_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis"
+      ],
+      "elapsed_ns": 48084173374,
+      "label": "finalization-debug",
+      "returncode": 0,
+      "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 46.521s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_family_v1.py"
+      ],
+      "elapsed_ns": 36991336228,
+      "label": "family-debug",
+      "returncode": 0,
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 35.866s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_clock_policy_v2.py"
+      ],
+      "elapsed_ns": 376878287,
+      "label": "legacy_clock_policy-normal",
+      "returncode": 0,
+      "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.059s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_clock_policy_v2.py"
+      ],
+      "elapsed_ns": 438908903,
+      "label": "legacy_clock_policy-debug",
+      "returncode": 0,
+      "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.065s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_native_process_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--native",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_stage18_worker",
+        "--revision",
+        "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+        "--prospective-plan",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/config/stage18/candidates/demo360-restart09-20261204/service-plan.json",
+        "-v"
+      ],
+      "elapsed_ns": 94460646585,
+      "label": "native_prestart-normal",
+      "native_prestart_regression_tests": [
+        "ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short",
+        "ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant",
+        "ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced"
+      ],
+      "native_prestart_regressions_passed": [
+        "ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short",
+        "ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant",
+        "ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced"
+      ],
+      "native_prestart_test_count": 15,
+      "returncode": 0,
+      "stderr": "test_actual_native_sink_exact_64k_reaches_waiting_without_grant (__main__.ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant) ... ok\ntest_actual_native_sink_file_and_deadline_guards_remain_enforced (__main__.ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced) ... ok\ntest_actual_native_sink_headroom_rejects_32k_and_one_byte_short (__main__.ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short) ... ok\ntest_actual_production_worker_waits_and_eof_exits_without_measurements (__main__.ProcessTests.test_actual_production_worker_waits_and_eof_exits_without_measurements) ... ok\ntest_ambient_loader_injection_is_not_inherited_by_native_child (__main__.ProcessTests.test_ambient_loader_injection_is_not_inherited_by_native_child) ... ok\ntest_body_failure_is_not_replaced_by_secondary_cleanup_error (__main__.ProcessTests.test_body_failure_is_not_replaced_by_secondary_cleanup_error) ... ok\ntest_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved (__main__.ProcessTests.test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved) ... ok\ntest_expired_epoch_context_rejects_before_waiting (__main__.ProcessTests.test_expired_epoch_context_rejects_before_waiting) ... ok\ntest_foreign_thread_close_cannot_send_eof_or_drop_owned_pin (__main__.ProcessTests.test_foreign_thread_close_cannot_send_eof_or_drop_owned_pin) ... ok\ntest_full_profile_and_wrong_window_refuse_before_native_launch (__main__.ProcessTests.test_full_profile_and_wrong_window_refuse_before_native_launch) ... ok\ntest_output_added_after_preparation_is_preserved_and_refused (__main__.ProcessTests.test_output_added_after_preparation_is_preserved_and_refused) ... ok\ntest_owned_request_mutation_is_rejected_before_spawn (__main__.ProcessTests.test_owned_request_mutation_is_rejected_before_spawn) ... ok\ntest_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error (__main__.ProcessTests.test_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error) ... ok\ntest_rejected_native_closes_process_and_pidfd_without_leaks (__main__.ProcessTests.test_rejected_native_closes_process_and_pidfd_without_leaks) ... ok\ntest_wrong_compiled_revision_rejects_before_waiting_or_hardware (__main__.ProcessTests.test_wrong_compiled_revision_rejects_before_waiting_or_hardware) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 93.643s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_demo_native_process_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--native",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_stage18_worker",
+        "--revision",
+        "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+        "--prospective-plan",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/config/stage18/candidates/demo360-restart09-20261204/service-plan.json",
+        "-v"
+      ],
+      "elapsed_ns": 110813120768,
+      "label": "native_prestart-debug",
+      "native_prestart_regression_tests": [
+        "ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short",
+        "ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant",
+        "ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced"
+      ],
+      "native_prestart_regressions_passed": [
+        "ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short",
+        "ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant",
+        "ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced"
+      ],
+      "native_prestart_test_count": 15,
+      "returncode": 0,
+      "stderr": "test_actual_native_sink_exact_64k_reaches_waiting_without_grant (__main__.ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant) ... ok\ntest_actual_native_sink_file_and_deadline_guards_remain_enforced (__main__.ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced) ... ok\ntest_actual_native_sink_headroom_rejects_32k_and_one_byte_short (__main__.ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short) ... ok\ntest_actual_production_worker_waits_and_eof_exits_without_measurements (__main__.ProcessTests.test_actual_production_worker_waits_and_eof_exits_without_measurements) ... ok\ntest_ambient_loader_injection_is_not_inherited_by_native_child (__main__.ProcessTests.test_ambient_loader_injection_is_not_inherited_by_native_child) ... ok\ntest_body_failure_is_not_replaced_by_secondary_cleanup_error (__main__.ProcessTests.test_body_failure_is_not_replaced_by_secondary_cleanup_error) ... ok\ntest_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved (__main__.ProcessTests.test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved) ... ok\ntest_expired_epoch_context_rejects_before_waiting (__main__.ProcessTests.test_expired_epoch_context_rejects_before_waiting) ... ok\ntest_foreign_thread_close_cannot_send_eof_or_drop_owned_pin (__main__.ProcessTests.test_foreign_thread_close_cannot_send_eof_or_drop_owned_pin) ... ok\ntest_full_profile_and_wrong_window_refuse_before_native_launch (__main__.ProcessTests.test_full_profile_and_wrong_window_refuse_before_native_launch) ... ok\ntest_output_added_after_preparation_is_preserved_and_refused (__main__.ProcessTests.test_output_added_after_preparation_is_preserved_and_refused) ... ok\ntest_owned_request_mutation_is_rejected_before_spawn (__main__.ProcessTests.test_owned_request_mutation_is_rejected_before_spawn) ... ok\ntest_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error (__main__.ProcessTests.test_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error) ... ok\ntest_rejected_native_closes_process_and_pidfd_without_leaks (__main__.ProcessTests.test_rejected_native_closes_process_and_pidfd_without_leaks) ... ok\ntest_wrong_compiled_revision_rejects_before_waiting_or_hardware (__main__.ProcessTests.test_wrong_compiled_revision_rejects_before_waiting_or_hardware) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 109.841s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_native_backend_v1.py",
+        "--native",
+        "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_stage18_native_session_tests",
+        "--profile",
+        "publication-thread"
+      ],
+      "elapsed_ns": 6072053025,
+      "label": "publication_thread-normal",
+      "publication_thread_cases": [
+        "NativeBackendSoftware.EncodedPrefixUsesDurableClosedNativeOutputs",
+        "NativeDirectoryEncodedSoftware.ControllerThreadPublishesSixOriginalsThenCheckpointAndLedger",
+        "NativeDirectoryEncodedSoftware.StrictFactoryRetainsForeignThreadFailureAndUnderlyingDiagnostic"
+      ],
+      "publication_thread_cases_passed": [],
+      "qualification_failure": "Actual publication-thread SOFTWARE proof/case absent, skipped, wrong or unsuccessful: Expecting value: line 1 column 1 (char 0)",
+      "returncode": 1,
+      "stderr": "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_stage18_native_session_tests: error while loading shared libraries: libgtest_main.so.1.17.0: cannot open shared object file: No such file or directory\nTraceback (most recent call last):\n  File \"/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_native_backend_v1.py\", line 125, in <module>\n    main()\n    ~~~~^^\n  File \"/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/source/tests/test_stage18_native_backend_v1.py\", line 55, in main\n    raise RuntimeError('native SOFTWARE composed backend checks failed')\nRuntimeError: native SOFTWARE composed backend checks failed\n",
+      "stdout": ""
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_archive_sha256": "227221908629e586aabb9329cdea8d408cf6cfd91d7027d1cff2386baa2a13f6",
+  "source_bank_generated": false,
+  "system_packages_modified": false,
+  "worker_image": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+    "sha256": "2c73c4b8a487945fbde84f85c6827c77c6ca8dcf00947715675afc992bcf5dbf",
+    "size_bytes": 6997880,
+    "source_clean": true
+  },
+  "worker_image_path": "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/cpu_prefetch_stage18_worker",
+  "worker_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+}

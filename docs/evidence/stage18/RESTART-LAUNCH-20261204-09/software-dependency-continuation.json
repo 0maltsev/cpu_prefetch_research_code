@@ -1,0 +1,22 @@
+{
+  "experiment_restarted": false,
+  "failed_label": "publication_thread-normal",
+  "initial_report_sha256": "46964bc4f5d7ace990d231e542b8302a79939374695122f7f62a05939ef9a78c",
+  "libraries": {
+    "libgtest.so.1.17.0": {
+      "sha256": "9c7810a49c91f259b87432fcddb791723cca25dbd6ca432e4a5fbad59524f9be",
+      "size_bytes": 489544
+    },
+    "libgtest_main.so.1.17.0": {
+      "sha256": "64c48e810e47b4763e5d99eea00f09ff6f0ce605b4e72751407073094204b4e1",
+      "size_bytes": 14208
+    }
+  },
+  "library_directory": "/home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/software-runtime",
+  "loader": "\tlinux-vdso.so.1 (0x00007076bacff000)\n\tlibgtest_main.so.1.17.0 => /home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/software-runtime/libgtest_main.so.1.17.0 (0x00007076bacf2000)\n\tlibcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007076ba200000)\n\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007076ba93d000)\n\tlibgtest.so.1.17.0 => /home/omaltsev/stage18-software-preparation/operator-d526-20261204-09/software-runtime/libgtest.so.1.17.0 (0x00007076ba8c4000)\n\tlibstdc++.so.6 => /opt/cpu-prefetch-stage18-demo-05/native/runtime/libstdc++.so.6 (0x00007076b9e00000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007076ba0da000)\n\tlibgcc_s.so.1 => /opt/cpu-prefetch-stage18-demo-05/native/runtime/libgcc_s.so.1 (0x00007076ba897000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007076b9a00000)\n\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007076baccb000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007076bad01000)\n",
+  "operational_window_started": false,
+  "production_changed": false,
+  "resume_script_sha256": "687ecf6f51f05cbac765c3c474aa04086325d4d91dba5d99cf1339af6aeb6792",
+  "retained_successful_records": 34,
+  "status": "SOFTWARE_DEPENDENCY_REPAIR_ONLY"
+}

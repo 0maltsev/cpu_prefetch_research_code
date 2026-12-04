@@ -1,0 +1,20 @@
+{
+  "captures": 0,
+  "files": {
+    "REPORT.md": "0eb3e8b6b7563148facc100f8cc65b0c6af7be5a922805121156ce55bbb438b1",
+    "read_replay_processes.py": "fe1a2d60da4dd1109799959cf6dc4a4863e8e6f2bf9446022d6cb98b11dd76c7",
+    "read_status.py": "53e2ace60d197833f8aee642ecc9fd090bf1b430fd19f6fd2e775b15e20db7c1",
+    "replay-processes.json": "30bc03fd4981e09ee4c80cebd916f9ff2a9af883d425ad5b4db1c2b31784613d",
+    "status.json": "6115eedd9cd1a527f9a86eead8a7ce7185c2c58bd75d847c70a908024b9b37e3"
+  },
+  "invocation": "138e3e09454a455ca91498803a82ade1",
+  "observed_utc": "2026-12-04T16:59:38.600823+00:00",
+  "phase": "SOURCE_REPLAY",
+  "production_code_modified": false,
+  "raw_transferred_or_deleted": false,
+  "recorded_failure": false,
+  "restart_performed": false,
+  "runnable_workers": 16,
+  "status": "READ_ONLY_STATUS_VERIFIED",
+  "total_captures": 360
+}

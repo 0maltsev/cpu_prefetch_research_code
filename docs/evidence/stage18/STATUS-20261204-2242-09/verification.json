@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "REPORT.md": "150bcf35a60e4c8d2e2931787b219493817a4fa65539552ecfdc76a79bff3f2e",
+    "observed-status.json": "08b4c7293d756d34b914b740e205d8509d3e2d68e24f5e5012fae4b803257c58",
+    "read_status.py": "9bbe7eb9ff6a77fa6ef08d2174ee06e08d4bbc364b467546887bf5dfc58f6224",
+    "unit-journal.txt": "3ffa9e87fb1d43fe803a2d8d4bc641a3d57c563da03f358a810c05e831ec1281",
+    "verify_status.py": "88959736bffe0b7ac45f4552ee58f70c80cf023aa1d6d3a9bd09e0b92852bf98"
+  },
+  "captures": 0,
+  "invocation": "dfa043625ff440cfa1c514e9583aa275",
+  "live_authority": false,
+  "observed_utc": "2026-12-04T19:42:57.992386+00:00",
+  "repair_performed": false,
+  "restart_performed": false,
+  "restoration_verified": true,
+  "selected_clock_pairs_passed": 2,
+  "source_replay_passed": 72,
+  "status": "STOPPED_Q15_MINOR_FAULT_BEFORE_COLLECTION_VERIFIED"
+}

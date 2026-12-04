@@ -1,0 +1,35 @@
+ActiveState=failed
+SubState=failed
+InvocationID=dfa043625ff440cfa1c514e9583aa275
+Restart=no
+MainPID=0
+ControlPID=0
+Result=exit-code
+ExecMainStartTimestamp=Fri 2026-12-04 22:02:14 MSK
+ExecMainExitTimestamp=Fri 2026-12-04 22:39:07 MSK
+ExecMainStatus=1
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:   File "/opt/cpu-prefetch-stage18-demo-09/stage18_demo_service_v1.py", line 354, in _run
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:     if errors[0] is not None:raise errors[0]
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:                              ^^^^^^^^^^^^^^^
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:   File "/opt/cpu-prefetch-stage18-demo-09/stage18_demo_service_v1.py", line 295, in _run
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:     q15_prepared.execute(signer=admitted.sign)
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:   File "/opt/cpu-prefetch-stage18-demo-09/source/tools/stage18_demo_q15_session_v1.py", line 162, in execute
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:     try:return _execute(self,signer=signer)
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:   File "/opt/cpu-prefetch-stage18-demo-09/source/tools/stage18_demo_q15_session_v1.py", line 491, in _execute
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:     if failure is not None:raise failure
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:                            ^^^^^^^^^^^^^
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:   File "/opt/cpu-prefetch-stage18-demo-09/source/tools/stage18_demo_q15_session_v1.py", line 454, in _execute
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:     if failure is not None:raise failure
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:                            ^^^^^^^^^^^^^
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:   File "/opt/cpu-prefetch-stage18-demo-09/source/tools/stage18_demo_q15_session_v1.py", line 390, in _execute
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:     if read_result is None and (waiting:=_waiting(worker,read_fd)):
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:                                          ~~~~~~~~^^^^^^^^^^^^^^^^
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:   File "/opt/cpu-prefetch-stage18-demo-09/source/tools/stage17_s180_q15_session_v1.py", line 475, in _waiting
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:     worker._alive()
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:     ~~~~~~~~~~~~~^^
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:   File "/opt/cpu-prefetch-stage18-demo-09/source/tools/stage17_formal_checkpoint_v1.py", line 124, in _alive
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]:     raise ArchiveError("worker exited or pidfd is invalid")
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]: stage17_formal_archive_v1.ArchiveError: worker exited or pidfd is invalid
+2026-12-04T22:39:06+03:00 cpu-prefetch-v5 python3.14[627218]: Q15 cleanup also failed: Stage18 demo Q15: Q15 worker failed or required abnormal cleanup

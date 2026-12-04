@@ -15,6 +15,7 @@
 #include <stdexcept>
 #include <string>
 #include <thread>
+#include <vector>
 
 namespace {
 
@@ -610,6 +611,35 @@ TEST(Q15ClockPairQualification, DemoRawV2UsesExactFrozenFieldsAndStrictFlags) {
   EXPECT_EQ(*object->at("schema_version").as_string(),
             "cpu-prefetch-stage18-demo-clock-pair-raw/2");
   EXPECT_EQ(*object->at("policy_id").as_string(), "CLOCK-QUAL-LMRV2-DEMO-ONLY");
+  const std::string window =
+      "{\"interval_nonempty\":true,\"lower_picoseconds\":-150000,"
+      "\"midpoint_twice_picoseconds\":0,\"upper_picoseconds\":150000,"
+      "\"width_picoseconds\":300000}";
+  const std::string expected_direction =
+      "{\"causal_regressions\":0,\"exchange_count_per_window\":100000,"
+      "\"midpoint_range_twice_picoseconds\":0,"
+      "\"window_start_span_nanoseconds\":60000000000,\"windows\":[" +
+      window + "," + window + "," + window + "]}";
+  const std::string expected =
+      "{\"consumer_cpu\":8,\"consumer_delta_count\":10000000,"
+      "\"consumer_per_core_passed\":true,\"consumer_pinned\":true,"
+      "\"consumer_prime_read_count\":100000,\"consumer_to_producer_window_count\":3,"
+      "\"cross_core_observations\":{\"consumer_to_producer\":" +
+      expected_direction + ",\"producer_to_consumer\":" + expected_direction +
+      "},\"cross_core_passed\":true,"
+      "\"exchanges_per_window\":100000,\"pair\":\"far\","
+      "\"policy_id\":\"CLOCK-QUAL-LMRV2-DEMO-ONLY\","
+      "\"policy_limits\":{\"interval_width_picoseconds\":500000,"
+      "\"midpoint_range_twice_picoseconds\":200000,\"offset_lower_picoseconds\":-"
+      "250000,"
+      "\"offset_upper_picoseconds\":250000},\"producer_cpu\":0,"
+      "\"producer_delta_count\":10000000,\"producer_per_core_passed\":true,"
+      "\"producer_pinned\":true,\"producer_prime_read_count\":100000,"
+      "\"producer_to_consumer_window_count\":3,"
+      "\"schema_version\":\"cpu-prefetch-stage18-demo-clock-pair-raw/2\","
+      "\"strict_cross_core_passed\":false,\"strict_pair_passed\":false}";
+  EXPECT_EQ(require_optional(raw), expected);
+
   EXPECT_TRUE(*object->at("cross_core_passed").as_bool());
   EXPECT_FALSE(*object->at("strict_cross_core_passed").as_bool());
   EXPECT_FALSE(*object->at("strict_pair_passed").as_bool());
@@ -697,6 +727,298 @@ TEST(Q15ClockPairQualification,
     EXPECT_EQ(selected.width_picoseconds, strict.width_picoseconds);
   }
   EXPECT_EQ(result.producer_per_core->sequence.delta_count, kReducedCounts.delta_count);
+}
+TEST(Q15ClockPairQualification,
+     TailReducedCaptureRetainsBothPolicyViewsWithoutResampling) {
+  const auto result = run_clock_pair_qualification(
+      {0U, 1U}, kReducedCounts, timing::CrossCoreQualificationPolicy::demo_tail_only);
+  ASSERT_TRUE(result.complete);
+  ASSERT_TRUE(result.strict_cross_core.has_value());
+  EXPECT_FALSE(result.passes);
+  EXPECT_FALSE(result.strict_pair_passed);
+  for (std::size_t window = 0U; window < 3U; ++window) {
+    const auto& selected =
+        require_optional(result.cross_core).producer_to_consumer.windows[window];
+    const auto& strict =
+        require_optional(result.strict_cross_core).producer_to_consumer.windows[window];
+    EXPECT_EQ(selected.lower_picoseconds, strict.lower_picoseconds);
+    EXPECT_EQ(selected.upper_picoseconds, strict.upper_picoseconds);
+    EXPECT_EQ(selected.midpoint_twice_picoseconds, strict.midpoint_twice_picoseconds);
+    EXPECT_EQ(selected.width_picoseconds, strict.width_picoseconds);
+  }
+  EXPECT_EQ(require_optional(result.producer_per_core).sequence.delta_count,
+            kReducedCounts.delta_count);
+}
+
+TEST(Q15ClockPairQualification, TailPolicySelectsOnlyTheApprovedPerCoreTail) {
+  using Policy = timing::CrossCoreQualificationPolicy;
+  using cpu_prefetch::qualification::per_core_passes;
+  timing::PerCoreQualificationEvidence evidence{{timing::kQualificationDeltaCount, 0U,
+                                                 10U, 1'000'000U, 20'000'000U,
+                                                 90'000'000U, true, false, false},
+                                                true,
+                                                true,
+                                                true,
+                                                false};
+  EXPECT_TRUE(per_core_passes(evidence, Policy::demo_tail_only));
+  EXPECT_FALSE(per_core_passes(evidence, Policy::strict));
+  EXPECT_FALSE(per_core_passes(evidence, Policy::demo_only));
+  EXPECT_FALSE(evidence.passes);
+  EXPECT_FALSE(evidence.sequence.limits_pass);
+  auto beyond = evidence;
+  ++beyond.sequence.p99999_delta_picoseconds;
+  EXPECT_FALSE(per_core_passes(beyond, Policy::demo_tail_only));
+  evidence.sequence.p99999_delta_picoseconds = 10'000'001U;
+  EXPECT_TRUE(per_core_passes(evidence, Policy::demo_tail_only));
+  EXPECT_FALSE(per_core_passes(evidence, Policy::strict));
+}
+
+TEST(Q15ClockPairQualification, TailPolicyPreservesEveryOtherGateAndFailsClosed) {
+  using Policy = timing::CrossCoreQualificationPolicy;
+  using cpu_prefetch::qualification::per_core_passes;
+  const timing::PerCoreQualificationEvidence good{{timing::kQualificationDeltaCount, 0U,
+                                                   10U, 1'000'000U, 20'000'000U,
+                                                   20'000'000U, true, false, false},
+                                                  true,
+                                                  true,
+                                                  true,
+                                                  false};
+  for (std::size_t gate = 0U; gate < 9U; ++gate) {
+    auto bad = good;
+    switch (gate) {
+    case 0U:
+      ++bad.sequence.regression_count;
+      break;
+    case 1U:
+      ++bad.sequence.equal_count;
+      break;
+    case 2U:
+      ++bad.sequence.p999_delta_picoseconds;
+      break;
+    case 3U:
+      --bad.sequence.delta_count;
+      break;
+    case 4U:
+      ++bad.sequence.delta_count;
+      break;
+    case 5U:
+      bad.sequence.accepted_policy_sample_count = false;
+      break;
+    case 6U:
+      bad.prime_count_passes = false;
+      break;
+    case 7U:
+      bad.read_status_passes = false;
+      break;
+    case 8U:
+      bad.affinity_passes = false;
+      break;
+    default:
+      ADD_FAILURE() << "unexpected per-core gate mutant";
+      break;
+    }
+    EXPECT_FALSE(per_core_passes(bad, Policy::demo_tail_only)) << gate;
+  }
+  auto strict = good;
+  strict.passes = true;
+  EXPECT_TRUE(per_core_passes(strict, Policy::strict));
+  EXPECT_TRUE(per_core_passes(strict, Policy::demo_only));
+  EXPECT_FALSE(per_core_passes(strict, static_cast<Policy>(255U)));
+}
+
+TEST(Q15ClockPairQualification, TailPolicyCliRequiresExactOutputSuffix) {
+  using cpu_prefetch::qualification::parse_clock_pair_tool_arguments;
+  const std::array<std::string_view, 6> arguments{
+      "--qualify-pair", "near",           "--output",
+      "raw.json",       "--clock-policy", "CLOCK-QUAL-LMRV3-DEMO-ONLY"};
+  const auto request = parse_clock_pair_tool_arguments(arguments);
+  ASSERT_TRUE(request.has_value());
+  EXPECT_EQ(require_optional(request).policy,
+            timing::CrossCoreQualificationPolicy::demo_tail_only);
+  EXPECT_EQ(require_optional(request).output_path, "raw.json");
+  EXPECT_EQ(require_optional(request).counts.prime_read_count,
+            timing::kQualificationPrimeReadCount);
+  EXPECT_EQ(require_optional(request).counts.delta_count,
+            timing::kQualificationDeltaCount);
+  for (const auto& invalid : std::vector<std::vector<std::string_view>>{
+           {"--qualify-pair", "near", "--clock-policy", arguments[5]},
+           {"--qualify-pair", "near", "--clock-policy", arguments[5], "--output",
+            "raw"},
+           {"--qualify-pair", "near", "--delta-count", "5000", "--clock-policy",
+            arguments[5]},
+           {"--qualify-pair", "near", "--prime-read-count", "1000", "--clock-policy",
+            arguments[5]},
+           {"--qualify-pair", "near", "--output", "raw", "--clock-policy",
+            "CLOCK-QUAL-LMRV3"},
+           {"--qualify-pair", "near", "--output", "raw", "--clock-policy",
+            "CLOCK-QUAL-LMRV3-DEMO-ONLY "},
+           {"--qualify-pair", "near", "--output", "raw", "--clock-policy", arguments[5],
+            "--delta-count", "1"}}) {
+    EXPECT_FALSE(parse_clock_pair_tool_arguments(invalid).has_value());
+  }
+}
+
+TEST(Q15ClockPairQualification, TailRawV3HasExactStatisticsAndSelectedRootOutcomes) {
+  auto result = policy_result(timing::CrossCoreQualificationPolicy::demo_tail_only,
+                              -60'000, 60'000);
+  auto producer = require_optional(result.producer_per_core);
+  producer.sequence.p999_delta_picoseconds = 1'000'000U;
+  producer.sequence.p99999_delta_picoseconds = 20'000'000U;
+  producer.sequence.maximum_delta_picoseconds = 90'000'000U;
+  producer.sequence.equal_count = 10U;
+  producer.sequence.limits_pass = false;
+  producer.sequence.passes = false;
+  producer.passes = false;
+  result.producer_per_core = producer;
+  result.strict_pair_passed = false;
+  const auto raw =
+      cpu_prefetch::qualification::serialize_clock_pair_raw("near", {0U, 1U}, result);
+  ASSERT_TRUE(raw.has_value());
+  const auto parsed = json::parse(require_optional(raw));
+  ASSERT_TRUE(parsed);
+  EXPECT_EQ(json::canonicalize(parsed.value()).value(), require_optional(raw));
+  const auto& root = *parsed.value().as_object();
+  EXPECT_EQ(root.size(), 24U);
+  EXPECT_EQ(*root.at("schema_version").as_string(),
+            "cpu-prefetch-stage18-demo-clock-pair-raw/3");
+  EXPECT_EQ(*root.at("policy_id").as_string(), "CLOCK-QUAL-LMRV3-DEMO-ONLY");
+  EXPECT_TRUE(*root.at("producer_per_core_passed").as_bool());
+  EXPECT_TRUE(*root.at("consumer_per_core_passed").as_bool());
+  EXPECT_TRUE(*root.at("strict_cross_core_passed").as_bool());
+  EXPECT_FALSE(*root.at("strict_pair_passed").as_bool());
+  for (const auto* key : {"per_core_policy_limits", "strict_per_core_policy_limits"}) {
+    const auto& limits = *root.at(key).as_object();
+    EXPECT_EQ(limits.size(), 2U);
+    EXPECT_EQ(limits.at("p999_delta_picoseconds").as_number()->lexical, "1000000");
+    EXPECT_EQ(limits.at("p99999_delta_picoseconds").as_number()->lexical,
+              std::string_view(key) == "per_core_policy_limits" ? "20000000"
+                                                                : "10000000");
+  }
+  const auto& roles = *root.at("per_core_observations").as_object();
+  ASSERT_EQ(roles.size(), 2U);
+  for (const auto* role : {"producer", "consumer"}) {
+    const auto& stat = *roles.at(role).as_object();
+    EXPECT_EQ(stat.size(), 12U);
+    const bool is_producer = std::string_view(role) == "producer";
+    for (const auto& field :
+         std::array<std::pair<std::string_view, std::string_view>, 6>{
+             {{"delta_count", "10000000"},
+              {"regression_count", "0"},
+              {"equal_count", is_producer ? "10" : "0"},
+              {"p999_delta_picoseconds", is_producer ? "1000000" : "1000"},
+              {"p99999_delta_picoseconds", is_producer ? "20000000" : "1000"},
+              {"maximum_delta_picoseconds", is_producer ? "90000000" : "1000"}}}) {
+      EXPECT_EQ(stat.at(std::string(field.first)).as_number()->lexical, field.second);
+    }
+    for (const auto* field :
+         {"accepted_policy_sample_count", "prime_count_passes", "read_status_passes",
+          "affinity_passes", "selected_passed"}) {
+      EXPECT_TRUE(*stat.at(field).as_bool()) << field;
+    }
+    EXPECT_EQ(*stat.at("strict_passed").as_bool(), !is_producer);
+  }
+  auto v2 = result;
+  v2.policy = timing::CrossCoreQualificationPolicy::demo_only;
+  const auto old_raw =
+      cpu_prefetch::qualification::serialize_clock_pair_raw("near", {0U, 1U}, v2);
+  ASSERT_TRUE(old_raw.has_value());
+  const auto old_parsed = json::parse(require_optional(old_raw));
+  ASSERT_TRUE(old_parsed);
+  auto expected = *old_parsed.value().as_object();
+  expected["producer_per_core_passed"] = json::Value(true);
+  expected["schema_version"] = root.at("schema_version");
+  expected["policy_id"] = root.at("policy_id");
+  for (const auto* key : {"per_core_policy_limits", "strict_per_core_policy_limits",
+                          "per_core_observations"}) {
+    expected.emplace(key, root.at(key));
+  }
+  EXPECT_EQ(json::canonicalize(json::Value(std::move(expected))).value(),
+            require_optional(raw));
+}
+
+TEST(Q15ClockPairQualification, TailRawV3RetainsFailedStatisticsAndStaysBounded) {
+  auto result = policy_result(timing::CrossCoreQualificationPolicy::demo_tail_only);
+  auto failed = require_optional(result.consumer_per_core);
+  failed.sequence = {9'999'999U, 1U,          11U,
+                     1'000'001U, 20'000'001U, std::numeric_limits<std::uint64_t>::max(),
+                     false,      false,       false};
+  failed.prime_count_passes = false;
+  failed.read_status_passes = false;
+  failed.affinity_passes = false;
+  failed.passes = false;
+  result.consumer_per_core = failed;
+  result.passes = false;
+  const auto raw =
+      cpu_prefetch::qualification::serialize_clock_pair_raw("far", {0U, 8U}, result);
+  ASSERT_TRUE(raw.has_value());
+  EXPECT_LT(require_optional(raw).size(), 8'192U);
+  const auto parsed = json::parse(require_optional(raw));
+  ASSERT_TRUE(parsed);
+  const auto& root = *parsed.value().as_object();
+  EXPECT_FALSE(*root.at("consumer_per_core_passed").as_bool());
+  EXPECT_TRUE(*root.at("producer_per_core_passed").as_bool());
+  const auto& stat =
+      *root.at("per_core_observations").as_object()->at("consumer").as_object();
+  EXPECT_EQ(stat.at("delta_count").as_number()->lexical, "9999999");
+  EXPECT_EQ(stat.at("regression_count").as_number()->lexical, "1");
+  EXPECT_EQ(stat.at("equal_count").as_number()->lexical, "11");
+  EXPECT_EQ(stat.at("p999_delta_picoseconds").as_number()->lexical, "1000001");
+  EXPECT_EQ(stat.at("p99999_delta_picoseconds").as_number()->lexical, "20000001");
+  EXPECT_EQ(stat.at("maximum_delta_picoseconds").as_number()->lexical,
+            "18446744073709551615");
+  for (const auto* key :
+       {"accepted_policy_sample_count", "prime_count_passes", "read_status_passes",
+        "affinity_passes", "strict_passed", "selected_passed"}) {
+    EXPECT_FALSE(*stat.at(key).as_bool()) << key;
+  }
+  result.strict_cross_core.reset();
+  EXPECT_FALSE(
+      cpu_prefetch::qualification::serialize_clock_pair_raw("far", {0U, 8U}, result));
+  result.strict_cross_core = result.cross_core;
+  result.consumer_to_producer_window_starts_nanoseconds.pop_back();
+  EXPECT_FALSE(
+      cpu_prefetch::qualification::serialize_clock_pair_raw("far", {0U, 8U}, result));
+  // NOLINTNEXTLINE(clang-analyzer-optin.core.EnumCastOutOfRange) negative policy test
+  result.policy = static_cast<timing::CrossCoreQualificationPolicy>(255U);
+  EXPECT_FALSE(
+      cpu_prefetch::qualification::serialize_clock_pair_raw("far", {0U, 8U}, result));
+}
+
+TEST(Q15ClockPairQualification, TailPolicyFullSequenceRetainsStrictRanksAndBoundaries) {
+  using cpu_prefetch::qualification::per_core_passes;
+  using Policy = timing::CrossCoreQualificationPolicy;
+  std::vector<std::uint64_t> timestamps(timing::kQualificationDeltaCount + 1U);
+  for (const auto tail : {20'000'000U, 20'000'001U}) {
+    timestamps[0] = 0U;
+    for (std::size_t index = 1U; index < timestamps.size(); ++index) {
+      const std::uint64_t delta = index <= 9'989'999U   ? 1'000U
+                                  : index <= 9'999'899U ? 1'000'000U
+                                  : index == timing::kQualificationDeltaCount
+                                      ? 90'000'000U
+                                      : tail;
+      timestamps[index] = timestamps[index - 1U] + delta;
+    }
+    const auto evidence = timing::evaluate_per_core_qualification(
+        {timestamps, timing::kQualificationPrimeReadCount, 0U, 0U, true, true, true,
+         true});
+    ASSERT_TRUE(evidence.has_value());
+    EXPECT_EQ(require_optional(evidence).sequence.delta_count, 10'000'000U);
+    EXPECT_EQ(require_optional(evidence).sequence.p999_delta_picoseconds, 1'000'000U);
+    EXPECT_EQ(require_optional(evidence).sequence.p99999_delta_picoseconds, tail);
+    EXPECT_EQ(require_optional(evidence).sequence.maximum_delta_picoseconds,
+              90'000'000U);
+    EXPECT_TRUE(require_optional(evidence).sequence.accepted_policy_sample_count);
+    EXPECT_TRUE(require_optional(evidence).prime_count_passes);
+    EXPECT_TRUE(require_optional(evidence).read_status_passes);
+    EXPECT_TRUE(require_optional(evidence).affinity_passes);
+    EXPECT_FALSE(require_optional(evidence).sequence.limits_pass);
+    EXPECT_FALSE(require_optional(evidence).sequence.passes);
+    EXPECT_FALSE(require_optional(evidence).passes);
+    EXPECT_FALSE(per_core_passes(require_optional(evidence), Policy::strict));
+    EXPECT_FALSE(per_core_passes(require_optional(evidence), Policy::demo_only));
+    EXPECT_EQ(per_core_passes(require_optional(evidence), Policy::demo_tail_only),
+              tail == 20'000'000U);
+  }
 }
 
 } // namespace

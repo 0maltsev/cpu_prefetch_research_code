@@ -7,7 +7,9 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-void write_demo_raw(std::FILE* output, bool near, bool failed, bool strict_failure) {
+void write_demo_raw(std::FILE* output, bool near, bool failed, bool strict_failure,
+                    bool tail_policy = false, bool tail_failure = false,
+                    bool tail_over_limit = false) {
   const auto lower = failed ? -300000 : strict_failure ? -150000 : -60000;
   const auto upper = -lower;
   const auto width = upper - lower;
@@ -24,33 +26,62 @@ void write_demo_raw(std::FILE* output, bool near, bool failed, bool strict_failu
       window + "," + window + "," + window + "]}";
   const std::string observations = "{\"consumer_to_producer\":" + direction +
                                    ",\"producer_to_consumer\":" + direction + "}";
+  const auto tail = tail_over_limit ? 20'000'001U : tail_failure ? 20'000'000U : 1000U;
+  const auto* selected_per_core = tail_over_limit ? "false" : "true";
+  const auto* strict_per_core = tail_failure || tail_over_limit ? "false" : "true";
+  const std::string stat =
+      "{\"accepted_policy_sample_count\":true,\"affinity_passes\":true,"
+      "\"delta_count\":10000000,\"equal_count\":0,\"maximum_delta_picoseconds\":" +
+      std::to_string(tail) + ",\"p99999_delta_picoseconds\":" + std::to_string(tail) +
+      ",\"p999_delta_picoseconds\":1000,\"prime_count_passes\":true,"
+      "\"read_status_passes\":true,\"regression_count\":0,\"selected_passed\":" +
+      selected_per_core + ",\"strict_passed\":" + strict_per_core + "}";
+  const std::string per_core =
+      tail_policy
+          ? ",\"per_core_observations\":{\"consumer\":" + stat +
+                ",\"producer\":" + stat +
+                "},\"per_core_policy_limits\":{\"p99999_delta_picoseconds\":20000000,"
+                "\"p999_delta_picoseconds\":1000000}"
+          : "";
+  const auto* strict_limits =
+      tail_policy
+          ? ",\"strict_per_core_policy_limits\":{\"p99999_delta_picoseconds\":10000000,"
+            "\"p999_delta_picoseconds\":1000000}"
+          : "";
   static_cast<void>(std::fprintf(
       output,
       "{\"consumer_cpu\":%d,\"consumer_delta_count\":10000000,"
-      "\"consumer_per_core_passed\":true,\"consumer_pinned\":true,"
+      "\"consumer_per_core_passed\":%s,\"consumer_pinned\":true,"
       "\"consumer_prime_read_count\":100000,\"consumer_to_producer_window_count\":3,"
       "\"cross_core_observations\":%s,\"cross_core_passed\":%s,"
-      "\"exchanges_per_window\":100000,\"pair\":\"%s\","
-      "\"policy_id\":\"CLOCK-QUAL-LMRV2-DEMO-ONLY\","
+      "\"exchanges_per_window\":100000,\"pair\":\"%s\"%s,"
+      "\"policy_id\":\"%s\","
       "\"policy_limits\":{\"interval_width_picoseconds\":500000,"
       "\"midpoint_range_twice_picoseconds\":200000,\"offset_lower_picoseconds\":-"
       "250000,"
       "\"offset_upper_picoseconds\":250000},"
       "\"producer_cpu\":0,\"producer_delta_count\":10000000,"
-      "\"producer_per_core_passed\":true,\"producer_pinned\":true,"
+      "\"producer_per_core_passed\":%s,\"producer_pinned\":true,"
       "\"producer_prime_read_count\":100000,\"producer_to_consumer_window_count\":3,"
-      "\"schema_version\":\"cpu-prefetch-stage18-demo-clock-pair-raw/2\","
-      "\"strict_cross_core_passed\":%s,\"strict_pair_passed\":%s}",
-      near ? 1 : 8, observations.c_str(), failed ? "false" : "true",
-      near ? "near" : "far", strict_passed, strict_passed));
+      "\"schema_version\":\"cpu-prefetch-stage18-demo-clock-pair-raw/%d\","
+      "\"strict_cross_core_passed\":%s,\"strict_pair_passed\":%s%s}",
+      near ? 1 : 8, selected_per_core, observations.c_str(), failed ? "false" : "true",
+      near ? "near" : "far", per_core.c_str(),
+      tail_policy ? "CLOCK-QUAL-LMRV3-DEMO-ONLY" : "CLOCK-QUAL-LMRV2-DEMO-ONLY",
+      selected_per_core, tail_policy ? 3 : 2, strict_passed,
+      failed || strict_failure || tail_failure || tail_over_limit ? "false" : "true",
+      strict_limits));
 }
 
 auto main(int argc, char** argv) -> int {
   const bool demo = argc == 7;
+  const bool tail_policy =
+      demo && std::strcmp(argv[6], "CLOCK-QUAL-LMRV3-DEMO-ONLY") == 0;
   if ((argc != 5 && argc != 7) || std::strcmp(argv[1], "--qualify-pair") != 0 ||
       std::strcmp(argv[3], "--output") != 0 ||
-      (demo && (std::strcmp(argv[5], "--clock-policy") != 0 ||
-                std::strcmp(argv[6], "CLOCK-QUAL-LMRV2-DEMO-ONLY") != 0)))
+      (demo &&
+       (std::strcmp(argv[5], "--clock-policy") != 0 ||
+        (std::strcmp(argv[6], "CLOCK-QUAL-LMRV2-DEMO-ONLY") != 0 && !tail_policy))))
     return 91;
   const bool near = std::strcmp(argv[2], "near") == 0;
   if (!near && std::strcmp(argv[2], "far") != 0)
@@ -111,14 +142,18 @@ auto main(int argc, char** argv) -> int {
   const bool fail = (near && std::strcmp(mode, "fail-near") == 0) ||
                     (!near && std::strcmp(mode, "fail-far") == 0);
   const bool strict_failure = std::strcmp(mode, "strict-fail-demo-pass") == 0;
-  const bool selected_failure = fail || (!demo && strict_failure);
+  const bool tail_failure =
+      tail_policy && std::strcmp(mode, "strict-tail-fail-demo-pass") == 0;
+  const bool tail_over_limit = tail_policy && std::strcmp(mode, "tail-over-limit") == 0;
+  const bool selected_failure = fail || (!demo && strict_failure) || tail_over_limit;
   auto* output = std::fopen(argv[4], "wb");
   if (output == nullptr)
     return 96;
   if (std::strcmp(mode, "malformed") == 0) {
     static_cast<void>(std::fputs("{partial", output));
   } else if (demo) {
-    write_demo_raw(output, near, fail, strict_failure);
+    write_demo_raw(output, near, fail, strict_failure, tail_policy, tail_failure,
+                   tail_over_limit);
   } else {
     static_cast<void>(std::fprintf(
         output,

@@ -117,7 +117,7 @@ auto evaluate_captured_clock_pair(const ClockDirectionCapture& producer_to_consu
   return timing::evaluate_cross_core_pair({producer_windows, consumer_windows}, policy);
 }
 
-}
+} // namespace detail
 
 namespace {
 
@@ -290,6 +290,26 @@ struct PerCoreCapture final {
 
 } // namespace
 
+auto per_core_passes(const timing::PerCoreQualificationEvidence& evidence,
+                     timing::CrossCoreQualificationPolicy policy) noexcept -> bool {
+  switch (policy) {
+  case timing::CrossCoreQualificationPolicy::strict:
+  case timing::CrossCoreQualificationPolicy::demo_only:
+    return evidence.passes;
+  case timing::CrossCoreQualificationPolicy::demo_tail_only: {
+    const auto& sequence = evidence.sequence;
+    return sequence.delta_count == timing::kQualificationDeltaCount &&
+           sequence.accepted_policy_sample_count && sequence.regression_count == 0U &&
+           sequence.equal_count <= 10U &&
+           sequence.p999_delta_picoseconds <= 1'000'000U &&
+           sequence.p99999_delta_picoseconds <= 20'000'000U &&
+           evidence.prime_count_passes && evidence.read_status_passes &&
+           evidence.affinity_passes;
+  }
+  }
+  return false;
+}
+
 auto parse_clock_pair_tool_arguments(std::span<const std::string_view> arguments)
     -> std::optional<ClockPairToolRequest> {
   if (arguments.size() == 1U) {
@@ -313,11 +333,14 @@ auto parse_clock_pair_tool_arguments(std::span<const std::string_view> arguments
   }
   if (arguments.size() == 6U) {
     if (arguments[2] != "--output" || arguments[4] != "--clock-policy" ||
-        arguments[5] != timing::kDemoClockQualificationPolicyId) {
+        (arguments[5] != timing::kDemoClockQualificationPolicyId &&
+         arguments[5] != timing::kDemoTailClockQualificationPolicyId)) {
       return std::nullopt;
     }
     request.output_path = arguments[3];
-    request.policy = timing::CrossCoreQualificationPolicy::demo_only;
+    request.policy = arguments[5] == timing::kDemoTailClockQualificationPolicyId
+                         ? timing::CrossCoreQualificationPolicy::demo_tail_only
+                         : timing::CrossCoreQualificationPolicy::demo_only;
     return request;
   }
   if (arguments[2] == "--output") {
@@ -384,11 +407,13 @@ auto serialize_clock_pair_raw(std::string_view pair_name, runner::WorkerPair pai
        unsigned_value(cross_core.consumer_to_producer.windows.size())},
       {"exchanges_per_window",
        unsigned_value(cross_core.producer_to_consumer.exchange_count_per_window)},
-      {"producer_per_core_passed", json::Value(result.producer_per_core->passes)},
-      {"consumer_per_core_passed", json::Value(result.consumer_per_core->passes)},
+      {"producer_per_core_passed",
+       json::Value(per_core_passes(*result.producer_per_core, result.policy))},
+      {"consumer_per_core_passed",
+       json::Value(per_core_passes(*result.consumer_per_core, result.policy))},
       {"cross_core_passed", json::Value(cross_core.passes)},
   };
-  if (result.policy == timing::CrossCoreQualificationPolicy::demo_only) {
+  if (result.policy != timing::CrossCoreQualificationPolicy::strict) {
     if (!result.strict_cross_core.has_value()) {
       return std::nullopt;
     }
@@ -461,6 +486,45 @@ auto serialize_clock_pair_raw(std::string_view pair_name, runner::WorkerPair pai
                      json::Value(json::Value::Object{
                          {"producer_to_consumer", std::move(*forward)},
                          {"consumer_to_producer", std::move(*reverse)},
+                     }));
+  }
+  if (result.policy == timing::CrossCoreQualificationPolicy::demo_tail_only) {
+    const auto per_core_limits = [&](std::uint64_t tail) {
+      return json::Value(json::Value::Object{
+          {"p999_delta_picoseconds", unsigned_value(1'000'000U)},
+          {"p99999_delta_picoseconds", unsigned_value(tail)},
+      });
+    };
+    const auto observation = [&](const timing::PerCoreQualificationEvidence& evidence) {
+      const auto& sequence = evidence.sequence;
+      return json::Value(json::Value::Object{
+          {"delta_count", unsigned_value(sequence.delta_count)},
+          {"regression_count", unsigned_value(sequence.regression_count)},
+          {"equal_count", unsigned_value(sequence.equal_count)},
+          {"p999_delta_picoseconds", unsigned_value(sequence.p999_delta_picoseconds)},
+          {"p99999_delta_picoseconds",
+           unsigned_value(sequence.p99999_delta_picoseconds)},
+          {"maximum_delta_picoseconds",
+           unsigned_value(sequence.maximum_delta_picoseconds)},
+          {"accepted_policy_sample_count",
+           json::Value(sequence.accepted_policy_sample_count)},
+          {"prime_count_passes", json::Value(evidence.prime_count_passes)},
+          {"read_status_passes", json::Value(evidence.read_status_passes)},
+          {"affinity_passes", json::Value(evidence.affinity_passes)},
+          {"strict_passed", json::Value(evidence.passes)},
+          {"selected_passed", json::Value(per_core_passes(evidence, result.policy))},
+      });
+    };
+    document["schema_version"] =
+        json::Value(std::string("cpu-prefetch-stage18-demo-clock-pair-raw/3"));
+    document["policy_id"] =
+        json::Value(std::string(timing::kDemoTailClockQualificationPolicyId));
+    document.emplace("per_core_policy_limits", per_core_limits(20'000'000U));
+    document.emplace("strict_per_core_policy_limits", per_core_limits(10'000'000U));
+    document.emplace("per_core_observations",
+                     json::Value(json::Value::Object{
+                         {"producer", observation(*result.producer_per_core)},
+                         {"consumer", observation(*result.consumer_per_core)},
                      }));
   }
   const auto serialized = json::canonicalize(json::Value(std::move(document)));
@@ -650,8 +714,9 @@ auto run_clock_pair_qualification(runner::WorkerPair pair,
   result.complete =
       result.producer_per_core.has_value() && result.consumer_per_core.has_value() &&
       result.cross_core.has_value() && result.strict_cross_core.has_value();
-  result.passes = result.complete && result.producer_per_core->passes &&
-                  result.consumer_per_core->passes && result.cross_core->passes;
+  result.passes =
+      result.complete && per_core_passes(*result.producer_per_core, policy) &&
+      per_core_passes(*result.consumer_per_core, policy) && result.cross_core->passes;
   result.strict_pair_passed = result.complete && result.producer_per_core->passes &&
                               result.consumer_per_core->passes &&
                               result.strict_cross_core->passes;

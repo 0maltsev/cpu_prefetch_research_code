@@ -160,6 +160,7 @@ auto cross_core_qualification_limits(CrossCoreQualificationPolicy policy) noexce
   case CrossCoreQualificationPolicy::strict:
     return CrossCoreQualificationLimits{200'000U, -100'000, 100'000, 100'000U};
   case CrossCoreQualificationPolicy::demo_only:
+  case CrossCoreQualificationPolicy::demo_tail_only:
     return CrossCoreQualificationLimits{500'000U, -250'000, 250'000, 200'000U};
   }
   return std::nullopt;

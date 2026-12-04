@@ -18,10 +18,16 @@ inline constexpr std::size_t kCrossCoreWindowCount = 3U;
 inline constexpr std::uint64_t kMinimumCrossCoreWindowStartSpanNanoseconds =
     60'000'000'000U;
 
-enum class CrossCoreQualificationPolicy : std::uint8_t { strict, demo_only };
+enum class CrossCoreQualificationPolicy : std::uint8_t {
+  strict,
+  demo_only,
+  demo_tail_only
+};
 
 inline constexpr std::string_view kDemoClockQualificationPolicyId =
     "CLOCK-QUAL-LMRV2-DEMO-ONLY";
+inline constexpr std::string_view kDemoTailClockQualificationPolicyId =
+    "CLOCK-QUAL-LMRV3-DEMO-ONLY";
 
 struct CrossCoreQualificationLimits final {
   std::uint64_t interval_width_picoseconds;

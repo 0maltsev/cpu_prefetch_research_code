@@ -32,6 +32,10 @@ inline constexpr ClockPairQualificationCounts kAcceptedClockPairQualificationCou
     timing::kCrossCoreWindowCount, timing::kCrossCoreExchangeCountPerWindow,
     timing::kMinimumCrossCoreWindowStartSpanNanoseconds};
 
+[[nodiscard]] auto per_core_passes(const timing::PerCoreQualificationEvidence& evidence,
+                                   timing::CrossCoreQualificationPolicy policy) noexcept
+    -> bool;
+
 struct ClockPairQualificationResult final {
   bool producer_pinned;
   bool consumer_pinned;

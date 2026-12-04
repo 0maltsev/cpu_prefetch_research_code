@@ -30,6 +30,8 @@ void usage(std::ostream& output) {
             "[--output PATH]\n"
          << "  cpu_prefetch_q15_clock_qualification_tool --qualify-pair near|far "
             "--output PATH --clock-policy CLOCK-QUAL-LMRV2-DEMO-ONLY\n"
+            "  cpu_prefetch_q15_clock_qualification_tool --qualify-pair near|far "
+            "--output PATH --clock-policy CLOCK-QUAL-LMRV3-DEMO-ONLY\n"
          << "  cpu_prefetch_q15_clock_qualification_tool --qualify-pair near|far "
             "--prime-read-count N\n"
          << "  cpu_prefetch_q15_clock_qualification_tool --qualify-pair near|far "
@@ -67,7 +69,11 @@ void usage(std::ostream& output) {
             "evidence, and it cannot be combined with --output.\n"
          << "The exact --output PATH --clock-policy CLOCK-QUAL-LMRV2-DEMO-ONLY "
             "suffix explicitly selects the exploratory raw-v2 policy and retains "
-            "both selected and strict outcomes from the same observations.\n";
+            "both selected and strict outcomes from the same observations.\n"
+         << "The exact --output PATH --clock-policy CLOCK-QUAL-LMRV3-DEMO-ONLY "
+            "suffix selects raw-v3 with a 20000000ps per-core p99.999 limit "
+            "and the same cross-core limits as raw-v2. Strict diagnostics remain "
+            "available from the same observations.\n";
 }
 
 // Returns the real CPU's far worker pair iff a hardware-prefetch mapping is
@@ -168,7 +174,7 @@ auto qualify_pair(
     return 1;
   }
   if (!result.producer_per_core.has_value() || !result.consumer_per_core.has_value() ||
-      !result.cross_core.has_value()) {
+      !result.cross_core.has_value() || !result.strict_cross_core.has_value()) {
     std::cerr << "q15-clock-tool: FAIL evidence missing despite complete=true\n";
     return 1;
   }
@@ -182,13 +188,14 @@ auto qualify_pair(
   }
   std::cout << "q15-clock-pair-qualification: " << (result.passes ? "PASS" : "FAIL")
             << " pair=" << pair_name << " producer_cpu=" << pair.producer_cpu
-            << " consumer_cpu=" << pair.consumer_cpu
-            << " producer_per_core_passes=" << producer.passes
-            << " consumer_per_core_passes=" << consumer.passes
+            << " consumer_cpu=" << pair.consumer_cpu << " producer_per_core_passes="
+            << cpu_prefetch::qualification::per_core_passes(producer, policy)
+            << " consumer_per_core_passes="
+            << cpu_prefetch::qualification::per_core_passes(consumer, policy)
             << " cross_core_passes=" << cross_core.passes
             << " independent_role=EXTERNALLY_ENFORCED"
             << (output_path ? " output=" + *output_path : std::string()) << '\n';
-  // Diagnostic only (not part of the raw artifact schema): PerCoreQualificationEvidence
+  // Strict diagnostics: PerCoreQualificationEvidence
   // reduces call_failure_count/invalid_timespec_count into a single read_status_passes
   // bool, but the per-core delta-sequence stats (evaluate_clock_sequence's own real
   // regression/tie/percentile numbers) are printed here in full so a real failure's
@@ -218,11 +225,14 @@ auto qualify_pair(
   print_per_core("consumer", consumer);
   cpu_prefetch::qualification::write_clock_pair_cross_core_diagnostics(std::cout,
                                                                        result);
-  if (policy == cpu_prefetch::timing::CrossCoreQualificationPolicy::demo_only) {
-    std::cout << "q15-clock-pair-qualification: policy_id="
-              << cpu_prefetch::timing::kDemoClockQualificationPolicyId
-              << " strict_cross_core_passed=" << result.strict_cross_core->passes
-              << " strict_pair_passed=" << result.strict_pair_passed << '\n';
+  if (policy != cpu_prefetch::timing::CrossCoreQualificationPolicy::strict) {
+    std::cout
+        << "q15-clock-pair-qualification: policy_id="
+        << (policy == cpu_prefetch::timing::CrossCoreQualificationPolicy::demo_tail_only
+                ? cpu_prefetch::timing::kDemoTailClockQualificationPolicyId
+                : cpu_prefetch::timing::kDemoClockQualificationPolicyId)
+        << " strict_cross_core_passed=" << result.strict_cross_core.value().passes
+        << " strict_pair_passed=" << result.strict_pair_passed << '\n';
   }
   return result.passes ? 0 : 1;
 }

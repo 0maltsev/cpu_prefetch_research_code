@@ -10,12 +10,15 @@ import sys
 import tempfile
 import threading
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'tests')]
 import stage18_demo_native_process_v1 as native
 import stage18_demo_input_v1 as inputs
+import stage18_demo_execution_v1 as driver
+import stage18_demo_service_v1 as service
 import test_stage18_demo_store_v1 as fixtures
 from test_stage18_demo_input_v1 import fixture as declared
 from test_stage18_native_source_channel_v1 import fixture as source_family
@@ -29,11 +32,14 @@ class ProcessTests(unittest.TestCase):
         fixtures.DemoStoreTests.setUpClass.__func__(cls)
         cls.declaration=inputs.build(**declared(),deadline_ns=time.monotonic_ns()+90*10**9)
         cls.family=source_family(True)
+        plan_path=getattr(cls.options,'prospective_plan',None)
+        cls.prospective_plan=json.loads(plan_path.read_bytes()) if plan_path else None
+        cls.prospective_runtime_ns=service._runtime(SimpleNamespace(driver=driver),cls.prospective_plan) if cls.prospective_plan is not None else None
         path=cls.options.native.resolve(strict=True);raw=path.read_bytes()
         cls.image=native.layouts.runtime.ImageBinding(path,len(raw),hashlib.sha256(raw).hexdigest())
 
     @contextmanager
-    def prepared(self,*,change=None,revision=None):
+    def prepared(self,*,change=None,revision=None,numeric_plan=False):
         with tempfile.TemporaryDirectory(prefix='stage18-prestart-SOFTWARE-') as name:
             base=Path(name);root=base/'output';root.mkdir(mode=0o700)
             start=time.monotonic_ns()-10**9;end=start+native.contract.CAP_NS;until=time.monotonic_ns()+90*10**9
@@ -49,6 +55,10 @@ class ProcessTests(unittest.TestCase):
                 sink_limits=dict(maximum_artifact_bytes=68*mib,total_bytes=256*1024**3+65536,maximum_files=3242,reserve_bytes=0,deadline_monotonic_ns=end),
                 family_id='SOFTWARE-PRESTART',namespace_id='SOFTWARE_NO_SOURCE_DRAW',output_root=root,
                 library_path=os.environ.get('LD_LIBRARY_PATH',''),deadline_ns=until)
+            if numeric_plan and self.prospective_plan is not None:
+                args['budgets']=copy.deepcopy(self.prospective_plan['native_budgets'])
+                args['sink_limits']=dict(copy.deepcopy(self.prospective_plan['sink_limits']),deadline_monotonic_ns=end)
+                args['window']['prospective_runtime_ns']=self.prospective_runtime_ns
             if change:change(args)
             with native.Preparation(**args) as prepared:
                 limits=native.base.Limits(32*mib,0,8*mib,16*mib,256,256*1024,50000,until)
@@ -78,6 +88,79 @@ class ProcessTests(unittest.TestCase):
             self.assertFalse(worker.output['native_start_grant_sent'])
             self.assertEqual(set(os.listdir(root)),{'s18-native-worker-entry.json'})
             with self.assertRaises(native.Error):self.spawn(p,store)
+
+    def assert_native_sink_rejected(self,change):
+        with self.prepared(change=change,numeric_plan=True) as (p,store,root):
+            descriptors=len(os.listdir('/proc/self/fd'))
+            children=Path(f'/proc/self/task/{os.getpid()}/children').read_text().strip()
+            with self.assertRaisesRegex(native.Error,'rejected before waiting') as caught:
+                self.spawn(p,store)
+            detail='\n'.join([str(caught.exception),*getattr(caught.exception,'__notes__',())])
+            self.assertIn('Stage18 complete native sink budget differs',detail)
+            self.assertEqual(list(root.iterdir()),[])
+            self.assertEqual(len(os.listdir('/proc/self/fd')),descriptors)
+            self.assertEqual(Path(f'/proc/self/task/{os.getpid()}/children').read_text().strip(),children)
+
+    def test_actual_native_sink_headroom_rejects_32k_and_one_byte_short(self):
+        for headroom in (32768,65535):
+            with self.subTest(headroom=headroom):
+                def change(args):
+                    args['sink_limits']['total_bytes']=args['budgets']['total_output_bytes']+headroom
+                self.assert_native_sink_rejected(change)
+
+    def test_actual_native_sink_exact_64k_reaches_waiting_without_grant(self):
+        with self.prepared(numeric_plan=True) as (p,store,root):
+            request=p._request
+            self.assertEqual(request['sink_limits']['total_bytes']-request['session']['budgets']['total_output_bytes'],65536)
+            if self.prospective_plan is not None:
+                self.assertEqual(request['session']['budgets'],self.prospective_plan['native_budgets'])
+                self.assertEqual({k:v for k,v in request['sink_limits'].items() if k!='deadline_monotonic_ns'},self.prospective_plan['sink_limits'])
+                self.assertEqual(request['session']['window']['prospective_runtime_ns'],self.prospective_runtime_ns)
+            descriptors=len(os.listdir('/proc/self/fd'))
+            children=Path(f'/proc/self/task/{os.getpid()}/children').read_text().strip()
+            with self.spawn(p,store) as worker:
+                report=worker.observe_waiting();entry=report['entry']
+                self.assertFalse(entry['synthetic_test_only'])
+                self.assertEqual(entry['observed_worker_sha256'],self.image.sha256)
+                self.assertEqual(entry['source_revision'],self.revision)
+                self.assertTrue(entry['waiting_for_parent_start_grant'])
+                self.assertFalse(report['native_start_grant_sent'])
+                self.assertFalse(hasattr(worker,'start'))
+                for flag in native.FLAGS:self.assertFalse(report[flag])
+                self.assertEqual(set(os.listdir(root)),{'s18-native-worker-entry.json'})
+            self.assertEqual(worker.process.returncode,1)
+            self.assertTrue(worker.output['cleanup']['leader_reaped'])
+            self.assertTrue(worker.output['supervisor_released'])
+            self.assertFalse(worker.output['native_start_grant_sent'])
+            self.assertEqual(set(os.listdir(root)),{'s18-native-worker-entry.json'})
+            self.assertEqual(len(os.listdir('/proc/self/fd')),descriptors)
+            self.assertEqual(Path(f'/proc/self/task/{os.getpid()}/children').read_text().strip(),children)
+
+    def assert_parent_sink_file_count_rejected(self):
+        roots=[]
+        def change(args):
+            args['sink_limits']['total_bytes']=args['budgets']['total_output_bytes']+65536
+            args['sink_limits']['maximum_files']=360*9+1
+            roots.append(args['output_root'])
+        descriptors=len(os.listdir('/proc/self/fd'))
+        children=Path(f'/proc/self/task/{os.getpid()}/children').read_text().strip()
+        with patch.object(native.subprocess,'Popen',side_effect=AssertionError('file-count schema rejection must not spawn a worker')) as spawn:
+            with self.assertRaisesRegex(native.Error,r'strict request grammar differs at \$\.sink_limits\.maximum_files'):
+                with self.prepared(change=change,numeric_plan=True):
+                    self.fail('file-count schema admitted an undersized sink')
+            spawn.assert_not_called()
+        self.assertTrue(roots)
+        self.assertFalse(any(root.exists() for root in roots))
+        self.assertEqual(len(os.listdir('/proc/self/fd')),descriptors)
+        self.assertEqual(Path(f'/proc/self/task/{os.getpid()}/children').read_text().strip(),children)
+
+    def test_actual_native_sink_file_and_deadline_guards_remain_enforced(self):
+        self.assert_parent_sink_file_count_rejected()
+        def change(args):
+            sink=args['sink_limits']
+            sink['total_bytes']=args['budgets']['total_output_bytes']+65536
+            sink['deadline_monotonic_ns']=args['window']['end_monotonic_ns']-1
+        self.assert_native_sink_rejected(change)
 
     def test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved(self):
         with self.prepared() as (p,store,root):
@@ -173,7 +256,7 @@ class ProcessTests(unittest.TestCase):
             self.assertTrue(worker._closed);self.assertTrue(any('secondary close failure' in x for x in caught.exception.__notes__))
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--native',type=Path,required=True);parser.add_argument('--revision',required=True)
+    parser=argparse.ArgumentParser();parser.add_argument('--native',type=Path,required=True);parser.add_argument('--revision',required=True);parser.add_argument('--prospective-plan',type=Path)
     for key in ('library','zigzag-library','reference-library','join-library','reference-join-library','zstd'):parser.add_argument('--'+key,type=Path,required=True)
     options,remaining=parser.parse_known_args();ProcessTests.options=options;ProcessTests.revision=options.revision
     unittest.main(argv=[sys.argv[0],*remaining])

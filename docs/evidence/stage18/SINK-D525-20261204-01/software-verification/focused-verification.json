@@ -1,0 +1,112 @@
+[
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_stage18_demo_service_plan_v1.py"
+    ],
+    "elapsed_ns": 363806801,
+    "label": "service_plan-normal",
+    "log": "build/stage18-sink-d525/service_plan-normal.log",
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_stage18_demo_service_admission_v1.py"
+    ],
+    "elapsed_ns": 749020728,
+    "label": "service_admission-normal",
+    "log": "build/stage18-sink-d525/service_admission-normal.log",
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_stage18_demo_namespace_v1.py"
+    ],
+    "elapsed_ns": 738356101,
+    "label": "namespace-normal",
+    "log": "build/stage18-sink-d525/namespace-normal.log",
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_stage18_demo_q15_authority_v1.py"
+    ],
+    "elapsed_ns": 854554018,
+    "label": "q15_authority-normal",
+    "log": "build/stage18-sink-d525/q15_authority-normal.log",
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_stage18_demo_service_v1.py"
+    ],
+    "elapsed_ns": 4653414985,
+    "label": "service-normal",
+    "log": "build/stage18-sink-d525/service-normal.log",
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_stage18_demo_service_plan_v1.py"
+    ],
+    "elapsed_ns": 421007961,
+    "label": "service_plan-debug",
+    "log": "build/stage18-sink-d525/service_plan-debug.log",
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_stage18_demo_service_admission_v1.py"
+    ],
+    "elapsed_ns": 879575033,
+    "label": "service_admission-debug",
+    "log": "build/stage18-sink-d525/service_admission-debug.log",
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_stage18_demo_namespace_v1.py"
+    ],
+    "elapsed_ns": 847606506,
+    "label": "namespace-debug",
+    "log": "build/stage18-sink-d525/namespace-debug.log",
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_stage18_demo_q15_authority_v1.py"
+    ],
+    "elapsed_ns": 943727407,
+    "label": "q15_authority-debug",
+    "log": "build/stage18-sink-d525/q15_authority-debug.log",
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_stage18_demo_service_v1.py"
+    ],
+    "elapsed_ns": 5422166878,
+    "label": "service-debug",
+    "log": "build/stage18-sink-d525/service-debug.log",
+    "returncode": 0
+  }
+]

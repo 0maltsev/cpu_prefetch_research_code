@@ -1,0 +1,36 @@
+FFF
+======================================================================
+FAIL: test_native_entry_requires_full_64k_headroom_before_source_replay (__main__.PlanTests.test_native_entry_requires_full_64k_headroom_before_source_replay) (extra=32768)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_plan_v1.py", line 35, in test_native_entry_requires_full_64k_headroom_before_source_replay
+    with self.assertRaisesRegex(plan.Error,'bounded native sink'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_native_entry_requires_full_64k_headroom_before_source_replay (__main__.PlanTests.test_native_entry_requires_full_64k_headroom_before_source_replay) (extra=65535)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_plan_v1.py", line 35, in test_native_entry_requires_full_64k_headroom_before_source_replay
+    with self.assertRaisesRegex(plan.Error,'bounded native sink'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_native_sink_covers_all_capture_files_and_two_fixed_records (__main__.PlanTests.test_native_sink_covers_all_capture_files_and_two_fixed_records)
+----------------------------------------------------------------------
+stage18_demo_service_plan_v1.Error: Stage18 service plan: strict sink_limits schema differs
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_plan_v1.py", line 43, in test_native_sink_covers_all_capture_files_and_two_fixed_records
+    with self.assertRaisesRegex(plan.Error,'bounded native sink'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "bounded native sink" does not match "Stage18 service plan: strict sink_limits schema differs"
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.167s
+
+FAILED (failures=3)

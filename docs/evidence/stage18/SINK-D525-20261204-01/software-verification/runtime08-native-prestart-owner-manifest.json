@@ -1,0 +1,208 @@
+{
+  "acceptance_assertions": [
+    "all_unmodified_prospective_plan_native_budgets_and_sink_numeric_fields_reach_actual_production_worker",
+    "waiting_entry_binds_qualified_image_sha256_and_revision",
+    "only_waiting_entry_published",
+    "start_grant_absent_and_no_start_method",
+    "EOF_exit1",
+    "leader_reaped",
+    "supervisor_released",
+    "unchanged_descriptor_count_and_child_list"
+  ],
+  "commands": {
+    "debug_additional_environment": {
+      "PYTHONDEVMODE": "1",
+      "PYTHONMALLOC": "debug"
+    },
+    "full_file": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py",
+        "--native",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_worker",
+        "--revision",
+        "aaac33b769c525698e450766a400c70fc6b21815",
+        "--prospective-plan",
+        "/home/omaltsev/research/cpu_prefetch_research_code/config/stage18/candidates/demo360-restart08-20261204/service-plan.json",
+        "--library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/libzstd.so.1.5.7",
+        "-v"
+      ],
+      "environment": {
+        "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "/home/omaltsev/research/cpu_prefetch_research_code/build/tmp"
+      }
+    },
+    "normal_environment": {
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/home/omaltsev/research/cpu_prefetch_research_code/build/tmp"
+    },
+    "selected_command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py",
+      "--native",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_worker",
+      "--revision",
+      "aaac33b769c525698e450766a400c70fc6b21815",
+      "--prospective-plan",
+      "/home/omaltsev/research/cpu_prefetch_research_code/config/stage18/candidates/demo360-restart08-20261204/service-plan.json",
+      "--library",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_predictor_native.so",
+      "--zigzag-library",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_zigzag_native.so",
+      "--reference-library",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_reference_native.so",
+      "--join-library",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_join_native.so",
+      "--reference-join-library",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_reference_join_native.so",
+      "--zstd",
+      "/usr/lib/libzstd.so.1.5.7",
+      "-v",
+      "ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short",
+      "ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant",
+      "ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced"
+    ],
+    "stand_command_rule": "Use the same qualified --native --revision plus codec arguments as the existing qualifier; add --prospective-plan <runtime08/service-plan.json>. Full file has no unittest name suffix; append the three listed names for focused checks. TMPDIR must be on filesystem with more than the unchanged 16GiB sink reserve free."
+  },
+  "fixture_scope": {
+    "accepted_operational_window_started": false,
+    "accepted_source_bank_generated": false,
+    "declaration_and_family": "EXISTING_SOFTWARE_ONLY",
+    "hardware_executed": false,
+    "physical_measurements": 0,
+    "plan_admission_deployment_edits_by_this_owner": false,
+    "plan_native_budgets_copied_exactly": true,
+    "plan_sink_numeric_fields_copied_exactly": true,
+    "production_native_edits": false,
+    "sink_deadline": "EXISTING_SOFTWARE_FIXTURE_WINDOW_END",
+    "ssh_commands": 0,
+    "start_grant_sent": false
+  },
+  "full_file_test_count": 15,
+  "independent_mutants": [
+    {
+      "case": "old_32k",
+      "expected_native_result": "REJECT_BEFORE_WAITING",
+      "headroom_bytes": 32768,
+      "required_stderr": "Stage18 complete native sink budget differs",
+      "sink_total_bytes": 3500000032768
+    },
+    {
+      "case": "one_byte_short",
+      "expected_native_result": "REJECT_BEFORE_WAITING",
+      "headroom_bytes": 65535,
+      "required_stderr": "Stage18 complete native sink budget differs",
+      "sink_total_bytes": 3500000065535
+    },
+    {
+      "case": "exact_64k",
+      "expected_native_result": "WAITING_ENTRY_ONLY_NO_START_GRANT",
+      "headroom_bytes": 65536,
+      "sink_total_bytes": 3500000065536
+    },
+    {
+      "case": "one_file_short",
+      "expected_native_result": "REJECT_BEFORE_WAITING",
+      "headroom_bytes": 65536,
+      "maximum_files": 3241,
+      "required_stderr": "Stage18 complete native sink budget differs"
+    },
+    {
+      "case": "deadline_mismatch",
+      "expected_native_result": "REJECT_BEFORE_WAITING",
+      "headroom_bytes": 65536,
+      "required_stderr": "Stage18 complete native sink budget differs",
+      "sink_deadline": "SOFTWARE_window_end_minus_1ns"
+    }
+  ],
+  "local_checks": {
+    "debug_full_file": "NOT_RUN_AFTER_NORMAL_ENVIRONMENT_FAILURE",
+    "default_sandbox": "BLOCKED_SO_PASSCRED_EP ERM_BEFORE_NATIVE_SPAWN",
+    "native_boundary_execution": "UNVERIFIED_LOCALLY",
+    "outside_sandbox": "BLOCKED_PROC_1_NS_PID_EACCES_BEFORE_NATIVE_SPAWN",
+    "syntax_and_import": "PASS_MODULE_LOADED_AND_15_TESTS_DISCOVERED",
+    "whitespace": "PASS"
+  },
+  "logs": [
+    "/tmp/runtime08-native-prestart-normal.log",
+    "/tmp/runtime08-native-prestart-single-initial.log",
+    "/tmp/runtime08-native-prestart-normal-outside-sandbox.log"
+  ],
+  "owned_files": {
+    "tests/test_stage18_demo_native_process_v1.py": {
+      "frozen": true,
+      "sha256": "462e19a69963ddeffb8e86259ce748859fe31ed8906adca006f556466a0c392e"
+    }
+  },
+  "prospective_plan": {
+    "native_budgets": {
+      "attempt_bytes": 1048576,
+      "capture_record_bytes": 16777216,
+      "checkpoint_bytes": 16777216,
+      "checkpoint_ns": 400000000000,
+      "feedback_ns": 20000000000,
+      "feedback_receipt_bytes": 1048576,
+      "finalization_ns": 60000000000,
+      "ledger_bytes": 67108864,
+      "maximum_input_bytes": 67108864,
+      "maximum_input_nodes": 2000000,
+      "maximum_shared_mapping_bytes": 2147483648,
+      "maximum_vector_bytes": 4294967296,
+      "publication": {
+        "encoded_control_bytes": 268435456,
+        "input_items": 48000000,
+        "input_text_bytes": 268435456,
+        "total_output_bytes": 8589934592
+      },
+      "setup_ns": 300000000000,
+      "source_loading_ns": 20000000000,
+      "total_output_bytes": 3500000000000,
+      "worker_ns": 100000000000,
+      "worker_output_bytes": 8606711808
+    },
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/config/stage18/candidates/demo360-restart08-20261204/service-plan.json",
+    "sha256": "7902fa745202ebd4146c9575371958f9bbcf24c724e944d5121389049a68e725",
+    "sink_limits": {
+      "maximum_artifact_bytes": 9663676416,
+      "maximum_files": 4096,
+      "reserve_bytes": 17179869184,
+      "total_bytes": 3500000065536
+    }
+  },
+  "qualified_native_worker": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_worker",
+    "rebuilt": false,
+    "recorded_qualified_bytes_match": true,
+    "sha256": "e45a44a66c8080d173b8e8cb2fb337b69c9d0168c5744130a2726cf2baf53fc8",
+    "size_bytes": 6997560,
+    "source_revision": "aaac33b769c525698e450766a400c70fc6b21815"
+  },
+  "rejection_assertions": [
+    "specific_native_sink_diagnostic_in_exception_notes",
+    "empty_output_no_waiting_entry",
+    "unchanged_open_descriptor_count",
+    "unchanged_direct_child_list_after_cleanup"
+  ],
+  "schema_version": "runtime08-native-prestart-budget-software-owner-bridge/1",
+  "status": "LOCAL_ENVIRONMENT_BLOCKED_REQUIRES_MAIN_STAND_SOFTWARE_QUALIFIER",
+  "test_names": [
+    "ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short",
+    "ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant",
+    "ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced"
+  ]
+}

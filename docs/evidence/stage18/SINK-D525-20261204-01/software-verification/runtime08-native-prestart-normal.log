@@ -1,0 +1,287 @@
+test_actual_native_sink_exact_64k_reaches_waiting_without_grant (__main__.ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant) ... ERROR
+test_actual_native_sink_file_and_deadline_guards_remain_enforced (__main__.ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced) ... 
+  test_actual_native_sink_file_and_deadline_guards_remain_enforced (__main__.ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced) (mutant='files') ... ERROR
+  test_actual_native_sink_file_and_deadline_guards_remain_enforced (__main__.ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced) (mutant='deadline') ... ERROR
+test_actual_native_sink_headroom_rejects_32k_and_one_byte_short (__main__.ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short) ... 
+  test_actual_native_sink_headroom_rejects_32k_and_one_byte_short (__main__.ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short) (headroom=32768) ... ERROR
+  test_actual_native_sink_headroom_rejects_32k_and_one_byte_short (__main__.ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short) (headroom=65535) ... ERROR
+test_actual_production_worker_waits_and_eof_exits_without_measurements (__main__.ProcessTests.test_actual_production_worker_waits_and_eof_exits_without_measurements) ... ERROR
+test_ambient_loader_injection_is_not_inherited_by_native_child (__main__.ProcessTests.test_ambient_loader_injection_is_not_inherited_by_native_child) ... ERROR
+test_body_failure_is_not_replaced_by_secondary_cleanup_error (__main__.ProcessTests.test_body_failure_is_not_replaced_by_secondary_cleanup_error) ... ERROR
+test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved (__main__.ProcessTests.test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved) ... ERROR
+test_expired_epoch_context_rejects_before_waiting (__main__.ProcessTests.test_expired_epoch_context_rejects_before_waiting) ... ERROR
+test_foreign_thread_close_cannot_send_eof_or_drop_owned_pin (__main__.ProcessTests.test_foreign_thread_close_cannot_send_eof_or_drop_owned_pin) ... ERROR
+test_full_profile_and_wrong_window_refuse_before_native_launch (__main__.ProcessTests.test_full_profile_and_wrong_window_refuse_before_native_launch) ... ok
+test_output_added_after_preparation_is_preserved_and_refused (__main__.ProcessTests.test_output_added_after_preparation_is_preserved_and_refused) ... ok
+test_owned_request_mutation_is_rejected_before_spawn (__main__.ProcessTests.test_owned_request_mutation_is_rejected_before_spawn) ... ok
+test_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error (__main__.ProcessTests.test_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error) ... FAIL
+test_rejected_native_closes_process_and_pidfd_without_leaks (__main__.ProcessTests.test_rejected_native_closes_process_and_pidfd_without_leaks) ... ERROR
+test_wrong_compiled_revision_rejects_before_waiting_or_hardware (__main__.ProcessTests.test_wrong_compiled_revision_rejects_before_waiting_or_hardware) ... ERROR
+
+======================================================================
+ERROR: test_actual_native_sink_exact_64k_reaches_waiting_without_grant (__main__.ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 115, in test_actual_native_sink_exact_64k_reaches_waiting_without_grant
+    with self.spawn(p,store) as worker:
+         ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_actual_native_sink_file_and_deadline_guards_remain_enforced (__main__.ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced) (mutant='files')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 141, in test_actual_native_sink_file_and_deadline_guards_remain_enforced
+    self.assert_native_sink_rejected(change)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 88, in assert_native_sink_rejected
+    with self.prepared(change=change,numeric_plan=True) as (p,store,root):
+         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 58, in prepared
+    with native.Preparation(**args) as prepared:
+         ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 129, in __init__
+    _validate('request',self._request)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 56, in _validate
+    need(error is None,'strict '+kind+' grammar differs'+(' at '+error.json_path if error else ''))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 37, in need
+    if not ok:raise Error('Stage18 demo prestart: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_native_process_v1.Error: Stage18 demo prestart: strict request grammar differs at $.sink_limits.maximum_files
+
+======================================================================
+ERROR: test_actual_native_sink_file_and_deadline_guards_remain_enforced (__main__.ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced) (mutant='deadline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 141, in test_actual_native_sink_file_and_deadline_guards_remain_enforced
+    self.assert_native_sink_rejected(change)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 92, in assert_native_sink_rejected
+    self.spawn(p,store)
+    ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_actual_native_sink_headroom_rejects_32k_and_one_byte_short (__main__.ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short) (headroom=32768)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 104, in test_actual_native_sink_headroom_rejects_32k_and_one_byte_short
+    self.assert_native_sink_rejected(change)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 92, in assert_native_sink_rejected
+    self.spawn(p,store)
+    ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_actual_native_sink_headroom_rejects_32k_and_one_byte_short (__main__.ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short) (headroom=65535)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 104, in test_actual_native_sink_headroom_rejects_32k_and_one_byte_short
+    self.assert_native_sink_rejected(change)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 92, in assert_native_sink_rejected
+    self.spawn(p,store)
+    ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_actual_production_worker_waits_and_eof_exits_without_measurements (__main__.ProcessTests.test_actual_production_worker_waits_and_eof_exits_without_measurements)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 72, in test_actual_production_worker_waits_and_eof_exits_without_measurements
+    with self.spawn(p,store) as worker:
+         ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_ambient_loader_injection_is_not_inherited_by_native_child (__main__.ProcessTests.test_ambient_loader_injection_is_not_inherited_by_native_child)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 153, in test_ambient_loader_injection_is_not_inherited_by_native_child
+    with self.spawn(p,store) as worker:
+         ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_body_failure_is_not_replaced_by_secondary_cleanup_error (__main__.ProcessTests.test_body_failure_is_not_replaced_by_secondary_cleanup_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 230, in test_body_failure_is_not_replaced_by_secondary_cleanup_error
+    worker=self.spawn(p,store);real=worker.close
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved (__main__.ProcessTests.test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 145, in test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved
+    with self.spawn(p,store) as worker:
+         ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_expired_epoch_context_rejects_before_waiting (__main__.ProcessTests.test_expired_epoch_context_rejects_before_waiting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 173, in test_expired_epoch_context_rejects_before_waiting
+    with self.assertRaises(native.Error):self.spawn(p,store,expires_at_epoch_seconds=int(time.time())-1)
+                                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_foreign_thread_close_cannot_send_eof_or_drop_owned_pin (__main__.ProcessTests.test_foreign_thread_close_cannot_send_eof_or_drop_owned_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 199, in test_foreign_thread_close_cannot_send_eof_or_drop_owned_pin
+    with self.spawn(p,store) as worker:
+         ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_rejected_native_closes_process_and_pidfd_without_leaks (__main__.ProcessTests.test_rejected_native_closes_process_and_pidfd_without_leaks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 167, in test_rejected_native_closes_process_and_pidfd_without_leaks
+    with self.assertRaises(native.Error):self.spawn(p,store)
+                                         ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_compiled_revision_rejects_before_waiting_or_hardware (__main__.ProcessTests.test_wrong_compiled_revision_rejects_before_waiting_or_hardware)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 160, in test_wrong_compiled_revision_rejects_before_waiting_or_hardware
+    with self.assertRaisesRegex(native.Error,'rejected before waiting'):self.spawn(p,store)
+                                                                        ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 68, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+FAIL: test_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error (__main__.ProcessTests.test_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error)
+----------------------------------------------------------------------
+PermissionError: [Errno 1] Operation not permitted
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 223, in test_parent_descriptor_close_failure_still_reaps_child_and_preserves_first_error
+    with self.assertRaisesRegex(OSError,'SOFTWARE input descriptor close failure'):self.spawn(p,store)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "SOFTWARE input descriptor close failure" does not match "[Errno 1] Operation not permitted"
+
+----------------------------------------------------------------------
+Ran 15 tests in 37.413s
+
+FAILED (failures=1, errors=13)

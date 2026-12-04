@@ -1,0 +1,9 @@
+{
+  "actual_native_boundary_pending_stand": true,
+  "final_native_runtime_ns": 195120000000000,
+  "initial_handoff_superseded_source_sha256": "462e19a69963ddeffb8e86259ce748859fe31ed8906adca006f556466a0c392e",
+  "native_code_changed": false,
+  "path": "tests/test_stage18_demo_native_process_v1.py",
+  "reason_local_blocked": "Managed PC denies SO_PASSCRED; unrestricted local invocation cannot inspect /proc/1/ns/pid. No production guard is weakened.",
+  "sha256": "eea703c25181be1a60d136292a167cc1df2bc2f22d322028aa833e9119efbb9a"
+}

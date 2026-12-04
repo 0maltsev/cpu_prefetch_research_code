@@ -1,0 +1,9 @@
+{
+  "accepted_scope": "D525: repair exact sink headroom and one fresh runtime08 after verification/admission/ETA",
+  "automatic_retry_allowed": false,
+  "new_attempts": 1,
+  "original_sources": "runtime04 unchanged72 freshly replayed",
+  "owner_instruction": "fix it and start new run",
+  "protocol_changed": false,
+  "scientific_policy": "CLOCK-QUAL-LMRV3-DEMO-ONLY unchanged"
+}

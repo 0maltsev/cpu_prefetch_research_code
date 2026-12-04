@@ -17,7 +17,7 @@ import stage18_demo_service_plan_v1 as plan
 
 class PlanTests(unittest.TestCase):
     def setUp(self):
-        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart07-20261204/service-plan.json').read_bytes())
+        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart08-20261204/service-plan.json').read_bytes())
 
     def test_complete_plan_and_all_bound_component_evidence(self):
         self.assertEqual(plan.validate(self.value),self.value)
@@ -26,6 +26,24 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(result['total_service_allocation_ns'],323120*plan.NS)
         self.assertLess(result['total_service_allocation_ns'],345600*plan.NS)
         self.assertFalse(result['compression_credit'])
+
+    def test_native_entry_requires_full_64k_headroom_before_source_replay(self):
+        for extra in (32768,65535):
+            with self.subTest(extra=extra):
+                value=copy.deepcopy(self.value)
+                value['sink_limits']['total_bytes']=value['native_budgets']['total_output_bytes']+extra
+                with self.assertRaisesRegex(plan.Error,'bounded native sink'):
+                    plan.validate(value)
+        value=copy.deepcopy(self.value)
+        value['sink_limits']['total_bytes']=value['native_budgets']['total_output_bytes']+65536
+        self.assertEqual(plan.validate(value),value)
+
+    def test_native_sink_covers_all_capture_files_and_two_fixed_records(self):
+        value=copy.deepcopy(self.value);value['sink_limits']['maximum_files']=360*9+1
+        with self.assertRaises(plan.Error):
+            plan.validate(value)
+        value['sink_limits']['maximum_files']=360*9+2
+        self.assertEqual(plan.validate(value),value)
 
     def test_every_missing_top_level_field_rejects(self):
         for field in plan.FIELDS:

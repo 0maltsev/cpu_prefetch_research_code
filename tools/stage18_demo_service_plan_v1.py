@@ -17,6 +17,8 @@ import time
 NS=10**9
 GIB=1024**3
 CAP_NS=345600*NS
+# Qualified native worker's complete entry ceiling, reserved outside session output.
+NATIVE_ENTRY_BYTES=65536
 SCHEMA='cpu-prefetch-stage18-demo-service-plan/3'
 FIELDS=frozenset('clock_policy clock_policy_sha256 schema_version allowances_ns source_pool source_limits declared_prestate native_budgets sink_limits store_limits reader_limits workspace_limits retention_limits final_limits finalization analysis runtime startup_ns capacity_policy raw_maximum_array_bytes measured_budget_sha256 process_limits identity isolation authorization'.split())
 STAGES=tuple('preflight source_author source_verify exact_layout platform_prepare clock_near clock_far q15 collection child_platform_cleanup collection_sealing finalization external_exit_publication'.split())
@@ -110,7 +112,7 @@ def validate(value):
          and finalization_limits['maximum_frame_bytes']<=plan_document['final_limits']['maximum_metadata_bytes'],'complete final frames omitted')
     record=native_budgets['attempt_bytes']+native_budgets['capture_record_bytes']+native_budgets['worker_output_bytes']+native_budgets['feedback_receipt_bytes']
     need(native_budgets['total_output_bytes']>=360*record+native_budgets['ledger_bytes'],'whole native output ceiling omitted')
-    need(plan_document['sink_limits']['total_bytes']>=native_budgets['total_output_bytes']+32768
+    need(plan_document['sink_limits']['total_bytes']>=native_budgets['total_output_bytes']+NATIVE_ENTRY_BYTES
          and plan_document['sink_limits']['maximum_artifact_bytes']>=max(native_budgets['worker_output_bytes'],native_budgets['ledger_bytes']),
          'bounded native sink cannot hold admitted output')
     need(plan_document['store_limits']['quota_bytes']==5_000_000_000_000,'approved stand archive quota differs')
@@ -161,7 +163,7 @@ def _bound_file(path,maximum,deadline):
 
 def verify_evidence(value,root,deadline):
     plan_document=validate(value);root=Path(root)
-    file=root/'config/stage18/candidates/demo360-restart07-20261204/measured-budget.json'
+    file=root/'config/stage18/candidates/demo360-restart08-20261204/measured-budget.json'
     raw=_bound_file(file,8*1024**2,deadline)
     need(hashlib.sha256(raw).hexdigest()==plan_document['measured_budget_sha256'],'measured budget bytes differ')
     evidence=json.loads(raw)

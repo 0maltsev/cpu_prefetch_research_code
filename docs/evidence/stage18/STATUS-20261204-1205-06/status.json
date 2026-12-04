@@ -1,0 +1,33 @@
+{
+  "campaign_entries": [
+    "sources",
+    "start.json"
+  ],
+  "captures": [],
+  "compaction_control": "1",
+  "compaction_lease_bytes": 0,
+  "execution_admission_exists": false,
+  "invocation": "509a7293fa2946f28037928b2ef1ae2d",
+  "journal": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "-- No entries --\n"
+  },
+  "native_entries": [],
+  "observed_utc": "2026-12-04T09:05:34.561442+00:00",
+  "records": {},
+  "recovery_cgroup_exists": false,
+  "root_isolated": "\n",
+  "service_cgroup_exists": true,
+  "store_counts": {
+    "manifests": 0,
+    "receipts": 0,
+    "release-intents": 0,
+    "release-receipts": 0
+  },
+  "unit": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "ActiveState=active\nSubState=running\nInvocationID=509a7293fa2946f28037928b2ef1ae2d\nRestart=no\nMainPID=602239\nControlPID=0\nResult=success\nExecMainStartTimestamp=Fri 2026-12-04 11:40:15 MSK\nExecMainExitTimestamp=\nExecMainStatus=0\nControlGroup=/cpu-prefetch-stage18-demo-operator-06.service\n"
+  }
+}

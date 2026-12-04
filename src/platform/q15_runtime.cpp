@@ -482,14 +482,6 @@ auto run_q15_probe_pass(Q15ProbeKind kind, Q15PreparedProbeMemory& memory,
   const auto pre_hash = workload::sha256(memory.bytes());
   const bool cycle_before = validate_q15_pointer_cycle(
       memory.bytes(), memory.line_count(), memory.start_index());
-  const auto faults_before = platform.thread_faults();
-  const auto begin = platform.monotonic_raw_nanoseconds();
-  const auto entry_cpu = platform.current_cpu();
-  if (!faults_before || !begin || !entry_cpu) {
-    return Result<Q15ProbePassObservation>::failure(
-        !faults_before ? faults_before.errors()
-                       : (!begin ? begin.errors() : entry_cpu.errors()));
-  }
   const auto opened = perf.open_event(q15_perf_event_request());
   if (!opened) {
     return Result<Q15ProbePassObservation>::failure(opened.errors());
@@ -500,6 +492,17 @@ auto run_q15_probe_pass(Q15ProbeKind kind, Q15PreparedProbeMemory& memory,
     static_cast<void>(perf.close(descriptor));
     return Result<Q15ProbePassObservation>::failure(
         error(ErrorCategory::io_error, "Q15-PASS-RESET", "counter reset failed"));
+  }
+  // D527: counter creation/reset are setup; the frozen fault bracket covers
+  // enable/traversal/disable, with its original conservative CPU/time reads.
+  const auto faults_before = platform.thread_faults();
+  const auto begin = platform.monotonic_raw_nanoseconds();
+  const auto entry_cpu = platform.current_cpu();
+  if (!faults_before || !begin || !entry_cpu) {
+    static_cast<void>(perf.close(descriptor));
+    return Result<Q15ProbePassObservation>::failure(
+        !faults_before ? faults_before.errors()
+                       : (!begin ? begin.errors() : entry_cpu.errors()));
   }
   const auto counted =
       kind == Q15ProbeKind::regular_stream

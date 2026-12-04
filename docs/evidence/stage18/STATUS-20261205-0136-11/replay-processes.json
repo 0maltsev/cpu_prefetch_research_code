@@ -1,0 +1,178 @@
+{
+  "bank_file_count": 216,
+  "invocation": "61ef33ece33f48899d8cc17b22374b17",
+  "observed_utc": "2026-12-04T22:37:08.575636+00:00",
+  "processes": [
+    {
+      "children": [
+        641188
+      ],
+      "cpu_seconds": 26.59,
+      "parent": 1,
+      "pid": 640963,
+      "start_ticks": 285954819,
+      "state": "S"
+    },
+    {
+      "children": [
+        641189,
+        641190,
+        641191,
+        641192,
+        641193,
+        641194,
+        641195,
+        641196,
+        641197,
+        641198,
+        641199,
+        641200,
+        641201,
+        641202,
+        641203,
+        641204
+      ],
+      "cpu_seconds": 0.39,
+      "parent": 640963,
+      "pid": 641188,
+      "start_ticks": 285961847,
+      "state": "S"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.01,
+      "parent": 641188,
+      "pid": 641204,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.29,
+      "parent": 641188,
+      "pid": 641203,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.3,
+      "parent": 641188,
+      "pid": 641202,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.29,
+      "parent": 641188,
+      "pid": 641201,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.29,
+      "parent": 641188,
+      "pid": 641200,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.29,
+      "parent": 641188,
+      "pid": 641199,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.29,
+      "parent": 641188,
+      "pid": 641198,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.0,
+      "parent": 641188,
+      "pid": 641197,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.3,
+      "parent": 641188,
+      "pid": 641196,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.3,
+      "parent": 641188,
+      "pid": 641195,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.29,
+      "parent": 641188,
+      "pid": 641194,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.3,
+      "parent": 641188,
+      "pid": 641193,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.3,
+      "parent": 641188,
+      "pid": 641192,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.3,
+      "parent": 641188,
+      "pid": 641191,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.3,
+      "parent": 641188,
+      "pid": 641190,
+      "start_ticks": 285961857,
+      "state": "R"
+    },
+    {
+      "children": [],
+      "cpu_seconds": 744.29,
+      "parent": 641188,
+      "pid": 641189,
+      "start_ticks": 285961857,
+      "state": "R"
+    }
+  ],
+  "source_entries": [
+    "author-attempt.json",
+    "author-complete.json",
+    "author-jobs.json",
+    "bank",
+    "declaration.json",
+    "preparation.json"
+  ]
+}

@@ -8,7 +8,7 @@ and permissions. This file provides no JSON-to-admission or retry interface.
 import os
 import sys
 
-PACKAGE = '/opt/cpu-prefetch-stage18-demo-05'
+PACKAGE = '/opt/cpu-prefetch-stage18-demo-06'
 SOURCE = PACKAGE + '/source'
 NATIVE = PACKAGE + '/native'
 SCHEMA = 'cpu-prefetch-stage18-demo-fixed-service/1'
@@ -268,6 +268,9 @@ def _run(components, admitted):
         store_sha = components.store.Store.initialize(store_root, store_id=plan['identity']['session_id'], binding_scope=preparation.scope,
             codec=admitted.codec, reference_joiner=admitted.reference_joiner, limits=limits)
         store = components.store.Store(store_root, scope_sha256=store_sha, codec=admitted.codec, reference_joiner=admitted.reference_joiner, limits=limits)
+        # Construction is closed: enter once to verify scope and hold the lease.
+        # Keep the owner assigned before entry so partial entry is also closed.
+        store.__enter__()
         window.deadline('platform_prepare')
         script = components.platform.runtime.ImageBinding(components.platform.RECOVERY_SCRIPT,len(components.platform.stop_post_script()),
             components.platform.hashlib.sha256(components.platform.stop_post_script()).hexdigest())

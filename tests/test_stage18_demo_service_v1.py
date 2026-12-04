@@ -6,7 +6,7 @@ these cases check the fixed outer's ordering and ownership across their APIs.
 Q15 construction, dispatch and proof are SOFTWARE doubles; completed() is the
 real public method and distinguishes its live result from the terminal receipt.
 """
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 import hashlib
 import json
 import os
@@ -19,6 +19,7 @@ import time
 from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
+from unittest.mock import Mock
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
@@ -98,7 +99,11 @@ class Fixture:
         class Store:
             @classmethod
             def initialize(cls,root,**kwargs):events.append('store.initialize');root.mkdir();return '1'*64
-            def __init__(self,*args,**kwargs):events.append('store.open')
+            def __init__(self,*args,**kwargs):events.append('store.construct')
+            def __enter__(self):
+                events.append('store.open')
+                if fixture.failure=='store-open':raise fixture.error
+                return self
             def close(self):events.append('store.close')
         class Environment:
             def place_waiting(self,worker):events.append('native.place')
@@ -225,11 +230,107 @@ class ServiceTests(unittest.TestCase):
         temporary=tempfile.TemporaryDirectory(prefix='stage18-service-SOFTWARE-');self.addCleanup(temporary.cleanup)
         return Fixture(Path(temporary.name),**kwargs)
 
+    @contextmanager
+    def actual_store_admission(self,fixture,*,before_admission=None):
+        """Real custody/open/lease and execution admission; physical/codec doubles.
+
+        No native child or hardware action occurs. Only codec profile identity,
+        admission's separately tested outer trust guard, signer and physical
+        owners are doubled. Store construction, opening, scope verification,
+        inventory, locking, closing and admission publication remain real.
+        """
+        import stage18_demo_service_admission_v1 as admission
+        import stage18_demo_native_process_v1 as native
+        import stage18_demo_store_v1 as custody
+        base=custody.prior.base
+        fixture.components.store=custody
+        fixture.plan['store_limits']=dict(quota_bytes=32*1024**2,reserve_bytes=0,
+            max_object_bytes=8*1024**2,max_original_bytes=16*1024**2,
+            max_files=256,max_metadata_bytes=256*1024,max_metadata_nodes=50000)
+        # Match the native/public scope grammar, with the actual Window values.
+        original=fixture.components.native.Preparation
+        class Preparation(original):
+            def __init__(self,**kwargs):
+                super().__init__(**kwargs)
+                window=kwargs['window']
+                self.scope=dict(session_id='SOFTWARE_SERVICE',declaration_sha256='1'*64,
+                    exact_request_sha256='2'*64,program_scope_sha256='3'*64,source_bank_report_sha256='4'*64,
+                    window_start_monotonic_ns=window['start_monotonic_ns'],
+                    window_end_monotonic_ns=window['end_monotonic_ns'])
+                self._program={'SOFTWARE_PROGRAM_DOUBLE':True}
+        fixture.components.native.Preparation=Preparation
+        original_q15=fixture.components.q15.prepare
+        def q15_prepare(**kwargs):
+            prepared=original_q15(**kwargs)
+            completed=fixture.q15_completion
+            completed.prepared=NS(owner=NS(owner={'binding_scope':fixture.preparation.scope}))
+            def proof():
+                fixture.events.append('q15.proof')
+                return dict(q15_verified=True,clock_proof=dict(clock_policy=fixture.profile['clock_policy']))
+            completed.proof=proof
+            return prepared
+        fixture.components.q15.prepare=q15_prepare
+        owner=object.__new__(admission.Prepared);owner.__dict__.update(vars(fixture.admitted))
+        owner._guard=Mock();owner.execution_used=False;owner.trust={'SOFTWARE_TRUST_DOUBLE':True}
+        fixture.admitted=owner
+        def admit(preparation,store,q15):
+            fixture.actual_store=store;fixture.events.append('execution.admit')
+            if before_admission is not None:before_admission(store)
+            return admission.Prepared.admit_execution(owner,preparation,store,q15)
+        owner.admit_execution=admit
+        # The waiting-child double accepts the actual digest, without launching.
+        def spawn(**kwargs):
+            self.assertEqual(kwargs['execution_admission_sha256'],
+                hashlib.sha256((fixture.root/'campaign/execution-admission.json').read_bytes()).hexdigest())
+            fixture.events.append('native.spawn')
+            fixture.waiting=NS(_worker=object(),_channels=[('source',None),('checkpoint',None)],_closed=False)
+            def close():fixture.waiting._closed=True
+            fixture.waiting.close=close
+            return fixture.waiting
+        Preparation.spawn_waiting=lambda self,**kwargs:spawn(**kwargs)
+        with ExitStack() as patches:
+            patches.enter_context(patch.object(base,'_profile',return_value={'SOFTWARE_CODEC_PROFILE_DOUBLE':True}))
+            patches.enter_context(patch.object(native,'Preparation',Preparation))
+            patches.enter_context(patch.object(admission,'CAMPAIGN',fixture.root/'campaign'))
+            signer=patches.enter_context(patch.object(admission,'_signed'))
+            yield owner,signer
+
+    def test_real_store_opens_before_actual_execution_admission_and_closes_after_completion(self):
+        fixture=self.fixture()
+        with self.actual_store_admission(fixture) as (owner,signer),fixture.patched():
+            result=service.execute('run',DIGEST)
+        self.assertEqual(result['status'],'STOPPED')
+        record=json.loads((fixture.root/'campaign/execution-admission.json').read_bytes())
+        self.assertEqual(record['binding_scope'],fixture.preparation.scope)
+        self.assertEqual(record['store_scope_sha256'],fixture.actual_store.scope_sha256)
+        self.assertFalse(record['automatic_retry_allowed']);self.assertTrue(owner.execution_used)
+        self.assertIsNone(fixture.actual_store.fd);self.assertIsNone(fixture.actual_store._lock)
+        self.assertFalse(fixture.actual_store.failed);signer.assert_called_once()
+        self.assertLess(fixture.events.index('execution.admit'),fixture.events.index('native.spawn'))
+
+    def test_actual_admission_rejects_closed_store_without_publication_or_spawn(self):
+        import stage18_pilot_store_v1 as base
+        fixture=self.fixture()
+        with self.actual_store_admission(fixture,before_admission=lambda store:store.close()) as (owner,signer),\
+             fixture.patched(),self.assertRaisesRegex(base.Error,'closed/failed store'):
+            service.execute('run',DIGEST)
+        self.assertTrue(owner.execution_used);signer.assert_not_called()
+        self.assertFalse((fixture.root/'campaign/execution-admission.json').exists())
+        self.assertNotIn('native.spawn',fixture.events);self.assertIn('platform.restore',fixture.events)
+
+    def test_store_open_failure_closes_before_any_platform_qualification_or_spawn(self):
+        fixture=self.fixture(failure='store-open')
+        with fixture.patched(),self.assertRaises(ValueError) as caught:service.execute('run',DIGEST)
+        self.assertIs(caught.exception,fixture.error);self.assertIn('store.close',fixture.events)
+        for event in ('environment.prepare','platform.prepare','clocks','q15.prepare','execution.admit','native.spawn'):
+            self.assertNotIn(event,fixture.events)
+
     def test_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run(self):
         fixture=self.fixture()
         with fixture.patched():result=service.execute('run',DIGEST)
         self.assertEqual(result['status'],'STOPPED');events=fixture.events
         for earlier,later in (('authenticate','preflight'),('q15.complete','execution.admit'),('execution.admit','native.spawn'),
+                              ('store.construct','store.open'),('store.open','environment.prepare'),
                               ('native.register','source.arm'),('checkpoint.lifetime','session.prepare'),
                               ('session.prepare','final.prepare'),('final.prepare','exit.prepare'),('exit.prepare','session.run'),
                               ('session.run','exit.execute'),('exit.execute','store.close'),('exit.execute','source.close'),('source.close','admission.close')):

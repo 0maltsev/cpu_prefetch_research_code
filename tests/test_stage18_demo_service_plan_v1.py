@@ -17,7 +17,7 @@ import stage18_demo_service_plan_v1 as plan
 
 class PlanTests(unittest.TestCase):
     def setUp(self):
-        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart05-20261203/service-plan.json').read_bytes())
+        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart06-20261204/service-plan.json').read_bytes())
 
     def test_complete_plan_and_all_bound_component_evidence(self):
         self.assertEqual(plan.validate(self.value),self.value)

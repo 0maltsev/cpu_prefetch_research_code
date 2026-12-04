@@ -1,0 +1,102 @@
+[
+  {
+    "label": "service-normal",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_service_v1.py"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 4646635486
+  },
+  {
+    "label": "service_admission-normal",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_service_admission_v1.py"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 671609403
+  },
+  {
+    "label": "namespace-normal",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_namespace_v1.py"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 657941499
+  },
+  {
+    "label": "service_plan-normal",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_service_plan_v1.py"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 360614905
+  },
+  {
+    "label": "q15_authority-normal",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_q15_authority_v1.py"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 877715999
+  },
+  {
+    "label": "service-debug",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_service_v1.py"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 5454515404
+  },
+  {
+    "label": "service_admission-debug",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_service_admission_v1.py"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 779914729
+  },
+  {
+    "label": "namespace-debug",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_namespace_v1.py"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 777997191
+  },
+  {
+    "label": "service_plan-debug",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_service_plan_v1.py"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 426457348
+  },
+  {
+    "label": "q15_authority-debug",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_q15_authority_v1.py"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 949232061
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "captures": 0,
+  "files": {
+    "REPORT.md": "d14baa73747a13bc2120178914f89615b8525df8b7bcc59f47837286177c5c85",
+    "status.json": "f7524518188a8f97717081157719bb0e3f3a16385ceac6d451bc672cb4105a55"
+  },
+  "invocation": "509a7293fa2946f28037928b2ef1ae2d",
+  "observed_utc": "2026-12-04T09:14:03.146713+00:00",
+  "phase": "PLATFORM_CLOCK_QUALIFICATION",
+  "production_code_modified": false,
+  "raw_transferred_or_deleted": false,
+  "recorded_failure": false,
+  "restart_performed": false,
+  "sources_verified": 72,
+  "status": "READ_ONLY_STATUS_VERIFIED",
+  "total_captures": 360
+}

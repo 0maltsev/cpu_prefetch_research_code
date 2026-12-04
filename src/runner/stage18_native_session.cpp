@@ -584,6 +584,8 @@ auto Journal::publish(stage17::ArtifactPayload payload) -> protocol::Result<B> {
     const bool previously_uncertain = uncertain_;
     uncertain_ = true;
     auto published = sink_.publish(std::move(payload));
+    if (!published.has_value() && !published.errors().empty())
+      diagnostic(published.errors().front().message);
     need(published.has_value() && ref(published.value()) == ref(expected),
          "native sink receipt missing or different; partial write retained");
     artifacts_.push_back(expected);

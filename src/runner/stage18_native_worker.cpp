@@ -438,7 +438,7 @@ auto run_pilot_native_worker(int argc, char** argv,
            sink_limits.total_bytes >= maximum_entry &&
            input.budgets.total_output_bytes <= sink_limits.total_bytes - maximum_entry,
        "Stage18 complete native sink budget differs");
-  auto output_sink = PilotDirectorySink::create(output_fd, sink_limits);
+  auto output_sink = PilotDirectorySink::create_serialized(output_fd, sink_limits);
   need(output_sink.has_value(), "Stage18 private empty output unavailable");
   PilotNativeSessionChannels channels{source_fd,
                                       checkpoint_fd,

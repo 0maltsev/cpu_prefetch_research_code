@@ -113,7 +113,8 @@ struct Script final {
       raw_reads{0U}, fail_raw_at{0U};
   std::atomic<std::size_t> released{0U};
   std::uint64_t window_end{0U};
-  bool expire{false}, regress{false};
+  bool expire{false}, regress{false}, controller_publication{false};
+  std::thread::id publication_owner, publication_controller;
 };
 auto active() -> Script*& {
   static Script* result = nullptr;
@@ -626,12 +627,54 @@ auto software_worker(SinkBase& sink, const e::BoundPilotCapture& bound,
   result.native_complete = true;
   result.callback_invocations = 1U;
   result.callback_succeeded = true;
-  for (std::size_t artifact = 0U; artifact < 6U; ++artifact)
-    result.verified_capture_artifacts.push_back(publish_json(
-        sink,
-        "s18-e" + std::to_string(ordinal) + "-software-original-" +
-            std::to_string(artifact) + ".json",
-        "SOFTWARE_ORIGINAL", "SOFTWARE_ONLY/1", {{"constructed", V(true)}}));
+  const auto publish_originals = [&] {
+    if (!script.controller_publication) {
+      for (std::size_t artifact = 0U; artifact < 6U; ++artifact)
+        result.verified_capture_artifacts.push_back(publish_json(
+            sink,
+            "s18-e" + std::to_string(ordinal) + "-software-original-" +
+                std::to_string(artifact) + ".json",
+            "SOFTWARE_ORIGINAL", "SOFTWARE_ONLY/1", {{"constructed", V(true)}}));
+      return;
+    }
+    const std::string prefix = "s18-e" + std::to_string(ordinal);
+    const auto binary = [&](std::string suffix, std::string role, std::string schema) {
+      const std::string raw("SOFTWARE\0COLD", 13U);
+      const auto bytes = std::as_bytes(std::span(raw));
+      auto published = sink.publish({std::move(role),
+                                     std::move(schema),
+                                     "application/octet-stream",
+                                     prefix + std::move(suffix),
+                                     {bytes.begin(), bytes.end()}});
+      need(published.has_value(), "SOFTWARE controller publication rejected");
+      result.verified_capture_artifacts.push_back(published.value());
+    };
+    for (const auto* phase : {"warmup", "measurement"})
+      for (const auto* role : {"producer", "consumer"})
+        binary(std::string("-") + phase + "-" + role + ".bin", "STAGE18_PRIMARY_RAW",
+               "RAW-OBS-U64LE-LP-RUNID-v1");
+    binary("-node-order.bin", "STAGE18_NODE_ORDER", "NODEORDER-U64LE-v1");
+    result.verified_capture_artifacts.push_back(
+        publish_json(sink, prefix + "-control.json", "STAGE18_CAPTURE_CONTROL",
+                     std::string(e::kPilotControlSchema), {{"constructed", V(true)}}));
+  };
+  if (script.controller_publication) {
+    script.publication_owner = std::this_thread::get_id();
+    std::exception_ptr error;
+    std::thread controller([&] {
+      script.publication_controller = std::this_thread::get_id();
+      try {
+        publish_originals();
+      } catch (...) {
+        error = std::current_exception();
+      }
+    });
+    controller.join();
+    if (error)
+      std::rethrow_exception(error);
+  } else {
+    publish_originals();
+  }
   result.publication_write_attempts = 6U;
   result.checkpoint =
       publish_json(sink, "s18-e" + std::to_string(ordinal) + "-checkpoint.json",
@@ -1032,6 +1075,89 @@ TEST_F(NativeBackendSoftware, EncodedPrefixUsesDurableClosedNativeOutputs) {
   EXPECT_EQ(count + 1U, sink.files.size()); // Parent receipt is separate custody.
   EXPECT_FALSE(sink.disk->failed());
   sink.disk.reset();
+}
+
+class NativeDirectoryEncodedSoftware : public NativeBackendSoftware {
+protected:
+  std::filesystem::path root;
+  void SetUp() override {
+    NativeBackendSoftware::SetUp();
+    char pattern[] = "/tmp/stage18-controller-publication-XXXXXX";
+    const auto* made = ::mkdtemp(pattern);
+    ASSERT_NE(made, nullptr);
+    root = made;
+    encoded_session = true;
+    script.controller_publication = true;
+  }
+  void TearDown() override {
+    NativeBackendSoftware::TearDown();
+    sink.disk.reset();
+    std::error_code ignored;
+    std::filesystem::remove_all(root, ignored);
+  }
+  void create_disk(bool serialized) {
+    Fd directory(::open(root.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+    ASSERT_GT(directory.get(), 2);
+    const e::PilotDirectorySinkLimits limits{8ULL * 1024U * 1024U,
+                                             64ULL * 1024U * 1024U, 32U, 0U,
+                                             input().window.end_monotonic_ns};
+    auto made = serialized
+                    ? e::PilotDirectorySink::create_serialized(directory.get(), limits)
+                    : e::PilotDirectorySink::create(directory.get(), limits);
+    ASSERT_TRUE(made);
+    sink.disk = made.value();
+  }
+};
+TEST_F(NativeDirectoryEncodedSoftware,
+       ControllerThreadPublishesSixOriginalsThenCheckpointAndLedger) {
+  ASSERT_NO_FATAL_FAILURE(create_disk(true));
+  const auto result = run();
+  EXPECT_NE(script.publication_owner, script.publication_controller);
+  EXPECT_EQ(result.session.attempted, 1U);
+  EXPECT_EQ(result.session.analyzed, 1U);
+  EXPECT_EQ(script.workers, 1U);
+  EXPECT_FALSE(result.unconfirmed_write_may_exist);
+  EXPECT_FALSE(sink.disk->failed());
+  for (const auto* name : {"s18-e0-warmup-producer.bin", "s18-e0-warmup-consumer.bin",
+                           "s18-e0-measurement-producer.bin",
+                           "s18-e0-measurement-consumer.bin", "s18-e0-node-order.bin"})
+    EXPECT_EQ(sink.files.at(name), std::string("SOFTWARE\0COLD", 13U));
+  EXPECT_TRUE(sink.files.contains("s18-e0-control.json"));
+  EXPECT_TRUE(sink.files.contains("s18-e0-checkpoint.json"));
+  EXPECT_TRUE(sink.files.contains("s18-native-session-ledger.json"));
+  const auto report = ledger();
+  const auto& artifacts = *report.at("artifacts").as_array();
+  EXPECT_EQ(artifacts.size(), 10U);
+  std::size_t files = 0U;
+  for (const auto& entry : std::filesystem::directory_iterator(root)) {
+    struct stat value{};
+    ASSERT_EQ(::stat(entry.path().c_str(), &value), 0);
+    EXPECT_EQ(value.st_mode & 0777U, 0400U);
+    EXPECT_EQ(aliases(value), 0U);
+    std::ifstream input(entry.path(), std::ios::binary);
+    const std::string raw{std::istreambuf_iterator<char>(input),
+                          std::istreambuf_iterator<char>()};
+    EXPECT_EQ(raw, sink.files.at(entry.path().filename().string()));
+    ++files;
+  }
+  EXPECT_EQ(files, 10U);
+  released_all(ledger());
+}
+TEST_F(NativeDirectoryEncodedSoftware,
+       StrictFactoryRetainsForeignThreadFailureAndUnderlyingDiagnostic) {
+  ASSERT_NO_FATAL_FAILURE(create_disk(false));
+  const auto result = run();
+  EXPECT_NE(script.publication_owner, script.publication_controller);
+  EXPECT_EQ(result.session.attempted, 1U);
+  EXPECT_EQ(result.session.analyzed, 0U);
+  EXPECT_TRUE(result.unconfirmed_write_may_exist);
+  EXPECT_FALSE(sink.disk->failed());
+  EXPECT_FALSE(std::filesystem::exists(root / "s18-e0-warmup-producer.bin"));
+  EXPECT_TRUE(std::filesystem::exists(root / "s18-native-session-ledger.json"));
+  const auto report = canonical(V(ledger()));
+  EXPECT_NE(report.find("publication owner PID/thread differs"), std::string::npos);
+  EXPECT_NE(report.find("native sink receipt missing or different"), std::string::npos);
+  released_all(ledger());
 }
 } // namespace
 

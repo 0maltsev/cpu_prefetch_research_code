@@ -21,9 +21,15 @@ from test_stage18_native_source_channel_v1 import fixture as source_fixture
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--native', type=Path, required=True)
-    parser.add_argument('--profile', choices=('full', 'encoded-sanitizer'), default='full')
+    parser.add_argument('--profile', choices=('full', 'encoded-sanitizer', 'publication-thread'), default='full')
     parser.add_argument('--demo',action='store_true')
     args = parser.parse_args()
+    if args.demo and args.profile == 'publication-thread':
+        parser.error('publication-thread is the fixed encoded full-profile cold prefix only')
+    publication_thread_cases = (
+        'NativeBackendSoftware.EncodedPrefixUsesDurableClosedNativeOutputs',
+        'NativeDirectoryEncodedSoftware.ControllerThreadPublishesSixOriginalsThenCheckpointAndLedger',
+        'NativeDirectoryEncodedSoftware.StrictFactoryRetainsForeignThreadFailureAndUnderlyingDiagnostic')
     native = args.native.resolve(strict=True)
     if args.demo:
         import stage18_demo_input_v1 as demo_inputs
@@ -40,6 +46,8 @@ def main():
         env['GTEST_FILTER'] = ('NativeDemoBackendSoftware.*' if args.demo else
             '-NativeDemoBackendSoftware.*:NativeBackendSoftware.FullScripted1440MatrixUsesFortyEightContextsAndSixteenPlots'
             if args.profile == 'encoded-sanitizer' else '-NativeDemoBackendSoftware.*')
+        if args.profile == 'publication-thread':
+            env['GTEST_FILTER'] = ':'.join(publication_thread_cases)
         env['CPU_PREFETCH_STAGE18_SOFTWARE_NATIVE_BACKEND_REQUEST'] = str(path)
         result = subprocess.run([str(native)], env=env, capture_output=True, timeout=600)
     sys.stderr.buffer.write(result.stdout + result.stderr)
@@ -47,9 +55,27 @@ def main():
         raise RuntimeError('native SOFTWARE composed backend checks failed')
     passed = re.search(rb'\[  PASSED  \] ([0-9]+) tests?\.', result.stdout)
     assert passed is not None
-    assert int(passed.group(1)) == (8 if args.demo else 26 if args.profile == 'encoded-sanitizer' else 27)
+    if args.profile == 'publication-thread':
+        assert int(passed.group(1)) == len(publication_thread_cases)
+        for case in publication_thread_cases:
+            assert ('[       OK ] ' + case).encode() in result.stdout, case
+        print(json.dumps(dict(data_kind='SOFTWARE_COLD_PUBLICATION_THREAD_COMPOSITION_ONLY',
+            native_image_sha256=hashlib.sha256(native.read_bytes()).hexdigest(),
+            fixture_sha256=hashlib.sha256(encoded).hexdigest(), native_cases=3,
+            verification_profile='publication-thread', exact_cases=list(publication_thread_cases),
+            actual_encoded_journal=True, actual_directory_sink=True,
+            strict_default_foreign_thread_rejected=True, serialized_controller_publication_checked=True,
+            six_constructed_original_payloads=True, checkpoint_and_ledger_on_owner=True,
+            durable_closed_original_bytes_checked=True, worker_returns_scripted=True,
+            native_capture_executed=False, hardware_access_performed=False,
+            operational_window_started=False, scientific_measurements=0,
+            execution_authority=False, phase18_authority=False), sort_keys=True))
+        return
+    assert int(passed.group(1)) == (8 if args.demo else 28 if args.profile == 'encoded-sanitizer' else 29)
     required_cases = [b'EncodedFullScriptedMatrixRetainsAll1440UnresolvedOutcomes',
-                      b'EncodedPrefixUsesDurableClosedNativeOutputs']
+                      b'EncodedPrefixUsesDurableClosedNativeOutputs',
+                      b'ControllerThreadPublishesSixOriginalsThenCheckpointAndLedger',
+                      b'StrictFactoryRetainsForeignThreadFailureAndUnderlyingDiagnostic']
     if args.demo:required_cases=[b'All360UnresolvedCapturesHaveTwelveContextsFourPlots',b'ReportedLowFailRemainsFailAcrossCompleteMatrix']
     elif args.profile == 'full':
         required_cases.append(b'FullScripted1440MatrixUsesFortyEightContextsAndSixteenPlots')

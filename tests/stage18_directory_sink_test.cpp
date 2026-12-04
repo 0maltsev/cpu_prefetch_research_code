@@ -3,12 +3,15 @@
 #include <algorithm>
 #include <array>
 #include <cerrno>
+#include <chrono>
 #include <cstdlib>
 #include <fcntl.h>
 #include <filesystem>
 #include <fstream>
 #include <functional>
+#include <future>
 #include <gtest/gtest.h>
+#include <latch>
 #include <limits>
 #include <sys/stat.h>
 #include <sys/wait.h>
@@ -72,6 +75,11 @@ protected:
   }
   void create() {
     auto result = s::PilotDirectorySink::create(directory, limits);
+    ASSERT_TRUE(result) << (result.errors().empty() ? "" : result.errors()[0].message);
+    sink = result.value();
+  }
+  void create_serialized() {
+    auto result = s::PilotDirectorySink::create_serialized(directory, limits);
     ASSERT_TRUE(result) << (result.errors().empty() ? "" : result.errors()[0].message);
     sink = result.value();
   }
@@ -195,6 +203,161 @@ TEST_F(DirectorySinkSoftware, PositiveShortWritesAreCompletedWithoutReopening) {
   EXPECT_EQ(raw(), "SOFTWARE\0"s);
   closed_original();
 }
+TEST_F(DirectorySinkSoftware, SerializedControllerThreadPrimaryPublicationSucceeds) {
+  ASSERT_NO_FATAL_FAILURE(create_serialized());
+  const auto creator = std::this_thread::get_id();
+  std::thread::id publisher;
+  auto primary = payload();
+  primary.role = "STAGE18_PRIMARY_RAW";
+  primary.schema_identity = "RAW-OBS-U64LE-LP-RUNID-v1";
+  auto result =
+      cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage17::ArtifactBinding>::
+          failure(std::vector<cpu_prefetch::protocol::ValidationError>{});
+  std::thread controller([&] {
+    publisher = std::this_thread::get_id();
+    result = sink->publish(std::move(primary));
+  });
+  controller.join();
+  EXPECT_NE(creator, publisher);
+  ASSERT_TRUE(result) << (result.errors().empty() ? "" : result.errors()[0].message);
+  EXPECT_EQ(raw(), "SOFTWARE\0"s);
+}
+
+TEST_F(DirectorySinkSoftware,
+       SerializedControllerPublishesSixArtifactsThenOwnerMetadata) {
+  limits.maximum_files = 10U;
+  ASSERT_NO_FATAL_FAILURE(create_serialized());
+  std::vector<Payload> originals;
+  for (const auto* phase : {"warmup", "measurement"}) {
+    for (const auto* role : {"producer", "consumer"}) {
+      auto value = payload(std::string("s18-e0-") + phase + "-" + role + ".bin");
+      value.role = "STAGE18_PRIMARY_RAW";
+      value.schema_identity = "RAW-OBS-U64LE-LP-RUNID-v1";
+      originals.push_back(std::move(value));
+    }
+  }
+  auto nodes = payload("s18-e0-node-order.bin");
+  nodes.role = "STAGE18_NODE_ORDER";
+  nodes.schema_identity = "NODEORDER-U64LE-v1";
+  originals.push_back(std::move(nodes));
+  auto control = payload("s18-e0-control.json");
+  control.role = "STAGE18_CAPTURE_CONTROL";
+  control.schema_identity = "cpu-prefetch-stage18-pilot-capture-control/1";
+  control.media_type = "application/json";
+  originals.push_back(std::move(control));
+  std::vector<
+      cpu_prefetch::protocol::Result<cpu_prefetch::runner::stage17::ArtifactBinding>>
+      results;
+  std::thread controller([&] {
+    for (const auto& value : originals)
+      results.push_back(publish(value));
+  });
+  controller.join();
+  ASSERT_EQ(results.size(), 6U);
+  for (std::size_t index = 0U; index < results.size(); ++index) {
+    ASSERT_TRUE(results[index]);
+    const auto& binding = results[index].value();
+    const auto& original = originals[index];
+    EXPECT_EQ(binding.role, original.role);
+    EXPECT_EQ(binding.schema_identity, original.schema_identity);
+    EXPECT_EQ(binding.media_type, original.media_type);
+    EXPECT_EQ(binding.file_name, original.file_name);
+    EXPECT_EQ(binding.size_bytes, original.bytes.size());
+    EXPECT_EQ(binding.sha256, cpu_prefetch::workload::sha256(original.bytes).hex());
+    std::ifstream file(root / original.file_name, std::ios::binary);
+    const std::string bytes{std::istreambuf_iterator<char>(file),
+                            std::istreambuf_iterator<char>()};
+    EXPECT_EQ(bytes, "SOFTWARE\0"s);
+    struct stat value{};
+    ASSERT_EQ(::stat((root / original.file_name).c_str(), &value), 0);
+    EXPECT_EQ(value.st_mode & 0777U, 0400U);
+  }
+  for (const auto* name :
+       {"s18-e0-checkpoint.json", "s18-native-session-ledger.json"}) {
+    auto value = payload(name);
+    value.role = "SOFTWARE_METADATA";
+    value.schema_identity = "SOFTWARE_METADATA/1";
+    value.media_type = "application/json";
+    ASSERT_TRUE(publish(std::move(value)));
+  }
+  EXPECT_EQ(fault.events.size(), 8U * 4U);
+  for (std::size_t index = 0U; index < fault.events.size(); index += 4U) {
+    EXPECT_EQ(fault.events[index], "write");
+    EXPECT_EQ(fault.events[index + 1U], "file-fsync");
+    EXPECT_EQ(fault.events[index + 2U], "writer-close");
+    EXPECT_EQ(fault.events[index + 3U], "directory-fsync");
+  }
+  EXPECT_FALSE(sink->failed());
+}
+TEST_F(DirectorySinkSoftware, SerializedConcurrentCallerCannotPoisonOrClearWriter) {
+  ASSERT_NO_FATAL_FAILURE(create_serialized());
+  std::promise<void> writing;
+  auto entered = writing.get_future();
+  std::latch release(1);
+  fault.reenter = [&] {
+    writing.set_value();
+    release.wait();
+  };
+  auto writer = std::async(std::launch::async, [&] { return publish(); });
+  const auto status = entered.wait_for(std::chrono::seconds(5));
+  if (status != std::future_status::ready) {
+    release.count_down();
+    static_cast<void>(writer.get());
+    FAIL() << "writer never reached the controlled write boundary";
+  }
+  auto contender = std::async(std::launch::async, [&] {
+    auto result = sink->publish(payload("contender"));
+    EXPECT_FALSE(sink->failed());
+    return result;
+  });
+  const auto rejected_without_waiting = contender.wait_for(std::chrono::seconds(5));
+  EXPECT_FALSE(sink->failed());
+  release.count_down();
+  const auto result = contender.get();
+  EXPECT_EQ(rejected_without_waiting, std::future_status::ready);
+  EXPECT_FALSE(result);
+  ASSERT_TRUE(writer.get());
+  EXPECT_FALSE(sink->failed());
+  EXPECT_EQ(raw(), "SOFTWARE\0"s);
+  EXPECT_FALSE(std::filesystem::exists(root / "contender"));
+  closed_original();
+  ASSERT_TRUE(publish(payload("after-controller")));
+}
+TEST_F(DirectorySinkSoftware, SerializedReentryRetainsFailureLatchAndPrefix) {
+  ASSERT_NO_FATAL_FAILURE(create_serialized());
+  fault.reenter = [&] { EXPECT_FALSE(sink->publish(payload("nested"))); };
+  EXPECT_FALSE(publish());
+  EXPECT_TRUE(sink->failed());
+  EXPECT_FALSE(publish(payload("after-failure")));
+  EXPECT_FALSE(std::filesystem::exists(root / "nested"));
+  EXPECT_FALSE(std::filesystem::exists(root / "after-failure"));
+  closed_original();
+}
+TEST_F(DirectorySinkSoftware, SerializedForkRejectsBeforeInheritedLockedMutex) {
+  ASSERT_NO_FATAL_FAILURE(create_serialized());
+  bool child_rejected = false;
+  fault.reenter = [&] {
+    const auto child = ::fork();
+    ASSERT_GE(child, 0);
+    if (child == 0)
+      ::_exit(sink->publish(payload("foreign")) ? 1 : 0);
+    int status{};
+    ASSERT_EQ(::waitpid(child, &status, 0), child);
+    child_rejected = WIFEXITED(status) && WEXITSTATUS(status) == 0;
+  };
+  ASSERT_TRUE(publish());
+  EXPECT_TRUE(child_rejected);
+  EXPECT_FALSE(sink->failed());
+  EXPECT_FALSE(std::filesystem::exists(root / "foreign"));
+}
+TEST_F(DirectorySinkSoftware, SerializedInvalidNameRetainsStrictFailureBehavior) {
+  ASSERT_NO_FATAL_FAILURE(create_serialized());
+  EXPECT_FALSE(publish(payload("../outside")));
+  EXPECT_TRUE(sink->failed());
+  EXPECT_TRUE(std::filesystem::is_empty(root));
+  EXPECT_FALSE(publish(payload("after-invalid")));
+}
+
 class DirectorySinkFailureSoftware : public DirectorySinkSoftware,
                                      public ::testing::WithParamInterface<std::string> {
 };
@@ -211,6 +374,24 @@ TEST_P(DirectorySinkFailureSoftware, KeepsWrittenPrefixClosesWriterAndNeverRetri
 INSTANTIATE_TEST_SUITE_P(ColdSyscalls, DirectorySinkFailureSoftware,
                          ::testing::Values("partial", "file-fsync", "close",
                                            "directory-fsync"));
+class DirectorySerializedSinkFailureSoftware
+    : public DirectorySinkSoftware,
+      public ::testing::WithParamInterface<std::string> {};
+TEST_P(DirectorySerializedSinkFailureSoftware,
+       KeepsWrittenPrefixClosesWriterAndNeverRetries) {
+  ASSERT_NO_FATAL_FAILURE(create_serialized());
+  fault.mode = GetParam();
+  EXPECT_FALSE(publish());
+  EXPECT_TRUE(sink->failed());
+  EXPECT_EQ(raw(), fault.mode == "partial" ? "SOF" : "SOFTWARE\0"s);
+  closed_original();
+  EXPECT_FALSE(publish(payload("must-not-be-created")));
+  EXPECT_FALSE(std::filesystem::exists(root / "must-not-be-created"));
+}
+INSTANTIATE_TEST_SUITE_P(ColdSyscalls, DirectorySerializedSinkFailureSoftware,
+                         ::testing::Values("partial", "file-fsync", "close",
+                                           "directory-fsync"));
+
 TEST_F(DirectorySinkSoftware, PostFsyncExpiredDeadlineKeepsDataButFails) {
   ASSERT_NO_FATAL_FAILURE(create());
   fault.expired_clock = limits.deadline_monotonic_ns;

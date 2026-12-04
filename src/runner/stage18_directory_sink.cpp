@@ -59,14 +59,24 @@ auto directory(int fd) -> struct stat {
        "fresh empty output directory required; no adoption");
 }
 } // namespace
-PilotDirectorySink::PilotDirectorySink(int fd, PilotDirectorySinkLimits limits)
+PilotDirectorySink::PilotDirectorySink(int fd, PilotDirectorySinkLimits limits,
+                                       bool serialized)
     : directory_(fd), pid_(::getpid()), thread_(std::this_thread::get_id()),
-      limits_(limits) {
+      limits_(limits), serialized_(serialized) {
   const auto value = directory(fd);
   device_ = value.st_dev;
   inode_ = value.st_ino;
 }
 auto PilotDirectorySink::create(int fd, PilotDirectorySinkLimits limits)
+    -> protocol::Result<std::shared_ptr<PilotDirectorySink>> {
+  return create_impl(fd, limits, false);
+}
+auto PilotDirectorySink::create_serialized(int fd, PilotDirectorySinkLimits limits)
+    -> protocol::Result<std::shared_ptr<PilotDirectorySink>> {
+  return create_impl(fd, limits, true);
+}
+auto PilotDirectorySink::create_impl(int fd, PilotDirectorySinkLimits limits,
+                                     bool serialized)
     -> protocol::Result<std::shared_ptr<PilotDirectorySink>> {
   int owned = -1;
   try {
@@ -81,8 +91,8 @@ auto PilotDirectorySink::create(int fd, PilotDirectorySinkLimits limits)
     empty_directory(fd);
     owned = ::fcntl(fd, F_DUPFD_CLOEXEC, 3);
     need(owned > 2, "output directory duplication failed");
-    auto sink =
-        std::unique_ptr<PilotDirectorySink>(new PilotDirectorySink(owned, limits));
+    auto sink = std::unique_ptr<PilotDirectorySink>(
+        new PilotDirectorySink(owned, limits, serialized));
     owned = -1;
     sink->guard();
     return protocol::Result<std::shared_ptr<PilotDirectorySink>>::success(
@@ -98,7 +108,7 @@ PilotDirectorySink::~PilotDirectorySink() noexcept {
   static_cast<void>(::close(directory_));
 }
 void PilotDirectorySink::guard() {
-  need(::getpid() == pid_ && std::this_thread::get_id() == thread_,
+  need(::getpid() == pid_ && (serialized_ || std::this_thread::get_id() == thread_),
        "publication owner PID/thread differs");
   need(!failed_, "publication owner stopped; no retry");
   const auto value = directory(directory_);
@@ -112,10 +122,14 @@ void PilotDirectorySink::guard() {
 auto PilotDirectorySink::publish(stage17::ArtifactPayload payload)
     -> protocol::Result<stage17::ArtifactBinding> {
   int output = -1;
+  std::unique_lock<std::recursive_mutex> publication_lock(publication_,
+                                                          std::defer_lock);
   try {
-    // Foreign-thread calls cannot race or mutate the actual owner's latch.
-    need(::getpid() == pid_ && std::this_thread::get_id() == thread_,
+    // Reject a fork before touching its inherited mutex. The default factory
+    // also retains strict thread ownership; the capture factory opts in.
+    need(::getpid() == pid_ && (serialized_ || std::this_thread::get_id() == thread_),
          "publication owner PID/thread differs");
+    need(publication_lock.try_lock(), "concurrent publication forbidden");
     guard();
     need(!busy_, "reentrant publication forbidden");
     busy_ = true;
@@ -174,7 +188,9 @@ auto PilotDirectorySink::publish(stage17::ArtifactPayload payload)
          std::move(payload.media_type), std::move(payload.file_name),
          payload.bytes.size(), digest});
   } catch (const std::exception& e) {
-    if (::getpid() == pid_ && std::this_thread::get_id() == thread_) {
+    // An unowned competing call must not clear busy_ or poison the active
+    // publisher. Recursive calls own the lock and still stop the outer call.
+    if (publication_lock.owns_lock()) {
       failed_ = true;
       busy_ = false;
     }

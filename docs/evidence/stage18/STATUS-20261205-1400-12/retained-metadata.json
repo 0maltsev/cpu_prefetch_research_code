@@ -1,0 +1,53 @@
+{
+  "analysis_limits": {
+    "maximum_checkpoint_bytes": 16777216,
+    "maximum_metadata_bytes": 8388608,
+    "maximum_metadata_nodes": 2000000,
+    "maximum_original_bytes": 8589934592,
+    "maximum_record_count": 1048576,
+    "maximum_schedule_payload_bytes": 268435456
+  },
+  "free_bytes": 5927199744000,
+  "observed_utc": "2026-12-05T11:02:20.128916+00:00",
+  "raw_files": [
+    {
+      "file_name": "s18-e0-warmup-producer.bin",
+      "links": 1,
+      "size_bytes": 350663544,
+      "uid": 0
+    },
+    {
+      "file_name": "s18-e0-warmup-consumer.bin",
+      "links": 1,
+      "size_bytes": 267172224,
+      "uid": 0
+    },
+    {
+      "file_name": "s18-e0-measurement-producer.bin",
+      "links": 1,
+      "size_bytes": 70199808,
+      "uid": 0
+    },
+    {
+      "file_name": "s18-e0-measurement-consumer.bin",
+      "links": 1,
+      "size_bytes": 53485568,
+      "uid": 0
+    },
+    {
+      "file_name": "s18-e0-node-order.bin",
+      "links": 1,
+      "size_bytes": 4104,
+      "uid": 0
+    },
+    {
+      "file_name": "s18-e0-control.json",
+      "links": 1,
+      "size_bytes": 16799329,
+      "uid": 0
+    }
+  ],
+  "raw_hashes_recomputed": false,
+  "raw_payloads_read": false,
+  "raw_total_bytes": 758324577
+}

@@ -1,0 +1,24 @@
+{
+  "artifacts": {
+    "observed-status.json": "52551a709a41f3e87d51647c8e67bd247286eaa582e219affc4281518c25eda9",
+    "read_retained_metadata.py": "b04d8cc3383b8a440ea688e82f2e071c27d4c825063da5737be33674517e7644",
+    "read_status.py": "70f173130e595d0f90d4f3dec39c62411c35127bcb829ac5554d23e194b466b4",
+    "retained-metadata.json": "1c858e5eda1791e222459ad93fe293fcc3b1c5644f3cb23cca88c874beada90d"
+  },
+  "captures_acknowledged": 0,
+  "invocation": "1bf088adddde4a46b369cc3661d576fe",
+  "live_authority": false,
+  "native_first_capture_complete": true,
+  "observed_utc": "2026-12-05T11:00:18.510597+00:00",
+  "q15_passed": true,
+  "raw_bytes_present": 758324577,
+  "raw_files_present": 6,
+  "raw_hashes_recomputed": false,
+  "raw_payloads_transferred": false,
+  "repair_performed": false,
+  "restart_performed": false,
+  "restoration_verified": true,
+  "selected_clock_pairs_passed": 2,
+  "source_replays_passed": 72,
+  "status": "STOPPED_FIRST_CHECKPOINT_QUOTA_MISMATCH_VERIFIED"
+}

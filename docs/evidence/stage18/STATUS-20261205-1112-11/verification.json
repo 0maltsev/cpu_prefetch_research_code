@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "observed-status.json": "17c9667282a8466acd379bb549def90021af0d732c1f566ea765c6b533297ab8",
+    "read_status.py": "9e563a9ee09ff2b38c0806fa1bbf7a56e47faa30482920a8e092bbd8037949aa",
+    "verify_status.py": "c58bba47298fdba979c6b470588ed8be733b1ffc3ae24b8c88bb4e2f337149ed"
+  },
+  "captures": 0,
+  "invocation": "61ef33ece33f48899d8cc17b22374b17",
+  "live_authority": false,
+  "observed_utc": "2026-12-05T08:12:37.624486+00:00",
+  "repair_performed": false,
+  "restart_performed": false,
+  "restoration_verified": true,
+  "selected_clock_pairs_passed": 2,
+  "source_replay_passed": 72,
+  "status": "STOPPED_Q15_MINOR_FAULT_BEFORE_COLLECTION_VERIFIED"
+}

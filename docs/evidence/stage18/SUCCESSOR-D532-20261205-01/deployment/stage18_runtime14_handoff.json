@@ -1,0 +1,77 @@
+{
+  "artifacts": {
+    "commands": {
+      "path": "/tmp/stage18_runtime14_commands.txt",
+      "sha256": "4b5002c9611fbd84522bbdbc4b3f2a6ac5732107a846d68be056473cfcead557"
+    },
+    "hashlist": {
+      "path": "/tmp/stage18_runtime14_scripts.sha256",
+      "sha256": "2f577271e48a9be001be54e0e07788fd774d4bf5db44958d2fda2c84f2f2595c"
+    },
+    "instructions": {
+      "path": "/tmp/stage18_runtime14_instructions.txt",
+      "sha256": "2804f5acf0f433ab6ee6bfc7209288d08a8e5e6470fb631bc917e2ac82ea7a6b"
+    },
+    "review": {
+      "path": "/tmp/stage18_runtime14_review.json",
+      "sha256": "dad39c4c56bd71b708c6b93cb39aa316307567facb4f080a54e3cbacd0a66ed7"
+    }
+  },
+  "candidate_selection_performed": false,
+  "declaration_sha256": "8baf0ec06696a36b116a92d42a1f12fbc0b76c2aacea7661499dd06005dc7d9b",
+  "external_extra_files_required": [],
+  "history": {
+    "catalog_sha256": "a9eab1a2661aee2f817cf213c7bc7e7abe237989f9728716617bed0b68d23484",
+    "diagnostics": 7,
+    "directories": 30,
+    "files": 706
+  },
+  "integration_blockers": [],
+  "native_build_or_execution": false,
+  "profile": 6,
+  "remaining_launch_prerequisites": [
+    "Main final owner/integration checks and clean OP commit/archive",
+    "Actual root43 SOFTWARE qualification and706/30/7 historical installation",
+    "Fresh successful no-Window CHECK before separate SWITCH; refreshed complete ETA and scoped admission before any RUN"
+  ],
+  "scientific_source_generation_performed": false,
+  "scripts": [
+    {
+      "path": "/tmp/qualify_stage18_operator_d532.py",
+      "sha256": "d3ce46e3df9e2f8f259638fcd3568609fe901dc98bea28b6d47c95e756908933",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/install_stage18_operator_d532.py",
+      "sha256": "f1adc87164cd07692f6dbabcf538d6572eac37f2f0faf00476a609274afaf753",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/check_stage18_service_d532.py",
+      "sha256": "ea0758fb3d8c9fca511aefdc02c4e9ddad7181529985df9766c98a6db5c66dfc",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/arm_stage18_restart_d532.py",
+      "sha256": "6b80234574ab0ef56416f61bcc3f2ea9dc6ecfd79f1a45829f6329e7c405ecba",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/start_stage18_service_d532.py",
+      "sha256": "1eaa2298bc86f9e3965b71ec330ea2cdad88f49115f10ebf2db2f949ef29ad69",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/capture_stage18_restart_d532.py",
+      "sha256": "a12c1e74403247acc914653fc248ed6a4577e0e8a04ac8a36e6d3cb70725c674",
+      "syntax": "COMPILED_ONLY"
+    }
+  ],
+  "software_labels": 43,
+  "source_mode": "FRESH_BANK_D532",
+  "stand_writes_or_jobs_started": false,
+  "static_binding_checks": 105,
+  "status": "FROZEN_STATIC_REVIEW_PASS",
+  "tampered_file_rejection_trials": 28,
+  "transport_required": "six *_d532.py scripts plus exact clean source.tar.gz; existing7images/libs/LICENSE unchanged"
+}

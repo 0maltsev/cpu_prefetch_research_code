@@ -21,11 +21,11 @@ import tempfile
 import threading
 import time
 
-PACKAGE=Path('/opt/cpu-prefetch-stage18-demo-13')
+PACKAGE=Path('/opt/cpu-prefetch-stage18-demo-14')
 SOURCE=PACKAGE/'source'
 NATIVE=PACKAGE/'native'
 DATA=Path('/var/lib/cpu-prefetch-stage18')
-CAMPAIGN=DATA/'stage18-demo-13'
+CAMPAIGN=DATA/'stage18-demo-14'
 PREDECESSOR=DATA/'stage18-demo-04'
 STOPPED_ATTEMPT=DATA/'stage18-demo-05'
 LAST_STOPPED_ATTEMPT=DATA/'stage18-demo-06'
@@ -68,8 +68,18 @@ PRIOR_FILES={
     'clock-qualification/far/clock-raw.json':'e9ec4e3d237f4ecfa9f54d4222329d59639fb27335a87eae48d756074694c3e3',
     'platform/normal-restoration.json':'d7c1314dccf395de21d0658a0226e3df46dd59cfd7d637262a22efe0e7a1da34',
 }
-PLAN='config/stage18/candidates/demo360-restart13-20261205/service-plan.json'
-DECLARATION='config/stage18/candidates/demo360-20261202-01/declaration.json'
+PLAN='config/stage18/candidates/demo360-d532-20261205/service-plan.json'
+LEGACY_DECLARATION='config/stage18/candidates/demo360-20261202-01/declaration.json'
+DECLARATION='config/stage18/candidates/demo360-d532-20261205/declaration.json'
+DECLARATION_SHA256='8baf0ec06696a36b116a92d42a1f12fbc0b76c2aacea7661499dd06005dc7d9b'
+SOURCE_MODE='FRESH_BANK_D532'
+SUCCESSOR='docs/evidence/stage18/SUCCESSOR-D532-20261205-01'
+HISTORY_CATALOG=SUCCESSOR+'/history-catalog.json'
+HISTORY_CATALOG_SHA256='a9eab1a2661aee2f817cf213c7bc7e7abe237989f9728716617bed0b68d23484'
+FREEZE_SHA256='95cd8fa9422e619b482f2b0bd74eeac4ef66b32323a2b96f08fc0e65680769db'
+AMENDMENT='docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-EXPLORATORY-DEMO-v8-D532.md'
+AMENDMENT_SHA256='a69901dd6ac6280ac8cf6f3169a079fc40324137f2fcacbdbb26a3bcddb09756'
+OWNER_SHA256='a39a35bba4eeca6a78aaf55ca4b1bd93f08c59c73d098b53335a3ad1e8720b02'
 NATIVE_REVISION='aaac33b769c525698e450766a400c70fc6b21815'
 CLOCK_REVISION='5f7b1e85ad48479f8b148b472c5920dda9db7e52'
 CLOCK_IMAGE='cpu_prefetch_q15_clock_qualification_tool'
@@ -85,7 +95,7 @@ PYTHON=Path('/usr/bin/python3.14')
 KEY=Path('/home/omaltsev/.ssh/id_ed25519')
 SIGNATURE_NAMESPACE='stage17-owner-acceptance'
 SIGNATURE_PRINCIPAL='maltsev.oiu@phystech.edu'
-PROFILE_SCHEMA='cpu-prefetch-stage18-demo-service-profile/5'
+PROFILE_SCHEMA='cpu-prefetch-stage18-demo-service-profile/6'
 PLAN_SCHEMA='cpu-prefetch-stage18-demo-service-plan/3'
 MAX_PROFILE=8*1024**2
 MAX_ENTRIES=20000
@@ -173,12 +183,13 @@ def authenticate(expected,action):
     raw=read(PACKAGE/'profile.json',MAX_PROFILE,deadline);need(sha(raw)==expected,'external profile binding differs')
     profile=parse(raw)
     need(type(profile) is dict and set(profile)=={'schema_version','operator_revision','native_revision','worker_revision','runner_revision','files','interpreter','plan_sha256',
-         'clock_policy','clock_policy_sha256'},
+         'clock_policy','clock_policy_sha256','source_mode','declaration_sha256'},
          'exact installed profile fields required')
     need(re.fullmatch('[0-9a-f]{40}',WORKER_REVISION) is not None
          and re.fullmatch('[0-9a-f]{40}',RUNNER_REVISION) is not None
          and profile['schema_version']==PROFILE_SCHEMA and profile['native_revision']==NATIVE_REVISION
          and profile['worker_revision']==WORKER_REVISION and profile['runner_revision']==RUNNER_REVISION
+         and profile['source_mode']==SOURCE_MODE and profile['declaration_sha256']==DECLARATION_SHA256
          and re.fullmatch('[0-9a-f]{40}',profile['operator_revision']),'clean operator/native component identities required')
     need(type(profile['files']) is list and 0<len(profile['files'])<=MAX_ENTRIES,'bounded complete package manifest required')
     seen=set()
@@ -294,7 +305,8 @@ class Prepared:
     """Actual preflight owner, retaining its exclusive namespace lease."""
     def _state(self):
         return canonical(dict(plan=self.plan,trust=self.trust,profile=self.profile,predecessor=self.prior_epochs,
-            retained_owner=id(self.retained_bank)))
+            retained_owner=id(self.retained_bank),directories=getattr(self,'prior_directories',{}),
+            diagnostics=getattr(self,'prior_diagnostics',{})))
 
     def _guard(self):
         need(self.pid==os.getpid() and self.thread==threading.get_ident() and not self.closed,'same live admission owner required')
@@ -304,34 +316,43 @@ class Prepared:
         need(list(epoch((PACKAGE/'profile.json').stat(follow_symlinks=False)))==self.profile['_profile_epoch'],
              'original installed profile changed')
         if self.permit_epoch is not None:
-            need(epoch((DATA/'source-admission-13.json').stat(follow_symlinks=False))==self.permit_epoch,
+            need(epoch((DATA/'source-admission-14.json').stat(follow_symlinks=False))==self.permit_epoch,
                  'original prospective source permission changed')
         self.base.view()
         if self.retained_bank is not None:
             self.retained_bank.check(time.monotonic_ns()+30*NS)
-            for name,binding in self.prior_epochs.items():
-                if name=='original-source-admission':path=DATA/'source-admission-04.json'
-                elif name=='stopped05-reservation':path=DATA/'source-admission-05.json'
-                elif name=='stopped06-reservation':path=DATA/'source-admission-06.json'
-                elif name=='retention12-reservation':path=DATA/'source-admission-12.json'
-                elif name.startswith('retention12-raw/'):path=RETENTION_STOPPED_ATTEMPT/'native'/name.removeprefix('retention12-raw/')
-                elif name.startswith('retention12/'):path=RETENTION_STOPPED_ATTEMPT/name.removeprefix('retention12/')
-                elif name=='q15stopped11-reservation':path=DATA/'source-admission-11.json'
-                elif name.startswith('q15stopped11/'):path=NEXT_Q15_STOPPED_ATTEMPT/name.removeprefix('q15stopped11/')
-                elif name=='handoff10-reservation':path=DATA/'source-admission-10.json'
-                elif name.startswith('handoff10-raw/'):path=HANDOFF_STOPPED_ATTEMPT/'native'/name.removeprefix('handoff10-raw/')
-                elif name.startswith('handoff10/'):path=HANDOFF_STOPPED_ATTEMPT/name.removeprefix('handoff10/')
-                elif name=='q15stopped09-reservation':path=DATA/'source-admission-09.json'
-                elif name.startswith('q15stopped09/'):path=Q15_STOPPED_ATTEMPT/name.removeprefix('q15stopped09/')
-                elif name=='collection08-reservation':path=DATA/'source-admission-08.json'
-                elif name.startswith('collection08/'):path=COLLECTION_STOPPED_ATTEMPT/name.removeprefix('collection08/')
-                elif name=='prestart07-reservation':path=DATA/'source-admission-07.json'
-                elif name.startswith('prestart07/'):path=PRESTART_STOPPED_ATTEMPT/name.removeprefix('prestart07/')
-                elif name.startswith('stopped06/'):path=LAST_STOPPED_ATTEMPT/name.removeprefix('stopped06/')
-                elif name.startswith('d521/'):path=DATA/'diagnostics-d521'/name.removeprefix('d521/')
-                elif name.startswith('stopped05/'):path=STOPPED_ATTEMPT/name.removeprefix('stopped05/')
-                else:path=PREDECESSOR/name
-                need(list(epoch(protected(path)))==binding,'preserved predecessor metadata changed')
+        for name,binding in self.prior_epochs.items():
+            if name.startswith('history/'):path=DATA/_leaf(name.removeprefix('history/'))
+            elif name=='original-source-admission':path=DATA/'source-admission-04.json'
+            elif name=='stopped05-reservation':path=DATA/'source-admission-05.json'
+            elif name=='stopped06-reservation':path=DATA/'source-admission-06.json'
+            elif name=='retention12-reservation':path=DATA/'source-admission-12.json'
+            elif name.startswith('retention12-raw/'):path=RETENTION_STOPPED_ATTEMPT/'native'/name.removeprefix('retention12-raw/')
+            elif name.startswith('retention12/'):path=RETENTION_STOPPED_ATTEMPT/name.removeprefix('retention12/')
+            elif name=='q15stopped11-reservation':path=DATA/'source-admission-11.json'
+            elif name.startswith('q15stopped11/'):path=NEXT_Q15_STOPPED_ATTEMPT/name.removeprefix('q15stopped11/')
+            elif name=='handoff10-reservation':path=DATA/'source-admission-10.json'
+            elif name.startswith('handoff10-raw/'):path=HANDOFF_STOPPED_ATTEMPT/'native'/name.removeprefix('handoff10-raw/')
+            elif name.startswith('handoff10/'):path=HANDOFF_STOPPED_ATTEMPT/name.removeprefix('handoff10/')
+            elif name=='q15stopped09-reservation':path=DATA/'source-admission-09.json'
+            elif name.startswith('q15stopped09/'):path=Q15_STOPPED_ATTEMPT/name.removeprefix('q15stopped09/')
+            elif name=='collection08-reservation':path=DATA/'source-admission-08.json'
+            elif name.startswith('collection08/'):path=COLLECTION_STOPPED_ATTEMPT/name.removeprefix('collection08/')
+            elif name=='prestart07-reservation':path=DATA/'source-admission-07.json'
+            elif name.startswith('prestart07/'):path=PRESTART_STOPPED_ATTEMPT/name.removeprefix('prestart07/')
+            elif name.startswith('stopped06/'):path=LAST_STOPPED_ATTEMPT/name.removeprefix('stopped06/')
+            elif name.startswith('d521/'):path=DATA/'diagnostics-d521'/name.removeprefix('d521/')
+            elif name.startswith('stopped05/'):path=STOPPED_ATTEMPT/name.removeprefix('stopped05/')
+            else:path=PREDECESSOR/name
+            need(list(epoch(protected(path)))==binding,'preserved predecessor metadata changed')
+
+        for name,binding in getattr(self,'prior_directories',{}).items():
+            path=DATA/_leaf(name)
+            need(list(epoch(protected(path,directory=True)))==binding['epoch']
+                 and sorted(os.listdir(path))==binding['names'],'preserved predecessor directory changed')
+        for name,binding in getattr(self,'prior_diagnostics',{}).items():
+            path=DATA/_leaf(name);protected(path.parent,directory=True)
+            need(list(epoch(path.stat(follow_symlinks=False)))==binding,'preserved legacy diagnostic changed')
 
     def sign(self,path):
         self._guard();need(path.parent==CAMPAIGN/'q15-qualification' and path.name in
@@ -402,8 +423,7 @@ def _preflight(result,deadline):
          and result.profile['clock_policy_sha256']==plan['clock_policy_sha256'],'authenticated plan policy differs')
     result.measured_budget=plans.verify_evidence(plan,SOURCE,deadline)
     raw=read(SOURCE/DECLARATION,2*1024**2,deadline)
-    need(len(raw)==905880 and sha(raw)=='60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97','frozen declaration differs')
-    result.declaration=inputs.verify(parse(raw),deadline_ns=deadline)
+    result.declaration=_fresh_declaration(result.profile,deadline)
     data_info=protected(DATA,directory=True);need(stat.S_IMODE(data_info.st_mode)==0o700,'private data parent required')
     need(not os.path.lexists(CAMPAIGN),'campaign already attempted; no adoption or reset')
     result.lock=os.open(DATA/'admission.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
@@ -421,21 +441,14 @@ def _preflight(result,deadline):
          'source-admission-09.json','source-admission-09.json.sig','stage18-demo-09',
          'source-admission-10.json','source-admission-10.json.sig','stage18-demo-10',
          'source-admission-11.json','source-admission-11.json.sig','stage18-demo-11',
-         'source-admission-12.json','source-admission-12.json.sig','stage18-demo-12'},
+         'source-admission-12.json','source-admission-12.json.sig','stage18-demo-12',
+         'source-admission-13.json','source-admission-13.json.sig','stage18-demo-13'},
          'only the exact preserved predecessor and fresh replacement namespace are admissible')
     diagnostics=DATA/'diagnostics-d513'
     need(stat.S_IMODE(protected(diagnostics,directory=True).st_mode)==0o700 and
          not Path('/sys/fs/cgroup/cpu-prefetch-recovery-stage18-clock-diag-d513.service').exists(),
          'retained private diagnostics and completed diagnostic restoration required')
-    _retained_predecessor(result,deadline)
-    _stopped_attempt(result,deadline)
-    _last_stopped_attempt(result,deadline)
-    _prestart_stopped_attempt(result,deadline)
-    _collection_stopped_attempt(result,deadline)
-    _q15_stopped_attempt(result,deadline)
-    _handoff_stopped_attempt(result,deadline)
-    _next_q15_stopped_attempt(result,deadline)
-    _retention_stopped_attempt(result,deadline)
+    _fresh_predecessors(result,deadline)
     import stage18_demo_platform_v1 as platform
     script=platform.stop_post_script()
     result.preflight_supervision=platform.verify_supervision(recovery_script=layouts.runtime.ImageBinding(
@@ -1215,25 +1228,149 @@ def _retention_stopped_attempt(result,deadline):
     before(deadline)
 
 
+def _fresh_declaration(profile,deadline):
+    """Authenticate the approved frozen successor; never select seeds or author schedules."""
+    need(profile.get('source_mode')==SOURCE_MODE and profile.get('declaration_sha256')==DECLARATION_SHA256,
+         'explicit frozen fresh-bank profile required')
+    need(sha(read(SOURCE/AMENDMENT,65536,deadline))==AMENDMENT_SHA256
+         and sha(read(SOURCE/SUCCESSOR/'owner-instruction.json',65536,deadline))==OWNER_SHA256,
+         'exact prospective D532 approval required')
+    raw=read(SOURCE/SUCCESSOR/'freeze.json',2*1024**2,deadline)
+    need(sha(raw)==FREEZE_SHA256,'exact D532 freeze required');freeze=parse(raw)
+    need(freeze['status']=='FROZEN_NEW_EXPLORATORY_DECLARATION' and freeze['previous_captures_in_new_dataset']==0
+         and freeze['selected_candidate']==0 and freeze['all_contexts']==12 and freeze['all_captures']==360,
+         'complete distinct frozen successor required')
+    seen=set()
+    for row in freeze['files']:
+        name=str(_leaf(row['path']));need(name not in seen,'duplicate successor freeze member');seen.add(name)
+        content=read(SOURCE/name,2*1024**2,deadline)
+        need(len(content)==row['size_bytes'] and sha(content)==row['sha256'],'frozen successor evidence differs: '+name)
+    need({DECLARATION,AMENDMENT,SUCCESSOR+'/owner-instruction.json',SUCCESSOR+'/candidate-0.json',
+          'config/stage18/candidates/demo360-d532-20261205/entropy.json',
+          'config/stage18/candidates/demo360-d532-20261205/source-envelope.json'}<=seen,
+         'complete successor freeze closure required')
+    raw=read(SOURCE/DECLARATION,2*1024**2,deadline)
+    need(len(raw)==925510 and sha(raw)==DECLARATION_SHA256,'frozen successor declaration differs')
+    import stage18_demo_input_v1 as inputs
+    declaration=inputs.verify(parse(raw),deadline_ns=deadline)
+    need((declaration['declaration_id'],declaration['build_id'],declaration['platform_id'])==
+         ('DEMO360-D532-20261205-01','DEMO-D532-01','CPU-PREFETCH-V5'),'separate D532 identities required')
+    legacy_raw=read(SOURCE/LEGACY_DECLARATION,2*1024**2,deadline)
+    need(sha(legacy_raw)=='60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97','legacy declaration differs')
+    legacy=parse(legacy_raw)
+    def namespaces(value):
+        return set(value['randomization']['namespaces'])|{r['namespace_id'] for r in value['schedules']}|{
+            r[k] for r in value['shared_contexts'] for k in ('arena_namespace','node_order_namespace')}
+    need(not namespaces(declaration)&namespaces(legacy)
+         and not {r['seed_hex'] for r in declaration['block_inputs']}&{r['seed_hex'] for r in legacy['block_inputs']}
+         and not {r[k] for r in declaration['captures'] for k in ('run_id','warmup_run_id')}&{
+             r[k] for r in legacy['captures'] for k in ('run_id','warmup_run_id')},'successor identities/seeds overlap old study')
+    identity=profile['_plan']['identity'];session='STAGE18-DEMO360-D532-20261205-01'
+    need(identity==dict(session_id=session,family_id=session+'/FAMILY',namespace_id=
+         '2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01'),
+         'successor plan identity differs')
+    need(profile['_plan']['allowances_ns']['source_author']==profile['_plan']['allowances_ns']['source_verify']==5400*NS,
+         'original stand-only fresh source allowances required')
+    return declaration
+
+
+def _fresh_predecessors(result,deadline):
+    """Verify historical custody independently; never create or adopt a retained source owner."""
+    need(result.retained_bank is None,'fresh-bank successor cannot adopt a retained source owner')
+    raw=read(SOURCE/HISTORY_CATALOG,2*1024**2,deadline)
+    need(sha(raw)==HISTORY_CATALOG_SHA256,'exact historical custody catalog required');catalog=parse(raw)
+    need(catalog['schema_version']=='cpu-prefetch-stage18-d532-historical-custody/1'
+         and len(catalog['files'])==706 and len(catalog['directories'])==30 and len(catalog['diagnostics'])==7,
+         'complete historical file/directory catalog required')
+    result.prior_epochs={};result.prior_directories={};result.prior_diagnostics={}
+    for name,row in catalog['files'].items():
+        before(deadline);path=DATA/_leaf(row['path']);info=protected(path)
+        if 'mode' in row:need(stat.S_IMODE(info.st_mode)==row['mode'],'historical protected mode differs')
+        binding=_hash_file(path,row['maximum_bytes'],deadline)
+        need(binding['sha256']==row['sha256'] and ('size_bytes' not in row or binding['size_bytes']==row['size_bytes']),
+             'historical bytes differ: '+row['path'])
+        need(epoch(protected(path))==epoch(info),'historical file changed during admission')
+        result.prior_epochs[name]=list(epoch(info))
+    for name,names in catalog['directories'].items():
+        before(deadline);path=DATA/_leaf(name);info=protected(path,directory=True)
+        need(sorted(os.listdir(path))==names,'historical directory inventory differs: '+name)
+        result.prior_directories[name]=dict(epoch=list(epoch(info)),names=names)
+    for name,row in catalog['diagnostics'].items():
+        before(deadline);path=DATA/_leaf(name);protected(path.parent,directory=True);info=path.stat(follow_symlinks=False)
+        need(stat.S_ISREG(info.st_mode) and info.st_uid==row['uid'] and info.st_nlink==row['links']==1
+             and stat.S_IMODE(info.st_mode)==row['mode'] and info.st_size==row['size_bytes'],
+             'legacy diagnostic stat differs')
+        result.prior_diagnostics[name]=list(epoch(info))
+    root=DATA/'stage18-demo-13'
+    def document(name):return parse(read(root/name,2*1024**2,deadline))
+    terminal=document('controller/terminal.json');scope=terminal['scope'];process=terminal['native_process']
+    need(scope['declaration_sha256']=='60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97'
+         and terminal['status']=='FAILED_STOPPED' and terminal['captures_acknowledged']==4
+         and terminal['failure']=='Stage18 checkpoint channel: channel closed or interrupted'
+         and terminal['final_custody_verified'] is False and terminal['formal_d402_credit'] is False
+         and process['native_start_grant_sent'] is True and process['supervisor_released'] is True
+         and process['returncode']==1 and process['cleanup']['leader_reaped'] is True
+         and process['cleanup']['process_group_gone'] is True and process['cleanup']['cleanup_deadline_overrun'] is False,
+         'exact incomplete stopped predecessor13 required')
+    restored=document('platform/normal-restoration.json')
+    need(not restored['errors'] and restored['compaction_restoration_verified'] is True
+         and {r['cpu'] for r in restored['hardware']}=={0,1,8}
+         and all(r['verified'] is True and r['observed_value']==r['expected_value']==0 for r in restored['hardware'])
+         and all(restored['isolation'][k] is True for k in ('cpu_isolation_restoration_verified',
+             'controller_affinity_restoration_verified','maintenance_restoration_verified')),
+         'predecessor13 restoration differs')
+    ordinals=set();objects=set()
+    for name,expected in catalog['archives'].items():
+        manifest=document(name);ordinal=manifest['binding']['execution_ordinal'];ordinals.add(ordinal)
+        need(ordinal==expected['execution_ordinal'] and manifest['capture_validity_verified'] is False
+             and manifest['execution_authority'] is False and len(manifest['objects'])==8,
+             'historical archive manifest differs')
+        need(all(manifest['binding'][k]==scope[k] for k in scope),'historical archive scope differs')
+        for obj in manifest['objects']:
+            path='store/objects/'+str(_leaf(obj['file_name']));objects.add(path)
+            pin=catalog['files']['history/stage18-demo-13/'+path]
+            need(obj['physical']=={k:pin[k] for k in ('sha256','size_bytes')} and path in expected['objects'],
+                 'historical archive object binding differs')
+        tx=manifest['transaction_id'];receipt=document('store/receipts/'+tx+'.json')
+        released=document('store/release-receipts/'+tx+'.json')
+        need(receipt['status']=='VERIFIED_BYTES_ONLY' and receipt['manifest']['sha256']==
+             catalog['files']['history/stage18-demo-13/'+name]['sha256']
+             and released['release_completed'] is True and receipt['capture_validity_verified'] is False
+             and released['execution_authority'] is False,'historical archive receipt differs')
+        need(document('controller/capture-'+str(ordinal)+'.json')['final_custody_verified'] is False,
+             'old capture cannot establish successor custody')
+    need(ordinals=={0,1,2,3} and len(objects)==32,'all four historical archives required')
+    import stage18_demo_platform_v1 as platform
+    observed=platform._systemctl('show','cpu-prefetch-stage18-demo-operator-13.service',
+        '--property=ActiveState,MainPID,ControlPID,InvocationID,ExecMainStatus',deadline=deadline)
+    need(dict(line.split('=',1) for line in observed.splitlines())==catalog['unit'],
+         'predecessor13 is not the stopped original invocation')
+    need(result.retained_bank is None,'historical custody cannot become successor source ownership')
+    before(deadline)
+
+
 def _source_permission(result,data_info,deadline):
     before(deadline)
+    need(result.profile['source_mode']==SOURCE_MODE and result.profile['declaration_sha256']==DECLARATION_SHA256,
+         'explicit frozen fresh-bank source permission required')
     declaration_sha=sha(canonical(result.declaration))
     need(declaration_sha==result.budget.snapshot()['bindings']['declaration_sha256'],
          'source permission must bind the actual approved declaration')
     names=result.declaration['randomization']['namespaces']+[row['namespace_id'] for row in result.declaration['schedules']]+[
         row[key] for row in result.declaration['shared_contexts'] for key in ('arena_namespace','node_order_namespace')]
     need(len(names)==len(set(names))==101,'all prospective source and arena namespaces required')
-    permission=dict(schema_version='cpu-prefetch-stage18-demo-prospective-source-admission/13',
+    permission=dict(schema_version='cpu-prefetch-stage18-demo-prospective-source-admission/14',
         profile_sha256=result.profile_sha256,
         clock_policy=result.profile['clock_policy'],clock_policy_sha256=result.profile['clock_policy_sha256'],
         declaration_sha256=declaration_sha,original_seven_sha256=result.original_seven_sha256,
         budget_sha256=result.budget.sha256,data_parent_identity=[data_info.st_dev,data_info.st_ino],
         prospective_namespace_ids=names,
-        history_scope='D523_EXPLORATORY_CLOCK_V3_RETAINED_SOURCES_FROM_STOPPED_RUNTIME04',source_permission='DEMO360_ONLY_ONCE',
+        history_scope='D532_SEPARATE_EXPLORATORY_FRESH_BANK_OLD_CAPTURES_EXCLUDED',source_permission='DEMO360_ONLY_ONCE',
+        source_mode=SOURCE_MODE,declaration_id=result.declaration['declaration_id'],build_id=result.declaration['build_id'],
         automatic_retry_allowed=False,observed_resources=result.observed_resources)
     result.namespace_admission_sha256=sha(canonical(permission))
     if result.profile['_action']=='run':
-        path=DATA/'source-admission-13.json'
+        path=DATA/'source-admission-14.json'
         need(_save(path,permission)==result.namespace_admission_sha256,'prospective admission bytes differ')
         _signed(path,result.trust,deadline)
         result.permit_epoch=epoch(path.stat(follow_symlinks=False))

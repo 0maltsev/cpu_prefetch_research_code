@@ -1,0 +1,10 @@
+{
+  "failed_evidence_deleted": false,
+  "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-retention-d531/source.tar.gz",
+  "removed": true,
+  "removed_realtime_ns": 1796471193834303418,
+  "scientific_raw_deleted": false,
+  "sha256": "23858f52dbd964b169e7a526650af03c98d9f3205878559928b55a0e6f23a833",
+  "size_bytes": 71921012,
+  "verified_installation_sha256": "4f90d04a1fffb7dfc14e67d2882bc9569d8715818fe1ce1e9fce52a48432ce08"
+}

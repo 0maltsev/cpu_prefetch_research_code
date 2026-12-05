@@ -1,0 +1,31 @@
+{
+  "all_180_settings_360_captures_retained": true,
+  "article_target_utc": "2026-12-09T21:00:00Z",
+  "automatic_retry_allowed": false,
+  "basis": "Retained full-matrix measured-component planning range, not measured complete lifecycle or guarantee; all repair/build, SOFTWARE checks and no-Window admission completed before RUN.",
+  "clock_policy_id": "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+  "completion_guaranteed": false,
+  "disclosed_realtime_ns": 1796471249249076905,
+  "disclosed_utc": "2026-12-05T11:47:29.249061+00:00",
+  "measured_whole_lifecycle": false,
+  "operational_cap_ns": 345600000000000,
+  "outside_window_allocation_ns": 1200000000000,
+  "planning_calendar_utc": [
+    "2026-12-07T03:47:29.249061+00:00",
+    "2026-12-07T23:47:29.249061+00:00"
+  ],
+  "planning_range_hours": [
+    40,
+    60
+  ],
+  "scope": [
+    "source reuse and independent replay",
+    "near and far clock qualification and Q15",
+    "exact layout and execution admission",
+    "360 captures, reconciliation, archives and exploratory analysis",
+    "finalization, restoration and external exit publication"
+  ],
+  "stop_on_first_failure": true,
+  "total_service_allocation_ns": 323120000000000,
+  "total_window_allocation_ns": 321920000000000
+}

@@ -1,0 +1,73 @@
+{
+  "check": {
+    "budget_sha256": "cda41a061418811e982f2e81774c3af1a86b190de9ea7461b9abc4416b89e8ad",
+    "clock_policy": {
+      "accepted_offset_bound_picoseconds": 250000,
+      "continuous_latency_error_guarantee": false,
+      "exploratory_only": true,
+      "latency_correction_applied": false,
+      "owner_instruction_sha256": "58197010927337ecf76b00d7cc5fff1836a274abe29d4ff1a3facd51f852a1ce",
+      "per_core_policy_limits": {
+        "p99999_delta_picoseconds": 20000000,
+        "p999_delta_picoseconds": 1000000
+      },
+      "policy_id": "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+      "policy_limits": {
+        "interval_width_picoseconds": 500000,
+        "midpoint_range_twice_picoseconds": 200000,
+        "offset_lower_picoseconds": -250000,
+        "offset_upper_picoseconds": 250000
+      },
+      "schema_version": "cpu-prefetch-stage18-demo-clock-policy/3",
+      "strict_per_core_policy_limits": {
+        "p99999_delta_picoseconds": 10000000,
+        "p999_delta_picoseconds": 1000000
+      },
+      "strict_policy_limits": {
+        "interval_width_picoseconds": 200000,
+        "midpoint_range_twice_picoseconds": 100000,
+        "offset_lower_picoseconds": -100000,
+        "offset_upper_picoseconds": 100000
+      }
+    },
+    "clock_policy_sha256": "ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc",
+    "execution_authority": false,
+    "operational_window_started": false,
+    "profile_sha256": "5031d89556a62eaae5b2bac24f607b5ad2cbffc0cb18aed227e41ff70e1f170f",
+    "schema_version": "cpu-prefetch-stage18-demo-fixed-service/1",
+    "status": "CHECKED_NO_WINDOW"
+  },
+  "check_invocation": "81ba4a03c9b146ba832536bd8c50be9f",
+  "journal": [
+    {
+      "MESSAGE": "{\"budget_sha256\": \"cda41a061418811e982f2e81774c3af1a86b190de9ea7461b9abc4416b89e8ad\", \"clock_policy\": {\"accepted_offset_bound_picoseconds\": 250000, \"continuous_latency_error_guarantee\": false, \"exploratory_only\": true, \"latency_correction_applied\": false, \"owner_instruction_sha256\": \"58197010927337ecf76b00d7cc5fff1836a274abe29d4ff1a3facd51f852a1ce\", \"per_core_policy_limits\": {\"p99999_delta_picoseconds\": 20000000, \"p999_delta_picoseconds\": 1000000}, \"policy_id\": \"CLOCK-QUAL-LMRV3-DEMO-ONLY\", \"policy_limits\": {\"interval_width_picoseconds\": 500000, \"midpoint_range_twice_picoseconds\": 200000, \"offset_lower_picoseconds\": -250000, \"offset_upper_picoseconds\": 250000}, \"schema_version\": \"cpu-prefetch-stage18-demo-clock-policy/3\", \"strict_per_core_policy_limits\": {\"p99999_delta_picoseconds\": 10000000, \"p999_delta_picoseconds\": 1000000}, \"strict_policy_limits\": {\"interval_width_picoseconds\": 200000, \"midpoint_range_twice_picoseconds\": 100000, \"offset_lower_picoseconds\": -100000, \"offset_upper_picoseconds\": 100000}}, \"clock_policy_sha256\": \"ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc\", \"execution_authority\": false, \"operational_window_started\": false, \"profile_sha256\": \"5031d89556a62eaae5b2bac24f607b5ad2cbffc0cb18aed227e41ff70e1f170f\", \"schema_version\": \"cpu-prefetch-stage18-demo-fixed-service/1\", \"status\": \"CHECKED_NO_WINDOW\"}",
+      "PRIORITY": "6",
+      "SYSLOG_FACILITY": "3",
+      "SYSLOG_IDENTIFIER": "python3.14",
+      "_BOOT_ID": "4c08cd05b36249ddb37f629e9c7ad79a",
+      "_CAP_EFFECTIVE": "1ffffffffff",
+      "_CMDLINE": "/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-12/stage18_demo_service_v1.py check --profile-sha256 5031d89556a62eaae5b2bac24f607b5ad2cbffc0cb18aed227e41ff70e1f170f",
+      "_COMM": "python3.14",
+      "_EXE": "/usr/bin/python3.14",
+      "_GID": "0",
+      "_HOSTNAME": "cpu-prefetch-v5",
+      "_MACHINE_ID": "cbd480f127f6e7cb730f3daa6ad74d62",
+      "_PID": "654101",
+      "_RUNTIME_SCOPE": "system",
+      "_STREAM_ID": "9c463bd76b96451e80e41cdfd3d4d124",
+      "_SYSTEMD_CGROUP": "/cpu-prefetch-stage18-demo-operator-12.service",
+      "_SYSTEMD_INVOCATION_ID": "81ba4a03c9b146ba832536bd8c50be9f",
+      "_SYSTEMD_SLICE": "-.slice",
+      "_SYSTEMD_UNIT": "cpu-prefetch-stage18-demo-operator-12.service",
+      "_TRANSPORT": "stdout",
+      "_UID": "0",
+      "__CURSOR": "s=0bcba2d692ef44f99f78341a2ccae04f;i=62690;b=4c08cd05b36249ddb37f629e9c7ad79a;m=2a2c88112ca;t=661df51c271c8;x=f01e5ed97cc65ca5",
+      "__MONOTONIC_TIMESTAMP": "2898171859658",
+      "__REALTIME_TIMESTAMP": "1796461637562824",
+      "__SEQNUM": "403088",
+      "__SEQNUM_ID": "0bcba2d692ef44f99f78341a2ccae04f"
+    }
+  ],
+  "scientific_measurements": 0,
+  "unit": "OnSuccess=\nOnFailure=\nActiveState=inactive\nSubState=dead\nInvocationID=\nMainPID=0\nControlPID=0\nResult=success\nExecMainStatus=0\n"
+}

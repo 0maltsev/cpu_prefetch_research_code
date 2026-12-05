@@ -1,0 +1,48 @@
+{
+  "automatic_retry": false,
+  "failed_check_invocation": "3250fcdca5ac46be9c08403b4c14c792",
+  "operational_window_started": false,
+  "original_receipt_hashes": {
+    "check-start-attempt.json": "a1755eba88c36d3c8e0bedc62c9971fa98d06b03f8ace7d9c67ec1c3168b76f7",
+    "check-started.json": "8e55bbd2908007d4c270f9301eeff911f7e9ee8003e0ca0829163b1e5abe15ae"
+  },
+  "preserved_receipt_directory": "/home/omaltsev/stage18-software-preparation/operator-d529-20261205-12/failed-check-01",
+  "production_bytes_changed": false,
+  "profile_sha256": "5031d89556a62eaae5b2bac24f607b5ad2cbffc0cb18aed227e41ff70e1f170f",
+  "removed_cache_alias": "/root/.debug/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7/5d0cccfdd88c4d7dfc9d0ffbe46cdc2d8f19afbd/elf",
+  "source_after": {
+    "ctime_ns": 1796461527480090059,
+    "device": 2307,
+    "gid": 0,
+    "inode": 97202346,
+    "links": 1,
+    "mode": 33188,
+    "mtime_ns": 1767619824000000000,
+    "sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+    "size": 796824,
+    "uid": 0
+  },
+  "source_before": {
+    "ctime_ns": 1796458943524957018,
+    "device": 2307,
+    "gid": 0,
+    "inode": 97202346,
+    "links": 2,
+    "mode": 33188,
+    "mtime_ns": 1767619824000000000,
+    "sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+    "size": 796824,
+    "uid": 0
+  },
+  "source_bytes_changed": false,
+  "status": "CACHE_ALIAS_ONLY_REMOVED_FAILED_CHECK_PRESERVED_READY_FOR_ONE_CHECK",
+  "unit_state_after": {
+    "ActiveState": "inactive",
+    "ControlPID": "0",
+    "ExecMainStatus": "0",
+    "InvocationID": "",
+    "MainPID": "0",
+    "OnFailure": "",
+    "OnSuccess": ""
+  }
+}

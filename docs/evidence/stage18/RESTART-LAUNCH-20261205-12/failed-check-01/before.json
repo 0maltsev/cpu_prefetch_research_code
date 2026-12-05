@@ -1,0 +1,65 @@
+{
+  "cache_alias": {
+    "ctime_ns": 1796458943524957018,
+    "device": 2307,
+    "gid": 0,
+    "inode": 97202346,
+    "links": 2,
+    "mode": 33188,
+    "mtime_ns": 1767619824000000000,
+    "sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+    "size": 796824,
+    "uid": 0
+  },
+  "observed_utc": "2026-12-05T09:05:27.477837+00:00",
+  "operational_window_started": false,
+  "original_receipts": {
+    "check-start-attempt.json": {
+      "ctime_ns": 1796461084513610703,
+      "device": 2307,
+      "gid": 0,
+      "inode": 218710295,
+      "links": 1,
+      "mode": 33152,
+      "mtime_ns": 1796461084513610703,
+      "sha256": "a1755eba88c36d3c8e0bedc62c9971fa98d06b03f8ace7d9c67ec1c3168b76f7",
+      "size": 1189,
+      "uid": 0
+    },
+    "check-started.json": {
+      "ctime_ns": 1796461084546959310,
+      "device": 2307,
+      "gid": 0,
+      "inode": 218710296,
+      "links": 1,
+      "mode": 33152,
+      "mtime_ns": 1796461084546959310,
+      "sha256": "8e55bbd2908007d4c270f9301eeff911f7e9ee8003e0ca0829163b1e5abe15ae",
+      "size": 1226,
+      "uid": 0
+    }
+  },
+  "profile_sha256": "5031d89556a62eaae5b2bac24f607b5ad2cbffc0cb18aed227e41ff70e1f170f",
+  "source": {
+    "ctime_ns": 1796458943524957018,
+    "device": 2307,
+    "gid": 0,
+    "inode": 97202346,
+    "links": 2,
+    "mode": 33188,
+    "mtime_ns": 1767619824000000000,
+    "sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+    "size": 796824,
+    "uid": 0
+  },
+  "unit_sha256": "f509b43a5a7f6633a9abb4c210e9a46ab3dbcf04b93e1e31241bde533c217948",
+  "unit_state": {
+    "ActiveState": "failed",
+    "ControlPID": "0",
+    "ExecMainStatus": "1",
+    "InvocationID": "3250fcdca5ac46be9c08403b4c14c792",
+    "MainPID": "0",
+    "OnFailure": "",
+    "OnSuccess": ""
+  }
+}

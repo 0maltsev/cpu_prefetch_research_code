@@ -1,0 +1,15 @@
+{
+  "observed_utc": "2026-12-05T09:13:55.401671+00:00",
+  "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "1bf088adddde4a46b369cc3661d576fe",
+    "MainPID": "655647",
+    "ExecMainStatus": "0"
+  },
+  "window_open": true,
+  "author_complete": true,
+  "bank_files": 216,
+  "failure": false,
+  "capture_count": 0
+}

@@ -1,0 +1,10 @@
+{
+  "failed_evidence_deleted": false,
+  "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-q15-d529/source.tar.gz",
+  "removed": true,
+  "removed_realtime_ns": 1796461083289339240,
+  "scientific_raw_deleted": false,
+  "sha256": "b42527599752d708b20caa4cc00f3d407d88d421e22216dd0cccd906b999dd0b",
+  "size_bytes": 71585990,
+  "verified_installation_sha256": "21436a0d2b9800c4d700adc0e1f8a78d69d8bc74d5f086bdebe9762c42beaaf0"
+}

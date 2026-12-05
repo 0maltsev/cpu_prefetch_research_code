@@ -1,0 +1,10 @@
+{
+  "release": "953d6eaa478c1c249093c85c133719fb1a09b8e4",
+  "pid": 671065,
+  "invocation": "68b066db11ad40148f1c627f354ee032",
+  "started": "Sat 2026-12-05 17:00:08 MSK",
+  "checks": 43,
+  "python_cases": 818,
+  "bank_files": 16,
+  "execution_admitted_at_snapshot": false
+}

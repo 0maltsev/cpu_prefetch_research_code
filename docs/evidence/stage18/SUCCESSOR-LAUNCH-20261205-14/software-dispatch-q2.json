@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "systemd-run",
+    "--unit=cpu-prefetch-stage18-software14-q2",
+    "--description=Stage18 runtime14 SOFTWARE checks only",
+    "--property=RuntimeMaxSec=5400",
+    "--property=Restart=no",
+    "--property=KillMode=control-group",
+    "--property=TimeoutStopSec=15",
+    "--",
+    "/usr/bin/python3.14",
+    "-S",
+    "-B",
+    "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14-q2/qualify_stage18_operator_d532.py",
+    "953d6eaa478c1c249093c85c133719fb1a09b8e4",
+    "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14-q2",
+    "ccca1553836b8b710ef704d1460939d76e3983b41fd65d50c61349caa7cee3b1",
+    "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+    "--worker-revision",
+    "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+    "--runner-revision",
+    "a466e07cadcb6d97fff33632ff6d464d3aef08db"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: cpu-prefetch-stage18-software14-q2.service; invocation ID: 7a25941439514deebe71945059624c35\n",
+  "dispatched_realtime_ns": 1796478025028949578,
+  "software_only": true,
+  "operational_window_started": false
+}

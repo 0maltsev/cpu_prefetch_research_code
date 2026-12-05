@@ -1,5 +1,7 @@
 # Repository Status
 
+**Stage 18 D532 successor running, 5 December 2026.** The stand started the new service at 17:00 Moscow. All 43 software checks and admission passed. The operational window is open and fresh source generation has begun, with 0/360 captures at the launch observation. Estimated completion is 7 December 09:00 to 8 December 05:00 Moscow. [Verified launch](docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/REPORT.md).
+
 **Stage 18 successor frozen, 5 December 2026.** The owner approved a separate D532 exploratory demo. Its first prospective seed pair passed the unchanged address-pattern limits across all 12 contexts and 360 captures. Runtime13’s four archived captures remain in the closed family. The fresh-source package must pass stand qualification and time/resource admission before launch. [Successor evidence](docs/evidence/stage18/SUCCESSOR-D532-20261205-01/REPORT.md).
 
 **Stage 18 stopped, 5 December 2026.** Runtime13 archived four captures before the first block’s far L2 node order failed the frozen 1% address-pattern limit. The stand has restored its settings. Offline replay covers all 12 contexts and reproduces the failure at capture 5. The current matrix is blocked. [Diagnosis and next scientific decision](docs/evidence/stage18/CONTEXT-D532-20261205-01/REPORT.md).

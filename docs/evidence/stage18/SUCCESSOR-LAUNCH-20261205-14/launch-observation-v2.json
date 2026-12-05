@@ -1,0 +1,665 @@
+{
+  "bank_file_count": 16,
+  "clock_policy": {
+    "accepted_offset_bound_picoseconds": 250000,
+    "continuous_latency_error_guarantee": false,
+    "exploratory_only": true,
+    "latency_correction_applied": false,
+    "owner_instruction_sha256": "58197010927337ecf76b00d7cc5fff1836a274abe29d4ff1a3facd51f852a1ce",
+    "per_core_policy_limits": {
+      "p99999_delta_picoseconds": 20000000,
+      "p999_delta_picoseconds": 1000000
+    },
+    "policy_id": "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+    "policy_limits": {
+      "interval_width_picoseconds": 500000,
+      "midpoint_range_twice_picoseconds": 200000,
+      "offset_lower_picoseconds": -250000,
+      "offset_upper_picoseconds": 250000
+    },
+    "schema_version": "cpu-prefetch-stage18-demo-clock-policy/3",
+    "strict_per_core_policy_limits": {
+      "p99999_delta_picoseconds": 10000000,
+      "p999_delta_picoseconds": 1000000
+    },
+    "strict_policy_limits": {
+      "interval_width_picoseconds": 200000,
+      "midpoint_range_twice_picoseconds": 100000,
+      "offset_lower_picoseconds": -100000,
+      "offset_upper_picoseconds": 100000
+    }
+  },
+  "clock_policy_sha256": "ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc",
+  "clock_revision": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+  "collection_namespace_exists": false,
+  "compaction_control": "1",
+  "compaction_lease_bytes": 0,
+  "data_entries": [
+    "admission.lock",
+    "diagnostics-d513",
+    "diagnostics-d521",
+    "source-admission-01.json",
+    "source-admission-01.json.sig",
+    "source-admission-02.json",
+    "source-admission-02.json.sig",
+    "source-admission-03.json",
+    "source-admission-03.json.sig",
+    "source-admission-04.json",
+    "source-admission-04.json.sig",
+    "source-admission-05.json",
+    "source-admission-05.json.sig",
+    "source-admission-06.json",
+    "source-admission-06.json.sig",
+    "source-admission-07.json",
+    "source-admission-07.json.sig",
+    "source-admission-08.json",
+    "source-admission-08.json.sig",
+    "source-admission-09.json",
+    "source-admission-09.json.sig",
+    "source-admission-10.json",
+    "source-admission-10.json.sig",
+    "source-admission-11.json",
+    "source-admission-11.json.sig",
+    "source-admission-12.json",
+    "source-admission-12.json.sig",
+    "source-admission-13.json",
+    "source-admission-13.json.sig",
+    "source-admission-14.json",
+    "source-admission-14.json.sig",
+    "stage18-demo-01",
+    "stage18-demo-02",
+    "stage18-demo-03",
+    "stage18-demo-04",
+    "stage18-demo-05",
+    "stage18-demo-06",
+    "stage18-demo-07",
+    "stage18-demo-08",
+    "stage18-demo-09",
+    "stage18-demo-10",
+    "stage18-demo-11",
+    "stage18-demo-12",
+    "stage18-demo-13",
+    "stage18-demo-14"
+  ],
+  "declaration_sha256": "8baf0ec06696a36b116a92d42a1f12fbc0b76c2aacea7661499dd06005dc7d9b",
+  "execution_admission_exists": false,
+  "invocation": "68b066db11ad40148f1c627f354ee032",
+  "journal": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "-- No entries --\n"
+  },
+  "native_entries": [],
+  "observed_realtime_ns": 1796479280970051252,
+  "operator_revision": "953d6eaa478c1c249093c85c133719fb1a09b8e4",
+  "profile_sha256": "8c681cacb2f0c869c30cb371be01dd97878f93358f0f2ff82e5136c1ce4e5dc7",
+  "publications": {
+    "source-admission-14.json": {
+      "record": {
+        "automatic_retry_allowed": false,
+        "budget_sha256": "decdde112ccc4ed0f5c1c9d243001191a3aed0efe81e593f23ef9ecbb0ec6f0e",
+        "build_id": "DEMO-D532-01",
+        "clock_policy": {
+          "accepted_offset_bound_picoseconds": 250000,
+          "continuous_latency_error_guarantee": false,
+          "exploratory_only": true,
+          "latency_correction_applied": false,
+          "owner_instruction_sha256": "58197010927337ecf76b00d7cc5fff1836a274abe29d4ff1a3facd51f852a1ce",
+          "per_core_policy_limits": {
+            "p99999_delta_picoseconds": 20000000,
+            "p999_delta_picoseconds": 1000000
+          },
+          "policy_id": "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+          "policy_limits": {
+            "interval_width_picoseconds": 500000,
+            "midpoint_range_twice_picoseconds": 200000,
+            "offset_lower_picoseconds": -250000,
+            "offset_upper_picoseconds": 250000
+          },
+          "schema_version": "cpu-prefetch-stage18-demo-clock-policy/3",
+          "strict_per_core_policy_limits": {
+            "p99999_delta_picoseconds": 10000000,
+            "p999_delta_picoseconds": 1000000
+          },
+          "strict_policy_limits": {
+            "interval_width_picoseconds": 200000,
+            "midpoint_range_twice_picoseconds": 100000,
+            "offset_lower_picoseconds": -100000,
+            "offset_upper_picoseconds": 100000
+          }
+        },
+        "clock_policy_sha256": "ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc",
+        "data_parent_identity": [
+          2307,
+          64880692
+        ],
+        "declaration_id": "DEMO360-D532-20261205-01",
+        "declaration_sha256": "8baf0ec06696a36b116a92d42a1f12fbc0b76c2aacea7661499dd06005dc7d9b",
+        "history_scope": "D532_SEPARATE_EXPLORATORY_FRESH_BANK_OLD_CAPTURES_EXCLUDED",
+        "observed_resources": {
+          "cgroup_memory": [
+            {
+              "memory_max_bytes": 137438953472,
+              "path": "/sys/fs/cgroup/cpu-prefetch-stage18-demo-operator-14.service"
+            }
+          ],
+          "clock_policy": {
+            "accepted_offset_bound_picoseconds": 250000,
+            "continuous_latency_error_guarantee": false,
+            "exploratory_only": true,
+            "latency_correction_applied": false,
+            "owner_instruction_sha256": "58197010927337ecf76b00d7cc5fff1836a274abe29d4ff1a3facd51f852a1ce",
+            "per_core_policy_limits": {
+              "p99999_delta_picoseconds": 20000000,
+              "p999_delta_picoseconds": 1000000
+            },
+            "policy_id": "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+            "policy_limits": {
+              "interval_width_picoseconds": 500000,
+              "midpoint_range_twice_picoseconds": 200000,
+              "offset_lower_picoseconds": -250000,
+              "offset_upper_picoseconds": 250000
+            },
+            "schema_version": "cpu-prefetch-stage18-demo-clock-policy/3",
+            "strict_per_core_policy_limits": {
+              "p99999_delta_picoseconds": 10000000,
+              "p999_delta_picoseconds": 1000000
+            },
+            "strict_policy_limits": {
+              "interval_width_picoseconds": 200000,
+              "midpoint_range_twice_picoseconds": 100000,
+              "offset_lower_picoseconds": -100000,
+              "offset_upper_picoseconds": 100000
+            }
+          },
+          "clock_policy_sha256": "ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc",
+          "filesystem": {
+            "available_bytes": 5922938470400,
+            "available_inodes": 232921224
+          },
+          "memory_bytes": {
+            "MemAvailable": 260084502528,
+            "MemTotal": 265852129280
+          },
+          "observed_monotonic_ns": 2915802470085452,
+          "page_bytes": 4096,
+          "performance_claim": false,
+          "physical_cores": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              11
+            ]
+          ],
+          "python_dependencies": {
+            "module_paths": {
+              "attr": "/opt/cpu-prefetch-stage18-demo-14/python/attr/__init__.py",
+              "attrs": "/opt/cpu-prefetch-stage18-demo-14/python/attrs/__init__.py",
+              "jsonschema": "/opt/cpu-prefetch-stage18-demo-14/python/jsonschema/__init__.py",
+              "jsonschema_specifications": "/opt/cpu-prefetch-stage18-demo-14/python/jsonschema_specifications/__init__.py",
+              "referencing": "/opt/cpu-prefetch-stage18-demo-14/python/referencing/__init__.py",
+              "rpds": "/opt/cpu-prefetch-stage18-demo-14/python/rpds/__init__.py",
+              "rpds.rpds": "/opt/cpu-prefetch-stage18-demo-14/python/rpds/rpds.cpython-314-x86_64-linux-gnu.so"
+            },
+            "system_packages_modified": false,
+            "versions": {
+              "attrs": "26.1.0",
+              "jsonschema": "4.26.0",
+              "jsonschema-specifications": "2025.9.1",
+              "referencing": "0.37.0",
+              "rpds-py": "2026.5.1"
+            }
+          },
+          "requested_limits": {
+            "address_space_bytes": 34359738368,
+            "descriptor_limit": 8192,
+            "filesystem_free_bytes": 5841813590016,
+            "filesystem_free_inodes": 25000,
+            "locked_memory_bytes": 34359738368,
+            "memory_available_bytes": 188978561024,
+            "service_memory_bytes": 137438953472
+          },
+          "rlimits": {
+            "address_space": {
+              "hard": 34359738368,
+              "soft": 34359738368
+            },
+            "descriptors": {
+              "hard": 8192,
+              "soft": 8192
+            },
+            "locked_memory": {
+              "hard": 34359738368,
+              "soft": 34359738368
+            }
+          },
+          "source_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "original_seven_sha256": "1b47b16049339ca024941a44a92363955ce59d5582601d47699d1fb630c8cc46",
+        "profile_sha256": "8c681cacb2f0c869c30cb371be01dd97878f93358f0f2ff82e5136c1ce4e5dc7",
+        "prospective_namespace_ids": [
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/RANDOMIZATION/WHOLE_PLOT_ORDER",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/RANDOMIZATION/H0",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/RANDOMIZATION/H1",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/RANDOMIZATION/H0",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/RANDOMIZATION/H1",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/L2_RESIDENT/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/L2_RESIDENT/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/L2_RESIDENT/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/L2_RESIDENT/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/L2_RESIDENT/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/L2_RESIDENT/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/LLC_RESIDENT/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/LLC_RESIDENT/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/LLC_RESIDENT/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/LLC_RESIDENT/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/LLC_RESIDENT/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/LLC_RESIDENT/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/BEYOND_LLC/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/BEYOND_LLC/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/BEYOND_LLC/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/BEYOND_LLC/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/BEYOND_LLC/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/NEAR/BEYOND_LLC/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/L2_RESIDENT/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/L2_RESIDENT/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/L2_RESIDENT/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/L2_RESIDENT/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/L2_RESIDENT/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/L2_RESIDENT/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/LLC_RESIDENT/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/LLC_RESIDENT/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/LLC_RESIDENT/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/LLC_RESIDENT/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/LLC_RESIDENT/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/LLC_RESIDENT/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/BEYOND_LLC/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/BEYOND_LLC/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/BEYOND_LLC/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/BEYOND_LLC/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/BEYOND_LLC/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/SCHEDULE/FAR/BEYOND_LLC/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/L2_RESIDENT/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/L2_RESIDENT/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/L2_RESIDENT/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/L2_RESIDENT/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/L2_RESIDENT/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/L2_RESIDENT/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/LLC_RESIDENT/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/LLC_RESIDENT/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/LLC_RESIDENT/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/LLC_RESIDENT/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/LLC_RESIDENT/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/LLC_RESIDENT/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/BEYOND_LLC/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/BEYOND_LLC/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/BEYOND_LLC/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/BEYOND_LLC/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/BEYOND_LLC/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/NEAR/BEYOND_LLC/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/L2_RESIDENT/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/L2_RESIDENT/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/L2_RESIDENT/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/L2_RESIDENT/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/L2_RESIDENT/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/L2_RESIDENT/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/LLC_RESIDENT/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/LLC_RESIDENT/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/LLC_RESIDENT/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/LLC_RESIDENT/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/LLC_RESIDENT/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/LLC_RESIDENT/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/BEYOND_LLC/L025/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/BEYOND_LLC/L025/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/BEYOND_LLC/L050/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/BEYOND_LLC/L050/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/BEYOND_LLC/L075/WARMUP",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/SCHEDULE/FAR/BEYOND_LLC/L075/MEASUREMENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/ARENA/NEAR/L2_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/NODE_ORDER/NEAR/L2_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/ARENA/NEAR/LLC_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/NODE_ORDER/NEAR/LLC_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/ARENA/NEAR/BEYOND_LLC",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/NODE_ORDER/NEAR/BEYOND_LLC",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/ARENA/FAR/L2_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/NODE_ORDER/FAR/L2_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/ARENA/FAR/LLC_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/NODE_ORDER/FAR/LLC_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/ARENA/FAR/BEYOND_LLC",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-001/NODE_ORDER/FAR/BEYOND_LLC",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/ARENA/NEAR/L2_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/NODE_ORDER/NEAR/L2_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/ARENA/NEAR/LLC_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/NODE_ORDER/NEAR/LLC_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/ARENA/NEAR/BEYOND_LLC",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/NODE_ORDER/NEAR/BEYOND_LLC",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/ARENA/FAR/L2_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/NODE_ORDER/FAR/L2_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/ARENA/FAR/LLC_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/NODE_ORDER/FAR/LLC_RESIDENT",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/ARENA/FAR/BEYOND_LLC",
+          "2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01/S18-DEMO-002/NODE_ORDER/FAR/BEYOND_LLC"
+        ],
+        "schema_version": "cpu-prefetch-stage18-demo-prospective-source-admission/14",
+        "source_mode": "FRESH_BANK_D532",
+        "source_permission": "DEMO360_ONLY_ONCE"
+      },
+      "sha256": "096680b213e92a5e4127676fac1fae17a2f90da5217df0e4ca101e439ea39f40",
+      "size_bytes": 17514
+    },
+    "stage18-demo-14/sources/author-attempt.json": {
+      "record": {
+        "author_deadline_monotonic_ns": 2921803227068668,
+        "automatic_retry_allowed": false,
+        "execution_authority": false,
+        "jobs_sha256": "0c0d1f5aa7afe2a3fbb434fa4db918ea403caf65c03986cfabf5f428f2212f5d",
+        "measurement_authority": false,
+        "namespace_freshness_verified": false,
+        "physical_qualification_verified": false,
+        "schema_version": "cpu-prefetch-stage18-demo-source-preparation/1",
+        "started_monotonic_ns": 2915805257765082,
+        "verification_deadline_monotonic_ns": 2927203227068668,
+        "whole_campaign_admission_verified_here": false
+      },
+      "sha256": "87ddb48e5d4a2d1c153c1fd05f155959e29c413acc58ee9613fb15cb7e562db2",
+      "size_bytes": 504
+    },
+    "stage18-demo-14/sources/preparation.json": {
+      "record": {
+        "author_resources": {
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "limits": {
+            "broker_address_space_bytes": 2147483648,
+            "cleanup_reserve_ns": 120000000000,
+            "deadline_ns": 2921803227068668,
+            "descriptor_limit": 256,
+            "worker_address_space_bytes": 2147483648,
+            "worker_cpu_seconds": 5400
+          }
+        },
+        "automatic_retry_allowed": false,
+        "declaration_sha256": "8baf0ec06696a36b116a92d42a1f12fbc0b76c2aacea7661499dd06005dc7d9b",
+        "execution_authority": false,
+        "jobs_sha256": "0c0d1f5aa7afe2a3fbb434fa4db918ea403caf65c03986cfabf5f428f2212f5d",
+        "measurement_authority": false,
+        "namespace_admission_sha256": "096680b213e92a5e4127676fac1fae17a2f90da5217df0e4ca101e439ea39f40",
+        "namespace_freshness_verified": false,
+        "physical_qualification_verified": false,
+        "schema_version": "cpu-prefetch-stage18-demo-source-preparation/1",
+        "source_count": 72,
+        "source_limits": {
+          "descriptor_reserve": 64,
+          "maximum_metadata_bytes": 33554432,
+          "maximum_pair_loading_ns": 600000000000,
+          "maximum_sealed_pair_bytes": 268435456,
+          "maximum_source_bytes": 4294967296,
+          "maximum_vector_bytes": 536870912
+        },
+        "verification_resources": {
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "limits": {
+            "broker_address_space_bytes": 2147483648,
+            "cleanup_reserve_ns": 120000000000,
+            "deadline_ns": 2927203227068668,
+            "descriptor_limit": 256,
+            "worker_address_space_bytes": 2147483648,
+            "worker_cpu_seconds": 5400
+          }
+        },
+        "whole_campaign_admission_verified_here": false,
+        "window_budget_sha256": "decdde112ccc4ed0f5c1c9d243001191a3aed0efe81e593f23ef9ecbb0ec6f0e",
+        "window_start_record_sha256": "c51f22c264fc0fe2a7cedb9cacc6f05b0f60eb3a21c11776d0c1d1ffa24028e0"
+      },
+      "sha256": "00aaf806c289200a5f5e06bc9fbd226ec2689a5f181a3c9704b45634fc53a338",
+      "size_bytes": 1522
+    },
+    "stage18-demo-14/start.json": {
+      "record": {
+        "anchor_finished_monotonic_ns": 2915803227069217,
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "budget": {
+          "allowances_ns": {
+            "child_platform_cleanup": 280000000000,
+            "clock_far": 720000000000,
+            "clock_near": 720000000000,
+            "collection": 196000000000000,
+            "collection_sealing": 600000000000,
+            "exact_layout": 1800000000000,
+            "external_exit_publication": 600000000000,
+            "finalization": 109200000000000,
+            "platform_prepare": 240000000000,
+            "preflight": 600000000000,
+            "q15": 360000000000,
+            "source_author": 5400000000000,
+            "source_verify": 5400000000000
+          },
+          "bindings": {
+            "declaration_sha256": "8baf0ec06696a36b116a92d42a1f12fbc0b76c2aacea7661499dd06005dc7d9b",
+            "measured_budget_sha256": "1b229739ea97b81b47bb447b41e7393bf48ef90f02810387c3cdb9f999cfbb34",
+            "original_seven_sha256": "1b47b16049339ca024941a44a92363955ce59d5582601d47699d1fb630c8cc46",
+            "profile_sha256": "8c681cacb2f0c869c30cb371be01dd97878f93358f0f2ff82e5136c1ce4e5dc7",
+            "source_revision_sha256": "81f84e31b130c3fd9b68612d37818af773eb816d162bb045a4ca2c8c00c4d6b3"
+          },
+          "named_target_realtime_ns": 1796850000000000000,
+          "named_target_utc": "2026-12-09T21:00:00Z",
+          "operational_cap_ns": 345600000000000,
+          "permissions": {
+            "automatic_retry_allowed": false,
+            "execution_authority": false,
+            "measurement_authority": false,
+            "operational_window_reset_authority": false,
+            "physical_qualification_authority": false,
+            "scientific_authority": false,
+            "source_generation_authority": false
+          },
+          "schema_version": "cpu-prefetch-stage18-demo-campaign-budget/1",
+          "stage_order": [
+            "preflight",
+            "source_author",
+            "source_verify",
+            "exact_layout",
+            "platform_prepare",
+            "clock_near",
+            "clock_far",
+            "q15",
+            "collection",
+            "child_platform_cleanup",
+            "collection_sealing",
+            "finalization",
+            "external_exit_publication"
+          ],
+          "total_ns": 321920000000000
+        },
+        "budget_sha256": "decdde112ccc4ed0f5c1c9d243001191a3aed0efe81e593f23ef9ecbb0ec6f0e",
+        "campaign_deadline_monotonic_ns": 3261403227068668,
+        "end_monotonic_ns": 3261403227068668,
+        "owner_pid": 671065,
+        "owner_thread": 137782183265280,
+        "permissions": {
+          "automatic_retry_allowed": false,
+          "execution_authority": false,
+          "measurement_authority": false,
+          "operational_window_reset_authority": false,
+          "physical_qualification_authority": false,
+          "scientific_authority": false,
+          "source_generation_authority": false
+        },
+        "planned_finish_monotonic_ns": 3237723227068668,
+        "root": "/var/lib/cpu-prefetch-stage18/stage18-demo-14",
+        "root_identity": [
+          2307,
+          64884798
+        ],
+        "schema_version": "cpu-prefetch-stage18-demo-campaign-window/1",
+        "stage_deadlines_ns": {
+          "child_platform_cleanup": 3127323227068668,
+          "clock_far": 2930683227068668,
+          "clock_near": 2929963227068668,
+          "collection": 3127043227068668,
+          "collection_sealing": 3127923227068668,
+          "exact_layout": 2929003227068668,
+          "external_exit_publication": 3237723227068668,
+          "finalization": 3237123227068668,
+          "platform_prepare": 2929243227068668,
+          "preflight": 2916403227068668,
+          "q15": 2931043227068668,
+          "source_author": 2921803227068668,
+          "source_verify": 2927203227068668
+        },
+        "started_monotonic_ns": 2915803227068668,
+        "started_realtime_ns": 1796479268930235639,
+        "target_monotonic_ns": 3286534296833029
+      },
+      "sha256": "c51f22c264fc0fe2a7cedb9cacc6f05b0f60eb3a21c11776d0c1d1ffa24028e0",
+      "size_bytes": 2921
+    }
+  },
+  "q15_namespace_exists": false,
+  "runner_image": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+    "sha256": "d09268d1db1a3a7a5e9655b952e5b7ac8efe82fd0d49dc8a2fe7580cad84e78e",
+    "size_bytes": 6161504,
+    "source_clean": true
+  },
+  "runner_revision": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+  "source_entries": [
+    "author-attempt.json",
+    "author-jobs.json",
+    "bank",
+    "declaration.json",
+    "preparation.json"
+  ],
+  "source_mode": "FRESH_BANK_D532",
+  "unit": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "OnSuccess=cpu-prefetch-stage18-demo-exit-14.service\nOnFailure=\nActiveState=active\nSubState=running\nInvocationID=68b066db11ad40148f1c627f354ee032\nRuntimeMaxUSec=3d 17h 45min 20s\nMainPID=671065\nResult=success\nExecMainStartTimestamp=Sat 2026-12-05 17:00:08 MSK\nExecMainStatus=0\n"
+  },
+  "worker_image": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+    "sha256": "2c73c4b8a487945fbde84f85c6827c77c6ca8dcf00947715675afc992bcf5dbf",
+    "size_bytes": 6997880,
+    "source_clean": true
+  },
+  "worker_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+}

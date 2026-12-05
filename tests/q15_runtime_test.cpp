@@ -135,8 +135,11 @@ public:
   }
 
   [[nodiscard]] auto monotonic_raw_nanoseconds() -> Result<std::uint64_t> override {
+    ++clock_reads;
     record("clock");
-    const auto value = clock_reads++ == 0U ? begin_time : end_time;
+    const auto value = clock_reads == 1U   ? preparation_time
+                       : clock_reads == 2U ? begin_time
+                                           : end_time;
     if (fail_clock_read == clock_reads)
       return Result<std::uint64_t>::failure({ErrorCategory::io_error, "$fake",
                                              "FAKE-CLOCK",
@@ -158,9 +161,12 @@ public:
   void record(std::string name) {
     calls.push_back(name);
     if (trace)
-      trace->push_back(std::move(name));
+      trace->push_back(name);
+    if (event)
+      event(name);
   }
   std::vector<std::string>* trace{nullptr};
+  std::function<void(std::string_view)> event;
   bool cumulative_faults{false};
   Q15ThreadFaults live_faults{0U, 0U};
   std::size_t fail_fault_read{0U}, fail_clock_read{0U}, fail_cpu_read{0U},
@@ -176,6 +182,7 @@ public:
   bool affinity_matches{true};
   Q15ThreadFaults faults_before{10U, 2U};
   Q15ThreadFaults faults_after{10U, 2U};
+  std::uint64_t preparation_time{50U};
   std::uint64_t begin_time{100U};
   std::uint64_t end_time{150U};
   std::size_t fault_reads{0U};
@@ -405,6 +412,40 @@ protected:
   auto run(Q15ProbeKind kind = Q15ProbeKind::regular_stream) {
     return cpu_prefetch::platform::run_q15_probe_pass(kind, *memory, perf, platform);
   }
+  void assert_counted_clock_fault_denies(std::size_t clock_read) {
+    platform.event = [&, clock_read](std::string_view call) {
+      if (call == "clock" && platform.clock_reads == clock_read) {
+        platform.live_faults.minor_faults += 1U;
+        platform.live_faults.major_faults += 1U;
+      }
+    };
+    const auto observation = run(Q15ProbeKind::pointer_dependent);
+    ASSERT_TRUE(observation.has_value());
+    const auto& evidence = observation.value();
+    EXPECT_EQ(evidence.counted.minor_faults, 1U);
+    EXPECT_EQ(evidence.counted.major_faults, 1U);
+    EXPECT_EQ(platform.clock_reads, 3U);
+    auto clean_h0 = evidence.counted;
+    clean_h0.minor_faults = clean_h0.major_faults = 0U;
+    auto h1 = clean_h0;
+    h1.counter.all_pf_count = 0U;
+    EXPECT_TRUE(cpu_prefetch::platform::evaluate_q15_probe_pair(
+                    Q15ProbeKind::pointer_dependent, clean_h0, h1, evidence.integrity,
+                    memory->line_count())
+                    .accepted);
+    for (bool minor : {true, false}) {
+      auto faulty = clean_h0;
+      if (minor)
+        faulty.minor_faults = evidence.counted.minor_faults;
+      else
+        faulty.major_faults = evidence.counted.major_faults;
+      const auto rejected = cpu_prefetch::platform::evaluate_q15_probe_pair(
+          Q15ProbeKind::pointer_dependent, faulty, h1, evidence.integrity,
+          memory->line_count());
+      EXPECT_FALSE(rejected.counted_pass_fault_free);
+      EXPECT_FALSE(rejected.accepted);
+    }
+  }
   void assert_setup_observation_failure(std::string rule) {
     const auto observation = run();
     ASSERT_FALSE(observation.has_value());
@@ -467,13 +508,68 @@ TEST_F(Q15DynamicFaultWindow,
     EXPECT_FALSE(rejected.accepted);
   }
 }
+TEST_F(Q15DynamicFaultWindow,
+       CountedBeginClockFaultsRemainPositiveAndDenyQualification) {
+  assert_counted_clock_fault_denies(2U);
+}
+TEST_F(Q15DynamicFaultWindow, CountedEndClockFaultsRemainPositiveAndDenyQualification) {
+  assert_counted_clock_fault_denies(3U);
+}
+TEST_F(Q15DynamicFaultWindow, PreparationClockFaultsAreOutsideTheCountedBracket) {
+  platform.event = [&](std::string_view call) {
+    if (call == "clock" && platform.clock_reads == 1U) {
+      platform.live_faults.minor_faults += 1U;
+      platform.live_faults.major_faults += 1U;
+    }
+  };
+  const auto observation = run();
+  ASSERT_TRUE(observation.has_value());
+  EXPECT_EQ(platform.live_faults.minor_faults, 1U);
+  EXPECT_EQ(platform.live_faults.major_faults, 1U);
+  EXPECT_EQ(observation.value().counted.minor_faults, 0U);
+  EXPECT_EQ(observation.value().counted.major_faults, 0U);
+  EXPECT_EQ(observation.value().diagnostic_begin_nanoseconds, 100U);
+  EXPECT_EQ(observation.value().diagnostic_end_nanoseconds, 150U);
+  EXPECT_EQ(platform.clock_reads, 3U);
+  EXPECT_EQ(platform.fault_reads, 2U);
+  EXPECT_EQ(perf.open_count, 1U);
+  EXPECT_EQ(perf.close_count, 1U);
+}
+TEST_F(Q15DynamicFaultWindow,
+       PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots) {
+  platform.fail_clock_read = 1U;
+  assert_setup_observation_failure("FAKE-CLOCK");
+  EXPECT_EQ(trace, (std::vector<std::string>{"read-affinity", "residency", "residency",
+                                             "open", "reset", "clock", "close"}));
+  EXPECT_EQ(platform.clock_reads, 1U);
+  EXPECT_EQ(platform.fault_reads, 0U);
+  EXPECT_EQ(platform.cpu_reads, 0U);
+}
 TEST_F(Q15DynamicFaultWindow, FaultReadFailureAfterSetupClosesExactlyOnce) {
   platform.fail_fault_read = 1U;
   assert_setup_observation_failure("FAKE-FAULTS");
 }
 TEST_F(Q15DynamicFaultWindow, BeginTimeFailureAfterSetupClosesExactlyOnce) {
-  platform.fail_clock_read = 1U;
+  platform.fail_clock_read = 2U;
   assert_setup_observation_failure("FAKE-CLOCK");
+}
+TEST_F(Q15DynamicFaultWindow, EndTimeFailureAfterCountClosesExactlyOnce) {
+  platform.fail_clock_read = 3U;
+  const auto observation = run();
+  ASSERT_FALSE(observation.has_value());
+  ASSERT_FALSE(observation.errors().empty());
+  EXPECT_EQ(observation.errors().front().rule_id, "FAKE-CLOCK");
+  EXPECT_EQ(platform.clock_reads, 3U);
+  EXPECT_EQ(platform.fault_reads, 2U);
+  EXPECT_EQ(platform.cpu_reads, 2U);
+  EXPECT_EQ(perf.open_count, 1U);
+  EXPECT_EQ(perf.close_count, 1U);
+  EXPECT_EQ(perf.calls, (std::vector<std::string>{"open", "reset", "enable", "disable",
+                                                  "read", "close"}));
+  EXPECT_EQ(trace, (std::vector<std::string>{
+                       "read-affinity", "residency", "residency", "open", "reset",
+                       "clock", "faults", "clock", "current-cpu", "enable", "disable",
+                       "current-cpu", "clock", "faults", "read", "close"}));
 }
 TEST_F(Q15DynamicFaultWindow, EntryCpuFailureAfterSetupClosesExactlyOnce) {
   platform.fail_cpu_read = 1U;
@@ -482,13 +578,13 @@ TEST_F(Q15DynamicFaultWindow, EntryCpuFailureAfterSetupClosesExactlyOnce) {
 TEST_F(Q15DynamicFaultWindow, TracePreservesOneLifecycleAndAllResidencySnapshots) {
   const auto observation = run(Q15ProbeKind::pointer_dependent);
   ASSERT_TRUE(observation.has_value());
-  EXPECT_EQ(trace,
-            (std::vector<std::string>{"read-affinity", "residency", "residency", "open",
-                                      "reset", "faults", "clock", "current-cpu",
-                                      "enable", "disable", "current-cpu", "clock",
-                                      "faults", "read", "close", "residency"}));
+  EXPECT_EQ(trace, (std::vector<std::string>{"read-affinity", "residency", "residency",
+                                             "open", "reset", "clock", "faults",
+                                             "clock", "current-cpu", "enable",
+                                             "disable", "current-cpu", "clock",
+                                             "faults", "read", "close", "residency"}));
   EXPECT_EQ(platform.fault_reads, 2U);
-  EXPECT_EQ(platform.clock_reads, 2U);
+  EXPECT_EQ(platform.clock_reads, 3U);
   EXPECT_EQ(perf.open_count, 1U);
   EXPECT_EQ(perf.close_count, 1U);
   EXPECT_TRUE(observation.value().integrity.passes_pointer_cycle(memory->line_count()));

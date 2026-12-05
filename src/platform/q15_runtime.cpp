@@ -493,6 +493,13 @@ auto run_q15_probe_pass(Q15ProbeKind kind, Q15PreparedProbeMemory& memory,
     return Result<Q15ProbePassObservation>::failure(
         error(ErrorCategory::io_error, "Q15-PASS-RESET", "counter reset failed"));
   }
+  // D529: first use can fault in libc/vDSO clock pages. Prepare this existing
+  // observation path while the counter is disabled, before the fault bracket.
+  const auto clock_prepared = platform.monotonic_raw_nanoseconds();
+  if (!clock_prepared) {
+    static_cast<void>(perf.close(descriptor));
+    return Result<Q15ProbePassObservation>::failure(clock_prepared.errors());
+  }
   // D527: counter creation/reset are setup; the frozen fault bracket covers
   // enable/traversal/disable, with its original conservative CPU/time reads.
   const auto faults_before = platform.thread_faults();

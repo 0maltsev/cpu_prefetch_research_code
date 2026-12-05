@@ -1277,7 +1277,18 @@ class AdmissionTests(unittest.TestCase):
 
     @contextmanager
     def fresh_history(self,*,change=None,hash_change=None,fields=None):
-        catalog=json.loads((ROOT/admission.HISTORY_CATALOG).read_bytes())
+        original_catalog=(ROOT/admission.HISTORY_CATALOG).read_bytes()
+        self.assertEqual(admission.sha(original_catalog),admission.HISTORY_CATALOG_SHA256)
+        catalog=json.loads(original_catalog)
+        # Synthetic files have the test process's owner, on both root and unprivileged hosts.
+        for diagnostic in catalog['diagnostics'].values():
+            diagnostic['uid']=os.geteuid()
+        fixture_catalog=admission.canonical(catalog)
+        real_read=admission.read
+        def read_fixture(path,maximum,deadline):
+            if path==ROOT/admission.HISTORY_CATALOG:
+                return fixture_catalog
+            return real_read(path,maximum,deadline)
         documents=json.loads((ROOT/admission.SUCCESSOR/'predecessor13-catalog.json').read_bytes())['records']
         bypath={row['path']:row for row in catalog['files'].values()}
         for name in catalog['directories']:(self.root/name).mkdir(parents=True,exist_ok=True)
@@ -1299,7 +1310,8 @@ class AdmissionTests(unittest.TestCase):
             result=dict(sha256=row['sha256'],size_bytes=row.get('size_bytes',path.stat().st_size))
             return hash_change(path,result) if hash_change is not None else result
         import stage18_demo_platform_v1 as platform
-        with patch.object(admission,'SOURCE',ROOT),patch.object(admission,'DATA',self.root),\
+        with patch.object(admission,'read',side_effect=read_fixture),patch.object(admission,'HISTORY_CATALOG_SHA256',admission.sha(fixture_catalog)),\
+             patch.object(admission,'SOURCE',ROOT),patch.object(admission,'DATA',self.root),\
              patch.object(admission,'PREDECESSOR',self.root/'stage18-demo-04'),\
              patch.object(admission,'STOPPED_ATTEMPT',self.root/'stage18-demo-05'),\
              patch.object(admission,'LAST_STOPPED_ATTEMPT',self.root/'stage18-demo-06'),\

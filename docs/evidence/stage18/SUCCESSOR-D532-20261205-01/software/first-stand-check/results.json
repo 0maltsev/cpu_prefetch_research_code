@@ -1,0 +1,222 @@
+{
+  "clock_policy": {
+    "accepted_offset_bound_picoseconds": 250000,
+    "continuous_latency_error_guarantee": false,
+    "exploratory_only": true,
+    "latency_correction_applied": false,
+    "owner_instruction_sha256": "58197010927337ecf76b00d7cc5fff1836a274abe29d4ff1a3facd51f852a1ce",
+    "per_core_policy_limits": {
+      "p99999_delta_picoseconds": 20000000,
+      "p999_delta_picoseconds": 1000000
+    },
+    "policy_id": "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+    "policy_limits": {
+      "interval_width_picoseconds": 500000,
+      "midpoint_range_twice_picoseconds": 200000,
+      "offset_lower_picoseconds": -250000,
+      "offset_upper_picoseconds": 250000
+    },
+    "schema_version": "cpu-prefetch-stage18-demo-clock-policy/3",
+    "strict_per_core_policy_limits": {
+      "p99999_delta_picoseconds": 10000000,
+      "p999_delta_picoseconds": 1000000
+    },
+    "strict_policy_limits": {
+      "interval_width_picoseconds": 200000,
+      "midpoint_range_twice_picoseconds": 100000,
+      "offset_lower_picoseconds": -100000,
+      "offset_upper_picoseconds": 100000
+    }
+  },
+  "clock_policy_sha256": "ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc",
+  "clock_revision": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+  "declaration_sha256": "8baf0ec06696a36b116a92d42a1f12fbc0b76c2aacea7661499dd06005dc7d9b",
+  "expected_labels": [
+    "isolation-normal",
+    "namespace-normal",
+    "service_admission-normal",
+    "service_plan-normal",
+    "q15_authority-normal",
+    "platform-normal",
+    "exit-normal",
+    "service-normal",
+    "retained_sources-normal",
+    "clocks-normal",
+    "q15_session-normal",
+    "clock_policy-normal",
+    "execution-normal",
+    "finalization-normal",
+    "family-normal",
+    "isolation-debug",
+    "namespace-debug",
+    "service_admission-debug",
+    "service_plan-debug",
+    "q15_authority-debug",
+    "platform-debug",
+    "exit-debug",
+    "service-debug",
+    "retained_sources-debug",
+    "clocks-debug",
+    "q15_session-debug",
+    "clock_policy-debug",
+    "execution-debug",
+    "finalization-debug",
+    "family-debug",
+    "legacy_clock_policy-normal",
+    "legacy_clock_policy-debug",
+    "native_prestart-normal",
+    "native_prestart-debug",
+    "publication_thread-normal",
+    "publication_thread-debug",
+    "q15_boundary-normal",
+    "q15_boundary-debug",
+    "checkpoint_retention-normal",
+    "checkpoint_retention-debug",
+    "protocol",
+    "corrected-clock-self-test",
+    "private-runtime-resolution"
+  ],
+  "hardware_qualification": false,
+  "operational_window_started": false,
+  "operator_revision": "4a9310648da005aaddfc9b852d4fc5ebade92ed4",
+  "production_start_grant": false,
+  "publication_fixture": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+    "sha256": "de126c503d824053802343fb0ee568b67a048914e47c75a48d05c6b1834573f1",
+    "size_bytes": 3382552,
+    "source_clean": true
+  },
+  "publication_fixture_path": "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/cpu_prefetch_stage18_native_session_tests",
+  "q15_fixture": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+    "sha256": "b0557d5ffd3db56c621188f45a30a12483ac5310ba6e82b4fb03173f8b096cdc",
+    "size_bytes": 637480,
+    "source_clean": true
+  },
+  "q15_fixture_path": "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/cpu_prefetch_q15_probe_tests",
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/source/tests/test_stage18_demo_isolation_v1.py",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-05/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "--native",
+        "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/cpu_prefetch_stage18_worker",
+        "--revision",
+        "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+      ],
+      "elapsed_ns": 17921286507,
+      "label": "isolation-normal",
+      "returncode": 0,
+      "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 17.097s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/source/tests/test_stage18_demo_namespace_v1.py"
+      ],
+      "elapsed_ns": 1562559309,
+      "label": "namespace-normal",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.763s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 9567433315,
+      "label": "service_admission-normal",
+      "returncode": 1,
+      "stderr": "................EE................................................................F......\n======================================================================\nERROR: test_fresh_guard_checks_history_when_retained_bank_is_none_without_rehash (__main__.AdmissionTests.test_fresh_guard_checks_history_when_retained_bank_is_none_without_rehash)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/source/tests/test_stage18_demo_service_admission_v1.py\", line 1369, in test_fresh_guard_checks_history_when_retained_bank_is_none_without_rehash\n    admission._fresh_predecessors(probe,self.deadline)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/source/tools/stage18_demo_service_admission_v1.py\", line 1300, in _fresh_predecessors\n    need(stat.S_ISREG(info.st_mode) and info.st_uid==row['uid'] and info.st_nlink==row['links']==1\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         and stat.S_IMODE(info.st_mode)==row['mode'] and info.st_size==row['size_bytes'],\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         'legacy diagnostic stat differs')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/source/tools/stage18_demo_service_admission_v1.py\", line 110, in need\n    if not ok:raise Error('Stage18 fixed admission: '+message)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstage18_demo_service_admission_v1.Error: Stage18 fixed admission: legacy diagnostic stat differs\n\n======================================================================\nERROR: test_fresh_history_preserves_706_files_30_directories_and_all_four_archives_without_retained_owner (__main__.AdmissionTests.test_fresh_history_preserves_706_files_30_directories_and_all_four_archives_without_retained_owner)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/source/tests/test_stage18_demo_service_admission_v1.py\", line 1321, in test_fresh_history_preserves_706_files_30_directories_and_all_four_archives_without_retained_owner\n    admission._fresh_predecessors(owner,self.deadline)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/source/tools/stage18_demo_service_admission_v1.py\", line 1300, in _fresh_predecessors\n    need(stat.S_ISREG(info.st_mode) and info.st_uid==row['uid'] and info.st_nlink==row['links']==1\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         and stat.S_IMODE(info.st_mode)==row['mode'] and info.st_size==row['size_bytes'],\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         'legacy diagnostic stat differs')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/source/tools/stage18_demo_service_admission_v1.py\", line 110, in need\n    if not ok:raise Error('Stage18 fixed admission: '+message)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstage18_demo_service_admission_v1.Error: Stage18 fixed admission: legacy diagnostic stat differs\n\n======================================================================\nFAIL: test_unrecorded_archive_object_or_wrong_stopped_invocation_rejects (__main__.AdmissionTests.test_unrecorded_archive_object_or_wrong_stopped_invocation_rejects)\n----------------------------------------------------------------------\nstage18_demo_service_admission_v1.Error: Stage18 fixed admission: legacy diagnostic stat differs\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/source/tests/test_stage18_demo_service_admission_v1.py\", line 1363, in test_unrecorded_archive_object_or_wrong_stopped_invocation_rejects\n    self.assertRaisesRegex(admission.Error,'stopped original invocation'):\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"stopped original invocation\" does not match \"Stage18 fixed admission: legacy diagnostic stat differs\"\n\n----------------------------------------------------------------------\nRan 89 tests in 9.395s\n\nFAILED (failures=1, errors=2)\n",
+      "stdout": ""
+    }
+  ],
+  "retention_peer": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+    "scope": "SOFTWARE_IPC_PEER_ONLY_NO_CAPTURE_OR_HARDWARE_AUTHORITY",
+    "sha256": "41a0d6cd416808b86231dc2b06fb0270a19305bf8d6167031fdaedf2e841837a",
+    "size_bytes": 248208,
+    "source_clean": true
+  },
+  "retention_peer_path": "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/cpu_prefetch_stage18_demo_checkpoint_peer",
+  "runner_image": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+    "sha256": "d09268d1db1a3a7a5e9655b952e5b7ac8efe82fd0d49dc8a2fe7580cad84e78e",
+    "size_bytes": 6161504,
+    "source_clean": true
+  },
+  "runner_image_path": "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/cpu_prefetch_runner",
+  "runner_revision": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+  "scientific_measurements": 0,
+  "software_runtime": {
+    "directory": "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/software-runtime",
+    "libraries": {
+      "libgtest.so.1.17.0": {
+        "sha256": "9c7810a49c91f259b87432fcddb791723cca25dbd6ca432e4a5fbad59524f9be",
+        "size_bytes": 489544
+      },
+      "libgtest_main.so.1.17.0": {
+        "sha256": "64c48e810e47b4763e5d99eea00f09ff6f0ce605b4e72751407073094204b4e1",
+        "size_bytes": 14208
+      }
+    },
+    "production_runtime_modified": false
+  },
+  "source_archive_sha256": "e8c311a139c4063953b429f2132ddb72ed33ab2dcb79416a54fc1b0dec71ceec",
+  "source_bank_generated": false,
+  "source_mode": "FRESH_BANK_D532",
+  "system_packages_modified": false,
+  "worker_image": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5",
+    "sha256": "2c73c4b8a487945fbde84f85c6827c77c6ca8dcf00947715675afc992bcf5dbf",
+    "size_bytes": 6997880,
+    "source_clean": true
+  },
+  "worker_image_path": "/home/omaltsev/stage18-software-preparation/operator-d532-20261205-14/cpu_prefetch_stage18_worker",
+  "worker_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+}

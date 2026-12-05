@@ -18,22 +18,24 @@ import stage18_demo_service_plan_v1 as plan
 
 class PlanTests(unittest.TestCase):
     def setUp(self):
-        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart12-20261205/service-plan.json').read_bytes())
+        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart13-20261205/service-plan.json').read_bytes())
 
-    def test_runtime12_preserves_runtime11_method_and_every_numeric_parameter(self):
+    def test_runtime13_changes_only_checkpoint_caps_and_preserves_other_budgets_and_method(self):
         directory=ROOT/'config/stage18/candidates'
-        previous=json.loads((directory/'demo360-restart11-20261205/service-plan.json').read_bytes())
+        previous=json.loads((directory/'demo360-restart12-20261205/service-plan.json').read_bytes())
         expected=copy.deepcopy(previous)
-        expected['identity']['session_id']='STAGE18-DEMO360-20261202-01/RESTART-12'
-        expected['identity']['family_id']='STAGE18-DEMO360-20261202-01/FAMILY/RESTART-12'
+        expected['identity']['session_id']='STAGE18-DEMO360-20261202-01/RESTART-13'
+        expected['identity']['family_id']='STAGE18-DEMO360-20261202-01/FAMILY/RESTART-13'
+        expected['analysis']['maximum_checkpoint_bytes']=8*1024**2
+        expected['native_budgets']['checkpoint_bytes']=8*1024**2
         expected['measured_budget_sha256']=self.value['measured_budget_sha256']
         self.assertEqual(self.value,expected)
-        raw=(directory/'demo360-restart12-20261205/measured-budget.json').read_bytes()
+        raw=(directory/'demo360-restart13-20261205/measured-budget.json').read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),self.value['measured_budget_sha256'])
         evidence=json.loads(raw)
-        old=json.loads((directory/'demo360-restart11-20261205/measured-budget.json').read_bytes())
+        old=json.loads((directory/'demo360-restart12-20261205/measured-budget.json').read_bytes())
         caveat=evidence['caveats'][-1]
-        self.assertIn('D529',caveat);self.assertIn('runtime12',caveat)
+        self.assertIn('D531',caveat);self.assertIn('runtime13',caveat)
         expected=copy.deepcopy(old);expected['caveats'].append(caveat)
         parameters={key:item for key,item in self.value.items() if key!='measured_budget_sha256'}
         expected['plan_parameters_sha256']=hashlib.sha256(json.dumps(
@@ -47,6 +49,46 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(result['total_service_allocation_ns'],323120*plan.NS)
         self.assertLess(result['total_service_allocation_ns'],345600*plan.NS)
         self.assertFalse(result['compression_credit'])
+
+    def test_historical_runtime12_checkpoint_metadata_mismatch_rejects_at_preflight(self):
+        historical=json.loads((ROOT/'config/stage18/candidates/demo360-restart12-20261205/service-plan.json').read_bytes())
+        self.assertEqual(historical['analysis']['maximum_checkpoint_bytes'],16*1024**2)
+        self.assertEqual(historical['analysis']['maximum_metadata_bytes'],8*1024**2)
+        with self.assertRaisesRegex(plan.Error,'checkpoint exceeds analysis metadata or original'):
+            plan.validate(historical)
+
+    def test_successor_checkpoint_caps_match_without_raising_metadata_or_publication_limits(self):
+        self.assertEqual(self.value['analysis']['maximum_checkpoint_bytes'],8*1024**2)
+        self.assertEqual(self.value['native_budgets']['checkpoint_bytes'],8*1024**2)
+        for group in ('analysis','retention_limits','workspace_limits'):
+            self.assertEqual(self.value[group]['maximum_metadata_bytes'],8*1024**2)
+        self.assertEqual(self.value['native_budgets']['capture_record_bytes'],16*1024**2)
+        self.assertEqual(plan.validate(self.value),self.value)
+
+    def test_checkpoint_pair_and_analysis_cap_boundaries_reject_before_execution(self):
+        cap=self.value['analysis']['maximum_checkpoint_bytes']
+        for group,field,value,message in (
+            ('native_budgets','checkpoint_bytes',cap-1,'native and analysis checkpoint caps differ'),
+            ('native_budgets','checkpoint_bytes',cap+1,'native and analysis checkpoint caps differ'),
+            ('analysis','maximum_metadata_bytes',cap-1,'checkpoint exceeds analysis metadata or original'),
+            ('analysis','maximum_original_bytes',cap-1,'checkpoint exceeds analysis metadata or original'),
+        ):
+            with self.subTest(group=group,field=field,value=value):
+                changed=copy.deepcopy(self.value);changed[group][field]=value
+                with self.assertRaisesRegex(plan.Error,message):plan.validate(changed)
+
+    def test_retention_must_cover_analysis_metadata_bytes_and_nodes(self):
+        for field in ('maximum_metadata_bytes','maximum_metadata_nodes'):
+            with self.subTest(field=field):
+                changed=copy.deepcopy(self.value)
+                changed['retention_limits'][field]=changed['analysis'][field]-1
+                with self.assertRaisesRegex(plan.Error,'retention cannot cover analysis metadata'):
+                    plan.validate(changed)
+
+    def test_workspace_metadata_limit_remains_independent_of_analysis(self):
+        changed=copy.deepcopy(self.value)
+        changed['workspace_limits']['maximum_metadata_bytes']=4*1024**2
+        self.assertEqual(plan.validate(changed),changed)
 
     def test_native_entry_requires_full_64k_headroom_before_source_replay(self):
         for extra in (32768,65535):

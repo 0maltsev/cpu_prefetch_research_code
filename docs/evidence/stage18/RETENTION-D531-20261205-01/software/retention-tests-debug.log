@@ -1,0 +1,7 @@
+......................s
+----------------------------------------------------------------------
+Ran 22 tests in 22.410s
+
+OK (skipped=1)
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/tempfile.py:961: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/stage18-d420-software-bank-ird_5fgt'>
+  _warnings.warn(warn_message, ResourceWarning)

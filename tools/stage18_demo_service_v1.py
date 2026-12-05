@@ -8,7 +8,7 @@ and permissions. This file provides no JSON-to-admission or retry interface.
 import os
 import sys
 
-PACKAGE = '/opt/cpu-prefetch-stage18-demo-12'
+PACKAGE = '/opt/cpu-prefetch-stage18-demo-13'
 SOURCE = PACKAGE + '/source'
 NATIVE = PACKAGE + '/native'
 SCHEMA = 'cpu-prefetch-stage18-demo-fixed-service/1'

@@ -274,7 +274,7 @@ class Preparation:
         args=dict(base.archive.prior.parse_json(self._controls[ordinal]),declaration=s.source._declaration,population=template['population'],replay=template['replay'],
             owner=s.owner,execution_ordinal=ordinal,phase_bounds=template['phase_bounds'],capacity_policy=template['capacity_policy'],
             reader_limits=replace(template['reader_limits'],deadline_ns=until),scratch_parent=template['scratch_parent'],
-            maximum_metadata_bytes=template['maximum_metadata_bytes'],maximum_metadata_nodes=template['maximum_metadata_nodes'],
+            maximum_metadata_bytes=self.limits.maximum_metadata_bytes,maximum_metadata_nodes=self.limits.maximum_metadata_nodes,
             maximum_record_count=template['maximum_record_count'],deadline_ns=until,
             family_context_cleanup=projected['context_cleanups'][s.source._declaration['captures'][ordinal]['shared_context_ordinal']])
         with s.store.bounded_operation(until),s.owner.pair_for_capture(ordinal,deadline_ns=until) as pair:

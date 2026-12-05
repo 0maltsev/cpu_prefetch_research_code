@@ -1,0 +1,50 @@
+{
+  "files": {
+    "clock-qualification/completion.json": "b31f6d3a5bddf0f50716925981b4cf34e81c7adb3b491454c9f79bf16be8152a",
+    "clock-qualification/far/result.json": "2e71f157fe48a4f4d215542b01d8a373e4d40f302a195c0b5e57dc8cf347a8cf",
+    "clock-qualification/near/result.json": "0b9a700790e75855e6ff68835eb08b5c7ceb0a62a72ab18e9be02f83d62acf76",
+    "controller/attempt.json": "7acbda1432997f4f5ef4b3301495fddb37d967a932c4d09ab95a742873ef7e61",
+    "controller/completion-failure.json": "27e056086a6ef728a667ee37d8bc247ecb38bae83e6d5effe7d2620931cf3623",
+    "controller/grant-sent.json": "2fa4404b91f7d9da53277ef48e9851c3c523351a629db3f80ab842e64eee08d2",
+    "controller/terminal.json": "a04a6917e8c056ac68579089955fcab841a118f89feb64a6037399702e550897",
+    "execution-admission.json": "81f377c4f48b84d4fd58e3bce33eba8b6d19a09570dfa4c228d40fc42dd2083f",
+    "exit/preparation.json": "91405514b1872993efc626c8b69fd906f7b158127b2550171e0744d02b45c32c",
+    "native/s18-e0-attempt.json": "93e000700a5f192ce100f1ba596675bec4832705903bc06d7c608c3ad2f0e9ef",
+    "native/s18-e0-checkpoint.json": "0eee0004875809697fd7adb54f5a7e91c071f899e5336b141fb844ee41a495e5",
+    "native/s18-e0-native-record.json": "0c1eafbc2b5049232c5c630ba801646af71f764421dd01410fa8a301193cd1da",
+    "native/s18-native-worker-entry.json": "88261c489f4fbaa8ed3a3299d50c7429c3f1852eecded723f35d66ebd3c2ded1",
+    "platform/normal-restoration.json": "60781cfd2998fe47ba882d2de6aad2d8912c338807c3533e44482d577dfaf411",
+    "q15-qualification/terminal.json": "385ac5e5cd5696e8814a3849fbff94be3da540364e9839123010677cbdcd3ebe",
+    "sources/author-complete.json": "779466caa998bbd77f191f5729c768ff3a8adda71d4bf9556a1e6ffdebbc8f88",
+    "sources/failure.json": "5d4151ae5acd769e6ec269db68583c2c18823b5640d375d2ff46e0b1b08e5f32",
+    "sources/verified-bank.json": "b8812c59e034af040541886b7da749c3e80acdfdc11a368f9725d35aea93e8bf",
+    "start.json": "52cd8b4b3d0e2fdfd57af5d847fb5fa04414093e9c16b6be5750f3bf42c84fb7"
+  },
+  "raw": {
+    "s18-e0-control.json": {
+      "sha256": "1e263e2fb22d90caeb69c1518c9745f0968a9563419ce1a563debbdb79e267d0",
+      "size_bytes": 16799329
+    },
+    "s18-e0-measurement-consumer.bin": {
+      "sha256": "8471ccaa17605264a9623336524a089d3e9deddea9da87c94b5b183306660e48",
+      "size_bytes": 53485568
+    },
+    "s18-e0-measurement-producer.bin": {
+      "sha256": "3a9988c4ed64d3fd4dc55f806ece61e47ce44cbb39c85359d506a743fa83709f",
+      "size_bytes": 70199808
+    },
+    "s18-e0-node-order.bin": {
+      "sha256": "2193e0e0b923d4aa9a0d4e051a673be9936d8c9cfb5f3740b1e601142a652fac",
+      "size_bytes": 4104
+    },
+    "s18-e0-warmup-consumer.bin": {
+      "sha256": "8b34867b4320dba0290b7f0b37dde726372bbff8b204f5fcfd5e76261346c5a7",
+      "size_bytes": 267172224
+    },
+    "s18-e0-warmup-producer.bin": {
+      "sha256": "f969a76009f180996bb92947515f8066b7fced83143664c564d11d693d5dda7c",
+      "size_bytes": 350663544
+    }
+  },
+  "reservation_sha256": "f43ebb291db2848ca62abab3f90aca6642fd33a65f0d98434870458272a58db7"
+}

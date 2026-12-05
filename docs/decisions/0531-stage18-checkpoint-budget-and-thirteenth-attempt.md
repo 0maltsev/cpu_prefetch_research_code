@@ -1,0 +1,9 @@
+# D531 — Align Stage 18 demo checkpoint limits before a fresh attempt
+
+Runtime12 stopped at its first live analysis checkpoint. The writer and checkpoint channel each admitted 16 MiB. Live analysis required the checkpoint ceiling to fit its 8 MiB metadata budget. That configuration failed before the reader opened the 16,937-byte checkpoint. The separately encoded control was 16,799,329 bytes and had its own streaming reader. The failed invocation acknowledged zero captures.
+
+For runtime13, set both the native checkpoint and analysis checkpoint ceilings to 8 MiB. Check the relationship between the writer, reader, original-byte and metadata budgets in plan validation, before source preparation and collection. A larger control can still be streamed under the control reader's existing limits. The failed first capture is retained as diagnostic evidence. The check on the stand verified its checkpoint schema, original control hash, selected metadata projection, compaction observations, arena and native lifecycle.
+
+The owner requested one new run. Use a fresh namespace, verify the retained history, repeat prospective source and hardware admission, and retain the original absolute per-stage budgets, first-failure stopping and restoration. The exploratory design remains 180 settings in two balanced blocks. The data target is 9 December at 21:00 UTC. Stage 17 stays complete. All six failed raw originals remain on the stand.
+
+Final control validation reads all environment samples and residency observations. Pass the finalizer's existing 64 MiB and 2,000,000-node metadata quotas to that operation. Live feedback keeps its 8 MiB limit. With the original runtime12 bytes the full snapshot exceeded 8 MiB and passed the final quotas. An observation outside a prospective quota still fails.

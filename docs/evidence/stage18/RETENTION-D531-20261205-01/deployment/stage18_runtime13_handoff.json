@@ -1,0 +1,85 @@
+{
+  "artifacts": {
+    "commands": {
+      "path": "/tmp/stage18_runtime13_commands.txt",
+      "sha256": "48cbcc01f14c09f96bb5bd01598b10477f7ccad50ed306804cad5884fed0e294"
+    },
+    "hashlist": {
+      "path": "/tmp/stage18_runtime13_scripts.sha256",
+      "sha256": "e51892f1ec8f43d587f858d86c5f2dd6ac0f258cd404256af1c1647b463eff74"
+    },
+    "instructions": {
+      "path": "/tmp/stage18_runtime13_instructions.txt",
+      "sha256": "fbdce4d5626463911883c7c30779a9a9755013278a09b843d3a47b78f809ed2d"
+    },
+    "review": {
+      "path": "/tmp/stage18_runtime13_review.json",
+      "sha256": "f7e78c3af7dc3a5806caee88b6bf306c9da6cfaf1173a8f9355bbd7e6345d338"
+    }
+  },
+  "checkpoint_writer_reader_bytes": 8388608,
+  "coordinator": {
+    "path": "/tmp/stage18_runtime13_coordinator.py",
+    "sha256": "2a9b7202655cce873f5bb00bdd9e20903383b5572b73bc23b846de63c8242a88"
+  },
+  "coordinator_cli_trials": [
+    "qualify",
+    "install",
+    "CHECK",
+    "SWITCH",
+    "RUN",
+    "capture"
+  ],
+  "history_epochs": 132,
+  "lineages": {
+    "clock": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+    "legacy": "aaac33b769c525698e450766a400c70fc6b21815",
+    "runner": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+    "worker": "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+  },
+  "native_builds": 0,
+  "operations_performed": "/tmp generation, compilation, source/AST review and isolated Python package/CLI checks only",
+  "q15_mandatory_cases": 11,
+  "q15_minimum_total": 27,
+  "remaining_inputs": [
+    "Main final clean operator commit and archive SHA; supplied through inputs JSON",
+    "Main authorized staging, root43 qualification, actual132-epoch installation and successful no-Window CHECK",
+    "Fresh CHECK invocation for explicit SWITCH; prospective40-60h ETA before separate one-shot RUN"
+  ],
+  "scripts": [
+    {
+      "path": "/tmp/qualify_stage18_operator_d531.py",
+      "sha256": "18dc543b1ecfca56086b77926e18fe0e14666509ad335d4bf99f8a1201c0d40f",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/install_stage18_operator_d531.py",
+      "sha256": "f2a993b84cd07b6e89afe519940cd3277f7082f272bb3c1b8ee0e6d55c69daf7",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/check_stage18_service_d531.py",
+      "sha256": "8f5d1b6898de6e6eac59a8b4b2f03c7cad720dad944468a5f354aaf5222966a3",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/arm_stage18_restart_d531.py",
+      "sha256": "b94d5b6597f33e624ead3915afe9029104e6a282300fd85dba6ec4d7c086315c",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/start_stage18_service_d531.py",
+      "sha256": "0ae513edef279fa5b7cbd55413563a1fdaa7a77b74a2add1f146d8036c4d0287",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/capture_stage18_restart_d531.py",
+      "sha256": "b74910ec2917aa9466fcfa31d939b7a638789e6e43ce42b7673068f330a2e8a2",
+      "syntax": "COMPILED_ONLY"
+    }
+  ],
+  "software_labels": 43,
+  "stand_root_native_ssh_git_execution": false,
+  "static_binding_checks": 186,
+  "status": "FROZEN_STATIC_REVIEW_PASS"
+}

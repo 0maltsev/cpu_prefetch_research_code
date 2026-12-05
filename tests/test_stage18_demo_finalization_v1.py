@@ -43,8 +43,13 @@ class FinalTests(fixtures.ExecutionTests):
             with patch.object(final.capture.checkpoint.phase.kernel,'_derive',side_effect=AssertionError('second raw reconciliation forbidden')), \
                  patch.object(f.c.population,'analyze_run',side_effect=AssertionError('second numerical analysis forbidden')), \
                  patch.object(final.platform,'_restored_readbacks',wraps=final.platform._restored_readbacks) as readbacks, \
+                 patch.object(final.capture,'finalize_capture',wraps=final.capture.finalize_capture) as finalize_capture, \
                  patch.object(final.family,'project',wraps=final.family.project) as projection:
                 result=p.execute()
+            control_args=finalize_capture.call_args.kwargs['analysis_arguments']
+            for field in ('maximum_metadata_bytes','maximum_metadata_nodes'):
+                self.assertNotEqual(s._analysis[0][field],getattr(p.limits,field))
+                self.assertEqual(control_args[field],getattr(p.limits,field))
             self.assertTrue(all(call.args[1]<p.limits.deadline_ns for call in readbacks.call_args_list))
             self.assertLess(projection.call_args.kwargs['deadline_ns'],p.limits.deadline_ns)
             self.assertEqual(result['status'],'STOPPED');self.assertEqual(result['family']['captures_checked'],1)

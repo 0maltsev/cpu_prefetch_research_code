@@ -96,6 +96,14 @@ def validate(value):
         data=plan_document[label] if label=='native_budgets' else dict(plan_document[label],deadline_monotonic_ns=deadline)
         need(next(Draft202012Validator(part).iter_errors(data),None) is None,'strict '+label+' schema differs')
     native_budgets=plan_document['native_budgets'];runtime_limits=plan_document['runtime'];allowances=plan_document['allowances_ns'];finalization_limits=plan_document['finalization']
+    analysis=plan_document['analysis'];retention=plan_document['retention_limits']
+    need(native_budgets['checkpoint_bytes']==analysis['maximum_checkpoint_bytes'],
+         'native and analysis checkpoint caps differ')
+    need(analysis['maximum_checkpoint_bytes']<=min(analysis['maximum_metadata_bytes'],analysis['maximum_original_bytes']),
+         'checkpoint exceeds analysis metadata or original byte budget')
+    need(analysis['maximum_metadata_bytes']<=retention['maximum_metadata_bytes']
+         and analysis['maximum_metadata_nodes']<=retention['maximum_metadata_nodes'],
+         'retention cannot cover analysis metadata')
     need(native_budgets['worker_output_bytes']>=native_budgets['publication']['total_output_bytes']+native_budgets['checkpoint_bytes'],
          'native publication plus checkpoint reserve omitted')
     runtime=native_budgets['setup_ns']+4*(60*NS+runtime_limits['plot_control_ns'])+runtime_limits['native_exit_ns']+360*sum(
@@ -163,7 +171,7 @@ def _bound_file(path,maximum,deadline):
 
 def verify_evidence(value,root,deadline):
     plan_document=validate(value);root=Path(root)
-    file=root/'config/stage18/candidates/demo360-restart12-20261205/measured-budget.json'
+    file=root/'config/stage18/candidates/demo360-restart13-20261205/measured-budget.json'
     raw=_bound_file(file,8*1024**2,deadline)
     need(hashlib.sha256(raw).hexdigest()==plan_document['measured_budget_sha256'],'measured budget bytes differ')
     evidence=json.loads(raw)

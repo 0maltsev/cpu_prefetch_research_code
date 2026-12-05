@@ -1,0 +1,14 @@
+{
+  "copied_unchanged_files": {
+    "cpu_prefetch_q15_clock_qualification_tool": "88ac0012935493cc6702d87dbef7b9ccd6437725084f0e0253d2c0a73affed5d",
+    "cpu_prefetch_q15_probe_tests": "b0557d5ffd3db56c621188f45a30a12483ac5310ba6e82b4fb03173f8b096cdc",
+    "cpu_prefetch_runner": "d09268d1db1a3a7a5e9655b952e5b7ac8efe82fd0d49dc8a2fe7580cad84e78e",
+    "cpu_prefetch_s180_clock_fixture": "9affbc71579042e77e3b4a5cf05f2de6d61a4fe50b1b0637573af4fec327f5c8",
+    "cpu_prefetch_stage18_demo_checkpoint_peer": "41a0d6cd416808b86231dc2b06fb0270a19305bf8d6167031fdaedf2e841837a",
+    "cpu_prefetch_stage18_native_session_tests": "de126c503d824053802343fb0ee568b67a048914e47c75a48d05c6b1834573f1",
+    "cpu_prefetch_stage18_worker": "2c73c4b8a487945fbde84f85c6827c77c6ca8dcf00947715675afc992bcf5dbf"
+  },
+  "free_bytes": 5927169712128,
+  "no_window_started": true,
+  "stage": "/home/omaltsev/stage18-software-preparation/operator-d531-20261205-13"
+}

@@ -8,7 +8,7 @@ and permissions. This file provides no JSON-to-admission or retry interface.
 import os
 import sys
 
-PACKAGE = '/opt/cpu-prefetch-stage18-demo-13'
+PACKAGE = '/opt/cpu-prefetch-stage18-demo-14'
 SOURCE = PACKAGE + '/source'
 NATIVE = PACKAGE + '/native'
 SCHEMA = 'cpu-prefetch-stage18-demo-fixed-service/1'
@@ -155,7 +155,8 @@ def _admitted(components, admitted, profile, digest, deadline_ns):
               'source_revision_sha256','original_seven_sha256','raw_backend','close','admit_execution','sign','q15_deadline_ns',
               'observed_resources','retained_bank')
     need(all(hasattr(admitted,key) for key in required), 'complete actual admission owner required')
-    need(admitted.retained_bank is not None, 'D507 retained source bank required; generation fallback forbidden')
+    need(profile.get('source_mode') == 'FRESH_BANK_D532' and admitted.retained_bank is None,
+         'D532 separately admitted fresh source generation required; retained source bank forbidden')
     need(admitted.profile == profile and admitted.profile_sha256 == digest,
          'same authenticated profile owner required')
     need(callable(admitted.close) and callable(admitted.admit_execution) and callable(admitted.sign),
@@ -175,7 +176,8 @@ def _admitted(components, admitted, profile, digest, deadline_ns):
     need(type(admitted.codec_owners) is tuple and admitted.codec_owners,
          'actual codec owners must remain held')
     declaration = components.operator.inputs.verify(admitted.declaration, deadline_ns=deadline_ns)
-    need(components.native.sha(declaration) == bindings['declaration_sha256'] and len(declaration['captures']) == 360
+    need(profile.get('declaration_sha256') == components.native.sha(declaration) == bindings['declaration_sha256']
+         and len(declaration['captures']) == 360
          and len(declaration['block_inputs']) == 2, 'whole original demo declaration required')
     plan = admitted.plan
     need(plan['capacity_policy'] == 'TIGHT_EXACT_COUNTS_V1'

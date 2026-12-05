@@ -18,24 +18,24 @@ import stage18_demo_service_plan_v1 as plan
 
 class PlanTests(unittest.TestCase):
     def setUp(self):
-        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart13-20261205/service-plan.json').read_bytes())
+        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-d532-20261205/service-plan.json').read_bytes())
 
-    def test_runtime13_changes_only_checkpoint_caps_and_preserves_other_budgets_and_method(self):
+    def test_d532_has_disjoint_identity_and_preserves_scientific_limits_and_all_numeric_budgets(self):
         directory=ROOT/'config/stage18/candidates'
-        previous=json.loads((directory/'demo360-restart12-20261205/service-plan.json').read_bytes())
+        previous=json.loads((directory/'demo360-restart13-20261205/service-plan.json').read_bytes())
         expected=copy.deepcopy(previous)
-        expected['identity']['session_id']='STAGE18-DEMO360-20261202-01/RESTART-13'
-        expected['identity']['family_id']='STAGE18-DEMO360-20261202-01/FAMILY/RESTART-13'
-        expected['analysis']['maximum_checkpoint_bytes']=8*1024**2
-        expected['native_budgets']['checkpoint_bytes']=8*1024**2
+        expected['identity']['session_id']='STAGE18-DEMO360-D532-20261205-01'
+        expected['identity']['family_id']='STAGE18-DEMO360-D532-20261205-01/FAMILY'
+        expected['identity']['namespace_id']='2.0.0-pre.3/STAGE18/DEMO/CPU-PREFETCH-V5/DEMO-D532-01/DEMO360-D532-20261205-01'
+        self.assertTrue(all(previous['identity'][key]!=expected['identity'][key] for key in expected['identity']))
         expected['measured_budget_sha256']=self.value['measured_budget_sha256']
         self.assertEqual(self.value,expected)
-        raw=(directory/'demo360-restart13-20261205/measured-budget.json').read_bytes()
+        raw=(directory/'demo360-d532-20261205/measured-budget.json').read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),self.value['measured_budget_sha256'])
         evidence=json.loads(raw)
-        old=json.loads((directory/'demo360-restart12-20261205/measured-budget.json').read_bytes())
+        old=json.loads((directory/'demo360-restart13-20261205/measured-budget.json').read_bytes())
         caveat=evidence['caveats'][-1]
-        self.assertIn('D531',caveat);self.assertIn('runtime13',caveat)
+        self.assertIn('D532',caveat);self.assertIn('fresh',caveat)
         expected=copy.deepcopy(old);expected['caveats'].append(caveat)
         parameters={key:item for key,item in self.value.items() if key!='measured_budget_sha256'}
         expected['plan_parameters_sha256']=hashlib.sha256(json.dumps(
@@ -49,6 +49,22 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(result['total_service_allocation_ns'],323120*plan.NS)
         self.assertLess(result['total_service_allocation_ns'],345600*plan.NS)
         self.assertFalse(result['compression_credit'])
+
+    def test_d532_fresh_stand_source_authoring_and_replay_keep_separate_finite_reserves(self):
+        evidence=plan.verify_evidence(self.value,ROOT,time.monotonic_ns()+10*plan.NS)
+        allowances=self.value['allowances_ns']
+        self.assertEqual(allowances['source_author'],5400*plan.NS)
+        self.assertEqual(allowances['source_verify'],5400*plan.NS)
+        self.assertEqual(sum(allowances.values()),321920*plan.NS)
+        self.assertEqual(evidence['total_service_allocation_ns'],323120*plan.NS)
+        self.assertEqual(evidence['operational_cap_ns'],345600*plan.NS)
+        self.assertFalse(evidence['measured_whole_lifecycle'])
+        self.assertFalse(evidence['completion_time_guaranteed'])
+        self.assertFalse(evidence['scientific_measurements_authorized'])
+        caveat=evidence['caveats'][-1]
+        self.assertIn('fresh generation',caveat)
+        self.assertIn('no source reuse',caveat)
+        self.assertIn('before freeze',caveat)
 
     def test_historical_runtime12_checkpoint_metadata_mismatch_rejects_at_preflight(self):
         historical=json.loads((ROOT/'config/stage18/candidates/demo360-restart12-20261205/service-plan.json').read_bytes())

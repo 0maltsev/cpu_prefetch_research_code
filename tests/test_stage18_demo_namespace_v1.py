@@ -37,7 +37,8 @@ RUNTIME09_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-09'
 RUNTIME10_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-10'
 RUNTIME11_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-11'
 RUNTIME12_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-12'
-NEW_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-13'
+RUNTIME13_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-13'
+NEW_ROOT='/var/lib/cpu-prefetch-stage18/stage18-demo-14'
 
 
 class NamespaceTests(unittest.TestCase):
@@ -66,13 +67,13 @@ class NamespaceTests(unittest.TestCase):
         self.assertEqual(exit_check.ROOT,Path(NEW_ROOT)/'exit')
         self.assertIn(ROOT/'tools/stage18_demo_isolation_core_v1.py',platform._dependency_sources())
 
-    def test_service_recovery_and_observer_use_runtime13_deployment_prefixes(self):
-        self.assertEqual(isolation.UNIT,'cpu-prefetch-recovery-stage18-demo-13.service')
-        self.assertEqual(isolation.CG,Path('/sys/fs/cgroup/cpu-prefetch-recovery-stage18-demo-13.service/reserved'))
-        self.assertEqual(platform.UNIT,'cpu-prefetch-stage18-demo-operator-13.service')
-        self.assertEqual(platform.RECOVERY_SCRIPT,Path('/run/cpu-prefetch-stage18-demo-operator-13/stop_post.py'))
-        self.assertEqual(exit_check.OBSERVER,'cpu-prefetch-stage18-demo-exit-13.service')
-        self.assertEqual(service.PACKAGE,'/opt/cpu-prefetch-stage18-demo-13')
+    def test_service_recovery_and_observer_use_runtime14_deployment_prefixes(self):
+        self.assertEqual(isolation.UNIT,'cpu-prefetch-recovery-stage18-demo-14.service')
+        self.assertEqual(isolation.CG,Path('/sys/fs/cgroup/cpu-prefetch-recovery-stage18-demo-14.service/reserved'))
+        self.assertEqual(platform.UNIT,'cpu-prefetch-stage18-demo-operator-14.service')
+        self.assertEqual(platform.RECOVERY_SCRIPT,Path('/run/cpu-prefetch-stage18-demo-operator-14/stop_post.py'))
+        self.assertEqual(exit_check.OBSERVER,'cpu-prefetch-stage18-demo-exit-14.service')
+        self.assertEqual(service.PACKAGE,'/opt/cpu-prefetch-stage18-demo-14')
         self.assertEqual(service.SOURCE,service.PACKAGE+'/source')
         self.assertEqual(service.NATIVE,service.PACKAGE+'/native')
         self.assertEqual(exit_check.PACKAGE,Path(service.PACKAGE))
@@ -238,12 +239,13 @@ class NamespaceTests(unittest.TestCase):
         self.assertEqual(new,expected)
         Draft202012Validator.check_schema(json.loads(new))
 
-    def test_schema_v11_through_v13_preserved_and_successors_change_only_version_and_path(self):
+    def test_schema_v11_through_v14_preserved_and_successors_change_only_version_and_path(self):
         directory=ROOT/'config/schemas'
         for version,successor,old_root,new_root in (
             (11,12,RUNTIME10_ROOT,RUNTIME11_ROOT),
             (12,13,RUNTIME11_ROOT,RUNTIME12_ROOT),
-            (13,14,RUNTIME12_ROOT,NEW_ROOT),
+            (13,14,RUNTIME12_ROOT,RUNTIME13_ROOT),
+            (14,15,RUNTIME13_ROOT,NEW_ROOT),
         ):
             with self.subTest(version=version,successor=successor):
                 old=(directory/f'stage18-demo-q15-authorization-v{version}.schema.json').read_bytes()
@@ -258,18 +260,19 @@ class NamespaceTests(unittest.TestCase):
                 self.assertEqual(new,expected)
                 Draft202012Validator.check_schema(json.loads(new))
         self.assertEqual(authority._schema().schema,json.loads(new))
-        self.assertEqual(authority.SCHEMA,'cpu-prefetch-stage18-demo-q15-authorization/14')
+        self.assertEqual(authority.SCHEMA,'cpu-prefetch-stage18-demo-q15-authorization/15')
         self.assertEqual(authority.CONTEXT,'cpu-prefetch-stage18-demo-q15-input-context/1')
 
-    def test_schema_v14_accepts_root13_and_rejects_previous_roots_and_old_versions(self):
+    def test_schema_v15_accepts_root14_and_rejects_previous_roots_and_old_versions(self):
         fixture=authority_tests.AuthorityTests('runTest');fixture.setUp();self.addCleanup(fixture.doCleanups)
         validator=authority._schema()
         for context in (fixture.context,fixture.write_context()):
             value=fixture.document(context)
-            self.assertEqual(value['schema_version'],'cpu-prefetch-stage18-demo-q15-authorization/14')
+            self.assertEqual(value['schema_version'],'cpu-prefetch-stage18-demo-q15-authorization/15')
             self.assertEqual(value['evidence_root_binding']['absolute_path'],NEW_ROOT+'/q15-qualification')
             validator.validate(value)
             for field,replacement in (
+                ('absolute_path',RUNTIME13_ROOT+'/q15-qualification'),
                 ('absolute_path',RUNTIME12_ROOT+'/q15-qualification'),
                 ('absolute_path',RUNTIME11_ROOT+'/q15-qualification'),
                 ('absolute_path',RUNTIME10_ROOT+'/q15-qualification'),
@@ -296,6 +299,7 @@ class NamespaceTests(unittest.TestCase):
                 ('schema_version','cpu-prefetch-stage18-demo-q15-authorization/11'),
                 ('schema_version','cpu-prefetch-stage18-demo-q15-authorization/12'),
                 ('schema_version','cpu-prefetch-stage18-demo-q15-authorization/13'),
+                ('schema_version','cpu-prefetch-stage18-demo-q15-authorization/14'),
             ):
                 altered=copy.deepcopy(value)
                 if field=='absolute_path':altered['evidence_root_binding'][field]=replacement
@@ -304,7 +308,7 @@ class NamespaceTests(unittest.TestCase):
                     self.assertFalse(validator.is_valid(altered))
             authority._context(context,qualified_image=fixture.image,source_revision=fixture.revision,
                                operator_profile_sha256=fixture.profile)
-            for root in (RUNTIME12_ROOT,RUNTIME11_ROOT,RUNTIME10_ROOT,RUNTIME09_ROOT,RUNTIME08_ROOT,RUNTIME07_ROOT,RUNTIME06_ROOT,RUNTIME05_ROOT,RUNTIME04_ROOT,RUNTIME03_ROOT,RUNTIME02_ROOT,PREVIOUS_ROOT,OLD_ROOT):
+            for root in (RUNTIME13_ROOT,RUNTIME12_ROOT,RUNTIME11_ROOT,RUNTIME10_ROOT,RUNTIME09_ROOT,RUNTIME08_ROOT,RUNTIME07_ROOT,RUNTIME06_ROOT,RUNTIME05_ROOT,RUNTIME04_ROOT,RUNTIME03_ROOT,RUNTIME02_ROOT,PREVIOUS_ROOT,OLD_ROOT):
                 old_context=copy.deepcopy(context)
                 old_context['evidence_root_binding']['absolute_path']=root+'/q15-qualification'
                 with self.subTest(action=context['action_id'],root=root),self.assertRaises(authority.Error):

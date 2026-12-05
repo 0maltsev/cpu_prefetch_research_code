@@ -1,0 +1,80 @@
+{
+  "scope": "D532/successor14 service integration only; source mode and declaration digest come from authenticated profile6; no source bank authoring on PC or stand access",
+  "owned_files_frozen": true,
+  "files": {
+    "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py": {
+      "bytes": 26371,
+      "sha256": "529645fd9871f5e7270d6f23c6f63e943b8ea1c47e9635b0d065360637935940"
+    },
+    "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py": {
+      "bytes": 41858,
+      "sha256": "c0f807a0a35b11f5de54c70946d12afcc29a42a9d2d10172a7821a9852253f8c"
+    }
+  },
+  "checks": {
+    "normal": {
+      "tests": 27,
+      "elapsed_seconds": 4.34,
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "/tmp/d532-service-normal.log"
+    },
+    "debug": {
+      "tests": 27,
+      "elapsed_seconds": 5.048,
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "/tmp/d532-service-debug.log"
+    }
+  },
+  "commands": [
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py",
+      "-v"
+    ],
+    [
+      "/usr/bin/python3",
+      "-X",
+      "dev",
+      "-B",
+      "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py",
+      "-v"
+    ]
+  ],
+  "debug_environment": {
+    "PYTHONMALLOC": "debug"
+  },
+  "new_cases": [
+    "ServiceTests.test_successor14_authors_and_verifies_fresh_sources_once_before_native_preparation",
+    "ServiceTests.test_fresh_source_author_failure_closes_without_verify_native_or_retry",
+    "ServiceTests.test_fresh_source_verification_failure_closes_without_native_or_retry",
+    "ServiceTests.test_fresh_source_profile_or_retained_bank_mismatch_rejects_before_window"
+  ],
+  "early_pattern_case_preserved": "ServiceTests.test_failed_frozen_context_stops_before_hardware_or_collection",
+  "integration_contract": {
+    "package": "/opt/cpu-prefetch-stage18-demo-14",
+    "profile_source_mode": "FRESH_BANK_D532",
+    "profile_declaration_sha256": "matches verified admitted declaration and frozen budget declaration digest",
+    "retained_bank": null,
+    "namespace_permission": "separate actual admission owner; namespace_admission_sha256 passed unchanged to existing _SourcePhase"
+  },
+  "negative_mutants": [
+    "missing source mode",
+    "retained source mode",
+    "missing declaration hash",
+    "mismatching declaration hash",
+    "retained bank supplied"
+  ],
+  "positive": "actual service composition selects the existing _SourcePhase fresh branch once; source operations are explicit SOFTWARE doubles; CHECK opens no Window and consumes no source phase",
+  "failures": "author and verification errors retain first error, close source/admission and never prepare native/hardware or retry",
+  "red_log": "/tmp/d532-service-red.log",
+  "initial_fixture_failure_log": "/tmp/d532-service-normal-initial.log",
+  "fixture_correction": "source-phase close made idempotent to match real _SourcePhase.close",
+  "syntax": "both changed files ast.parse PASS",
+  "no_other_edits_by_this_owner": true,
+  "no_native_builds_or_cpp_changes": true,
+  "no_stand_or_git_operations": true,
+  "running_sessions": 0
+}

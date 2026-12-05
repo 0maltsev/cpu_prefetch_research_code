@@ -67,23 +67,32 @@ class Fixture:
         budget=campaign.prepare(bindings=bindings,allowances_ns=allowances)
         import stage18_demo_clock_policy_v3 as clock_policy
         self.plan.update(clock_policy=clock_policy.contract(),clock_policy_sha256=clock_policy.CONTRACT_SHA256)
-        self.profile={'_plan':self.plan,'clock_policy':clock_policy.contract(),'clock_policy_sha256':clock_policy.CONTRACT_SHA256}
+        self.profile={'_plan':self.plan,'clock_policy':clock_policy.contract(),'clock_policy_sha256':clock_policy.CONTRACT_SHA256,
+            'source_mode':'FRESH_BANK_D532','declaration_sha256':sha(self.declaration)}
         class Backend:pass
         class Phase:
             def __init__(self,*args,**kwargs):
+                self.closed=False
                 events.append('source.prepare');assert kwargs['namespace_admission_sha256']==NSHA
+                assert kwargs['retained_bank'] is None
                 assert kwargs['retained_bank'] is fixture.admitted.retained_bank
             @contextmanager
             def open(self):
                 events.append('source.open')
-                try:yield NS()
+                try:
+                    events.append('source.author')
+                    if fixture.failure=='source-author':raise fixture.error
+                    events.append('source.verify')
+                    if fixture.failure=='source-verify':raise fixture.error
+                    yield NS()
                 except BaseException as error:
                     fixture.seen_source_error=error;events.append('source.failure');raise
                 else:events.append('source.bank_closed')
-                finally:
-                    events.append('source.close')
+                finally:self.close()
+            def close(self):
+                if not self.closed:
+                    self.closed=True;events.append('source.close')
                     if fixture.cleanup_failure:raise OSError('SOFTWARE source cleanup')
-            def close(self):events.append('source.close')
         class Preparation:
             def __init__(self,**kwargs):
                 assert kwargs['source_revision']=='c'*40
@@ -183,7 +192,7 @@ class Fixture:
             codec=object(),reference_joiner=object(),codec_owners=(object(),),budget=budget,
             namespace_admission_sha256=NSHA,profile_sha256=DIGEST,operator_revision='a'*40,native_revision='b'*40,worker_revision='c'*40,runner_revision='d'*40,
             source_revision_sha256=bindings['source_revision_sha256'],original_seven_sha256=bindings['original_seven_sha256'],
-            raw_backend=Backend(),close=close_admitted,admit_execution=admit,sign=lambda path:path,q15_deadline_ns=None,retained_bank=object(),
+            raw_backend=Backend(),close=close_admitted,admit_execution=admit,sign=lambda path:path,q15_deadline_ns=None,retained_bank=None,
             observed_resources=dict(page_bytes=4096))
         contexts=[dict(shared_context_ordinal=ordinal,requested_geometry=dict(capacity=4,cache_line_bytes=64,base_page_bytes=4096)) for ordinal in range(12)]
         captures=[dict(execution_ordinal=ordinal,phases=[dict(producer_attempt_limit=8,consumer_poll_limit=20,drain_duration_ticks=1000)]*2) for ordinal in range(360)]
@@ -360,6 +369,57 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(start['end_monotonic_ns']-start['started_monotonic_ns'],campaign.CAP_NS)
         self.assertEqual(events.count('execution.admit'),1);self.assertEqual(events.count('native.spawn'),1)
 
+    def test_successor14_authors_and_verifies_fresh_sources_once_before_native_preparation(self):
+        fixture=self.fixture()
+        with fixture.patched():result=service.execute('run',DIGEST)
+        self.assertEqual(service.PACKAGE,'/opt/cpu-prefetch-stage18-demo-14')
+        self.assertIsNone(fixture.admitted.retained_bank)
+        self.assertEqual(result['status'],'STOPPED')
+        for event in ('source.prepare','source.author','source.verify','source.close','admission.close'):
+            self.assertEqual(fixture.events.count(event),1,event)
+        for earlier,later in (('preflight','source.prepare'),('source.author','source.verify'),
+                              ('source.verify','native.prepare')):
+            self.assertLess(fixture.events.index(earlier),fixture.events.index(later))
+
+    def test_fresh_source_author_failure_closes_without_verify_native_or_retry(self):
+        fixture=self.fixture(failure='source-author')
+        with fixture.patched(),self.assertRaises(ValueError) as caught:service.execute('run',DIGEST)
+        self.assertIs(caught.exception,fixture.error)
+        self.assertIs(fixture.seen_source_error,fixture.error)
+        self.assertEqual(fixture.events.count('source.author'),1)
+        self.assertEqual(fixture.events.count('source.close'),1)
+        self.assertEqual(fixture.events[-1],'admission.close')
+        for event in ('source.verify','native.prepare','store.construct','environment.prepare',
+                      'clocks','q15.prepare','execution.admit','native.spawn'):
+            self.assertNotIn(event,fixture.events)
+
+    def test_fresh_source_verification_failure_closes_without_native_or_retry(self):
+        fixture=self.fixture(failure='source-verify')
+        with fixture.patched(),self.assertRaises(ValueError) as caught:service.execute('run',DIGEST)
+        self.assertIs(caught.exception,fixture.error)
+        self.assertIs(fixture.seen_source_error,fixture.error)
+        for event in ('source.author','source.verify','source.close','admission.close'):
+            self.assertEqual(fixture.events.count(event),1,event)
+        for event in ('native.prepare','store.construct','environment.prepare','clocks',
+                      'q15.prepare','execution.admit','native.spawn','source.bank_closed'):
+            self.assertNotIn(event,fixture.events)
+
+    def test_fresh_source_profile_or_retained_bank_mismatch_rejects_before_window(self):
+        for action in ('check','run'):
+            for change in ('mode-missing','mode-retained','declaration-missing','declaration-mismatch',
+                           'retained-bank'):
+                with self.subTest(action=action,change=change):
+                    fixture=self.fixture()
+                    if change=='mode-missing':del fixture.profile['source_mode']
+                    elif change=='mode-retained':fixture.profile['source_mode']='RETAINED_BANK_D507'
+                    elif change=='declaration-missing':del fixture.profile['declaration_sha256']
+                    elif change=='declaration-mismatch':fixture.profile['declaration_sha256']='f'*64
+                    else:fixture.admitted.retained_bank=object()
+                    with fixture.patched(),self.assertRaises(service.Error):
+                        service.execute(action,DIGEST)
+                    self.assertFalse((fixture.root/'campaign').exists())
+                    self.assertEqual(fixture.events,['authenticate','preflight','admission.close'])
+
     def test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds(self):
         fixture=self.fixture()
         fixture.plan['native_budgets'].update(source_loading_ns=20*10**9,worker_ns=100*10**9,
@@ -467,8 +527,8 @@ class ServiceTests(unittest.TestCase):
         fixture=self.fixture();fixture.admission.authenticate=lambda *arguments:(unused for unused in ()).throw(ValueError('SOFTWARE unauthenticated'))
         with fixture.patched(),self.assertRaisesRegex(ValueError,'unauthenticated'):service.execute('run',DIGEST)
         self.assertFalse((fixture.root/'campaign').exists());self.assertNotIn('preflight',fixture.events)
-        fixture=self.fixture();fixture.admitted.retained_bank=None
-        with fixture.patched(),self.assertRaisesRegex(service.Error,'generation fallback forbidden'):
+        fixture=self.fixture();fixture.admitted.retained_bank=object()
+        with fixture.patched(),self.assertRaisesRegex(service.Error,'fresh source generation'):
             service.execute('run',DIGEST)
         self.assertFalse((fixture.root/'campaign').exists());self.assertNotIn('source.prepare',fixture.events)
         fixture=self.fixture();fixture.admitted.raw_backend=None

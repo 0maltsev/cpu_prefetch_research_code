@@ -1,0 +1,109 @@
+{
+  "allowances_ns": {
+    "child_platform_cleanup": 280000000000,
+    "clock_far": 720000000000,
+    "clock_near": 720000000000,
+    "collection": 196000000000000,
+    "collection_sealing": 600000000000,
+    "exact_layout": 1800000000000,
+    "external_exit_publication": 600000000000,
+    "finalization": 109200000000000,
+    "platform_prepare": 240000000000,
+    "preflight": 600000000000,
+    "q15": 360000000000,
+    "source_author": 5400000000000,
+    "source_verify": 5400000000000
+  },
+  "caveats": [
+    "Linear byte/event scaling is a planning proxy, not a worst-case or confidence guarantee.",
+    "D501 uses semantically invalid type-width constants and earns no compression credit.",
+    "D455 used a different binary build; its native source code matches, and the later Python adapter changes remain separate software qualification.",
+    "All 180 settings and all 360 captures remain fixed. No low effective count permits extension or replacement.",
+    "D507 reuses byte-identical retained sources; original source-author allocation is a conservative retained-copy ceiling, not a new whole-lifecycle measurement.",
+    "D511 permits one newly requested runtime03 attempt with unchanged source bytes, settings and clock limits; corrected clock software must qualify before any measurement.",
+    "D516 permits one newly requested runtime04 attempt with the same sources, settings and limits, corrected active window pacing and actual-first-start targets, and qualified private loader bytes. Existing per-pair wall allocations cover this; no whole-lifecycle completion guarantee is added.",
+    "D520 repairs Store lifecycle before admission. One fresh runtime06 uses unchanged D518 policy and original runtime04 source bytes; runtime05 stopped before native admission. All existing finite allocations and evidence caveats remain.",
+    "D523 activates explicitly approved D522 exploratory per-core20us tail criterion with strict verdicts retained; counts, samples, sources, matrix and finite allocation remain unchanged. This is not a repaired physical clock or a completion guarantee.",
+    "D525 repairs prospective sink-entry headroom from32KiB to the unchanged native64KiB ceiling before source replay. One requested runtime08 retains all existing finite allocations, original runtime04 sources, CLOCKv3 policy and observations; software prestart checks confer no measurement authority.",
+    "D526 repairs cold publication across owned process threads and qualifies one new worker image while preserving scientific settings, limits, original sources and all finite allocations. One owner-requested runtime09 uses fresh owners and stops on first failure without automatic retry.",
+    "D527 repairs Q15 counter-setup observation ordering and qualifies one new runner image independently of the unchanged publication worker and legacy native components. One owner-requested runtime10 preserves scientific settings, CLOCKv3, original sources and every finite allocation; fresh qualification and admission remain required, with first-failure stopping and no automatic retry or completion guarantee.",
+    "D528 repairs Python parent-retention accounting by including the already admitted20-second source-loading allowance alongside the existing520-second worker/checkpoint/feedback allowance. One owner-requested runtime11 preserves native absolute deadlines, all four qualified native lineages, profile5, CLOCKv3, original sources, scientific settings and every finite allocation; fresh owners, qualification and admission remain required, with first-failure stopping and no automatic retry or completion guarantee.",
+    "D529 records a prospective Q15 cold-path software repair for one owner-requested runtime12; the failure mechanism remains under diagnosis and no repair or successful qualification is established by this planning record. Original sources, scientific settings, CLOCKv3, all numerical budgets and native absolute deadlines remain unchanged; fresh qualified images, owners and admission are required before execution, with first-failure stopping and no automatic retry or completion guarantee.",
+    "D531 aligns the native and Python checkpoint ceilings at8MiB under the unchanged8MiB analysis, retention and workspace metadata bounds. Only the two checkpoint-byte caps change; capture-record and output ceilings, metadata quotas, timings, CLOCKv3, original sources and scientific settings remain unchanged. Historical runtime12 failed evidence is retained; prospective plan validation rejects incompatible checkpoint, analysis and retention budgets before a Window. One requested runtime13 requires fresh owners, software qualification and admission, with first-failure stopping and no automatic retry or completion guarantee.",
+    "D532 is a separate prospective exploratory demo under amendment v8, not a restart or reuse of the closed family. Prior source-reuse caveats apply only to historical attempts. CPU-only serial screening before freeze has separate2-hour wall,1GiB address-space and64MiB metadata bounds outside the operational Window; it generates no scientific schedules or observations. On the stand, fresh generation of72 original sources and independent replay retain the existing5400-second stage allowances each, with no source reuse. All180 settings,360 captures, rates, CLOCKv3, checkpoint, metadata, storage and resource limits, and the321920-second Window/323120-second service allocation inside96h remain unchanged. Historical component evidence is a planning proxy, not a fresh whole-lifecycle timing measurement or completion guarantee; selection failure, resource or time exhaustion, or service failure stops without redraw or automatic retry."
+  ],
+  "completion_time_guaranteed": false,
+  "component_extrapolation_ns": {
+    "control_reader_two_full_passes": 87439789665080,
+    "fixed_warmup_measurement_and_recovery": 2400000000000,
+    "native_control_one_parse_and_publication": 4427868959609,
+    "primary_and_node_archive_lifecycle": 45104240024474,
+    "raw_reconciliation_and_numerics": 4309993269969,
+    "source_author_and_replay": 3677049251349
+  },
+  "compression_credit": false,
+  "control_ceiling_mathematically_proved": false,
+  "cost_allocation": "All unmeasured work is assigned to the named finite stage and per-capture ceilings, not silently omitted. Checkpoint retention has an original cumulative 520-second maximum and finalization 300 seconds per capture. Any limit failure stops without retry.",
+  "files": [
+    {
+      "path": "docs/evidence/stage18/DEMO-REQUESTS-D495-20261202-01/cold-planning.json",
+      "sha256": "0fbec79d21710d079abe96f7d40ce3d9909e3c56714de13ccf00db8b732f67a8",
+      "size_bytes": 353266
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/stand-python-reader.json",
+      "sha256": "e800c5c7cc202c5252ea08827566c7cdce8094ee715177d9f824d81b3fe4b489",
+      "size_bytes": 606
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/stand-native-json.json",
+      "sha256": "4d5aa888be6dde7baee4ad2a732ecfd83ecd227eb20c1a109822bef2c93417f0",
+      "size_bytes": 519
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/stand-completion.json",
+      "sha256": "dea2d5eea3e4819a6282404be8e5dc46e7b23c31d0aefdbcc4cc172d03cbd7f9",
+      "size_bytes": 167659
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/complete.json",
+      "sha256": "b1d717e9a7cb18f9766b01c4baf35cae1d1f196f508d8bcf8ed24fd3b3815c19",
+      "size_bytes": 6295
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-D455-20261201-01/stand-timing.json",
+      "sha256": "27b9ce627e8029f0ed85f9163a3784ca5910b10d78fb9835be5c29ded4a5177e",
+      "size_bytes": 2006
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-D455-20261201-01/stand-code-manifest.json",
+      "sha256": "efa2bc7babc3b617888379528d4bee9c6b15f99de20d0fa8d5e06887095f3b60",
+      "size_bytes": 262139
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCE-POOL-D460-20261201-01/stand-reports.json",
+      "sha256": "cdb07f1e41a098fd45ff76e30b57b1ffdcb831a7ff0895097484d2860de5f4f2",
+      "size_bytes": 355208
+    }
+  ],
+  "incomplete_component_point_ns": 147358941170481,
+  "measured_whole_lifecycle": false,
+  "operational_cap_ns": 345600000000000,
+  "outside_window_authentication_and_preflight_cap_ns": 1200000000000,
+  "plan_parameters_sha256": "ff958ba16e965589bc67271f9e9c0859ace469f673807363b7da44b122ede81e",
+  "planning_range_hours": [
+    40,
+    60
+  ],
+  "schema_version": "cpu-prefetch-stage18-demo-measured-component-allocation/1",
+  "scientific_measurements_authorized": false,
+  "state": "PROSPECTIVE_ENGINEERING_ALLOCATION_NOT_LAUNCH_ADMISSION",
+  "total_service_allocation_ns": 323120000000000,
+  "total_window_allocation_ns": 321920000000000,
+  "unmeasured_costs": [
+    "Full semantic control validation and repeated original guard walks",
+    "Growing Store, feedback, alias and source-owner boundary checks",
+    "Native context setup, filesystem contention, data-dependent archive cost and process startup",
+    "Actual clock/Q15 qualification, isolation/restoration, metadata/final family validation and external controller exit"
+  ]
+}

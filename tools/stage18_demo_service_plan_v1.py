@@ -171,7 +171,7 @@ def _bound_file(path,maximum,deadline):
 
 def verify_evidence(value,root,deadline):
     plan_document=validate(value);root=Path(root)
-    file=root/'config/stage18/candidates/demo360-restart13-20261205/measured-budget.json'
+    file=root/'config/stage18/candidates/demo360-d532-20261205/measured-budget.json'
     raw=_bound_file(file,8*1024**2,deadline)
     need(hashlib.sha256(raw).hexdigest()==plan_document['measured_budget_sha256'],'measured budget bytes differ')
     evidence=json.loads(raw)

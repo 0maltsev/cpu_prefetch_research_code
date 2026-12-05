@@ -1,0 +1,1 @@
+{"status": "PASS", "scope": "SAME_Q15_RULES_EXACT_ELF_SYMBOL_EXTENTS", "tools": ["GNU_OBJDUMP", "LLVM_OBJDUMP"], "positive_symbols": 2, "negative_symbols": 2, "binary_sha256": "d09268d1db1a3a7a5e9655b952e5b7ac8efe82fd0d49dc8a2fe7580cad84e78e"}

@@ -1,0 +1,73 @@
+{
+  "scope": "SOFTWARE ONLY; no production edits; real PMU/affinity/NUMA/MSR unused",
+  "command": [
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++",
+    "-std=c++20",
+    "-O3",
+    "-DNDEBUG",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-no-pie",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-I/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-d529/include",
+    "-I/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d529/generated/include",
+    "/tmp/runtime12-q15-fault-diagnostic-after.cpp",
+    "-Wl,--start-group",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d529/libcpu_prefetch_platform.a",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d529/libcpu_prefetch_workload.a",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d529/libcpu_prefetch_protocol.a",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d529/libcpu_prefetch_queue.a",
+    "-Wl,--end-group",
+    "-lcrypto",
+    "-ldl",
+    "-pthread",
+    "-Wl,--build-id=sha1",
+    "-o",
+    "/tmp/runtime12-q15-fault-diagnostic-after"
+  ],
+  "clean_metadata": {
+    "schema_version": "cpu-prefetch-build-metadata/1",
+    "protocol_version": "2.0.0-pre.3",
+    "source_revision": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+    "source_revision_short": "a466e07",
+    "source_dirty": false,
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "standard_library": "libstdc++",
+    "language_standard": "C++20",
+    "generator": "Ninja",
+    "build_type": "Release"
+  },
+  "files": {
+    "/tmp/runtime12-q15-fault-diagnostic-after.cpp": {
+      "bytes": 8734,
+      "sha256": "01958cc053fe9a7aa0cbd25292c7997cd0724e0f1d33eac59df39f74acbe3170"
+    },
+    "/tmp/runtime12-q15-fault-diagnostic-after": {
+      "bytes": 813816,
+      "sha256": "42c2ac1e68f24fa519907124d90488207d47e09ba46772fbe47ed866c0a860e0"
+    },
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d529/libcpu_prefetch_platform.a": {
+      "bytes": 1042052,
+      "sha256": "f1d9f0a7393989682a15a2e2eebf87d93a070d82065b6f8fe6fe35a1bf260a5c"
+    },
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d529/libcpu_prefetch_workload.a": {
+      "bytes": 102946,
+      "sha256": "24ffc94864ce4c373b2262dd3cd862aeeb9c97d68d998e15fb229813ed42f04c"
+    },
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d529/libcpu_prefetch_protocol.a": {
+      "bytes": 1040966,
+      "sha256": "4c33488c9035e4d7ca561f874cd946cdb4f6179ff5ad23bda5d918f58d194c4e"
+    },
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d529/libcpu_prefetch_queue.a": {
+      "bytes": 51162,
+      "sha256": "dddd26e8788f362f3b68494aaf66b6c37d18f2cbcb288a3cc0ef93771164ddf6"
+    }
+  },
+  "runtime_LD_LIBRARY_PATH_local": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib"
+}

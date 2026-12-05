@@ -71,9 +71,9 @@ class AdmissionTests(unittest.TestCase):
         documents=[legacy,supplement]
         for name,revision in ((admission.CLOCK_IMAGE,admission.CLOCK_REVISION),
                               (admission.WORKER_IMAGE,admission.WORKER_REVISION),
-                              (admission.RUNNER_IMAGE,'RUNNER_REVISION_PENDING_D527')):
+                              (admission.RUNNER_IMAGE,'RUNNER_REVISION_PENDING_D529')):
             documents.append({name:dict(legacy[name],qualification_source_revision=revision)})
-        with patch.object(admission,'RUNNER_REVISION','RUNNER_REVISION_PENDING_D527'),\
+        with patch.object(admission,'RUNNER_REVISION','RUNNER_REVISION_PENDING_D529'),\
              patch.object(admission,'read',side_effect=[admission.canonical(doc) for doc in documents]),\
              self.assertRaisesRegex(admission.Error,'sealed runner revision'):
             admission._qualified_images(self.deadline)
@@ -87,7 +87,7 @@ class AdmissionTests(unittest.TestCase):
         cases=[(profile,'bounded complete package manifest'),
                ({key:value for key,value in profile.items() if key!='runner_revision'},'exact installed profile fields'),
                (dict(profile,runner_revision=admission.NATIVE_REVISION),'clean operator/native component'),
-               (dict(profile,runner_revision='RUNNER_REVISION_PENDING_D527'),'clean operator/native component'),
+               (dict(profile,runner_revision='RUNNER_REVISION_PENDING_D529'),'clean operator/native component'),
                (dict(profile,schema_version='cpu-prefetch-stage18-demo-service-profile/4'),'clean operator/native component')]
         for candidate,message in cases:
             raw=admission.canonical(candidate)
@@ -96,8 +96,8 @@ class AdmissionTests(unittest.TestCase):
                  patch.object(admission.os,'getresuid',return_value=(0,0,0)),\
                  patch.object(admission,'read',return_value=raw),self.assertRaisesRegex(admission.Error,message):
                 admission.authenticate(admission.sha(raw),'check')
-        raw=admission.canonical(dict(profile,runner_revision='RUNNER_REVISION_PENDING_D527'))
-        with patch.object(admission,'SOURCE',ROOT),patch.object(admission,'RUNNER_REVISION','RUNNER_REVISION_PENDING_D527'),\
+        raw=admission.canonical(dict(profile,runner_revision='RUNNER_REVISION_PENDING_D529'))
+        with patch.object(admission,'SOURCE',ROOT),patch.object(admission,'RUNNER_REVISION','RUNNER_REVISION_PENDING_D529'),\
              patch.object(admission.os,'getresuid',return_value=(0,0,0)),patch.object(admission,'read',return_value=raw),\
              self.assertRaisesRegex(admission.Error,'clean operator/native component'):
             admission.authenticate(admission.sha(raw),'check')
@@ -172,12 +172,12 @@ class AdmissionTests(unittest.TestCase):
         owner=self.permission('run');info=self.root.stat()
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed') as signer:
             admission._source_permission(owner,info,self.deadline)
-            file=self.root/'source-admission-11.json';raw=file.read_bytes();record=json.loads(raw)
+            file=self.root/'source-admission-12.json';raw=file.read_bytes();record=json.loads(raw)
             self.assertEqual(record['data_parent_identity'],[info.st_dev,info.st_ino])
             self.assertEqual(len(record['prospective_namespace_ids']),101)
             self.assertEqual(len(set(record['prospective_namespace_ids'])),101)
             self.assertFalse(record['automatic_retry_allowed'])
-            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/11')
+            self.assertEqual(record['schema_version'],'cpu-prefetch-stage18-demo-prospective-source-admission/12')
             self.assertEqual(record['history_scope'],'D523_EXPLORATORY_CLOCK_V3_RETAINED_SOURCES_FROM_STOPPED_RUNTIME04')
             self.assertEqual(record['clock_policy'],clock_policy.contract())
             self.assertEqual(record['clock_policy_sha256'],clock_policy.CONTRACT_SHA256)
@@ -193,7 +193,7 @@ class AdmissionTests(unittest.TestCase):
         with patch.object(admission,'DATA',self.root),patch.object(admission,'_signed',side_effect=ValueError('SOFTWARE signer failed')):
             with self.assertRaisesRegex(ValueError,'signer failed'):
                 admission._source_permission(owner,self.root.stat(),self.deadline)
-        self.assertTrue((self.root/'source-admission-11.json').exists())
+        self.assertTrue((self.root/'source-admission-12.json').exists())
         self.assertIsNone(owner.permit_epoch)
 
     def test_duplicate_namespace_wrong_declaration_and_expired_scope_do_not_reserve(self):
@@ -240,7 +240,7 @@ class AdmissionTests(unittest.TestCase):
             owner.thread=-1
             with self.assertRaises(admission.Error):owner._guard()
             owner.thread=threading.get_ident()
-            permit=self.root/'source-admission-11.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
+            permit=self.root/'source-admission-12.json';permit.write_bytes(b'permission');owner.permit_epoch=admission.epoch(permit.stat())
             owner._guard();permit.write_bytes(b'changed')
             with self.assertRaisesRegex(admission.Error,'permission changed'):owner._guard()
             owner.permit_epoch=None;profile.write_bytes(b'changed')
@@ -257,10 +257,10 @@ class AdmissionTests(unittest.TestCase):
                 with self.assertRaisesRegex(admission.Error,'original four-day window'):
                     admission._window_coverage(changed,now,600*admission.NS)
 
-    def test_retained_owner_guard_distinguishes_prior04_from_current11_reservation(self):
+    def test_retained_owner_guard_distinguishes_prior04_from_current12_reservation(self):
         package=self.root/'package';package.mkdir();profile=package/'profile.json';profile.write_bytes(b'profile')
         previous=self.root/'source-admission-04.json';previous.write_bytes(b'previous')
-        current=self.root/'source-admission-11.json';current.write_bytes(b'current')
+        current=self.root/'source-admission-12.json';current.write_bytes(b'current')
         descriptor=os.open(self.root/'admission.lock',os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
         self.addCleanup(os.close,descriptor)
         owner=admission.Prepared();owner.pid=os.getpid();owner.thread=threading.get_ident();owner.closed=False
@@ -610,11 +610,11 @@ class AdmissionTests(unittest.TestCase):
             self.assertEqual(digest,recorded['sha256'],name)
         self.assertEqual(admission.Q15_STOPPED_SOURCE_ADMISSION_SHA,launch['publications']['source-admission-09.json']['sha256'])
 
-    def test_runtime10_guard_checks_each_old09_epoch_and_current11_reservation(self):
+    def test_runtime10_guard_checks_each_old09_epoch_and_current12_reservation(self):
         with self.q15_stopped_attempt() as (probe,prior,_):
             admission._q15_stopped_attempt(probe,self.deadline)
             package=self.root/'package';package.mkdir();profile=package/'profile.json';profile.write_bytes(b'profile')
-            current=self.root/'source-admission-11.json';current.write_bytes(b'current10')
+            current=self.root/'source-admission-12.json';current.write_bytes(b'current10')
             original=self.root/'source-admission-04.json';original.write_bytes(b'original04')
             descriptor=os.open(self.root/'admission.lock',os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
             self.addCleanup(os.close,descriptor);fcntl.flock(descriptor,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -886,7 +886,7 @@ class AdmissionTests(unittest.TestCase):
         with self.handoff_stopped_attempt() as (probe,prior,hashes,_):
             admission._handoff_stopped_attempt(probe,self.deadline)
             package=self.root/'package';package.mkdir();profile=package/'profile.json';profile.write_bytes(b'profile')
-            current=self.root/'source-admission-11.json';current.write_bytes(b'current11')
+            current=self.root/'source-admission-12.json';current.write_bytes(b'current11')
             descriptor=os.open(self.root/'admission.lock',os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
             self.addCleanup(os.close,descriptor);fcntl.flock(descriptor,fcntl.LOCK_EX|fcntl.LOCK_NB)
             owner=admission.Prepared();owner.pid=os.getpid();owner.thread=threading.get_ident();owner.closed=False
@@ -904,6 +904,155 @@ class AdmissionTests(unittest.TestCase):
                     owner.prior_epochs['handoff10-raw/'+name]=list(admission.epoch(path.stat()))
                     owner._state_raw=owner._state();owner._guard()
             self.assertEqual(hashes.call_count,6)
+
+    @contextmanager
+    def next_q15_stopped_attempt(self,*,change=None,fields=None,rehash=False):
+        """Use actual runtime11 capsules; only systemd/protected ancestry are SOFTWARE doubles."""
+        prior=Path(tempfile.mkdtemp(prefix='q15stopped11-',dir=self.root));(prior/'native').mkdir()
+        for name in ('objects','intents','manifests','receipts','release-hold','release-intents','release-receipts'):
+            (prior/'store'/name).mkdir(parents=True,exist_ok=True)
+        for name in ('scope.json','owner.lock'):(prior/'store'/name).write_bytes(b'SOFTWARE STORE METADATA')
+        evidence=json.loads((ROOT/'docs/evidence/stage18/STATUS-20261205-1112-11/observed-status.json').read_bytes())
+        launch=json.loads((ROOT/'docs/evidence/stage18/RESTART-LAUNCH-20261205-11/launch-observation-v2.json').read_bytes())
+        bindings=dict(admission.NEXT_Q15_STOPPED_FILES)
+        for name,digest in bindings.items():
+            record=(evidence['records'][name] if name in evidence['records'] else launch['publications']['stage18-demo-11/'+name])
+            raw=admission.canonical(record['record']);self.assertEqual(admission.sha(raw),digest,name)
+            self.assertEqual(len(raw),record['size_bytes'],name)
+            path=prior/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
+        reservation=self.root/'source-admission-11.json'
+        reservation.write_bytes(admission.canonical(launch['publications'][reservation.name]['record']))
+        self.assertEqual(admission.sha(reservation.read_bytes()),admission.NEXT_Q15_STOPPED_SOURCE_ADMISSION_SHA)
+        owner=SimpleNamespace(declaration=json.loads((ROOT/admission.DECLARATION).read_bytes()),prior_epochs={})
+        if change is not None:change(prior)
+        if rehash:bindings={name:admission.sha((prior/name).read_bytes()) for name in bindings}
+        status=dict(ActiveState='failed',MainPID='0',ControlPID='0',InvocationID='61ef33ece33f48899d8cc17b22374b17',ExecMainStatus='1')
+        if fields is not None:status.update(fields)
+        import stage18_demo_platform_v1 as platform
+        with patch.object(admission,'DATA',self.root),patch.object(admission,'NEXT_Q15_STOPPED_ATTEMPT',prior),\
+             patch.object(admission,'NEXT_Q15_STOPPED_FILES',bindings),\
+             patch.object(admission,'protected',side_effect=lambda path,**options:path.stat()),\
+             patch.object(platform,'_systemctl',return_value='\n'.join(k+'='+v for k,v in status.items())) as manager:
+            yield owner,prior,manager
+
+    def test_runtime11_q15_stop_preserves_ninety_six_epochs_adds_ten_without_reusing_owners(self):
+        with self.next_q15_stopped_attempt() as (owner,prior,manager):
+            groups=[('',admission.PRIOR_FILES),('stopped05/',admission.STOPPED_FILES),
+                ('stopped06/',admission.LAST_STOPPED_FILES),('d521/',admission.DIAGNOSTIC_FILES),
+                ('prestart07/',admission.PRESTART_STOPPED_FILES),('collection08/',admission.COLLECTION_STOPPED_FILES),
+                ('q15stopped09/',admission.Q15_STOPPED_FILES),('handoff10/',admission.HANDOFF_STOPPED_FILES),
+                ('handoff10-raw/',admission.HANDOFF_STOPPED_RAW)]
+            cold={prefix+name:['SOFTWARE COLD EPOCH',name] for prefix,files in groups for name in files}
+            cold.update({name:['SOFTWARE COLD RESERVATION'] for name in ('original-source-admission',
+                'stopped05-reservation','stopped06-reservation','prestart07-reservation','collection08-reservation',
+                'q15stopped09-reservation','handoff10-reservation')})
+            self.assertEqual(len(cold),96);owner.prior_epochs=copy.deepcopy(cold)
+            before={str(p):p.read_bytes() for p in prior.rglob('*') if p.is_file()}
+            with patch.object(admission,'_hash_file',side_effect=AssertionError('no historical raw rehash')):
+                admission._next_q15_stopped_attempt(owner,self.deadline)
+            self.assertEqual(len(owner.prior_epochs),106)
+            self.assertEqual({name:owner.prior_epochs[name] for name in cold},cold)
+            self.assertEqual(set(owner.prior_epochs)-set(cold),
+                {'q15stopped11/'+name for name in admission.NEXT_Q15_STOPPED_FILES}|{'q15stopped11-reservation'})
+            self.assertEqual(set(vars(owner)),{'declaration','prior_epochs'})
+            self.assertEqual(before,{str(p):p.read_bytes() for p in prior.rglob('*') if p.is_file()})
+            self.assertEqual(manager.call_args.args[1],'cpu-prefetch-stage18-demo-operator-11.service')
+
+    def test_runtime11_changed_metadata_or_reservation_never_admits_replacement(self):
+        for name in ('sources/failure.json','reservation'):
+            def changed(prior):
+                path=self.root/'source-admission-11.json' if name=='reservation' else prior/name
+                path.write_bytes(b'changed original bytes')
+            with self.subTest(name=name),self.next_q15_stopped_attempt(change=changed) as (owner,prior,_),\
+                 self.assertRaisesRegex(admission.Error,'runtime11 (bytes|reservation) differ'):
+                admission._next_q15_stopped_attempt(owner,self.deadline)
+
+    def test_runtime11_wrong_invocation_or_live_process_forbids_replacement(self):
+        for fields in ({'InvocationID':'different'},{'ActiveState':'active'},{'MainPID':'17'},
+                       {'ControlPID':'19'},{'ExecMainStatus':'0'}):
+            with self.subTest(fields=fields),self.next_q15_stopped_attempt(fields=fields) as (owner,prior,_),\
+                 self.assertRaisesRegex(admission.Error,'runtime11 is not the stopped original invocation'):
+                admission._next_q15_stopped_attempt(owner,self.deadline)
+
+    def test_runtime11_execution_artifacts_forbid_replacement_without_deleting_them(self):
+        for name in ('native/unexpected','controller','execution-admission.json','final','exit','store/unexpected'):
+            def changed(prior):(prior/name).write_bytes(b'preserved attempt evidence')
+            with self.subTest(name=name),self.next_q15_stopped_attempt(change=changed) as (owner,prior,_):
+                with self.assertRaisesRegex(admission.Error,'runtime11 (native namespace|already admitted|Store inventory)'):
+                    admission._next_q15_stopped_attempt(owner,self.deadline)
+                self.assertEqual((prior/name).read_bytes(),b'preserved attempt evidence')
+
+    def test_runtime11_store_transaction_forbids_replacement_without_deletion(self):
+        for name in ('objects','intents','manifests','receipts','release-hold','release-intents','release-receipts'):
+            def changed(prior):(prior/'store'/name/'unexpected').write_bytes(b'old transaction')
+            with self.subTest(name=name),self.next_q15_stopped_attempt(change=changed) as (owner,prior,_):
+                with self.assertRaisesRegex(admission.Error,'runtime11 Store transactions exist'):
+                    admission._next_q15_stopped_attempt(owner,self.deadline)
+                self.assertEqual((prior/'store'/name/'unexpected').read_bytes(),b'old transaction')
+
+    def test_runtime11_fault_or_closed_success_contradiction_rejects_with_matching_hashes(self):
+        for field,value in (('status','Q15_RW_VERIFIED'),('failure','different'),('clock_and_q15_evidence_complete',True),
+                            ('console_hex',''),('regular','minor_faults=0'),('pointer','minor_faults=1')):
+            def changed(prior):
+                path=prior/'q15-qualification/terminal.json';record=json.loads(path.read_bytes())
+                if field in ('regular','pointer'):
+                    console=bytes.fromhex(record['console_hex']).decode()
+                    old=('regular_stream minor_faults=1' if field=='regular' else 'pointer_dependent minor_faults=0')
+                    console=console.replace(old,('regular_stream ' if field=='regular' else 'pointer_dependent ')+value)
+                    record['console_hex']=console.encode().hex()
+                else:record[field]=value
+                path.write_bytes(admission.canonical(record))
+            with self.subTest(field=field),self.next_q15_stopped_attempt(change=changed,rehash=True) as (owner,prior,_),\
+                 self.assertRaisesRegex(admission.Error,'runtime11 Q15'):
+                admission._next_q15_stopped_attempt(owner,self.deadline)
+
+    def test_runtime11_replay_clock_cleanup_restoration_contradictions_reject_with_matching_hashes(self):
+        mutations=[('sources/verified-bank.json',('actual_verification_process_observation','source_count'),71),
+            ('sources/verified-bank.json',('actual_verification_process_observation','actual_workers_reaped'),False),
+            ('clock-qualification/near/result.json',('outcomes','selected_pair_passed'),False),
+            ('clock-qualification/far/result.json',('cleanup','returncode'),1),
+            ('q15-qualification/terminal.json',('cleanup','leader_reaped'),False),
+            ('q15-qualification/terminal.json',('cleanup','process_group_gone'),False),
+            ('q15-qualification/terminal.json',('cleanup','cleanup_deadline_overrun'),True),
+            ('platform/normal-restoration.json',('compaction_restoration_verified',),False),
+            ('platform/normal-restoration.json',('isolation','controller_affinity_restoration_verified'),False),
+            ('platform/normal-restoration.json',('isolation','maintenance_restoration_verified'),False)]
+        for name,keys,value in mutations:
+            def changed(prior):
+                path=prior/name;record=json.loads(path.read_bytes());target=record
+                for key in keys[:-1]:target=target[key]
+                target[keys[-1]]=value;path.write_bytes(admission.canonical(record))
+            with self.subTest(name=name,keys=keys),self.next_q15_stopped_attempt(change=changed,rehash=True) as (owner,prior,_),\
+                 self.assertRaisesRegex(admission.Error,'runtime11'):
+                admission._next_q15_stopped_attempt(owner,self.deadline)
+
+    def test_runtime12_guard_checks_old11_epochs_and_current12_reservation(self):
+        with self.next_q15_stopped_attempt() as (probe,prior,_):
+            admission._next_q15_stopped_attempt(probe,self.deadline)
+            package=self.root/'package';package.mkdir();profile=package/'profile.json';profile.write_bytes(b'profile')
+            current=self.root/'source-admission-12.json';current.write_bytes(b'current12')
+            descriptor=os.open(self.root/'admission.lock',os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
+            self.addCleanup(os.close,descriptor);fcntl.flock(descriptor,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            owner=admission.Prepared();owner.pid=os.getpid();owner.thread=threading.get_ident();owner.closed=False
+            owner.lock=descriptor;owner.lock_epoch=admission.epoch(os.fstat(descriptor))
+            owner.permit_epoch=admission.epoch(current.stat());owner.profile={'_profile_epoch':list(admission.epoch(profile.stat()))}
+            owner.plan={};owner.trust={};owner.base=SimpleNamespace(view=Mock());owner.retained_bank=SimpleNamespace(check=Mock())
+            owner.prior_epochs=probe.prior_epochs
+            with patch.object(admission,'PACKAGE',package),patch.object(admission,'_hash_file',side_effect=AssertionError('epoch guards never hash raw')):
+                owner._state_raw=owner._state();owner._guard()
+                mutations=[prior/name for name in admission.NEXT_Q15_STOPPED_FILES]+[self.root/'source-admission-11.json',current]
+                for path in mutations:
+                    with self.subTest(path=path):
+                        raw=path.read_bytes();path.write_bytes(raw+b'CHANGED')
+                        message='prospective source permission changed' if path==current else 'preserved predecessor metadata changed'
+                        with self.assertRaisesRegex(admission.Error,message):owner._guard()
+                        path.write_bytes(raw)
+                        if path==current:owner.permit_epoch=admission.epoch(path.stat())
+                        else:
+                            label=('q15stopped11-reservation' if path.name=='source-admission-11.json'
+                                   else 'q15stopped11/'+str(path.relative_to(prior)))
+                            owner.prior_epochs[label]=list(admission.epoch(path.stat()))
+                        owner._state_raw=owner._state();owner._guard()
 
     def test_legacy_isolation_diagnostic_is_not_an_authority_input(self):
         prior,bindings,reservation,fields,result=self.predecessor()

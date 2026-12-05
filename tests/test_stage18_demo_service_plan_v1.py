@@ -18,22 +18,22 @@ import stage18_demo_service_plan_v1 as plan
 
 class PlanTests(unittest.TestCase):
     def setUp(self):
-        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart11-20261205/service-plan.json').read_bytes())
+        self.value=json.loads((ROOT/'config/stage18/candidates/demo360-restart12-20261205/service-plan.json').read_bytes())
 
-    def test_runtime11_preserves_runtime10_method_and_every_numeric_parameter(self):
+    def test_runtime12_preserves_runtime11_method_and_every_numeric_parameter(self):
         directory=ROOT/'config/stage18/candidates'
-        previous=json.loads((directory/'demo360-restart10-20261204/service-plan.json').read_bytes())
+        previous=json.loads((directory/'demo360-restart11-20261205/service-plan.json').read_bytes())
         expected=copy.deepcopy(previous)
-        expected['identity']['session_id']='STAGE18-DEMO360-20261202-01/RESTART-11'
-        expected['identity']['family_id']='STAGE18-DEMO360-20261202-01/FAMILY/RESTART-11'
+        expected['identity']['session_id']='STAGE18-DEMO360-20261202-01/RESTART-12'
+        expected['identity']['family_id']='STAGE18-DEMO360-20261202-01/FAMILY/RESTART-12'
         expected['measured_budget_sha256']=self.value['measured_budget_sha256']
         self.assertEqual(self.value,expected)
-        raw=(directory/'demo360-restart11-20261205/measured-budget.json').read_bytes()
+        raw=(directory/'demo360-restart12-20261205/measured-budget.json').read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),self.value['measured_budget_sha256'])
         evidence=json.loads(raw)
-        old=json.loads((directory/'demo360-restart10-20261204/measured-budget.json').read_bytes())
+        old=json.loads((directory/'demo360-restart11-20261205/measured-budget.json').read_bytes())
         caveat=evidence['caveats'][-1]
-        self.assertIn('D528',caveat);self.assertIn('runtime11',caveat)
+        self.assertIn('D529',caveat);self.assertIn('runtime12',caveat)
         expected=copy.deepcopy(old);expected['caveats'].append(caveat)
         parameters={key:item for key,item in self.value.items() if key!='measured_budget_sha256'}
         expected['plan_parameters_sha256']=hashlib.sha256(json.dumps(

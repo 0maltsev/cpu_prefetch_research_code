@@ -1,0 +1,72 @@
+[
+  {
+    "mode": "normal",
+    "argv": [
+      "/usr/bin/python3.14",
+      "-B",
+      "-m",
+      "unittest",
+      "test_stage18_demo_isolation_v1.EnvironmentTests",
+      "test_stage18_demo_namespace_v1.NamespaceTests",
+      "test_stage18_demo_service_admission_v1.AdmissionTests",
+      "test_stage18_demo_service_plan_v1.PlanTests",
+      "test_stage18_demo_service_v1.ServiceTests",
+      "-v"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 10880381353,
+    "log": "/tmp/runtime12-integrated-normal.log",
+    "sha256": "81713b71243e0f23c4556ea76500f2c0f4bc95fe1151a6dbf43f40db4e31329a"
+  },
+  {
+    "mode": "debug",
+    "argv": [
+      "/usr/bin/python3.14",
+      "-X",
+      "dev",
+      "-B",
+      "-m",
+      "unittest",
+      "test_stage18_demo_isolation_v1.EnvironmentTests",
+      "test_stage18_demo_namespace_v1.NamespaceTests",
+      "test_stage18_demo_service_admission_v1.AdmissionTests",
+      "test_stage18_demo_service_plan_v1.PlanTests",
+      "test_stage18_demo_service_v1.ServiceTests",
+      "-v"
+    ],
+    "returncode": 0,
+    "elapsed_ns": 12484542922,
+    "log": "/tmp/runtime12-integrated-debug.log",
+    "sha256": "cd9898139a9a04383f8544e0937ca81c0bb4403ba60bb79f4f7dbfedfe4680a1"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3.14",
+      "-B",
+      "/home/omaltsev/research/cpu_prefetch_research_code/tools/check_protocol.py"
+    ],
+    "returncode": 0,
+    "log": "/tmp/runtime12-check_protocol.py.log",
+    "sha256": "06407faf696e83de7f3cc32b3805930bb0a87fff9288b1508fba5dd427879b28"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3.14",
+      "-B",
+      "/home/omaltsev/research/cpu_prefetch_research_code/tools/check_protocol_fixtures.py"
+    ],
+    "returncode": 0,
+    "log": "/tmp/runtime12-check_protocol_fixtures.py.log",
+    "sha256": "4d2994b0d5d2b2233cb6e735680c2ddc2b4c96b205c91a3dac83cab1174d0061"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3.14",
+      "-B",
+      "/home/omaltsev/research/cpu_prefetch_research_code/tools/check_canonical.py"
+    ],
+    "returncode": 0,
+    "log": "/tmp/runtime12-check_canonical.py.log",
+    "sha256": "3ebc6f4c9abde3c09cc972c14c3a9048face39899de8b4f437c27ac8b84f3c05"
+  }
+]

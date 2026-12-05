@@ -1,0 +1,176 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Q15DynamicFaultWindow.*
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from Q15DynamicFaultWindow
+[ RUN      ] Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket
+[       OK ] Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket (1 ms)
+[ RUN      ] Q15DynamicFaultWindow.EnableAndDisableFaultsRemainPositiveAndDenyQualification
+[       OK ] Q15DynamicFaultWindow.EnableAndDisableFaultsRemainPositiveAndDenyQualification (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.CountedBeginClockFaultsRemainPositiveAndDenyQualification
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:427: Failure
+Expected equality of these values:
+  platform.clock_reads
+    Which is: 2
+  3U
+    Which is: 3
+
+[  FAILED  ] Q15DynamicFaultWindow.CountedBeginClockFaultsRemainPositiveAndDenyQualification (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.CountedEndClockFaultsRemainPositiveAndDenyQualification
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:425: Failure
+Expected equality of these values:
+  evidence.counted.minor_faults
+    Which is: 0
+  1U
+    Which is: 1
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:426: Failure
+Expected equality of these values:
+  evidence.counted.major_faults
+    Which is: 0
+  1U
+    Which is: 1
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:427: Failure
+Expected equality of these values:
+  platform.clock_reads
+    Which is: 2
+  3U
+    Which is: 3
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:445: Failure
+Value of: rejected.counted_pass_fault_free
+  Actual: true
+Expected: false
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:446: Failure
+Value of: rejected.accepted
+  Actual: true
+Expected: false
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:445: Failure
+Value of: rejected.counted_pass_fault_free
+  Actual: true
+Expected: false
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:446: Failure
+Value of: rejected.accepted
+  Actual: true
+Expected: false
+
+[  FAILED  ] Q15DynamicFaultWindow.CountedEndClockFaultsRemainPositiveAndDenyQualification (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.PreparationClockFaultsAreOutsideTheCountedBracket
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:529: Failure
+Expected equality of these values:
+  observation.value().counted.minor_faults
+    Which is: 1
+  0U
+    Which is: 0
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:530: Failure
+Expected equality of these values:
+  observation.value().counted.major_faults
+    Which is: 1
+  0U
+    Which is: 0
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:531: Failure
+Expected equality of these values:
+  observation.value().diagnostic_begin_nanoseconds
+    Which is: 50
+  100U
+    Which is: 100
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:532: Failure
+Expected equality of these values:
+  observation.value().diagnostic_end_nanoseconds
+    Which is: 100
+  150U
+    Which is: 150
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:533: Failure
+Expected equality of these values:
+  platform.clock_reads
+    Which is: 2
+  3U
+    Which is: 3
+
+[  FAILED  ] Q15DynamicFaultWindow.PreparationClockFaultsAreOutsideTheCountedBracket (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:542: Failure
+Expected equality of these values:
+  trace
+    Which is: { "read-affinity", "residency", "residency", "open", "reset", "faults", "clock", "current-cpu", "close" }
+  (std::vector<std::string>{"read-affinity", "residency", "residency", "open", "reset", "clock", "close"})
+    Which is: { "read-affinity", "residency", "residency", "open", "reset", "clock", "close" }
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:545: Failure
+Expected equality of these values:
+  platform.fault_reads
+    Which is: 1
+  0U
+    Which is: 0
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:546: Failure
+Expected equality of these values:
+  platform.cpu_reads
+    Which is: 1
+  0U
+    Which is: 0
+
+[  FAILED  ] Q15DynamicFaultWindow.PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.FaultReadFailureAfterSetupClosesExactlyOnce
+[       OK ] Q15DynamicFaultWindow.FaultReadFailureAfterSetupClosesExactlyOnce (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:456: Failure
+Expected equality of these values:
+  perf.calls
+    Which is: { "open", "reset", "enable", "disable", "read", "close" }
+  (std::vector<std::string>{"open", "reset", "close"})
+    Which is: { "open", "reset", "close" }
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:457: Failure
+Expected equality of these values:
+  std::count(trace.begin(), trace.end(), "enable")
+    Which is: 1
+  0
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:458: Failure
+Expected equality of these values:
+  std::count(trace.begin(), trace.end(), "disable")
+    Which is: 1
+  0
+
+[  FAILED  ] Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.EntryCpuFailureAfterSetupClosesExactlyOnce
+[       OK ] Q15DynamicFaultWindow.EntryCpuFailureAfterSetupClosesExactlyOnce (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:563: Failure
+Expected equality of these values:
+  trace
+    Which is: { "read-affinity", "residency", "residency", "open", "reset", "faults", "clock", "current-cpu", "enable", "disable", "current-cpu", "clock", "faults", "read", "close", "residency" }
+  (std::vector<std::string>{"read-affinity", "residency", "residency", "open", "reset", "clock", "faults", "clock", "current-cpu", "enable", "disable", "current-cpu", "clock", "faults", "read", "close", "residency"})
+    Which is: { "read-affinity", "residency", "residency", "open", "reset", "clock", "faults", "clock", "current-cpu", "enable", "disable", "current-cpu", "clock", "faults", "read", "close", "residency" }
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:569: Failure
+Expected equality of these values:
+  platform.clock_reads
+    Which is: 2
+  3U
+    Which is: 3
+
+[  FAILED  ] Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots (0 ms)
+[----------] 10 tests from Q15DynamicFaultWindow (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (2 ms total)
+[  PASSED  ] 4 tests.
+[  FAILED  ] 6 tests, listed below:
+[  FAILED  ] Q15DynamicFaultWindow.CountedBeginClockFaultsRemainPositiveAndDenyQualification
+[  FAILED  ] Q15DynamicFaultWindow.CountedEndClockFaultsRemainPositiveAndDenyQualification
+[  FAILED  ] Q15DynamicFaultWindow.PreparationClockFaultsAreOutsideTheCountedBracket
+[  FAILED  ] Q15DynamicFaultWindow.PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots
+[  FAILED  ] Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce
+[  FAILED  ] Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots
+
+ 6 FAILED TESTS

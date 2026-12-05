@@ -1,0 +1,14 @@
+Runtime12/D529: OWNED TEST FILE FROZEN
+Only tests/q15_runtime_test.cpp edited. SHA256 a61f6a0e34d72aeb0de6efb38b7e0938002dd6c2297d109df9225eec4c0db0b3
+Full cpu_prefetch_q15_probe_tests: 26/26 PASS each normal, ASan+UBSan, TSan; zero failures/errors/disabled; no sanitizer diagnostics. clang-format dry-run passed. All builds sequential, jobs=2.
+RED: old production source retained; 10 fault-window cases, 6 expected failures/4 pass, logs+xml preserved.
+Final report /tmp/runtime12-q15-final-report.json includes all hashes, commands, logs, XML and fixed six-case filter.
+Six D529 regression names (four new plus two adjusted existing):
+Q15DynamicFaultWindow.PreparationClockFaultsAreOutsideTheCountedBracket
+Q15DynamicFaultWindow.CountedBeginClockFaultsRemainPositiveAndDenyQualification
+Q15DynamicFaultWindow.CountedEndClockFaultsRemainPositiveAndDenyQualification
+Q15DynamicFaultWindow.PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots
+Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce
+Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots
+Coverage: first setup clock injected minor/major excluded; counted reads2/3 both retain minor/major and independently deny qualification; setup-clock failure closes once before any fault/CPU sampling; counted-begin clock failure closes once without enable/disable/retry; full lifecycle trace has exactly3 clock reads/2 fault snapshots/1 event-open/reset/enable/disable/read/close and3 residency snapshots. Fake clock values setup50/begin100/end150 remain distinct. All tests are deterministic SOFTWARE fake backends, no real clocks/PMU/placement.
+Diagnostic source/binary remain frozen unchanged from earlier handoff. No running sessions. Main owns production fix, ADR, commit, clean Release and stand verification.

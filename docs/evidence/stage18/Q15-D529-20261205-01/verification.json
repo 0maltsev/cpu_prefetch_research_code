@@ -1,0 +1,35 @@
+{
+  "clock_trace_fresh_processes_after": 8,
+  "clock_trace_fresh_processes_before": 8,
+  "experiment_started": false,
+  "fixture": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+    "sha256": "b0557d5ffd3db56c621188f45a30a12483ac5310ba6e82b4fb03173f8b096cdc",
+    "size_bytes": 637480,
+    "source_clean": true
+  },
+  "focused_integrated_python_executions": 280,
+  "history_epochs_expected": 106,
+  "implementation_schemas": 528,
+  "native_checks": 81,
+  "precise_runtime11_fault_address_known": false,
+  "runner": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+    "sha256": "d09268d1db1a3a7a5e9655b952e5b7ac8efe82fd0d49dc8a2fe7580cad84e78e",
+    "size_bytes": 6161504,
+    "source_clean": true
+  },
+  "source_revision": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+  "stand_software_pending": 43,
+  "status": "LOCAL_REPAIR_AND_CLEAN_RUNNER_VERIFIED_STAND_PENDING"
+}

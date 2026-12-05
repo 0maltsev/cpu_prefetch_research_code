@@ -1,0 +1,218 @@
+{
+  "scope": "FROZEN: only tests/q15_runtime_test.cpp edited; five new D529 regressions plus adjusted existing fake/order tests; no production edits/git/SSH/hardware execution",
+  "hashes": {
+    "/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp": {
+      "bytes": 30032,
+      "sha256": "6adef2b27010d0497d70b82f216d14a50358618f49499a35deb3324f10657c7d"
+    },
+    "/home/omaltsev/research/cpu_prefetch_research_code/src/platform/q15_runtime.cpp": {
+      "bytes": 43725,
+      "sha256": "d30f9f4781fcaee636badf3a13333437d1130b28161f8dc46cc0ea27f562dd3a"
+    },
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/dev-gcc/cpu_prefetch_q15_probe_tests": {
+      "bytes": 4816640,
+      "sha256": "3546342e7919008b025b32fb33d99728f92f7e628a61b9e79417b09f41d11766"
+    },
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_q15_probe_tests": {
+      "bytes": 13173232,
+      "sha256": "242f985d45a51ae5c425bcfead9b7fb6bfcf261c2110072c634c7872d0ea1f9d"
+    },
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/tsan-gcc/cpu_prefetch_q15_probe_tests": {
+      "bytes": 5038208,
+      "sha256": "4ee120cd113fae8b5c91e78302765ea0c4521b5da55394fa3ba77c02083774ff"
+    }
+  },
+  "checks": {
+    "dev": {
+      "xml": "/tmp/runtime12-q15-27-dev.xml",
+      "totals": {
+        "tests": "27",
+        "failures": "0",
+        "disabled": "0",
+        "errors": "0",
+        "time": "0.002",
+        "timestamp": "2026-12-05T11:26:21.968",
+        "name": "AllTests"
+      },
+      "log": "/tmp/runtime12-q15-27-dev.log",
+      "build_log": "/tmp/runtime12-q15-27-dev-build.log"
+    },
+    "asan": {
+      "xml": "/tmp/runtime12-q15-27-asan.xml",
+      "totals": {
+        "tests": "27",
+        "failures": "0",
+        "disabled": "0",
+        "errors": "0",
+        "time": "0.016",
+        "timestamp": "2026-12-05T11:26:27.882",
+        "name": "AllTests"
+      },
+      "log": "/tmp/runtime12-q15-27-asan.log",
+      "build_log": "/tmp/runtime12-q15-27-asan-build.log"
+    },
+    "tsan": {
+      "xml": "/tmp/runtime12-q15-27-tsan.xml",
+      "totals": {
+        "tests": "27",
+        "failures": "0",
+        "disabled": "0",
+        "errors": "0",
+        "time": "0.015",
+        "timestamp": "2026-12-05T11:26:31.954",
+        "name": "AllTests"
+      },
+      "log": "/tmp/runtime12-q15-27-tsan.log",
+      "build_log": "/tmp/runtime12-q15-27-tsan-build.log"
+    }
+  },
+  "focused_filter": "--gtest_filter=Q15DynamicFaultWindow.PreparationClockFaultsAreOutsideTheCountedBracket:Q15DynamicFaultWindow.CountedBeginClockFaultsRemainPositiveAndDenyQualification:Q15DynamicFaultWindow.CountedEndClockFaultsRemainPositiveAndDenyQualification:Q15DynamicFaultWindow.PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots:Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce:Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots:Q15DynamicFaultWindow.EndTimeFailureAfterCountClosesExactlyOnce",
+  "red": {
+    "xml": "/tmp/runtime12-q15-red.xml",
+    "log": "/tmp/runtime12-q15-red.log",
+    "tests": 10,
+    "expected_failures": 6,
+    "passed": 4,
+    "original_source": "/tmp/runtime12-q15-original-runtime.cpp"
+  },
+  "format_log": "/tmp/runtime12-q15-27-format.log",
+  "commands": [
+    {
+      "mode": "dev",
+      "phase": "build",
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/dev-gcc",
+        "--target",
+        "cpu_prefetch_q15_probe_tests",
+        "-j",
+        "2"
+      ],
+      "log": "/tmp/runtime12-q15-27-dev-build.log",
+      "exit_code": 0,
+      "test_source_sha256": "6adef2b27010d0497d70b82f216d14a50358618f49499a35deb3324f10657c7d",
+      "production_source_sha256": "d30f9f4781fcaee636badf3a13333437d1130b28161f8dc46cc0ea27f562dd3a"
+    },
+    {
+      "mode": "dev",
+      "phase": "tests",
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/dev-gcc/cpu_prefetch_q15_probe_tests",
+        "--gtest_output=xml:/tmp/runtime12-q15-27-dev.xml"
+      ],
+      "log": "/tmp/runtime12-q15-27-dev.log",
+      "exit_code": 0,
+      "test_source_sha256": "6adef2b27010d0497d70b82f216d14a50358618f49499a35deb3324f10657c7d",
+      "production_source_sha256": "d30f9f4781fcaee636badf3a13333437d1130b28161f8dc46cc0ea27f562dd3a",
+      "xml_totals": {
+        "tests": "27",
+        "failures": "0",
+        "disabled": "0",
+        "errors": "0",
+        "time": "0.002",
+        "timestamp": "2026-12-05T11:26:21.968",
+        "name": "AllTests"
+      }
+    },
+    {
+      "mode": "asan",
+      "phase": "build",
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "--target",
+        "cpu_prefetch_q15_probe_tests",
+        "-j",
+        "2"
+      ],
+      "log": "/tmp/runtime12-q15-27-asan-build.log",
+      "exit_code": 0,
+      "test_source_sha256": "6adef2b27010d0497d70b82f216d14a50358618f49499a35deb3324f10657c7d",
+      "production_source_sha256": "d30f9f4781fcaee636badf3a13333437d1130b28161f8dc46cc0ea27f562dd3a"
+    },
+    {
+      "mode": "asan",
+      "phase": "tests",
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_q15_probe_tests",
+        "--gtest_output=xml:/tmp/runtime12-q15-27-asan.xml"
+      ],
+      "log": "/tmp/runtime12-q15-27-asan.log",
+      "exit_code": 0,
+      "test_source_sha256": "6adef2b27010d0497d70b82f216d14a50358618f49499a35deb3324f10657c7d",
+      "production_source_sha256": "d30f9f4781fcaee636badf3a13333437d1130b28161f8dc46cc0ea27f562dd3a",
+      "xml_totals": {
+        "tests": "27",
+        "failures": "0",
+        "disabled": "0",
+        "errors": "0",
+        "time": "0.016",
+        "timestamp": "2026-12-05T11:26:27.882",
+        "name": "AllTests"
+      }
+    },
+    {
+      "mode": "tsan",
+      "phase": "build",
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/tsan-gcc",
+        "--target",
+        "cpu_prefetch_q15_probe_tests",
+        "-j",
+        "2"
+      ],
+      "log": "/tmp/runtime12-q15-27-tsan-build.log",
+      "exit_code": 0,
+      "test_source_sha256": "6adef2b27010d0497d70b82f216d14a50358618f49499a35deb3324f10657c7d",
+      "production_source_sha256": "d30f9f4781fcaee636badf3a13333437d1130b28161f8dc46cc0ea27f562dd3a"
+    },
+    {
+      "mode": "tsan",
+      "phase": "tests",
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/tsan-gcc/cpu_prefetch_q15_probe_tests",
+        "--gtest_output=xml:/tmp/runtime12-q15-27-tsan.xml"
+      ],
+      "log": "/tmp/runtime12-q15-27-tsan.log",
+      "exit_code": 0,
+      "test_source_sha256": "6adef2b27010d0497d70b82f216d14a50358618f49499a35deb3324f10657c7d",
+      "production_source_sha256": "d30f9f4781fcaee636badf3a13333437d1130b28161f8dc46cc0ea27f562dd3a",
+      "xml_totals": {
+        "tests": "27",
+        "failures": "0",
+        "disabled": "0",
+        "errors": "0",
+        "time": "0.015",
+        "timestamp": "2026-12-05T11:26:31.954",
+        "name": "AllTests"
+      }
+    }
+  ],
+  "asan_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "no_running_sessions": true,
+  "version": 2,
+  "supersedes_for_final_verification": "/tmp/runtime12-q15-final-report.json (26-case intermediate retained)",
+  "focused_seven_names": [
+    "Q15DynamicFaultWindow.PreparationClockFaultsAreOutsideTheCountedBracket",
+    "Q15DynamicFaultWindow.CountedBeginClockFaultsRemainPositiveAndDenyQualification",
+    "Q15DynamicFaultWindow.CountedEndClockFaultsRemainPositiveAndDenyQualification",
+    "Q15DynamicFaultWindow.PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots",
+    "Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce",
+    "Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots",
+    "Q15DynamicFaultWindow.EndTimeFailureAfterCountClosesExactlyOnce"
+  ],
+  "format_command": [
+    "build/ext007-toolchain-20261101/root/usr/bin/clang-format",
+    "--dry-run",
+    "--Werror",
+    "tests/q15_runtime_test.cpp"
+  ],
+  "end_time_failure_coverage": "Third clock fails FAKE-CLOCK after counted traversal; one open/reset/enable/disable/read/close, two faults and two CPU reads, no retry; exact full trace asserted."
+}

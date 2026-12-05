@@ -1,0 +1,89 @@
+{
+  "after": [
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    }
+  ],
+  "before": [
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    }
+  ],
+  "hardware_authority": false,
+  "software_only": true,
+  "status": "SOFTWARE_FIRST_CLOCK_FAULT_REPRODUCED_AND_REPAIRED"
+}

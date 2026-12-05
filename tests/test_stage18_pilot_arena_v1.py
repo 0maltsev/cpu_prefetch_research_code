@@ -185,6 +185,8 @@ class ArenaTests(unittest.TestCase):
         self.replay=arena.compile_context(self.declaration,shared_context_ordinal=0,geometry=dict(capacity=8,cache_line_bytes=64,base_page_bytes=4096),
             maximum_record_count=8,maximum_replay_payload_bytes=268,maximum_record_bytes=512,deadline_ns=previous.previous.raw.deadline(),valid_until_ns=time.monotonic_ns()+180*10**9)
         self.assertFalse(self.replay._meta['node_pattern']['modal_fraction_at_most_one_percent'])
+        with self.assertRaisesRegex(arena.Error, 'context 0: .* in 9; no reseeding'):
+            self.replay.require_node_pattern()
         f,m=self.fixture();outputs=[self.candidate(),self.candidate()]
         with self.assertRaisesRegex(arena.Error,'no reseeding'):self.run_case(f,m,candidates=outputs)
         self.assertEqual([os.fstat(c.fileno()).st_size for c in outputs],[0,0])

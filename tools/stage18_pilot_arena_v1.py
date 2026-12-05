@@ -125,6 +125,14 @@ def _values(seed,arena_namespace,node_namespace,geometry,deadline):
 
 
 class _Replay:
+    def require_node_pattern(self):
+        pattern = self._meta['node_pattern']
+        if not (pattern['adjacent_fraction_at_most_one_percent'] and pattern['modal_fraction_at_most_one_percent']):
+            raise Error(f"native node-pattern gate failed for context {self._meta['shared_context_ordinal']}: "
+                        f"{pattern['adjacent_line_transition_count']} adjacent and "
+                        f"{pattern['modal_nonzero_delta_count']} modal transitions in {pattern['transition_count']}; "
+                        "no reseeding permitted")
+
     def _integrity(self,deadline):
         phase.tail._preencode('run',self._meta,deadline)
         sealed=dict(metadata=self._meta,valid_until_ns=self._until,pid=self._pid,thread=self._thread)
@@ -190,7 +198,7 @@ def _metadata(replay,arena,shared,regions):
     need(len(set(objects))==4,'declared shared objects alias')
     need(shared['node_bytes']%page==0 and shared['node_bytes']+(n+1)*line<=queues['address']+queues['bytes'],'declared node-address extent/alignment differs')
     exact(shared['node_pattern'],replay._meta['node_pattern'],'native node pattern/deterministic replay')
-    need(all(replay._meta['node_pattern'][k] for k in ('adjacent_fraction_at_most_one_percent','modal_fraction_at_most_one_percent')),'native node-pattern gate failed; no reseeding permitted')
+    replay.require_node_pattern()
 
 
 def validate_capture(root,*,declaration,population,owner,pair,execution_ordinal,replay,native_before,native_final,

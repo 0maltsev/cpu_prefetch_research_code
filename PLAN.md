@@ -1,5 +1,7 @@
 # Stage A Implementation Plan
 
+**Stage 18 stopped, 5 December 2026.** Runtime13 archived four captures before the first block’s far L2 node order failed the frozen 1% address-pattern limit. The stand has restored its settings. Offline replay covers all 12 contexts and reproduces the failure at capture 5. The current matrix is blocked. [Diagnosis and next scientific decision](docs/evidence/stage18/CONTEXT-D532-20261205-01/REPORT.md).
+
 **Stage 18 runtime13 running, 5 December 2026.** The service started at 14:47:42 Moscow and copied all 72 source schedules. Independent verification is underway, with 0/360 captures accepted at launch. Both checkpoint repairs passed stand software qualification. Estimated completion is 7 December 06:47 to 8 December 02:47 Moscow. [Verified launch](docs/evidence/stage18/RESTART-LAUNCH-20261205-13/REPORT.md).
 
 **Runtime13 in preparation, 5 December 2026.** The retained first checkpoint passed the 8 MiB reader on the stand. D531 aligns the native and analysis checkpoint ceilings and checks their compatibility during plan validation. Runtime12 acknowledged 0/360 captures. A fresh launch requires successful qualification and an updated ETA. [Checkpoint decision](docs/decisions/0531-stage18-checkpoint-budget-and-thirteenth-attempt.md).

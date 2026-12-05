@@ -250,10 +250,12 @@ def _run(components, admitted):
         replays = []
         for context in contexts:
             geometry = {key:context['requested_geometry'][key] for key in ('capacity','cache_line_bytes','base_page_bytes')}
-            replays.append(components.arena.compile_context(admitted.declaration, shared_context_ordinal=context['shared_context_ordinal'],
+            replay = components.arena.compile_context(admitted.declaration, shared_context_ordinal=context['shared_context_ordinal'],
                 geometry=geometry, maximum_record_count=plan['analysis']['maximum_record_count'],
                 maximum_replay_payload_bytes=32*geometry['capacity']+12, maximum_record_bytes=geometry['capacity']*geometry['cache_line_bytes'],
-                deadline_ns=stage_deadlines_ns['exact_layout'], valid_until_ns=campaign_deadline_ns))
+                deadline_ns=stage_deadlines_ns['exact_layout'], valid_until_ns=campaign_deadline_ns)
+            replay.require_node_pattern()
+            replays.append(replay)
         window.deadline('exact_layout')
         startup_deadline_ns = stage_deadlines_ns['q15'] + plan['startup_ns']
         preparation = components.native.Preparation(image=admitted.images['cpu_prefetch_stage18_worker'], source_revision=admitted.worker_revision,

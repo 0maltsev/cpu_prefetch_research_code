@@ -200,7 +200,7 @@ class Fixture:
             compile_requests=lambda *arguments,**options:(contexts,captures),inputs=NS(verify=lambda declaration,**options:declaration),archive=archive),
             exact=NS(prepare=lambda **options:family,describe=lambda **options:dict(report=dict(captures=[dict(producer_attempt_limits=[3,3],
                 phase_capacity=[dict(producer_primary_rows=3,consumer_primary_rows=3)]*2,expected_layout={})]*360))),
-            arena=NS(compile_context=lambda *arguments,**options:NS()),tail=NS(compile_population=lambda *arguments,**options:NS()),
+            arena=NS(compile_context=lambda *arguments,**options:NS(require_node_pattern=lambda:None)),tail=NS(compile_population=lambda *arguments,**options:NS()),
             native=NS(Preparation=Preparation,sha=sha),store=NS(Store=Store,prior=NS(base=NS(Limits=lambda **options:NS(**options)))),
             isolation=NS(EVIDENCE=root/'campaign'/'isolation',prepare=environment_prepare),
             platform=NS(monitored_family=lambda value:value,RECOVERY_SCRIPT=root/'stop.py',stop_post_script=lambda:b'SOFTWARE',
@@ -321,6 +321,23 @@ class ServiceTests(unittest.TestCase):
         self.assertTrue(owner.execution_used);signer.assert_not_called()
         self.assertFalse((fixture.root/'campaign/execution-admission.json').exists())
         self.assertNotIn('native.spawn',fixture.events);self.assertIn('platform.restore',fixture.events)
+
+    def test_failed_frozen_context_stops_before_hardware_or_collection(self):
+        fixture = self.fixture()
+        checked = []
+        def compile_context(declaration, *, shared_context_ordinal, **kwargs):
+            def require_node_pattern():
+                checked.append(shared_context_ordinal)
+                if shared_context_ordinal == 3:
+                    raise ValueError('frozen context 3')
+            return NS(require_node_pattern=require_node_pattern)
+        fixture.components.arena.compile_context = compile_context
+        with fixture.patched(), self.assertRaisesRegex(ValueError, 'frozen context 3'):
+            service.execute('run', DIGEST)
+        self.assertEqual(checked, [0, 1, 2, 3])
+        self.assertIn('source.close', fixture.events)
+        for event in ('store.construct', 'environment.prepare', 'clocks', 'q15.prepare', 'native.spawn'):
+            self.assertNotIn(event, fixture.events)
 
     def test_store_open_failure_closes_before_any_platform_qualification_or_spawn(self):
         fixture=self.fixture(failure='store-open')

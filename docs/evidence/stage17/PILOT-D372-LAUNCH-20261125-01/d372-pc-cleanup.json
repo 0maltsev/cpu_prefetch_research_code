@@ -1,0 +1,7 @@
+{
+  "removed_path": "build/stage17-s180-repair-prep/d372-service.tar",
+  "size_bytes": 13117440,
+  "sha256": "637ccaefd1e715dc98bd101078fa8e7576549cf20da8b4593f25428d68ae049f",
+  "reason": "verified redundant PC transport after exact fixed stand package authentication",
+  "source_or_raw_deleted": false
+}

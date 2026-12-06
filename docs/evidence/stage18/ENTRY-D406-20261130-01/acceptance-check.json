@@ -1,0 +1,21 @@
+{
+  "accepted_amendment_sha256": "d616e789bb1e6079a17d782a09048e5cb72a18aee041c956a28aa69897bda094",
+  "approved_candidate_contexts": 18,
+  "approved_maximum_pilot_captures": 1440,
+  "approved_pilot_blocks": 8,
+  "bootstrap_keys_verified": 36,
+  "empirical_qualification_authority": false,
+  "execution_authority": false,
+  "final_horizons_or_counts_qualified": false,
+  "implementation_authority": true,
+  "method_id": "D402-QHCB8-v1",
+  "method_selector_sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+  "operational_budget_qualified": false,
+  "owner_acceptance_sha256": "1329ed488311734facb6416636549589ad50ba12cc7ea167bea346b6c8c2bfe7",
+  "proposal_and_draft_preserved": true,
+  "release_authority": false,
+  "selected_science_profile_activated": false,
+  "software_qualification_authority": true,
+  "source_generation_authority": false,
+  "status": "PASSED"
+}

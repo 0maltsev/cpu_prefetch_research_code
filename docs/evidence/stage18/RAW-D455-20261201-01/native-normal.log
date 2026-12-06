@@ -1,0 +1,19 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from Stage18RawNative
+[ RUN      ] Stage18RawNative.ExactIndependentGoldenAndFullObservationAreRetained
+[       OK ] Stage18RawNative.ExactIndependentGoldenAndFullObservationAreRetained (0 ms)
+[ RUN      ] Stage18RawNative.EveryPrimaryObservationWordMutationRejects
+[       OK ] Stage18RawNative.EveryPrimaryObservationWordMutationRejects (0 ms)
+[ RUN      ] Stage18RawNative.GeometryOverflowAliasAndIndexBoundsRejectBeforeUnsafeAccess
+[       OK ] Stage18RawNative.GeometryOverflowAliasAndIndexBoundsRejectBeforeUnsafeAccess (0 ms)
+[ RUN      ] Stage18RawNative.SourceTranslationAndPayloadChecksumRemainSeparateChecks
+[       OK ] Stage18RawNative.SourceTranslationAndPayloadChecksumRemainSeparateChecks (0 ms)
+[ RUN      ] Stage18RawNative.WarmupSuppliesNoNumericalLatencyAndMalformedStateStops
+[       OK ] Stage18RawNative.WarmupSuppliesNoNumericalLatencyAndMalformedStateStops (0 ms)
+[----------] 5 tests from Stage18RawNative (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 5 tests.

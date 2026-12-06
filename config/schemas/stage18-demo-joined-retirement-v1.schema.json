@@ -1,0 +1,830 @@
+{
+  "$defs": {
+    "binding": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_ordinal": {
+          "maximum": 359,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "prospective_capture_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "warmup_run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "program_scope_sha256",
+        "source_bank_report_sha256",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns",
+        "execution_ordinal",
+        "run_id",
+        "warmup_run_id",
+        "prospective_capture_sha256",
+        "checkpoint_sha256"
+      ],
+      "type": "object"
+    },
+    "native": {
+      "additionalProperties": false,
+      "properties": {
+        "child_pids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "fd_count": {
+          "maximum": 1048576,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "fd_table_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "map_bytes": {
+          "maximum": 67108864,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "map_rows": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maps_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "original_aliases_observed": {
+          "const": 0
+        },
+        "pid": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "start_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "task_ids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "pid",
+        "start_ticks",
+        "task_ids",
+        "fd_count",
+        "fd_table_sha256",
+        "map_bytes",
+        "map_rows",
+        "maps_sha256",
+        "original_aliases_observed",
+        "child_pids"
+      ],
+      "type": "object"
+    },
+    "parent": {
+      "additionalProperties": false,
+      "properties": {
+        "child_pids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "fd_count": {
+          "maximum": 1048576,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "fd_table_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "map_bytes": {
+          "maximum": 67108864,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "map_rows": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maps_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "original_aliases_observed": {
+          "const": 0
+        },
+        "pid": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "start_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "task_ids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "pid",
+        "start_ticks",
+        "task_ids",
+        "fd_count",
+        "fd_table_sha256",
+        "map_bytes",
+        "map_rows",
+        "maps_sha256",
+        "original_aliases_observed",
+        "child_pids"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:cpu-prefetch:stage18:demo-joined-retirement:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "automatic_retry_allowed": {
+          "const": false
+        },
+        "before_aliases": {
+          "additionalProperties": false,
+          "properties": {
+            "native": {
+              "$ref": "#/$defs/native"
+            },
+            "parent": {
+              "$ref": "#/$defs/parent"
+            }
+          },
+          "required": [
+            "parent",
+            "native"
+          ],
+          "type": "object"
+        },
+        "checkpoint_ack_authority": {
+          "const": false
+        },
+        "checkpoint_binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "deadline_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "execution_admission_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "failure_outcome": {
+          "const": "UNCERTAIN_UNTIL_DURABLE_RECEIPT"
+        },
+        "joined": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "epoch": {
+                "items": {
+                  "maximum": 18446744073709551615,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 8,
+                "minItems": 8,
+                "type": "array"
+              },
+              "file_name": {
+                "enum": [
+                  "warmup.joined",
+                  "measurement.joined"
+                ]
+              },
+              "target": {
+                "additionalProperties": false,
+                "properties": {
+                  "artifact_id": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "consumer_artifact_id": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "phase": {
+                    "enum": [
+                      "warmup",
+                      "measurement"
+                    ]
+                  },
+                  "producer_artifact_id": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "run_id": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "size_bytes": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "artifact_id",
+                  "run_id",
+                  "phase",
+                  "size_bytes",
+                  "sha256",
+                  "producer_artifact_id",
+                  "consumer_artifact_id"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "file_name",
+              "epoch",
+              "target"
+            ],
+            "type": "object"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "manifest": {
+          "additionalProperties": false,
+          "properties": {
+            "file_name": {
+              "pattern": "^[0-9a-f]{32}\\.json$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "file_name",
+            "size_bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "raw_release_authority": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-demo-joined-retirement-intent/1"
+        },
+        "store_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "transaction_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "verification": {
+          "additionalProperties": false,
+          "properties": {
+            "file_name": {
+              "pattern": "^[0-9a-f]{32}\\.json$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "file_name",
+            "size_bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "workspace_identity": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "workspace_root": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "checkpoint_binding",
+        "transaction_id",
+        "store_scope_sha256",
+        "execution_admission_sha256",
+        "manifest",
+        "verification",
+        "workspace_root",
+        "workspace_identity",
+        "deadline_ns",
+        "joined",
+        "before_aliases",
+        "failure_outcome",
+        "execution_authority",
+        "phase18_authority",
+        "checkpoint_ack_authority",
+        "raw_release_authority",
+        "automatic_retry_allowed"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "after_aliases": {
+          "additionalProperties": false,
+          "properties": {
+            "native": {
+              "$ref": "#/$defs/native"
+            },
+            "parent": {
+              "$ref": "#/$defs/parent"
+            }
+          },
+          "required": [
+            "parent",
+            "native"
+          ],
+          "type": "object"
+        },
+        "automatic_retry_allowed": {
+          "const": false
+        },
+        "checkpoint_ack_authority": {
+          "const": false
+        },
+        "checkpoint_binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "deadline_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "execution_admission_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "intent": {
+          "additionalProperties": false,
+          "properties": {
+            "file_name": {
+              "const": "retirement-intent.json"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "file_name",
+            "size_bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "joined": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "epoch": {
+                "items": {
+                  "maximum": 18446744073709551615,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 8,
+                "minItems": 8,
+                "type": "array"
+              },
+              "file_name": {
+                "enum": [
+                  "warmup.joined",
+                  "measurement.joined"
+                ]
+              },
+              "target": {
+                "additionalProperties": false,
+                "properties": {
+                  "artifact_id": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "consumer_artifact_id": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "phase": {
+                    "enum": [
+                      "warmup",
+                      "measurement"
+                    ]
+                  },
+                  "producer_artifact_id": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "run_id": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "size_bytes": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "artifact_id",
+                  "run_id",
+                  "phase",
+                  "size_bytes",
+                  "sha256",
+                  "producer_artifact_id",
+                  "consumer_artifact_id"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "file_name",
+              "epoch",
+              "target"
+            ],
+            "type": "object"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "joined_scratch_retired": {
+          "const": true
+        },
+        "manifest": {
+          "additionalProperties": false,
+          "properties": {
+            "file_name": {
+              "pattern": "^[0-9a-f]{32}\\.json$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "file_name",
+            "size_bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "raw_release_authority": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-demo-joined-retirement/1"
+        },
+        "store_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "transaction_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "verification": {
+          "additionalProperties": false,
+          "properties": {
+            "file_name": {
+              "pattern": "^[0-9a-f]{32}\\.json$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "file_name",
+            "size_bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "workspace_directory_fsync_completed": {
+          "const": true
+        },
+        "workspace_identity": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "workspace_root": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "checkpoint_binding",
+        "transaction_id",
+        "store_scope_sha256",
+        "execution_admission_sha256",
+        "manifest",
+        "verification",
+        "workspace_root",
+        "workspace_identity",
+        "deadline_ns",
+        "intent",
+        "joined",
+        "after_aliases",
+        "joined_scratch_retired",
+        "workspace_directory_fsync_completed",
+        "execution_authority",
+        "phase18_authority",
+        "checkpoint_ack_authority",
+        "raw_release_authority",
+        "automatic_retry_allowed"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "automatic_retry_allowed": {
+          "const": false
+        },
+        "checkpoint_ack_authority": {
+          "const": false
+        },
+        "checkpoint_binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "joined_scratch_retired": {
+          "const": true
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "raw_release_authority": {
+          "const": false
+        },
+        "receipt": {
+          "additionalProperties": false,
+          "properties": {
+            "file_name": {
+              "const": "retirement-receipt.json"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "file_name",
+            "size_bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-live-demo-joined-retirement/1"
+        },
+        "workspace_identity": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "workspace_root": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "checkpoint_binding",
+        "receipt",
+        "workspace_root",
+        "workspace_identity",
+        "joined_scratch_retired",
+        "execution_authority",
+        "phase18_authority",
+        "checkpoint_ack_authority",
+        "raw_release_authority",
+        "automatic_retry_allowed"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "automatic_retry_allowed": {
+          "const": false
+        },
+        "checkpoint_ack_authority": {
+          "const": false
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "raw_release_authority": {
+          "const": false
+        },
+        "reason": {
+          "maxLength": 2048,
+          "type": "string"
+        },
+        "status": {
+          "const": "FAILED_NO_SCRATCH_COMPLETION"
+        },
+        "uncertain_prefix_must_be_retained": {
+          "const": true
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "uncertain_prefix_must_be_retained",
+        "execution_authority",
+        "phase18_authority",
+        "checkpoint_ack_authority",
+        "raw_release_authority",
+        "automatic_retry_allowed"
+      ],
+      "type": "object"
+    }
+  ]
+}

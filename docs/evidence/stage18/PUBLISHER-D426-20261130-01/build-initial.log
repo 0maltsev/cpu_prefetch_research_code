@@ -1,0 +1,24 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+[1/12] Building CXX object CMakeFiles/cpu_prefetch_foundation.dir/src/repository_info.cpp.o
+[2/12] Linking CXX static library libcpu_prefetch_foundation.a
+[3/12] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_layout.dir/src/runner/stage18_pilot_layout.cpp.o
+[4/12] Building CXX object CMakeFiles/cpu_prefetch_runner_core.dir/src/runner/stage17_discovery_publication.cpp.o
+[5/12] Linking CXX static library libcpu_prefetch_runner_core.a
+[6/12] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_layout.dir/src/runner/stage18_pilot_capture.cpp.o
+[7/12] Linking CXX static library libcpu_prefetch_stage18_pilot_layout.a
+[8/12] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_publication.dir/src/runner/stage18_pilot_publication.cpp.o
+FAILED: [code=1] CMakeFiles/cpu_prefetch_stage18_pilot_publication.dir/src/runner/stage18_pilot_publication.cpp.o 
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++  -I/home/omaltsev/research/cpu_prefetch_research_code/include -I/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/generated/include -g -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -MD -MT CMakeFiles/cpu_prefetch_stage18_pilot_publication.dir/src/runner/stage18_pilot_publication.cpp.o -MF CMakeFiles/cpu_prefetch_stage18_pilot_publication.dir/src/runner/stage18_pilot_publication.cpp.o.d -o CMakeFiles/cpu_prefetch_stage18_pilot_publication.dir/src/runner/stage18_pilot_publication.cpp.o -c /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp: In function ‘void cpu_prefetch::runner::stage18::{anonymous}::bind(const cpu_prefetch::runner::stage18::BoundPilotCapture&, const cpu_prefetch::runner::stage18::PilotPublicationBinding&, const cpu_prefetch::calibration::NativePilotPublicationView&, Work&)’:
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp:116:18: error: declaration of ‘key’ shadows a previous local [-Werror=shadow]
+  116 |   for(const auto key:{"verified_hardware_state","requested_geometry","verified_geometry","native_layout"}) need(member(row,key).is_null(),"Stage18 prospective unknowns must remain unknown");
+      |                  ^~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_publication.cpp:111:14: note: shadowed declaration is here
+  111 |   const auto key=c::pilot_context_index(shared.plan->key);
+      |              ^~~
+cc1plus: all warnings being treated as errors
+[9/12] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_publication_tests.dir/tests/stage18_pilot_publication_test.cpp.o
+ninja: build stopped: subcommand failed.

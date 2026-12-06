@@ -1,0 +1,221 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 741
+    Start 741: analysis.stage18_checkpoint_channel_v2
+
+741: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py" "--native-peer" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_encoded_checkpoint_peer" "--library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so" "--zigzag-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so" "--reference-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so" "--join-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so" "--reference-join-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_join_native.so" "--zstd" "/usr/lib/libzstd.so.1.5.7"
+741: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+741: Test timeout computed to be: 600
+741: EEEEEEEE
+741: ======================================================================
+741: ERROR: test_ack_inside_operation_stops_without_sending (__main__.EncodedChannelTests.test_ack_inside_operation_stops_without_sending)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 83, in test_ack_inside_operation_stops_without_sending
+741:     with self.pending() as (store,pair,parent,process):
+741:          ~~~~~~~~~~~~^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 35, in pending
+741:     with self.running(f,parent_type=parent_type) as (parent,process):
+741:          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v1.py", line 68, in running
+741:     parent_socket,worker_socket=wire.create_channel();process=owned=parent=None;directory=None;gate_read=gate_write=None
+741:                                 ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+741:     parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+741:     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741: PermissionError: [Errno 1] Operation not permitted
+741: 
+741: ======================================================================
+741: ERROR: test_changed_deadline_withholds_ack (__main__.EncodedChannelTests.test_changed_deadline_withholds_ack)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 119, in test_changed_deadline_withholds_ack
+741:     with self.pending() as (store,pair,parent,process):
+741:          ~~~~~~~~~~~~^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 35, in pending
+741:     with self.running(f,parent_type=parent_type) as (parent,process):
+741:          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v1.py", line 68, in running
+741:     parent_socket,worker_socket=wire.create_channel();process=owned=parent=None;directory=None;gate_read=gate_write=None
+741:                                 ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+741:     parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+741:     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741: PermissionError: [Errno 1] Operation not permitted
+741: 
+741: ======================================================================
+741: ERROR: test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate (__main__.EncodedChannelTests.test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 71, in test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate
+741:     def test_cpp_peer_accepts_only_live_release_and_original_unresolved_gate(self):self.success()
+741:                                                                                    ~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 52, in success
+741:     with self.pending() as (store,pair,parent,process):
+741:          ~~~~~~~~~~~~^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 35, in pending
+741:     with self.running(f,parent_type=parent_type) as (parent,process):
+741:          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v1.py", line 68, in running
+741:     parent_socket,worker_socket=wire.create_channel();process=owned=parent=None;directory=None;gate_read=gate_write=None
+741:                                 ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+741:     parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+741:     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741: PermissionError: [Errno 1] Operation not permitted
+741: 
+741: ======================================================================
+741: ERROR: test_cpp_peer_retains_full_and_stops (__main__.EncodedChannelTests.test_cpp_peer_retains_full_and_stops)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 72, in test_cpp_peer_retains_full_and_stops
+741:     def test_cpp_peer_retains_full_and_stops(self):self.success(full=True)
+741:                                                    ~~~~~~~~~~~~^^^^^^^^^^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 52, in success
+741:     with self.pending() as (store,pair,parent,process):
+741:          ~~~~~~~~~~~~^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 35, in pending
+741:     with self.running(f,parent_type=parent_type) as (parent,process):
+741:          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v1.py", line 68, in running
+741:     parent_socket,worker_socket=wire.create_channel();process=owned=parent=None;directory=None;gate_read=gate_write=None
+741:                                 ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+741:     parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+741:     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741: PermissionError: [Errno 1] Operation not permitted
+741: 
+741: ======================================================================
+741: ERROR: test_mutated_durable_receipt_withholds_ack (__main__.EncodedChannelTests.test_mutated_durable_receipt_withholds_ack)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 110, in test_mutated_durable_receipt_withholds_ack
+741:     with self.pending() as (store,pair,parent,process):
+741:          ~~~~~~~~~~~~^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 35, in pending
+741:     with self.running(f,parent_type=parent_type) as (parent,process):
+741:          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v1.py", line 68, in running
+741:     parent_socket,worker_socket=wire.create_channel();process=owned=parent=None;directory=None;gate_read=gate_write=None
+741:                                 ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+741:     parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+741:     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741: PermissionError: [Errno 1] Operation not permitted
+741: 
+741: ======================================================================
+741: ERROR: test_saved_json_is_not_a_live_release_completion (__main__.EncodedChannelTests.test_saved_json_is_not_a_live_release_completion)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 75, in test_saved_json_is_not_a_live_release_completion
+741:     with self.pending() as (store,pair,parent,process):
+741:          ~~~~~~~~~~~~^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 35, in pending
+741:     with self.running(f,parent_type=parent_type) as (parent,process):
+741:          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v1.py", line 68, in running
+741:     parent_socket,worker_socket=wire.create_channel();process=owned=parent=None;directory=None;gate_read=gate_write=None
+741:                                 ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+741:     parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+741:     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741: PermissionError: [Errno 1] Operation not permitted
+741: 
+741: ======================================================================
+741: ERROR: test_separately_pinned_same_pid_is_not_the_pending_owner (__main__.EncodedChannelTests.test_separately_pinned_same_pid_is_not_the_pending_owner)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 92, in test_separately_pinned_same_pid_is_not_the_pending_owner
+741:     with self.pending() as (store,pair,parent,process):
+741:          ~~~~~~~~~~~~^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 35, in pending
+741:     with self.running(f,parent_type=parent_type) as (parent,process):
+741:          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v1.py", line 68, in running
+741:     parent_socket,worker_socket=wire.create_channel();process=owned=parent=None;directory=None;gate_read=gate_write=None
+741:                                 ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+741:     parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+741:     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741: PermissionError: [Errno 1] Operation not permitted
+741: 
+741: ======================================================================
+741: ERROR: test_wrong_admission_digest_withholds_ack_after_valid_release (__main__.EncodedChannelTests.test_wrong_admission_digest_withholds_ack_after_valid_release)
+741: ----------------------------------------------------------------------
+741: Traceback (most recent call last):
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 103, in test_wrong_admission_digest_withholds_ack_after_valid_release
+741:     with self.pending(admission_sha256='e'*64) as (store,pair,parent,process):
+741:          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v2.py", line 35, in pending
+741:     with self.running(f,parent_type=parent_type) as (parent,process):
+741:          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741:   File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+741:     return next(self.gen)
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v1.py", line 68, in running
+741:     parent_socket,worker_socket=wire.create_channel();process=owned=parent=None;directory=None;gate_read=gate_write=None
+741:                                 ~~~~~~~~~~~~~~~~~~~^^
+741:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+741:     parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+741:     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+741: PermissionError: [Errno 1] Operation not permitted
+741: 
+741: ----------------------------------------------------------------------
+741: Ran 8 tests in 37.049s
+741: 
+741: FAILED (errors=8)
+1/1 Test #741: analysis.stage18_checkpoint_channel_v2 ...***Failed   37.70 sec
+
+0% tests passed, 1 tests failed out of 1
+
+Label Time Summary:
+analysis     =  37.70 sec*proc (1 test)
+archive      =  37.70 sec*proc (1 test)
+control      =  37.70 sec*proc (1 test)
+pilot        =  37.70 sec*proc (1 test)
+python       =  37.70 sec*proc (1 test)
+synthetic    =  37.70 sec*proc (1 test)
+
+Total Test time (real) =  37.73 sec
+
+The following tests FAILED:
+	741 - analysis.stage18_checkpoint_channel_v2 (Failed)   analysis archive control pilot python synthetic
+Errors while running CTest
+Output from these tests are in: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.

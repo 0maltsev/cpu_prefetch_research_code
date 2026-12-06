@@ -1,0 +1,30 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = S180Input.*
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from S180Input
+[ RUN      ] S180Input.ClosedDocumentBuildsAllNativeInputsAndOwnsBorrowedPathsAfterCopyMove
+[       OK ] S180Input.ClosedDocumentBuildsAllNativeInputsAndOwnsBorrowedPathsAfterCopyMove (301 ms)
+[ RUN      ] S180Input.FrozenOrderGeometryCountsAndInlineOrUnknownFieldsReject
+[       OK ] S180Input.FrozenOrderGeometryCountsAndInlineOrUnknownFieldsReject (1081 ms)
+[ RUN      ] S180Input.SourceMembershipPairedHashAndReservedPhysicalAliasesReject
+[       OK ] S180Input.SourceMembershipPairedHashAndReservedPhysicalAliasesReject (709 ms)
+[ RUN      ] S180Input.HardwareStorageOverflowAndObservationContractRejectBeforeExecution
+[       OK ] S180Input.HardwareStorageOverflowAndObservationContractRejectBeforeExecution (722 ms)
+[ RUN      ] S180Input.ApprovedNamespacedArtifactIdsSurviveDescriptorAndPhaseParsing
+[       OK ] S180Input.ApprovedNamespacedArtifactIdsSurviveDescriptorAndPhaseParsing (341 ms)
+[ RUN      ] S180Input.ReadOnlySizingAcceptsActualApprovedSourceIdentityGrammar
+[       OK ] S180Input.ReadOnlySizingAcceptsActualApprovedSourceIdentityGrammar (341 ms)
+[ RUN      ] S180Input.NamespacedArtifactsDoNotRelaxProgrammeIdentityGrammar
+[       OK ] S180Input.NamespacedArtifactsDoNotRelaxProgrammeIdentityGrammar (233 ms)
+[ RUN      ] S180Input.InvalidSourceArtifactBytesAndExtentRemainRejected
+[       OK ] S180Input.InvalidSourceArtifactBytesAndExtentRemainRejected (855 ms)
+[ RUN      ] S180Input.PureFamilySizingRequiresNoSourcesAndCannotBecomeAnExecutionTicket
+[       OK ] S180Input.PureFamilySizingRequiresNoSourcesAndCannotBecomeAnExecutionTicket (346 ms)
+[ RUN      ] S180Input.RegisteredR1DistanceIsUncalibratedAndR2BindsTheAcceptedFreeze
+[       OK ] S180Input.RegisteredR1DistanceIsUncalibratedAndR2BindsTheAcceptedFreeze (342 ms)
+[----------] 10 tests from S180Input (5277 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (5277 ms total)
+[  PASSED  ] 10 tests.

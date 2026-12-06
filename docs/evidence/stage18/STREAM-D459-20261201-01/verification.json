@@ -1,0 +1,66 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "06595fb1c45821dffeee6cc6e902d1660f95b34226e5beaef7083e4990fb5095",
+      "size_bytes": 268084
+    },
+    {
+      "path": "tools/generate_schedule.py",
+      "sha256": "d6dc28b062e2422097e2f5f049efc1e321a3fceb75522570a269e66dd538c783",
+      "size_bytes": 24708
+    },
+    {
+      "path": "tools/stage18_schedule_stream_v1.py",
+      "sha256": "73f9674797bc9411e3ecee76479cae5eecfae188c6e8578690cb0d6120490196",
+      "size_bytes": 5646
+    },
+    {
+      "path": "tests/test_stage18_schedule_stream_v1.py",
+      "sha256": "1647bf767d78a5f1fb450f260dd521a1af98581e0b7ea5ac31f901339e75a4bc",
+      "size_bytes": 7340
+    },
+    {
+      "path": "docs/decisions/0459-stage18-bounded-schedule-candidates.md",
+      "sha256": "89f43e469ddbc5033d21b90809f76d0c78253c207076b79739382d11aa35823e",
+      "size_bytes": 2623
+    },
+    {
+      "path": "docs/evidence/stage18/STREAM-D459-20261201-01/REPORT.md",
+      "sha256": "89f43e469ddbc5033d21b90809f76d0c78253c207076b79739382d11aa35823e",
+      "size_bytes": 2623
+    },
+    {
+      "path": "docs/evidence/stage18/STREAM-D459-20261201-01/debug.log",
+      "sha256": "a481d62361bb8adf5ebd5d173249215a4f6f353908522929e05659fe73926425",
+      "size_bytes": 110
+    },
+    {
+      "path": "docs/evidence/stage18/STREAM-D459-20261201-01/legacy-debug.log",
+      "sha256": "3150ca0c9d649d46168f65f47f22cf6fcc0deee0ed8b4fd401fcc4ebbe14a965",
+      "size_bytes": 106
+    },
+    {
+      "path": "docs/evidence/stage18/STREAM-D459-20261201-01/legacy-normal.log",
+      "sha256": "986b337bbe2c19151a60584dcdb14a8f1bf36ebb5379a1aecfc86f746ceac83e",
+      "size_bytes": 106
+    },
+    {
+      "path": "docs/evidence/stage18/STREAM-D459-20261201-01/normal.log",
+      "sha256": "a4e32a289d4890bfb3d29da388bb41c95c2beb8df1cd34f78fda1614c379399e",
+      "size_bytes": 110
+    },
+    {
+      "path": "docs/evidence/stage18/STREAM-D459-20261201-01/repository-checks.log",
+      "sha256": "29d0f41b31cf05e6ed5c914d9a1e87ea6c61dc7a4c28f5f9532c942baa787f78",
+      "size_bytes": 665
+    }
+  ],
+  "legacy_cases_per_mode": 8,
+  "new_cases_per_mode": 11,
+  "readiness_state": "BLOCKED",
+  "scientific_measurements": 0,
+  "scientific_source_artifacts_generated": 0,
+  "temporary_software_candidates_generated": true
+}

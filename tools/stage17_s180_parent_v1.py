@@ -20,7 +20,7 @@ import stage17_formal_archive_runtime_v1 as runtime
 import stage17_s180_authority_v1 as authority
 import stage17_s180_archive_channel_v1 as channels
 import stage17_s180_archive_broker_v1 as brokers
-import stage17_s180_archive_custody_v1 as stores
+import stage17_s180_archive_custody_v2 as stores
 import stage17_s180_archive_registry_v1 as registry
 
 ATTEMPT_PREFIX='s180-parent-attempt-'
@@ -261,6 +261,7 @@ class CheckpointParent:
             require(time.monotonic_ns()<deadline,'custody replay/publication exceeded original archive deadline')
             if self.platform_guard is not None:
                 self.platform_guard.check(boundary='BEFORE_RELEASE',ordinal=pending.ordinal)
+            require(time.monotonic_ns()<deadline,'final platform guard exceeded original archive deadline')
             self.channel.acknowledge(asdict(outcome.receipt),deadline_ns=deadline)
             self.stopped=not proof['continuation_allowed']
             return dict(parent_receipt=asdict(parent_receipt),status=outcome.status,

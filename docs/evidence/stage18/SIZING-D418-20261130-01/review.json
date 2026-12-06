@@ -1,0 +1,22 @@
+{
+  "review_kind": "INDEPENDENT_READ_ONLY_METHOD_AND_IMPLEMENTATION_REVIEW",
+  "reviewer": "Huygens",
+  "findings": [
+    {
+      "priority": "P2",
+      "finding": "Candidate summary gate could contradict its original bound reports",
+      "reproduction": "review-before.log",
+      "resolution": "Recompute all population gate/lists/status/horizon/ell and membership summaries; use frozen raw candidate bytes and final mutation check",
+      "regression": "Forged PASS, removed failed ID and changed ell reject"
+    },
+    {
+      "priority": "P2",
+      "finding": "An unexplained unresolved count could hide a computable subset",
+      "resolution": "Require nonpositive/nonfinite scale or demonstrated uint64 count-domain failure; otherwise reject null count/scale",
+      "regression": "Computable subset changed to unresolved refuses"
+    }
+  ],
+  "unresolved_findings": [],
+  "accepted_arithmetic": "36 fixed calculations, B20000, widths7/20/270/540, B-1 variance, critical directions, floors, complete maxima and exact binary64 5/4 comparison",
+  "execution_authority": false
+}

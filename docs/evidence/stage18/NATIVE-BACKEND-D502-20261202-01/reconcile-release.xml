@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-g++"
+	tests="6"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="archlinux"
+	time="0"
+	timestamp="2026-12-02T23:11:48"
+	>
+	<testcase name="analysis.stage18_reconcile.Stage18RawNative.ExactIndependentGoldenAndFullObservationAreRetained" classname="analysis.stage18_reconcile.Stage18RawNative.ExactIndependentGoldenAndFullObservationAreRetained" time="0.00318569" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Stage18RawNative.ExactIndependentGoldenAndFullObservationAreRetained
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stage18RawNative
+[ RUN      ] Stage18RawNative.ExactIndependentGoldenAndFullObservationAreRetained
+[       OK ] Stage18RawNative.ExactIndependentGoldenAndFullObservationAreRetained (0 ms)
+[----------] 1 test from Stage18RawNative (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_reconcile.Stage18RawNative.EveryPrimaryObservationWordMutationRejects" classname="analysis.stage18_reconcile.Stage18RawNative.EveryPrimaryObservationWordMutationRejects" time="0.00321412" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Stage18RawNative.EveryPrimaryObservationWordMutationRejects
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stage18RawNative
+[ RUN      ] Stage18RawNative.EveryPrimaryObservationWordMutationRejects
+[       OK ] Stage18RawNative.EveryPrimaryObservationWordMutationRejects (0 ms)
+[----------] 1 test from Stage18RawNative (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_reconcile.Stage18RawNative.GeometryOverflowAliasAndIndexBoundsRejectBeforeUnsafeAccess" classname="analysis.stage18_reconcile.Stage18RawNative.GeometryOverflowAliasAndIndexBoundsRejectBeforeUnsafeAccess" time="0.00211965" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Stage18RawNative.GeometryOverflowAliasAndIndexBoundsRejectBeforeUnsafeAccess
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stage18RawNative
+[ RUN      ] Stage18RawNative.GeometryOverflowAliasAndIndexBoundsRejectBeforeUnsafeAccess
+[       OK ] Stage18RawNative.GeometryOverflowAliasAndIndexBoundsRejectBeforeUnsafeAccess (0 ms)
+[----------] 1 test from Stage18RawNative (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_reconcile.Stage18RawNative.SourceTranslationAndPayloadChecksumRemainSeparateChecks" classname="analysis.stage18_reconcile.Stage18RawNative.SourceTranslationAndPayloadChecksumRemainSeparateChecks" time="0.00229251" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Stage18RawNative.SourceTranslationAndPayloadChecksumRemainSeparateChecks
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stage18RawNative
+[ RUN      ] Stage18RawNative.SourceTranslationAndPayloadChecksumRemainSeparateChecks
+[       OK ] Stage18RawNative.SourceTranslationAndPayloadChecksumRemainSeparateChecks (0 ms)
+[----------] 1 test from Stage18RawNative (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_reconcile.Stage18RawNative.WarmupSuppliesNoNumericalLatencyAndMalformedStateStops" classname="analysis.stage18_reconcile.Stage18RawNative.WarmupSuppliesNoNumericalLatencyAndMalformedStateStops" time="0.00245768" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis"/>
+		</properties>
+		<system-out>Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Stage18RawNative.WarmupSuppliesNoNumericalLatencyAndMalformedStateStops
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stage18RawNative
+[ RUN      ] Stage18RawNative.WarmupSuppliesNoNumericalLatencyAndMalformedStateStops
+[       OK ] Stage18RawNative.WarmupSuppliesNoNumericalLatencyAndMalformedStateStops (0 ms)
+[----------] 1 test from Stage18RawNative (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_reconcile_native_v1" classname="analysis.stage18_reconcile_native_v1" time="0.597532" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;archive;pilot;python;synthetic"/>
+		</properties>
+		<system-out>........
+----------------------------------------------------------------------
+Ran 8 tests in 0.337s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

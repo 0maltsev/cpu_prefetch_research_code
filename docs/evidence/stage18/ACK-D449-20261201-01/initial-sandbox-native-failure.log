@@ -1,0 +1,757 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 85 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 16 tests from Stage18CheckpointSoftware
+[ RUN      ] Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.ForeignPidAckRejectedWhileSocketCreatorRemainsAlive
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.ForeignPidAckRejectedWhileSocketCreatorRemainsAlive (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.ParentPasscredPreservesAuthenticatedNativeKernelCredentials
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.ParentPasscredPreservesAuthenticatedNativeKernelCredentials (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed (0 ms)
+[ RUN      ] Stage18CheckpointSoftware.RejectsEncodedAckWithoutNegotiation
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] Stage18CheckpointSoftware.RejectsEncodedAckWithoutNegotiation (0 ms)
+[----------] 16 tests from Stage18CheckpointSoftware (0 ms total)
+
+[----------] 2 tests from Stage18CheckpointFactorySoftware
+[ RUN      ] Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType
+[       OK ] Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType (0 ms)
+[ RUN      ] Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow
+[       OK ] Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow (0 ms)
+[----------] 2 tests from Stage18CheckpointFactorySoftware (0 ms total)
+
+[----------] 6 tests from Stage18EncodedCheckpointSoftware
+[ RUN      ] Stage18EncodedCheckpointSoftware.AcceptsDurableReleaseReceiptIdentity
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] Stage18EncodedCheckpointSoftware.AcceptsDurableReleaseReceiptIdentity (0 ms)
+[ RUN      ] Stage18EncodedCheckpointSoftware.RetainsUnresolvedWithoutPromotion
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] Stage18EncodedCheckpointSoftware.RetainsUnresolvedWithoutPromotion (0 ms)
+[ RUN      ] Stage18EncodedCheckpointSoftware.RetainsFullAndStops
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] Stage18EncodedCheckpointSoftware.RetainsFullAndStops (0 ms)
+[ RUN      ] Stage18EncodedCheckpointSoftware.RetainsFailedGateAndStops
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] Stage18EncodedCheckpointSoftware.RetainsFailedGateAndStops (0 ms)
+[ RUN      ] Stage18EncodedCheckpointSoftware.RejectsLocalRetentionAckWithoutFallback
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] Stage18EncodedCheckpointSoftware.RejectsLocalRetentionAckWithoutFallback (0 ms)
+[ RUN      ] Stage18EncodedCheckpointSoftware.MalformedProspectiveHashesFailConstruction
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] Stage18EncodedCheckpointSoftware.MalformedProspectiveHashesFailConstruction (0 ms)
+[----------] 6 tests from Stage18EncodedCheckpointSoftware (0 ms total)
+
+[----------] 6 tests from All/Stage18CheckpointGatesSoftware
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0, where GetParam() = 0 (0 ms)
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1, where GetParam() = 1 (0 ms)
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2, where GetParam() = 2 (0 ms)
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3, where GetParam() = 3 (0 ms)
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4, where GetParam() = 4 (0 ms)
+[ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5, where GetParam() = 5 (0 ms)
+[----------] 6 tests from All/Stage18CheckpointGatesSoftware (0 ms total)
+
+[----------] 40 tests from All/Stage18CheckpointBadAckSoftware
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/0
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/0, where GetParam() = "missing" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/1
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/1, where GetParam() = "extra" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/2
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/2, where GetParam() = "schema" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/3
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/3, where GetParam() = "status" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/4
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/4, where GetParam() = "deadline" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/5
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/5, where GetParam() = "gate" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/6
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/6, where GetParam() = "null_gate" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/7
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/7, where GetParam() = "execution_authority" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/8
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/8, where GetParam() = "final_custody_verified" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/9
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/9, where GetParam() = "raw_release_authority" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/10
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/10, where GetParam() = "authority_type" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/11
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/11, where GetParam() = "receipt_name" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/12
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/12, where GetParam() = "receipt_other_ordinal" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/13
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/13, where GetParam() = "receipt_zero" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/14
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/14, where GetParam() = "receipt_hash" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/15
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/15, where GetParam() = "receipt_extra" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/16
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/16, where GetParam() = "analysis_extra" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/17
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/17, where GetParam() = "analysis_missing" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/18
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/18, where GetParam() = "analysis_incomplete" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/19
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/19, where GetParam() = "wrong_counts" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/20
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/20, where GetParam() = "different_valid_counts" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/21
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/21, where GetParam() = "zero_offered" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/22
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/22, where GetParam() = "full_exceeds_offered" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/23
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/23, where GetParam() = "malformed" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/24
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/24, where GetParam() = "array" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/25
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/25, where GetParam() = "noncanonical" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/26
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/26, where GetParam() = "oversized" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/27
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/27, where GetParam() = "duplicate" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/28
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/28, where GetParam() = "binding_session_id" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/29
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/29, where GetParam() = "binding_declaration_sha256" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/30
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/30, where GetParam() = "binding_exact_request_sha256" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/31
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/31, where GetParam() = "binding_program_scope_sha256" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/32
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/32, where GetParam() = "binding_source_bank_report_sha256" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/33
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/33, where GetParam() = "binding_window_start_monotonic_ns" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/34
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/34, where GetParam() = "binding_window_end_monotonic_ns" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/35
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/35, where GetParam() = "binding_execution_ordinal" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/36
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/36, where GetParam() = "binding_run_id" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/37
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/37, where GetParam() = "binding_warmup_run_id" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/38
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/38, where GetParam() = "binding_prospective_capture_sha256" (0 ms)
+[ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/39
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:199: Failure
+Value of: result
+  Actual: false
+Expected: true
+Stage18 channel must be SOCK_SEQPACKET
+
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/39, where GetParam() = "binding_checkpoint_sha256" (0 ms)
+[----------] 40 tests from All/Stage18CheckpointBadAckSoftware (1 ms total)
+
+[----------] 15 tests from ReleaseBindings/Stage18EncodedBadAckSoftware
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/0
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/0, where GetParam() = "store_scope_sha256" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/1
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/1, where GetParam() = "execution_admission_sha256" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/2
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/2, where GetParam() = "transaction_id" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/3
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/3, where GetParam() = "receipt" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/4
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/4, where GetParam() = "working_copy_release_completed" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/5
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/5, where GetParam() = "workspace_credit_committed" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/6
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/6, where GetParam() = "execution_authority" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/7
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/7, where GetParam() = "final_custody_verified" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/8
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/8, where GetParam() = "raw_release_authority" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/9
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/9, where GetParam() = "schema_version" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/10
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/10, where GetParam() = "status" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/11
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/11, where GetParam() = "analyzed_capture" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/12
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/12, where GetParam() = "binding" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/13
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/13, where GetParam() = "deadline_monotonic_ns" (0 ms)
+[ RUN      ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/14
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_checkpoint_channel_test.cpp:745: Failure
+Value of: result
+  Actual: false
+Expected: true
+
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/14, where GetParam() = "missing" (0 ms)
+[----------] 15 tests from ReleaseBindings/Stage18EncodedBadAckSoftware (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 85 tests from 6 test suites ran. (2 ms total)
+[  PASSED  ] 2 tests.
+[  FAILED  ] 83 tests, listed below:
+[  FAILED  ] Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate
+[  FAILED  ] Stage18CheckpointSoftware.ForeignPidAckRejectedWhileSocketCreatorRemainsAlive
+[  FAILED  ] Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt
+[  FAILED  ] Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor
+[  FAILED  ] Stage18CheckpointSoftware.ParentPasscredPreservesAuthenticatedNativeKernelCredentials
+[  FAILED  ] Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted
+[  FAILED  ] Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint
+[  FAILED  ] Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis
+[  FAILED  ] Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis
+[  FAILED  ] Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops
+[  FAILED  ] Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo
+[  FAILED  ] Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried
+[  FAILED  ] Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange
+[  FAILED  ] Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo
+[  FAILED  ] Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed
+[  FAILED  ] Stage18CheckpointSoftware.RejectsEncodedAckWithoutNegotiation
+[  FAILED  ] Stage18EncodedCheckpointSoftware.AcceptsDurableReleaseReceiptIdentity
+[  FAILED  ] Stage18EncodedCheckpointSoftware.RetainsUnresolvedWithoutPromotion
+[  FAILED  ] Stage18EncodedCheckpointSoftware.RetainsFullAndStops
+[  FAILED  ] Stage18EncodedCheckpointSoftware.RetainsFailedGateAndStops
+[  FAILED  ] Stage18EncodedCheckpointSoftware.RejectsLocalRetentionAckWithoutFallback
+[  FAILED  ] Stage18EncodedCheckpointSoftware.MalformedProspectiveHashesFailConstruction
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0, where GetParam() = 0
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1, where GetParam() = 1
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2, where GetParam() = 2
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3, where GetParam() = 3
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4, where GetParam() = 4
+[  FAILED  ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5, where GetParam() = 5
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/0, where GetParam() = "missing"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/1, where GetParam() = "extra"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/2, where GetParam() = "schema"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/3, where GetParam() = "status"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/4, where GetParam() = "deadline"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/5, where GetParam() = "gate"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/6, where GetParam() = "null_gate"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/7, where GetParam() = "execution_authority"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/8, where GetParam() = "final_custody_verified"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/9, where GetParam() = "raw_release_authority"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/10, where GetParam() = "authority_type"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/11, where GetParam() = "receipt_name"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/12, where GetParam() = "receipt_other_ordinal"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/13, where GetParam() = "receipt_zero"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/14, where GetParam() = "receipt_hash"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/15, where GetParam() = "receipt_extra"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/16, where GetParam() = "analysis_extra"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/17, where GetParam() = "analysis_missing"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/18, where GetParam() = "analysis_incomplete"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/19, where GetParam() = "wrong_counts"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/20, where GetParam() = "different_valid_counts"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/21, where GetParam() = "zero_offered"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/22, where GetParam() = "full_exceeds_offered"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/23, where GetParam() = "malformed"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/24, where GetParam() = "array"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/25, where GetParam() = "noncanonical"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/26, where GetParam() = "oversized"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/27, where GetParam() = "duplicate"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/28, where GetParam() = "binding_session_id"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/29, where GetParam() = "binding_declaration_sha256"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/30, where GetParam() = "binding_exact_request_sha256"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/31, where GetParam() = "binding_program_scope_sha256"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/32, where GetParam() = "binding_source_bank_report_sha256"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/33, where GetParam() = "binding_window_start_monotonic_ns"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/34, where GetParam() = "binding_window_end_monotonic_ns"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/35, where GetParam() = "binding_execution_ordinal"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/36, where GetParam() = "binding_run_id"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/37, where GetParam() = "binding_warmup_run_id"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/38, where GetParam() = "binding_prospective_capture_sha256"
+[  FAILED  ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/39, where GetParam() = "binding_checkpoint_sha256"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/0, where GetParam() = "store_scope_sha256"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/1, where GetParam() = "execution_admission_sha256"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/2, where GetParam() = "transaction_id"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/3, where GetParam() = "receipt"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/4, where GetParam() = "working_copy_release_completed"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/5, where GetParam() = "workspace_credit_committed"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/6, where GetParam() = "execution_authority"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/7, where GetParam() = "final_custody_verified"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/8, where GetParam() = "raw_release_authority"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/9, where GetParam() = "schema_version"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/10, where GetParam() = "status"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/11, where GetParam() = "analyzed_capture"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/12, where GetParam() = "binding"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/13, where GetParam() = "deadline_monotonic_ns"
+[  FAILED  ] ReleaseBindings/Stage18EncodedBadAckSoftware.RejectsMutantWithoutAdvancing/14, where GetParam() = "missing"
+
+83 FAILED TESTS

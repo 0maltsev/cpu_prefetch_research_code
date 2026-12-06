@@ -1,0 +1,20 @@
+test_runtime12_handoff_preserves_one_hundred_six_epochs_adds_twenty_six_and_hashes_six_once (__main__.AdmissionTests.test_runtime12_handoff_preserves_one_hundred_six_epochs_adds_twenty_six_and_hashes_six_once) ... ERROR
+
+======================================================================
+ERROR: test_runtime12_handoff_preserves_one_hundred_six_epochs_adds_twenty_six_and_hashes_six_once (__main__.AdmissionTests.test_runtime12_handoff_preserves_one_hundred_six_epochs_adds_twenty_six_and_hashes_six_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_admission_v1.py", line 1095, in test_runtime12_handoff_preserves_one_hundred_six_epochs_adds_twenty_six_and_hashes_six_once
+    with self.retention_stopped_attempt() as (owner,prior,hashes,manager):
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_admission_v1.py", line 1065, in retention_stopped_attempt
+    bindings=dict(admission.RETENTION_STOPPED_FILES)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage18_demo_service_admission_v1' has no attribute 'RETENTION_STOPPED_FILES'. Did you mean: 'COLLECTION_STOPPED_FILES'?
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (errors=1)

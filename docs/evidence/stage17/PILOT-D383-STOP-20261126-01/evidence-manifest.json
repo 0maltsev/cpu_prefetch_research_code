@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "14350648830797603c1675f1737686f43d3b962cee6ce76a7df410008ef41b2a",
+      "size_bytes": 3057
+    },
+    {
+      "path": "d383-latest-check.json",
+      "sha256": "2c4b1f0bcff2971e04ca465416e4c50dfa596cae13db6a20473fc017f4d077ff",
+      "size_bytes": 18406
+    },
+    {
+      "path": "d383-owned-control-readback.json",
+      "sha256": "e57547ef7a996f4fa97ea4b904c6ed30ee3a3110aa1cb30038f987d6056be8f9",
+      "size_bytes": 354
+    },
+    {
+      "path": "d383-stop-details.json",
+      "sha256": "bff2668a813a4dc8aeba9c48315d87fc804233d0c1a43b34a3932d55c9c16900",
+      "size_bytes": 66018
+    },
+    {
+      "path": "d383-stop-details.py",
+      "sha256": "4e532716d70e4293aacfdf39d68162c6631ded8af3a1924cfd4a5f7b8976bc78",
+      "size_bytes": 1346
+    },
+    {
+      "path": "d383-stop-inspect.json",
+      "sha256": "533ca862a2087fc6f998bb26cde45d5cdf5e103baecf2bbdc8558d78e5545471",
+      "size_bytes": 25186
+    },
+    {
+      "path": "d383-stop-inspect.py",
+      "sha256": "d71551620a513a8f12b3d42f57db195c22d8c9363aac2b0a77978c054f3891d4",
+      "size_bytes": 2105
+    },
+    {
+      "path": "summary.json",
+      "sha256": "f0eeee16caf4d63b7e91be351432016787dd0d7250f586d2bcd9a2869e65171b",
+      "size_bytes": 906
+    }
+  ]
+}

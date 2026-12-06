@@ -1,0 +1,27 @@
+[1/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_predictor_native_v1.cpp.
+26 warnings generated.
+[2/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_archive_predictor_native_test.cpp.
+58 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_archive_predictor_native_test.cpp:154:15: error: integer to pointer cast pessimizes optimization opportunities [performance-no-int-to-ptr,-warnings-as-errors]
+  154 |               reinterpret_cast<const unsigned char*>(high), output.data(), 128U, 128U,
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_archive_predictor_native_test.cpp:158:45: error: integer to pointer cast pessimizes optimization opportunities [performance-no-int-to-ptr,-warnings-as-errors]
+  158 |                                             reinterpret_cast<unsigned char*>(high),
+      |                                             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_archive_predictor_native_test.cpp:163:41: error: integer to pointer cast pessimizes optimization opportunities [performance-no-int-to-ptr,-warnings-as-errors]
+  163 |                                         reinterpret_cast<std::uint64_t*>(high)) != 0,
+      |                                         ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_predictor_native_v1.cpp:9:39: error: performing an implicit widening conversion to type 'const std::size_t' (aka 'const unsigned long') of a multiplication performed in type 'unsigned int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+    9 | constexpr std::size_t maximum_bytes = 4U * 1024U * 1024U;
+      |                                       ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_predictor_native_v1.cpp:9:39: note: make conversion explicit to silence this warning
+    9 | constexpr std::size_t maximum_bytes = 4U * 1024U * 1024U;
+      |                                       ^~~~~~~~~~~~~~~~~~
+      |                                       static_cast<const std::size_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_predictor_native_v1.cpp:9:39: note: perform multiplication in a wider type
+    9 | constexpr std::size_t maximum_bytes = 4U * 1024U * 1024U;
+      |                                       ^~~~~~~~~~
+      |                                       static_cast<const std::size_t>( )
+Suppressed 54 warnings (54 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+4 warnings treated as errors

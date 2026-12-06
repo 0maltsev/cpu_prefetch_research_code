@@ -11,6 +11,8 @@
 #include <optional>
 #include <thread>
 
+#include <immintrin.h>
+
 namespace cpu_prefetch::timing {
 
 inline constexpr std::size_t kCrossCoreExchangeCacheLineBytes = 64U;
@@ -28,6 +30,7 @@ struct CrossCoreExchangeSpinLimit final {
 struct CrossCoreExchangeTimeoutPolicy final {
   std::size_t fast_spin_iterations = kCrossCoreExchangeMaximumSpinIterations;
   std::uint64_t max_wait_ticks = 0U;
+  bool active_wait = false;
 };
 
 // A minimal lock-free single-slot handoff for one leg of a round-trip clock
@@ -121,7 +124,11 @@ public:
       if (static_cast<std::uint64_t>(now()) - start >= policy.max_wait_ticks) {
         return std::nullopt;
       }
-      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+      if (policy.active_wait) {
+        _mm_pause();
+      } else {
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+      }
       if (sequence_.load(std::memory_order_acquire) == sequence) {
         return Payload{first_.load(std::memory_order_relaxed),
                        second_.load(std::memory_order_relaxed)};

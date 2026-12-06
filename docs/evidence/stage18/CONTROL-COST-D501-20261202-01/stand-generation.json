@@ -1,0 +1,11 @@
+{
+  "engineering_only": true,
+  "execution_authority": false,
+  "native_mapping_ceiling_bytes": 4829786112,
+  "path": "/home/omaltsev/stage18-software-preparation/control-volume-aaac33b-20261202-01/synthetic-control.json",
+  "requested_layout_execution_ordinal": 1,
+  "scientific_measurements": 0,
+  "sha256": "e07baaab0b01958df87bb8964aa8e69a1c929c4d62fa4e71581d1216c6bc78b1",
+  "size_bytes": 234133415,
+  "status": "SYNTHETIC_VOLUME_ONLY"
+}

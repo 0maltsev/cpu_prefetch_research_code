@@ -1,0 +1,120 @@
+{
+  "base_revision": "e5a6011536c0fa833ef898ebe3d57a3be061cb9a",
+  "changed_document_link_failures": [],
+  "changed_document_links_checked": 773,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d68993fe8c87e173b181114518c6a402b138bebc30e5796f3af3a6396251000",
+      "size_bytes": 4287
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "84d88f69f1b6a8dbc96d5c90bf30f1260f32673149b6ac7279ff4a789d0fb32b",
+      "size_bytes": 204953
+    },
+    {
+      "path": "README.md",
+      "sha256": "04383123f5e28d975a83a8c54d37a77e3f4605d94ce0168622aac242f8ba7374",
+      "size_bytes": 211865
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "4ad24ececc2c341f94f02e2df6a4e773c687c8235ab1ff45c575941af906b247",
+      "size_bytes": 230782
+    },
+    {
+      "path": "config/stage18/approved-method-d402-d433-a-d442-v1.json",
+      "sha256": "3a7fe1193dadd253033fd6f7596878d41e605b358aa62d0fdb21b2d9ba80fa01",
+      "size_bytes": 2789
+    },
+    {
+      "path": "config/stage18/approved-method-d402-d433-a-v1.json",
+      "sha256": "54fa1ffdc816c291fcd63d50a2d9a800fd713407d1ab20cc45ba855eef0c537c",
+      "size_bytes": 1997
+    },
+    {
+      "path": "config/stage18/approved-method-d402-v1.json",
+      "sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+      "size_bytes": 3076
+    },
+    {
+      "path": "config/stage18/approved-pilot-custody-d440-v1.json",
+      "sha256": "a58c6f837dc7a7410e295e12a5e87d86ba1d1f0bec29fec482a49a5254599082",
+      "size_bytes": 2698
+    },
+    {
+      "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+      "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+      "size_bytes": 18224
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "75f9f909581feb25b939f34273860c57f71c165aadb19209a35366228be46a49",
+      "size_bytes": 34717
+    },
+    {
+      "path": "docs/decisions/0435-stage18-recovery-a-acceptance-and-reviewer-designation.md",
+      "sha256": "e4d65c2db99ed63810ae0f04a1a4091d5ff39751e4cb293840df14ca94fa049f",
+      "size_bytes": 3350
+    },
+    {
+      "path": "docs/decisions/0442-stage18-independent-reviewer-gate-removal.md",
+      "sha256": "465b60c722dfeda8c7be84375c354a3ee2b0e9d03681d9c850759444a0f60b32",
+      "size_bytes": 1551
+    },
+    {
+      "path": "docs/evidence/stage18/REVIEW-D442-REMOVED-20261201-01/REPORT.md",
+      "sha256": "3bb3cd2c7a4cc848db34c62241bb0d1814b8109285ad68066a9313ee026b2fb7",
+      "size_bytes": 1631
+    },
+    {
+      "path": "docs/evidence/stage18/REVIEW-D442-REMOVED-20261201-01/verify_removal.py",
+      "sha256": "e79b14ee6a92cfe395df954f3139e8d68b0a18527827a9253ed80f0e93d86f2c",
+      "size_bytes": 2831
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-NO-INDEPENDENT-REVIEWER-v1.md",
+      "sha256": "2c22467bff6347f9d7410e7145400449bd75cbdd99e7e65ab5a281559b0061dc",
+      "size_bytes": 3006
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md",
+      "sha256": "a32a518d146d76ce81165db049c72d4bf7367841b1b6d59e1ad031888a816cb7",
+      "size_bytes": 78625
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/main.pdf",
+      "sha256": "f7dccf3db2a4809c8d703d294f1407f91322cbc918cb2083b689c1c755b8d60e",
+      "size_bytes": 511984
+    },
+    {
+      "path": "src/runner/stage18_checkpoint_channel.cpp",
+      "sha256": "0386cc60bd3eb7f874256b14953dc9cf5b60e9d5e1222b0b592c2529adaf8b87",
+      "size_bytes": 15562
+    },
+    {
+      "path": "src/runner/stage18_source_channel.cpp",
+      "sha256": "3f6c91d563729dafe72fd19ca743681badbfc6d1ce5cc11d7b488619d6ad250a",
+      "size_bytes": 18833
+    },
+    {
+      "path": "tools/stage18_pilot_input_v1.py",
+      "sha256": "0efa876a8f6b2a71ca277caa14885ccf3b63e6de32bff570fe5f310e1ccae9d3",
+      "size_bytes": 14764
+    },
+    {
+      "path": "tools/stage18_pilot_stability_v1.py",
+      "sha256": "781421f9cdf1b4c43ada051ed22f3fefd8c1078608a4f473d4bcfb5b14d782c0",
+      "size_bytes": 9979
+    }
+  ],
+  "independent_review_performed": false,
+  "independent_review_required": false,
+  "measurements_authorized": false,
+  "native_behavior_changed": false,
+  "numerical_method_changed": false,
+  "owner_approved_removal": true,
+  "recorded_at_utc": "2026-12-01T10:47:19.936865+00:00"
+}

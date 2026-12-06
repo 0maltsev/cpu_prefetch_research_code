@@ -1,0 +1,73 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 761: analysis.stage18_pilot_input_v1
+1/6 Test #761: analysis.stage18_pilot_input_v1 .......   Passed   26.28 sec
+    Start 766: analysis.stage18_pilot_raw_phase_v1
+2/6 Test #766: analysis.stage18_pilot_raw_phase_v1 ...   Passed  122.12 sec
+    Start 767: analysis.stage18_pilot_lifecycle_v1
+3/6 Test #767: analysis.stage18_pilot_lifecycle_v1 ...***Failed   81.21 sec
+.F.FF......F...
+======================================================================
+FAIL: test_empty_original_measurement_cannot_claim_successful_native_lifecycle (__main__.LifecycleTests.test_empty_original_measurement_cannot_claim_successful_native_lifecycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_lifecycle_v1.py", line 226, in test_empty_original_measurement_cannot_claim_successful_native_lifecycle
+    with self.assertRaisesRegex(life.Error,'empty measurement'):self.run_case(f,ordinal,candidates=candidates)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_file_guards_remain_live_through_receipt_schema_validation (__main__.LifecycleTests.test_file_guards_remain_live_through_receipt_schema_validation) (primary=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_lifecycle_v1.py", line 205, in test_file_guards_remain_live_through_receipt_schema_validation
+    with self.subTest(primary=mutate_primary),patch.object(life,'_validator',return_value=MutatingValidator()),self.assertRaises(life.Error):
+                                                                                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_file_guards_remain_live_through_receipt_schema_validation (__main__.LifecycleTests.test_file_guards_remain_live_through_receipt_schema_validation) (primary=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_lifecycle_v1.py", line 205, in test_file_guards_remain_live_through_receipt_schema_validation
+    with self.subTest(primary=mutate_primary),patch.object(life,'_validator',return_value=MutatingValidator()),self.assertRaises(life.Error):
+                                                                                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_same_byte_phase_directory_replacement_cannot_change_pinned_primary_identity (__main__.LifecycleTests.test_same_byte_phase_directory_replacement_cannot_change_pinned_primary_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_lifecycle_v1.py", line 214, in test_same_byte_phase_directory_replacement_cannot_change_pinned_primary_identity
+    with patch.object(life.phase,'validate_phase',side_effect=replace),self.assertRaises(life.Error):self.run_case(f)
+                                                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Error not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 80.912s
+
+FAILED (failures=4)
+
+    Start 772: analysis.stage18_control_reader_v1
+4/6 Test #772: analysis.stage18_control_reader_v1 ....   Passed    0.30 sec
+    Start 792: runner.s180_capture_controls_v1
+5/6 Test #792: runner.s180_capture_controls_v1 .......   Passed    2.98 sec
+    Start 793: runner.s180_capture_validation_v1
+6/6 Test #793: runner.s180_capture_validation_v1 .....   Passed    4.99 sec
+
+83% tests passed, 1 tests failed out of 6
+
+Label Time Summary:
+analysis     = 229.91 sec*proc (4 tests)
+control      =   0.30 sec*proc (1 test)
+pilot        = 237.59 sec*proc (5 tests)
+planning     =  26.28 sec*proc (1 test)
+python       = 237.88 sec*proc (6 tests)
+runner       =   7.98 sec*proc (2 tests)
+schedule     = 203.33 sec*proc (2 tests)
+synthetic    = 237.88 sec*proc (6 tests)
+
+Total Test time (real) = 237.91 sec
+
+The following tests FAILED:
+	767 - analysis.stage18_pilot_lifecycle_v1 (Failed)      analysis pilot python schedule synthetic
+Errors while running CTest

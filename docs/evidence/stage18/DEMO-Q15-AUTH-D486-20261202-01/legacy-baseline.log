@@ -1,0 +1,23 @@
+test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority (__main__.AuthorityTests.test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority) ... ERROR
+
+======================================================================
+ERROR: test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority (__main__.AuthorityTests.test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_authority_v1.py", line 130, in test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority
+    doc=self.document(context);validator.validate(doc)
+                               ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages/jsonschema/validators.py", line 450, in validate
+    raise error
+jsonschema.exceptions.ValidationError: 6152256 was expected
+
+Failed validating 'const' in schema['properties']['runtime_binding']['properties']['size_bytes']:
+    {'const': 6152256}
+
+On instance['runtime_binding']['size_bytes']:
+    6148496
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+FAILED (errors=1)

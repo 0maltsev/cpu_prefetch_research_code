@@ -1,0 +1,21 @@
+{
+  "schema_version": "cpu-prefetch-stage18-one-additional-attempt-instruction/1",
+  "decision": "D520",
+  "owner_request_verbatim": "fix it and start new run",
+  "predecessor_invocation": "d8465fe54c6a4849be305ce384a5e048",
+  "source_policy": "SAME_D507_D511_BYTE_IDENTICAL_RETAINED_SOURCES_FROM_RUNTIME04",
+  "scientific_declaration_unchanged": true,
+  "source_redraw_permitted": false,
+  "replacement_attempts": 1,
+  "runtime_namespace": "06",
+  "new_operational_cap_seconds": 345600,
+  "article_target_utc": "2026-12-09T21:00:00Z",
+  "clock_limits_and_counts_unchanged_from_D518": true,
+  "qualified_active_pacing_and_private_loader_required": true,
+  "preserve_all_predecessors": true,
+  "os_tuning_or_reboot_authorized_here": false,
+  "automatic_retry_allowed": false,
+  "qualification_and_exact_admission_required": true,
+  "measurement_authority": false,
+  "accepted_scientific_amendment": "D518_CLOCK-QUAL-LMRV2-DEMO-ONLY"
+}

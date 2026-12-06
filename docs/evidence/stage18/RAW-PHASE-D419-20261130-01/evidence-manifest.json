@@ -1,0 +1,156 @@
+{
+  "schema_version": "D419-SOFTWARE-EVIDENCE-MANIFEST/1",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "size_bytes": 234473,
+      "sha256": "edb54242c50b29fe3d9e70b0ee9d381ea05f9591b5a869ffbb6ba2800aea46ba"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 191336,
+      "sha256": "f5c3b8b547a662f1e89e27ccd392d9c697f47034c9b1ae0fbad16497d667f566"
+    },
+    {
+      "path": "STATUS.md",
+      "size_bytes": 210253,
+      "sha256": "ea4bbe05e3bc06574ab833195a14d9c1f5427856cb26b749f356dc6fe5e0fe95"
+    },
+    {
+      "path": "PLAN.md",
+      "size_bytes": 184424,
+      "sha256": "d40a2d7d047ad6f900e415a7f93bf064d230a0fb2fc78388189efbeb700b7c7d"
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "size_bytes": 20504,
+      "sha256": "721297f5846d2deda21e92b1946bbadf3fd9eae4c538d5c22487896e5b7b0c85"
+    },
+    {
+      "path": "tools/stage18_pilot_raw_phase_v1.py",
+      "size_bytes": 12590,
+      "sha256": "e17a15caa07dde76d3846e99627bff00772d88cc6a31869952c3325ca87a2dd5"
+    },
+    {
+      "path": "tests/test_stage18_pilot_raw_phase_v1.py",
+      "size_bytes": 16883,
+      "sha256": "beee0ec6e1b232120c76507127b77ab66703278f1ee137f3ae0354b13bd3bfd4"
+    },
+    {
+      "path": "config/schemas/stage18-pilot-raw-phase-observation-v1.schema.json",
+      "size_bytes": 3199,
+      "sha256": "819121578930e8cfad1261a82d6320e8bfd9035c7dbc88101d7c163b9ca09606"
+    },
+    {
+      "path": "config/schemas/stage18-pilot-raw-phase-output-v1.schema.json",
+      "size_bytes": 32322,
+      "sha256": "1ab653821755906b465fa40544ebcdf6b8a2285ffa9008d4792e545280a1de91"
+    },
+    {
+      "path": "docs/decisions/0419-stage18-original-source-bound-raw-phase.md",
+      "size_bytes": 4768,
+      "sha256": "f32993174b371c131445af05cfe4e6959498016ff7cf89297934896115234626"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/REPORT.md",
+      "size_bytes": 7282,
+      "sha256": "4227944f2fa2cefd5d39b8a9d7458e01bf4b36972cabb502e7ee29568688886a"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/affected-regressions.log",
+      "size_bytes": 1298,
+      "sha256": "d131b6f2c33c9c8a58b694b5583b1f02aa632e2edfde364e702a71f35fd59adb"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/before.json",
+      "size_bytes": 295,
+      "sha256": "6defbaf0cc4cf14b2172b237af9f5125175fd35dc55b89f86187f55dd9484306"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/document-check.log",
+      "size_bytes": 2663,
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/document-scope.json",
+      "size_bytes": 2192,
+      "sha256": "03c59a55b683c5d703bde289e17b427a6298d91c924a15840cadb861404ece47"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/initial-tests.log",
+      "size_bytes": 15532,
+      "sha256": "ac7edaa2619549c95cc58accb7adc4a38c131379b8742695d1c94c9082de9f9d"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/python-debug.log",
+      "size_bytes": 529,
+      "sha256": "b6ffab7c5c64bfb09b5780bba757e0664481681927dc009ae726f7fd4ddd70b0"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/raw-phase-proof.json",
+      "size_bytes": 29154,
+      "sha256": "58c60cc913d552ee8ee69f42ac9bbd07f166c0692dd992cb1f63b442217aecae"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/registry.log",
+      "size_bytes": 444,
+      "sha256": "3f409d6b63cac709b452efeb90a64d6f5c05e1eb31b00cbab3882c83d424de64"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/repaired-tests.log",
+      "size_bytes": 112,
+      "sha256": "1e2513f3a62033dd3ae5f6a478478b4c761bf365a448a5bd675e1f1c8054e26f"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/repository-checks.log",
+      "size_bytes": 665,
+      "sha256": "526bc74f5a2c708025c50ba2213b423135463bca2c0b1caa1fbde2d503a789b6"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/reproduce.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/reproduce_raw_phase.py",
+      "size_bytes": 2989,
+      "sha256": "96b5239c94d699132b9f2b6fc94ad0b5e5ce296b09ddd7aca945b1ae92fed4cb"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/review-handoff-before.log",
+      "size_bytes": 410,
+      "sha256": "e1c0a83ae79ab328fe4ac813928567ca1b28345cba39373b34a5dc23dc6eff6b"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/review.json",
+      "size_bytes": 903,
+      "sha256": "131794606964e498d5a3c96ae1890c3f550666fe03042289aabbdde28b3afe6f"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/schema-backed-tests.log",
+      "size_bytes": 109,
+      "sha256": "f04332746efe2c6eeb1e7ca822c87958c7c71bba24436aca3924b7df885f0cab"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/source-bindings.json",
+      "size_bytes": 14080,
+      "sha256": "1f1594c806cacd151bca2cd93dc3f2c6829cfc96d3701cae9083722c9c5f482d"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/test-registry.json",
+      "size_bytes": 329,
+      "sha256": "ae6437bbaa989054b1a242eb57b760c7c86ff085a35c2c6277590b86be3da739"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/verification.json",
+      "size_bytes": 3092,
+      "sha256": "a8929af50a860e492605990fedcc6b559117cba5e40e3c3b68e84539d0c309de"
+    },
+    {
+      "path": "docs/evidence/stage18/RAW-PHASE-D419-20261130-01/verify_packet.py",
+      "size_bytes": 5702,
+      "sha256": "f88c3c3341606aedda53c8b7a636f8053950376bf60648bee00cfe1938a996a8"
+    }
+  ],
+  "execution_authority": false
+}

@@ -1,0 +1,13 @@
+{
+  "changed_document_link_failures": [],
+  "changed_documents": [
+    "docs/decisions/0436-stage18-live-analysis-feedback-before-continuation.md",
+    "README.md",
+    "STATUS.md",
+    "PLAN.md",
+    "docs/STAGE18_PREPARATION_PLAN.md",
+    "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/REPORT.md"
+  ],
+  "global_exit_code": 1,
+  "preexisting_missing_links": 17
+}

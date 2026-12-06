@@ -1,0 +1,99 @@
+{
+  "after": [
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": true,
+      "minor_delta": 0
+    }
+  ],
+  "after_full": {
+    "distinct_processes": 8,
+    "marker_order_and_snapshot_deltas_verified": true,
+    "passes_checked": 16
+  },
+  "before": [
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    },
+    {
+      "clock_fault_samples": 2,
+      "clock_prepared_before_fault_bracket": false,
+      "minor_delta": 2
+    }
+  ],
+  "before_full": {
+    "distinct_processes": 8,
+    "marker_order_and_snapshot_deltas_verified": true,
+    "passes_checked": 16
+  },
+  "hardware_authority": false,
+  "software_only": true,
+  "status": "SOFTWARE_FIRST_CLOCK_FAULT_REPRODUCED_AND_REPAIRED"
+}

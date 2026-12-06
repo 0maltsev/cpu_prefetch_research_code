@@ -1,0 +1,46 @@
+{
+  "only_redundant_local_reports_and_code_removed": true,
+  "raw_data_deleted": false,
+  "removed": [
+    {
+      "path": "build/stage18-entry-d388/storage-probe-attempt1.json",
+      "size_bytes": 11708,
+      "verified_copy": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/baseline-storage-probe.json"
+    },
+    {
+      "path": "build/stage18-entry-d388/predictor-probe-attempt1.json",
+      "size_bytes": 14823,
+      "verified_copy": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/predictor-storage-probe.json"
+    },
+    {
+      "path": "build/stage18-entry-d388/storage_probe.py",
+      "size_bytes": 6796,
+      "verified_copy": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/baseline-storage-probe.py"
+    },
+    {
+      "path": "build/stage18-entry-d388/predictor_probe_launcher.py",
+      "size_bytes": 12678,
+      "verified_copy": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/predictor-probe-launcher.py"
+    },
+    {
+      "path": "build/stage18-entry-d388/predictor-ctest.log",
+      "size_bytes": 676,
+      "verified_copy": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/ctest.log"
+    },
+    {
+      "path": "build/stage18-entry-d388/predictor-registered-checks.log",
+      "size_bytes": 665,
+      "verified_copy": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/registered-checks.log"
+    },
+    {
+      "path": "build/stage18-entry-d388/post-probe-stand-state.json",
+      "size_bytes": 956,
+      "verified_copy": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/post-probe-stand-state.json"
+    },
+    {
+      "path": "build/stage18-entry-d388/predictor-document-check.log",
+      "size_bytes": 2663,
+      "verified_copy": "docs/evidence/stage18/STORAGE-PROBE-D390-20261129-01/document-check.log"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+...F..
+======================================================================
+FAIL: test_first_failure_stops_and_reaps_other_worker (__main__.PoolTests.test_first_failure_stops_and_reaps_other_worker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_qualification_pool_v1.py", line 74, in test_first_failure_stops_and_reaps_other_worker
+    self.assertTrue((Path(self.temp.name)/'failed/store/pending/data').exists())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.513s
+
+FAILED (failures=1)

@@ -1,0 +1,59 @@
+FFEF
+======================================================================
+ERROR: test_original_native_reverse_restoration_is_accepted_without_changing_evidence (test_stage17_s180_q15_session_v1.WriteGateTests.test_original_native_reverse_restoration_is_accepted_without_changing_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 74, in test_original_native_reverse_restoration_is_accepted_without_changing_evidence
+    session._write_gate(value,context,authorization)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 174, in _write_gate
+    require(value['restore_readback']==expected and value['apply_readback']==[
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dict(cpu=row['cpu'],complete_value_hex=f"{int(row['complete_value_hex'],16)|15:016x}") for row in expected],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'Q15-W exact apply/restore readbacks differ')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_q15_session_v1.py", line 61, in require
+    if not value:raise SessionError('S180 Q15: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_q15_session_v1.SessionError: S180 Q15: Q15-W exact apply/restore readbacks differ
+
+======================================================================
+FAIL: test_apply_readbacks_and_counter_limit_remain_required (test_stage17_s180_q15_session_v1.WriteGateTests.test_apply_readbacks_and_counter_limit_remain_required) (role='regular_probe')
+----------------------------------------------------------------------
+stage17_s180_q15_session_v1.SessionError: S180 Q15: Q15-W exact apply/restore readbacks differ
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 95, in test_apply_readbacks_and_counter_limit_remain_required
+    with self.subTest(role=role),self.assertRaisesRegex(session.SessionError,'counter tolerance'):
+                                 ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "counter tolerance" does not match "S180 Q15: Q15-W exact apply/restore readbacks differ"
+
+======================================================================
+FAIL: test_apply_readbacks_and_counter_limit_remain_required (test_stage17_s180_q15_session_v1.WriteGateTests.test_apply_readbacks_and_counter_limit_remain_required) (role='pointer_probe')
+----------------------------------------------------------------------
+stage17_s180_q15_session_v1.SessionError: S180 Q15: Q15-W exact apply/restore readbacks differ
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 95, in test_apply_readbacks_and_counter_limit_remain_required
+    with self.subTest(role=role),self.assertRaisesRegex(session.SessionError,'counter tolerance'):
+                                 ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "counter tolerance" does not match "S180 Q15: Q15-W exact apply/restore readbacks differ"
+
+======================================================================
+FAIL: test_restore_order_identity_value_and_extent_remain_exact (test_stage17_s180_q15_session_v1.WriteGateTests.test_restore_order_identity_value_and_extent_remain_exact) (row=[{'complete_value_hex': '0000000000000000', 'cpu': 0}, {'complete_value_hex': '0000000000000000', 'cpu': 1}, {'complete_value_hex': '0000000000000000', 'cpu': 8}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_session_v1.py", line 86, in test_restore_order_identity_value_and_extent_remain_exact
+    with self.subTest(row=row['restore_readback']),self.assertRaisesRegex(session.SessionError,'apply/restore'):
+                                                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SessionError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+FAILED (failures=3, errors=1)

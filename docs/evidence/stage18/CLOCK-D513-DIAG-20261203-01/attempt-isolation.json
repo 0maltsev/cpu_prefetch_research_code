@@ -1,0 +1,22 @@
+{
+  "actual_campaign_root_cause_established": false,
+  "child_seconds": 30,
+  "comparison_scope": "ISOLATION_CONTEXT_BUNDLE_WITH_SAME_PRIVATE_RUNTIME",
+  "config": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "evidence_root": "/var/lib/cpu-prefetch-stage18/diagnostics-d513/isolation-01",
+    "lifecycle_seconds": 300,
+    "protected_work_ns": 90000000000,
+    "source_revision": "bb118e2fbf3194e9636cd716f181a4b805f3a7c2",
+    "stop_seconds": 60,
+    "unit_name": "cpu-prefetch-recovery-stage18-clock-diag-d513.service"
+  },
+  "core_sha256": "5671e794488aa2d82ee1f3c63e7542d82a5e7ddb747a810eb5ccb2e9e0ac0ce0",
+  "errors": [],
+  "prepare_seconds": 60,
+  "qualification_authority": false,
+  "reap_seconds": 5,
+  "restoration_verified": false,
+  "restore_seconds": 60,
+  "scientific_execution_authority": false
+}

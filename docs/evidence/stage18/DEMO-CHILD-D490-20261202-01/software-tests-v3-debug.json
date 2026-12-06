@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "elapsed_ns": 75380876418,
+      "log": {
+        "path": "/home/omaltsev/stage18-software-preparation/child-supervision-f7fa264-20261202-01/native-prestart-v3-debug.log",
+        "sha256": "883882105d3b10297d2d68f4eb8a88052b3c591ba4ac91c9d3e9558f5368d9ef",
+        "size_bytes": 1980
+      },
+      "name": "native-prestart",
+      "returncode": 0
+    }
+  ],
+  "execution_authority": false,
+  "hardware_controls_changed": false,
+  "kind": "STAND_SOFTWARE_ONLY_NO_START_GRANT",
+  "scientific_measurements": 0
+}

@@ -1,0 +1,145 @@
+Runtime12 / D529 — SIX SCRIPTS FROZEN FOR MAIN PACKAGING
+
+Static integration PASS. Script contract enabled; actual release images/manifests
+and clean operator archive remain required invocation inputs. This handoff is not
+an assertion that the pending release audits or root qualification have passed.
+
+Six artifacts (exact SHA256 follows below):
+  /tmp/qualify_stage18_operator_d529.py
+  /tmp/install_stage18_operator_d529.py
+  /tmp/check_stage18_service_d529.py
+  /tmp/arm_stage18_restart_d529.py
+  /tmp/start_stage18_service_d529.py
+  /tmp/capture_stage18_restart_d529.py
+
+Review: /tmp/stage18_runtime12_review.json
+Hash list: /tmp/stage18_runtime12_scripts.sha256
+Machine handoff: /tmp/stage18_runtime12_handoff.json
+Review implementation: /tmp/review_stage18_runtime12_bindings.py
+
+Scope and verification
+
+Only /tmp artifacts were written. Six scripts compiled; 140 focused AST/text
+bindings passed, with 32 isolated Python negative proof-parser trials. No deployed
+script/module, native executable, experiment, SSH, root/stand action or git command
+was executed; no tracked source was edited. No historical raw payload was opened,
+copied to PC/stage, deleted or transformed. Existing D528 scripts remain the base.
+The current C++ test source hash matches Main's final 6adef2b... seal:
+  6adef2b27010d0497d70b82f216d14a50358618f49499a35deb3324f10657c7d
+
+Final source bindings
+
+  operator-d529-20261205-12
+  /opt/cpu-prefetch-stage18-demo-12
+  /run/cpu-prefetch-stage18-demo-operator-12
+  cpu-prefetch-stage18-demo-operator-12.service
+  cpu-prefetch-stage18-demo-exit-12.service
+  cpu-prefetch-recovery-stage18-demo-12.service
+  /var/lib/cpu-prefetch-stage18/stage18-demo-12
+  config/stage18/candidates/demo360-restart12-20261205/service-plan.json
+
+Profile5, plan3, source-permission12, authority13 and PACKAGE12 match Main source.
+--runner-revision and --worker-revision remain mandatory across matched entries;
+the check wrapper delegates to the SHA256-pinned starter. The runner must match
+Main RUNNER_REVISION, profile5, manifests, installation and check/arm/start receipts.
+The operator commit and archive SHA are supplied externally; no commit is guessed.
+
+  runner a466e07cadcb6d97fff33632ff6d464d3aef08db
+  worker e203ea50b2b475f831911168fbb108dedf3e3bc5
+  clock  5f7b1e85ad48479f8b148b472c5920dda9db7e52
+  legacy aaac33b769c525698e450766a400c70fc6b21815
+
+Production remains14 images: new runner, unchanged worker/clock and11 legacy.
+No native worker/clock or scientific-method change is introduced by these scripts.
+Main's native repair uses one discarded CLOCK_RAW preparation read after reset
+before fault snapshots; recorded begin/end clocks and the zero-fault gate remain.
+
+Stage inputs and lineage
+
+Stage source.tar.gz from Main's final clean OP commit plus the existing verified
+legacy native archive/package and Python dependency stage used by the frozen base.
+Provide the six scripts together and retain the sibling starter byte pin. Stage:
+
+1. cpu_prefetch_runner and cpu_prefetch_q15_probe_tests from the audited clean a466
+   Release. Source archive must contain keyed manifests:
+     docs/evidence/stage18/Q15-D529-20261205-01/runner-image.json
+     docs/evidence/stage18/Q15-D529-20261205-01/software-fixtures.json
+   Scripts read the actual manifests at invocation, verify source_clean/revision,
+   exact bytes/SHA/size before command execution or production copy. No image hash
+   was invented or validated in this preparation. Optional manifest test_count is
+   enforced exactly when supplied.
+2. Existing e203 worker and publication fixture cpu_prefetch_stage18_native_session_tests,
+   with unchanged PUBLICATION-D526-20261204-01/worker-image.json and software-fixtures.json.
+3. Existing 5f clock tool and qualified CLOCK-D522 fixture/manifests, unchanged.
+4. Existing cpu_prefetch_stage18_demo_checkpoint_peer, separately qualified9fc:
+   size248208 SHA41a0d6cd416808b86231dc2b06fb0270a19305bf8d6167031fdaedf2e841837a,
+   source9fc6e444ac38d9b8c2d7bbf1996956269dd51f84 Release GNU16.1.1,
+   RETENTION-D528-20261205-01/software-peers.json,
+   scope SOFTWARE_IPC_PEER_ONLY_NO_CAPTURE_OR_HARDWARE_AUTHORITY.
+   This peer is outside production14; it is not attributed to the new runner.
+5. software-runtime with preserved GTest LICENSE and exact regular libraries:
+   libgtest.so.1.17.0 size489544
+     9c7810a49c91f259b87432fcddb791723cca25dbd6ca432e4a5fbad59524f9be
+   libgtest_main.so.1.17.0 size14208
+     64c48e810e47b4763e5d99eea00f09ff6f0ce605b4e72751407073094204b4e1
+
+Only publication/Q15 SOFTWARE commands and their loader rows use software-runtime
+plus the existing private GCC runtime. The retention peer needs private GCC only.
+Loader order is clock, staged runner, staged worker, publication, Q15, retention peer;
+GTest applies only to indices3/4. Production has only its private native/runtime.
+The old05 codecs/runtime are unchanged; actual native-prestart uses staged worker.
+
+SOFTWARE qualification contract
+
+Exactly43 labels in the preserved order (/tmp/stage18_runtime12_baseline_labels.json).
+No prior software check is removed. Native-prestart runs the full existing testfile
+with staged worker and prospective runtime12 plan. Publication-thread keeps three
+exact native cases with --profile publication-thread and NO --demo. Retention runs
+full tests/test_stage18_demo_retention_budget_v1.py --native-peer STAGE/peer plus
+six codec arguments and -v, requiring all four final cases. Both service modes
+require original three Store regressions plus mandatory540-second composition.
+
+q15_boundary-normal/debug execute full staged cpu_prefetch_q15_probe_tests with
+--gtest_color=no, no filter/driver/demo. Qualifier and installer require run/PASSED
+counts equal, minimum27, no SKIPPED, each of11 mandatory cases exactly one OK.
+Armer AND starter require both normal/debug count records >=27 and exact11 names.
+These are SOFTWARE proofs with no operational window or hardware authority.
+Mandatory cases, all Q15DynamicFaultWindow:
+  PreparationClockFaultsAreOutsideTheCountedBracket
+  CountedBeginClockFaultsRemainPositiveAndDenyQualification
+  CountedEndClockFaultsRemainPositiveAndDenyQualification
+  PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots
+  EndTimeFailureAfterCountClosesExactlyOnce
+The original six mandatory cases are also retained, verbatim in all four scripts.
+
+Historical custody and execution boundary
+
+Exact106 epochs = old96 + nine runtime11 metadata + reservation. Installer calls
+_next_q15_stopped_attempt after _handoff_stopped_attempt and all previous gates;
+checks exact pins plus exact epoch union q15stopped11/<filename> and reservation.
+Original11 invocation61ef33ece33f48899d8cc17b22374b17 remains failed exit1 with
+MainPID/ControlPID0. Runtime11 native exists EMPTY, controller/final/exit absent,
+no execution admission/grant; Store has seven empty transaction directories.
+Preserve all01-11 evidence, D513/D521 diagnostics and D524 root custody. Runtime10's
+separate final-empty / exit-preparation / six published raw history is preserved;
+raw758324765 bytes are hashed in place by source admission, not copied to stage.
+Original runtime04 still owns the same72 source authority; runtime12 freshly replays.
+
+Successful inactive no-Window CHECK expects live InvocationID=''; the actual check
+invocation is authenticated through journal/receipts. Observer is12. Arming starts
+nothing. Root43 SOFTWARE qualification, root106-epoch read-only gate and an actual
+successful no-Window check remain Main's normal prerequisites. Main supplies actual
+release manifests/images and external archive/profile/qualification/installation
+hashes, records full40-60h lifecycle ETA before launch, and owns any authorized
+single runtime12 run. Finite323120s/96h,360 captures/all180 settings,5s/1s and all
+zero/correctness/custody gates remain unchanged. First failure stops; no automatic
+retry, top-up, source redraw, low-count repeat, Stage17 rerun or extra diagnostic
+experiment is added. No stand/native/root check is claimed by this static freeze.
+
+Sealed script SHA256:
+  4361e4748719ec976f3c4d45607cc8c6da79dd95f54249c8b9b841ed19a2bd10  /tmp/qualify_stage18_operator_d529.py
+  33cb969e47960e83fc2938ea0f1b2f3f33289391b7fe91d6e3f39fab956320d2  /tmp/install_stage18_operator_d529.py
+  56733cd7a971463e9710bd4afebd1db650c2508b694a967339f84e294bb9c09b  /tmp/check_stage18_service_d529.py
+  17c949536c1661f1505a5b6834bf2f345b3c64897fb3480ca110efc83f495d83  /tmp/arm_stage18_restart_d529.py
+  564c086be8e4101fb64355df576169b3ee15a24e813d6184f351c60f7e95a4b8  /tmp/start_stage18_service_d529.py
+  79d5a4b2683741fcbfbffef70dc40e4ef1ac83bcb8e3d9a1bfebd3808d9ac2b4  /tmp/capture_stage18_restart_d529.py

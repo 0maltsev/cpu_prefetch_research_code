@@ -1,0 +1,43 @@
+{
+  "approved_custody": {
+    "path": "config/stage18/approved-pilot-custody-d440-v1.json",
+    "sha256": "a58c6f837dc7a7410e295e12a5e87d86ba1d1f0bec29fec482a49a5254599082",
+    "size_bytes": 2698
+  },
+  "approved_method": {
+    "path": "config/stage18/approved-method-d402-d433-a-d442-v1.json",
+    "sha256": "3a7fe1193dadd253033fd6f7596878d41e605b358aa62d0fdb21b2d9ba80fa01",
+    "size_bytes": 2789
+  },
+  "base_protocol_version": "2.0.0-pre.3",
+  "execution_authority": false,
+  "full_measured_budget_and_exact_resource_admission_required_before_any_window": true,
+  "implementation_authority": false,
+  "measurement_authority": false,
+  "operational_window_start_authority": false,
+  "phase18_authority": false,
+  "planning_evidence": {
+    "path": "docs/evidence/stage18/BUDGET-GAP-D461-20261201-01/planning-point.json",
+    "sha256": "bbde5c3eb69a96edd170f86b7d7b290381c89a6b5df7b8ea30e24f35e0a87506",
+    "size_bytes": 2605
+  },
+  "preserves": {
+    "all_scientific_and_numerical_choices": true,
+    "complete_blocks": 8,
+    "fixed_rates": true,
+    "fixed_warmup_and_measurement_horizons": true,
+    "maximum_captures": 1440,
+    "no_automatic_retry": true,
+    "no_reset_or_extension_after_window_start": true,
+    "recovery_a": true,
+    "settings_per_block": 180,
+    "stand_only_lossless_custody_and_quotas": true,
+    "stop_on_failure": true
+  },
+  "previous_operational_cap_seconds": 604800,
+  "proposal_id": "D461-QHCB8-30DAY-CEILING-v1",
+  "proposed_operational_cap_seconds": 2592000,
+  "schema_version": "cpu-prefetch-stage18-operational-cap-proposal/1",
+  "source_generation_authority": false,
+  "state": "PROPOSED_REQUIRES_OWNER_ACCEPTANCE"
+}

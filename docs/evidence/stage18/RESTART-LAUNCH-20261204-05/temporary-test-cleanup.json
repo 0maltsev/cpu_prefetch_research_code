@@ -1,0 +1,24 @@
+{
+  "clean_release_images_retained": true,
+  "native_source_revision": "8cf26350b295f586ce94576b288a1cf131609770",
+  "observed_realtime_ns": 1796333252643260134,
+  "removed": [
+    {
+      "path": "/tmp/clock-policy-asan-tests",
+      "sha256": "24fcc72f42103c46c7cd878e2b9e7dfa7893ea40081d6540cef75ecb84351ef0",
+      "size_bytes": 14769888
+    },
+    {
+      "path": "/tmp/clock-policy-tsan-tests",
+      "sha256": "4bd5c4ef611dbb4bc7f6b75f5c29bd5c99fe2dfe3cf5a9dc61b434ea972c7553",
+      "size_bytes": 8641344
+    },
+    {
+      "path": "/tmp/clock-policy-asan-fixture",
+      "sha256": "93a7c25d4c968b23f126aa4b4a1ca042fbe2abea03d1d0ea8de4fbf9545e9812",
+      "size_bytes": 651616
+    }
+  ],
+  "scientific_raw_deleted": false,
+  "verification_logs_and_reproduction_sources_retained": true
+}

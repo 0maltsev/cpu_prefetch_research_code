@@ -1,0 +1,239 @@
+{
+  "binding": {
+    "checkpoint_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "declaration_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "exact_request_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "execution_ordinal": 0,
+    "program_scope_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "prospective_capture_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "run_id": "r",
+    "session_id": "SOFTWARE_D443",
+    "source_bank_report_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "warmup_run_id": "w",
+    "window_end_monotonic_ns": 674506970080092,
+    "window_start_monotonic_ns": 69706970080092
+  },
+  "capture_validity_verified": false,
+  "execution_authority": false,
+  "intent": {
+    "file_name": "f531312a5e74917b4d712a98a0b8e755.json",
+    "sha256": "e34e0ea8f22d8eb9efed00d8672a4d255bf0d7e581e16f5ecb5a24496791a6ea",
+    "size_bytes": 1107
+  },
+  "joined": [
+    {
+      "artifact_id": "w-joined",
+      "consumer_artifact_id": "w-consumer",
+      "phase": "warmup",
+      "producer_artifact_id": "w-producer",
+      "run_id": "w",
+      "sha256": "8914f6bc2346af6549326b5081165ef3fd701ee6cca5e58a87e5184bd327436f",
+      "size_bytes": 200
+    },
+    {
+      "artifact_id": "r-joined",
+      "consumer_artifact_id": "r-consumer",
+      "phase": "measurement",
+      "producer_artifact_id": "r-producer",
+      "run_id": "r",
+      "sha256": "497f8e3ce0b3e47717195aaa14052cef944f1f18b3641203233f8f69bb3c5331",
+      "size_bytes": 200
+    }
+  ],
+  "measurement_authority": false,
+  "objects": [
+    {
+      "file_name": "f531312a5e74917b4d712a98a0b8e755-0.cp18",
+      "identity": {
+        "artifact_id": "w-producer",
+        "byte_fallback_reason": null,
+        "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+        "encoding": "primary",
+        "phase": "warmup",
+        "row_bytes": 128,
+        "row_count": 1,
+        "run_id": "w",
+        "sha256": "a4ef8962447f5910deb88c0afea9fd01cf278e59a8eebfca80db121e0b866353",
+        "size_bytes": 128,
+        "worker": "producer"
+      },
+      "original": {
+        "allocated_bytes": 4096,
+        "device": 49,
+        "inode": 1002612,
+        "path": "/tmp/d443-software-3ugp9s0d/originals/w-producer",
+        "size_bytes": 128
+      },
+      "physical": {
+        "sha256": "1fbfc930c104f01ddfb4199d4c231f9a58f6d6fca4aad42f8e8b33e6254a45d7",
+        "size_bytes": 1852
+      },
+      "stamp": [
+        49,
+        1002618,
+        33024,
+        1000,
+        1,
+        1852,
+        1796124859921972080,
+        1796124859921972080
+      ]
+    },
+    {
+      "file_name": "f531312a5e74917b4d712a98a0b8e755-1.cp18",
+      "identity": {
+        "artifact_id": "w-consumer",
+        "byte_fallback_reason": null,
+        "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+        "encoding": "primary",
+        "phase": "warmup",
+        "row_bytes": 88,
+        "row_count": 1,
+        "run_id": "w",
+        "sha256": "909d5c339b0f54190650d59b565f724349e7aa608d4fb74718137490b539bd30",
+        "size_bytes": 88,
+        "worker": "consumer"
+      },
+      "original": {
+        "allocated_bytes": 4096,
+        "device": 49,
+        "inode": 1002613,
+        "path": "/tmp/d443-software-3ugp9s0d/originals/w-consumer",
+        "size_bytes": 88
+      },
+      "physical": {
+        "sha256": "be12783e89bed22ab2d1855b4cf8ceeb2ff1c5d7e7ebda2e7d55a8c94c209b8d",
+        "size_bytes": 1835
+      },
+      "stamp": [
+        49,
+        1002619,
+        33024,
+        1000,
+        1,
+        1835,
+        1796124859923972042,
+        1796124859923972042
+      ]
+    },
+    {
+      "file_name": "f531312a5e74917b4d712a98a0b8e755-2.cp18",
+      "identity": {
+        "artifact_id": "r-producer",
+        "byte_fallback_reason": null,
+        "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+        "encoding": "primary",
+        "phase": "measurement",
+        "row_bytes": 128,
+        "row_count": 1,
+        "run_id": "r",
+        "sha256": "0b3b8e2e04e78874fe51dc1327f9dd735a5fac0115b9ee9c274497402c0a005a",
+        "size_bytes": 128,
+        "worker": "producer"
+      },
+      "original": {
+        "allocated_bytes": 4096,
+        "device": 49,
+        "inode": 1002614,
+        "path": "/tmp/d443-software-3ugp9s0d/originals/r-producer",
+        "size_bytes": 128
+      },
+      "physical": {
+        "sha256": "f36a54fc42e847b335c4e552eb2ec18b2319bd56f42a3786936078c263ffea43",
+        "size_bytes": 1857
+      },
+      "stamp": [
+        49,
+        1002620,
+        33024,
+        1000,
+        1,
+        1857,
+        1796124859926898863,
+        1796124859926898863
+      ]
+    },
+    {
+      "file_name": "f531312a5e74917b4d712a98a0b8e755-3.cp18",
+      "identity": {
+        "artifact_id": "r-consumer",
+        "byte_fallback_reason": null,
+        "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+        "encoding": "primary",
+        "phase": "measurement",
+        "row_bytes": 88,
+        "row_count": 1,
+        "run_id": "r",
+        "sha256": "8df260865830168776b6c0d1fa3bb733b56e349407b58bb303cf26dcd9fe9ece",
+        "size_bytes": 88,
+        "worker": "consumer"
+      },
+      "original": {
+        "allocated_bytes": 4096,
+        "device": 49,
+        "inode": 1002615,
+        "path": "/tmp/d443-software-3ugp9s0d/originals/r-consumer",
+        "size_bytes": 88
+      },
+      "physical": {
+        "sha256": "ed125f13e16e966a6a0184e79b17d5db7f466f9173d22c22eddda994a6fed3a0",
+        "size_bytes": 1840
+      },
+      "stamp": [
+        49,
+        1002621,
+        33024,
+        1000,
+        1,
+        1840,
+        1796124859929090329,
+        1796124859929090329
+      ]
+    },
+    {
+      "file_name": "f531312a5e74917b4d712a98a0b8e755-4.cp18",
+      "identity": {
+        "artifact_id": "control",
+        "byte_fallback_reason": null,
+        "canonical_format": "OPAQUE-BYTES-v1",
+        "encoding": "bytes",
+        "phase": null,
+        "row_bytes": null,
+        "row_count": null,
+        "run_id": null,
+        "sha256": "cbc189d7e20fb915570065c6e38a35f8402585b5d6432b529e00123049bbc741",
+        "size_bytes": 17,
+        "worker": null
+      },
+      "original": {
+        "allocated_bytes": 4096,
+        "device": 49,
+        "inode": 1002616,
+        "path": "/tmp/d443-software-3ugp9s0d/originals/control",
+        "size_bytes": 17
+      },
+      "physical": {
+        "sha256": "530110fa8bf02404ed9f426fc703aa9347a6380ffd1943e953893a52220c6078",
+        "size_bytes": 1784
+      },
+      "stamp": [
+        49,
+        1002622,
+        33024,
+        1000,
+        1,
+        1784,
+        1796124859931247992,
+        1796124859931247992
+      ]
+    }
+  ],
+  "phase18_authority": false,
+  "release_authority": false,
+  "schema_version": "cpu-prefetch-stage18-pilot-store-manifest/1",
+  "scope_sha256": "50e2643bb9034f3c3723b015f0ef6e715989ab4850a93cbd1e076e80ed427f12",
+  "source_dependencies": [],
+  "transaction_id": "f531312a5e74917b4d712a98a0b8e755",
+  "verification_state": "DURABLE_UNVERIFIED",
+  "whole_pilot_resources_qualified": false
+}

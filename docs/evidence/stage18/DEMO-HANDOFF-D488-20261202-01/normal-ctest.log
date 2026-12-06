@@ -1,0 +1,24 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 771: analysis.stage18_demo_guarded_channels_v1
+    Start 941: analysis.stage18_demo_source_channel_v1
+1/5 Test #771: analysis.stage18_demo_guarded_channels_v1 ........   Passed   60.27 sec
+    Start 772: analysis.stage18_demo_checkpoint_cycle_v1
+2/5 Test #941: analysis.stage18_demo_source_channel_v1 ..........   Passed   75.18 sec
+    Start 769: analysis.stage18_demo_capture_v1
+3/5 Test #772: analysis.stage18_demo_checkpoint_cycle_v1 ........   Passed   62.06 sec
+    Start 780: analysis.stage18_demo_checkpoint_controller_v1
+4/5 Test #780: analysis.stage18_demo_checkpoint_controller_v1 ...   Passed    3.62 sec
+5/5 Test #769: analysis.stage18_demo_capture_v1 .................   Passed   52.11 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Label Time Summary:
+analysis     = 253.23 sec*proc (5 tests)
+archive      = 178.05 sec*proc (4 tests)
+control      =  75.18 sec*proc (1 test)
+demo         = 253.23 sec*proc (5 tests)
+python       = 253.23 sec*proc (5 tests)
+schedule     =  75.18 sec*proc (1 test)
+synthetic    = 253.23 sec*proc (5 tests)
+
+Total Test time (real) = 127.32 sec

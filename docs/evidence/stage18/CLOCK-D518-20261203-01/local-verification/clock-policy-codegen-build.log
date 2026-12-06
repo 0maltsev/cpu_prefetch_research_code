@@ -1,0 +1,37 @@
+[1/26] Building CXX object CMakeFiles/cpu_prefetch_protocol.dir/src/protocol/json.cpp.o
+[2/26] Building CXX object CMakeFiles/cpu_prefetch_protocol.dir/src/protocol/model.cpp.o
+[3/26] Building CXX object CMakeFiles/cpu_prefetch_protocol.dir/src/protocol/semantic.cpp.o
+[4/26] Building CXX object CMakeFiles/cpu_prefetch_protocol.dir/src/protocol/validation.cpp.o
+[5/26] Building CXX object CMakeFiles/cpu_prefetch_queue.dir/src/queue/common.cpp.o
+[6/26] Building CXX object CMakeFiles/cpu_prefetch_protocol.dir/src/protocol/load.cpp.o
+[7/26] Building CXX object CMakeFiles/cpu_prefetch_queue.dir/src/queue/linked_spsc.cpp.o
+[8/26] Linking CXX static library libcpu_prefetch_protocol.a
+[9/26] Building CXX object CMakeFiles/cpu_prefetch_queue.dir/src/queue/ring_spsc.cpp.o
+[10/26] Linking CXX static library libcpu_prefetch_queue.a
+[11/26] Building CXX object CMakeFiles/cpu_prefetch_workload.dir/src/workload/deterministic.cpp.o
+[12/26] Building CXX object CMakeFiles/cpu_prefetch_workload.dir/src/workload/packages.cpp.o
+[13/26] Building CXX object CMakeFiles/cpu_prefetch_workload.dir/src/workload/records.cpp.o
+[14/26] Building CXX object CMakeFiles/cpu_prefetch_workload.dir/src/workload/working_set.cpp.o
+[15/26] Linking CXX static library libcpu_prefetch_workload.a
+[16/26] Building CXX object CMakeFiles/cpu_prefetch_timing.dir/src/timing/clock.cpp.o
+[17/26] Building CXX object CMakeFiles/cpu_prefetch_timing.dir/src/timing/capture.cpp.o
+[18/26] Building CXX object CMakeFiles/cpu_prefetch_timing.dir/src/timing/intervals.cpp.o
+[19/26] Building CXX object CMakeFiles/cpu_prefetch_timing.dir/src/timing/cross_core_exchange.cpp.o
+[20/26] Building CXX object CMakeFiles/cpu_prefetch_timing.dir/src/timing/qualification.cpp.o
+[21/26] Linking CXX static library libcpu_prefetch_timing.a
+[22/26] Building CXX object CMakeFiles/cpu_prefetch_timing_codegen_probe.dir/tools/timing_codegen_probe.cpp.o
+[23/26] Linking CXX executable cpu_prefetch_timing_codegen_probe
+[24/26] Building CXX object CMakeFiles/cpu_prefetch_timing_codegen_mutant.dir/tools/timing_codegen_mutant.cpp.o
+[25/26] Linking CXX executable cpu_prefetch_timing_codegen_mutant
+[26/26] Requiring dual-disassembler Stage 8 timestamp evidence
+FAILED: [code=1] CMakeFiles/timing-codegen-check /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-clock-d518-codegen-software/CMakeFiles/timing-codegen-check 
+cd /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-clock-d518-codegen-software && /usr/bin/python3.14 /home/omaltsev/research/cpu_prefetch_research_code/tools/check_timing_codegen.py --binary /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-clock-d518-codegen-software/cpu_prefetch_timing_codegen_probe --mutant /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-clock-d518-codegen-software/cpu_prefetch_timing_codegen_mutant --source-root /home/omaltsev/research/cpu_prefetch_research_code --output /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-clock-d518-codegen-software/timing_codegen_report.json --gnu-objdump /usr/bin/objdump
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/check_timing_codegen.py", line 12, in <module>
+    import subprocess
+  File "/usr/lib/python3.14/subprocess.py", line 125, in <module>
+    import selectors
+  File "/usr/lib/python3.14/selectors.py", line 11, in <module>
+    import math
+ImportError: /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/libm.so.6: version `GLIBC_2.44' not found (required by /usr/lib/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so)
+ninja: build stopped: subcommand failed.

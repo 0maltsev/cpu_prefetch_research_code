@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "path": "docs/evidence/stage18/METADATA-D509-20261203-01/REPORT.md",
+      "sha256": "aa93266c83ac8cf0e2a746449724aa1294cffad965f8ef7aae61712715404d27",
+      "size_bytes": 1721
+    },
+    {
+      "path": "docs/evidence/stage18/METADATA-D509-20261203-01/regression-before.log",
+      "sha256": "10aa51515f67fb75fa8a64995e3162015bab11ce0ce1552c64f9d9f2e5a33d66",
+      "size_bytes": 1890
+    },
+    {
+      "path": "docs/evidence/stage18/METADATA-D509-20261203-01/retained-debug.log",
+      "sha256": "b1dba1fb08b23648b14644dc45d4d9e706a1539c77299832aa6571afa55fbe73",
+      "size_bytes": 121
+    },
+    {
+      "path": "docs/evidence/stage18/METADATA-D509-20261203-01/retained-normal.log",
+      "sha256": "385f32068feda5fbc522cee94d04e3c6468cde69cb19ca923e19d6711ca0e66e",
+      "size_bytes": 121
+    },
+    {
+      "path": "docs/evidence/stage18/METADATA-D509-20261203-01/stand-results-failed.json",
+      "sha256": "48623d285f470821550f391d0382c34abc56bee4b18eba71b0eb3bfd8e028452",
+      "size_bytes": 5113
+    },
+    {
+      "path": "docs/evidence/stage18/METADATA-D509-20261203-01/verify_packet.py",
+      "sha256": "0d1b16e0f1f4277f5aa91aeb9abb9df164974bed27bf8df7ffa645a72aac1d1a",
+      "size_bytes": 1160
+    },
+    {
+      "path": "tests/test_stage18_demo_retained_sources_v1.py",
+      "sha256": "43fb0b41a2dd3abdbe7caba9f8f59ec926e2071e45d4132bfc378dee448801bf",
+      "size_bytes": 19768
+    },
+    {
+      "path": "tools/stage18_demo_retained_sources_v1.py",
+      "sha256": "ef689f5ad47790a5ae0aca2f345365145629ce52522d8961ea04f213e53f5aee",
+      "size_bytes": 17654
+    }
+  ],
+  "replacement_started": false
+}

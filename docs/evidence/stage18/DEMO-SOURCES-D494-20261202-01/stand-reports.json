@@ -1,0 +1,60 @@
+{
+  "execution_authority": false,
+  "files": {
+    "operator-v2-debug.log": {
+      "path": "/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/operator-v2-debug.log",
+      "sha256": "224a5f92b5a8cdbf44820abf5ebd8552b98f29341f97e9e95723044c3846e48b",
+      "size_bytes": 2905,
+      "text": "test_all72_jobs_preserve_coordinates_seeds_relative_horizons_and_reduced_rates (__main__.JobsTests.test_all72_jobs_preserve_coordinates_seeds_relative_horizons_and_reduced_rates) ... ok\ntest_software_mapper_changes_only_rates_and_does_not_change_frozen_declaration (__main__.JobsTests.test_software_mapper_changes_only_rates_and_does_not_change_frozen_declaration) ... ok\ntest_changed_durable_jobs_are_rejected_before_author (__main__.PreflightTests.test_changed_durable_jobs_are_rejected_before_author) ... ok\ntest_cleared_record_cache_cannot_adopt_changed_input_or_mint_publication (__main__.PreflightTests.test_cleared_record_cache_cannot_adopt_changed_input_or_mint_publication) ... ok\ntest_foreign_thread_cannot_consume_poison_or_close_original_phase (__main__.PreflightTests.test_foreign_thread_cannot_consume_poison_or_close_original_phase) ... ok\ntest_lifetime_is_original_cumulative_window_and_cannot_be_shifted (__main__.PreflightTests.test_lifetime_is_original_cumulative_window_and_cannot_be_shifted) ... ok\ntest_mutated_frozen_declaration_is_rejected_before_author (__main__.PreflightTests.test_mutated_frozen_declaration_is_rejected_before_author) ... ok\ntest_publication_write_and_close_faults_preserve_first_error_and_cleanup_note (__main__.PreflightTests.test_publication_write_and_close_faults_preserve_first_error_and_cleanup_note) ... ok\ntest_saved_window_and_wrong_token_cannot_construct_actual_phase (__main__.PreflightTests.test_saved_window_and_wrong_token_cannot_construct_actual_phase) ... ok\ntest_shifted_author_and_verification_cutoffs_reject_before_source_root (__main__.PreflightTests.test_shifted_author_and_verification_cutoffs_reject_before_source_root) ... ok\ntest_whole_bank_pair_and_vector_bounds_reject_before_source_root (__main__.PreflightTests.test_whole_bank_pair_and_vector_bounds_reject_before_source_root) ... ok\ntest_actual_verifier_failure_keeps_all216_original_files (__main__.RootStandIntegrationTests.test_actual_verifier_failure_keeps_all216_original_files) ... ok\ntest_all72_actual_authors_single_parallel_replay_same_owner_pairs_and_close (__main__.RootStandIntegrationTests.test_all72_actual_authors_single_parallel_replay_same_owner_pairs_and_close) ... ok\ntest_body_failure_stays_primary_when_actual_owner_close_also_reports_failure (__main__.RootStandIntegrationTests.test_body_failure_stays_primary_when_actual_owner_close_also_reports_failure) ... ok\ntest_late_original_epoch_change_is_retained_and_cannot_publish_closed_success (__main__.RootStandIntegrationTests.test_late_original_epoch_change_is_retained_and_cannot_publish_closed_success) ... ok\ntest_unpatched_scientific_rate_count_failure_keeps_prefix_and_never_retries (__main__.RootStandIntegrationTests.test_unpatched_scientific_rate_count_failure_keeps_prefix_and_never_retries) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 54.162s\n\nOK\n"
+    },
+    "operator-v2-normal.log": {
+      "path": "/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/operator-v2-normal.log",
+      "sha256": "3c14391fb0625c9ac7e821e5063f3f17470544fd42c1e7317ac08357276ea616",
+      "size_bytes": 2905,
+      "text": "test_all72_jobs_preserve_coordinates_seeds_relative_horizons_and_reduced_rates (__main__.JobsTests.test_all72_jobs_preserve_coordinates_seeds_relative_horizons_and_reduced_rates) ... ok\ntest_software_mapper_changes_only_rates_and_does_not_change_frozen_declaration (__main__.JobsTests.test_software_mapper_changes_only_rates_and_does_not_change_frozen_declaration) ... ok\ntest_changed_durable_jobs_are_rejected_before_author (__main__.PreflightTests.test_changed_durable_jobs_are_rejected_before_author) ... ok\ntest_cleared_record_cache_cannot_adopt_changed_input_or_mint_publication (__main__.PreflightTests.test_cleared_record_cache_cannot_adopt_changed_input_or_mint_publication) ... ok\ntest_foreign_thread_cannot_consume_poison_or_close_original_phase (__main__.PreflightTests.test_foreign_thread_cannot_consume_poison_or_close_original_phase) ... ok\ntest_lifetime_is_original_cumulative_window_and_cannot_be_shifted (__main__.PreflightTests.test_lifetime_is_original_cumulative_window_and_cannot_be_shifted) ... ok\ntest_mutated_frozen_declaration_is_rejected_before_author (__main__.PreflightTests.test_mutated_frozen_declaration_is_rejected_before_author) ... ok\ntest_publication_write_and_close_faults_preserve_first_error_and_cleanup_note (__main__.PreflightTests.test_publication_write_and_close_faults_preserve_first_error_and_cleanup_note) ... ok\ntest_saved_window_and_wrong_token_cannot_construct_actual_phase (__main__.PreflightTests.test_saved_window_and_wrong_token_cannot_construct_actual_phase) ... ok\ntest_shifted_author_and_verification_cutoffs_reject_before_source_root (__main__.PreflightTests.test_shifted_author_and_verification_cutoffs_reject_before_source_root) ... ok\ntest_whole_bank_pair_and_vector_bounds_reject_before_source_root (__main__.PreflightTests.test_whole_bank_pair_and_vector_bounds_reject_before_source_root) ... ok\ntest_actual_verifier_failure_keeps_all216_original_files (__main__.RootStandIntegrationTests.test_actual_verifier_failure_keeps_all216_original_files) ... ok\ntest_all72_actual_authors_single_parallel_replay_same_owner_pairs_and_close (__main__.RootStandIntegrationTests.test_all72_actual_authors_single_parallel_replay_same_owner_pairs_and_close) ... ok\ntest_body_failure_stays_primary_when_actual_owner_close_also_reports_failure (__main__.RootStandIntegrationTests.test_body_failure_stays_primary_when_actual_owner_close_also_reports_failure) ... ok\ntest_late_original_epoch_change_is_retained_and_cannot_publish_closed_success (__main__.RootStandIntegrationTests.test_late_original_epoch_change_is_retained_and_cannot_publish_closed_success) ... ok\ntest_unpatched_scientific_rate_count_failure_keeps_prefix_and_never_retries (__main__.RootStandIntegrationTests.test_unpatched_scientific_rate_count_failure_keeps_prefix_and_never_retries) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 44.937s\n\nOK\n"
+    },
+    "tests-v2-debug.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/tests-v2-debug.json",
+      "sha256": "a1046e1f38756440bbf3bce605c88e4e205034490e01050990f24580977423c3",
+      "size_bytes": 457,
+      "text": "{\n  \"elapsed_ns\": 54732902236,\n  \"execution_authority\": false,\n  \"hardware_controls_changed\": false,\n  \"kind\": \"SOFTWARE_SOURCES_ONLY_NO_PHYSICAL_OR_MEASUREMENT_ACTION\",\n  \"log\": {\n    \"path\": \"/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/operator-v2-debug.log\",\n    \"sha256\": \"224a5f92b5a8cdbf44820abf5ebd8552b98f29341f97e9e95723044c3846e48b\",\n    \"size_bytes\": 2905\n  },\n  \"returncode\": 0,\n  \"scientific_measurements\": 0\n}\n"
+    },
+    "tests-v2-normal.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/tests-v2-normal.json",
+      "sha256": "1b4181b1f85002cec9de0c3e9f08251e3ab6c8bff1da888aab8d4843335205a0",
+      "size_bytes": 458,
+      "text": "{\n  \"elapsed_ns\": 45361150635,\n  \"execution_authority\": false,\n  \"hardware_controls_changed\": false,\n  \"kind\": \"SOFTWARE_SOURCES_ONLY_NO_PHYSICAL_OR_MEASUREMENT_ACTION\",\n  \"log\": {\n    \"path\": \"/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/operator-v2-normal.log\",\n    \"sha256\": \"3c14391fb0625c9ac7e821e5063f3f17470544fd42c1e7317ac08357276ea616\",\n    \"size_bytes\": 2905\n  },\n  \"returncode\": 0,\n  \"scientific_measurements\": 0\n}\n"
+    },
+    "verification-v2.json": {
+      "path": "/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/verification-v2.json",
+      "sha256": "aa7684c5563dc26d362872c17741761f2d226bf5f8036830ace06d6c6bc5e72a",
+      "size_bytes": 157,
+      "text": "{\n  \"execution_authority\": false,\n  \"files\": 1997,\n  \"scientific_measurements\": 0,\n  \"source_clean_qualified\": false,\n  \"status\": \"VERIFIED_SOFTWARE_ONLY\"\n}\n"
+    }
+  },
+  "kind": "SOFTWARE_SOURCES_ONLY_NO_PHYSICAL_QUALIFICATION_OR_MEASUREMENTS",
+  "manifest_files": 1997,
+  "post_test_state": {
+    "active_test_processes": [],
+    "available_bytes": 5962591461376,
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "control": 1,
+    "demo_operator_state": "inactive",
+    "lease_bytes": 0
+  },
+  "scientific_measurements": 0,
+  "transports": [
+    {
+      "path": "/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/overlay-v1.tar.gz",
+      "sha256": "936125ccdae7667e754863f8eb886a784ceac256adb77a36c7fa59ed30eda2b6",
+      "size_bytes": 142485,
+      "version": 1
+    },
+    {
+      "path": "/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/overlay-v2.tar.gz",
+      "sha256": "ce087231a9a080437606313ad7d4b4742c547ac71fa48447cf38a9f0683056e2",
+      "size_bytes": 217078,
+      "version": 2
+    }
+  ]
+}

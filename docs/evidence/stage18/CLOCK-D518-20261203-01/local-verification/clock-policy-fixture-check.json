@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "fixture_cases": [
+    {
+      "pair": "near",
+      "demo": false,
+      "mode": "",
+      "exit_code": 0,
+      "bytes": 485
+    },
+    {
+      "pair": "near",
+      "demo": false,
+      "mode": "strict-fail-demo-pass",
+      "exit_code": 7,
+      "bytes": 486
+    },
+    {
+      "pair": "near",
+      "demo": false,
+      "mode": "fail-near",
+      "exit_code": 7,
+      "bytes": 486
+    },
+    {
+      "pair": "near",
+      "demo": true,
+      "mode": "",
+      "exit_code": 0,
+      "bytes": 1958
+    },
+    {
+      "pair": "near",
+      "demo": true,
+      "mode": "strict-fail-demo-pass",
+      "exit_code": 0,
+      "bytes": 1972
+    },
+    {
+      "pair": "near",
+      "demo": true,
+      "mode": "fail-near",
+      "exit_code": 7,
+      "bytes": 1973
+    },
+    {
+      "pair": "far",
+      "demo": false,
+      "mode": "",
+      "exit_code": 0,
+      "bytes": 484
+    },
+    {
+      "pair": "far",
+      "demo": false,
+      "mode": "strict-fail-demo-pass",
+      "exit_code": 7,
+      "bytes": 485
+    },
+    {
+      "pair": "far",
+      "demo": false,
+      "mode": "fail-far",
+      "exit_code": 7,
+      "bytes": 485
+    },
+    {
+      "pair": "far",
+      "demo": true,
+      "mode": "",
+      "exit_code": 0,
+      "bytes": 1957
+    },
+    {
+      "pair": "far",
+      "demo": true,
+      "mode": "strict-fail-demo-pass",
+      "exit_code": 0,
+      "bytes": 1971
+    },
+    {
+      "pair": "far",
+      "demo": true,
+      "mode": "fail-far",
+      "exit_code": 7,
+      "bytes": 1972
+    }
+  ],
+  "cli_invalid_cases": [
+    [
+      "--qualify-pair",
+      "near",
+      "--output",
+      "/tmp/UNCREATED-policy-raw",
+      "--clock-policy",
+      "unknown"
+    ],
+    [
+      "--qualify-pair",
+      "near",
+      "--delta-count",
+      "1",
+      "--clock-policy",
+      "CLOCK-QUAL-LMRV2-DEMO-ONLY"
+    ],
+    [
+      "--qualify-pair",
+      "near",
+      "--clock-policy",
+      "CLOCK-QUAL-LMRV2-DEMO-ONLY",
+      "--output",
+      "/tmp/UNCREATED-policy-raw"
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "base_revision": "a49b437",
+  "native_stage18_worker_api_absent_at_base": true,
+  "evidence_kind": "SOURCE_API_ABSENCE_NOT_A_CLAIMED_FAILING_TEST",
+  "command": [
+    "git",
+    "cat-file",
+    "-e",
+    "a49b437:include/cpu_prefetch/runner/stage18_pilot_worker.hpp"
+  ],
+  "exit_code": 128
+}

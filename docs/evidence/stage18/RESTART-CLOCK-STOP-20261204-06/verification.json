@@ -1,0 +1,17 @@
+{
+  "captures": 0,
+  "cross_core_passed": true,
+  "failure": "NEAR_PER_CORE_P99999_OVER_10US",
+  "files": {
+    "REPORT.md": "cfb8d951d690c2b0345121aede5c66eb329c74226913fab6de19628304a7be31",
+    "stopped-status.json": "0253f6eef2f1ae8dc0d1b3d35a21952532103f24c6bd61f899ca943bbac84bcd"
+  },
+  "invocation": "509a7293fa2946f28037928b2ef1ae2d",
+  "per_core_p99999_microseconds": [
+    11.791,
+    11.969
+  ],
+  "restart_performed": false,
+  "restoration_verified": true,
+  "status": "STOP_OBSERVATION_VERIFIED"
+}

@@ -1,0 +1,37 @@
+{
+  "acceptance": [
+    {
+      "criterion": "Concrete reviewable scientific profile choice",
+      "evidence": "Exact A/B sequences and common terms in hash-bound proposal/document/draft amendment",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "No silent change to accepted method or runtime",
+      "evidence": "158 preserved files, unchanged selector/payload/code/scientific snapshots; all proposal authority flags false",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Owner profile selection and affected native implementation",
+      "evidence": "Selection remains null; AGENTS.md scientific amendment requirement blocks an inferred choice",
+      "status": "Unverified"
+    }
+  ],
+  "base_revision": "26f2d62",
+  "execution_authority": false,
+  "inspected_sources": [
+    "Immutable manuscript warm-start/recovery paragraph",
+    "Immutable implementation specification recovery requirements",
+    "Accepted D402/D406 method and selector",
+    "Explicit unresolved-order boundaries in D425/D427/D431/D432",
+    "Existing S180 restore/recover/enter sequence as precedent only"
+  ],
+  "metadata_consistency_verified": true,
+  "native_behavior_changed": false,
+  "native_tests_executed": false,
+  "new_native_sanitizer_claim": false,
+  "operational_window_started": false,
+  "owner_approval_recorded": false,
+  "research_measurements": 0,
+  "selected_profile": null,
+  "stand_commands_executed": false
+}

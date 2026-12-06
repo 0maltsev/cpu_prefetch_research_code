@@ -1,0 +1,41 @@
+FFFF
+======================================================================
+FAIL: test_file_guards_remain_live_through_receipt_schema_validation (__main__.LifecycleTests.test_file_guards_remain_live_through_receipt_schema_validation) (primary=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_lifecycle_v1.py", line 205, in test_file_guards_remain_live_through_receipt_schema_validation
+    with self.subTest(primary=mutate_primary),patch.object(life,'_validator',return_value=MutatingValidator()),self.assertRaises(life.Error):
+                                                                                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_file_guards_remain_live_through_receipt_schema_validation (__main__.LifecycleTests.test_file_guards_remain_live_through_receipt_schema_validation) (primary=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_lifecycle_v1.py", line 205, in test_file_guards_remain_live_through_receipt_schema_validation
+    with self.subTest(primary=mutate_primary),patch.object(life,'_validator',return_value=MutatingValidator()),self.assertRaises(life.Error):
+                                                                                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_same_byte_phase_directory_replacement_cannot_change_pinned_primary_identity (__main__.LifecycleTests.test_same_byte_phase_directory_replacement_cannot_change_pinned_primary_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_lifecycle_v1.py", line 214, in test_same_byte_phase_directory_replacement_cannot_change_pinned_primary_identity
+    with patch.object(life.phase,'validate_phase',side_effect=replace),self.assertRaises(life.Error):self.run_case(f)
+                                                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_empty_original_measurement_cannot_claim_successful_native_lifecycle (__main__.LifecycleTests.test_empty_original_measurement_cannot_claim_successful_native_lifecycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_lifecycle_v1.py", line 226, in test_empty_original_measurement_cannot_claim_successful_native_lifecycle
+    with self.assertRaisesRegex(life.Error,'empty measurement'):self.run_case(f,ordinal,candidates=candidates)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 30.766s
+
+FAILED (failures=4)

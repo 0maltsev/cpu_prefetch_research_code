@@ -1,0 +1,673 @@
+{
+  "build_metadata": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "generator": "Ninja",
+    "language_standard": "C++20",
+    "protocol_version": "2.0.0-pre.3",
+    "schema_version": "cpu-prefetch-build-metadata/1",
+    "source_dirty": false,
+    "source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "source_revision_short": "aaac33b",
+    "standard_library": "libstdc++"
+  },
+  "change": "D499 checked fixture mutation bad[offset] -> bad.at(offset); no warning disabled",
+  "codec_native_ctests": "all five PASS including corrected join test",
+  "codegen_reports": [
+    {
+      "binary_sha256": "0dbc64b2d57dceb952de3a6dfb3c32338204acb1f658c0bc461522203068cee2",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/discovery_codegen_report.json",
+      "sha256": "58aedd1de33a88e720c5a3a805f85cc54cc0593f8adc74db094ce1d63b8b4739",
+      "size_bytes": 130478,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 4,
+          "status": "PASS",
+          "version": "2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 4,
+          "status": "PASS",
+          "version": "22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "7f6e5504a3896b3584ac27b74d399aba77a516eb14c1ff516b598dbdd0c9a0d4",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/q15_controller_codegen_report.json",
+      "sha256": "a2ccc976fab43c73cb7f09b850e4072d316089e11dc142831a27327223e51d57",
+      "size_bytes": 3093,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "3494ad01acf7ed7589cbff7b3c2f43a69689f77cca96e0e4475bc324ab10cda4",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/q15_probe_codegen_report.json",
+      "sha256": "95411f54540833ee58984e39ed2191bc09d77cc90e6529e3194e0b7ed9aa926c",
+      "size_bytes": 2999,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "4da188201ae2ae38983d21c6234e0cad91b4605bbd77da38a797dd3f17458c41",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/q15_runtime_codegen_report.json",
+      "sha256": "cb75a304b1395085a18633aafd26755f5c4cbec7fb8d2c6d85ba3fb7b783a15f",
+      "size_bytes": 4071,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "1b4004ce6c9be1ab7915190cc328d69a41ae06609b4bef65b3ed0263009315c2",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/queue_codegen_report.json",
+      "sha256": "69c1dc94540a9a0223639baddc3dc370dcbeeab9c7d6bf700eef7abeb067cfbb",
+      "size_bytes": 4056,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 4,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 4,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "7aa2b2084ba2495489dc03898e34fd627cd799986622dae41c7522eac3685c08",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/runner_combined_codegen_report.json",
+      "sha256": "c1030f89c7685bb747df944510468913b297009fa275a3ddd2c045fab3fbb0c2",
+      "size_bytes": 38486,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 16,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 16,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "57f24fb69721fedee05a174e623bb8eeb171236acd5f539faf4ea7392713d84f",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/runner_relax_codegen_report.json",
+      "sha256": "52733defb500fcbe089bb217eacbb6ca2112b702ff739d5292d218305f3d6f7b",
+      "size_bytes": 2069,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "0dbc64b2d57dceb952de3a6dfb3c32338204acb1f658c0bc461522203068cee2",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/s180_codegen_report.json",
+      "sha256": "9cf86a62f1575b2040e9c0bc9d388edfdfc19fba6fad29e7609872b2dc8a6e72",
+      "size_bytes": 4009858,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 20,
+          "status": "PASS",
+          "version": "2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 20,
+          "status": "PASS",
+          "version": "22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "1eb6d40bfe6a82b0f50ab964c0a27e91893db80dcfed1f61449100b7c142656b",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/software_prefetch_mapping_codegen_report.json",
+      "sha256": "b5678919bca126d85b8f0ae6f5b044c42d1726d8b69234087479f02f5a673088",
+      "size_bytes": 3516,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "1eb6d40bfe6a82b0f50ab964c0a27e91893db80dcfed1f61449100b7c142656b",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/software_prefetch_t0_mapping_codegen_report.json",
+      "sha256": "766a10a67a030892a48b13a916ed84c25261e93de0aba5ca264e23d1f9e49d18",
+      "size_bytes": 6942,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "e45a44a66c8080d173b8e8cb2fb337b69c9d0168c5744130a2726cf2baf53fc8",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/stage18_worker_discovery_codegen_report.json",
+      "sha256": "bec95183b29483734e46612cc7fc8289463b69160f4cb4dad498a4fab86c2332",
+      "size_bytes": 130478,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 4,
+          "status": "PASS",
+          "version": "2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 4,
+          "status": "PASS",
+          "version": "22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "e45a44a66c8080d173b8e8cb2fb337b69c9d0168c5744130a2726cf2baf53fc8",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/stage18_worker_s180_codegen_report.json",
+      "sha256": "a3a7c860609839c41961f8913eeaaa1a762caa7731c432fc03a0e6c5345b3ec4",
+      "size_bytes": 4009858,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 20,
+          "status": "PASS",
+          "version": "2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 20,
+          "status": "PASS",
+          "version": "22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "93b298d244680c2f662a3ea6105e439f530ca1ffa760deed3c050289d27a9e50",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/storage_codegen_report.json",
+      "sha256": "ccd740cd83ef58f23f1bda6a38e89a16601ebbf5af4246456cbb62aca16d772a",
+      "size_bytes": 4037,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 0,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "01a755d751c73234cc1143dd060f66e7e0ddc07fa0bda1bf7fe63e97f034c582",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/timing_codegen_report.json",
+      "sha256": "8fcf62f1e6a7eedf7dfa8e12b5a069d1fe6a80a8583922b5c045db339f73f504",
+      "size_bytes": 11627,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 11,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 11,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    },
+    {
+      "binary_sha256": "3244ebb40d6315ec5edd7d88134b9c93d10e6b151354fa656eaf3940e8797db8",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/workload_codegen_report.json",
+      "sha256": "b000174647a5d31ebeb0ee6ede5648fb2c54801e73355ebcef2b28516952ff2b",
+      "size_bytes": 4636,
+      "status": "PASS",
+      "tools": {
+        "GNU_OBJDUMP": {
+          "operations_count": 6,
+          "status": "PASS",
+          "version": "GNU Binutils 2.47"
+        },
+        "LLVM_OBJDUMP": {
+          "operations_count": 6,
+          "status": "PASS",
+          "version": "LLVM 22.1.6"
+        }
+      }
+    }
+  ],
+  "ctests": [
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.ClosesAndFsyncsBeforeReturningBoundBytes",
+      "status": "PASS",
+      "time_seconds": "0.00500611"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.PositiveShortWritesAreCompletedWithoutReopening",
+      "status": "PASS",
+      "time_seconds": "0.00480678"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.PostFsyncExpiredDeadlineKeepsDataButFails",
+      "status": "PASS",
+      "time_seconds": "0.00614535"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.PostFsyncClockRegressionCannotReviveOwner",
+      "status": "PASS",
+      "time_seconds": "0.00524364"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.PathOnlyDescriptorCannotOwnPublication",
+      "status": "PASS",
+      "time_seconds": "0.00375289"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.ExistingOriginalIsNeverOverwrittenOrAdopted",
+      "status": "PASS",
+      "time_seconds": "0.00549283"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.FileQuotaStopsBeforeNextCreation",
+      "status": "PASS",
+      "time_seconds": "0.005614"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.TotalByteQuotaStopsBeforeNextCreation",
+      "status": "PASS",
+      "time_seconds": "0.00520041"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.ArtifactQuotaRejectsBeforeCreatingAnyFile",
+      "status": "PASS",
+      "time_seconds": "0.0037869"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.ReserveExhaustionStopsBeforeCreation",
+      "status": "PASS",
+      "time_seconds": "0.00388021"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.PermissionDriftStopsBeforeCreation",
+      "status": "PASS",
+      "time_seconds": "0.0043494"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.InvalidNamesAndExpiredLimitsNeverCreateFiles",
+      "status": "PASS",
+      "time_seconds": "0.00407995"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.ReentrantFailurePoisonsOuterPublication",
+      "status": "PASS",
+      "time_seconds": "0.00500932"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.ForeignThreadCannotPublishOrPoisonOwner",
+      "status": "PASS",
+      "time_seconds": "0.00589008"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.DirectorySinkSoftware.ForkedChildCannotPublishOrPoisonParent",
+      "status": "PASS",
+      "time_seconds": "0.00586075"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/\"partial\"",
+      "status": "PASS",
+      "time_seconds": "0.0048901"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/\"file-fsync\"",
+      "status": "PASS",
+      "time_seconds": "0.00494374"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/\"close\"",
+      "status": "PASS",
+      "time_seconds": "0.00506939"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_sink.ColdSyscalls/DirectorySinkFailureSoftware.KeepsWrittenPrefixClosesWriterAndNeverRetries/\"directory-fsync\"",
+      "status": "PASS",
+      "time_seconds": "0.00588093"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_predictor_native",
+      "status": "PASS",
+      "time_seconds": "0.0975399"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_zigzag_native",
+      "status": "PASS",
+      "time_seconds": "0.0307054"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_reference_native",
+      "status": "PASS",
+      "time_seconds": "0.144086"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_join_native",
+      "status": "PASS",
+      "time_seconds": "0.00697687"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_reference_join_native",
+      "status": "PASS",
+      "time_seconds": "0.00502811"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "runner.stage18_demo_clocks_v1",
+      "status": "PASS",
+      "time_seconds": "4.20465"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "runner.stage18_demo_q15_session_v1",
+      "status": "PASS",
+      "time_seconds": "15.3783"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_demo_layout_v1",
+      "status": "PASS",
+      "time_seconds": "9.8613"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_native_publication_v1",
+      "status": "PASS",
+      "time_seconds": "0.322959"
+    },
+    {
+      "environment": "managed sandbox",
+      "name": "analysis.stage18_native_worker_v1",
+      "status": "PASS",
+      "time_seconds": "0.310813"
+    },
+    {
+      "environment": "outside sandbox, IPC only; no proc-namespace prestart retry",
+      "name": "analysis.stage18_demo_native_source_channel_v1",
+      "status": "PASS",
+      "time_seconds": "2.61611"
+    },
+    {
+      "environment": "outside sandbox, IPC only; no proc-namespace prestart retry",
+      "name": "analysis.stage18_native_entry_v1",
+      "status": "PASS",
+      "time_seconds": "36.4463"
+    },
+    {
+      "environment": "outside sandbox, IPC only; no proc-namespace prestart retry",
+      "name": "analysis.stage18_demo_native_backend_v1",
+      "status": "PASS",
+      "time_seconds": "3.90473"
+    },
+    {
+      "environment": "outside sandbox, IPC only; no proc-namespace prestart retry",
+      "name": "analysis.stage18_demo_entry_v1",
+      "status": "PASS",
+      "time_seconds": "18.283"
+    }
+  ],
+  "execution_authority": false,
+  "full_commands": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/commands.json",
+  "installations": false,
+  "native_hardware_qualification_executed": false,
+  "original_cmake_queue_gate": "PASS",
+  "package_images": {
+    "cpu_prefetch_q15_clock_qualification_tool": {
+      "embedded_revision_literal_observed": false,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_clock_qualification_tool",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "44b495c4fa4f1d3607f794c191790ef1174407fe8554ee5b90883c1d3c9fd460",
+      "size_bytes": 478656,
+      "source_clean": true
+    },
+    "cpu_prefetch_q15_qualification_evidence_tool": {
+      "embedded_revision_literal_observed": true,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_qualification_evidence_tool",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "b2ab492644a5e44d54260d5616f652640b86af59342db0bd4dd18be36650b5c1",
+      "size_bytes": 700592,
+      "source_clean": true
+    },
+    "cpu_prefetch_q15_tool": {
+      "embedded_revision_literal_observed": true,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_tool",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "4ba3309a4a430fa5fb105cfe7a0279bdec65989f8eeffcfdf01c679c78e2343b",
+      "size_bytes": 1141216,
+      "source_clean": true
+    },
+    "cpu_prefetch_runner": {
+      "embedded_revision_literal_observed": true,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_runner",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "0dbc64b2d57dceb952de3a6dfb3c32338204acb1f658c0bc461522203068cee2",
+      "size_bytes": 6161240,
+      "source_clean": true
+    },
+    "cpu_prefetch_stage18_pilot_exact_tool": {
+      "embedded_revision_literal_observed": false,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_pilot_exact_tool",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "549f6f32e7809e0e054ecd4f05b6c3350aa68e7e8097b6e6e9a88d32c3fbea5f",
+      "size_bytes": 1902568,
+      "source_clean": true
+    },
+    "cpu_prefetch_stage18_pilot_layout_tool": {
+      "embedded_revision_literal_observed": false,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_pilot_layout_tool",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "1abe7b08b75f6142dac89a8e59eb2662851b6edef4d07d6c60457a9fb836f9aa",
+      "size_bytes": 1877152,
+      "source_clean": true
+    },
+    "cpu_prefetch_stage18_pilot_sources_tool": {
+      "embedded_revision_literal_observed": false,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_pilot_sources_tool",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "3d200680a76d8effe1445083b010a18fe5baacd29bf626cbaa2c198d4eb77412",
+      "size_bytes": 200984,
+      "source_clean": true
+    },
+    "cpu_prefetch_stage18_worker": {
+      "embedded_revision_literal_observed": true,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_worker",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "e45a44a66c8080d173b8e8cb2fb337b69c9d0168c5744130a2726cf2baf53fc8",
+      "size_bytes": 6997560,
+      "source_clean": true
+    },
+    "libcpu_prefetch_stage18_join_native.so": {
+      "embedded_revision_literal_observed": false,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_join_native.so",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "1d917cb395f843fa815997397b273ad2f07bb096901d8e3eee87fdde067b63bc",
+      "size_bytes": 15608,
+      "source_clean": true
+    },
+    "libcpu_prefetch_stage18_predictor_native.so": {
+      "embedded_revision_literal_observed": false,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_predictor_native.so",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "f5e687c4cd1e20feb475135c34d17fee9944b38e0d39a2156ae8fb1bb88db1f3",
+      "size_bytes": 15568,
+      "source_clean": true
+    },
+    "libcpu_prefetch_stage18_reference_join_native.so": {
+      "embedded_revision_literal_observed": false,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_reference_join_native.so",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "6c42faf841069ea51a69fc2c28884ae79e86ed11a3ff64074e848a7cd0a69f25",
+      "size_bytes": 19936,
+      "source_clean": true
+    },
+    "libcpu_prefetch_stage18_reference_native.so": {
+      "embedded_revision_literal_observed": false,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_reference_native.so",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "1ee18042e2ad34b2ce145ab98670a6fc8617709bdaf7f0c76edf1429cd1ac213",
+      "size_bytes": 15208,
+      "source_clean": true
+    },
+    "libcpu_prefetch_stage18_zigzag_native.so": {
+      "embedded_revision_literal_observed": false,
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_zigzag_native.so",
+      "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+      "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+      "sha256": "ea0b9750eee022b771277e330f129310e641d4ad69e015f2cc8e5cfee3b9e9cb",
+      "size_bytes": 19608,
+      "source_clean": true
+    }
+  },
+  "passing_ctests": 33,
+  "production_cpp_and_codegen_rules_unchanged": true,
+  "qualification_scope": {
+    "accepted_decision": "D320 lines8-24 and45-57",
+    "mandatory_actual_audit": "s180-codegen-check and direct actual Stage18 image check:20 pilot+42 complete original formal roots, both GNU/LLVM22, original and pilot machine mutants, same full disassembly and source/rule/binary bindings",
+    "source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "standalone_formal_gate": "NOT_INVOKED: documented pre-S180 scope; historical7248226 failure and exact symbol diagnosis retained in final-d498"
+  },
+  "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+  "queue_probe_identities": {
+    "cpu_prefetch_queue_codegen_mutant": {
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_queue_codegen_mutant",
+      "sha256": "646d3fcc6679562fd5dc39446fa5f8310288c569a44074e29881798f16d4b529",
+      "size_bytes": 16008
+    },
+    "cpu_prefetch_queue_codegen_probe": {
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_queue_codegen_probe",
+      "sha256": "1b4004ce6c9be1ab7915190cc328d69a41ae06609b4bef65b3ed0263009315c2",
+      "size_bytes": 16040
+    }
+  },
+  "remaining_software_gate": {
+    "commands": "root-software-tests.json",
+    "native_start_grant_sent": false,
+    "placement_cases": 2,
+    "platform_facts_are_explicit_test_doubles": true,
+    "prestart_cases": 12,
+    "required_root_host": "actual /proc/1/ns/pid visibility, Unix credential sockets and pidfds",
+    "status": "NOT_RUN_LOCALLY_BY_INSTRUCTION"
+  },
+  "scientific_measurements": 0,
+  "selected_ctests": 33,
+  "software_support_self_tests": {
+    "d499-cpu_prefetch_q15_clock_qualification_tool-software-self-test": 0,
+    "d499-cpu_prefetch_q15_qualification_evidence_tool-software-self-test": 0,
+    "d499-cpu_prefetch_q15_tool-software-self-test": 0,
+    "d499-cpu_prefetch_runner-software-self-test": 0
+  },
+  "sole_native_input_change": "tests/stage18_join_native_test.cpp",
+  "source_clean_before_and_after": true,
+  "source_edits": false,
+  "stand_accessed": false,
+  "status": "LOCAL_SOFTWARE_CHECKS_PASS_ROOT_STAND_PRESTART_PENDING"
+}

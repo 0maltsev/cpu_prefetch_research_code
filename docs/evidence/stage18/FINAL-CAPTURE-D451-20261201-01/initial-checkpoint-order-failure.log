@@ -1,0 +1,26 @@
+E
+======================================================================
+ERROR: test_exact_full_validator_equivalence_without_raw_reanalysis_or_raw_decode (__main__.FinalTests.test_exact_full_validator_equivalence_without_raw_reanalysis_or_raw_decode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 130, in finalize_capture
+    checkpoint_doc=_copy(base.archive.prior.parse_json(_read(store,checkpoint_row,limits.maximum_metadata_bytes,limits,guard)),limits)
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_v1.py", line 90, in parse_json
+    raise ArchiveError("JSON is not exact JCS-I64-v1 object bytes")
+stage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_archive_final_capture_v1.py", line 59, in test_exact_full_validator_equivalence_without_raw_reanalysis_or_raw_decode
+    result=final.finalize_capture(**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 272, in finalize_capture
+    primary=Error(str(error));raise primary from error
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_archive_final_capture_v1.Error: Stage18 archive final capture: JSON is not exact JCS-I64-v1 object bytes
+
+----------------------------------------------------------------------
+Ran 1 test in 50.712s
+
+FAILED (errors=1)

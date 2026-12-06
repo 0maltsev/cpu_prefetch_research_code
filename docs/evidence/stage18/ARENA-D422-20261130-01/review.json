@@ -1,0 +1,23 @@
+{
+  "review_kind": "INDEPENDENT_READ_ONLY_SOURCE_REVIEW_AND_COORDINATOR_REGRESSION",
+  "reviewer": "Huygens",
+  "findings": [
+    {
+      "id": "native-capacity",
+      "severity": "P2",
+      "problem": "Non-power-of-two requested capacity was accepted by the new binding despite native constructors rejecting it.",
+      "repair": "Reject non-power-of-two capacity before replay allocation; use2^21 for above-S180-ceiling binding check.",
+      "regression": "test_native_nonpower_capacity_is_rejected_before_replay_allocation"
+    },
+    {
+      "id": "late-integrity-file-guard",
+      "severity": "P2",
+      "problem": "Final replay integrity work ran after original/output epoch guards, permitting mutation during that work to escape.",
+      "repair": "Finish replay/owner/population checks before final joined hashes, namespace/path checks, all seven epochs and last deadline check.",
+      "regression": "test_final_replay_integrity_work_cannot_hide_node_or_candidate_mutation"
+    }
+  ],
+  "unresolved_findings": [],
+  "review_execution_performed": false,
+  "execution_authority": false
+}

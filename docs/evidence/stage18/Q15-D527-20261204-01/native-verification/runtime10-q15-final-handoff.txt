@@ -1,0 +1,34 @@
+Runtime10 / D527 Q15 regression handoff — OWNED TEST SOURCE FROZEN.
+Only tests/q15_runtime_test.cpp was edited by this owner. SHA256: 56a1426051c6ed94c087482883c408b28c14629de1bdba1b3bf4dc3118d0ad01
+Main owns production reorder/cleanup, ADR, commit/seal, clean Release, generated-code checks, deployment and all stand execution.
+
+Final full target: cpu_prefetch_q15_probe_tests,22 cases total (16 existing+6 new), all PASS normal /ASan+UBSan /TSan. 66 total passing executions, zero failures/errors/disabled/skips, no final sanitizer findings. Jobs limited to2; build/test pipeline sequential. No sessions remain. No further source edits planned.
+
+Six exact names / no name changes after red:
+Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket
+Q15DynamicFaultWindow.EnableAndDisableFaultsRemainPositiveAndDenyQualification
+Q15DynamicFaultWindow.FaultReadFailureAfterSetupClosesExactlyOnce
+Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce
+Q15DynamicFaultWindow.EntryCpuFailureAfterSetupClosesExactlyOnce
+Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots
+
+Full command: <build>/cpu_prefetch_q15_probe_tests --gtest_output=xml:<path>
+Fixed six-case filter: --gtest_filter=Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket:Q15DynamicFaultWindow.EnableAndDisableFaultsRemainPositiveAndDenyQualification:Q15DynamicFaultWindow.FaultReadFailureAfterSetupClosesExactlyOnce:Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce:Q15DynamicFaultWindow.EntryCpuFailureAfterSetupClosesExactlyOnce:Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots
+
+Build roots: build/dev-gcc; build/stage17-s180-native/asan-ubsan-gcc; build/stage17-s180-native/tsan-gcc. Existing pre-provisioned GCC16.1.1 toolchain prefix build/ext007-toolchain-20261101/root/usr. LD_LIBRARY_PATH=<prefix>/lib. ASan+UBSan discovery/runtime ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1, matching documented managed ptrace exception.
+
+Coverage: injected cumulative open/reset setup faults excluded from normative fault bracket; enable/disable fault increments retained and each minor/major gate independently denies an otherwise accepted clean probe pair; first fault/time/CPU read errors after setup close exactlyonce with no enable/disable/retry; full combined trace preserves pre-prime/between/after residency snapshots and single perf lifecycle with fault/time/CPU ordering. These are deterministic fake backend observations, not a claim that runtime09's exact physical faulting page was identified. No real fault injection was attempted, as directed. Existing accepted traversal bodies/priming/event/gates were not changed by this owner.
+
+RED before production edit:6 cases executed,5 intended failures on extra setup fault inclusion/order/no opened descriptor cleanup and1 passing unchanged counted-fault gate. Evidence retained /tmp/runtime10-q15-red.log and.xml; original source copy /tmp/runtime10-q15-original-runtime.cpp. Initial compile used wrong assessment field names and was corrected before actual red run; both build logs retained.
+
+Initial ASan found a real new test-fixture lifetime bug: trace declared after memory was freed first, while memory destructor recorded unmap. Corrected by declaring trace first. Initial failure retained /tmp/runtime10-q15-asan.log; final normal/ASan/TSan reruns passed22 each on frozen bytes. No production change was needed for that test bug.
+
+Final artifacts:
+/tmp/runtime10-q15-final-results.json
+/tmp/runtime10-q15-final-source-sha256.txt
+/tmp/runtime10-q15-final-{dev,asan,tsan}.log and.xml
+/tmp/runtime10-q15-final-{dev,asan,tsan}-build.log
+/tmp/runtime10-q15-final-commands.json
+/tmp/runtime10-q15-final-format.log
+
+No production edits, stand/SSH, git, experiment, hardware qualification, operational Window or measurements by this owner. Main can seal with the frozen source/hash and run its clean Release/operator verification independently.

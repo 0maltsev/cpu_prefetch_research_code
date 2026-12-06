@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" failures="5" disabled="0" errors="0" time="0.001" timestamp="2026-12-04T22:52:12.174" name="AllTests">
+  <testsuite name="Q15DynamicFaultWindow" tests="6" failures="5" disabled="0" skipped="0" errors="0" time="0.001" timestamp="2026-12-04T22:52:12.174">
+    <testcase name="OpenAndResetFaultsAreOutsideTheCountedBracket" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="420" status="run" result="completed" time="0.001" timestamp="2026-12-04T22:52:12.174" classname="Q15DynamicFaultWindow">
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:431&#x0A;Expected equality of these values:&#x0A;  observation.value().counted.minor_faults&#x0A;    Which is: 1&#x0A;  0U&#x0A;    Which is: 0&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:431
+Expected equality of these values:
+  observation.value().counted.minor_faults
+    Which is: 1
+  0U
+    Which is: 0
+]]></failure>
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:432&#x0A;Expected equality of these values:&#x0A;  observation.value().counted.major_faults&#x0A;    Which is: 1&#x0A;  0U&#x0A;    Which is: 0&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:432
+Expected equality of these values:
+  observation.value().counted.major_faults
+    Which is: 1
+  0U
+    Which is: 0
+]]></failure>
+    </testcase>
+    <testcase name="EnableAndDisableFaultsRemainPositiveAndDenyQualification" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="436" status="run" result="completed" time="0." timestamp="2026-12-04T22:52:12.175" classname="Q15DynamicFaultWindow" />
+    <testcase name="FaultReadFailureAfterSetupClosesExactlyOnce" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="470" status="run" result="completed" time="0." timestamp="2026-12-04T22:52:12.175" classname="Q15DynamicFaultWindow">
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:413&#x0A;Expected equality of these values:&#x0A;  perf.open_count&#x0A;    Which is: 0&#x0A;  1U&#x0A;    Which is: 1&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:413
+Expected equality of these values:
+  perf.open_count
+    Which is: 0
+  1U
+    Which is: 1
+]]></failure>
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:414&#x0A;Expected equality of these values:&#x0A;  perf.close_count&#x0A;    Which is: 0&#x0A;  1U&#x0A;    Which is: 1&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:414
+Expected equality of these values:
+  perf.close_count
+    Which is: 0
+  1U
+    Which is: 1
+]]></failure>
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:415&#x0A;Expected equality of these values:&#x0A;  perf.calls&#x0A;    Which is: {}&#x0A;  (std::vector&lt;std::string&gt;{&quot;open&quot;, &quot;reset&quot;, &quot;close&quot;})&#x0A;    Which is: { &quot;open&quot;, &quot;reset&quot;, &quot;close&quot; }&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:415
+Expected equality of these values:
+  perf.calls
+    Which is: {}
+  (std::vector<std::string>{"open", "reset", "close"})
+    Which is: { "open", "reset", "close" }
+]]></failure>
+    </testcase>
+    <testcase name="BeginTimeFailureAfterSetupClosesExactlyOnce" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="474" status="run" result="completed" time="0." timestamp="2026-12-04T22:52:12.176" classname="Q15DynamicFaultWindow">
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:413&#x0A;Expected equality of these values:&#x0A;  perf.open_count&#x0A;    Which is: 0&#x0A;  1U&#x0A;    Which is: 1&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:413
+Expected equality of these values:
+  perf.open_count
+    Which is: 0
+  1U
+    Which is: 1
+]]></failure>
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:414&#x0A;Expected equality of these values:&#x0A;  perf.close_count&#x0A;    Which is: 0&#x0A;  1U&#x0A;    Which is: 1&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:414
+Expected equality of these values:
+  perf.close_count
+    Which is: 0
+  1U
+    Which is: 1
+]]></failure>
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:415&#x0A;Expected equality of these values:&#x0A;  perf.calls&#x0A;    Which is: {}&#x0A;  (std::vector&lt;std::string&gt;{&quot;open&quot;, &quot;reset&quot;, &quot;close&quot;})&#x0A;    Which is: { &quot;open&quot;, &quot;reset&quot;, &quot;close&quot; }&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:415
+Expected equality of these values:
+  perf.calls
+    Which is: {}
+  (std::vector<std::string>{"open", "reset", "close"})
+    Which is: { "open", "reset", "close" }
+]]></failure>
+    </testcase>
+    <testcase name="EntryCpuFailureAfterSetupClosesExactlyOnce" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="478" status="run" result="completed" time="0." timestamp="2026-12-04T22:52:12.176" classname="Q15DynamicFaultWindow">
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:413&#x0A;Expected equality of these values:&#x0A;  perf.open_count&#x0A;    Which is: 0&#x0A;  1U&#x0A;    Which is: 1&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:413
+Expected equality of these values:
+  perf.open_count
+    Which is: 0
+  1U
+    Which is: 1
+]]></failure>
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:414&#x0A;Expected equality of these values:&#x0A;  perf.close_count&#x0A;    Which is: 0&#x0A;  1U&#x0A;    Which is: 1&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:414
+Expected equality of these values:
+  perf.close_count
+    Which is: 0
+  1U
+    Which is: 1
+]]></failure>
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:415&#x0A;Expected equality of these values:&#x0A;  perf.calls&#x0A;    Which is: {}&#x0A;  (std::vector&lt;std::string&gt;{&quot;open&quot;, &quot;reset&quot;, &quot;close&quot;})&#x0A;    Which is: { &quot;open&quot;, &quot;reset&quot;, &quot;close&quot; }&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:415
+Expected equality of these values:
+  perf.calls
+    Which is: {}
+  (std::vector<std::string>{"open", "reset", "close"})
+    Which is: { "open", "reset", "close" }
+]]></failure>
+    </testcase>
+    <testcase name="TracePreservesOneLifecycleAndAllResidencySnapshots" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="482" status="run" result="completed" time="0." timestamp="2026-12-04T22:52:12.176" classname="Q15DynamicFaultWindow">
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:485&#x0A;Expected equality of these values:&#x0A;  trace&#x0A;    Which is: { &quot;read-affinity&quot;, &quot;residency&quot;, &quot;residency&quot;, &quot;faults&quot;, &quot;clock&quot;, &quot;current-cpu&quot;, &quot;open&quot;, &quot;reset&quot;, &quot;enable&quot;, &quot;disable&quot;, &quot;current-cpu&quot;, &quot;clock&quot;, &quot;faults&quot;, &quot;read&quot;, &quot;close&quot;, &quot;residency&quot; }&#x0A;  (std::vector&lt;std::string&gt;{&quot;read-affinity&quot;, &quot;residency&quot;, &quot;residency&quot;, &quot;open&quot;, &quot;reset&quot;, &quot;faults&quot;, &quot;clock&quot;, &quot;current-cpu&quot;, &quot;enable&quot;, &quot;disable&quot;, &quot;current-cpu&quot;, &quot;clock&quot;, &quot;faults&quot;, &quot;read&quot;, &quot;close&quot;, &quot;residency&quot;})&#x0A;    Which is: { &quot;read-affinity&quot;, &quot;residency&quot;, &quot;residency&quot;, &quot;open&quot;, &quot;reset&quot;, &quot;faults&quot;, &quot;clock&quot;, &quot;current-cpu&quot;, &quot;enable&quot;, &quot;disable&quot;, &quot;current-cpu&quot;, &quot;clock&quot;, &quot;faults&quot;, &quot;read&quot;, &quot;close&quot;, &quot;residency&quot; }&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:485
+Expected equality of these values:
+  trace
+    Which is: { "read-affinity", "residency", "residency", "faults", "clock", "current-cpu", "open", "reset", "enable", "disable", "current-cpu", "clock", "faults", "read", "close", "residency" }
+  (std::vector<std::string>{"read-affinity", "residency", "residency", "open", "reset", "faults", "clock", "current-cpu", "enable", "disable", "current-cpu", "clock", "faults", "read", "close", "residency"})
+    Which is: { "read-affinity", "residency", "residency", "open", "reset", "faults", "clock", "current-cpu", "enable", "disable", "current-cpu", "clock", "faults", "read", "close", "residency" }
+]]></failure>
+    </testcase>
+  </testsuite>
+</testsuites>

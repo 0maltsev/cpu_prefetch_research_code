@@ -1,0 +1,79 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 790
+    Start 790: analysis.stage18_native_hardware_v1
+
+790: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_hardware_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_hardware_tests"
+790: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+790: Test timeout computed to be: 300
+790: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+790: [==========] Running 19 tests from 1 test suite.
+790: [----------] Global test environment set-up.
+790: [----------] 19 tests from HardwareTest
+790: [ RUN      ] HardwareTest.CreationBindsFullFamilyWithoutHardwareIO
+790: [       OK ] HardwareTest.CreationBindsFullFamilyWithoutHardwareIO (4729 ms)
+790: [ RUN      ] HardwareTest.AllSixteenPlotsPreserveCompleteValuesAndIndependentPerPlotRecords
+790: [       OK ] HardwareTest.AllSixteenPlotsPreserveCompleteValuesAndIndependentPerPlotRecords (3 ms)
+790: [ RUN      ] HardwareTest.WrongOrdinalFailsPermanentlyWithoutIO
+790: [       OK ] HardwareTest.WrongOrdinalFailsPermanentlyWithoutIO (3 ms)
+790: [ RUN      ] HardwareTest.DuplicateEntryStillRestoresTheOwnedActivePlot
+790: [       OK ] HardwareTest.DuplicateEntryStillRestoresTheOwnedActivePlot (3 ms)
+790: [ RUN      ] HardwareTest.RepeatedRestoreAndDestructorNeverRepeatHardwareOperations
+790: [       OK ] HardwareTest.RepeatedRestoreAndDestructorNeverRepeatHardwareOperations (3 ms)
+790: [ RUN      ] HardwareTest.WrongCpuIdentityNeverTouchesMsrsEvenOnExit
+790: [       OK ] HardwareTest.WrongCpuIdentityNeverTouchesMsrsEvenOnExit (3 ms)
+790: [ RUN      ] HardwareTest.UnknownCpuIdentityNeverTouchesMsrs
+790: [       OK ] HardwareTest.UnknownCpuIdentityNeverTouchesMsrs (3 ms)
+790: [ RUN      ] HardwareTest.BaselineMismatchBlocksWritesAndRemainsObservedOnRestore
+790: [       OK ] HardwareTest.BaselineMismatchBlocksWritesAndRemainsObservedOnRestore (3 ms)
+790: [ RUN      ] HardwareTest.EveryPartialApplyFailureRestoresTouchedCpusAndStops
+790: [       OK ] HardwareTest.EveryPartialApplyFailureRestoresTouchedCpusAndStops (12 ms)
+790: [ RUN      ] HardwareTest.ApplyReadbackMismatchRetainsExactPrefixAndRestores
+790: [       OK ] HardwareTest.ApplyReadbackMismatchRetainsExactPrefixAndRestores (3 ms)
+790: [ RUN      ] HardwareTest.FailedRestoreAttemptsEveryRemainingCpuWithoutAutomaticRetry
+790: [       OK ] HardwareTest.FailedRestoreAttemptsEveryRemainingCpuWithoutAutomaticRetry (3 ms)
+790: [ RUN      ] HardwareTest.RestoreReadbackFailureCannotBePromotedBySuccessfulFinalReads
+790: [       OK ] HardwareTest.RestoreReadbackFailureCannotBePromotedBySuccessfulFinalReads (3 ms)
+790: [ RUN      ] HardwareTest.EveryIndependentReadFailureRetainsUnknownAndContinues
+790: [       OK ] HardwareTest.EveryIndependentReadFailureRetainsUnknownAndContinues (12 ms)
+790: [ RUN      ] HardwareTest.DestructorRestoresAnEnteredPlot
+790: [       OK ] HardwareTest.DestructorRestoresAnEnteredPlot (3 ms)
+790: [ RUN      ] HardwareTest.WriteCloseFailureRestoresAndPreventsNextPlot
+790: [       OK ] HardwareTest.WriteCloseFailureRestoresAndPreventsNextPlot (3 ms)
+790: [ RUN      ] HardwareTest.CrossCapturePrestateConflictRejectsBeforeHardwareIO
+790: [       OK ] HardwareTest.CrossCapturePrestateConflictRejectsBeforeHardwareIO (4889 ms)
+790: [ RUN      ] HardwareTest.NoncanonicalCpuOrderRejectsBeforeHardwareIO
+790: [       OK ] HardwareTest.NoncanonicalCpuOrderRejectsBeforeHardwareIO (5031 ms)
+790: [ RUN      ] HardwareTest.IndependentReadbackMismatchRetainsObservedValueAndFails
+790: [       OK ] HardwareTest.IndependentReadbackMismatchRetainsObservedValueAndFails (3 ms)
+790: [ RUN      ] HardwareTest.DisabledH0BaselineRejectsBeforeHardwareIO
+790: [       OK ] HardwareTest.DisabledH0BaselineRejectsBeforeHardwareIO (5055 ms)
+790: [----------] 19 tests from HardwareTest (19772 ms total)
+790: 
+790: [----------] Global test environment tear-down
+790: [==========] 19 tests from 1 test suite ran. (19772 ms total)
+790: [  PASSED  ] 19 tests.
+790: {"accepted_generation_verified": false, "data_kind": "FIXED_LINUX_HARDWARE_ADAPTER_WITH_LINK_WRAPPED_CPUID_AND_MSR_IO", "durable_archive_custody_verified": false, "exact_native_definitions_checked": true, "execution_authority": false, "hardware_observations_constructed": true, "native_capture_envelope_executed": false, "native_cases": 19, "native_definitions_bound": 1440, "native_image_sha256": "334919d36c1afbcf212676a24ec961e1a10dd70db3b347d9be075b4e452fd32b", "operational_window_started": false, "original_source_payloads_loaded": false, "phase18_authority": false, "physical_restoration_verified": false, "plots_in_complete_script": 16, "request_sha256": "e60b113f250b82b190b44a6ee863eecab5d8503817c797e610b4f9bfcdbc3e25", "research_measurements": 0, "stand_commands": 0, "syscalls_link_wrapped": true, "whole_process_memory_qualified": false}
+1/1 Test #790: analysis.stage18_native_hardware_v1 ...   Passed   24.65 sec
+
+The following tests passed:
+	analysis.stage18_native_hardware_v1
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+analysis     =  24.65 sec*proc (1 test)
+control      =  24.65 sec*proc (1 test)
+hardware     =  24.65 sec*proc (1 test)
+pilot        =  24.65 sec*proc (1 test)
+python       =  24.65 sec*proc (1 test)
+synthetic    =  24.65 sec*proc (1 test)
+
+Total Test time (real) =  24.68 sec

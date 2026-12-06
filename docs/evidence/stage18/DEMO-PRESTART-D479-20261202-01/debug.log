@@ -1,0 +1,14 @@
+test_actual_production_worker_waits_and_eof_exits_without_measurements (__main__.ProcessTests.test_actual_production_worker_waits_and_eof_exits_without_measurements) ... ok
+test_ambient_loader_injection_is_not_inherited_by_native_child (__main__.ProcessTests.test_ambient_loader_injection_is_not_inherited_by_native_child) ... ok
+test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved (__main__.ProcessTests.test_changed_waiting_entry_is_rejected_and_its_prefix_is_preserved) ... ok
+test_expired_epoch_context_rejects_before_waiting (__main__.ProcessTests.test_expired_epoch_context_rejects_before_waiting) ... ok
+test_full_profile_and_wrong_window_refuse_before_native_launch (__main__.ProcessTests.test_full_profile_and_wrong_window_refuse_before_native_launch) ... ok
+test_output_added_after_preparation_is_preserved_and_refused (__main__.ProcessTests.test_output_added_after_preparation_is_preserved_and_refused) ... ok
+test_owned_request_mutation_is_rejected_before_spawn (__main__.ProcessTests.test_owned_request_mutation_is_rejected_before_spawn) ... ok
+test_rejected_native_closes_process_and_pidfd_without_leaks (__main__.ProcessTests.test_rejected_native_closes_process_and_pidfd_without_leaks) ... ok
+test_wrong_compiled_revision_rejects_before_waiting_or_hardware (__main__.ProcessTests.test_wrong_compiled_revision_rejects_before_waiting_or_hardware) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 37.696s
+
+OK

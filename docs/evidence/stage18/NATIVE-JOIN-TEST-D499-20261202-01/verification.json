@@ -1,0 +1,72 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "docs/decisions/0499-check-native-join-test-mutation-bounds.md",
+      "sha256": "a62dca8b77fa842550a5864a0aac76aa0f47d6b7ef74b078e3676e91d00ab71d",
+      "size_bytes": 1767
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-JOIN-TEST-D499-20261202-01/REPORT.md",
+      "sha256": "1eed67977015c735715183e6da6979cce1588367a81cdbd1d7ab7056c8fdacd3",
+      "size_bytes": 1585
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-JOIN-TEST-D499-20261202-01/asan-ubsan-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-JOIN-TEST-D499-20261202-01/asan-ubsan-test.log",
+      "sha256": "eec00428427292f30f860fdc14cd7584eb114db2d90d30bc36d3beac6b12d925",
+      "size_bytes": 47
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-JOIN-TEST-D499-20261202-01/initial-release-build-failure.log",
+      "sha256": "585c7fe9cae2d9f3a25f4a1042fd922466eb52de9ab40d97b79c3f989ff10b21",
+      "size_bytes": 1940
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-JOIN-TEST-D499-20261202-01/original-test.cpp",
+      "sha256": "4727bab2c0f72ac1065a6758d256f78b6a7e95717fd2bf7d1e918decfffe1461",
+      "size_bytes": 8381
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-JOIN-TEST-D499-20261202-01/release-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-JOIN-TEST-D499-20261202-01/release-test.log",
+      "sha256": "eec00428427292f30f860fdc14cd7584eb114db2d90d30bc36d3beac6b12d925",
+      "size_bytes": 47
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-JOIN-TEST-D499-20261202-01/runs.json",
+      "sha256": "8fb4136f967079136ba39ed647a9f73134c82f6507288ff81d34125c097dba4f",
+      "size_bytes": 2984
+    },
+    {
+      "path": "docs/evidence/stage18/NATIVE-JOIN-TEST-D499-20261202-01/verify_packet.py",
+      "sha256": "c1e0f07b532c1f3f7081d314d8bfaa0a5898a3fca714cccf112a0c8ee091dc2f",
+      "size_bytes": 1641
+    },
+    {
+      "path": "tests/stage18_join_native_test.cpp",
+      "sha256": "ae042f60fa1b071069565ae4bd561e83df82787a66e6b89a2a506c7cc20486c4",
+      "size_bytes": 8384
+    },
+    {
+      "path": "tools/stage18_join_native_v1.cpp",
+      "sha256": "36ef04f8408f8c2095d49b06b81697e8e4444403ba51b18ee4a3f910d67f9dd0",
+      "size_bytes": 8681
+    },
+    {
+      "path": "tools/stage18_join_native_v1.hpp",
+      "sha256": "192e172515ccc3ff2607832627a3f724bc04d5b2fb352d6259d79648564d9f5f",
+      "size_bytes": 737
+    }
+  ],
+  "scientific_measurements": 0,
+  "status": "RELEASE_JOIN_FIXTURE_BOUNDS_VERIFIED_26_CHECKS_AND_ASAN_UBSAN"
+}

@@ -1,0 +1,7 @@
+{
+  "action_executed": false,
+  "additional_user_approval_needed": false,
+  "reason": "PC custody permits reports/manifests only",
+  "rejected_action": "Transfer complete private reference plan to PC",
+  "safer_action": "Keep private reference and sizing documents on stand; return layout reports only"
+}

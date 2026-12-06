@@ -1,0 +1,143 @@
+{
+  "acceptance": [
+    {
+      "criterion": "Checkpoint facts and seven originals drive combined capture/frame consistency",
+      "evidence": "normal/python-debug validated_capture proofs, 54 residency queries and complete raw reconciliation",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Durable store commits and independent reopened byte reconstruction",
+      "evidence": "7 original +1 validation archives;2 joined recipes;30 reopened readbacks in each positive/FULL proof",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Failure retention and no retries/releases",
+      "evidence": "13 cases per allocator include alias, mutation, quota, inverse failures and all-ten-commit late candidate failure",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Physical native/control/campaign readiness and durable worker completion",
+      "evidence": "Constructed observations and substituted software source expectations; no native envelope/stand execution",
+      "status": "Unverified"
+    }
+  ],
+  "base_revision": "e2c9c54",
+  "compatibility_case_counts": [
+    51,
+    14,
+    13,
+    19
+  ],
+  "compatibility_registered_suites": 4,
+  "environment": {
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools"
+  },
+  "execution_authority": false,
+  "final_checks": [
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_checkpoint_v1.py",
+        "--library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so",
+        "--zstd",
+        "/usr/lib/libzstd.so.1.5.7",
+        "--proof",
+        "/home/omaltsev/research/cpu_prefetch_research_code/docs/evidence/stage18/CHECKPOINT-D429-20261130-01/normal-proof.json"
+      ],
+      "elapsed_seconds": 106.10215598099967,
+      "execution_authority": false,
+      "exit_code": 0,
+      "name": "normal",
+      "research_measurements": 0,
+      "stand_commands": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_checkpoint_v1.py",
+        "--library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so",
+        "--zstd",
+        "/usr/lib/libzstd.so.1.5.7",
+        "--proof",
+        "/home/omaltsev/research/cpu_prefetch_research_code/docs/evidence/stage18/CHECKPOINT-D429-20261130-01/python-debug-proof.json"
+      ],
+      "elapsed_seconds": 131.04247577600108,
+      "execution_authority": false,
+      "exit_code": 0,
+      "name": "python-debug",
+      "research_measurements": 0,
+      "stand_commands": 0
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_(pilot_capture_v1|pilot_family_v1|cold_store_v4|capture_cold_lifecycle)$"
+      ],
+      "elapsed_seconds": 248.85114458099997,
+      "execution_authority": false,
+      "exit_code": 0,
+      "name": "compatibility",
+      "research_measurements": 0,
+      "stand_commands": 0
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "format-check",
+        "protocol-check",
+        "schema-fixture-check",
+        "canonical-check"
+      ],
+      "elapsed_seconds": 12.330670634999478,
+      "exit_code": 0,
+      "name": "repository-checks"
+    }
+  ],
+  "independent_agent_review_performed": false,
+  "new_cases_per_allocator": 13,
+  "new_native_sanitizer_claim": false,
+  "new_native_source_changed": false,
+  "operational_window_started": false,
+  "output_schema_mutants_rejected": 12,
+  "python_debug_environment": {
+    "PYTHONDEVMODE": "1",
+    "PYTHONMALLOC": "debug"
+  },
+  "research_measurements": 0,
+  "review": {
+    "findings": [
+      "Compare all six checkpoint receipts inside D424 before any join candidate write",
+      "Guard originals through store reopen and candidate final checks; no success handoff after late failure",
+      "Keep parent/namespace permissions and source/candidate alias guards active",
+      "Keep checkpoint deadline, physical validity, durable completion and release authority unresolved"
+    ],
+    "reviewer": "Coordinator source/diff and integrated evidence review",
+    "unresolved_implementation_findings": []
+  },
+  "stand_commands": 0
+}

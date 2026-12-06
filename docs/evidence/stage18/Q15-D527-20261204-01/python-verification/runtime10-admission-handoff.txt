@@ -1,0 +1,45 @@
+FROZEN runtime10 admission/history handoff
+
+Owned changes only:
+tools/stage18_demo_service_admission_v1.py SHA256 1bc7f87033b1695c26a8b7699890e9ce0092a7d32147e758a4d24a008b9ee6af
+tests/test_stage18_demo_service_admission_v1.py SHA256 b71e1a45f21dee665f37c2898d5b626e4db251f1d35a30e4e1e955e637dcf886
+
+Runner sealed to 9fc6e444ac38d9b8c2d7bbf1996956269dd51f84.
+Worker e203ea50b2b475f831911168fbb108dedf3e3bc5, clock
+5f7b1e85ad48479f8b148b472c5920dda9db7e52, legacy native
+aaac33b769c525698e450766a400c70fc6b21815 remain unchanged.
+
+_q15_stopped_attempt runs after _collection_stopped_attempt. Its nine pins
+and reservation exactly match /tmp/runtime10-stopped09-pins.json. Existing
+60 history bindings remain, with ten q15stopped09 bindings added, total70.
+The new guard paths distinguish original04, old09 and current10 reservations.
+Exact stopped invocation, replay, clock outcomes, Q15 fault console/cleanup,
+restoration/no-grant, empty native/Store transactions and absent execution
+artifacts are checked without adopting saved owners or deleting evidence.
+
+Profile /5 requires exact runner_revision; source lineage includes runner;
+execution-admission /5 records runner_revision independently of worker/native.
+Qualified runner replaces only cpu_prefetch_runner using RUNNER_QUALIFIED.
+No runner image hash or manifest was invented; Main supplies actual release
+manifest docs/evidence/stage18/Q15-D527-20261204-01/runner-image.json.
+Main owns the Q15 service caller and must pass admitted.runner_revision for
+its runner revision binding rather than the legacy native_revision.
+
+Fresh local results: normal54 PASS, debug54 PASS; both exit0. All cases ran,
+including six grouped negative runtime09 history tests and runner lineage,
+profile, admission publication and per-epoch guard tests. Python compile passed.
+Exact pins and role revisions were also checked independently from source AST.
+Logs:
+ /tmp/runtime10-admission-normal.log
+ /tmp/runtime10-admission-debug.log
+Initial missing-feature evidence:
+ /tmp/runtime10-admission-red.log
+
+Qualified test environment:
+ PYTHONPATH=tools:build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages
+ LD_LIBRARY_PATH=build/ext007-toolchain-20261101/root/usr/lib
+Command: python3 -B tests/test_stage18_demo_service_admission_v1.py -v
+Debug additionally: PYTHONDEVMODE=1 PYTHONMALLOC=debug
+
+No Git mutation, stand action, new physical qualification or run performed.
+Both owned files are frozen. Main owns remaining source/build/integration.

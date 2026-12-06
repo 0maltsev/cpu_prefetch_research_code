@@ -22,10 +22,10 @@ resources=author.resources
 journal=resources.journal
 authority=resources.authority
 ROOT=author.namespaces.ROOT.parent/'plan-admission'
-POLICY='config/stage17/s180-scoped-semantic-policy-v1.json'
-POLICY_SHA='f6e4c127f40fe6fcf840953b0a3177695a2069bd8d12efada87b9d9a36cc1aaf'
-SCHEMA='cpu-prefetch-stage17-s180-scoped-plan-evidence/1'
-COMPAT_SCHEMA='cpu-prefetch-stage17-s180-scoped-compatibility-evidence/1'
+POLICY='config/stage17/s180-scoped-semantic-policy-v2.json'
+POLICY_SHA='4f49c2b977a2de309638972ce4780bc33371fb6e2ba7a63c9204e75395a81d39'
+SCHEMA='cpu-prefetch-stage17-s180-scoped-plan-evidence/2'
+COMPAT_SCHEMA='cpu-prefetch-stage17-s180-scoped-compatibility-evidence/2'
 METADATA_BYTES=2*1024**2
 METADATA_INODES=8
 FILE_BYTES=1024**2
@@ -43,6 +43,20 @@ def _same(value,expected,message):require(archive.canonical(value)==archive.cano
 
 
 def _sha(value):return hashlib.sha256(archive.canonical(value)).hexdigest()
+
+
+def runtime_identity_bridge(binding,*,source_revision):
+    """Exact same-image carrier conversion; no qualification or owner creation."""
+    legacy=qualification.q15.authority
+    _same(binding,dict(role=legacy.ROLE,profile=legacy.PROFILE,
+        sha256=resources.NATIVE_SHA,size_bytes=resources.NATIVE_SIZE),'qualified Q15 runtime differs')
+    require(source_revision==resources.environment.NATIVE_REVISION,'qualified image source revision differs')
+    return dict(schema_version='cpu-prefetch-stage17-s180-runtime-identity-bridge/1',
+        qualification_runtime_binding=archive.parse_json(archive.canonical(binding)),
+        pilot_runtime_binding=dict(role=authority.ROLE,profile=authority.PROFILE,
+            sha256=resources.NATIVE_SHA,size_bytes=resources.NATIVE_SIZE),
+        qualified_source_revision=source_revision,same_image_verified=True,
+        live_qualification_reconstructed=False,execution_authority=False,phase18_authority=False)
 
 
 def _before(deadline):require(time.monotonic_ns()<deadline,'original scoped metadata deadline expired')
@@ -122,8 +136,8 @@ class _VerifiedPlan:
             and hardware['qualification_sha256']==qualified['qualification_sha256']
             and hardware['software_compatibility_sha256']==_sha(software),
             'current qualification/calibration/platform plan bindings differ')
-        _same(qualified['measurement_runtime_binding'],dict(role=authority.ROLE,profile=authority.PROFILE,
-            sha256=resources.NATIVE_SHA,size_bytes=resources.NATIVE_SIZE),'qualified native runtime differs')
+        bridge=runtime_identity_bridge(qualified['measurement_runtime_binding'],
+            source_revision=software['current_source_revision'])
         require(qualified['qualification_profile_sha256']==namespace['operator_profile_sha256']==self.profile,
             'namespace/qualification/outer qualified profile differs')
         window=namespace['window_binding']
@@ -137,11 +151,11 @@ class _VerifiedPlan:
             'original platform evidence binding differs')
         output=_reserved(plan,self.program,self.limits,self.programme);_before(self.deadline)
         return dict(plan=plan,original=original,source=source,namespace=namespace,qualified=qualified,
-            hardware=hardware,software=software,platform_raw=raw,output=output,window=window)
+            hardware=hardware,software=software,platform_raw=raw,output=output,window=window,runtime_bridge=bridge)
 
     def _derive(self,facts):
         return dict(scope_id=authority.PLAN_SCOPE,plan_sha256=self.family,window_binding=facts['window'],
-            evidence_root_binding=facts['output']['root'],runtime_binding=facts['qualified']['measurement_runtime_binding'],
+            evidence_root_binding=facts['output']['root'],runtime_binding=facts['runtime_bridge']['pilot_runtime_binding'],
             release_binding=dict(source_revision=resources.environment.NATIVE_REVISION,worker_sha256=resources.NATIVE_SHA),
             qualification_sha256=facts['qualified']['qualification_sha256'],compatibility_sha256=hashlib.sha256(self._compatibility).hexdigest(),
             runtime_profile_sha256=self.profile,phase18_authority=False)
@@ -202,7 +216,7 @@ def verify_plan(*,authored_sources,qualification_owner,platform_owner,compatibil
         compatible=dict(schema_version=COMPAT_SCHEMA,plan_sha256=owner.family,base_resolutions=facts['original'],
             calibration_scope='STAGE17_EXT007_DESCRIPTIVE_DATA_ONLY',software_compatibility_sha256=_sha(facts['software']),
             platform_evidence_sha256=facts['hardware']['platform_evidence_sha256'],operator_profile_sha256=owner.profile,
-            qualification_sha256=facts['qualified']['qualification_sha256'],current_scoped_regime_verified=True,
+            qualification_sha256=facts['qualified']['qualification_sha256'],runtime_identity_bridge=facts['runtime_bridge'],current_scoped_regime_verified=True,
             calibration_strata_homogeneous_claim=False,legacy_statistical_freeze_satisfied=False,
             final_matrix_feasibility='NOT_EVALUATED',generic_pilot_readiness=False,phase18_authority=False,execution_authority=False)
         owner._compatibility=archive.canonical(compatible);bindings.append(save('compatibility.json',owner._compatibility))
@@ -211,6 +225,7 @@ def verify_plan(*,authored_sources,qualification_owner,platform_owner,compatibil
             base_resolutions=facts['original'],source_preparation_completion=facts['source']['completion'],
             namespace_source_binding=facts['namespace']['source_bank_binding'],reservation_sha256=facts['output']['reservation_sha256'],
             compatibility_sha256=hashlib.sha256(owner._compatibility).hexdigest(),derived_scoped_context=context,
+            runtime_identity_bridge=facts['runtime_bridge'],
             scoped_ext008_semantics_verified=True,runtime_profile_qualification_performed_here=False,
             full_programme_resource_admission=False,generic_pilot_readiness=False,execution_authority=False,phase18_authority=False)
         owner._report=archive.canonical(report);bindings.append(save('plan-evidence.json',owner._report))
@@ -246,4 +261,7 @@ class ScopedSemantics:
         return owner(input_id,payload,view,for_execution=for_execution)
 
     def release_for_launch(self,*,view,verified):
+        deadline=min(self.plan.deadline,self.resources._deadline)
+        _before(deadline)
         self.plan.programme.release_for_launch(view=view,verified=verified)
+        _before(deadline)

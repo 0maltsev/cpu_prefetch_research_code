@@ -1,0 +1,18 @@
+{
+  "command_argv": [
+    "/usr/bin/python3",
+    "-B",
+    "tests/test_stage18_pilot_tail_v1.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 50.138387605024036,
+  "environment": {
+    "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:/home/omaltsev/research/cpu_prefetch_research_code/tools",
+    "PYTHONMALLOC": "debug",
+    "PYTHONDEVMODE": "1"
+  },
+  "scope": "SOFTWARE_ONLY",
+  "measurements": 0,
+  "stand_commands": 0
+}

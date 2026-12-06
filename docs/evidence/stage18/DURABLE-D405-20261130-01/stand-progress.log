@@ -1,0 +1,12 @@
+New software-only store: /home/omaltsev/stage18-d405-software-qfw1g__m/store
+Published and independently verified ('measurement', 'consumer')
+Published and independently verified ('measurement', 'producer')
+Published and independently verified ('warmup', 'consumer')
+Published and independently verified ('warmup', 'producer')
+Published twice-reconstructed joined recipe warmup
+Published twice-reconstructed joined recipe measurement
+Closed owner; reopening the durable store
+Reopened joined reconstruction passed warmup / native
+Reopened joined reconstruction passed warmup / reference
+Reopened joined reconstruction passed measurement / native
+Reopened joined reconstruction passed measurement / reference

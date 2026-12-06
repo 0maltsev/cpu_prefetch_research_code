@@ -1,0 +1,620 @@
+{
+  "adaptive_horizon_extension": false,
+  "application_or_stationarity_claim": false,
+  "automatic_retry": false,
+  "base_selected_science": {
+    "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+    "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+    "size_bytes": 8722
+  },
+  "block_role": "NONCONFIRMATORY_PILOT",
+  "blocks": [
+    {
+      "block_id": "S18-D402-PILOT-001",
+      "hardware_first": "H0",
+      "hardware_second": "H1"
+    },
+    {
+      "block_id": "S18-D402-PILOT-002",
+      "hardware_first": "H1",
+      "hardware_second": "H0"
+    },
+    {
+      "block_id": "S18-D402-PILOT-003",
+      "hardware_first": "H1",
+      "hardware_second": "H0"
+    },
+    {
+      "block_id": "S18-D402-PILOT-004",
+      "hardware_first": "H0",
+      "hardware_second": "H1"
+    },
+    {
+      "block_id": "S18-D402-PILOT-005",
+      "hardware_first": "H1",
+      "hardware_second": "H0"
+    },
+    {
+      "block_id": "S18-D402-PILOT-006",
+      "hardware_first": "H0",
+      "hardware_second": "H1"
+    },
+    {
+      "block_id": "S18-D402-PILOT-007",
+      "hardware_first": "H0",
+      "hardware_second": "H1"
+    },
+    {
+      "block_id": "S18-D402-PILOT-008",
+      "hardware_first": "H1",
+      "hardware_second": "H0"
+    }
+  ],
+  "captures_per_block": 180,
+  "complete_blocks": 8,
+  "confirmatory_counts": null,
+  "contexts": [
+    {
+      "context_id": "NEAR_L2_L025",
+      "load_level": "L025",
+      "measurement_horizon_ns": 6000000000,
+      "placement": "NEAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 5215888614,
+      "working_set_class": "L2_RESIDENT"
+    },
+    {
+      "context_id": "NEAR_L2_L050",
+      "load_level": "L050",
+      "measurement_horizon_ns": 200000000000,
+      "placement": "NEAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 199725969985,
+      "working_set_class": "L2_RESIDENT"
+    },
+    {
+      "context_id": "NEAR_L2_L075",
+      "load_level": "L075",
+      "measurement_horizon_ns": 6000000000,
+      "placement": "NEAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 5122423511,
+      "working_set_class": "L2_RESIDENT"
+    },
+    {
+      "context_id": "NEAR_LLC_L025",
+      "load_level": "L025",
+      "measurement_horizon_ns": 8000000000,
+      "placement": "NEAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 7487912994,
+      "working_set_class": "LLC_RESIDENT"
+    },
+    {
+      "context_id": "NEAR_LLC_L050",
+      "load_level": "L050",
+      "measurement_horizon_ns": 7000000000,
+      "placement": "NEAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 6144886909,
+      "working_set_class": "LLC_RESIDENT"
+    },
+    {
+      "context_id": "NEAR_LLC_L075",
+      "load_level": "L075",
+      "measurement_horizon_ns": 200000000000,
+      "placement": "NEAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 199760485695,
+      "working_set_class": "LLC_RESIDENT"
+    },
+    {
+      "context_id": "NEAR_BEYOND_LLC_L025",
+      "load_level": "L025",
+      "measurement_horizon_ns": 8000000000,
+      "placement": "NEAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 7644669099,
+      "working_set_class": "BEYOND_LLC"
+    },
+    {
+      "context_id": "NEAR_BEYOND_LLC_L050",
+      "load_level": "L050",
+      "measurement_horizon_ns": 5000000000,
+      "placement": "NEAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 4721401628,
+      "working_set_class": "BEYOND_LLC"
+    },
+    {
+      "context_id": "NEAR_BEYOND_LLC_L075",
+      "load_level": "L075",
+      "measurement_horizon_ns": 7000000000,
+      "placement": "NEAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 6195104358,
+      "working_set_class": "BEYOND_LLC"
+    },
+    {
+      "context_id": "FAR_L2_L025",
+      "load_level": "L025",
+      "measurement_horizon_ns": 8000000000,
+      "placement": "FAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 7243782121,
+      "working_set_class": "L2_RESIDENT"
+    },
+    {
+      "context_id": "FAR_L2_L050",
+      "load_level": "L050",
+      "measurement_horizon_ns": 171000000000,
+      "placement": "FAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 170425032705,
+      "working_set_class": "L2_RESIDENT"
+    },
+    {
+      "context_id": "FAR_L2_L075",
+      "load_level": "L075",
+      "measurement_horizon_ns": 33000000000,
+      "placement": "FAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 32412381644,
+      "working_set_class": "L2_RESIDENT"
+    },
+    {
+      "context_id": "FAR_LLC_L025",
+      "load_level": "L025",
+      "measurement_horizon_ns": 6000000000,
+      "placement": "FAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 5281240784,
+      "working_set_class": "LLC_RESIDENT"
+    },
+    {
+      "context_id": "FAR_LLC_L050",
+      "load_level": "L050",
+      "measurement_horizon_ns": 7000000000,
+      "placement": "FAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 6349047868,
+      "working_set_class": "LLC_RESIDENT"
+    },
+    {
+      "context_id": "FAR_LLC_L075",
+      "load_level": "L075",
+      "measurement_horizon_ns": 133000000000,
+      "placement": "FAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 132923461339,
+      "working_set_class": "LLC_RESIDENT"
+    },
+    {
+      "context_id": "FAR_BEYOND_LLC_L025",
+      "load_level": "L025",
+      "measurement_horizon_ns": 11000000000,
+      "placement": "FAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 10106791930,
+      "working_set_class": "BEYOND_LLC"
+    },
+    {
+      "context_id": "FAR_BEYOND_LLC_L050",
+      "load_level": "L050",
+      "measurement_horizon_ns": 200000000000,
+      "placement": "FAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 199623274728,
+      "working_set_class": "BEYOND_LLC"
+    },
+    {
+      "context_id": "FAR_BEYOND_LLC_L075",
+      "load_level": "L075",
+      "measurement_horizon_ns": 83000000000,
+      "placement": "FAR",
+      "settings_per_complete_block": 10,
+      "source_projection_ns": 82822989898,
+      "working_set_class": "BEYOND_LLC"
+    }
+  ],
+  "covariance": {
+    "additional_pilot_blocks_authorized_by_failure": false,
+    "bootstrap_profile": "COMPLETE-BLOCK-PHILOX4X32-10-MAXT-ICDF95-v1",
+    "bootstrap_replicates": 20000,
+    "candidate_sizing_formula": "For subset size n, s_j from sample covariance of its20000 complete-block bootstrap means; future SE_j(r)=s_j*sqrt(n/r). Separate family critical values; componentwise worst counts over FULL/LOO.",
+    "families": {
+      "H1": 7,
+      "H2": 20,
+      "H3_TRAIN": 270,
+      "H3_VALIDATION": 540
+    },
+    "future_standard_error": "pilot-bootstrap-standard-error * sqrt(subset-block-count/future-count)",
+    "independent_review_required": true,
+    "key_derivation": "SHA256(label || NUL || family || NUL || subset), first8bytes as two little-endian uint32 Philox key words",
+    "key_derivation_label": "CPU-PREFETCH/STAGE18/D402/PILOT-SIZING/PHILOX-KEY-v1",
+    "key_selection_scope": "Explicit pilot-bootstrap input seeds only; accepted Philox generator/counter/draw rejection unchanged. Workload HMAC seed derivation is not altered.",
+    "keys": [
+      {
+        "family": "H1",
+        "key_words_u32_le": [
+          322335663,
+          1566612581
+        ],
+        "subset": "FULL"
+      },
+      {
+        "family": "H1",
+        "key_words_u32_le": [
+          175765726,
+          1931084985
+        ],
+        "subset": "OMIT-S18-D402-PILOT-001"
+      },
+      {
+        "family": "H1",
+        "key_words_u32_le": [
+          4056240262,
+          2016232074
+        ],
+        "subset": "OMIT-S18-D402-PILOT-002"
+      },
+      {
+        "family": "H1",
+        "key_words_u32_le": [
+          1226590483,
+          1391892046
+        ],
+        "subset": "OMIT-S18-D402-PILOT-003"
+      },
+      {
+        "family": "H1",
+        "key_words_u32_le": [
+          229701629,
+          995117361
+        ],
+        "subset": "OMIT-S18-D402-PILOT-004"
+      },
+      {
+        "family": "H1",
+        "key_words_u32_le": [
+          223297058,
+          3669798991
+        ],
+        "subset": "OMIT-S18-D402-PILOT-005"
+      },
+      {
+        "family": "H1",
+        "key_words_u32_le": [
+          2605626000,
+          2181914315
+        ],
+        "subset": "OMIT-S18-D402-PILOT-006"
+      },
+      {
+        "family": "H1",
+        "key_words_u32_le": [
+          1248149577,
+          2052708205
+        ],
+        "subset": "OMIT-S18-D402-PILOT-007"
+      },
+      {
+        "family": "H1",
+        "key_words_u32_le": [
+          3186116379,
+          1585662634
+        ],
+        "subset": "OMIT-S18-D402-PILOT-008"
+      },
+      {
+        "family": "H2",
+        "key_words_u32_le": [
+          3457813346,
+          3120245567
+        ],
+        "subset": "FULL"
+      },
+      {
+        "family": "H2",
+        "key_words_u32_le": [
+          1933300291,
+          2586711799
+        ],
+        "subset": "OMIT-S18-D402-PILOT-001"
+      },
+      {
+        "family": "H2",
+        "key_words_u32_le": [
+          2319526188,
+          2488317229
+        ],
+        "subset": "OMIT-S18-D402-PILOT-002"
+      },
+      {
+        "family": "H2",
+        "key_words_u32_le": [
+          2345596856,
+          3508994969
+        ],
+        "subset": "OMIT-S18-D402-PILOT-003"
+      },
+      {
+        "family": "H2",
+        "key_words_u32_le": [
+          1667731671,
+          904099830
+        ],
+        "subset": "OMIT-S18-D402-PILOT-004"
+      },
+      {
+        "family": "H2",
+        "key_words_u32_le": [
+          539341893,
+          666193995
+        ],
+        "subset": "OMIT-S18-D402-PILOT-005"
+      },
+      {
+        "family": "H2",
+        "key_words_u32_le": [
+          4142940269,
+          361695981
+        ],
+        "subset": "OMIT-S18-D402-PILOT-006"
+      },
+      {
+        "family": "H2",
+        "key_words_u32_le": [
+          2754076326,
+          2341218080
+        ],
+        "subset": "OMIT-S18-D402-PILOT-007"
+      },
+      {
+        "family": "H2",
+        "key_words_u32_le": [
+          806517121,
+          3904227280
+        ],
+        "subset": "OMIT-S18-D402-PILOT-008"
+      },
+      {
+        "family": "H3_TRAIN",
+        "key_words_u32_le": [
+          1035448508,
+          4105474515
+        ],
+        "subset": "FULL"
+      },
+      {
+        "family": "H3_TRAIN",
+        "key_words_u32_le": [
+          2126742064,
+          4224854495
+        ],
+        "subset": "OMIT-S18-D402-PILOT-001"
+      },
+      {
+        "family": "H3_TRAIN",
+        "key_words_u32_le": [
+          4093651242,
+          2571421803
+        ],
+        "subset": "OMIT-S18-D402-PILOT-002"
+      },
+      {
+        "family": "H3_TRAIN",
+        "key_words_u32_le": [
+          3081905995,
+          1878556198
+        ],
+        "subset": "OMIT-S18-D402-PILOT-003"
+      },
+      {
+        "family": "H3_TRAIN",
+        "key_words_u32_le": [
+          1617352908,
+          1177211800
+        ],
+        "subset": "OMIT-S18-D402-PILOT-004"
+      },
+      {
+        "family": "H3_TRAIN",
+        "key_words_u32_le": [
+          1357942852,
+          21984171
+        ],
+        "subset": "OMIT-S18-D402-PILOT-005"
+      },
+      {
+        "family": "H3_TRAIN",
+        "key_words_u32_le": [
+          1517748722,
+          3756245190
+        ],
+        "subset": "OMIT-S18-D402-PILOT-006"
+      },
+      {
+        "family": "H3_TRAIN",
+        "key_words_u32_le": [
+          3669566978,
+          853912289
+        ],
+        "subset": "OMIT-S18-D402-PILOT-007"
+      },
+      {
+        "family": "H3_TRAIN",
+        "key_words_u32_le": [
+          2931361048,
+          1292229369
+        ],
+        "subset": "OMIT-S18-D402-PILOT-008"
+      },
+      {
+        "family": "H3_VALIDATION",
+        "key_words_u32_le": [
+          515288664,
+          63046798
+        ],
+        "subset": "FULL"
+      },
+      {
+        "family": "H3_VALIDATION",
+        "key_words_u32_le": [
+          3099946611,
+          1078208812
+        ],
+        "subset": "OMIT-S18-D402-PILOT-001"
+      },
+      {
+        "family": "H3_VALIDATION",
+        "key_words_u32_le": [
+          2427355391,
+          2256477407
+        ],
+        "subset": "OMIT-S18-D402-PILOT-002"
+      },
+      {
+        "family": "H3_VALIDATION",
+        "key_words_u32_le": [
+          1100190930,
+          1034337827
+        ],
+        "subset": "OMIT-S18-D402-PILOT-003"
+      },
+      {
+        "family": "H3_VALIDATION",
+        "key_words_u32_le": [
+          4089599693,
+          533223322
+        ],
+        "subset": "OMIT-S18-D402-PILOT-004"
+      },
+      {
+        "family": "H3_VALIDATION",
+        "key_words_u32_le": [
+          2810626546,
+          2521728683
+        ],
+        "subset": "OMIT-S18-D402-PILOT-005"
+      },
+      {
+        "family": "H3_VALIDATION",
+        "key_words_u32_le": [
+          1471415219,
+          3055092446
+        ],
+        "subset": "OMIT-S18-D402-PILOT-006"
+      },
+      {
+        "family": "H3_VALIDATION",
+        "key_words_u32_le": [
+          1040376250,
+          1342801918
+        ],
+        "subset": "OMIT-S18-D402-PILOT-007"
+      },
+      {
+        "family": "H3_VALIDATION",
+        "key_words_u32_le": [
+          2384008520,
+          3116656956
+        ],
+        "subset": "OMIT-S18-D402-PILOT-008"
+      }
+    ],
+    "maximum_full_loo_scale_ratio": {
+      "denominator": 4,
+      "numerator": 5
+    },
+    "rng_algorithm_version": "PHILOX4X32-10-HMAC-SHA256-v1",
+    "sizing_counts": "componentwise maximum of counts required by FULL8 and every LOO subset; unchanged20/30 H1/H2,12 training,8 validation floors and no H3 inherited30 ceiling",
+    "subsets": "FULL8 plus eight leave-one-block-out sets of7",
+    "unit": "COMPLETE_TEMPORAL_BLOCK",
+    "worst_family_scale": "max_j(SE_j*sqrt(subset_n)) times family-specific max-T critical; no critical for training",
+    "zero_or_undefined_required_standard_error": "UNRESOLVED"
+  },
+  "discard_or_replace_full_or_low_neff": false,
+  "event_block": {
+    "does_not_replace_ips_neff": true,
+    "indicator": "I_i=1 when the full-run primary latency strictly exceeds the full-run inverse-ECDF p99.9; K=sum(I_i), N=eligible accepted events",
+    "length_rule": "2*maximum valid full-run correlation horizon over every required pilot capture",
+    "maximum_sensitivity_ratio": {
+      "denominator": 4,
+      "numerator": 5
+    },
+    "minimum_sensitivity_blocks_per_run": 20,
+    "require_positive_defined_diagnostic": true,
+    "sensitivity_lengths": "ceil(length/2), length, 2*length",
+    "tail_variance_diagnostic": "D_b = sum_j(N*S_j-b*K)^2 / ((N-b+1)*b*K*(N-K)) for all overlapping b-event windows"
+  },
+  "execution_authority": false,
+  "maximum_captures": 1440,
+  "measurement_cohort": "Preserve all accepted arrivals scheduled in the fixed measurement phase, including normally drained completions; no Q16b completion-interval counting filter is applied to latency observations.",
+  "measurement_windows_fixed_before_collection": true,
+  "phase18_authority": false,
+  "pilot_or_confirmatory_count_promotion_permitted": false,
+  "primary_effective_count_threshold": 200000,
+  "projection_source": {
+    "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/planning-diagnostic.json",
+    "sha256": "9e7ce1bd6613562056407e7ac316a27934f8ea79e879677328474fca15462334",
+    "size_bytes": 8959
+  },
+  "proposal_id": "D402-QHCB8-v1",
+  "prospective_operational_cap_seconds": 604800,
+  "qualification_authority": false,
+  "quantile_and_ips_conventions": "D346 exact inverse-ECDF, fixed-N autocorrelation, ten-lag horizon and initial-positive-sequence; prospectively extended to this pilot only",
+  "quantile_stability": {
+    "compared_quantiles": [
+      "whole run",
+      "first split",
+      "remaining split"
+    ],
+    "diagnostic_not_confidence_interval": true,
+    "maximum_pairwise_ratio": {
+      "denominator": 20,
+      "numerator": 21
+    },
+    "method_id": "BLOCK-ALIGNED-SPLIT-ICDF-v1",
+    "positive_defined_quantiles_required": true,
+    "split_index": "floor(N/(2*b))*b for each sensitivity block length b"
+  },
+  "readiness_prerequisites": [
+    "Independent treatment-blind review and restricted analysis access",
+    "Exact Stage18 scientific/native input and empirical analysis qualification",
+    "New-stage custody/retention approval and exact storage budget",
+    "Measured all-in runtime within one prospective7-day pilot window, including restoration",
+    "Exact release admission and separate execution authority"
+  ],
+  "recovery": {
+    "applications_per_complete_block": 2,
+    "criterion": "absolute difference of mean coded-state log-ratios between the two four-block whole-plot-order groups, in every package/context",
+    "duration_ns": 60000000000,
+    "order_effect_tolerance_ratio": {
+      "denominator": 20,
+      "numerator": 21
+    }
+  },
+  "schema_version": "cpu-prefetch-stage18-pilot-design-proposal/1",
+  "scientific_count_rationale": "Eight independent complete blocks give seven sample-covariance degrees of freedom and four blocks per whole-plot order; this is not a covariance accuracy or coverage guarantee.",
+  "secondary_effective_count_threshold": 2000000,
+  "source_generation_authority": false,
+  "state": "PROPOSED_NOT_ACTIVE",
+  "stop_on_first_known_measurement_full_or_low_neff": true,
+  "stop_on_first_measurement_or_correctness_failure": true,
+  "storage_release_authority": false,
+  "total_runtime_estimate_qualified": false,
+  "warmup": {
+    "duration_ns": 5000000000,
+    "final_rule": "ceil_tick(max(5 seconds, 10*h_max/rho_min))",
+    "regime": "PRE_FREEZE_BOOTSTRAP",
+    "require_final_warmup_ns_equal_to_bootstrap": true
+  },
+  "whole_storage_budget_qualified": false,
+  "zero_loss": {
+    "measurement_full_must_equal_zero": true,
+    "phase_scope_is_explicit_proposed_clarification": true,
+    "warmup_full_invalidates_measurement_only_if_lifecycle_integrity_or_reset_fails": true,
+    "warmup_full_retained_and_reported_separately": true
+  }
+}

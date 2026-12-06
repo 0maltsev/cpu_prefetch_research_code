@@ -82,6 +82,23 @@ class PreparationTests(unittest.TestCase):
         for key in ("launch_ready","execution_authority","signed_admission_verified","source_bytes_verified","phase18_authority"):
             self.assertIs(proof[key],False)
 
+    def test_real_native_checks_all_approved_ids_without_generating_or_rebinding_inputs(self):
+        self.plan['source_count_basis']='PROSPECTIVE_UPPER_CEILINGS'
+        for row in self.plan['captures']:
+            for phase in row['phases']:phase['source_artifact']=None
+        before=prepare.archive.canonical(self.plan)
+        report=prepare.verify_source_identity_compatibility(self.plan,worker=self.image,deadline_ns=self.deadline())
+        self.assertEqual(report['source_identities_checked'],36)
+        self.assertEqual(report['status'],'COMPATIBLE_PROSPECTIVE_SOURCE_IDENTITIES_ONLY')
+        self.assertFalse(report['source_bytes_verified']);self.assertFalse(report['execution_authority'])
+        self.assertEqual(prepare.archive.canonical(self.plan),before)
+        with self.assertRaises(prepare.PlanError):prepare.prepare(self.plan,worker=self.image,deadline_ns=self.deadline())
+
+    def test_identity_preview_cannot_replace_an_actual_binding(self):
+        self.plan['source_count_basis']='PROSPECTIVE_UPPER_CEILINGS'
+        with self.assertRaisesRegex(prepare.PlanError,'must not replace'):
+            prepare.verify_source_identity_compatibility(self.plan,worker=self.image,deadline_ns=self.deadline())
+
     def test_ceiling_sizing_accepts_explicitly_unknown_sources_but_cannot_be_collected(self):
         self.plan["source_count_basis"]="PROSPECTIVE_UPPER_CEILINGS"
         for entry in self.plan["captures"]:

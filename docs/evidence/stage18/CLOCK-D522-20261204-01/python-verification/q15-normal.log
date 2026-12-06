@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_q15_session_v1.py", line 442, in <module>
+    args,remaining=parser.parse_known_args();SessionTests.endpoint=args.endpoint.resolve(strict=True)
+                                                                   ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 938, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/build/dev-gcc/cpu_prefetch_s180_q15_fixture'

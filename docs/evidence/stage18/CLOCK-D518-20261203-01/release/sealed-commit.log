@@ -1,0 +1,7 @@
+commit 8cf26350b295f586ce94576b288a1cf131609770
+Author:     Oleg Maltsev <maltsev.oiu@phystech.edu>
+AuthorDate: Thu Dec 3 21:04:25 2026 +0300
+Commit:     Oleg Maltsev <maltsev.oiu@phystech.edu>
+CommitDate: Thu Dec 3 21:04:25 2026 +0300
+
+    Add explicit exploratory clock policy with retained strict outcomes

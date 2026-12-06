@@ -1,0 +1,70 @@
+{
+  "clock_cases_per_mode": 20,
+  "ctest_entries": 3,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "f86468cb329d595d7d5527f22f778132af1eefa7c19547aae5e54c97e050ac18",
+      "size_bytes": 281087
+    },
+    {
+      "path": "tools/stage18_demo_clocks_v1.py",
+      "sha256": "cbb81ef75151c53f86fead81ac045bd6e9d7984adcf64e73b17934ac620f206b",
+      "size_bytes": 16417
+    },
+    {
+      "path": "tests/test_stage18_demo_clocks_v1.py",
+      "sha256": "700e64dc461ffcd995dd60f3e2896ccead438d02480315a09a9d09589dfe5633",
+      "size_bytes": 12674
+    },
+    {
+      "path": "config/schemas/stage18-demo-clocks-v1.schema.json",
+      "sha256": "5ae1f76164b1f74c4bee02310bc2b7a7ac22a46d3fe43002bead1e52f6d49763",
+      "size_bytes": 15398
+    },
+    {
+      "path": "docs/decisions/0485-demo-owned-clock-qualification.md",
+      "sha256": "07d88f5d8d1bf039b67ea1fee4eab0fd8b5e0a6a1fc46eb541aee60908a77fe4",
+      "size_bytes": 3940
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CLOCKS-D485-20261202-01/REPORT.md",
+      "sha256": "f89067a1a53e248cda99c40c15a3f417f0b4119e8f55d8a4d3081a5dc6f81fdc",
+      "size_bytes": 2336
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CLOCKS-D485-20261202-01/configure.log",
+      "sha256": "8555b55720f85afcbcffd7c3dd1fcd636796f80404a5bdfeadc1a3ce87b5c131",
+      "size_bytes": 177
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CLOCKS-D485-20261202-01/debug.log",
+      "sha256": "139338bc77ac6d81c7e620b600df78d42c90c13ea2ab0c88e4b1a0d3df8d2b65",
+      "size_bytes": 3121
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CLOCKS-D485-20261202-01/normal-ctest.log",
+      "sha256": "dde65b63cb7508b106e9a25b8532828b8cdec99236a9369e0fa17ad1778f0f02",
+      "size_bytes": 815
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CLOCKS-D485-20261202-01/repository.log",
+      "sha256": "aa0df7fb7eaa42ae8fce422415e94e14317e65f40931faa6977a429510c915cf",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CLOCKS-D485-20261202-01/software-endpoint.json",
+      "sha256": "be276b3510a37411ad71a70338daeb686db02f8e98ecb40f005414a7710e8d64",
+      "size_bytes": 353
+    }
+  ],
+  "implementation_schemas": 511,
+  "isolation_compatibility_cases": 14,
+  "physical_clock_qualification_performed": false,
+  "platform_compatibility_cases": 34,
+  "scientific_measurements": 0,
+  "source_generation_authority": false,
+  "stand_mutations": 0,
+  "status": "PASSED_SOFTWARE_ONLY"
+}

@@ -1,0 +1,184 @@
+{
+  "demo_controller_cases_per_mode": 6,
+  "demo_source_parent_cases_per_mode": 19,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "a0845fb450438ef7bec13c22aae2eeaa6d3f1e2494fd5d288255bc4618c2df43",
+      "size_bytes": 274017
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_checkpoint_channel.hpp",
+      "sha256": "cb8a6774ccf6e49aac7096a6b03327539013a2b294f87c1bc018cd4c902e8c9d",
+      "size_bytes": 3717
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_source_channel.hpp",
+      "sha256": "b3d19b44fb69d769fabe19554524d19d20bb8887f48d218af846dc60fd2c171d",
+      "size_bytes": 2436
+    },
+    {
+      "path": "src/runner/stage18_checkpoint_channel.cpp",
+      "sha256": "2c14d9c8e538ff4a9916d8596b367f6001e7ecbc4b8dd5dabc6e6fffcd49b81f",
+      "size_bytes": 19540
+    },
+    {
+      "path": "src/runner/stage18_source_channel.cpp",
+      "sha256": "71a6d7ad1001a91d55a038339d938039c25f8a7d166602e03b6e0fc72cc1e444",
+      "size_bytes": 19726
+    },
+    {
+      "path": "tools/stage18_checkpoint_channel_v1.py",
+      "sha256": "315cd9f98c0ffa116f3d269f154b9849edd852331e9826f46d33d696a091b40f",
+      "size_bytes": 14715
+    },
+    {
+      "path": "tools/stage18_checkpoint_channel_v2.py",
+      "sha256": "520681c4b8cce44b155d24e519c42b73a64953887491ac8f690e85b3d09cd810",
+      "size_bytes": 5445
+    },
+    {
+      "path": "tools/stage18_source_channel_v1.py",
+      "sha256": "9db5db9a037a15acf4db785e1b91859b1674a1475d6b0a94d9aa34a229af02c0",
+      "size_bytes": 15350
+    },
+    {
+      "path": "tools/stage18_demo_channels_v1.py",
+      "sha256": "19696b1d19c17de6ed02f08c650ae6960841edceb0b3935147ca381103a6dfd9",
+      "size_bytes": 686
+    },
+    {
+      "path": "tests/stage18_checkpoint_channel_test.cpp",
+      "sha256": "cd8ab7be91e840f192c26ea57723509bb93944ab87e6ec0ae53bb23f360a9c3d",
+      "size_bytes": 39097
+    },
+    {
+      "path": "tests/stage18_source_channel_test.cpp",
+      "sha256": "43b1c5cee3103a9f28132e792ca64044a911372d266351ecd2da45c55ec366bb",
+      "size_bytes": 27574
+    },
+    {
+      "path": "tests/stage18_source_peer.cpp",
+      "sha256": "42aa4c20ff40382b3fe2bad28239da295b800e1dd3da7142d914ba03c7a65d86",
+      "size_bytes": 7150
+    },
+    {
+      "path": "tests/stage18_checkpoint_peer.cpp",
+      "sha256": "2ed679761890e15ca0222dff95253149d6e8f8a0614a63bed2dde0634305cd6a",
+      "size_bytes": 9515
+    },
+    {
+      "path": "tests/test_stage18_native_source_channel_v1.py",
+      "sha256": "94bf2d14abaf00a74c420da5be92063b2fdf30a1aeb3ab880edafb2496f1dd41",
+      "size_bytes": 4851
+    },
+    {
+      "path": "tests/test_stage18_source_channel_v1.py",
+      "sha256": "9ac069b9d3132331463724910efca0fe87fc91b2b89cb0c2b2758ef8384d5bae",
+      "size_bytes": 25212
+    },
+    {
+      "path": "tests/test_stage18_demo_channels_v1.py",
+      "sha256": "4ecbaa66438e9555d1173d4ed0e036c742e193f1d0fba221ab21687f12c4fa27",
+      "size_bytes": 6090
+    },
+    {
+      "path": "docs/decisions/0472-demo-authenticated-source-and-encoded-checkpoint-transport.md",
+      "sha256": "fa879977e79b5310c0335edbbefc251f84757c13128ca6595edbb6b152b048a6",
+      "size_bytes": 3218
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/REPORT.md",
+      "sha256": "fa879977e79b5310c0335edbbefc251f84757c13128ca6595edbb6b152b048a6",
+      "size_bytes": 3218
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/checkpoint-asan.log",
+      "sha256": "325afddf3a1cc44dfbb2dff1c17371e268879eebe506ad50a57fbedba05f303a",
+      "size_bytes": 19707
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/checkpoint-normal.log",
+      "sha256": "e7c3ed0c9446d7b7392fc917305518cb006e4b34f8ff26ab2c748c562ea745d3",
+      "size_bytes": 19624
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/controller-debug.log",
+      "sha256": "6e185d9dd37a7f2a0485a1e1cb97a99320d57faf1aa78c51b9d813e33df61a7a",
+      "size_bytes": 104
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/controller-normal.log",
+      "sha256": "e3a1fde43f1d28e0d1ef30f925764709c8b4239b3f95990079731a06f6eeb75c",
+      "size_bytes": 104
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/full-parent-regression.log",
+      "sha256": "9141c8445f943eae80a06770df4aa0469f98c26d2ace6e06e546cda2c32c8180",
+      "size_bytes": 749
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/native-source-demo-asan.log",
+      "sha256": "b6c03950dac1f2f0d3b5895508775f946d0b4a73e58a2da0f0e374eb79b400a6",
+      "size_bytes": 23945
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/native-source-demo-normal.log",
+      "sha256": "6b9a2cfa5fa4db90998f94a65f751b1b282bafc7a4c7d882d5d31222dc8d9472",
+      "size_bytes": 23924
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/native-source-full-asan.log",
+      "sha256": "dd0c7d62dd1e2a39a3a68f419c91134890a281a4d077927b29e20cdd2db61a88",
+      "size_bytes": 26034
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/native-source-full-normal.log",
+      "sha256": "d6f0584fe27533413e0734c36e3ecb7e1683edb7bcbb519aff3d826e50906471",
+      "size_bytes": 26011
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/original-grammar-probe.json",
+      "sha256": "b59f7f326219609ceff310cc4cdc972e4494e39a1f10e37dba20f2d7ac4c401c",
+      "size_bytes": 1096
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/probe_original_grammar.py",
+      "sha256": "40f9598a69d34ff15eb0430c803077f9ba2f915d4e212f76369ae641f24077d5",
+      "size_bytes": 2796
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/python-source-demo-asan-debug.log",
+      "sha256": "9bdfed4ba20692d2b780bac8fe0a8d75f7c4272cddecb4f24731ea94ed146bda",
+      "size_bytes": 120
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/python-source-demo-normal.log",
+      "sha256": "a095495a392ae29db444b8ee69372c7ddf37e8167599ab3f6079687d51347fd3",
+      "size_bytes": 119
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/repository.log",
+      "sha256": "35d2533fc136d321d2da9c2a9a3c2a617c5ce521570ee8ab10e4860fca50d1d5",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/static-final-checkpoint.log",
+      "sha256": "05ae0070768a3c3737ff441c6612116720bd95bc4be90114d43ff6d00b3a91f7",
+      "size_bytes": 486
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-IPC-D472-20261201-01/static.log",
+      "sha256": "5025b3bd8ff51d86e1d1f6bec9692a0ecb79863f0286e5e6f5c05b1ad77d2940",
+      "size_bytes": 1439
+    }
+  ],
+  "full_parent_ctest_entries": 2,
+  "native_checkpoint_cases_per_mode": 92,
+  "native_source_cases_per_profile_per_mode": 32,
+  "readiness_state": "BLOCKED_DEMO_ORIGINAL_NATIVE_COMPOSITION",
+  "scientific_measurements": 0,
+  "source_generation_authority": false,
+  "storage_release_authority": false
+}

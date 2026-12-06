@@ -1,0 +1,119 @@
+{
+  "base_revision": "f1bc130d3f8c2244da33509860a304b34c7d3f55",
+  "cases_per_mode": 8,
+  "changed_document_link_failures": [],
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "a930e362c6502eaf1e2efcb738a51710a0fd39362e4587efa1785428877c6e3b",
+      "size_bytes": 262412
+    },
+    {
+      "path": "tools/stage18_archive_final_capture_v1.py",
+      "sha256": "68bd5e53892eda219624dc0e9f461f504bf9dcb163e7d8230f7a1f47718ef78d",
+      "size_bytes": 26510
+    },
+    {
+      "path": "tests/test_stage18_archive_final_capture_v1.py",
+      "sha256": "699e11e5c09044a8262a47f1cc5f441a4bfb01c2618cc324a1b326807dfc12cd",
+      "size_bytes": 9908
+    },
+    {
+      "path": "config/schemas/stage18-archive-final-capture-v1.schema.json",
+      "sha256": "a1770242c0882d062a17a93c82674a605507a6969df579247ac80d1901d09a57",
+      "size_bytes": 151919
+    },
+    {
+      "path": "docs/decisions/0451-stage18-archive-backed-final-capture.md",
+      "sha256": "31fe0c266dfb5c54502f8a7454e2063c3fa3c52e74448da108ced50e1c6c8498",
+      "size_bytes": 3715
+    },
+    {
+      "path": "README.md",
+      "sha256": "f26131d785246bfe0b3055fdd94e04dd7d5be713620da23c108804d558400db8",
+      "size_bytes": 220596
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "64ea9bf29be12781a320418c18795e59fa1511142eb99044ac69ff6d0c19a9e6",
+      "size_bytes": 239513
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "90f543955e00bf50e74de04cd6ab0a6da0a02e175ff240d59c88aa5bc173dc33",
+      "size_bytes": 213684
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "cf03f9652d4816dfdebe47e34d770729e2e06662ac1e8410c7de8d23504b8bc3",
+      "size_bytes": 43865
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/REPORT.md",
+      "sha256": "2845800f8e33a2fa439a1820123470ed2078c539eae20688adebfdf88a43acfa",
+      "size_bytes": 3310
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/debug-close-fault.log",
+      "sha256": "4567183ba956558f3f18e06e1659e813484c555770d0f4ddc552e40053544ce2",
+      "size_bytes": 99
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/debug-integration.log",
+      "sha256": "f886ff7bcb98214ce5f77c307736df0df08fbe2e147adfea0909b8e8ada16d16",
+      "size_bytes": 2359
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/initial-checkpoint-order-failure.log",
+      "sha256": "e11b458658c8caf9d65b643ad6ebe55fbd05fbd4f287d3ea6f59ebe4c34bc5bb",
+      "size_bytes": 1836
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/initial-declaration-budget-failure.log",
+      "sha256": "83ddfe1f51fdaf8145633b0b7123dafa840ea64e48909ae3e15bf282b635520b",
+      "size_bytes": 26069
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/normal-close-fault.log",
+      "sha256": "8cfb04bc37e248aa9308f75385f58199a97b87eadeb266c9d80e507253598fdd",
+      "size_bytes": 99
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/normal-integration.log",
+      "sha256": "6258676a3042ae887041e9159a40d90c2e8955776e12a02a9994450469e7f70c",
+      "size_bytes": 2359
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/repository-checks.log",
+      "sha256": "a6bab021fc8d231705840b9e6b653aa05aa4e8040510f080120d80e61adff267",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/software-completion.json",
+      "sha256": "61a18986f6c5b9aa4a5974393788c493764b6e79ff411099d183a8a0f8a1bce5",
+      "size_bytes": 1468
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/software-result.json",
+      "sha256": "b8878636871d658ed2d9d3b0089d7c1cb33279dce76e6038e7d9c854f0c7caa5",
+      "size_bytes": 17019
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/software-validation.json",
+      "sha256": "d0f880c107daebb5ee186401bc67bdd2320110f61274dd13ba42fe1519731afa",
+      "size_bytes": 47497
+    },
+    {
+      "path": "docs/evidence/stage18/FINAL-CAPTURE-D451-20261201-01/verify_packet.py",
+      "sha256": "d1daa12bad8db1c9cdd27bca529f84fbe92c63ae92b90aaa2a2055d44bf5c977",
+      "size_bytes": 2092
+    }
+  ],
+  "full_validator_equivalence": true,
+  "raw_analyses_performed_during_final_validation": 0,
+  "readiness_state": "BLOCKED",
+  "research_measurements": 0,
+  "stand_commands": 0,
+  "stand_mutations": 0
+}

@@ -1,0 +1,127 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 42 tests from 7 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from S180Sources
+[ RUN      ] S180Sources.ExactOriginalVectorsSurviveCopiesMovesAndBorrowedOffset
+[       OK ] S180Sources.ExactOriginalVectorsSurviveCopiesMovesAndBorrowedOffset (10 ms)
+[ RUN      ] S180Sources.AggregateRetainedAndTransientMemoryIsMandatory
+[       OK ] S180Sources.AggregateRetainedAndTransientMemoryIsMandatory (9 ms)
+[ RUN      ] S180Sources.ReservedAndDuplicatedPhysicalDescriptorsReject
+[       OK ] S180Sources.ReservedAndDuplicatedPhysicalDescriptorsReject (9 ms)
+[ RUN      ] S180Sources.HashSealsMembershipInlineWindowAndDeadlineDriftReject
+[       OK ] S180Sources.HashSealsMembershipInlineWindowAndDeadlineDriftReject (9 ms)
+[----------] 4 tests from S180Sources (38 ms total)
+
+[----------] 4 tests from S180Publication
+[ RUN      ] S180Publication.OriginalSealedSourcesFlowThroughMappedCaptureAndPublication
+[       OK ] S180Publication.OriginalSealedSourcesFlowThroughMappedCaptureAndPublication (29 ms)
+[ RUN      ] S180Publication.CompletedWarmupSurvivesMeasurementFailureAndSinkFailureStops
+[       OK ] S180Publication.CompletedWarmupSurvivesMeasurementFailureAndSinkFailureStops (29 ms)
+[ RUN      ] S180Publication.UnobservedPreparationIsNeverInvented
+[       OK ] S180Publication.UnobservedPreparationIsNeverInvented (12 ms)
+[ RUN      ] S180Publication.FamilyCleanupRetainsActualReleaseCallsAndUnknownContexts
+[       OK ] S180Publication.FamilyCleanupRetainsActualReleaseCallsAndUnknownContexts (9 ms)
+[----------] 4 tests from S180Publication (81 ms total)
+
+[----------] 3 tests from S180ProspectiveLayout
+[ RUN      ] S180ProspectiveLayout.MatchesLiveLayoutForEveryPackageWithoutInventingAMapping
+[       OK ] S180ProspectiveLayout.MatchesLiveLayoutForEveryPackageWithoutInventingAMapping (9 ms)
+[ RUN      ] S180ProspectiveLayout.HugeDeclaredCountsAreSizedWithoutAllocatingTheirArrays
+[       OK ] S180ProspectiveLayout.HugeDeclaredCountsAreSizedWithoutAllocatingTheirArrays (9 ms)
+[ RUN      ] S180ProspectiveLayout.LiveViewsInvalidSourcesAndWrongOneLineEvidenceReject
+[       OK ] S180ProspectiveLayout.LiveViewsInvalidSourcesAndWrongOneLineEvidenceReject (9 ms)
+[----------] 3 tests from S180ProspectiveLayout (27 ms total)
+
+[----------] 11 tests from S180Session
+[ RUN      ] S180Session.FrozenFullMatrixCommonSourcesAndResourceEnvelopeValidate
+[       OK ] S180Session.FrozenFullMatrixCommonSourcesAndResourceEnvelopeValidate (111 ms)
+[ RUN      ] S180Session.ScientificOrderIdentitySharingAndFiniteResourceDriftRejectCold
+[       OK ] S180Session.ScientificOrderIdentitySharingAndFiniteResourceDriftRejectCold (633 ms)
+[ RUN      ] S180Session.RunsExactlyOnceInFrozenWholePlotsAndReleasesOnlyAtFamilyEnd
+[       OK ] S180Session.RunsExactlyOnceInFrozenWholePlotsAndReleasesOnlyAtFamilyEnd (107 ms)
+[ RUN      ] S180Session.FirstCaptureOrArchiveFailureStopsAndPreservesFailedEvidence
+[       OK ] S180Session.FirstCaptureOrArchiveFailureStopsAndPreservesFailedEvidence (194 ms)
+[ RUN      ] S180Session.PreparationMarkerEnterAndRecoveryFailuresCannotAdvance
+[       OK ] S180Session.PreparationMarkerEnterAndRecoveryFailuresCannotAdvance (277 ms)
+[ RUN      ] S180Session.ExpiredOrResetWindowAndExpiryDuringMarkerBlockCapture
+[       OK ] S180Session.ExpiredOrResetWindowAndExpiryDuringMarkerBlockCapture (234 ms)
+[ RUN      ] S180Session.CleanupAndFinalPublicationFailureNeverBecomeComplete
+[       OK ] S180Session.CleanupAndFinalPublicationFailureNeverBecomeComplete (150 ms)
+[ RUN      ] S180Session.RegressedClockAndSourceDeadlineCannotReachHardware
+[       OK ] S180Session.RegressedClockAndSourceDeadlineCannotReachHardware (198 ms)
+[ RUN      ] S180Session.PhysicalSourceAliasesAndReservedIdentityRejectWholeFamilyCold
+[       OK ] S180Session.PhysicalSourceAliasesAndReservedIdentityRejectWholeFamilyCold (151 ms)
+[ RUN      ] S180Session.NativeEntryRejectsUnqualifiedSourceAndBrokerBeforePreparingData
+[       OK ] S180Session.NativeEntryRejectsUnqualifiedSourceAndBrokerBeforePreparingData (108 ms)
+[ RUN      ] S180Session.CompleteBudgetIncludesTransitionAndFinalReportReservation
+[       OK ] S180Session.CompleteBudgetIncludesTransitionAndFinalReportReservation (278 ms)
+[----------] 11 tests from S180Session (2446 ms total)
+
+[----------] 4 tests from S180Channel
+[ RUN      ] S180Channel.NewWireReturnsOnlyScopedS180CustodyAndLegacyRejectsIt
+[       OK ] S180Channel.NewWireReturnsOnlyScopedS180CustodyAndLegacyRejectsIt (0 ms)
+[ RUN      ] S180Channel.WrongScopeLegacyAckOrFailedEvidenceCannotContinue
+[       OK ] S180Channel.WrongScopeLegacyAckOrFailedEvidenceCannotContinue (1 ms)
+[ RUN      ] S180Channel.BridgeLatchesFailureButRetainsFinalFailurePublication
+[       OK ] S180Channel.BridgeLatchesFailureButRetainsFinalFailurePublication (0 ms)
+[ RUN      ] S180Channel.InvalidBoundsOrForeignCheckpointFailBeforeExchange
+[       OK ] S180Channel.InvalidBoundsOrForeignCheckpointFailBeforeExchange (0 ms)
+[----------] 4 tests from S180Channel (1 ms total)
+
+[----------] 10 tests from S180Input
+[ RUN      ] S180Input.ClosedDocumentBuildsAllNativeInputsAndOwnsBorrowedPathsAfterCopyMove
+[       OK ] S180Input.ClosedDocumentBuildsAllNativeInputsAndOwnsBorrowedPathsAfterCopyMove (301 ms)
+[ RUN      ] S180Input.FrozenOrderGeometryCountsAndInlineOrUnknownFieldsReject
+[       OK ] S180Input.FrozenOrderGeometryCountsAndInlineOrUnknownFieldsReject (1100 ms)
+[ RUN      ] S180Input.SourceMembershipPairedHashAndReservedPhysicalAliasesReject
+[       OK ] S180Input.SourceMembershipPairedHashAndReservedPhysicalAliasesReject (722 ms)
+[ RUN      ] S180Input.HardwareStorageOverflowAndObservationContractRejectBeforeExecution
+[       OK ] S180Input.HardwareStorageOverflowAndObservationContractRejectBeforeExecution (737 ms)
+[ RUN      ] S180Input.ApprovedNamespacedArtifactIdsSurviveDescriptorAndPhaseParsing
+[       OK ] S180Input.ApprovedNamespacedArtifactIdsSurviveDescriptorAndPhaseParsing (350 ms)
+[ RUN      ] S180Input.ReadOnlySizingAcceptsActualApprovedSourceIdentityGrammar
+[       OK ] S180Input.ReadOnlySizingAcceptsActualApprovedSourceIdentityGrammar (350 ms)
+[ RUN      ] S180Input.NamespacedArtifactsDoNotRelaxProgrammeIdentityGrammar
+[       OK ] S180Input.NamespacedArtifactsDoNotRelaxProgrammeIdentityGrammar (241 ms)
+[ RUN      ] S180Input.InvalidSourceArtifactBytesAndExtentRemainRejected
+[       OK ] S180Input.InvalidSourceArtifactBytesAndExtentRemainRejected (884 ms)
+[ RUN      ] S180Input.PureFamilySizingRequiresNoSourcesAndCannotBecomeAnExecutionTicket
+[       OK ] S180Input.PureFamilySizingRequiresNoSourcesAndCannotBecomeAnExecutionTicket (355 ms)
+[ RUN      ] S180Input.RegisteredR1DistanceIsUncalibratedAndR2BindsTheAcceptedFreeze
+[       OK ] S180Input.RegisteredR1DistanceIsUncalibratedAndR2BindsTheAcceptedFreeze (348 ms)
+[----------] 10 tests from S180Input (5393 ms total)
+
+[----------] 6 tests from S180Worker
+[ RUN      ] S180Worker.ActualSealedFdEntryReachesOnlyTheSeparatelyLinkedSoftwareBackend
+[       OK ] S180Worker.ActualSealedFdEntryReachesOnlyTheSeparatelyLinkedSoftwareBackend (1237 ms)
+[ RUN      ] S180Worker.WholeSecondEpochRoundingCannotShortenTheMonotonicWindow
+[       OK ] S180Worker.WholeSecondEpochRoundingCannotShortenTheMonotonicWindow (0 ms)
+[ RUN      ] S180Worker.ImmutableRequestAndExactRuntimeScopeAreRequiredBeforeAnyOutput
+[       OK ] S180Worker.ImmutableRequestAndExactRuntimeScopeAreRequiredBeforeAnyOutput (7398 ms)
+[ RUN      ] S180Worker.WindowExpiryBootOutputRootAndActualParentCannotBeSubstituted
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage17_s180_input_test.cpp:794: Failure
+Expected: (result.status) != (0), actual: 0 vs 0
+11
+
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage17_s180_input_test.cpp:795: Failure
+Expected equality of these values:
+  result.files
+    Which is: 2
+  0U
+    Which is: 0
+11:
+
+[  FAILED  ] S180Worker.WindowExpiryBootOutputRootAndActualParentCannotBeSubstituted (8374 ms)
+[ RUN      ] S180Worker.EntryMarkerCannotBeReplayedOrBorrowNativeOutputReservation
+[       OK ] S180Worker.EntryMarkerCannotBeReplayedOrBorrowNativeOutputReservation (2487 ms)
+[ RUN      ] S180Worker.RealWorkerSinkChecksDurableCustodyBytesBeforeReturningFromAck
+[       OK ] S180Worker.RealWorkerSinkChecksDurableCustodyBytesBeforeReturningFromAck (2796 ms)
+[----------] 6 tests from S180Worker (22294 ms total)
+
+[----------] Global test environment tear-down
+[==========] 42 tests from 7 test suites ran. (30283 ms total)
+[  PASSED  ] 41 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] S180Worker.WindowExpiryBootOutputRootAndActualParentCannotBeSubstituted
+
+ 1 FAILED TEST

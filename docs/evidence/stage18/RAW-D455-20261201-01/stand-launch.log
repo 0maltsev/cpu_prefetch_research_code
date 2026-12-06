@@ -1,0 +1,6 @@
+software_probe_root=/home/omaltsev/stage18-d455-native-software-mUoZHvOE
+software_probe_exit=0
+{"elapsed_ns": 11958379284, "peak_rss_kib": 94128, "status": "PASSED_NATIVE_RETAINED_PROCESSING_TIMING_ONLY"}
+offline warmup primary reconciliation
+offline measurement primary reconciliation
+offline fixed D402 numerical processing

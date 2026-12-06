@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "variants": [
+    {
+      "build_directory": "build/stage17-s180-native/dev-gcc16",
+      "tests": [
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.AllEighteenWindowsAndEightBlocksLoadGoldenAndPreserveOffsets",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.BothOriginalEmptyArtifactsRemainEmpty",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.ChecksSecondDescriptorBeforeReadingFirstSource",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.AggregateTransientBudgetRejectsOneByteBelowExactBoundary",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.ReservedPhysicalAliasesAndPhaseAliasesRefuse",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.WritableSourceAndInvalidContextOrWindowRefuse",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.HashExtentOriginAndExpiredDeadlineRefuse",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        }
+      ]
+    },
+    {
+      "build_directory": "build/stage17-s180-native/asan-ubsan-gcc",
+      "tests": [
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.AllEighteenWindowsAndEightBlocksLoadGoldenAndPreserveOffsets",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.BothOriginalEmptyArtifactsRemainEmpty",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.ChecksSecondDescriptorBeforeReadingFirstSource",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.AggregateTransientBudgetRejectsOneByteBelowExactBoundary",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.ReservedPhysicalAliasesAndPhaseAliasesRefuse",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.WritableSourceAndInvalidContextOrWindowRefuse",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        },
+        {
+          "name": "analysis.stage18_owned_sources.Stage18PilotSources.HashExtentOriginAndExpiredDeadlineRefuse",
+          "labels": [
+            "analysis",
+            "pilot",
+            "schedule",
+            "synthetic"
+          ],
+          "timeout_seconds": 60.0
+        }
+      ]
+    }
+  ]
+}

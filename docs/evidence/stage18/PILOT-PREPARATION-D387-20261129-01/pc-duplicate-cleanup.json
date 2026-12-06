@@ -1,0 +1,36 @@
+{
+  "only_redundant_local_metadata_removed": true,
+  "raw_payloads_deleted": false,
+  "removed": [
+    {
+      "path": "build/stage18-preparation/pilot-audit.json",
+      "size_bytes": 234404,
+      "verified_copy": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/pilot-audit.json"
+    },
+    {
+      "path": "build/stage18-preparation/ctest.log",
+      "size_bytes": 499,
+      "verified_copy": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/ctest.log"
+    },
+    {
+      "path": "build/stage18-preparation/registered-checks.log",
+      "size_bytes": 665,
+      "verified_copy": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/registered-checks.log"
+    },
+    {
+      "path": "build/stage18-preparation/document-check.log",
+      "size_bytes": 2663,
+      "verified_copy": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/document-check.log"
+    },
+    {
+      "path": "build/stage18-preparation/document-baseline-check.log",
+      "size_bytes": 227,
+      "verified_copy": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/document-baseline-check.log"
+    },
+    {
+      "path": "build/stage18-preparation/pilot-audit-attempt1.json",
+      "reason": "Semantic duplicate after prerequisite field rename; final report retained",
+      "size_bytes": 234389
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "execution_authority": false,
+  "existing_window_can_be_reset": false,
+  "mandatory_prelaunch_preflight_cap_ns": 600000000000,
+  "observed_at_utc": "2026-11-25T16:41:20.522485+00:00",
+  "observed_monotonic_ns": 2061414819309757,
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "prelaunch_and_stage_caps_fit": false,
+  "remaining_window_ns": 71266521989232,
+  "stage_caps_alone_fit": false,
+  "unchanged_stage_caps_ns": 71281000000000,
+  "window_binding": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "end_monotonic_ns": 2132681341298989,
+    "start_monotonic_ns": 2046281341298989
+  }
+}

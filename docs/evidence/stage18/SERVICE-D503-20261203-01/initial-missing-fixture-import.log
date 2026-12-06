@@ -1,0 +1,148 @@
+EEEEEEEE.EEE.
+======================================================================
+ERROR: test_check_authenticates_and_closes_without_window_or_source_permission_consumption (__main__.ServiceTests.test_check_authenticates_and_closes_without_window_or_source_permission_consumption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 280, in test_check_authenticates_and_closes_without_window_or_source_permission_consumption
+    fixture=self.fixture()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+======================================================================
+ERROR: test_complete_component_imports_precede_supervised_preflight (__main__.ServiceTests.test_complete_component_imports_precede_supervised_preflight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 286, in test_complete_component_imports_precede_supervised_preflight
+    fixture=self.fixture()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+======================================================================
+ERROR: test_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run (__main__.ServiceTests.test_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 204, in test_complete_order_uses_original_window_real_native_backend_and_final_preparations_before_run
+    fixture=self.fixture()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+======================================================================
+ERROR: test_exit_authenticates_but_does_not_replay_preflight_or_start_any_window (__main__.ServiceTests.test_exit_authenticates_but_does_not_replay_preflight_or_start_any_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 302, in test_exit_authenticates_but_does_not_replay_preflight_or_start_any_window
+    fixture=self.fixture();fixture.components.exit.observe=lambda **options:dict(status='EXIT_CHECKED',**options)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+======================================================================
+ERROR: test_expired_epoch_authority_stops_before_window_and_sources (__main__.ServiceTests.test_expired_epoch_authority_stops_before_window_and_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 295, in test_expired_epoch_authority_stops_before_window_and_sources
+    fixture=self.fixture();fixture.plan['authorization']['expires_at_epoch_seconds']=int(time.time())+323120
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+======================================================================
+ERROR: test_first_body_failure_survives_restoration_source_and_admission_cleanup_failures (__main__.ServiceTests.test_first_body_failure_survives_restoration_source_and_admission_cleanup_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 232, in test_first_body_failure_survives_restoration_source_and_admission_cleanup_failures
+    fixture=self.fixture(failure='body',cleanup_failure=True)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+======================================================================
+ERROR: test_first_signal_remains_primary_when_repeated_during_body_unwind (__main__.ServiceTests.test_first_signal_remains_primary_when_repeated_during_body_unwind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 250, in test_first_signal_remains_primary_when_repeated_during_body_unwind
+    fixture=self.fixture();original=signal.getsignal(signal.SIGTERM)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+======================================================================
+ERROR: test_qualification_failure_restores_without_fork_or_execution_admission (__main__.ServiceTests.test_qualification_failure_restores_without_fork_or_execution_admission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 225, in test_qualification_failure_restores_without_fork_or_execution_admission
+    fixture=self.fixture(failure='q15')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+======================================================================
+ERROR: test_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure (__main__.ServiceTests.test_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 242, in test_repeated_cleanup_signal_cannot_skip_native_restore_or_replace_body_failure
+    fixture=self.fixture(failure='body');original=signal.getsignal(signal.SIGTERM)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+======================================================================
+ERROR: test_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances (__main__.ServiceTests.test_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 217, in test_shared_q15_end_is_not_the_near_cutoff_and_preserves_original_remaining_allowances
+    fixture=self.fixture()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+======================================================================
+ERROR: test_unauthenticated_or_incomplete_admission_never_constructs_window (__main__.ServiceTests.test_unauthenticated_or_incomplete_admission_never_constructs_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 263, in test_unauthenticated_or_incomplete_admission_never_constructs_window
+    fixture=self.fixture();fixture.admission.authenticate=lambda *arguments:(unused for unused in ()).throw(ValueError('SOFTWARE unauthenticated'))
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 201, in fixture
+    return Fixture(Path(temporary.name),**kwargs)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 58, in __init__
+    authorization=dict(issued_at_epoch_seconds=int(time.time())-1,expires_at_epoch_seconds=int(time.time())+604800))
+                                                   ^^^^
+NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.719s
+
+FAILED (errors=11)

@@ -1,0 +1,32 @@
+{
+  "capture_performed": false,
+  "exact_old_new_arithmetic_equal": true,
+  "exact_owner_bytes_equal": true,
+  "hardware_writes": 0,
+  "qualification_performed": false,
+  "result_sha256": {
+    "envelope": "0e9111ca9d22e8485646dc845ad484ee202773be2edf3723763d7a1d63b4dd02",
+    "process": "d5a093aee7a056ca90b8de358450ffef42d4de1fd1b63b5d76b600c9ac766f06",
+    "timing": "e3b7f5fb0bcdad072f8111ad83171b145099e4fd5158d806ba9f39c4cb1e6401"
+  },
+  "software_only": true,
+  "source_payload_bytes_read": 0,
+  "timings": [
+    {
+      "elapsed_ns": 22656648954,
+      "name": "original_resource_arithmetic"
+    },
+    {
+      "elapsed_ns": 361641492,
+      "name": "original_owner_encoder"
+    },
+    {
+      "elapsed_ns": 5604883282,
+      "name": "repaired_resource_arithmetic"
+    },
+    {
+      "elapsed_ns": 89531394,
+      "name": "repaired_owner_encoder"
+    }
+  ]
+}

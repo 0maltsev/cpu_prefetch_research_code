@@ -1,0 +1,22 @@
+{
+  "additional_invocations": 1,
+  "amendment": "AMEND-2.0.0-pre.3-S180-Q15-REPAIR-RESTART-v1",
+  "approved": true,
+  "automatic_retry": false,
+  "decision": "D372",
+  "execution_authority": false,
+  "fresh_verification_and_qualification_authorized": true,
+  "measurement_captures": 180,
+  "new_window_authorized": true,
+  "operational_cap_seconds": 86400,
+  "owner_answer": "approve",
+  "phase18_authority": false,
+  "proposal": {
+    "path": "docs/decisions/0372-s180-q15-repair-restart-window-proposal.md",
+    "sha256": "3b831a12668e1814417051c6b644536228aca6aba3b38a2fd7ba654fc24c9b2e",
+    "size_bytes": 4001
+  },
+  "recorded_at_utc": "2026-11-25T04:23:16.339265+00:00",
+  "source_generation_authorized": false,
+  "verification_and_sealing_cap_seconds": 14400
+}

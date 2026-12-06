@@ -1,0 +1,29 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 476
+    Start 476: analysis.stage18_reference_join_native
+
+476: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_reference_join_tests
+476: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+476: Test timeout computed to be: 120
+476: independent reference joined reconstruction: PASS (37 checks)
+1/1 Test #476: analysis.stage18_reference_join_native ...   Passed    0.37 sec
+
+The following tests passed:
+	analysis.stage18_reference_join_native
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+analysis     =   0.37 sec*proc (1 test)
+archive      =   0.37 sec*proc (1 test)
+synthetic    =   0.37 sec*proc (1 test)
+
+Total Test time (real) =   0.40 sec

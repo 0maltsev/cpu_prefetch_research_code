@@ -1,0 +1,441 @@
+.FEEEE.EEEEEEEFFFFFEE.EE.E..E.EEEEE......................................s
+======================================================================
+ERROR: test_actual_pidfd_must_report_worker_exit_after_systemd_stop (test_stage18_demo_platform_v1.PlatformTests.test_actual_pidfd_must_report_worker_exit_after_systemd_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 381, in test_actual_pidfd_must_report_worker_exit_after_systemd_stop
+    owned,pid=self.child_fixture();(self.cg/'cgroup.procs').write_text(str(pid)+'\n')
+              ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 355, in child_fixture
+    owned=self.prepare({k:image for k in platform.ROLES});r,w=os.pipe();ready,notify=os.pipe();pid=os.fork()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_actual_staged_source_and_asset_closure_is_checked_and_pinned (test_stage18_demo_platform_v1.PlatformTests.test_actual_staged_source_and_asset_closure_is_checked_and_pinned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 318, in test_actual_staged_source_and_asset_closure_is_checked_and_pinned
+    with patch.object(platform,'_recovery_dependencies',self.real_dependencies):owned=self.prepare()
+                                                                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_capture359_allowed_but360_stops_without_retry (test_stage18_demo_platform_v1.PlatformTests.test_capture359_allowed_but360_stops_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 220, in test_capture359_allowed_but360_stops_without_retry
+    owned=self.prepare();self.assertEqual(owned.check(boundary='AFTER_CAPTURE',ordinal=359)['execution_ordinal'],359)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_changed_control_latches_even_after_value_is_repaired (test_stage18_demo_platform_v1.PlatformTests.test_changed_control_latches_even_after_value_is_repaired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 149, in test_changed_control_latches_even_after_value_is_repaired
+    owned=self.prepare();self.control.write_text('1\n')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_durable_owner_intent_and_bound_lease_precede_actual_control_write (test_stage18_demo_platform_v1.PlatformTests.test_durable_owner_intent_and_bound_lease_precede_actual_control_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 130, in test_durable_owner_intent_and_bound_lease_precede_actual_control_write
+    with patch.object(platform._Control,'write',write):owned=self.prepare()
+                                                             ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_emitted_owner_observation_and_restoration_match_closed_schema (test_stage18_demo_platform_v1.PlatformTests.test_emitted_owner_observation_and_restoration_match_closed_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 262, in test_emitted_owner_observation_and_restoration_match_closed_schema
+    owned=self.prepare();validator.validate(owned.owner);validator.validate(owned.check(boundary='BEFORE_RELEASE',ordinal=0))
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_escaped_recorded_worker_prevents_recovery_even_with_empty_partition (test_stage18_demo_platform_v1.PlatformTests.test_escaped_recorded_worker_prevents_recovery_even_with_empty_partition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 374, in test_escaped_recorded_worker_prevents_recovery_even_with_empty_partition
+    owned,pid=self.child_fixture();real_start=platform._live_start
+              ~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 355, in child_fixture
+    owned=self.prepare({k:image for k in platform.ROLES});r,w=os.pipe();ready,notify=os.pipe();pid=os.fork()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_exact_hardware_and_original_one_restore_then_durable_lease_clear (test_stage18_demo_platform_v1.PlatformTests.test_exact_hardware_and_original_one_restore_then_durable_lease_clear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 135, in test_exact_hardware_and_original_one_restore_then_durable_lease_clear
+    owned=self.prepare()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_expired_guard_cannot_resume_but_mandatory_restore_can_complete (test_stage18_demo_platform_v1.PlatformTests.test_expired_guard_cannot_resume_but_mandatory_restore_can_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 195, in test_expired_guard_cannot_resume_but_mandatory_restore_can_complete
+    owned=self.prepare();owned.guard.deadline_ns=time.monotonic_ns()-1
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_failed_os_restore_keeps_compaction_lease_and_original_error (test_stage18_demo_platform_v1.PlatformTests.test_failed_os_restore_keeps_compaction_lease_and_original_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 163, in test_failed_os_restore_keeps_compaction_lease_and_original_error
+    owned=self.prepare()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_failed_worker_registration_latches_platform_failure (test_stage18_demo_platform_v1.PlatformTests.test_failed_worker_registration_latches_platform_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 347, in test_failed_worker_registration_latches_platform_failure
+    owned=self.prepare()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_live_owner_cannot_be_recovered (test_stage18_demo_platform_v1.PlatformTests.test_live_owner_cannot_be_recovered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 225, in test_live_owner_cannot_be_recovered
+    owned=self.prepare();owned.guard.unlock()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_live_partition_prevents_any_msr_or_control_restoration (test_stage18_demo_platform_v1.PlatformTests.test_live_partition_prevents_any_msr_or_control_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 170, in test_live_partition_prevents_any_msr_or_control_restoration
+    owned=self.prepare();(self.cg/'cgroup.procs').write_text('70009\n');self.set_value(0,15)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_missing_recovery_implementation_is_rejected_before_activation (test_stage18_demo_platform_v1.PlatformTests.test_missing_recovery_implementation_is_rejected_before_activation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 311, in test_missing_recovery_implementation_is_rejected_before_activation
+    with patch.object(platform,'_recovery_dependencies',self.real_dependencies),self.assertRaises(FileNotFoundError):self.prepare()
+                                                                                                                     ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_missing_supervision_or_monitoring_rejected_before_control_changes (test_stage18_demo_platform_v1.PlatformTests.test_missing_supervision_or_monitoring_rejected_before_control_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 203, in test_missing_supervision_or_monitoring_rejected_before_control_changes
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_observed_zero_prestate_never_becomes_one (test_stage18_demo_platform_v1.PlatformTests.test_observed_zero_prestate_never_becomes_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 145, in test_observed_zero_prestate_never_becomes_one
+    self.control.write_text('0\n');owned=self.prepare();self.assertEqual(owned.owner['control_prestate'],0)
+                                         ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_replaced_control_inode_stops_guard_and_leaves_prior_evidence (test_stage18_demo_platform_v1.PlatformTests.test_replaced_control_inode_stops_guard_and_leaves_prior_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 268, in test_replaced_control_inode_stops_guard_and_leaves_prior_evidence
+    owned=self.prepare();self.control.rename(self.root/'old-control');self.control.write_text('0\n')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_setup_failure_with_failed_os_cleanup_leaves_lease_occupied (test_stage18_demo_platform_v1.PlatformTests.test_setup_failure_with_failed_os_cleanup_leaves_lease_occupied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 298, in test_setup_failure_with_failed_os_cleanup_leaves_lease_occupied
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_setup_receipt_failure_restores_whole_platform_before_clearing_lease (test_stage18_demo_platform_v1.PlatformTests.test_setup_receipt_failure_restores_whole_platform_before_clearing_lease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 287, in test_setup_receipt_failure_restores_whole_platform_before_clearing_lease
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_tampered_owner_or_replaced_control_cannot_continue (test_stage18_demo_platform_v1.PlatformTests.test_tampered_owner_or_replaced_control_cannot_continue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 175, in test_tampered_owner_or_replaced_control_cannot_continue
+    owned=self.prepare();p=platform.ROOT/'owner.json';p.chmod(0o600);p.write_bytes(p.read_bytes()+b' ')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_unknown_task_blocks_recovery_without_stopping_unit_or_releasing_lease (test_stage18_demo_platform_v1.PlatformTests.test_unknown_task_blocks_recovery_without_stopping_unit_or_releasing_lease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 249, in test_unknown_task_blocks_recovery_without_stopping_unit_or_releasing_lease
+    owned=self.prepare();owned.guard.unlock();(self.cg/'cgroup.procs').write_text('70009\n')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+ERROR: test_unrelated_msr_change_never_overwritten_and_lease_stays_occupied (test_stage18_demo_platform_v1.PlatformTests.test_unrelated_msr_change_never_overwritten_and_lease_stays_occupied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 156, in test_unrelated_msr_change_never_overwritten_and_lease_stays_occupied
+    owned=self.prepare();self.set_value(8,0x10000|15);self.set_value(1,15)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 97, in prepare
+    supervision=platform.verify_supervision(recovery_script=self.image,deadline_ns=self.f.scope['window_end_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 273, in verify_supervision
+    need(Path(sys.executable).resolve()==PYTHON.resolve(),'actual controller/recovery interpreter differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+======================================================================
+FAIL: test_actual_owner_process_death_recovers_exact_prestate_and_empty_lease (test_stage18_demo_platform_v1.PlatformTests.test_actual_owner_process_death_recovers_exact_prestate_and_empty_lease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 238, in test_actual_owner_process_death_recovers_exact_prestate_and_empty_lease
+    _,status=os.waitpid(pid,0);self.assertEqual(os.waitstatus_to_exitcode(status),0)
+                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 31 != 0
+
+======================================================================
+FAIL: test_import_shadow_packages_bytecode_and_writable_directories_block_activation (test_stage18_demo_platform_v1.PlatformTests.test_import_shadow_packages_bytecode_and_writable_directories_block_activation) (kind='package')
+----------------------------------------------------------------------
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 337, in test_import_shadow_packages_bytecode_and_writable_directories_block_activation
+    self.assertRaisesRegex(platform.Error,'recovery import namespace'):
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "recovery import namespace" does not match "Stage18 demo platform: actual controller/recovery interpreter differs"
+
+======================================================================
+FAIL: test_import_shadow_packages_bytecode_and_writable_directories_block_activation (test_stage18_demo_platform_v1.PlatformTests.test_import_shadow_packages_bytecode_and_writable_directories_block_activation) (kind='bytecode')
+----------------------------------------------------------------------
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 337, in test_import_shadow_packages_bytecode_and_writable_directories_block_activation
+    self.assertRaisesRegex(platform.Error,'recovery import namespace'):
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "recovery import namespace" does not match "Stage18 demo platform: actual controller/recovery interpreter differs"
+
+======================================================================
+FAIL: test_import_shadow_packages_bytecode_and_writable_directories_block_activation (test_stage18_demo_platform_v1.PlatformTests.test_import_shadow_packages_bytecode_and_writable_directories_block_activation) (kind='directory')
+----------------------------------------------------------------------
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 337, in test_import_shadow_packages_bytecode_and_writable_directories_block_activation
+    self.assertRaisesRegex(platform.Error,'recovery import namespace'):
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "recovery import namespace" does not match "Stage18 demo platform: actual controller/recovery interpreter differs"
+
+======================================================================
+FAIL: test_import_shadow_packages_bytecode_and_writable_directories_block_activation (test_stage18_demo_platform_v1.PlatformTests.test_import_shadow_packages_bytecode_and_writable_directories_block_activation) (kind='root-module')
+----------------------------------------------------------------------
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 337, in test_import_shadow_packages_bytecode_and_writable_directories_block_activation
+    self.assertRaisesRegex(platform.Error,'recovery import namespace'):
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "recovery import namespace" does not match "Stage18 demo platform: actual controller/recovery interpreter differs"
+
+======================================================================
+FAIL: test_lease_replaced_between_capsule_and_lock_rejects_before_control_mutation (test_stage18_demo_platform_v1.PlatformTests.test_lease_replaced_between_capsule_and_lock_rejects_before_control_mutation)
+----------------------------------------------------------------------
+stage18_demo_platform_v1.Error: Stage18 demo platform: actual controller/recovery interpreter differs
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_platform_v1.py", line 189, in test_lease_replaced_between_capsule_and_lock_rejects_before_control_mutation
+    with patch.object(platform._Lease,'lock',replaced),self.assertRaisesRegex(platform.Error,'lease inode changed'):
+                                                       ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "lease inode changed" does not match "Stage18 demo platform: actual controller/recovery interpreter differs"
+
+----------------------------------------------------------------------
+Ran 70 tests in 14.953s
+
+FAILED (failures=6, errors=22, skipped=1)

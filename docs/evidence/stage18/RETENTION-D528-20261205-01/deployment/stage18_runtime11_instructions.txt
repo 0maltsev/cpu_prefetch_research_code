@@ -1,0 +1,138 @@
+Runtime11 / D528 — PREPARED DRAFT, NOT FROZEN
+
+Six matched /tmp-only artifacts:
+  /tmp/qualify_stage18_operator_d528.py
+  /tmp/install_stage18_operator_d528.py
+  /tmp/check_stage18_service_d528.py
+  /tmp/arm_stage18_restart_d528.py
+  /tmp/start_stage18_service_d528.py
+  /tmp/capture_stage18_restart_d528.py
+
+Review/preparation:
+  /tmp/stage18_runtime11_review.json
+  /tmp/prepare_stage18_runtime11_scripts.py
+  /tmp/review_stage18_runtime11_draft.py
+
+All six compile and explicitly refuse operational execution while the actual-wire
+checkpoint-retention test contract and Main integration await final review.
+No source edits, git, native code, root/stand, SSH or experiment execution occurred.
+Only script generation, syntax compilation and read-only source/AST review ran.
+No failed raw payload bytes were opened, copied to PC/stage or deleted.
+
+Active namespace
+
+  stage operator-d528-20261205-11
+  package /opt/cpu-prefetch-stage18-demo-11
+  recovery /run/cpu-prefetch-stage18-demo-operator-11
+  operator cpu-prefetch-stage18-demo-operator-11.service
+  observer cpu-prefetch-stage18-demo-exit-11.service
+  isolation cpu-prefetch-recovery-stage18-demo-11.service
+  campaign /var/lib/cpu-prefetch-stage18/stage18-demo-11
+  plan config/stage18/candidates/demo360-restart11-20261205/service-plan.json
+
+Unchanged contracts
+
+Profile5/plan3; mandatory worker and runner CLI throughout check/start/arm/capture;
+native revision aaac33b769c525698e450766a400c70fc6b21815;
+worker e203ea50b2b475f831911168fbb108dedf3e3bc5;
+runner9fc6e444ac38d9b8c2d7bbf1996956269dd51f84;
+clock5f7b1e85ad48479f8b148b472c5920dda9db7e52.
+All14 production images stay unchanged:11 legacy, worker, runner, clock.
+Reuse D527 runner/Q15 probe fixture manifests, D526 worker/publication fixture
+manifests, D522 clock helper/fixture manifests. No native rebuild or new native
+image/fixture/revision is introduced. Actual image/source/archive digests remain
+separate inputs, never inferred from revision alone.
+
+All41 existing SOFTWARE label identities, mandatory Store/native-prestart cases,
+Q15 six mandatory cases/22 run/22 passed/no skips, and publication three cases
+without --demo remain. Verified software-runtime libraries stay:
+  libgtest.so.1.17.0 size489544
+    9c7810a49c91f259b87432fcddb791723cca25dbd6ca432e4a5fbad59524f9be
+  libgtest_main.so.1.17.0 size14208
+    64c48e810e47b4763e5d99eea00f09ff6f0ce605b4e72751407073094204b4e1
+Preserve the pre-provisioned LICENSE. Software library paths apply only to
+SOFTWARE fixture labels/loader rows; production and old packages remain untouched.
+
+Runtime11 continues the same360 captures/96h ceiling/323120s finite watchdog,
+all zero/correctness/loss/custody gates and no automatic retry/top-up/source redraw.
+Replay the same original72 runtime04 sources under fresh11 ownership. Preserve
+campaigns/reservations/signatures01–10, all raw and failed native evidence,
+D513/D521 diagnostics, D524 custody and every historical stopped identity.
+Source authority stays04. Do not rerun Stage17.
+
+Corrected actual runtime10 history — EXACT96 epochs
+
+Pin source: build/stage18-retention-d528/predecessor-pins.json.
+The corrected file contains19 metadata pins INCLUDING exit/preparation.json,
+six raw size/hash bindings and a reservation hash. These are embedded into the
+qualifier/installer; deployment does not require the local build pin file.
+Old70 +19 metadata +6 raw +1 reservation =96, checked as an exact set and count.
+
+Main exports HANDOFF_STOPPED_ATTEMPT=DATA/'stage18-demo-10',
+HANDOFF_STOPPED_FILES (19), HANDOFF_STOPPED_RAW (6),
+HANDOFF_STOPPED_SOURCE_ADMISSION_SHA and _handoff_stopped_attempt(probe,deadline).
+Installer calls that helper immediately after _q15_stopped_attempt and all prior
+history helpers, using their shared deadline. Epoch labels are:
+  handoff10/<metadata filename>
+  handoff10-raw/<raw filename>
+  handoff10-reservation
+
+Runtime10 original invocation38b55c5737ea42e989a9a5caee40daec is failed,
+MainPID=ControlPID=0, unit exit1. Its native process was terminated-15, group gone
+and normal restoration verified; unit status1 is distinct from native return-15.
+The actual start grant and first warmup/measurement happened. Six raw originals
+were published before the controller rejected retention; zero captures were
+acknowledged and no Store transaction completed. This is not a prestart failure.
+
+Native inventory is exactly10 files:4 pinned native metadata JSON plus6 raw
+originals, NO session ledger. Raw bindings total758324765 bytes. Main's helper
+must hash each raw file in place once with _hash_file and retain epochs; no raw
+payload is copied to the PC, operator source archive or staging package, and
+no failed prefix is removed. Script preparation reads metadata pins only.
+
+IMPORTANT corrected directories: final EXISTS EMPTY; exit EXISTS with exactly
+the pinned preparation.json. There is no final completion/exit completion.
+The earlier absence assumption was wrong and is not implemented. Store retains
+scope.json and owner.lock plus seven empty transaction directories. Main's helper
+must check protected directories, exact inventories, scope/grant/failure and actual
+restoration without adopting any closed historical physical owner.
+
+Pending actual-wire test integration and final freeze
+
+Main's Python-only repair includes the existing source_loading_ns20s in the
+parent retention ceiling540s; the child's original absolute end is unchanged.
+The installer binds the sum of source_loading_ns, worker_ns, checkpoint_ns and
+feedback_ns to540s. No native/protocol/hardware/scientific behavior is changed
+by this preparation. Main owns source/ADR and proof of that implementation.
+
+Main/Turing still supplies the exact actual-wire Python test module, mandatory
+case names and CLI/codec arguments. Do not invent a native fixture or run an
+extra experiment. Proposed additional label identities, when approved, are
+checkpoint_retention-normal/debug, after q15_boundary modes and before the final
+protocol/self-test/loader. That would make43 labels; final count remains unset
+until the contract arrives. Existing41 label identities stay retained.
+
+The preparation generator accepts the settled contract in
+/tmp/runtime11-checkpoint-retention-contract.json with:
+  test_file: archive-relative tests/*.py
+  cases: exact [ClassName.test_method, ...] required to print one successful line
+  codec_arguments: true/false
+  extra_arguments: optional literal argv list
+This is preparation metadata, not runtime dynamic configuration. The generated
+qualifier runs the full file with -v in normal/debug, requires every named case
+once successful, and records the observed unittest count without guessing it.
+Installer independently checks exact argv, names/counts and successful output;
+armer binds those requirements through installation. Missing/skipped/failed cases
+reject qualification. No such test command is inserted while the contract is absent.
+
+Before enabling/final freeze: integrate the actual-wire test contract, verify
+Main HANDOFF_STOPPED constants/helper against these19+6+1 pins, namespace11,
+authority12/source-permission11, and the actual parent budget repair. Then perform
+fresh focused bindings/source review, regenerate the matched wrapper pin and
+record final script hashes. Root96-epoch verification, SOFTWARE qualification,
+actual no-Window admission and calendar ETA remain Main's later stand work.
+
+No production execution sequence is supplied for these blocked drafts. No root,
+stand, SSH, git, native, deployment or experiment action is authorized by merely
+preparing these files. Existing user authorization for one fresh11 remains with
+Main's ordinary release/admission workflow; no additional approval is requested.

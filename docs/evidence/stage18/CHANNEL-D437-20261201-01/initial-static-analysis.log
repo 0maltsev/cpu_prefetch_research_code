@@ -1,0 +1,27 @@
+48 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_checkpoint_channel.cpp:134:14: error: 2 adjacent parameters of 'ready' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters,-warnings-as-errors]
+  134 |   void ready(short event, std::uint64_t deadline) {
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_checkpoint_channel.cpp:134:20: note: the first parameter in the range is 'event'
+  134 |   void ready(short event, std::uint64_t deadline) {
+      |                    ^~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_checkpoint_channel.cpp:134:41: note: the last parameter in the range is 'deadline'
+  134 |   void ready(short event, std::uint64_t deadline) {
+      |                                         ^~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_checkpoint_channel.cpp:134:14: note: 
+  134 |   void ready(short event, std::uint64_t deadline) {
+      |              ^
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_checkpoint_channel.cpp:134:27: note: 'short' and 'std::uint64_t' may be implicitly converted: 'short' -> 'std::uint64_t' (as 'unsigned long'), 'std::uint64_t' (as 'unsigned long') -> 'short'
+  134 |   void ready(short event, std::uint64_t deadline) {
+      |                           ^
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_checkpoint_channel.cpp:176:63: error: the parameter 'identity' of type 'PilotCheckpointIdentity' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param,-warnings-as-errors]
+  176 | auto PilotCheckpointChannel::exchange(PilotCheckpointIdentity identity,
+      |                                                               ^
+      |                                       const                  &
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_checkpoint_channel.cpp:177:64: error: the parameter 'checkpoint' of type 'stage17::ArtifactBinding' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param,-warnings-as-errors]
+  177 |                                       stage17::ArtifactBinding checkpoint,
+      |                                                                ^
+      |                                       const                   &
+Suppressed 45 warnings (45 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+3 warnings treated as errors

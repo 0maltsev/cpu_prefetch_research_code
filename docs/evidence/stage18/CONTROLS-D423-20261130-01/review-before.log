@@ -1,0 +1,68 @@
+FFFFFFF
+======================================================================
+FAIL: test_cpu_indices_fit_native_u32_and_declared_affinity_storage_before_legacy (__main__.ControlsTests.test_cpu_indices_fit_native_u32_and_declared_affinity_storage_before_legacy) (cpu=1099511627776)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_controls_v1.py", line 214, in test_cpu_indices_fit_native_u32_and_declared_affinity_storage_before_legacy
+    with self.subTest(cpu=cpu),self.assertRaises(controls.Error):self.resource_call(g,r,h,cpus)
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_cpu_indices_fit_native_u32_and_declared_affinity_storage_before_legacy (__main__.ControlsTests.test_cpu_indices_fit_native_u32_and_declared_affinity_storage_before_legacy) (cpu=1000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_controls_v1.py", line 214, in test_cpu_indices_fit_native_u32_and_declared_affinity_storage_before_legacy
+    with self.subTest(cpu=cpu),self.assertRaises(controls.Error):self.resource_call(g,r,h,cpus)
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_native_placement_and_controller_constraints_are_not_just_self_consistency (__main__.ControlsTests.test_native_placement_and_controller_constraints_are_not_just_self_consistency) (mutant='near')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_controls_v1.py", line 223, in test_native_placement_and_controller_constraints_are_not_just_self_consistency
+    with self.subTest(mutant=mutant),self.assertRaises(controls.Error):self.resource_call(g,r)
+                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_native_placement_and_controller_constraints_are_not_just_self_consistency (__main__.ControlsTests.test_native_placement_and_controller_constraints_are_not_just_self_consistency) (mutant='shared')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_controls_v1.py", line 223, in test_native_placement_and_controller_constraints_are_not_just_self_consistency
+    with self.subTest(mutant=mutant),self.assertRaises(controls.Error):self.resource_call(g,r)
+                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_native_placement_and_controller_constraints_are_not_just_self_consistency (__main__.ControlsTests.test_native_placement_and_controller_constraints_are_not_just_self_consistency) (mutant='controller')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_controls_v1.py", line 223, in test_native_placement_and_controller_constraints_are_not_just_self_consistency
+    with self.subTest(mutant=mutant),self.assertRaises(controls.Error):self.resource_call(g,r)
+                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_native_placement_and_controller_constraints_are_not_just_self_consistency (__main__.ControlsTests.test_native_placement_and_controller_constraints_are_not_just_self_consistency) (mutant='node')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_controls_v1.py", line 223, in test_native_placement_and_controller_constraints_are_not_just_self_consistency
+    with self.subTest(mutant=mutant),self.assertRaises(controls.Error):self.resource_call(g,r)
+                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_last_producer_completion_cannot_precede_last_original_due_arrival (__main__.ControlsTests.test_last_producer_completion_cannot_precede_last_original_due_arrival)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_controls_v1.py", line 230, in test_last_producer_completion_cannot_precede_last_original_due_arrival
+    with self.assertRaises(controls.Error):self.run_case()
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 19.712s
+
+FAILED (failures=7)

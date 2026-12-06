@@ -1,0 +1,146 @@
+{
+  "backend_stream_spans_ns": {
+    "native": 8850143869,
+    "reference": 9204205343
+  },
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "cpu_seconds": 31.665582,
+  "decoder_generator_inclusive_ns": {
+    "native": 17143800740,
+    "reference": 17851384113
+  },
+  "elapsed_ns": 33211554966,
+  "exact_original_decodes_by_backend": {
+    "native": 8,
+    "reference": 8
+  },
+  "execution_authority": false,
+  "full_d444_lifecycle_timed": false,
+  "historical_capture_ordinal": 1,
+  "historical_data_changed": false,
+  "independent_join_profile": {
+    "image_sha256": "274d273979a8c6a8d2e82cffb4d734ae340a1ee78124c484ed6ca80ae7ad3cb3",
+    "profile": "STAGE18-JOINED-FROM-S180-PRIMARY-REFERENCE-v1"
+  },
+  "joined": [
+    {
+      "artifact_id": "D446/historical-e1/joined/warmup",
+      "phase": "warmup",
+      "run_id": "CPU-PREFETCH-V5-D310-S180-1:C063:R000:WARMUP",
+      "sha256": "d22762ef4e59f2326992e08d48959cb09b9cd5e9e2c66dffaf30df5c0585a0c7",
+      "size_bytes": 500699760
+    },
+    {
+      "artifact_id": "D446/historical-e1/joined/measurement",
+      "phase": "measurement",
+      "run_id": "CPU-PREFETCH-V5-D310-S180-1:C063:R000",
+      "sha256": "6a819e9075c28532f3bc67b3653bc52d4428a0ca00d95e54a5000d69ce6fa496",
+      "size_bytes": 100011120
+    }
+  ],
+  "joined_canonical_bytes_per_sweep": 600710880,
+  "legacy_le_schedules_retained_as_original_bytes": true,
+  "new_research_measurements": 0,
+  "observed_cpus": [
+    2
+  ],
+  "old_original_epochs_unchanged": true,
+  "original_archives_fully_reconstructed": 8,
+  "original_be_dependencies_timed": false,
+  "original_canonical_bytes": 790649218,
+  "originals": [
+    {
+      "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e1-warmup-consumer.bin",
+      "sha256": "eb036728b995a66bd0b038955c58c9a7892936d183bd9a074532181f86f6a4db",
+      "size_bytes": 267039872
+    },
+    {
+      "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e1-measurement-producer.bin",
+      "sha256": "505a0b3b575eb942e920c9ae686c36903fc075d6bd2ee446e0070827a2214115",
+      "size_bytes": 70007784
+    },
+    {
+      "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e1-node-order.bin",
+      "sha256": "314560888cbd1d0ca9464cc91ae0f2d6ea710f6f2c64a93de1ebaa7b653d4a41",
+      "size_bytes": 4104
+    },
+    {
+      "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e1-warmup-schedule.bin",
+      "sha256": "3ef7e68cefd8efcb8959b63481eb3e900d930dd5da0c7fc47751c954221af57d",
+      "size_bytes": 16690000
+    },
+    {
+      "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e1-measurement-schedule.bin",
+      "sha256": "f1bb34c072b62f8e89ad2c65a3e66ef2a00970f60fb5e6db82a7fd1ac7445c46",
+      "size_bytes": 3333704
+    },
+    {
+      "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e1-warmup-producer.bin",
+      "sha256": "644e1c78b0681b7de69936aa3018dc04b78c50367ddee463ff275cf2547e829a",
+      "size_bytes": 350490000
+    },
+    {
+      "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e1-control.json",
+      "sha256": "ddd27545f3f973173886d4ca9c3fb6e60962ec8ee8740ab349c43a98dbde41e8",
+      "size_bytes": 29744490
+    },
+    {
+      "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e1-measurement-consumer.bin",
+      "sha256": "15cc9443818a686dba8fcd8c412724f0f94d0c0c1cb54fd4ba6be639d495675b",
+      "size_bytes": 53339264
+    }
+  ],
+  "package_manifest_sha256": "94f3641b976093a8f0c9616de2489c85e5eb7728627c940e1c60e06c530f835c",
+  "peak_rss_kib": 92976,
+  "phase18_authority": false,
+  "profile": {
+    "checksum": 1,
+    "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZIGZAG-BYTEPLANES8-ZSTD157-L3-W22-REFNATIVE-NATIVEJOIN-v4",
+    "content_size": 1,
+    "dictionary_id": 0,
+    "implementation_sha256": "a77f7ec34a707d20ae458c2b72e13380d27565d686dcf023d135b70a34da65f3",
+    "joined_image_sha256": "0d6f1a324ad37287d044c83ce7b571590a1477a1bb280649d03e8d4c45dd8754",
+    "joined_implementation_sha256": "a77f7ec34a707d20ae458c2b72e13380d27565d686dcf023d135b70a34da65f3",
+    "joined_reconstruction_profile": "STAGE18-JOINED-FROM-S180-PRIMARY-NATIVE-v1",
+    "level": 3,
+    "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+    "reference_backend": "SEPARATE-COLUMN-SUM-CLOCK-INVERSE-v1",
+    "reference_image_sha256": "a18e7190b1a680b058fd6244ff323b9102b5d8ca397760ca634e39071d1b371c",
+    "reference_implementation_sha256": "a77f7ec34a707d20ae458c2b72e13380d27565d686dcf023d135b70a34da65f3",
+    "window_log": 22,
+    "worker_threads": 1,
+    "zigzag_image_sha256": "317390e9a5b7398a76c8e8239f1fefb9218dd4c7fef9cc060b8974197c248f37",
+    "zigzag_implementation_sha256": "a77f7ec34a707d20ae458c2b72e13380d27565d686dcf023d135b70a34da65f3",
+    "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+    "zstd_version": "1.5.7"
+  },
+  "publication_ns": 7155752935,
+  "raw_copied_to_pc": false,
+  "release_authority": false,
+  "requested_cpu": 2,
+  "schema_version": "cpu-prefetch-stage18-d446-retained-byte-timing/1",
+  "scientific_validation_performed": false,
+  "software_store_execution_ordinal": 0,
+  "source_family_report_sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+  "source_generation_performed": false,
+  "source_plan_sha256": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190",
+  "source_publication_sha256": "dea2bb06d7f3b691ce6bb63dfad79f7f6ffa3189e56847546111612027737c9a",
+  "source_revision": "11d48729e31884c246de022027f046d119dd4378",
+  "staging_ns": 6221797948,
+  "status": "VERIFIED_BYTES_ONLY",
+  "store_accounting": {
+    "archive_bytes": 35401728,
+    "archive_files": 18,
+    "capture_validity_verified": false,
+    "execution_authority": false,
+    "measurement_authority": false,
+    "phase18_authority": false,
+    "release_authority": false,
+    "unreleased_original_bytes": 790675456,
+    "unreleased_original_files": 8,
+    "whole_pilot_resources_qualified": false,
+    "workspace_limit_bytes": 549755813888
+  },
+  "verification_ns": 18076666653,
+  "whole_campaign_eta_qualified": false
+}

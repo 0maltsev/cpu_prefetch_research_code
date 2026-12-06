@@ -1,0 +1,19 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+[1/6] Building CXX object CMakeFiles/cpu_prefetch_stage18_byteplane_native.dir/tools/stage18_byteplanes_native_v1.cpp.o
+[2/6] Building CXX object CMakeFiles/cpu_prefetch_stage18_byteplane_native.dir/tools/stage17_archive_inverse_native_v1.cpp.o
+[3/6] Linking CXX shared library libcpu_prefetch_stage18_byteplane_native.so
+[4/6] Building CXX object CMakeFiles/cpu_prefetch_stage18_byteplane_native_tests.dir/tests/stage18_byteplanes_native_test.cpp.o
+FAILED: [code=1] CMakeFiles/cpu_prefetch_stage18_byteplane_native_tests.dir/tests/stage18_byteplanes_native_test.cpp.o 
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++   -g -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -MD -MT CMakeFiles/cpu_prefetch_stage18_byteplane_native_tests.dir/tests/stage18_byteplanes_native_test.cpp.o -MF CMakeFiles/cpu_prefetch_stage18_byteplane_native_tests.dir/tests/stage18_byteplanes_native_test.cpp.o.d -o CMakeFiles/cpu_prefetch_stage18_byteplane_native_tests.dir/tests/stage18_byteplanes_native_test.cpp.o -c /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_byteplanes_native_test.cpp
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_byteplanes_native_test.cpp: In function ‘void {anonymous}::roundtrips()’:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_byteplanes_native_test.cpp:61:43: error: conversion from ‘unsigned int’ to ‘unsigned char’ may change value [-Werror=conversion]
+   61 |   for (const unsigned char base : {0U, 24U})
+      |                                           ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_byteplanes_native_test.cpp:63:50: error: conversion from ‘unsigned int’ to ‘unsigned char’ may change value [-Werror=conversion]
+   63 |       for (const unsigned char row : {0U, 8U, 16U})
+      |                                                  ^
+cc1plus: all warnings being treated as errors
+ninja: build stopped: subcommand failed.

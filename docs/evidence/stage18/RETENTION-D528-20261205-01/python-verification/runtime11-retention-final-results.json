@@ -1,0 +1,89 @@
+{
+  "actual_failure_root_cause": "parent retention maximum omitted source_loading_ns while native original feedback deadline includes it; caller-only composed bound repair",
+  "checks": [
+    {
+      "log": "/tmp/runtime11-retention-service-normal.log",
+      "mode": "normal",
+      "status": "PASS",
+      "suite": "service",
+      "tests": 22
+    },
+    {
+      "log": "/tmp/runtime11-retention-service-debug.log",
+      "mode": "debug",
+      "status": "PASS",
+      "suite": "service",
+      "tests": 22
+    },
+    {
+      "log": "/tmp/runtime11-retention-wire-qualified-normal.log",
+      "mode": "normal",
+      "status": "PASS",
+      "suite": "retention-wire",
+      "tests": 4
+    },
+    {
+      "log": "/tmp/runtime11-retention-wire-qualified-debug.log",
+      "mode": "debug",
+      "status": "PASS",
+      "suite": "retention-wire",
+      "tests": 4
+    }
+  ],
+  "clocks": "real MONOTONIC except explicitly mocked expiry negative; original native end is never shifted",
+  "commands": "/tmp/runtime11-retention-wire-qualified-command.json",
+  "git_commands": 0,
+  "hardware_operations": 0,
+  "native_builds": 0,
+  "native_sanitizers_not_required": true,
+  "negative_rejections_preserve_raw_and_send_no_ack": true,
+  "no_native_or_cpp_edits": true,
+  "no_production_edits": true,
+  "operational_window_started": false,
+  "original_red": "/tmp/runtime11-retention-service-red-fixed.log",
+  "original_service_copy": "/tmp/runtime11-retention-original-service.py",
+  "owned_sources_frozen": true,
+  "peer": {
+    "main_owned_manifest": "docs/evidence/stage18/RETENTION-D528-20261205-01/software-peers.json",
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_stage18_demo_checkpoint_peer",
+    "rebuilt_by_this_owner": false,
+    "sha256": "41a0d6cd416808b86231dc2b06fb0270a19305bf8d6167031fdaedf2e841837a",
+    "size_bytes": 248208,
+    "unchanged_software_fixture": true
+  },
+  "running_sessions": 0,
+  "scientific_measurements": 0,
+  "service_actual_plan_durations_seconds": {
+    "checkpoint": 400,
+    "expected_composed": 540,
+    "feedback": 20,
+    "old_incorrect_composed": 520,
+    "source_loading": 20,
+    "worker": 100
+  },
+  "service_case": "ServiceTests.test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds",
+  "software_fixture_only": true,
+  "source_hashes": {
+    "tests/test_stage18_demo_retention_budget_v1.py": "5b7935b98ac038b959b35721ce436cfc25446bfc8249e461574bcf9f9176fec7",
+    "tests/test_stage18_demo_service_v1.py": "68a635ffa8aeb037c7bbb16a2b99d44a17fa69ba8c4785c36a0f18a80c718cbf"
+  },
+  "ssh_commands": 0,
+  "status": "PASS",
+  "total_passing_test_executions": 52,
+  "wire_case_names": [
+    "RetentionBudgetTests.test_early_checkpoint_archives_releases_and_acks_same_original_deadline",
+    "RetentionBudgetTests.test_request_beyond_finite_composed_bound_rejects_without_ack",
+    "RetentionBudgetTests.test_request_beyond_caller_deadline_rejects_without_ack",
+    "RetentionBudgetTests.test_expired_scope_rejects_without_ack_or_original_release"
+  ],
+  "wire_execution_records": "/tmp/runtime11-retention-wire-qualified-results.json",
+  "wire_original_absolute_deadline_preserved": true,
+  "wire_software_durations_seconds": {
+    "checkpoint": 10,
+    "composed": 60,
+    "feedback": 10,
+    "old_incomplete": 30,
+    "source_loading": 30,
+    "worker": 10
+  }
+}

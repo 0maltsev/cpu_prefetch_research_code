@@ -1,0 +1,150 @@
+{
+  "schema_version": "cpu-prefetch-stage18-engineering-evidence-manifest/1",
+  "base_revision": "a854ff5",
+  "scope": "D417_EXACT_WARMUP_ORDER_NUMERICAL_DIAGNOSTICS_SOFTWARE_ONLY",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "size_bytes": 232430,
+      "sha256": "f24396fd91df993e86ab7c3faffc6bbb036ca3f8141f555495f0238d79773b9f"
+    },
+    {
+      "path": "PLAN.md",
+      "size_bytes": 182643,
+      "sha256": "88b8bbe89bbca17a3d594a54bc42a9cb76a4b16d646143f8489aa19e5ec536dc"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 189555,
+      "sha256": "fd5e947b2fcb9eacac24a9a0bf044f739e19087ec1e2367396d96368eacdd178"
+    },
+    {
+      "path": "STATUS.md",
+      "size_bytes": 208472,
+      "sha256": "02255f7518047e601e03bec8ac7b20398847bf320a3c748803b659135c4dc307"
+    },
+    {
+      "path": "config/schemas/stage18-pilot-warmup-order-v1.schema.json",
+      "size_bytes": 18730,
+      "sha256": "e0b440dfb8bf4391d54d574ecbcee4278b36004648f781e7cbcc5876477c489b"
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "size_bytes": 19437,
+      "sha256": "3ec8087db35a2b20ad018bd61e7a3a48ac7538015e4a45f4953b912ff2c9c99e"
+    },
+    {
+      "path": "docs/decisions/0417-stage18-exact-warmup-order-diagnostics.md",
+      "size_bytes": 3848,
+      "sha256": "114170fdafc82087c30fa0825b8e3b6f15a01fbd344da9eb57056edde4eecbf2"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/REPORT.md",
+      "size_bytes": 6800,
+      "sha256": "b3e0dfb5cc3ed0c11f4100a8294084ae53549b41733105d167138e3c1eb14a4e"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/before-tests.log",
+      "size_bytes": 286,
+      "sha256": "12a260b8d6d1e36c0bd50c16d23c33950742012e47471b45e691904f4495ec30"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/before.json",
+      "size_bytes": 264,
+      "sha256": "ce97dccfe947058ec2d4962e9284cdb515e7609c0d13903341d7fab6d5cbc34c"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/corrected-tests.log",
+      "size_bytes": 111,
+      "sha256": "7980c8a5d9c5827bab94d1b7c49dd96b570e388134868ec1f7e4116f40c21f48"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/debug-result.json",
+      "size_bytes": 639,
+      "sha256": "5928f08328504f3fb2427ff2200ba5f37f506e501cc58ff8c98b20f183dfa8a9"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/debug.log",
+      "size_bytes": 111,
+      "sha256": "69f8dbb79a868fc52d8e49f8cc6fe6f15c5701366e57f713eab474245bc98f31"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/diagnostics-proof.json",
+      "size_bytes": 523951,
+      "sha256": "cb9bce42a0a1f3cfb7035f9eb7d71be51321558dd18f9a9b9a659b8f94bf5f39"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/document-check.log",
+      "size_bytes": 2663,
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/document-scope.json",
+      "size_bytes": 2194,
+      "sha256": "f1166b9a9e3644e2aad9f60ea318a0ebfadc55b910b92b25e855053eaa7ad359"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/final-result.json",
+      "size_bytes": 883,
+      "sha256": "f29b465f38d13c763db3aa0034183c898236e4e1831ad5d37330eede593a9b2b"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/final.log",
+      "size_bytes": 1083,
+      "sha256": "4b8bb7bcd3b6efe0730ca6b16b2ccabe80c2ab61abf76f0942641425801e38fd"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/focused-tests.log",
+      "size_bytes": 2083,
+      "sha256": "4afdc28c4f7822b8bd57081f28bcb3c12ae6fa3971454c357291cdedde13534f"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/repository-checks.log",
+      "size_bytes": 665,
+      "sha256": "3d0aa0dfb7c09c9d1b47190e36d4c1e40e4a57c3d41afdf14e563187b45f0fda"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/reproduce_diagnostics.py",
+      "size_bytes": 2326,
+      "sha256": "d7e8d3b51153a92ee83b0cf8e4973d04d70262ac9046bfb2f70dc7fdd595345d"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/review.json",
+      "size_bytes": 801,
+      "sha256": "f0c526afb7f01f40c56cebd21d4e6deacf52b37c6f16a0ebf6d96eac56507e86"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/source-bindings.json",
+      "size_bytes": 9778,
+      "sha256": "0f43609a136790633e6d6539e18162ce3965a144749619d5c060f18ffa84f350"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/test-registry.json",
+      "size_bytes": 161,
+      "sha256": "2559950677c3a42ad6868e6a6f249595782995f6ddcb6eb2045a7fa60a33826e"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/verification.json",
+      "size_bytes": 2026,
+      "sha256": "2b61bf0478401c9d430b94c19742ab1fa23ec530c48e614a0505349b77c32827"
+    },
+    {
+      "path": "docs/evidence/stage18/WARMUP-ORDER-D417-20261130-01/verify_packet.py",
+      "size_bytes": 5057,
+      "sha256": "ec09095adab16e74111ebc4e20c0b2a7c69f6508154123a6bb0c348305513b92"
+    },
+    {
+      "path": "tests/test_stage18_pilot_warmup_order_v1.py",
+      "size_bytes": 10406,
+      "sha256": "40920db8b7eff6c92e314150c05fd481371a7834149a1b0098a88099de2b442e"
+    },
+    {
+      "path": "tools/stage18_pilot_warmup_order_v1.py",
+      "size_bytes": 10516,
+      "sha256": "677250939a0a7d23c98b4d47a6a538900691facc2df65a449cde264b99eb3725"
+    }
+  ],
+  "manifest_self_excluded": true,
+  "new_research_measurements": 0,
+  "execution_authority": false
+}

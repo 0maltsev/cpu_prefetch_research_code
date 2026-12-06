@@ -1,0 +1,8 @@
+Independent read-only contract review: no missing scientific choice within the approved D402 diagnostic-only scope.
+Independent source review identified a known-zero positivity case with unresolved ell.
+Correction preserves false for the known full quantile zero, while splits/ratios remain undefined.
+The exact ell=None and ell2 regression passes; all17 targeted tests pass.
+Independent schema check accepts corrected output, rejects true for all12 explicitly
+unqualified fields and rejects added overall PASS/validity/readiness fields.
+No remaining concrete arithmetic/bounds/deadline/selector-binding defect identified.
+No stand commands, research reads or source edits were performed by the reviewer.

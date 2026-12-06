@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "build_log": "/tmp/runtime10-q15-final-dev-build.log",
+      "fixed_regressions": 6,
+      "log": "/tmp/runtime10-q15-final-dev.log",
+      "mode": "dev",
+      "status": "PASS",
+      "tests": 22,
+      "xml": "/tmp/runtime10-q15-final-dev.xml"
+    },
+    {
+      "build_log": "/tmp/runtime10-q15-final-asan-build.log",
+      "fixed_regressions": 6,
+      "log": "/tmp/runtime10-q15-final-asan.log",
+      "mode": "asan",
+      "status": "PASS",
+      "tests": 22,
+      "xml": "/tmp/runtime10-q15-final-asan.xml"
+    },
+    {
+      "build_log": "/tmp/runtime10-q15-final-tsan-build.log",
+      "fixed_regressions": 6,
+      "log": "/tmp/runtime10-q15-final-tsan.log",
+      "mode": "tsan",
+      "status": "PASS",
+      "tests": 22,
+      "xml": "/tmp/runtime10-q15-final-tsan.xml"
+    }
+  ],
+  "commands": "/tmp/runtime10-q15-final-commands.json",
+  "event_changed": false,
+  "exact_runtime09_fault_page": "UNKNOWN_NOT_CLAIMED",
+  "fault_gate_relaxed": false,
+  "fixed_filter": "--gtest_filter=Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket:Q15DynamicFaultWindow.EnableAndDisableFaultsRemainPositiveAndDenyQualification:Q15DynamicFaultWindow.FaultReadFailureAfterSetupClosesExactlyOnce:Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce:Q15DynamicFaultWindow.EntryCpuFailureAfterSetupClosesExactlyOnce:Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots",
+  "formatting_log": "/tmp/runtime10-q15-final-format.log",
+  "git_commands": false,
+  "initial_asan_failure": {
+    "category": "NEW_TEST_FIXTURE_USE_AFTER_FREE",
+    "cause": "trace member destroyed before prepared memory unmap recorded cleanup",
+    "final_asan": "22_PASS_NO_FINDINGS",
+    "log": "/tmp/runtime10-q15-asan.log",
+    "repair": "trace declared first so it outlives memory/perf/platform"
+  },
+  "measurements": 0,
+  "new_case_names": [
+    "Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket",
+    "Q15DynamicFaultWindow.EnableAndDisableFaultsRemainPositiveAndDenyQualification",
+    "Q15DynamicFaultWindow.FaultReadFailureAfterSetupClosesExactlyOnce",
+    "Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce",
+    "Q15DynamicFaultWindow.EntryCpuFailureAfterSetupClosesExactlyOnce",
+    "Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots"
+  ],
+  "operational_window_started": false,
+  "original_red": {
+    "expected_failures": 5,
+    "log": "/tmp/runtime10-q15-red.log",
+    "original_runtime_source_copy": "/tmp/runtime10-q15-original-runtime.cpp",
+    "passed_unchanged_gate_case": 1,
+    "tests": 6,
+    "xml": "/tmp/runtime10-q15-red.xml"
+  },
+  "owned_file": "tests/q15_runtime_test.cpp",
+  "owned_source_frozen": true,
+  "owned_source_sha256": "56a1426051c6ed94c087482883c408b28c14629de1bdba1b3bf4dc3118d0ad01",
+  "priming_count_changed": false,
+  "production_edits_by_this_owner": false,
+  "production_main_owned": true,
+  "production_source_sha256": "2fbf83625223f67dd1ec783ec758253f4e935029b3f427ba2085c6efde10315d",
+  "running_sessions": 0,
+  "scope": "pure fake backend fault counter and call trace regression; no real PMU/affinity/NUMA/MSR access or Linux page-fault experiment",
+  "stand_commands": 0,
+  "status": "PASS",
+  "target": "cpu_prefetch_q15_probe_tests",
+  "total_passing_test_executions": 66
+}

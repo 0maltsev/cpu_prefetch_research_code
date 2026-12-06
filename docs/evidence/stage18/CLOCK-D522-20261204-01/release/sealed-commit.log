@@ -1,0 +1,7 @@
+commit 5f7b1e85ad48479f8b148b472c5920dda9db7e52
+Author:     Oleg Maltsev <maltsev.oiu@phystech.edu>
+AuthorDate: Fri Dec 4 16:22:17 2026 +0300
+Commit:     Oleg Maltsev <maltsev.oiu@phystech.edu>
+CommitDate: Fri Dec 4 16:22:17 2026 +0300
+
+    Accept D522 and add explicit demo clock tail policy with retained strict verdicts

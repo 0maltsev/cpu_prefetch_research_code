@@ -1,0 +1,254 @@
+Runtime09 / D526 — FROZEN SCRIPT CONTRACT
+
+All six matched deployment scripts are frozen. Actual worker/fixture manifests
+remain required runtime inputs; exact bytes are checked before SOFTWARE tests.
+No native image hashes are guessed. Only generation, compilation and read-only
+source/AST review were performed by this preparation task.
+No deployment script was imported/executed, no native test/loader/SSH/stand
+command ran, and this preparation made no tracked source edits.
+
+Six frozen scripts:
+  /tmp/qualify_stage18_operator_d526.py
+  /tmp/install_stage18_operator_d526.py
+  /tmp/check_stage18_service_d526.py
+  /tmp/arm_stage18_restart_d526.py
+  /tmp/start_stage18_service_d526.py
+  /tmp/capture_stage18_restart_d526.py
+
+Review/preparation artifacts:
+  /tmp/stage18_runtime09_review.json
+  /tmp/stage18_runtime09_review.diff
+  /tmp/stage18_runtime09_baseline_labels.json
+  /tmp/stage18_runtime09_qualification_labels.json
+  /tmp/prepare_stage18_runtime09_scripts.py
+  /tmp/review_stage18_runtime09_scripts.py
+
+Bases are docs/evidence/stage18/SINK-D525-20261204-01/deployment/*d525.py.
+Review JSON records exact base/frozen hashes and required remaining runtime inputs.
+No new operator or worker revision, binary digest or publication test is guessed.
+
+Confirmed runtime namespace
+
+  stage basename operator-d526-20261204-09
+  package /opt/cpu-prefetch-stage18-demo-09
+  recovery /run/cpu-prefetch-stage18-demo-operator-09
+  operator cpu-prefetch-stage18-demo-operator-09.service
+  observer cpu-prefetch-stage18-demo-exit-09.service
+  isolation/recovery unit cpu-prefetch-recovery-stage18-demo-09.service
+  campaign /var/lib/cpu-prefetch-stage18/stage18-demo-09
+  plan config/stage18/candidates/demo360-restart09-20261204/service-plan.json
+
+Retain323120s finite service watchdog,96h operational cap,360 captures, all72
+original runtime04 source bytes with fresh replay/ownership and first-failure
+stop. Preserve01–08 campaigns/reservations/signatures, diagnostics-d513 and
+diagnostics-d521, D524 root custody and all failed native artifacts. No retry,
+reset, reclassification, cleanup/chown or additional experiment is implemented.
+
+Confirmed three-part native lineage
+
+- NATIVE_REVISION stays aaac33b769c525698e450766a400c70fc6b21815 for original
+  legacy package/Q15/runner/codecs. It is not replaced by the new worker revision.
+- CLOCK_REVISION stays5f7b1e85ad48479f8b148b472c5920dda9db7e52, D522 helper and
+  clock-fixture manifests unchanged. CLOCK-QUAL-LMRV3-DEMO-ONLY and canonical
+  policy SHA ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc
+  stay unchanged, including retained original strict verdicts.
+- WORKER_REVISION is a REQUIRED --worker-revision CLI input, with no default
+  or inferred SHA. Main's supplied sealed native commit is
+  e203ea50b2b475f831911168fbb108dedf3e3bc5, now matching its source constant.
+  The deployment scripts do not hardcode it; image hashes await the clean Release
+  build and separate manifests. Main reports96 native normal/ASAN/UBSAN/TSAN
+  tests; this preparation has not rerun or independently qualified those tests.
+  WORKER_IMAGE='cpu_prefetch_stage18_worker'. Exact separate manifest:
+    docs/evidence/stage18/PUBLICATION-D526-20261204-01/worker-image.json
+  It must be keyed only by cpu_prefetch_stage18_worker, using the established
+  size_bytes/sha256/qualification_source_revision/source_clean/build_type fields.
+  The scripts require exact bytes, matching revision, source_clean=true and Release.
+
+Qualifier and installer default to STAGE/cpu_prefetch_stage18_worker; both also
+accept an explicit --worker-image Path. Native prestart AND isolation software
+commands use that staged new worker and --revision from --worker-revision.
+Legacy private05 codecs, runner and libraries remain pinned to their old bytes.
+Clock software tests still use the D522 clock fixture. Loader inspection selects
+the staged new worker, runner and clock helper with the original private runtime.
+
+Installer overrides ONLY worker and clock entries in the original combined
+native image manifest. Each installed image's expected qualification revision
+is selected by role: worker=new CLI value, clock=5f, every other image=aaac.
+The installed worker remains native/bin/cpu_prefetch_stage18_worker and uses
+the copied original private libraries. Native-image total remains14.
+Those14 production images are workerN9, clock5f and12 legacyaaac images.
+
+Separate SOFTWARE fixture staged alongside the worker:
+  STAGE/cpu_prefetch_stage18_native_session_tests
+  manifest docs/evidence/stage18/PUBLICATION-D526-20261204-01/software-fixtures.json
+The manifest must be keyed only by cpu_prefetch_stage18_native_session_tests,
+with qualification_source_revision equal to --worker-revision, source_clean=true
+and exact size/hash. The qualifier checks it before executing any software
+command; installation verifies the same record/report/image bytes against the
+archived manifest. The fixture is not copied into the production native manifest
+or counted among the14 production images. Qualification loader checks include
+this staged fixture using the original private libraries.
+
+Profile schema becomes cpu-prefetch-stage18-demo-service-profile/4 with an added
+worker_revision; plan stays/3. Installation and qualification receipts include
+worker_revision plus worker_image. Installation native_revision staysaaac.
+Starter and armer require --worker-revision, authenticate the profile/installation,
+and bind the check/start attempt, observed-start and armed-unit receipts to it.
+The check wrapper forwards the CLI and pins the exact sibling starter digest.
+Capture retains positional STAGE/INVOCATION and requires --worker-revision,
+binding the observed run receipt and installation to that worker identity.
+
+The current Main source uses admitted.worker_revision for native Preparation,
+admitted.native_revision for legacy Q15, and profile4 with the exact added
+worker_revision field. Worker lineage is included in source revision/execution
+admission metadata. The frozen installer authenticates that source contract and
+image roles. Q15 carrier10 and source-permission9 retain their historical lineage.
+The final clean operator archive must include the complete verified integration.
+
+Historical runtime08 is an actual post-grant failure
+
+Exact invocation138e3e09454a455ca91498803a82ade1 comes from the retained
+RESTART-COLLECTION-STOP-20261204-08 verification.json. Installer/armer/starter
+require ActiveState=failed, MainPID=ControlPID=0 and ExecMainStatus=1 for08,
+while retaining exact07/06/05 stopped identities and04 source authority.
+Installation predecessor_invocation now identifies08, with distinct
+stopped07_invocation, stopped06_invocation, stopped05_invocation and
+retained_source_predecessor_invocation fields.
+
+08's start grant WAS sent, one real5s/1s capture was attempted and zero captures
+were acknowledged/retained/archived. The failed publication/native evidence must
+remain intact. It must not be subjected to the empty-native/prestart-only07 gate.
+The new _collection_stopped_attempt(probe,deadline) must validate08's exact
+capsules, reservation, real grant/attempt/zero acknowledgment and normal restoration
+without treating closed historical clock/Q15 owners as live09 authority.
+
+Installer calls that helper AFTER the existing04/05/06/07+D521 helpers with one
+shared read-only deadline, then checks the exact confirmed epoch union:
+collection08/<COLLECTION_STOPPED_FILES key> and collection08-reservation.
+Exact total is existing39 +20 collection file keys +1 reservation =60.
+Both qualifier and installer embed the confirmed20 pins and require exact equality
+of Main's collection mapping/reservation hash to the supplied
+build/stage18-publication-d526/predecessor-pins.json. They do not read that build
+path at runtime; only preparation/review reads it.
+The review JSON records that input's SHA256, all20 keys and reservation hash.
+No new file count, file hash or reservation hash has been invented. Main exports
+COLLECTION_STOPPED_ATTEMPT=DATA/'stage18-demo-08', COLLECTION_STOPPED_FILES,
+COLLECTION_STOPPED_SOURCE_ADMISSION_SHA and _collection_stopped_attempt.
+
+Native historical inventory is exactly the five pinned JSON files, with no raw
+artifact: worker entry, e0 intent/attempt, failure checkpoint, native record and
+session ledger. The original native PID is620339 and publication TID620352;
+the callback thread differs from the creator/main thread. The terminal is a
+failed publication callback with one attempt and zero acknowledgments, actual
+grant sent, no Store transactions and normal verified restoration. Those facts
+must be checked by Main's helper against the exact pinned capsules, not erased
+or interpreted as evidence that no measurement/start grant occurred.
+
+Confirmed SOFTWARE qualification command/labels
+
+All37 known labels are retained, including full native_prestart-normal/debug
+with the three mandatory named success lines, dynamic observed unittest count,
+the actual prospective plan via --prospective-plan, full service -v and all
+actual Store regressions. No old05 worker can substitute for the new staged image.
+
+Add publication_thread-normal and publication_thread-debug after the two
+native_prestart labels and before protocol/self-test/loader. Exactly39 ordered
+labels are required by qualifier, installer and armer; the exact list is in
+stage18_runtime09_qualification_labels.json. Both publication commands are:
+  /usr/bin/python3.14 -S -B SOURCE/tests/test_stage18_native_backend_v1.py \
+    --native STAGE/cpu_prefetch_stage18_native_session_tests \
+    --profile publication-thread
+NO --demo: the current driver explicitly rejects that combination. Debug mode
+retains PYTHONDEVMODE=1 and PYTHONMALLOC=debug. The outer timeout stays300s.
+The software family has a constructed cold one-capture prefix, scripted worker
+results and synthetic inputs. It does not execute the1440 matrix or native
+measurement; no real capture, hardware access, Window or execution grant is allowed.
+
+Exact THREE required cases, matching the latest Main/Turing correction and
+current driver source:
+  NativeBackendSoftware.EncodedPrefixUsesDurableClosedNativeOutputs
+  NativeDirectoryEncodedSoftware.ControllerThreadPublishesSixOriginalsThenCheckpointAndLedger
+  NativeDirectoryEncodedSoftware.StrictFactoryRetainsForeignThreadFailureAndUnderlyingDiagnostic
+
+Qualifier and installer independently require exactly one successful native
+GTest line for every case, an exact3-case SOFTWARE JSON summary, matching native
+fixture image hash, publication-thread profile, real encoded journal/directory
+sink/durable closed originals/checkpoint-ledger flags, worker_returns_scripted=true,
+native_capture_executed=false, no hardware/Window/authority and0 scientific
+measurements. Missing/skipped/failed/extra case lists or false provenance reject
+qualification. The existing actual Store and native prestart gates remain intact.
+The summary fixture_sha256 describes synthetic input bytes; native_image_sha256
+binds the separate SOFTWARE executable. They are distinct hash fields.
+
+The qualifier's inherited child environment does not pass TMPDIR. Main must
+settle any SOFTWARE test filesystem requirement with the final publication-test
+contract; a parent shell TMPDIR assignment alone does not propagate. No stand
+filesystem capacity or mount layout is assumed here.
+
+Frozen contract and remaining invocation inputs
+
+The collection helper is implemented, exact20 pins/reservation agree, total60
+epochs is checked, and current observer/operator/recovery constants all use09.
+The latest script review confirms profile4/plan3 and the distinct native/Q15
+revision arguments. All six scripts compile; the review JSON carries final
+script hashes. The wrapper pin was refreshed against the frozen starter.
+
+Before invocation, Main supplies the actual clean Release worker AND SOFTWARE
+fixture images/manifests after native strict/S180 audit completion, plus the
+final clean operator archive and external digests. Source revision alone cannot
+establish either native binary hash or qualification. Root60-epoch capsule
+verification,39 stand SOFTWARE checks and actual no-Window admission have not
+been executed by this preparation. No hardware/platform state is assumed.
+
+Matched CLI forms — commands documented only, not executed here
+
+Use full root with /usr/bin/python3.14 -S -B, without -O. Set R09_STAGE to the
+actual stage ending operator-d526-20261204-09, operator revision/archive SHA from
+Main's final clean archive, R09_WORKER_REVISION=e203ea50b2b475f831911168fbb108dedf3e3bc5,
+and R09_CLOCK_REVISION=5f7b1e85ad48479f8b148b472c5920dda9db7e52.
+The stage contains source.tar.gz, the new worker, the new publication fixture,
+the unchanged D522 clock helper and unchanged D522 clock fixture.
+
+1. Qualify SOFTWARE39:
+   /usr/bin/python3.14 -S -B /tmp/qualify_stage18_operator_d526.py \
+     "$R09_OPERATOR_REVISION" "$R09_STAGE" "$R09_ARCHIVE_SHA256" "$R09_CLOCK_REVISION" \
+     --worker-revision "$R09_WORKER_REVISION"
+   Review all39 records and mandatory success/proof metadata; hash the complete
+   results-qualified.json bytes for the next step. Stop on any failure.
+2. Install CHECK-mode09 without starting:
+   /usr/bin/python3.14 -S -B /tmp/install_stage18_operator_d526.py \
+     --operator-revision "$R09_OPERATOR_REVISION" --clock-revision "$R09_CLOCK_REVISION" \
+     --worker-revision "$R09_WORKER_REVISION" --stage "$R09_STAGE" \
+     --archive-sha256 "$R09_ARCHIVE_SHA256" \
+     --clock-image "$R09_STAGE/cpu_prefetch_q15_clock_qualification_tool" \
+     --qualification-sha256 "$R09_QUALIFICATION_SHA256"
+   Review installation.json, exact60-epoch root probe and private loader receipts.
+   Obtain the profile hash and exact installation.json SHA from reviewed bytes.
+3. Explicit no-Window CHECK:
+   /usr/bin/python3.14 -S -B /tmp/check_stage18_service_d526.py \
+     --stage "$R09_STAGE" --operator-revision "$R09_OPERATOR_REVISION" \
+     --clock-revision "$R09_CLOCK_REVISION" --worker-revision "$R09_WORKER_REVISION" \
+     --profile-sha256 "$R09_PROFILE_SHA256" --installation-sha256 "$R09_INSTALLATION_SHA256"
+   Wait for successful completion of the exact check invocation and its
+   CHECKED_NO_WINDOW journal result. Successful inactive InvocationID is empty;
+   completed identity is bound through the exact journal and starter receipts.
+4. Arm that successful CHECK without starting RUN:
+   /usr/bin/python3.14 -S -B /tmp/arm_stage18_restart_d526.py \
+     --stage "$R09_STAGE" --operator-revision "$R09_OPERATOR_REVISION" \
+     --clock-revision "$R09_CLOCK_REVISION" --worker-revision "$R09_WORKER_REVISION" \
+     --check-invocation "$R09_CHECK_INVOCATION" --installation-sha256 "$R09_INSTALLATION_SHA256"
+   Review run-unit.json and complete Main's release/readiness and calendar ETA.
+5. One explicit RUN:
+   /usr/bin/python3.14 -S -B /tmp/start_stage18_service_d526.py \
+     --stage "$R09_STAGE" --action run --operator-revision "$R09_OPERATOR_REVISION" \
+     --clock-revision "$R09_CLOCK_REVISION" --worker-revision "$R09_WORKER_REVISION" \
+     --profile-sha256 "$R09_PROFILE_SHA256" --installation-sha256 "$R09_INSTALLATION_SHA256"
+   Retain both exclusive run receipts. A start acknowledgement is not collection
+   completion. Do not retry or remove receipts after a failure.
+6. Observe that exact run identity:
+   /usr/bin/python3.14 -S -B /tmp/capture_stage18_restart_d526.py \
+     "$R09_STAGE" "$R09_RUN_INVOCATION" --worker-revision "$R09_WORKER_REVISION"
+
+No deployment, native test, loader, SSH, stand operation or retry was executed
+or performed by this preparation. Freezing the script contract is distinct from
+native image qualification, actual root capsule verification or launch admission.

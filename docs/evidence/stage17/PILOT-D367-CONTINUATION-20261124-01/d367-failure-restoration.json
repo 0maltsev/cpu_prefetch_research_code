@@ -1,0 +1,185 @@
+{
+  "controller-failure.json": {
+    "document": {
+      "automatic_retry": false,
+      "error_type": "FileNotFoundError",
+      "execution_authority": false,
+      "failure": "[Errno 2] No such file or directory: '/opt/cpu-prefetch-s180-service-2/docs/evidence/stage17/PILOT-D326-RESOURCES-20261122-01'",
+      "phase18_authority": false,
+      "stage17_complete": false,
+      "window_binding": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "end_monotonic_ns": 2049149428595552,
+        "start_monotonic_ns": 1962749428595552
+      }
+    },
+    "sha256": "73b98488cb8213f017dcfe19dbd9e7217a4835580e7abaff385ef3d14094f06f",
+    "size_bytes": 418
+  },
+  "hardware_preparation_started": false,
+  "namespace_created": false,
+  "pre-hardware-abort.json": {
+    "document": {
+      "execution_authority": false,
+      "hardware_writes": 0,
+      "original_owner_gone": true,
+      "original_pre_hardware_sha256": "a1635cbcb99d17ebbdc292df229dcc1673feb29c591fc331995b9388d85d3121",
+      "phase18_authority": false,
+      "schema_version": "cpu-prefetch-stage17-s180-pre-hardware-abort/1",
+      "stage17_complete": false,
+      "status": "PRE_HARDWARE_ABORT_VERIFIED",
+      "unchanged_original_state": {
+        "compaction_value": 1,
+        "hardware": [
+          {
+            "cpu": 0,
+            "device": [
+              7,
+              171,
+              51712
+            ],
+            "observed_value": 0
+          },
+          {
+            "cpu": 1,
+            "device": [
+              7,
+              173,
+              51713
+            ],
+            "observed_value": 0
+          },
+          {
+            "cpu": 8,
+            "device": [
+              7,
+              187,
+              51720
+            ],
+            "observed_value": 0
+          }
+        ],
+        "lease_identity": [
+          28,
+          54699
+        ],
+        "maintenance": {
+          "apt-daily-upgrade.service": {
+            "UnitFileState": "static"
+          },
+          "apt-daily-upgrade.timer": {
+            "ActiveState": "active",
+            "UnitFileState": "enabled"
+          },
+          "apt-daily.service": {
+            "UnitFileState": "static"
+          },
+          "apt-daily.timer": {
+            "ActiveState": "active",
+            "UnitFileState": "enabled"
+          }
+        },
+        "root": {
+          "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+          "cgroup.subtree_control": "cpu memory pids",
+          "cpuset.cpus.effective": "0-31",
+          "cpuset.cpus.isolated": "",
+          "cpuset.mems.effective": "0-1"
+        }
+      }
+    },
+    "sha256": "97832098810d7ef7cc8168f2d30dbfbca40ed27f993dc00b0a52933781b5654b",
+    "size_bytes": 1052
+  },
+  "pre-hardware-state.json": {
+    "document": {
+      "execution_authority": false,
+      "hardware_prestate": [
+        {
+          "cpu": 0,
+          "value": 0
+        },
+        {
+          "cpu": 1,
+          "value": 0
+        },
+        {
+          "cpu": 8,
+          "value": 0
+        }
+      ],
+      "observation": {
+        "compaction_value": 1,
+        "hardware": [
+          {
+            "cpu": 0,
+            "device": [
+              7,
+              171,
+              51712
+            ],
+            "observed_value": 0
+          },
+          {
+            "cpu": 1,
+            "device": [
+              7,
+              173,
+              51713
+            ],
+            "observed_value": 0
+          },
+          {
+            "cpu": 8,
+            "device": [
+              7,
+              187,
+              51720
+            ],
+            "observed_value": 0
+          }
+        ],
+        "lease_identity": [
+          28,
+          54699
+        ],
+        "maintenance": {
+          "apt-daily-upgrade.service": {
+            "UnitFileState": "static"
+          },
+          "apt-daily-upgrade.timer": {
+            "ActiveState": "active",
+            "UnitFileState": "enabled"
+          },
+          "apt-daily.service": {
+            "UnitFileState": "static"
+          },
+          "apt-daily.timer": {
+            "ActiveState": "active",
+            "UnitFileState": "enabled"
+          }
+        },
+        "root": {
+          "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+          "cgroup.subtree_control": "cpu memory pids",
+          "cpuset.cpus.effective": "0-31",
+          "cpuset.cpus.isolated": "",
+          "cpuset.mems.effective": "0-1"
+        }
+      },
+      "owner_pid": 402188,
+      "owner_start_ticks": 196258099,
+      "phase18_authority": false,
+      "schema_version": "cpu-prefetch-stage17-s180-pre-hardware-state/1",
+      "window_binding": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "end_monotonic_ns": 2049149428595552,
+        "start_monotonic_ns": 1962749428595552
+      }
+    },
+    "sha256": "a1635cbcb99d17ebbdc292df229dcc1673feb29c591fc331995b9388d85d3121",
+    "size_bytes": 1103
+  },
+  "source_author_created": false,
+  "unit": "MainPID=0\nControlPID=0\nResult=exit-code\nNRestarts=0\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-2/stop_post.py ; ignore_errors=no ; start_time=[Tue 2026-11-24 16:16:55 MSK] ; stop_time=[Tue 2026-11-24 16:16:55 MSK] ; pid=402520 ; code=exited ; status=0 }\n"
+}

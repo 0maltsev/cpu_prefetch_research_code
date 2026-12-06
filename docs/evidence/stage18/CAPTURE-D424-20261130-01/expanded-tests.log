@@ -1,0 +1,17 @@
+.......F.....
+======================================================================
+FAIL: test_original_control_derives_both_raw_phases_and_node_replay (__main__.CaptureTests.test_original_control_derives_both_raw_phases_and_node_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_capture_v1.py", line 99, in test_original_control_derives_both_raw_phases_and_node_replay
+    self.assertEqual(r['measurement_estimability_gate'],'FAIL')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNRESOLVED' != 'FAIL'
+- UNRESOLVED
++ FAIL
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 132.110s
+
+FAILED (failures=1)

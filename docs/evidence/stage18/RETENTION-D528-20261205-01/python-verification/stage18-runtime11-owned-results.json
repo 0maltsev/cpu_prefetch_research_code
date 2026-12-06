@@ -1,0 +1,49 @@
+[
+  {
+    "mode": "normal",
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "test_stage18_demo_isolation_v1.EnvironmentTests",
+      "test_stage18_demo_namespace_v1.NamespaceTests",
+      "test_stage18_demo_service_plan_v1.PlanTests"
+    ],
+    "environment": {
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/tools:/home/omaltsev/research/cpu_prefetch_research_code/tests:/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_ns": 1552737152,
+    "log": "/tmp/stage18-runtime11-owned-normal.log",
+    "log_sha256": "8d266368c2822f28bcc1c3b48597048119ecd70ba1fff1ba8a1af9c87cb561bd"
+  },
+  {
+    "mode": "debug",
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/python3",
+      "-X",
+      "dev",
+      "-B",
+      "-m",
+      "unittest",
+      "test_stage18_demo_isolation_v1.EnvironmentTests",
+      "test_stage18_demo_namespace_v1.NamespaceTests",
+      "test_stage18_demo_service_plan_v1.PlanTests"
+    ],
+    "environment": {
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/tools:/home/omaltsev/research/cpu_prefetch_research_code/tests:/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONMALLOC": "debug"
+    },
+    "exit_code": 0,
+    "elapsed_ns": 1634752004,
+    "log": "/tmp/stage18-runtime11-owned-debug.log",
+    "log_sha256": "cea4a2d227a7872fda48394e58829a541885964d7add331edaeaa9a3e816573f"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "failed_check_invocation": "3250fcdca5ac46be9c08403b4c14c792",
+  "preserved_files": {
+    "before.json": "97421dd1f4520344eee8dc8bc228bad0cb054c46757737221bc69444b9eb3618",
+    "check-start-attempt.json": "a1755eba88c36d3c8e0bedc62c9971fa98d06b03f8ace7d9c67ec1c3168b76f7",
+    "check-started.json": "8e55bbd2908007d4c270f9301eeff911f7e9ee8003e0ca0829163b1e5abe15ae",
+    "journal.txt": "5e49f387828d328010abe5f72d0e203c2fa17895a9d3231a5a1d6054222dd92d",
+    "repair.json": "bd256dda2c19ac9ed8fd18031c053a4e033c3b44c6e1b14b0c20aa283f1bc5e7",
+    "unit-check.service": "f509b43a5a7f6633a9abb4c210e9a46ab3dbcf04b93e1e31241bde533c217948"
+  },
+  "production_bytes_changed": false,
+  "source_links": 1,
+  "status": "FAILED_CHECK_DURABLY_PRESERVED_DIAGNOSTICS_QUIESCENT"
+}

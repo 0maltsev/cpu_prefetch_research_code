@@ -1,0 +1,44 @@
+{
+  "authority_cases": 16,
+  "demo_compatibility_cases": 16,
+  "files": [
+    {
+      "path": "tests/test_stage17_s180_q15_authority_v1.py",
+      "sha256": "8e04d730a89635a445ca130be00f371524fcc659250b9139cf411a7415f04e0c",
+      "size_bytes": 17485
+    },
+    {
+      "path": "docs/evidence/stage17/PILOT-D366-CLEAN-20261124-01/clean-runtime-identity.json",
+      "sha256": "43e0274a2e13faf6a16f70f0bfab1ab34da5c5fa42ab93545c4cc474b43b3d9b",
+      "size_bytes": 405
+    },
+    {
+      "path": "docs/decisions/0489-historical-q15-schema-release-fixture.md",
+      "sha256": "889eff88da200776c19d8e12891cadd27a6234a00497b558d3020a8e85081843",
+      "size_bytes": 1345
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HISTORICAL-SCHEMA-D489-20261202-01/normal-and-baseline.log",
+      "sha256": "c1c50827f6abc47f5945f7a6171ec2be44dcf7d28f82a55ee8114e886cc09080",
+      "size_bytes": 8941
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HISTORICAL-SCHEMA-D489-20261202-01/demo-debug.log",
+      "sha256": "362962c0b272a498bef323b0cbfb4a4ec10d3ca87dcc2d3e0747bebef211ff9c",
+      "size_bytes": 2803
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HISTORICAL-SCHEMA-D489-20261202-01/debug.log",
+      "sha256": "40806af447e6a94dafcd5e3820b202e185ca4f93aeb1395fc78c2c1340a37657",
+      "size_bytes": 2809
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-HISTORICAL-SCHEMA-D489-20261202-01/REPORT.md",
+      "sha256": "816c06e80b9c1652be5df9c2bb08359e57382ffdad01210d48d8f9f5dfc2f91e",
+      "size_bytes": 908
+    }
+  ],
+  "production_changed": false,
+  "scientific_measurements": 0,
+  "status": "PASSED_SOFTWARE_ONLY"
+}

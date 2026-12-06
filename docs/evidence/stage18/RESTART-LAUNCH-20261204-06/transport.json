@@ -1,0 +1,9 @@
+{
+  "clean_source": true,
+  "clock_revision": "8cf26350b295f586ce94576b288a1cf131609770",
+  "operator_revision": "99f8907f280567d14b3a0044361f38141bd0b275",
+  "scientific_data_transferred_to_pc": false,
+  "source_archive_sha256": "7b099258602821302799332031527b34b37725cdd15b611bedae160879425d17",
+  "source_archive_size_bytes": 67869925,
+  "stand_stage": "/home/omaltsev/stage18-software-preparation/operator-d520-20261204-06"
+}

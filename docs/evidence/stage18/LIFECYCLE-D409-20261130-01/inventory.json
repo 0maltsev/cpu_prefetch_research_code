@@ -1,0 +1,184 @@
+{
+  "artifacts": [
+    {
+      "canonical_bytes": 50093968,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e0-warmup-schedule.bin",
+      "format": "SCHEDULE-DEADLINES-U64LE-v1",
+      "ordinal": 0,
+      "phase": "warmup",
+      "role": "S180_PREPARED_SCHEDULE",
+      "row_bytes": 8,
+      "worker": null
+    },
+    {
+      "canonical_bytes": 160263040,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e0-measurement-consumer.bin",
+      "format": "RAW-OBS-U64LE-LP-RUNID-v1",
+      "ordinal": 0,
+      "phase": "measurement",
+      "role": "S180_PRIMARY_RAW",
+      "row_bytes": 128,
+      "worker": "consumer"
+    },
+    {
+      "canonical_bytes": 267039872,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e1-warmup-consumer.bin",
+      "format": "RAW-OBS-U64LE-LP-RUNID-v1",
+      "ordinal": 1,
+      "phase": "warmup",
+      "role": "S180_PRIMARY_RAW",
+      "row_bytes": 128,
+      "worker": "consumer"
+    },
+    {
+      "canonical_bytes": 70007784,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e1-measurement-producer.bin",
+      "format": "RAW-OBS-U64LE-LP-RUNID-v1",
+      "ordinal": 1,
+      "phase": "measurement",
+      "role": "S180_PRIMARY_RAW",
+      "row_bytes": 168,
+      "worker": "producer"
+    },
+    {
+      "canonical_bytes": 4104,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e1-node-order.bin",
+      "format": "NODEORDER-U64LE-v1",
+      "ordinal": 1,
+      "phase": null,
+      "role": "S180_NODE_ORDER",
+      "row_bytes": 8,
+      "worker": null
+    },
+    {
+      "canonical_bytes": 16690000,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e1-warmup-schedule.bin",
+      "format": "SCHEDULE-DEADLINES-U64LE-v1",
+      "ordinal": 1,
+      "phase": "warmup",
+      "role": "S180_PREPARED_SCHEDULE",
+      "row_bytes": 8,
+      "worker": null
+    },
+    {
+      "canonical_bytes": 799798784,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e0-warmup-consumer.bin",
+      "format": "RAW-OBS-U64LE-LP-RUNID-v1",
+      "ordinal": 0,
+      "phase": "warmup",
+      "role": "S180_PRIMARY_RAW",
+      "row_bytes": 128,
+      "worker": "consumer"
+    },
+    {
+      "canonical_bytes": 82602477,
+      "codec": "BYTES-4MIB-ZSTD157-L3-v1",
+      "file_name": "s180-e0-control.json",
+      "format": "cpu-prefetch-stage17-s180-capture-control/1",
+      "ordinal": 0,
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "row_bytes": null,
+      "worker": null
+    },
+    {
+      "canonical_bytes": 3333704,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e1-measurement-schedule.bin",
+      "format": "SCHEDULE-DEADLINES-U64LE-v1",
+      "ordinal": 1,
+      "phase": "measurement",
+      "role": "S180_PREPARED_SCHEDULE",
+      "row_bytes": 8,
+      "worker": null
+    },
+    {
+      "canonical_bytes": 1051973328,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e0-warmup-producer.bin",
+      "format": "RAW-OBS-U64LE-LP-RUNID-v1",
+      "ordinal": 0,
+      "phase": "warmup",
+      "role": "S180_PRIMARY_RAW",
+      "row_bytes": 168,
+      "worker": "producer"
+    },
+    {
+      "canonical_bytes": 210345240,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e0-measurement-producer.bin",
+      "format": "RAW-OBS-U64LE-LP-RUNID-v1",
+      "ordinal": 0,
+      "phase": "measurement",
+      "role": "S180_PRIMARY_RAW",
+      "row_bytes": 168,
+      "worker": "producer"
+    },
+    {
+      "canonical_bytes": 350490000,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e1-warmup-producer.bin",
+      "format": "RAW-OBS-U64LE-LP-RUNID-v1",
+      "ordinal": 1,
+      "phase": "warmup",
+      "role": "S180_PRIMARY_RAW",
+      "row_bytes": 168,
+      "worker": "producer"
+    },
+    {
+      "canonical_bytes": 4104,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e0-node-order.bin",
+      "format": "NODEORDER-U64LE-v1",
+      "ordinal": 0,
+      "phase": null,
+      "role": "S180_NODE_ORDER",
+      "row_bytes": 8,
+      "worker": null
+    },
+    {
+      "canonical_bytes": 29744490,
+      "codec": "BYTES-4MIB-ZSTD157-L3-v1",
+      "file_name": "s180-e1-control.json",
+      "format": "cpu-prefetch-stage17-s180-capture-control/1",
+      "ordinal": 1,
+      "phase": null,
+      "role": "S180_CAPTURE_CONTROL",
+      "row_bytes": null,
+      "worker": null
+    },
+    {
+      "canonical_bytes": 53339264,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e1-measurement-consumer.bin",
+      "format": "RAW-OBS-U64LE-LP-RUNID-v1",
+      "ordinal": 1,
+      "phase": "measurement",
+      "role": "S180_PRIMARY_RAW",
+      "row_bytes": 128,
+      "worker": "consumer"
+    },
+    {
+      "canonical_bytes": 10016440,
+      "codec": "RAW-U64LE-COLUMN-MODDELTA8192-ZSTD157-L3-v1",
+      "file_name": "s180-e0-measurement-schedule.bin",
+      "format": "SCHEDULE-DEADLINES-U64LE-v1",
+      "ordinal": 0,
+      "phase": "measurement",
+      "role": "S180_PREPARED_SCHEDULE",
+      "row_bytes": 8,
+      "worker": null
+    }
+  ],
+  "elapsed_ns": 320839272,
+  "headers_bytes": 1517728,
+  "new_research_measurements": 0,
+  "status": "PASSED"
+}

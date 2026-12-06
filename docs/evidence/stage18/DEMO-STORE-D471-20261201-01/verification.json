@@ -1,0 +1,96 @@
+{
+  "demo_cases_per_mode": 9,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "c9936805bb094ef377a30cf3e37ac8ccf10bf2b508117edfa705838ebaf439e1",
+      "size_bytes": 271710
+    },
+    {
+      "path": "tools/stage18_demo_store_v1.py",
+      "sha256": "7277cdd1e6ba29353ec0929c75e53bcca1a86e98c9aab9d7b41ee8053ce615f4",
+      "size_bytes": 694
+    },
+    {
+      "path": "tools/stage18_pilot_store_v1.py",
+      "sha256": "917a65f52a823eed1c01ca7cc7ee012988542b72de0eafd62ef7ffd28c175ce2",
+      "size_bytes": 38113
+    },
+    {
+      "path": "tools/stage18_pilot_store_v2.py",
+      "sha256": "5e5721622ccc6582b10d7df98d2510d9eca39fb2991e9be38aca7cb490b3edfb",
+      "size_bytes": 10795
+    },
+    {
+      "path": "tools/stage18_encoded_retention_v1.py",
+      "sha256": "d23762828511d3c59fbd7fa7e01d6a778471aab8b5f681fef7235c889db37e13",
+      "size_bytes": 23689
+    },
+    {
+      "path": "tools/stage18_pilot_release_v1.py",
+      "sha256": "e930c3a833f18478e59f61b31d9d2df87ac3090ece1efaa71f6397015501cf15",
+      "size_bytes": 14556
+    },
+    {
+      "path": "tools/stage18_checkpoint_channel_v2.py",
+      "sha256": "cddd40d6b330022f33e6ef81224ea423443b22cc57625ad610bfe9391721d78b",
+      "size_bytes": 5324
+    },
+    {
+      "path": "tools/stage18_archive_final_capture_v1.py",
+      "sha256": "4e175b4e7413312df3890c66508e03bc737204c523fc876eddd2b1dc6ff0ae99",
+      "size_bytes": 26513
+    },
+    {
+      "path": "tests/test_stage18_demo_store_v1.py",
+      "sha256": "c3c1efbb182b8a2e051d2b884c634c07148f1700a0c98d8f6990bb27bb7a7196",
+      "size_bytes": 7433
+    },
+    {
+      "path": "config/schemas/stage18-demo-store-v1.schema.json",
+      "sha256": "45f2acfc654c6657aef5bd144615e77e334f9d259905a018c392d35fda06501f",
+      "size_bytes": 48686
+    },
+    {
+      "path": "docs/decisions/0471-demo-archive-custody-and-release-store-scope.md",
+      "sha256": "62942768a4105a8a09498758a8871aa4931b1bbeef6bda180a321cc9621c516e",
+      "size_bytes": 2968
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-STORE-D471-20261201-01/REPORT.md",
+      "sha256": "62942768a4105a8a09498758a8871aa4931b1bbeef6bda180a321cc9621c516e",
+      "size_bytes": 2968
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-STORE-D471-20261201-01/debug.log",
+      "sha256": "8e0175c1f3fa65ac9778a574e9f6286b123bda6101a6e742022dd2417fc00424",
+      "size_bytes": 107
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-STORE-D471-20261201-01/legacy-checkpoint.log",
+      "sha256": "55d342db0c0bfa805d5e681bcc39bcdead6ba51d0bc5215b2c661cd431da6b86",
+      "size_bytes": 575
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-STORE-D471-20261201-01/legacy-store-retention-release-final.log",
+      "sha256": "4669c327740f413f862eb7605496c3d1cc3a2ef91a915ba68b6c676f2044e7c3",
+      "size_bytes": 982
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-STORE-D471-20261201-01/normal.log",
+      "sha256": "a15f598fca65cca9983eb8fa97806608d17ff91e9c66fe26565d631d47441c28",
+      "size_bytes": 107
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-STORE-D471-20261201-01/repository.log",
+      "sha256": "9de401b76d171dba44261a24c4c7e9f2dc4fb384dd011a93e2cfacce3244f775",
+      "size_bytes": 665
+    }
+  ],
+  "legacy_ctest_entries": 5,
+  "readiness_state": "BLOCKED_DEMO_IPC_NATIVE_COMPOSITION",
+  "scientific_measurements": 0,
+  "source_generation_authority": false,
+  "storage_release_authority": false
+}

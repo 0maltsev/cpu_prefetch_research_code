@@ -1,0 +1,9 @@
+{
+  "clock_sampling_performed": false,
+  "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_s180_clock_fixture",
+  "scientific_qualification": false,
+  "sha256": "4521ce201dc300efb1aea47d79ac795a43c0dbf7369b9fac327044d4dddd19ae",
+  "size_bytes": 24568,
+  "source": "tests/stage17_s180_clock_fixture.cpp",
+  "synthetic_clock_records_only": true
+}

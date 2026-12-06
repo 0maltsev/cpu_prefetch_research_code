@@ -1,0 +1,736 @@
+{
+  "$defs": {
+    "diagnostic": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "order_tolerance_met": {
+                "type": "null"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "DEFINED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "order_tolerance_met": {
+                "type": "boolean"
+              },
+              "undefined_quantile_run_ids": {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+                  "type": "string"
+                },
+                "maxItems": 0,
+                "minItems": 0,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "zero_quantile_run_ids": {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+                  "type": "string"
+                },
+                "maxItems": 0,
+                "minItems": 0,
+                "type": "array",
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "block_pairs": {
+          "const": 8
+        },
+        "context_id": {
+          "enum": [
+            "NEAR_L2_L025",
+            "NEAR_L2_L050",
+            "NEAR_L2_L075",
+            "NEAR_LLC_L025",
+            "NEAR_LLC_L050",
+            "NEAR_LLC_L075",
+            "NEAR_BEYOND_LLC_L025",
+            "NEAR_BEYOND_LLC_L050",
+            "NEAR_BEYOND_LLC_L075",
+            "FAR_L2_L025",
+            "FAR_L2_L050",
+            "FAR_L2_L075",
+            "FAR_LLC_L025",
+            "FAR_LLC_L050",
+            "FAR_LLC_L075",
+            "FAR_BEYOND_LLC_L025",
+            "FAR_BEYOND_LLC_L050",
+            "FAR_BEYOND_LLC_L075"
+          ]
+        },
+        "diagnostic_ordinal": {
+          "maximum": 89,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "order_tolerance_met": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "package": {
+          "enum": [
+            "R0",
+            "R1",
+            "R2",
+            "L0",
+            "L1"
+          ]
+        },
+        "status": {
+          "enum": [
+            "DEFINED",
+            "UNRESOLVED_NONPOSITIVE_OR_EMPTY_QUANTILE"
+          ]
+        },
+        "undefined_quantile_run_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "zero_quantile_run_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "diagnostic_ordinal",
+        "package",
+        "context_id",
+        "block_pairs",
+        "status",
+        "order_tolerance_met",
+        "undefined_quantile_run_ids",
+        "zero_quantile_run_ids"
+      ],
+      "type": "object"
+    },
+    "fraction": {
+      "additionalProperties": false,
+      "properties": {
+        "denominator_decimal": {
+          "maxLength": 256,
+          "pattern": "^[1-9][0-9]*$",
+          "type": "string"
+        },
+        "numerator_decimal": {
+          "maxLength": 256,
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "numerator_decimal",
+        "denominator_decimal"
+      ],
+      "type": "object"
+    },
+    "order": {
+      "additionalProperties": false,
+      "properties": {
+        "all_order_tolerances_met": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comparison_method": {
+          "const": "EXACT_GROUP_PRODUCT_RATIO_WITH_FOURTH_POWER_LIMIT"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          },
+          "maxItems": 90,
+          "minItems": 90,
+          "type": "array"
+        },
+        "failed_diagnostic_ordinals": {
+          "items": {
+            "maximum": 89,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 90,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "groups": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "block_ids": {
+                  "items": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "group_ordinal": {
+                  "const": 0
+                },
+                "hardware_first": {
+                  "const": "H0"
+                }
+              },
+              "required": [
+                "group_ordinal",
+                "hardware_first",
+                "block_ids"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "block_ids": {
+                  "items": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "group_ordinal": {
+                  "const": 1
+                },
+                "hardware_first": {
+                  "const": "H1"
+                }
+              },
+              "required": [
+                "group_ordinal",
+                "hardware_first",
+                "block_ids"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "log_tolerance_ratio": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator_decimal": {
+              "const": "20"
+            },
+            "numerator_decimal": {
+              "const": "21"
+            }
+          },
+          "required": [
+            "numerator_decimal",
+            "denominator_decimal"
+          ],
+          "type": "object"
+        },
+        "unresolved_diagnostic_ordinals": {
+          "items": {
+            "maximum": 89,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 90,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "groups",
+        "diagnostics",
+        "log_tolerance_ratio",
+        "comparison_method",
+        "all_order_tolerances_met",
+        "failed_diagnostic_ordinals",
+        "unresolved_diagnostic_ordinals"
+      ],
+      "type": "object"
+    },
+    "warmup": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "bootstrap_regime_numerically_compatible": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "fits_u64_tick_domain": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "required_logical_ticks_decimal": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "rounded_required_seconds": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "unrounded_required_seconds": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNRESOLVED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "bootstrap_regime_numerically_compatible": {
+                "type": "null"
+              },
+              "fits_u64_tick_domain": {
+                "type": "null"
+              },
+              "required_logical_ticks_decimal": {
+                "type": "null"
+              },
+              "rounded_required_seconds": {
+                "type": "null"
+              },
+              "unrounded_required_seconds": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "NUMERICALLY_EQUAL_BOOTSTRAP"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "bootstrap_regime_numerically_compatible": {
+                "const": true
+              },
+              "fits_u64_tick_domain": {
+                "const": true
+              },
+              "required_logical_ticks_decimal": {
+                "const": "5000000000000"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "NUMERICALLY_EXCEEDS_BOOTSTRAP"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "bootstrap_regime_numerically_compatible": {
+                "const": false
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "bootstrap_duration_logical_ticks": {
+          "const": 5000000000000
+        },
+        "bootstrap_regime_numerically_compatible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fits_u64_tick_domain": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "logical_ticks_per_second": {
+          "const": 1000000000000
+        },
+        "maximum_horizon_events": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maximum_horizon_run_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "type": "string"
+          },
+          "maxItems": 1440,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "minimum_rate_events_per_second": {
+          "$ref": "#/$defs/fraction"
+        },
+        "minimum_rate_run_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "type": "string"
+          },
+          "maxItems": 1440,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "required_logical_ticks_decimal": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "pattern": "^[1-9][0-9]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rounded_required_seconds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/fraction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rounding_unit": {
+          "const": "LOGICAL_PICOSECOND"
+        },
+        "status": {
+          "enum": [
+            "UNRESOLVED",
+            "NUMERICALLY_EQUAL_BOOTSTRAP",
+            "NUMERICALLY_EXCEEDS_BOOTSTRAP"
+          ]
+        },
+        "undefined_horizon_run_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "type": "string"
+          },
+          "maxItems": 1440,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "unrounded_required_seconds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/fraction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "zero_count_run_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "type": "string"
+          },
+          "maxItems": 1440,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "maximum_horizon_events",
+        "maximum_horizon_run_ids",
+        "minimum_rate_events_per_second",
+        "minimum_rate_run_ids",
+        "undefined_horizon_run_ids",
+        "zero_count_run_ids",
+        "bootstrap_duration_logical_ticks",
+        "rounding_unit",
+        "logical_ticks_per_second",
+        "status",
+        "unrounded_required_seconds",
+        "required_logical_ticks_decimal",
+        "rounded_required_seconds",
+        "fits_u64_tick_domain",
+        "bootstrap_regime_numerically_compatible"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:cpu-prefetch:stage18:pilot-warmup-order:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_clock_verified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "additional_measurements_authorized": {
+      "const": false,
+      "type": "boolean"
+    },
+    "approved_method_contract_sha256": {
+      "const": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6"
+    },
+    "approved_selector_sha256": {
+      "const": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd"
+    },
+    "candidate_report_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "complete_declared_numerical_population_bound": {
+      "const": true,
+      "type": "boolean"
+    },
+    "confirmatory_horizon_frozen": {
+      "const": false,
+      "type": "boolean"
+    },
+    "declaration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "diagnostic_not_confidence_interval": {
+      "const": true,
+      "type": "boolean"
+    },
+    "empirical_qualification_established": {
+      "const": false,
+      "type": "boolean"
+    },
+    "execution_authority": {
+      "const": false,
+      "type": "boolean"
+    },
+    "full_outcomes_filtered": {
+      "const": false,
+      "type": "boolean"
+    },
+    "h3_candidates_selected": {
+      "const": false,
+      "type": "boolean"
+    },
+    "hardware_state_verified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "independent_scientific_review_verified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "long_window_resources_qualified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "measurement_zero_loss_verified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "method_id": {
+      "const": "D402-QHCB8-WARMUP-ORDER-EXACT-v1"
+    },
+    "numerical_report_bindings_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "order": {
+      "$ref": "#/$defs/order"
+    },
+    "phase18_authority": {
+      "const": false,
+      "type": "boolean"
+    },
+    "primary_effective_count_failed_runs": {
+      "maximum": 1440,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "primary_effective_count_unresolved_runs": {
+      "maximum": 1440,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "prospective_horizon_qualified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "raw_reconciliation_performed": {
+      "const": false,
+      "type": "boolean"
+    },
+    "repeated_block_covariance_estimated": {
+      "const": false,
+      "type": "boolean"
+    },
+    "required_captures": {
+      "const": 1440
+    },
+    "restricted_analysis_access_verified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "run_validity_assessed": {
+      "const": false,
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-pilot-warmup-order/1"
+    },
+    "source_provenance_verified": {
+      "const": false,
+      "type": "boolean"
+    },
+    "treatment_effects_released": {
+      "const": false,
+      "type": "boolean"
+    },
+    "verified_tsc_hz": {
+      "type": "null"
+    },
+    "warmup": {
+      "$ref": "#/$defs/warmup"
+    },
+    "warmup_frozen": {
+      "const": false,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "method_id",
+    "approved_selector_sha256",
+    "approved_method_contract_sha256",
+    "declaration_sha256",
+    "candidate_report_sha256",
+    "numerical_report_bindings_sha256",
+    "required_captures",
+    "complete_declared_numerical_population_bound",
+    "verified_tsc_hz",
+    "primary_effective_count_failed_runs",
+    "primary_effective_count_unresolved_runs",
+    "warmup",
+    "order",
+    "diagnostic_not_confidence_interval",
+    "full_outcomes_filtered",
+    "raw_reconciliation_performed",
+    "source_provenance_verified",
+    "measurement_zero_loss_verified",
+    "run_validity_assessed",
+    "prospective_horizon_qualified",
+    "warmup_frozen",
+    "confirmatory_horizon_frozen",
+    "repeated_block_covariance_estimated",
+    "long_window_resources_qualified",
+    "additional_measurements_authorized",
+    "execution_authority",
+    "phase18_authority",
+    "hardware_state_verified",
+    "accepted_clock_verified",
+    "empirical_qualification_established",
+    "independent_scientific_review_verified",
+    "restricted_analysis_access_verified",
+    "treatment_effects_released",
+    "h3_candidates_selected"
+  ],
+  "type": "object"
+}

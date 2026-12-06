@@ -1,0 +1,129 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 528
+    Start 528: analysis.stage18_native_hardware_v1
+
+528: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_hardware_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_hardware_tests"
+528: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+528: Test timeout computed to be: 300
+528: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+528: [==========] Running 18 tests from 1 test suite.
+528: [----------] Global test environment set-up.
+528: [----------] 18 tests from HardwareTest
+528: [ RUN      ] HardwareTest.CreationBindsFullFamilyWithoutHardwareIO
+528: [       OK ] HardwareTest.CreationBindsFullFamilyWithoutHardwareIO (31925 ms)
+528: [ RUN      ] HardwareTest.AllSixteenPlotsPreserveCompleteValuesAndIndependentPerPlotRecords
+528: [       OK ] HardwareTest.AllSixteenPlotsPreserveCompleteValuesAndIndependentPerPlotRecords (33 ms)
+528: [ RUN      ] HardwareTest.WrongOrdinalFailsPermanentlyWithoutIO
+528: [       OK ] HardwareTest.WrongOrdinalFailsPermanentlyWithoutIO (17 ms)
+528: [ RUN      ] HardwareTest.DuplicateEntryStillRestoresTheOwnedActivePlot
+528: [       OK ] HardwareTest.DuplicateEntryStillRestoresTheOwnedActivePlot (18 ms)
+528: [ RUN      ] HardwareTest.RepeatedRestoreAndDestructorNeverRepeatHardwareOperations
+528: [       OK ] HardwareTest.RepeatedRestoreAndDestructorNeverRepeatHardwareOperations (18 ms)
+528: [ RUN      ] HardwareTest.WrongCpuIdentityNeverTouchesMsrsEvenOnExit
+528: [       OK ] HardwareTest.WrongCpuIdentityNeverTouchesMsrsEvenOnExit (20 ms)
+528: [ RUN      ] HardwareTest.UnknownCpuIdentityNeverTouchesMsrs
+528: [       OK ] HardwareTest.UnknownCpuIdentityNeverTouchesMsrs (17 ms)
+528: [ RUN      ] HardwareTest.BaselineMismatchBlocksWritesAndRemainsObservedOnRestore
+528: [       OK ] HardwareTest.BaselineMismatchBlocksWritesAndRemainsObservedOnRestore (17 ms)
+528: [ RUN      ] HardwareTest.EveryPartialApplyFailureRestoresTouchedCpusAndStops
+528: [       OK ] HardwareTest.EveryPartialApplyFailureRestoresTouchedCpusAndStops (71 ms)
+528: [ RUN      ] HardwareTest.ApplyReadbackMismatchRetainsExactPrefixAndRestores
+528: [       OK ] HardwareTest.ApplyReadbackMismatchRetainsExactPrefixAndRestores (18 ms)
+528: [ RUN      ] HardwareTest.FailedRestoreAttemptsEveryRemainingCpuWithoutAutomaticRetry
+528: [       OK ] HardwareTest.FailedRestoreAttemptsEveryRemainingCpuWithoutAutomaticRetry (18 ms)
+528: [ RUN      ] HardwareTest.RestoreReadbackFailureCannotBePromotedBySuccessfulFinalReads
+528: [       OK ] HardwareTest.RestoreReadbackFailureCannotBePromotedBySuccessfulFinalReads (18 ms)
+528: [ RUN      ] HardwareTest.EveryIndependentReadFailureRetainsUnknownAndContinues
+528: [       OK ] HardwareTest.EveryIndependentReadFailureRetainsUnknownAndContinues (85 ms)
+528: [ RUN      ] HardwareTest.DestructorRestoresAnEnteredPlot
+528: [       OK ] HardwareTest.DestructorRestoresAnEnteredPlot (18 ms)
+528: [ RUN      ] HardwareTest.WriteCloseFailureRestoresAndPreventsNextPlot
+528: [       OK ] HardwareTest.WriteCloseFailureRestoresAndPreventsNextPlot (18 ms)
+528: [ RUN      ] HardwareTest.CrossCapturePrestateConflictRejectsBeforeHardwareIO
+528: [       OK ] HardwareTest.CrossCapturePrestateConflictRejectsBeforeHardwareIO (32219 ms)
+528: [ RUN      ] HardwareTest.NoncanonicalCpuOrderRejectsBeforeHardwareIO
+528: [       OK ] HardwareTest.NoncanonicalCpuOrderRejectsBeforeHardwareIO (32684 ms)
+528: [ RUN      ] HardwareTest.IndependentReadbackMismatchRetainsObservedValueAndFails
+528: [       OK ] HardwareTest.IndependentReadbackMismatchRetainsObservedValueAndFails (18 ms)
+528: [----------] 18 tests from HardwareTest (97240 ms total)
+528: 
+528: [----------] Global test environment tear-down
+528: [==========] 18 tests from 1 test suite ran. (97240 ms total)
+528: [  PASSED  ] 18 tests.
+528: {"accepted_generation_verified": false, "data_kind": "FIXED_LINUX_HARDWARE_ADAPTER_WITH_LINK_WRAPPED_CPUID_AND_MSR_IO", "durable_archive_custody_verified": false, "exact_native_definitions_checked": true, "execution_authority": false, "hardware_observations_constructed": true, "native_capture_envelope_executed": false, "native_cases": 18, "native_definitions_bound": 1440, "native_image_sha256": "feaffdd34cb5a574cbf3c290dfb65dc0b321cc4a36ba1c9538ae1be0f34f74d5", "operational_window_started": false, "original_source_payloads_loaded": false, "phase18_authority": false, "physical_restoration_verified": false, "plots_in_complete_script": 16, "request_sha256": "e60b113f250b82b190b44a6ee863eecab5d8503817c797e610b4f9bfcdbc3e25", "research_measurements": 0, "stand_commands": 0, "syscalls_link_wrapped": true, "whole_process_memory_qualified": false}
+1/2 Test #528: analysis.stage18_native_hardware_v1 ...   Passed  101.95 sec
+test 529
+    Start 529: analysis.stage18_native_session_v1
+
+529: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_session_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_session_tests"
+529: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+529: Test timeout computed to be: 180
+529: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+529: [==========] Running 17 tests from 1 test suite.
+529: [----------] Global test environment set-up.
+529: [----------] 17 tests from Stage18Session
+529: [ RUN      ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders
+529: [       OK ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders (31582 ms)
+529: [ RUN      ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor
+529: [       OK ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor (16 ms)
+529: [ RUN      ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks
+529: [       OK ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks (26 ms)
+529: [ RUN      ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork
+529: [       OK ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork (67 ms)
+529: [ RUN      ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce
+529: [       OK ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce (65 ms)
+529: [ RUN      ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry
+529: [       OK ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry (50 ms)
+529: [ RUN      ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp
+529: [       OK ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp (77 ms)
+529: [ RUN      ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop
+529: [       OK ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop (68 ms)
+529: [ RUN      ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore
+529: [       OK ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore (18 ms)
+529: [ RUN      ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture
+529: [       OK ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture (35 ms)
+529: [ RUN      ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration
+529: [       OK ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration (17 ms)
+529: [ RUN      ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit
+529: [       OK ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit (242 ms)
+529: [ RUN      ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork
+529: [       OK ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork (752 ms)
+529: [ RUN      ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline
+529: [       OK ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline (92 ms)
+529: [ RUN      ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix
+529: [       OK ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix (153 ms)
+529: [ RUN      ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure
+529: [       OK ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure (16 ms)
+529: [ RUN      ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback
+529: [       OK ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback (31586 ms)
+529: [----------] 17 tests from Stage18Session (64872 ms total)
+529: 
+529: [----------] Global test environment tear-down
+529: [==========] 17 tests from 1 test suite ran. (64872 ms total)
+529: [  PASSED  ] 17 tests.
+529: {"accepted_generation_verified": false, "captures_in_complete_script": 1440, "data_kind": "SCRIPTED_NATIVE_SESSION_CONTROL_FLOW_ONLY", "durable_archive_custody_verified": false, "exact_native_definitions_checked": true, "execution_authority": false, "native_capture_envelope_executed": false, "native_cases": 17, "native_image_sha256": "3753818562825bfdd27779338d8508159a91f59a3f6c9327f5f7ee2ff9867cb1", "operational_window_started": false, "original_source_payloads_loaded": false, "phase18_authority": false, "physical_restoration_verified": false, "plots_in_complete_script": 16, "request_sha256": "cbff81d8633335a6baecbe902656fb304dc9bfa0ebf9024c897c64c39da44d01", "research_measurements": 0, "scripted_clock": true, "stand_commands": 0, "whole_process_memory_qualified": false}
+2/2 Test #529: analysis.stage18_native_session_v1 ....   Passed   69.65 sec
+
+The following tests passed:
+	analysis.stage18_native_hardware_v1
+	analysis.stage18_native_session_v1
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+analysis     = 171.60 sec*proc (2 tests)
+control      = 171.60 sec*proc (2 tests)
+hardware     = 101.95 sec*proc (1 test)
+pilot        = 171.60 sec*proc (2 tests)
+python       = 171.60 sec*proc (2 tests)
+synthetic    = 171.60 sec*proc (2 tests)
+
+Total Test time (real) = 171.65 sec

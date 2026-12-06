@@ -1,0 +1,444 @@
+{
+  "affinity_cpu": 2,
+  "archive_profile_changed": false,
+  "compressed_frame_payload_bytes_read": 1539557,
+  "elapsed_ns": 3838119178,
+  "evidence_scope": "READ_ONLY_EXISTING_FRAME_SOFTWARE_COMPRESSION_TIMING_NOT_RESEARCH_MEASUREMENTS",
+  "execution_authority": false,
+  "joined_metadata": {
+    "measurement": {
+      "bytes": 36078183600,
+      "rows": 150325765
+    },
+    "warmup": {
+      "bytes": 180367266240,
+      "rows": 751530276
+    }
+  },
+  "library": {
+    "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+    "sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+    "version": "1.5.7"
+  },
+  "new_experiment_started": false,
+  "observed_at_utc": "2026-11-28T22:24:05.203281+00:00",
+  "original_files_written": 0,
+  "phase18_authority": false,
+  "predictor_profile": "STAGE18-PRIMARY-CLOCK-RESIDUAL-PREDICTOR-v1",
+  "predictor_source_sha256": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+  "raw_payload_transferred_to_pc": false,
+  "samples": [
+    {
+      "archive_name": "002476f69471f5281ee5b801c677f20ae24871109724f065f6679ac85ee76852.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 0,
+      "canonical_block_sha256": "25fb5d6eed604f798db875c16ce0971f01fe0db6f126b0bfd3c3e3c065a2e54e",
+      "decoded_bytes": 1376256,
+      "levels": [
+        {
+          "compressed_bytes": 228978,
+          "compression_ns": 5918025,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true,
+          "predictor_metadata_bytes": 0,
+          "variant": "baseline"
+        },
+        {
+          "compressed_bytes": 114740,
+          "compression_ns": 3420899,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 103590,
+          "compression_ns": 20423239,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 90952,
+          "compression_ns": 147960461,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        }
+      ],
+      "original_frame_bytes": 228978,
+      "phase": "measurement",
+      "predictor_ns": 60129163,
+      "row_bytes": 168,
+      "source_archive_sha256": "b23b63d189ce1bdd141e8664ac424f1b84c7b7f3430aac4b4bd17c9f0aabe686",
+      "worker": "producer"
+    },
+    {
+      "archive_name": "002476f69471f5281ee5b801c677f20ae24871109724f065f6679ac85ee76852.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 1,
+      "canonical_block_sha256": "3ebdb3e4fd1b22bd81297e48e98ac691e39f2b0cbc021899af8030aff096c50d",
+      "decoded_bytes": 1376256,
+      "levels": [
+        {
+          "compressed_bytes": 228472,
+          "compression_ns": 4829296,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true,
+          "predictor_metadata_bytes": 0,
+          "variant": "baseline"
+        },
+        {
+          "compressed_bytes": 114707,
+          "compression_ns": 2795731,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 103863,
+          "compression_ns": 15839885,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 91054,
+          "compression_ns": 147328233,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        }
+      ],
+      "original_frame_bytes": 228472,
+      "phase": "measurement",
+      "predictor_ns": 47358135,
+      "row_bytes": 168,
+      "source_archive_sha256": "b23b63d189ce1bdd141e8664ac424f1b84c7b7f3430aac4b4bd17c9f0aabe686",
+      "worker": "producer"
+    },
+    {
+      "archive_name": "0086baaff412b6b13d77c50d2fd573deed03f35039b2d6e9df3db8ec0c2008b2.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 0,
+      "canonical_block_sha256": "51d39c10184b754422709ca230f3d3e0f2e1cbd4ee41b1d3b463eeae966f12a6",
+      "decoded_bytes": 1048576,
+      "levels": [
+        {
+          "compressed_bytes": 161222,
+          "compression_ns": 3628552,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true,
+          "predictor_metadata_bytes": 0,
+          "variant": "baseline"
+        },
+        {
+          "compressed_bytes": 72674,
+          "compression_ns": 1957104,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 65411,
+          "compression_ns": 9343097,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 55957,
+          "compression_ns": 99516890,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        }
+      ],
+      "original_frame_bytes": 161222,
+      "phase": "measurement",
+      "predictor_ns": 36524148,
+      "row_bytes": 128,
+      "source_archive_sha256": "aea4e332de30541f25c4de2cb8dcb085a70ab5e8409854c54de07f252f0afd2c",
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "0086baaff412b6b13d77c50d2fd573deed03f35039b2d6e9df3db8ec0c2008b2.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 1,
+      "canonical_block_sha256": "be46edde6b1d508896a7acc22b65b8e3cfb631be164a132f80dd9a9108d2fc3c",
+      "decoded_bytes": 1048576,
+      "levels": [
+        {
+          "compressed_bytes": 160527,
+          "compression_ns": 3537130,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true,
+          "predictor_metadata_bytes": 0,
+          "variant": "baseline"
+        },
+        {
+          "compressed_bytes": 72656,
+          "compression_ns": 1973752,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 65094,
+          "compression_ns": 9369738,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 55556,
+          "compression_ns": 95591209,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        }
+      ],
+      "original_frame_bytes": 160527,
+      "phase": "measurement",
+      "predictor_ns": 36347888,
+      "row_bytes": 128,
+      "source_archive_sha256": "aea4e332de30541f25c4de2cb8dcb085a70ab5e8409854c54de07f252f0afd2c",
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "00f70229b17f210babb4eca9e75b7f2d35d39f357b7c1f52b6683c47779b35a8.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 0,
+      "canonical_block_sha256": "a60d0044675de694b3c50c6ddfd1f0c2bf7382201896170c12ba6245ffc178c0",
+      "decoded_bytes": 1376256,
+      "levels": [
+        {
+          "compressed_bytes": 224251,
+          "compression_ns": 4745574,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true,
+          "predictor_metadata_bytes": 0,
+          "variant": "baseline"
+        },
+        {
+          "compressed_bytes": 113407,
+          "compression_ns": 2794619,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 102918,
+          "compression_ns": 13137242,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 89192,
+          "compression_ns": 148961147,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        }
+      ],
+      "original_frame_bytes": 224251,
+      "phase": "warmup",
+      "predictor_ns": 47408668,
+      "row_bytes": 168,
+      "source_archive_sha256": "402a35307ffae034458d50e16006fc04956bd29acfd0b6a1901d6ac36eb80b29",
+      "worker": "producer"
+    },
+    {
+      "archive_name": "00f70229b17f210babb4eca9e75b7f2d35d39f357b7c1f52b6683c47779b35a8.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 1,
+      "canonical_block_sha256": "8f9b68c94b763cadb6e4fe1af78196433a22a0ff9017ed5f4b4390184e6a6e62",
+      "decoded_bytes": 1376256,
+      "levels": [
+        {
+          "compressed_bytes": 225575,
+          "compression_ns": 4770858,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true,
+          "predictor_metadata_bytes": 0,
+          "variant": "baseline"
+        },
+        {
+          "compressed_bytes": 114200,
+          "compression_ns": 2763141,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 102592,
+          "compression_ns": 13119129,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 88729,
+          "compression_ns": 149421935,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        }
+      ],
+      "original_frame_bytes": 225575,
+      "phase": "warmup",
+      "predictor_ns": 47409164,
+      "row_bytes": 168,
+      "source_archive_sha256": "402a35307ffae034458d50e16006fc04956bd29acfd0b6a1901d6ac36eb80b29",
+      "worker": "producer"
+    },
+    {
+      "archive_name": "01843527098e234823a4e0e9cc580fa939f3db9826a4f03cf75134cd5d7f4a9f.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 0,
+      "canonical_block_sha256": "9cc86db0ae44f06164196212aae80b1b3f565a75e82ded233c5d32269bc423ee",
+      "decoded_bytes": 1048576,
+      "levels": [
+        {
+          "compressed_bytes": 155157,
+          "compression_ns": 3452685,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true,
+          "predictor_metadata_bytes": 0,
+          "variant": "baseline"
+        },
+        {
+          "compressed_bytes": 71179,
+          "compression_ns": 1960989,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 66251,
+          "compression_ns": 9707676,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 56128,
+          "compression_ns": 97159553,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        }
+      ],
+      "original_frame_bytes": 155157,
+      "phase": "warmup",
+      "predictor_ns": 36861313,
+      "row_bytes": 128,
+      "source_archive_sha256": "d64f26b4d37206a68a1c3ca7ad875dec8a26fa07b07804cb8a6c4de433755f5e",
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "01843527098e234823a4e0e9cc580fa939f3db9826a4f03cf75134cd5d7f4a9f.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 1,
+      "canonical_block_sha256": "56c8bd964187166c64bf20841e2ed90e31e9aa2330d4a0a48543afeeb0342a36",
+      "decoded_bytes": 1048576,
+      "levels": [
+        {
+          "compressed_bytes": 155375,
+          "compression_ns": 3447016,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true,
+          "predictor_metadata_bytes": 0,
+          "variant": "baseline"
+        },
+        {
+          "compressed_bytes": 71985,
+          "compression_ns": 1986083,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 66183,
+          "compression_ns": 9591724,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        },
+        {
+          "compressed_bytes": 56177,
+          "compression_ns": 95421664,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false,
+          "predictor_metadata_bytes": 8,
+          "variant": "clock_residual"
+        }
+      ],
+      "original_frame_bytes": 155375,
+      "phase": "warmup",
+      "predictor_ns": 36856703,
+      "row_bytes": 128,
+      "source_archive_sha256": "d64f26b4d37206a68a1c3ca7ad875dec8a26fa07b07804cb8a6c4de433755f5e",
+      "worker": "consumer"
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-storage-predictor-probe/1",
+  "source_family_report_sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+  "wall_cap_seconds": 60,
+  "whole_archive_reverification_performed": false
+}

@@ -1,0 +1,11 @@
+{
+  "active_owner_typed_environment_readback": "Unchanged D493 gate still required by actual exit Preparation before positive grant and by active observer",
+  "check_invocation": "16848838f9c444f5bd8f7e3369b86575",
+  "configured_realtime_ns": 1796249060583650614,
+  "extra_inactive_probe": "GetUnit correctly reports unreferenced inactive unit not loaded; no production gate changed or bypassed",
+  "loaded_unit": "OnSuccess=cpu-prefetch-stage18-demo-exit-01.service\nOnFailure=\nActiveState=inactive\nDropInPaths=\nNeedDaemonReload=no\nTimeoutStopUSec=4min\nRuntimeMaxUSec=3d 23h 45min\nMainPID=0\nControlPID=0\nExecStart={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py run --profile-sha256 6c4f54286fa281dba5c72b7a318e1af53944c7ad890e6ba858c0dc4825856b59 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-stage18-demo-operator-01/stop_post.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nSlice=-.slice\nMemoryMax=137438953472\nLimitNOFILE=8192\nLimitAS=34359738368\nLimitMEMLOCK=34359738368\n",
+  "profile_sha256": "6c4f54286fa281dba5c72b7a318e1af53944c7ad890e6ba858c0dc4825856b59",
+  "run_unit_sha256": "fec5c6ca678b2c06d6b9f3b31ac562bdfc8e34e2b1db83eac28f1fcd3e77467a",
+  "scientific_measurements": 0,
+  "status": "RUN_UNIT_CONFIGURED_NOT_STARTED"
+}

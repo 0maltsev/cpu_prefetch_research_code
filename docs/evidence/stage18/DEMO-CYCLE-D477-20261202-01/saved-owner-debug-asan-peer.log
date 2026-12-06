@@ -1,0 +1,6 @@
+test_saved_workspace_and_release_cannot_answer_native_checkpoint (__main__.CycleTests.test_saved_workspace_and_release_cannot_answer_native_checkpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.894s
+
+OK

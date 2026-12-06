@@ -1,0 +1,17 @@
+{
+  "closure_bytes": 193025,
+  "closure_modules": 11,
+  "source_modules_sha256": {
+    "check_canonical": "68a914c321d6a5f03e5e1aca687eb9bf09c4245dc074adb5fe116341b0b8b044",
+    "stage17_formal_archive_custody_v1": "a71a3784a73adffb462802a3ca1c5d8b2f6aa0b1f805d1c55b5dcb50714435ed",
+    "stage17_formal_archive_runtime_v1": "fecc8b915a6184be24695770a081ca2ceac418ca750c54c451abf232aeda9744",
+    "stage17_formal_archive_v1": "31cd041dba72d185e63d73fa6b28af0816d944328745e57217f4e14d5568457a",
+    "stage17_process_group_supervisor_v2": "e32016e241822c5066519b66dff7553eaa57b2f487dbc605f8c7aff95f1cccc9",
+    "stage17_process_group_supervisor_v3": "37e3fb93fe2176f24d560608fd6d8fb3bcb02ef744ea6afa75db44b1d7be553b",
+    "stage17_raw_stream_decoder_v1": "6a393bbd7c6721f715cd7b23c5a5c59368365ad3e77d950f2337d52089bfcab3",
+    "stage17_s180_checkpoint_v1": "81e161f2b5cef490078fe401f1f6bf431efb7722e733b0ef77208e237bd664c8",
+    "stage17_s180_plan_prepare_v1": "c66cb5fb22ea32bd082262d86ca372c0f0c3f14c4ab65a7a882e92fc0ddb5968",
+    "stage18_native_memory_v1": "a34f03fbdd7f4e187d4b2f8b04302296776efd661cc7fa6793c75c6dd98a58b8",
+    "stage18_retained_layout_replay_v1": "5e7194cdd2db754416fe72033168a0e3ffed4f5a49b03b8ecb214015f2888958"
+  }
+}

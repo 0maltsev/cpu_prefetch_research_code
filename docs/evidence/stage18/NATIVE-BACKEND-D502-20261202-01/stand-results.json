@@ -1,0 +1,87 @@
+{
+  "hardware_qualification": false,
+  "production_start_grant": false,
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/demo-native-backend-d502-20261202-02/source/tests/test_stage18_demo_execution_v1.py",
+        "--library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--raw-library",
+        "/home/omaltsev/stage18-software-preparation/reconcile-d502-20261202-01/libcpu_prefetch_stage18_reconcile_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "elapsed_ns": 422827443396,
+      "log": {
+        "file_name": "normal.log",
+        "sha256": "5c28d2593e222c96195255178f415e46b6f280b5771182e508de75f613fdf21b",
+        "size_bytes": 119,
+        "text": "..................\n----------------------------------------------------------------------\nRan 18 tests in 421.538s\n\nOK\n"
+      },
+      "mode": "normal",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/demo-native-backend-d502-20261202-02/source/tests/test_stage18_demo_execution_v1.py",
+        "--library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-02/package/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--raw-library",
+        "/home/omaltsev/stage18-software-preparation/reconcile-d502-20261202-01/libcpu_prefetch_stage18_reconcile_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "elapsed_ns": 506399064085,
+      "log": {
+        "file_name": "debug.log",
+        "sha256": "bc8e1fc6a843721db9e1e99c880bda44f03d99dcbeea429f1a34319496adde4d",
+        "size_bytes": 119,
+        "text": "..................\n----------------------------------------------------------------------\nRan 18 tests in 504.868s\n\nOK\n"
+      },
+      "mode": "debug",
+      "returncode": 0
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_overlay": {
+    "files": [
+      {
+        "path": "tools/stage18_demo_execution_v1.py",
+        "sha256": "602c8bd6acd7a51878e14ddc786e374f9e806971e87055b67641a77a0e04a0a4",
+        "size_bytes": 26521
+      },
+      {
+        "path": "tests/test_stage18_demo_execution_v1.py",
+        "sha256": "d11db5bd30807f4e8ac05efd6bdb235a621623289266758ecc68b25538682385",
+        "size_bytes": 24287
+      }
+    ],
+    "native_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "raw_library": {
+      "name": "libcpu_prefetch_stage18_reconcile_native.so",
+      "sha256": "af92d5bf56b2addbe8c8c65f30aaf0900a9f7c51d029d758ee48dc94060f1bed",
+      "size_bytes": 19952
+    }
+  }
+}

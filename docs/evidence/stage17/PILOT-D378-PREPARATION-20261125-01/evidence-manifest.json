@@ -1,0 +1,32 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "6060c5144a9e8f8ba4f0236e4b9ac47bef414d4ebfe5ece0f89271119798eae0",
+      "size_bytes": 2187
+    },
+    {
+      "path": "continuation-metadata.json",
+      "sha256": "5670b876fa2db7c9d7c6c7a2f3391dbc8aa118ceb0b15064b2d41cfd49f7937a",
+      "size_bytes": 8329
+    },
+    {
+      "path": "current-window-budget.json",
+      "sha256": "602c09ebd4edd75a5c9a9148aff50b108ebc4e77a15108d027b9d70483354008",
+      "size_bytes": 630
+    },
+    {
+      "path": "failed-originals.json",
+      "sha256": "00d7247a74fa3e303bf363aa8dced0f7ab8f015291f6e31c14fa581e2fa88706",
+      "size_bytes": 33048
+    },
+    {
+      "path": "fresh-restoration.json",
+      "sha256": "cf8d65b12e0f4479ea2c61e77519a63bc0ab7e29f8f197ddd2753e2681773392",
+      "size_bytes": 13565
+    }
+  ],
+  "operational_window_started": false,
+  "raw_payload_transferred": false
+}

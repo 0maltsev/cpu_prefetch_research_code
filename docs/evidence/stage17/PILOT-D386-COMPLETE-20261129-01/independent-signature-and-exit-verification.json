@@ -1,0 +1,47 @@
+{
+  "exit_observer_successful_termination_verified": true,
+  "family_validation_binding_verified": true,
+  "journal": [
+    {
+      "job_result": null,
+      "message": "cpu-prefetch-s180-operator-12.service: Deactivated successfully.",
+      "realtime_us": "1795900002580622",
+      "unit": "cpu-prefetch-s180-operator-12.service"
+    },
+    {
+      "job_result": null,
+      "message": "cpu-prefetch-s180-exit-12.service: Deactivated successfully.",
+      "realtime_us": "1795900080115505",
+      "unit": "cpu-prefetch-s180-exit-12.service"
+    }
+  ],
+  "measurements_repeated": false,
+  "observed_at_utc": "2026-11-28T21:24:00.522750+00:00",
+  "operator_profile_sha256": "aa3e77d1680d011e97fa3017c262d972679faf25fb81822e9c37eb8c47ca5243",
+  "original_owner_trust_replayed": true,
+  "phase18_authority": false,
+  "raw_inverse_repeated": false,
+  "raw_payload_bytes_read": 0,
+  "restoration": {
+    "original_compaction_receipt_and_unoccupied_lease_verified": true,
+    "original_msr_values_and_devices_verified": true,
+    "original_root_and_maintenance_verified": true,
+    "read_only": true
+  },
+  "source_revision": "cfdcffb54afa4976df7ce151604bfddf69d349ca",
+  "status": "SIGNED_SCOPED_PILOT_EXIT_VERIFIED",
+  "verified": [
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d386-1/controller-handoff.json",
+      "sha256": "38a6eb27704e3f03733b0d9e6488cc64da14741e87bed072667ef48cd122f570",
+      "signature_verified": true,
+      "size_bytes": 4129
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d386-1/scoped-stage17-exit.json",
+      "sha256": "0105fa41e338a75bd52ed7b975c29334bce64689c7785db0ff62fb52836f259a",
+      "signature_verified": true,
+      "size_bytes": 3339
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "src/runner/stage17_s180_input.cpp",
+    "sha256": "e70468c64a231b25242050a3aa7c6262f623cc69ba200be8f81ed9358bf5b8fe",
+    "size_bytes": 25679
+  },
+  {
+    "path": "tests/stage17_s180_input_test.cpp",
+    "sha256": "04ecdd44fbfec818506a1e8e7563a2668c508f8ccef44ae53b71eb91d2dd5136",
+    "size_bytes": 38384
+  },
+  {
+    "path": "tools/stage17_s180_compaction_v1.py",
+    "sha256": "3815ea7e76986a821d4865b38768506e0eab3db7af55772a1f0d2ca56a00a6a1",
+    "size_bytes": 30215
+  },
+  {
+    "path": "tools/stage17_s180_execution_v1.py",
+    "sha256": "92f2239c7aaf1864251a9ff4ddb54a86e20633a3be5f3d980b49ff290a85b6ac",
+    "size_bytes": 26382
+  },
+  {
+    "path": "tools/stage17_s180_plan_prepare_v1.py",
+    "sha256": "3529d70ad44b3443437525f04263891b1fc8db1e42c506bd72a9f360c168d849",
+    "size_bytes": 13336
+  },
+  {
+    "path": "tools/stage17_s180_source_author_v1.py",
+    "sha256": "03fb894e6a0aa9c0a873bfbb92070854f5c07204055f1b919c432f58bb26661c",
+    "size_bytes": 27287
+  },
+  {
+    "path": "tools/stage17_s180_service_v1.py",
+    "sha256": "235e47c78154d256fcdc81040ec833510ac6651bf76cd30665372ec55283baf0",
+    "size_bytes": 22574
+  },
+  {
+    "path": "tests/test_stage17_s180_compaction_v1.py",
+    "sha256": "14b5ad0f178bc8a4cc9bb394fabc484bfc690a391b47c004da2de922ea80f3cc",
+    "size_bytes": 20522
+  },
+  {
+    "path": "tests/test_stage17_s180_execution_v1.py",
+    "sha256": "f00b18853e288ffca185e72c08a7eb6234258066f973d55b948660f41ccd16fd",
+    "size_bytes": 23681
+  },
+  {
+    "path": "tests/test_stage17_s180_plan_prepare_v1.py",
+    "sha256": "00a12150ae2626ea39d7e39dc5ebb5dda9c658897d976d788611ee9c19b7da4b",
+    "size_bytes": 8049
+  },
+  {
+    "path": "tests/test_stage17_s180_source_author_v1.py",
+    "sha256": "169020a2f41ddab3356dc3490417df1c44e519f458e39a37ee8e01a0fb8c9ccc",
+    "size_bytes": 16761
+  },
+  {
+    "path": "tests/test_stage17_s180_service_v1.py",
+    "sha256": "42f64bd422b64f6918cbcfbc311d23b69a1632e24e526ce84b2d712bdff5b48c",
+    "size_bytes": 7301
+  }
+]

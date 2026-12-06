@@ -1,0 +1,1368 @@
+{
+  "$defs": {
+    "binding": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "checkpoint_validation_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_ordinal": {
+          "maximum": 1439,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "prospective_capture_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "warmup_run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "declaration_sha256",
+        "execution_ordinal",
+        "run_id",
+        "warmup_run_id",
+        "prospective_capture_sha256",
+        "checkpoint_sha256",
+        "checkpoint_validation_sha256",
+        "source_bank_report_sha256"
+      ],
+      "type": "object"
+    },
+    "cold": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_deadline_verified": {
+          "const": false
+        },
+        "checkpoint_validation_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "complete_runtime_qualified": {
+          "const": false
+        },
+        "custody_result_durably_published": {
+          "const": false
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "joined": {
+          "additionalProperties": false,
+          "properties": {
+            "measurement": {
+              "additionalProperties": false,
+              "properties": {
+                "file_name": {
+                  "pattern": "^[0-9a-f]{64}\\.(cp18|json)$",
+                  "type": "string"
+                },
+                "identity": {
+                  "properties": {
+                    "artifact_id": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size_bytes": {
+                      "maximum": 18446744073709551615,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "artifact_id",
+                    "size_bytes",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "kind": {
+                  "enum": [
+                    "objects",
+                    "recipes"
+                  ]
+                },
+                "physical": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size_bytes": {
+                      "maximum": 18446744073709551615,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "size_bytes",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "receipt": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "file_name": {
+                      "pattern": "^[0-9a-f]{64}\\.json$",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size_bytes": {
+                      "maximum": 18446744073709551615,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "file_name",
+                    "size_bytes",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "schema_version": {
+                  "const": "cpu-prefetch-stage18-custody-reference/1"
+                },
+                "scope_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "schema_version",
+                "scope_sha256",
+                "kind",
+                "file_name",
+                "physical",
+                "identity",
+                "receipt"
+              ],
+              "type": "object"
+            },
+            "warmup": {
+              "additionalProperties": false,
+              "properties": {
+                "file_name": {
+                  "pattern": "^[0-9a-f]{64}\\.(cp18|json)$",
+                  "type": "string"
+                },
+                "identity": {
+                  "properties": {
+                    "artifact_id": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size_bytes": {
+                      "maximum": 18446744073709551615,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "artifact_id",
+                    "size_bytes",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "kind": {
+                  "enum": [
+                    "objects",
+                    "recipes"
+                  ]
+                },
+                "physical": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size_bytes": {
+                      "maximum": 18446744073709551615,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "size_bytes",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "receipt": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "file_name": {
+                      "pattern": "^[0-9a-f]{64}\\.json$",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size_bytes": {
+                      "maximum": 18446744073709551615,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "file_name",
+                    "size_bytes",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "schema_version": {
+                  "const": "cpu-prefetch-stage18-custody-reference/1"
+                },
+                "scope_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "schema_version",
+                "scope_sha256",
+                "kind",
+                "file_name",
+                "physical",
+                "identity",
+                "receipt"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "warmup",
+            "measurement"
+          ],
+          "type": "object"
+        },
+        "joined_recipes": {
+          "const": 2
+        },
+        "measurement_estimability_gate": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNRESOLVED"
+          ]
+        },
+        "native_layout_binding_verified": {
+          "const": false
+        },
+        "native_publisher_qualified": {
+          "const": false
+        },
+        "operational_exit_verified": {
+          "const": false
+        },
+        "original_archives": {
+          "const": 7
+        },
+        "originals": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "file_name": {
+                "pattern": "^[0-9a-f]{64}\\.(cp18|json)$",
+                "type": "string"
+              },
+              "identity": {
+                "properties": {
+                  "artifact_id": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "size_bytes": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "artifact_id",
+                  "size_bytes",
+                  "sha256"
+                ],
+                "type": "object"
+              },
+              "kind": {
+                "enum": [
+                  "objects",
+                  "recipes"
+                ]
+              },
+              "physical": {
+                "additionalProperties": false,
+                "properties": {
+                  "sha256": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "size_bytes": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "size_bytes",
+                  "sha256"
+                ],
+                "type": "object"
+              },
+              "receipt": {
+                "additionalProperties": false,
+                "properties": {
+                  "file_name": {
+                    "pattern": "^[0-9a-f]{64}\\.json$",
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "size_bytes": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "file_name",
+                  "size_bytes",
+                  "sha256"
+                ],
+                "type": "object"
+              },
+              "schema_version": {
+                "const": "cpu-prefetch-stage18-custody-reference/1"
+              },
+              "scope_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "schema_version",
+              "scope_sha256",
+              "kind",
+              "file_name",
+              "physical",
+              "identity",
+              "receipt"
+            ],
+            "type": "object"
+          },
+          "maxProperties": 7,
+          "minProperties": 7,
+          "type": "object"
+        },
+        "owned_worker_completion_and_successful_exit_required": {
+          "const": true
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "physical_cleanup_verified": {
+          "const": false
+        },
+        "reopened_readbacks": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "artifact_id": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "backend": {
+                "enum": [
+                  "native",
+                  "reference",
+                  "python-reference"
+                ]
+              },
+              "sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "size_bytes": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "artifact_id",
+              "backend",
+              "size_bytes",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "maxItems": 30,
+          "minItems": 30,
+          "type": "array"
+        },
+        "retry_authorized": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-pilot-checkpoint-custody/1"
+        },
+        "scientific_family_qualified": {
+          "const": false
+        },
+        "scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "source_bank_republished": {
+          "const": false
+        },
+        "status": {
+          "const": "VERIFIED_BYTES_AND_RECORDED_CONSISTENCY"
+        },
+        "storage_release_authorized": {
+          "const": false
+        },
+        "store_allocated_charge_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "store_entry_count": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "validation": {
+          "additionalProperties": false,
+          "properties": {
+            "file_name": {
+              "pattern": "^[0-9a-f]{64}\\.(cp18|json)$",
+              "type": "string"
+            },
+            "identity": {
+              "properties": {
+                "artifact_id": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "size_bytes": {
+                  "maximum": 18446744073709551615,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "artifact_id",
+                "size_bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "kind": {
+              "enum": [
+                "objects",
+                "recipes"
+              ]
+            },
+            "physical": {
+              "additionalProperties": false,
+              "properties": {
+                "sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "size_bytes": {
+                  "maximum": 18446744073709551615,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "size_bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "receipt": {
+              "additionalProperties": false,
+              "properties": {
+                "file_name": {
+                  "pattern": "^[0-9a-f]{64}\\.json$",
+                  "type": "string"
+                },
+                "sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "size_bytes": {
+                  "maximum": 18446744073709551615,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "file_name",
+                "size_bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "schema_version": {
+              "const": "cpu-prefetch-stage18-custody-reference/1"
+            },
+            "scope_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "schema_version",
+            "scope_sha256",
+            "kind",
+            "file_name",
+            "physical",
+            "identity",
+            "receipt"
+          ],
+          "type": "object"
+        },
+        "validation_archives": {
+          "const": 1
+        },
+        "whole_process_memory_qualified": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "status",
+        "scope_sha256",
+        "checkpoint_validation_sha256",
+        "validation",
+        "originals",
+        "joined",
+        "reopened_readbacks",
+        "original_archives",
+        "validation_archives",
+        "joined_recipes",
+        "source_bank_republished",
+        "owned_worker_completion_and_successful_exit_required",
+        "custody_result_durably_published",
+        "measurement_estimability_gate",
+        "store_allocated_charge_bytes",
+        "store_entry_count",
+        "native_publisher_qualified",
+        "native_layout_binding_verified",
+        "physical_cleanup_verified",
+        "checkpoint_deadline_verified",
+        "operational_exit_verified",
+        "whole_process_memory_qualified",
+        "complete_runtime_qualified",
+        "scientific_family_qualified",
+        "retry_authorized",
+        "storage_release_authorized",
+        "execution_authority",
+        "phase18_authority"
+      ],
+      "type": "object"
+    },
+    "completion": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "checkpoint_deadline_verified": {
+          "const": false
+        },
+        "complete_runtime_qualified": {
+          "const": false
+        },
+        "custody_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "native_capture_worker_exit_verified": {
+          "const": false
+        },
+        "native_layout_binding_verified": {
+          "const": false
+        },
+        "native_publisher_qualified": {
+          "const": false
+        },
+        "nonce": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "observed_child_exit_code": {
+          "const": 0,
+          "type": "integer"
+        },
+        "observed_child_wait_status": {
+          "const": 0,
+          "type": "integer"
+        },
+        "operational_exit_verified": {
+          "const": false
+        },
+        "owned_custody_worker_exit_observed": {
+          "const": true
+        },
+        "parent_worker_exit_verified": {
+          "const": false
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "physical_cleanup_verified": {
+          "const": false
+        },
+        "ready": {
+          "$ref": "#/$defs/ready"
+        },
+        "release_authority": {
+          "const": false
+        },
+        "retry_authorized": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-custody-parent-completion/1"
+        },
+        "scientific_family_qualified": {
+          "const": false
+        },
+        "scope": {
+          "$ref": "#/$defs/reference"
+        },
+        "storage_release_authorized": {
+          "const": false
+        },
+        "whole_process_memory_qualified": {
+          "const": false
+        },
+        "worker_receipt": {
+          "$ref": "#/$defs/reference"
+        },
+        "worker_receipt_hash_verified": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "nonce",
+        "binding",
+        "scope",
+        "custody_report_sha256",
+        "worker_receipt",
+        "ready",
+        "observed_child_wait_status",
+        "observed_child_exit_code",
+        "owned_custody_worker_exit_observed",
+        "worker_receipt_hash_verified",
+        "parent_worker_exit_verified",
+        "native_publisher_qualified",
+        "native_layout_binding_verified",
+        "physical_cleanup_verified",
+        "checkpoint_deadline_verified",
+        "operational_exit_verified",
+        "whole_process_memory_qualified",
+        "complete_runtime_qualified",
+        "scientific_family_qualified",
+        "retry_authorized",
+        "storage_release_authorized",
+        "execution_authority",
+        "phase18_authority",
+        "native_capture_worker_exit_verified",
+        "release_authority"
+      ],
+      "type": "object"
+    },
+    "inspection": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "checkpoint_deadline_verified": {
+          "const": false
+        },
+        "complete_runtime_qualified": {
+          "const": false
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "live_worker_exit_observed": {
+          "const": false
+        },
+        "native_capture_worker_exit_verified": {
+          "const": false
+        },
+        "native_layout_binding_verified": {
+          "const": false
+        },
+        "native_publisher_qualified": {
+          "const": false
+        },
+        "operational_exit_verified": {
+          "const": false
+        },
+        "parent_completion": {
+          "$ref": "#/$defs/reference"
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "physical_cleanup_verified": {
+          "const": false
+        },
+        "recorded_handoff_consistency_verified": {
+          "const": true
+        },
+        "release_authority": {
+          "const": false
+        },
+        "retry_authorized": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-recorded-custody-handoff/1"
+        },
+        "scientific_family_qualified": {
+          "const": false
+        },
+        "storage_release_authorized": {
+          "const": false
+        },
+        "whole_process_memory_qualified": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "recorded_handoff_consistency_verified",
+        "live_worker_exit_observed",
+        "binding",
+        "parent_completion",
+        "native_publisher_qualified",
+        "native_layout_binding_verified",
+        "physical_cleanup_verified",
+        "checkpoint_deadline_verified",
+        "operational_exit_verified",
+        "whole_process_memory_qualified",
+        "complete_runtime_qualified",
+        "scientific_family_qualified",
+        "retry_authorized",
+        "storage_release_authorized",
+        "execution_authority",
+        "phase18_authority",
+        "native_capture_worker_exit_verified",
+        "release_authority"
+      ],
+      "type": "object"
+    },
+    "live": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_deadline_verified": {
+          "const": false
+        },
+        "complete_runtime_qualified": {
+          "const": false
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "measurement_estimability_gate": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNRESOLVED"
+          ]
+        },
+        "native_capture_worker_exit_verified": {
+          "const": false
+        },
+        "native_layout_binding_verified": {
+          "const": false
+        },
+        "native_publisher_qualified": {
+          "const": false
+        },
+        "operational_exit_verified": {
+          "const": false
+        },
+        "owned_custody_worker_exit_observed": {
+          "const": true
+        },
+        "owned_worker_pid": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "parent_completion": {
+          "$ref": "#/$defs/reference"
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "physical_cleanup_verified": {
+          "const": false
+        },
+        "release_authority": {
+          "const": false
+        },
+        "retry_authorized": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-live-custody-handoff/1"
+        },
+        "scientific_family_qualified": {
+          "const": false
+        },
+        "scope": {
+          "$ref": "#/$defs/reference"
+        },
+        "storage_release_authorized": {
+          "const": false
+        },
+        "whole_process_memory_qualified": {
+          "const": false
+        },
+        "worker_receipt": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "scope",
+        "worker_receipt",
+        "parent_completion",
+        "owned_worker_pid",
+        "owned_custody_worker_exit_observed",
+        "measurement_estimability_gate",
+        "native_publisher_qualified",
+        "native_layout_binding_verified",
+        "physical_cleanup_verified",
+        "checkpoint_deadline_verified",
+        "operational_exit_verified",
+        "whole_process_memory_qualified",
+        "complete_runtime_qualified",
+        "scientific_family_qualified",
+        "retry_authorized",
+        "storage_release_authorized",
+        "execution_authority",
+        "phase18_authority",
+        "native_capture_worker_exit_verified",
+        "release_authority"
+      ],
+      "type": "object"
+    },
+    "ready": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "READY"
+        },
+        "parent_death_signal": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "parent_pid": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "pid": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "process_group": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "requested_address_space_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "requested_cpu": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "requested_cpu_seconds": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "session": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "verified_address_space_bytes": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "verified_cpu_seconds": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "verified_cpus": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "pid",
+        "parent_pid",
+        "session",
+        "process_group",
+        "requested_cpu",
+        "verified_cpus",
+        "requested_address_space_bytes",
+        "verified_address_space_bytes",
+        "requested_cpu_seconds",
+        "verified_cpu_seconds",
+        "parent_death_signal"
+      ],
+      "type": "object"
+    },
+    "reference": {
+      "additionalProperties": false,
+      "properties": {
+        "file_name": {
+          "enum": [
+            "scope.json",
+            "worker-receipt.json",
+            "parent-completion.json"
+          ]
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file_name",
+        "size_bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "checkpoint_deadline_verified": {
+          "const": false
+        },
+        "complete_runtime_qualified": {
+          "const": false
+        },
+        "custody_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "deadline_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "handoff_root": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maximum_metadata_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximum_metadata_nodes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "metadata_quota_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "native_capture_worker_exit_verified": {
+          "const": false
+        },
+        "native_layout_binding_verified": {
+          "const": false
+        },
+        "native_publisher_qualified": {
+          "const": false
+        },
+        "nonce": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "operational_exit_verified": {
+          "const": false
+        },
+        "parent_pid": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "physical_cleanup_verified": {
+          "const": false
+        },
+        "release_authority": {
+          "const": false
+        },
+        "requested_address_space_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "requested_cpu": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "requested_cpu_seconds": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "reserve_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "retry_authorized": {
+          "const": false
+        },
+        "root_identity": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-custody-handoff-scope/1"
+        },
+        "scientific_family_qualified": {
+          "const": false
+        },
+        "storage_release_authorized": {
+          "const": false
+        },
+        "store_root": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "store_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "whole_process_memory_qualified": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "nonce",
+        "parent_pid",
+        "binding",
+        "custody_report_sha256",
+        "store_root",
+        "store_scope_sha256",
+        "deadline_ns",
+        "requested_cpu",
+        "requested_address_space_bytes",
+        "requested_cpu_seconds",
+        "maximum_metadata_bytes",
+        "maximum_metadata_nodes",
+        "metadata_quota_bytes",
+        "reserve_bytes",
+        "root_identity",
+        "handoff_root",
+        "native_publisher_qualified",
+        "native_layout_binding_verified",
+        "physical_cleanup_verified",
+        "checkpoint_deadline_verified",
+        "operational_exit_verified",
+        "whole_process_memory_qualified",
+        "complete_runtime_qualified",
+        "scientific_family_qualified",
+        "retry_authorized",
+        "storage_release_authorized",
+        "execution_authority",
+        "phase18_authority",
+        "native_capture_worker_exit_verified",
+        "release_authority"
+      ],
+      "type": "object"
+    },
+    "worker": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "checkpoint_deadline_verified": {
+          "const": false
+        },
+        "complete_runtime_qualified": {
+          "const": false
+        },
+        "custody_report": {
+          "$ref": "#/$defs/cold"
+        },
+        "custody_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "native_capture_worker_exit_verified": {
+          "const": false
+        },
+        "native_layout_binding_verified": {
+          "const": false
+        },
+        "native_publisher_qualified": {
+          "const": false
+        },
+        "nonce": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "operational_exit_verified": {
+          "const": false
+        },
+        "phase18_authority": {
+          "const": false
+        },
+        "physical_cleanup_verified": {
+          "const": false
+        },
+        "readbacks": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "artifact_id": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "backend": {
+                "enum": [
+                  "native",
+                  "reference"
+                ]
+              },
+              "sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "size_bytes": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "artifact_id",
+              "backend",
+              "size_bytes",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "maxItems": 20,
+          "minItems": 20,
+          "type": "array"
+        },
+        "ready": {
+          "$ref": "#/$defs/ready"
+        },
+        "release_authority": {
+          "const": false
+        },
+        "retry_authorized": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-custody-worker-completion/1"
+        },
+        "scientific_family_qualified": {
+          "const": false
+        },
+        "scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "storage_release_authorized": {
+          "const": false
+        },
+        "submitted_custody_metadata_durably_recorded": {
+          "const": true
+        },
+        "whole_process_memory_qualified": {
+          "const": false
+        },
+        "worker_exit_verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "nonce",
+        "binding",
+        "scope_sha256",
+        "custody_report_sha256",
+        "custody_report",
+        "ready",
+        "readbacks",
+        "submitted_custody_metadata_durably_recorded",
+        "worker_exit_verified",
+        "native_publisher_qualified",
+        "native_layout_binding_verified",
+        "physical_cleanup_verified",
+        "checkpoint_deadline_verified",
+        "operational_exit_verified",
+        "whole_process_memory_qualified",
+        "complete_runtime_qualified",
+        "scientific_family_qualified",
+        "retry_authorized",
+        "storage_release_authorized",
+        "execution_authority",
+        "phase18_authority",
+        "native_capture_worker_exit_verified",
+        "release_authority"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:cpu-prefetch:stage18:custody-handoff:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/scope"
+    },
+    {
+      "$ref": "#/$defs/worker"
+    },
+    {
+      "$ref": "#/$defs/completion"
+    },
+    {
+      "$ref": "#/$defs/live"
+    },
+    {
+      "$ref": "#/$defs/inspection"
+    }
+  ]
+}

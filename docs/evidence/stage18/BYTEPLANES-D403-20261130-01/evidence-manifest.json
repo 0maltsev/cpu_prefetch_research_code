@@ -1,0 +1,252 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "d3c5ec1c27d27ed990dedca0847756412c03232983faf1d8790cf7a1b8f3d906",
+      "size_bytes": 1377
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "77f2918bc7def16d0a3a52e119a0f42e1e8ee862bb1adb7a2b676d74d96cd4d1",
+      "size_bytes": 217298
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "2b32b96204b3e3fb7b6a873e7430ad25cdaaaa4b3bdbd00d7cf9546353fa8a28",
+      "size_bytes": 170007
+    },
+    {
+      "path": "README.md",
+      "sha256": "95e0f58fdfec2d2024dfd740fd76077b733f6662d2dfa69d070bd849f3978686",
+      "size_bytes": 176919
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "808dc33d9ec369fd6aeaf66c0d9d5a9ec85b2bcbf308319488e162ea0a5a41d5",
+      "size_bytes": 195836
+    },
+    {
+      "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+      "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+      "size_bytes": 18224
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+      "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+      "size_bytes": 8722
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "81e98a3d1ca4dd45f6ccc5ef848fd4105b573f7220305518f4246b4d4cc7d81e",
+      "size_bytes": 10597
+    },
+    {
+      "path": "docs/decisions/0403-stage18-reversible-byteplane-compression-prototype.md",
+      "sha256": "fea73b6924e5e98ec7f0196913cf697d563e047369141189a334f043b4edfec6",
+      "size_bytes": 4482
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/REPORT.md",
+      "sha256": "c5663eea683dde1da2cffac2c9049168df7e1b34a31625efc95f366f9803fc11",
+      "size_bytes": 8177
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/budget.json",
+      "sha256": "50c614d55799eab1c45cca03a100abb7e6d44840a388a513cc1415eec01255ec",
+      "size_bytes": 19742
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-asan-ubsan-gcc-corrected.log",
+      "sha256": "bec1e07a7aad9e6b16e17606a9b6d676218c34370016bbde205b23c8c67cce0e",
+      "size_bytes": 201
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-asan-ubsan-gcc-final.log",
+      "sha256": "d6f1a70631440f939b221e539ad0030102a951249bcb1ed04519e916536f74ef",
+      "size_bytes": 398
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-asan-ubsan.log",
+      "sha256": "add13de2f9f83389b45633782528a7740399210a63be847d3913adb8f96a451c",
+      "size_bytes": 2315
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-dev-gcc16-corrected.log",
+      "sha256": "bec1e07a7aad9e6b16e17606a9b6d676218c34370016bbde205b23c8c67cce0e",
+      "size_bytes": 201
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-dev-gcc16-final.log",
+      "sha256": "d6f1a70631440f939b221e539ad0030102a951249bcb1ed04519e916536f74ef",
+      "size_bytes": 398
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-normal.log",
+      "sha256": "f8bbf580d8bedf940524178446f3211d47c929282a473178ae7794d610350db5",
+      "size_bytes": 2257
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/document-baseline-check.log",
+      "sha256": "1c938797af79db11e62fa4c42bf72a0667e6cca9b9f17d552eb65d9cb85ab8ec",
+      "size_bytes": 170
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/final-format.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/final-image-smoke-launcher.py",
+      "sha256": "a7ac5a69b0e209c81bdddec8d30fd5e241f4ede3945a696d77c8c6bb45d4c611",
+      "size_bytes": 379550
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/final-image-smoke.json",
+      "sha256": "ec5ed38c27d8a293595a052dd3aca24b29007099f2fc34f77cd423755a05005d",
+      "size_bytes": 559
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/final-image-smoke.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/image-continuity.json",
+      "sha256": "8c2b593c34b44925f13f28913ca9dc51342fbd5365415b614a757305cf3a5145",
+      "size_bytes": 4520
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/native-asan-ubsan-final.log",
+      "sha256": "d49763290a4deda1097a93118610c813311dcee73168be0cb74ddc6ddcd46164",
+      "size_bytes": 42
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/native-asan-ubsan.log",
+      "sha256": "d49763290a4deda1097a93118610c813311dcee73168be0cb74ddc6ddcd46164",
+      "size_bytes": 42
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/native-normal-final.log",
+      "sha256": "d49763290a4deda1097a93118610c813311dcee73168be0cb74ddc6ddcd46164",
+      "size_bytes": 42
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/native-normal.log",
+      "sha256": "d49763290a4deda1097a93118610c813311dcee73168be0cb74ddc6ddcd46164",
+      "size_bytes": 42
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/pre-study-stand-state.json",
+      "sha256": "50a1e2c667fc37d2c8b0f7d1df65c91166ddd0c121f30c10345c335d55a9e612",
+      "size_bytes": 322
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/probe-body.py",
+      "sha256": "4f4875a1ea1a439151e64b7e424da49e0f8888222f76711a827110b89dff2894",
+      "size_bytes": 11013
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/probe-launcher.py",
+      "sha256": "b3d57f2067fd3ea204d5ba2041f271fa871bc6ac5f060ea434c624ab3869a487",
+      "size_bytes": 344514
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/python-final.log",
+      "sha256": "d6179c98ea3fb4155ae9f5e8bb3d89997b1339f1bd750814f29ba9cc1828d0ec",
+      "size_bytes": 103
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/python.log",
+      "sha256": "bfbc6d3f42da11a761108ed4770fa3d6f066a7bdd4b27d27dd2d3551c49860b9",
+      "size_bytes": 103
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/repository-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/source-bindings.json",
+      "sha256": "33a50fb816097a4a8b3f4623434184f7aa64d5c3aa3ee0af1719c877a79c4c1e",
+      "size_bytes": 1992
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/stage18-regression.log",
+      "sha256": "bd9fb877cdec60984a3b52284727358eea1eac32e6b8cf7e2e8522e9122d0122",
+      "size_bytes": 2157
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/stand-byteplanes-native.cpp",
+      "sha256": "e18e1b7f89e2c80671324b454c6f1d754b26407640b0b93c88ca414f23736c6f",
+      "size_bytes": 1796
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/stand-comparison.json",
+      "sha256": "ab4fa045f1e18c10c2f7beaf7b8fdbc024e9088f5e908a75449d31ea7207315b",
+      "size_bytes": 432847
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/stand-progress.log",
+      "sha256": "ce2561d6ae2701f239887f84130acea15c69a323ed875e8f61bda1f20bd5fbbc",
+      "size_bytes": 6104
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/static-analysis-final.log",
+      "sha256": "c4a0aa2334ddc6d9b5e531037d583c75eca35b3541e2e0d9c64f68618f99ef81",
+      "size_bytes": 489
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/static-analysis.log",
+      "sha256": "0c9f5d8528d686fa657e22de332b0812bf488b3038c66c225c870233b9a7f8e6",
+      "size_bytes": 2834
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/summary.json",
+      "sha256": "d231595e4eb7f0c4f02456b8900e163121ed72268e541abfe93fe214d9541f84",
+      "size_bytes": 1172
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/verify_budget.py",
+      "sha256": "dbe1d08daf52321bfc22e2b46f84da29e48225c4649d3e57467146a11ce229ce",
+      "size_bytes": 5107
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/verify_comparison.py",
+      "sha256": "66c8e02502da360b4c8da7cf21f3e4faf0e11e13f86bdb1f31b11de393e9edcb",
+      "size_bytes": 4499
+    },
+    {
+      "path": "docs/evidence/stage18/BYTEPLANES-D403-20261130-01/verify_image_continuity.py",
+      "sha256": "709cfee546843c8edc27620618b38f572778e4c29969be5caf8e8f90033c67ec",
+      "size_bytes": 2408
+    },
+    {
+      "path": "tests/stage18_byteplanes_native_test.cpp",
+      "sha256": "97c7a0b77b30dc68ea2141f3a0fbe58d75ab6660f4f0fb799c7197a6c54de287",
+      "size_bytes": 5915
+    },
+    {
+      "path": "tests/test_stage18_byteplanes_v1.py",
+      "sha256": "9078b2115766a9d936ebb34185924435cfc08e1cb616871c207f1d587f94a905",
+      "size_bytes": 3726
+    },
+    {
+      "path": "tools/stage18_byteplanes_native_v1.cpp",
+      "sha256": "c4864beaa33331bdea173882eafbc926034f87734545d273fef174d2930783ea",
+      "size_bytes": 1801
+    },
+    {
+      "path": "tools/stage18_byteplanes_v1.py",
+      "sha256": "03cd0c0e766609433494b665a6596fdc339e03b67589cae3d00b2b2bf330f535",
+      "size_bytes": 2670
+    }
+  ],
+  "phase18_authority": false,
+  "schema_version": "cpu-prefetch-stage18-evidence-hashes/1"
+}

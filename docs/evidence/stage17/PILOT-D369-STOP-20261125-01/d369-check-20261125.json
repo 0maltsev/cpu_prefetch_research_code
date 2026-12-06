@@ -1,0 +1,201 @@
+{
+  "controller_intent": {
+    "automatic_retry": false,
+    "execution_authority": false,
+    "invocation_started_monotonic_ns": 1971467164909241,
+    "operator_profile_sha256": "e1d35b195b53be4932c68f98980493100c48cc1b3a6fe676b0e927eb3c00c729",
+    "operator_revision": "4af94f90118baaf871513559fc2408826668fd90",
+    "phase18_authority": false,
+    "same_window_restart": {
+      "approval_sha256": "07c275aacc4274d3b83cafd6c309dc90cf860c25a85086feedf2f7bf04aa519d",
+      "deadline_reset": false,
+      "execution_authority": false,
+      "failed_metadata_charge_ns": 30000000000,
+      "old_failure_preserved": true,
+      "old_live_owners_reconstructed": false,
+      "original_bank_metadata_verified": true,
+      "original_files": [
+        {
+          "path": "controller-failure.json",
+          "sha256": "73b98488cb8213f017dcfe19dbd9e7217a4835580e7abaff385ef3d14094f06f",
+          "size_bytes": 418
+        },
+        {
+          "path": "controller-intent.json",
+          "sha256": "fead30b92e9e65f6d81c067eeb5f7d9c04247fc8bd5365bf566d3be082699cb5",
+          "size_bytes": 377
+        },
+        {
+          "path": "pre-hardware-abort.json",
+          "sha256": "97832098810d7ef7cc8168f2d30dbfbca40ed27f993dc00b0a52933781b5654b",
+          "size_bytes": 1052
+        }
+      ],
+      "original_stop_post_success_durably_verified": true,
+      "phase18_authority": false,
+      "remaining_declared_caps_ns": 71251000000000,
+      "remaining_metadata_ns": 570000000000,
+      "remaining_window_ns": 77682190749640,
+      "source_payload_bytes_read": 0,
+      "source_provenance_verified": false,
+      "stop_post_status_cleared_by_reload": true,
+      "window_binding": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "end_monotonic_ns": 2049149428595552,
+        "start_monotonic_ns": 1962749428595552
+      }
+    },
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2049149428595552,
+      "start_monotonic_ns": 1962749428595552
+    }
+  },
+  "deadline_estimated_utc_from_current_clock": "2026-11-25T13:16:55.131757+00:00",
+  "exists": {
+    "admission-complete.json": false,
+    "compaction/owner.json": true,
+    "controller-failure.json": true,
+    "controller-handoff.json": false,
+    "controller-intent.json": true,
+    "hardware-preparation-intent.json": true,
+    "isolation": true,
+    "namespace/failure.json": true,
+    "namespace/intent.json": true,
+    "namespace/reuse-intent.json": true,
+    "namespace/source-binding.json": true,
+    "pre-hardware-state.json": true,
+    "source-author/completion.json": true,
+    "source-author/failure.json": true,
+    "source-author/intent.json": true
+  },
+  "failures": {
+    "controller-failure.json": {
+      "automatic_retry": false,
+      "error_type": "SessionError",
+      "execution_authority": false,
+      "failure": "S180 Q15: Q15-W exact apply/restore readbacks differ",
+      "phase18_authority": false,
+      "stage17_complete": false,
+      "window_binding": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "end_monotonic_ns": 2049149428595552,
+        "start_monotonic_ns": 1962749428595552
+      }
+    },
+    "namespace/failure.json": {
+      "execution_authority": false,
+      "failure": "S180 Q15: Q15-W exact apply/restore readbacks differ",
+      "phase18_authority": false,
+      "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+      "source_generation_consumed": false,
+      "status": "FAILED_NO_RETRY"
+    },
+    "source-author/failure.json": {
+      "automatic_retry": false,
+      "execution_authority": false,
+      "failure": "S180 Q15: Q15-W exact apply/restore readbacks differ",
+      "original_generation_repeated": false,
+      "partial_outputs_retained": true,
+      "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+      "source_reuse_consumed": true
+    }
+  },
+  "journal_tail": "2026-11-24T18:39:15+03:00 cpu-prefetch-v5 systemd[1]: Starting cpu-prefetch-s180-operator-3.service - Approved once-only descriptive S180 pilot...\n2026-11-24T18:39:23+03:00 cpu-prefetch-v5 systemd[1]: Started cpu-prefetch-s180-operator-3.service - Approved once-only descriptive S180 pilot.\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]: Traceback (most recent call last):\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-service-3/stage17_s180_service_v1.py\", line 371, in <module>\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     if __name__=='__main__':main()\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:                             ~~~~^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-service-3/stage17_s180_service_v1.py\", line 367, in main\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     result=execution.execute_once(execution.Inputs(**inputs,supervision=supervision,operator_profile_sha256=args.profile_sha256))\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-service-3/tools/stage17_s180_execution_v1.py\", line 401, in execute_once\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     return _run(inputs,base)\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-service-3/tools/stage17_s180_execution_v1.py\", line 337, in _run\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     collected=_collect(inputs,base,window,metadata,retained_bank)\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-service-3/tools/stage17_s180_execution_v1.py\", line 272, in _collect\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     prepared.execute(native_image=inputs.native_image,signer=lambda path:_sign(path,qualification_deadline))\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_q15_session_v1.py\", line 240, in execute\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     return _execute(self,native_image=native_image,signer=signer)\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_q15_session_v1.py\", line 595, in _execute\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     if failure is not None:raise failure\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:                            ^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_q15_session_v1.py\", line 568, in _execute\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     _write_gate(documents['Q15_W_TRANSACTION'],write_context,authority.pilot.sha(write.authorization_bytes))\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_q15_session_v1.py\", line 174, in _write_gate\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     require(value['restore_readback']==expected and value['apply_readback']==[\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:         dict(cpu=row['cpu'],complete_value_hex=f\"{int(row['complete_value_hex'],16)|15:016x}\") for row in expected],\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:         'Q15-W exact apply/restore readbacks differ')\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:   File \"/opt/cpu-prefetch-s180-common-0919b87-1/tools/stage17_s180_q15_session_v1.py\", line 61, in require\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:     if not value:raise SessionError('S180 Q15: '+message)\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-24T22:22:50+03:00 cpu-prefetch-v5 python3.14[405145]: stage17_s180_q15_session_v1.SessionError: S180 Q15: Q15-W exact apply/restore readbacks differ\n2026-11-24T22:22:53+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-3.service: Main process exited, code=exited, status=1/FAILURE\n2026-11-24T22:22:55+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-3.service: Failed with result 'exit-code'.\n2026-11-24T22:22:55+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-3.service: Consumed 3h 39min 28.782s CPU time over 3h 43min 39.085s wall clock time, 1.6G memory peak.\n",
+  "observed_at_utc": "2026-11-24T21:27:24.774128+00:00",
+  "observed_monotonic_ns": 1992179070959046,
+  "observed_realtime_ns": 1795555644774120314,
+  "retained_verification_intent": {
+    "automatic_retry": false,
+    "deadline_monotonic_ns": 1985867276182588,
+    "execution_authority": false,
+    "kind": "ONE_RETAINED_BANK_VERIFICATION_CONSUMED",
+    "phase18_authority": false,
+    "protected_remaining_ns": 56281000000000,
+    "retained_bank": {
+      "approval_sha256": "35a45bff4902bad78d8057578865b7dda58175addb5f5c1ae5f1dd51ece32d68",
+      "execution_authority": false,
+      "old_namespace_status": "FAILED_NO_RETRY",
+      "old_window_adopted": false,
+      "original_bank_sha256": "ac2e67a71a68c58522875ba8d8b6ec2e69c10f0946f72e1c3256e095cd145859",
+      "original_epochs_unchanged": true,
+      "original_generation_passes": 1,
+      "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+      "original_root": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1",
+      "phase18_authority": false,
+      "schema_version": "cpu-prefetch-stage17-s180-retained-bank/1",
+      "source_files": 108,
+      "source_generation_repeated": false,
+      "source_jobs": 36,
+      "source_provenance_verified": false
+    },
+    "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+    "started_monotonic_ns": 1971657714965021,
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2049149428595552,
+      "start_monotonic_ns": 1962749428595552
+    }
+  },
+  "root_exists": true,
+  "source_completion": {
+    "completed_monotonic_ns": 1984295696155813,
+    "execution_authority": false,
+    "full_ext008_admission": false,
+    "independent_generation_verification_passes": 1,
+    "namespace_source_binding": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/namespace/source-binding.json",
+      "sha256": "e93593de956b26cde29a0ede224639e8bd6dcf4d9aef84fa54a3e9ab8199e387",
+      "size_bytes": 14126
+    },
+    "original_generation_passes": 1,
+    "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+    "original_generation_repeated": false,
+    "plan_sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+    "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+    "source_verification_deadline_ns": 1985867276182588
+  },
+  "units": {
+    "cpu-prefetch-s180-exit-3.service": {
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-operator-1.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "b9e25b8ac2764d4b9922c9563de2af76",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-2.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "6dafa31c04b8435493d91e73041e5b95",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-3.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "6b3c908f6ea440d287ebee2a44a280fd",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    }
+  },
+  "verification_deadline_estimated_utc_from_current_clock": "2026-11-24T19:42:12.979344+00:00"
+}

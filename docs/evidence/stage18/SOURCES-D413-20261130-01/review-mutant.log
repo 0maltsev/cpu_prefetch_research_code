@@ -1,0 +1,28 @@
+EXPECTED MUTANT FAILURE: only the D413 derivation-ID byte guard is removed in memory.
+test_derivation_record_identity_uses_a_256_byte_bound (test_stage18_pilot_sources_v1.SourceTests.test_derivation_record_identity_uses_a_256_byte_bound) ... 
+  test_derivation_record_identity_uses_a_256_byte_bound (test_stage18_pilot_sources_v1.SourceTests.test_derivation_record_identity_uses_a_256_byte_bound) (bytes=257) ... FAIL
+  test_derivation_record_identity_uses_a_256_byte_bound (test_stage18_pilot_sources_v1.SourceTests.test_derivation_record_identity_uses_a_256_byte_bound) (bytes=258) ... FAIL
+
+======================================================================
+FAIL: test_derivation_record_identity_uses_a_256_byte_bound (test_stage18_pilot_sources_v1.SourceTests.test_derivation_record_identity_uses_a_256_byte_bound) (bytes=257)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_sources_v1.py", line 207, in test_derivation_record_identity_uses_a_256_byte_bound
+    with self.assertRaisesRegex(sources.Error,'identity byte bound'):self.verify()
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_derivation_record_identity_uses_a_256_byte_bound (test_stage18_pilot_sources_v1.SourceTests.test_derivation_record_identity_uses_a_256_byte_bound) (bytes=258)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_sources_v1.py", line 207, in test_derivation_record_identity_uses_a_256_byte_bound
+    with self.assertRaisesRegex(sources.Error,'identity byte bound'):self.verify()
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 6.594s
+
+FAILED (failures=2)
+PASS: the regression rejects the old acceptance of both ASCII 257-byte and UTF8 258-byte IDs.

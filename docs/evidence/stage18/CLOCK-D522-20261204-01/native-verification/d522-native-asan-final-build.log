@@ -1,0 +1,61 @@
+[1/2] Building CXX object CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/tests/q15_clock_pair_qualification_test.cpp.o
+[2/2] Linking CXX executable cpu_prefetch_q15_clock_pair_qualification_tests
+FAILED: [code=1] cpu_prefetch_q15_clock_pair_qualification_tests cpu_prefetch_q15_clock_pair_qualification_tests[1]_tests.cmake /tmp/d522-native-asan/cpu_prefetch_q15_clock_pair_qualification_tests[1]_tests.cmake 
+: && /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++ -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wl,--dependency-file=CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/link.d CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/tests/q15_clock_pair_qualification_test.cpp.o -o cpu_prefetch_q15_clock_pair_qualification_tests  libcpu_prefetch_q15_qualification.a  /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest_main.so.1.17.0  libcpu_prefetch_runner_core.a  libcpu_prefetch_foundation.a  libcpu_prefetch_reconciliation.a  libcpu_prefetch_calibration.a  libcpu_prefetch_platform.a  libcpu_prefetch_storage.a  libcpu_prefetch_lifecycle.a  libcpu_prefetch_timing.a  libcpu_prefetch_workload.a  libcpu_prefetch_queue.a  libcpu_prefetch_protocol.a  /usr/lib/libcrypto.so  /usr/lib/libzstd.so.1.5.7  -ldl  /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib/libgtest.so.1.17.0 && cd /tmp/d522-native-asan && /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake -D TEST_TARGET=cpu_prefetch_q15_clock_pair_qualification_tests -D TEST_EXECUTABLE=/tmp/d522-native-asan/cpu_prefetch_q15_clock_pair_qualification_tests -D TEST_EXECUTOR= -D TEST_WORKING_DIR=/tmp/d522-native-asan -D TEST_EXTRA_ARGS= -D "TEST_PROPERTIES=LABELS;q15\\;qualification\\;timing" -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_FILTER= -D NO_PRETTY_TYPES=FALSE -D NO_PRETTY_VALUES=FALSE -D TEST_LIST=cpu_prefetch_q15_clock_pair_qualification_tests_TESTS -D CTEST_FILE=/tmp/d522-native-asan/cpu_prefetch_q15_clock_pair_qualification_tests[1]_tests.cmake -D TEST_DISCOVERY_TIMEOUT=5 -D TEST_DISCOVERY_EXTRA_ARGS= -D TEST_XML_OUTPUT_DIR= -P /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/share/cmake/Modules/GoogleTestAddTests.cmake
+==13==LeakSanitizer has encountered a fatal error.
+==13==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==13==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+CMake Error at /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/share/cmake/Modules/GoogleTestAddTests.cmake:381 (message):
+  Error running test executable.
+
+    Path: '/tmp/d522-native-asan/cpu_prefetch_q15_clock_pair_qualification_tests'
+    Working directory: '/tmp/d522-native-asan'
+    Timeout: '5'
+    Result: 1
+    Output:
+      Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+      Q15ClockPairQualification.
+        ExchangeConversionUsesSharedOriginAndPicoseconds
+        ExchangeConversionChecksEveryTimestamp
+        ConvertedIntervalsRetainPublishedPicosecondSemantics
+        DelayedFirstWindowAnchorsLaterStartsToActualCapture
+        UndelayedFirstWindowRetainsNominalTargets
+        CrossCoreDiagnosticsRetainWindowStartsAndGateDetails
+        MaximumCrossCoreDiagnosticsFitReservedConsoleHeadroom
+        MissingCrossCoreEvidenceProducesNoInventedDiagnostics
+        ConvertedIntervalsRejectExcessiveOffset
+        MissingInitiatorExchangeInvalidatesWholeCapture
+        OverflowInvalidatesWholeCapture
+        BothResponderFailuresInvalidateWholeCapture
+        TimeoutCannotBecomeAPassingZeroExchange
+        PreparationAndSamplingAreIsolatedFromPeerAnalysis
+        EarlyPreparationFailureDropsBothBarriers
+        FailureAfterPreparationDropsSamplingBarrier
+        RealTwoThreadRunOnNearPairCompletesWithNoFailuresOrRegressions
+        PinningFailsClosedForACpuOutsideTheAffinityRange
+        InvalidProducerDropsBothBarriers
+        BothInvalidCpusDropBothBarriers
+        RegisteredV5PairCompletesBothCapturePhases
+        DemoAndStrictEvidenceUseTheSameCapturedWindows
+        InvalidPolicyRejectsBeforeStartingAnyCapture
+        ExactDemoCliSuffixSelectsPolicyWithoutHardware
+        InvalidCliOrdersPoliciesAndDiagnosticMixesFailBeforeHardware
+        StrictDefaultRawV1IsByteIdenticalToOriginalContract
+        DemoRawV2UsesExactFrozenFieldsAndStrictFlags
+        DemoRawV2ExtremeValuesRemainBelow8192Bytes
+        DemoRawV2RejectsMissingStrictOrStartEvidence
+        DemoReducedCaptureRetainsBothPolicyViewsWithoutResampling
+        TailReducedCaptureRetainsBothPolicyViewsWithoutResampling
+        TailPolicySelectsOnlyTheApprovedPerCoreTail
+        TailPolicyPreservesEveryOtherGateAndFailsClosed
+        TailPolicyCliRequiresExactOutputSuffix
+        TailRawV3HasExactStatisticsAndSelectedRootOutcomes
+        TailRawV3RetainsFailedStatisticsAndStaysBounded
+        TailPolicyFullSequenceRetainsStrictRanksAndBoundaries
+      
+
+Call Stack (most recent call first):
+  /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/share/cmake/Modules/GoogleTestAddTests.cmake:421 (gtest_discover_tests_impl)
+
+
+ninja: build stopped: subcommand failed.

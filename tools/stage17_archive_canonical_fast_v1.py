@@ -39,7 +39,25 @@ def canonical(value) -> bytes:
                 children = item.values()
             else:
                 children = item
-            pending.extend((child, depth + 1) for child in children)
+            # Validate leaves here instead of allocating a stack tuple and
+            # visiting the outer dispatch for every scalar in every record.
+            # Only containers need a depth and identity check. Do not omit
+            # scalar bounds/types or forget a failure after valid siblings.
+            for child in children:
+                child_kind = type(child)
+                if child_kind is str or child_kind is bool or child is None:
+                    continue
+                if child_kind is int:
+                    if MIN_INTEGER <= child <= MAX_INTEGER:
+                        continue
+                    break
+                if child_kind is list or child_kind is dict:
+                    pending.append((child, depth + 1))
+                    continue
+                break
+            else:
+                continue
+            break
         else:
             break
     else:

@@ -1,0 +1,9 @@
+{
+  "independent_review": "read-only source inspection",
+  "finding": "P2: inherited metadata accepted derivation IDs exceeding the new output contract",
+  "repair": "D413-local UTF8 byte bound before replay",
+  "boundary_tests": "ASCII256/257 and UTF8 256/258 bytes",
+  "mutant_evidence": "review-mutant.log",
+  "final_review": "Resolved; no further material findings in mapping, budgets, terminal draws, depth guards or authority claims",
+  "native_production_changes": false
+}

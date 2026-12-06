@@ -31,6 +31,7 @@ SCHEMA='cpu-prefetch-stage17-s180-dynamic-qualification-evidence/1'
 HELPER_SHA='6b8898238157e4d589615cbc6c57ced54aa143b403ef66bd337cab4960f3a918'
 HELPER_SIZE=700568
 SUPPORT_REVISION='d024758bc8c9436d55dcb2bfb530d9c098410cab'
+SUPPORT_MEASUREMENT_REVISION='34247cedab4abe4b44732daae8fdac1700eccffd'
 SUPPORT_PINS={
     'clean-support-build.json':'18ad4583f8d3bc8b85e037eac6d9dfffc51a416435ff53d0d90987d653813b0a',
     'gcc-clean-software_prefetch_t0_mapping_codegen_report.json':'9c0b73f8f83c4afb20d6137b4b36a49369709686a20bbf8b0c52b19ab4c41949',
@@ -80,7 +81,7 @@ def _codegen(root):
         data[name]=json.loads(raw);bindings.append(_binding(path,raw))
     metadata=data['clean-support-build.json']
     require(metadata['source_revision']==SUPPORT_REVISION and metadata['source_clean_observed'] is True
-        and metadata['measurement_source_revision']==q15.environment.NATIVE_REVISION,
+        and metadata['measurement_source_revision']==SUPPORT_MEASUREMENT_REVISION,
         'actual support/native source identity differs')
     source_root=Path(__file__).resolve().parents[1]
     for compiler,identity in (('gcc','GNU'),('clang','Clang')):

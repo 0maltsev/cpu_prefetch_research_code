@@ -108,6 +108,16 @@ class CanonicalTests(unittest.TestCase):
             self.assertEqual(fast.canonical(value), ('[' * 128 + '1' + ']' * 128).encode())
         self.fallback([value])
 
+    def test_scalar_scan_does_not_hide_late_invalid_or_nested_values(self):
+        valid = [None, True, False, 'é😀', -(1 << 63), (1 << 64) - 1] * 100
+        for invalid in (1 << 64, -(1 << 63) - 1, 0.5, (1,), b'bad'):
+            with self.subTest(invalid=repr(invalid)):
+                self.fallback(valid + [invalid])
+                self.fallback({'outer': [{'valid': valid}, {'invalid': invalid}]})
+        shared = {'leaf': valid}
+        self.fallback([shared, *valid, shared])
+        self.parity({'outer': [valid, {'nested': valid.copy()}]})
+
     def test_2000_deterministic_nested_mixed_cases(self):
         rng = random.Random(252)
         leaves = [None, False, True, 0, -1, -(1 << 63), (1 << 64) - 1,

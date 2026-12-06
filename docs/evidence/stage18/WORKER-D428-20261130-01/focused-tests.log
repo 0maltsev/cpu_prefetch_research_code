@@ -1,0 +1,49 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 218: analysis.stage18_publication.Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings
+ 1/18 Test #218: analysis.stage18_publication.Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings ...........   Passed    0.04 sec
+      Start 219: analysis.stage18_publication.Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold
+ 2/18 Test #219: analysis.stage18_publication.Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold ...........   Passed    0.24 sec
+      Start 220: analysis.stage18_publication.Stage18Publication.EighthBlockKeepsItsOwnIdentityBeyondS180OrdinalLimit
+ 3/18 Test #220: analysis.stage18_publication.Stage18Publication.EighthBlockKeepsItsOwnIdentityBeyondS180OrdinalLimit ............   Passed    0.04 sec
+      Start 221: analysis.stage18_publication.Stage18Publication.BoundedInputSnapshotSurvivesSinkCallbacks
+ 4/18 Test #221: analysis.stage18_publication.Stage18Publication.BoundedInputSnapshotSurvivesSinkCallbacks .......................   Passed    0.04 sec
+      Start 222: analysis.stage18_publication.Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware
+ 5/18 Test #222: analysis.stage18_publication.Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware ................   Passed    0.04 sec
+      Start 223: analysis.stage18_publication.Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites
+ 6/18 Test #223: analysis.stage18_publication.Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites ...   Passed    0.03 sec
+      Start 224: analysis.stage18_publication.Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites
+ 7/18 Test #224: analysis.stage18_publication.Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites ..............   Passed    0.03 sec
+      Start 225: analysis.stage18_publication.Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals
+ 8/18 Test #225: analysis.stage18_publication.Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals ......   Passed    0.04 sec
+      Start 226: analysis.stage18_worker.Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint
+ 9/18 Test #226: analysis.stage18_worker.Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint ..................   Passed    0.05 sec
+      Start 227: analysis.stage18_worker.Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker
+10/18 Test #227: analysis.stage18_worker.Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker ...............   Passed    0.32 sec
+      Start 228: analysis.stage18_worker.Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite
+11/18 Test #228: analysis.stage18_worker.Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite ...................   Passed    0.03 sec
+      Start 229: analysis.stage18_worker.Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation
+12/18 Test #229: analysis.stage18_worker.Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation ..................   Passed    0.04 sec
+      Start 230: analysis.stage18_worker.Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion
+13/18 Test #230: analysis.stage18_worker.Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion .............   Passed    0.06 sec
+      Start 231: analysis.stage18_worker.Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct
+14/18 Test #231: analysis.stage18_worker.Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct ....................   Passed    0.05 sec
+      Start 232: analysis.stage18_worker.Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty
+15/18 Test #232: analysis.stage18_worker.Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty ......   Passed    0.04 sec
+      Start 233: analysis.stage18_worker.Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry
+16/18 Test #233: analysis.stage18_worker.Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry ..............   Passed    0.07 sec
+      Start 234: analysis.stage18_worker.Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence
+17/18 Test #234: analysis.stage18_worker.Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence ....................   Passed    0.06 sec
+      Start 777: analysis.stage18_native_worker_v1
+18/18 Test #777: analysis.stage18_native_worker_v1 ...............................................................................   Passed    0.24 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Label Time Summary:
+analysis       =   1.46 sec*proc (18 tests)
+pilot          =   1.46 sec*proc (18 tests)
+publication    =   0.51 sec*proc (8 tests)
+python         =   0.24 sec*proc (1 test)
+synthetic      =   1.46 sec*proc (18 tests)
+worker         =   0.95 sec*proc (10 tests)
+
+Total Test time (real) =   1.48 sec

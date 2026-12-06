@@ -1,0 +1,274 @@
+{
+  "context_group_diagnostic": {
+    "archive_bytes_linear_analogy": {
+      "denominator": 7200000,
+      "numerator": 69483150670435517767
+    },
+    "archive_bytes_linear_analogy_ceiling": 9650437593117,
+    "assumes_uniform_archive_bytes_per_window_second_across_contexts": true,
+    "contexts": 18,
+    "matched_context_horizons": [
+      {
+        "conditional_maximum_ns": 10106791930,
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "conditional_maximum_ns": 199623274728,
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "conditional_maximum_ns": 82822989898,
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "conditional_maximum_ns": 7243782121,
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 170425032705,
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 32412381644,
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 5281240784,
+        "load_level": "L025",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 6349047868,
+        "load_level": "L050",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 132923461339,
+        "load_level": "L075",
+        "placement": "FAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 7644669099,
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "conditional_maximum_ns": 4721401628,
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "conditional_maximum_ns": 6195104358,
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "BEYOND_LLC"
+      },
+      {
+        "conditional_maximum_ns": 5215888614,
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 199725969985,
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 5122423511,
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "L2_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 7487912994,
+        "load_level": "L025",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 6144886909,
+        "load_level": "L050",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      },
+      {
+        "conditional_maximum_ns": 199760485695,
+        "load_level": "L075",
+        "placement": "NEAR",
+        "working_set_class": "LLC_RESIDENT"
+      }
+    ],
+    "mean_of_context_maximum_conditional_seconds": {
+      "denominator": 600000000,
+      "numerator": 36306891527
+    },
+    "not_an_authorized_design": true,
+    "paired_package_hardware_cases_per_context": 10
+  },
+  "evidence_scope": "SYNTHETIC_ARITHMETIC_AND_CONDITIONAL_RESOURCE_ANALOGIES_ONLY",
+  "execution_authority": false,
+  "phase18_authority": false,
+  "resource_analogy": {
+    "archive_quota_available_not_evaluated": true,
+    "compression_or_runtime_guarantee": false,
+    "final_repetitions_chosen": false,
+    "original_archive_bytes": 44192728025,
+    "original_archives": 1440,
+    "original_measurement_seconds": 1,
+    "original_pilot_captures": 180,
+    "original_warmup_seconds": 5,
+    "scenarios": [
+      {
+        "archive_bytes_linear_analogy": {
+          "denominator": 1,
+          "numerator": 883854560500
+        },
+        "archive_bytes_linear_analogy_ceiling": 883854560500,
+        "blocks_per_platform": 20,
+        "captures_per_platform": 3600,
+        "excludes_setup_drain_recovery_archiving_analysis_and_restoration": true,
+        "illustrative_bootstrap_warmup_ns": 5000000000,
+        "is_admission_budget": false,
+        "is_selected_horizon": false,
+        "measurement_ns": 1000000000,
+        "same_archive_bytes_per_window_second_assumed": true,
+        "windows_only_hours": {
+          "denominator": 1,
+          "numerator": 6
+        },
+        "windows_only_seconds": {
+          "denominator": 1,
+          "numerator": 21600
+        }
+      },
+      {
+        "archive_bytes_linear_analogy": {
+          "denominator": 1,
+          "numerator": 2209636401250
+        },
+        "archive_bytes_linear_analogy_ceiling": 2209636401250,
+        "blocks_per_platform": 20,
+        "captures_per_platform": 3600,
+        "excludes_setup_drain_recovery_archiving_analysis_and_restoration": true,
+        "illustrative_bootstrap_warmup_ns": 5000000000,
+        "is_admission_budget": false,
+        "is_selected_horizon": false,
+        "measurement_ns": 10000000000,
+        "same_archive_bytes_per_window_second_assumed": true,
+        "windows_only_hours": {
+          "denominator": 1,
+          "numerator": 15
+        },
+        "windows_only_seconds": {
+          "denominator": 1,
+          "numerator": 54000
+        }
+      },
+      {
+        "archive_bytes_linear_analogy": {
+          "denominator": 3,
+          "numerator": 28725273216250
+        },
+        "archive_bytes_linear_analogy_ceiling": 9575091072084,
+        "blocks_per_platform": 20,
+        "captures_per_platform": 3600,
+        "excludes_setup_drain_recovery_archiving_analysis_and_restoration": true,
+        "illustrative_bootstrap_warmup_ns": 5000000000,
+        "is_admission_budget": false,
+        "is_selected_horizon": false,
+        "measurement_ns": 60000000000,
+        "same_archive_bytes_per_window_second_assumed": true,
+        "windows_only_hours": {
+          "denominator": 1,
+          "numerator": 65
+        },
+        "windows_only_seconds": {
+          "denominator": 1,
+          "numerator": 234000
+        }
+      },
+      {
+        "archive_bytes_linear_analogy": {
+          "denominator": 2400000,
+          "numerator": 72391395636688304819
+        },
+        "archive_bytes_linear_analogy_ceiling": 30163081515287,
+        "blocks_per_platform": 20,
+        "captures_per_platform": 3600,
+        "excludes_setup_drain_recovery_archiving_analysis_and_restoration": true,
+        "illustrative_bootstrap_warmup_ns": 5000000000,
+        "is_admission_budget": false,
+        "is_selected_horizon": false,
+        "measurement_ns": 199760485695,
+        "same_archive_bytes_per_window_second_assumed": true,
+        "windows_only_hours": {
+          "denominator": 200000000,
+          "numerator": 40952097139
+        },
+        "windows_only_seconds": {
+          "denominator": 500000,
+          "numerator": 368568874251
+        }
+      },
+      {
+        "archive_bytes_linear_analogy": {
+          "denominator": 3,
+          "numerator": 90595092451250
+        },
+        "archive_bytes_linear_analogy_ceiling": 30198364150417,
+        "blocks_per_platform": 20,
+        "captures_per_platform": 3600,
+        "excludes_setup_drain_recovery_archiving_analysis_and_restoration": true,
+        "illustrative_bootstrap_warmup_ns": 5000000000,
+        "is_admission_budget": false,
+        "is_selected_horizon": false,
+        "measurement_ns": 200000000000,
+        "same_archive_bytes_per_window_second_assumed": true,
+        "windows_only_hours": {
+          "denominator": 1,
+          "numerator": 205
+        },
+        "windows_only_seconds": {
+          "denominator": 1,
+          "numerator": 738000
+        }
+      }
+    ],
+    "source_pilot_report_sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14"
+  },
+  "schema_version": "cpu-prefetch-stage18-entry-planning-diagnostic/1",
+  "zero_loss_bound": {
+    "arithmetic_profile": "HOEFFDING-DECIMAL80-GUARD160-UP-v1",
+    "blocks": 20,
+    "boundary_checked_with_original_outward_arithmetic": true,
+    "cells": 180,
+    "future_events_per_capture": 1,
+    "independent_all_zero_probe_runs_per_cell": 59,
+    "matrix_probability_lower": "0",
+    "method_id": "MATRIX-FULL-RUNCLUSTER-WHOEFFDING-BONFERRONI-v1",
+    "p_upper": "0.2881578992302643216301872247674826961593783292453007755355785521627682286625386222260500098587095604632369333192992456831088264810725582843166475398675430950859",
+    "passes": false,
+    "real_calibration_or_feasibility_evidence": false,
+    "required_equal_weight_all_zero_probe_runs_per_cell_in_optimistic_example": 25396745280,
+    "synthetic": true
+  }
+}

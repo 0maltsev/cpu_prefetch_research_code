@@ -1,0 +1,71 @@
+{
+  "acceptance": {
+    "owner_reply": "Approve 360-capture exploratory demo (Recommended)",
+    "question_item_id": "[\"request_user_input_async\",\"call_ba564bed9dbd41558456af8847526eb1\",0]",
+    "recorded_at_utc": "2026-12-01T18:45:54Z"
+  },
+  "acceptance_decision": {
+    "path": "docs/decisions/0464-stage18-demo-design-acceptance.md",
+    "sha256": "9aa2dd14b9269d70b8b3186573fac34522407fddfef84a992ac54c7d2f5d434b",
+    "size_bytes": 1107
+  },
+  "authority": {
+    "empirical_qualification": false,
+    "execution": false,
+    "measurement": false,
+    "operational_window_start_or_reset": false,
+    "policy_implementation": true,
+    "present_file_release": false,
+    "source_generation": false,
+    "working_copy_release_before_separate_exact_admission": false
+  },
+  "base_accepted_policy": {
+    "path": "config/stage18/approved-pilot-custody-d440-v1.json",
+    "sha256": "a58c6f837dc7a7410e295e12a5e87d86ba1d1f0bec29fec482a49a5254599082",
+    "size_bytes": 2698
+  },
+  "failure_rules": {
+    "count_reduction_or_new_draw": false,
+    "historical_deletion": false,
+    "quota_or_limit_exhaustion": "STOP_INCOMPLETE_NO_AUTOMATIC_RETRY",
+    "retain_all_observations_losslessly": true,
+    "retain_failed_and_partial_evidence": true
+  },
+  "policy_id": "STAGE18-DEMO360-STAND-ONLY-LOSSLESS-D464-v1",
+  "proposal": {
+    "path": "config/stage18/proposals/d463-demo-two-blocks-v1.json",
+    "sha256": "f2250c4e0b39bfa1cafae0f95a93c5006187872a8cd1b60783849b36f91b23b1",
+    "size_bytes": 2621
+  },
+  "release_conditions": [
+    "SEPARATELY_ADMITTED_NEW_DEMO_NAMESPACE_ONLY",
+    "QUALIFIED_FROZEN_PRODUCTION_LOSSLESS_FORMAT_AND_EXACT_CODEC_IMAGES",
+    "DURABLE_ARCHIVE_AND_TRANSITIVE_SOURCE_JOIN_RECIPE_DEPENDENCIES_COMMITTED",
+    "COMPLETE_NATIVE_AND_INDEPENDENT_REFERENCE_BYTE_HASH_RECONSTRUCTION_AFTER_DURABLE_PUBLICATION",
+    "ALL_LIVE_ORIGINAL_GUARDS_SAFELY_RETIRED",
+    "EXACT_ORIGINAL_PATH_INODE_SIZE_HASH_IDENTITY_RECHECKED",
+    "DURABLE_RELEASE_INTENT_AND_COMPLETION_OR_UNCERTAINTY_LEDGER"
+  ],
+  "risk": "Loss of the stand filesystem can lose the sole authoritative raw copy of this demo.",
+  "schema_version": "cpu-prefetch-stage18-approved-storage-policy/1",
+  "selected_scope": {
+    "captures": 360,
+    "confirmatory_families_covered": false,
+    "family": "D463_EXPLORATORY_FIRST_ARTICLE_DEMO_ONLY",
+    "historical_data_affected": false,
+    "research_settings": 180,
+    "stage": "STAGE18",
+    "temporal_blocks": 2
+  },
+  "selected_storage": {
+    "analysis_scratch_bytes": 274877906944,
+    "archive_quota_bytes": 5000000000000,
+    "authoritative_raw_domain": "STAND_FILESYSTEM_RAID_SINGLE_FAILURE_DOMAIN",
+    "independent_raw_backup_required": false,
+    "pc_receives": "REPORTS_MANIFESTS_ONLY",
+    "quota_includes": "ALL_NEW_PILOT_RETAINED_ARCHIVES_SOURCES_METADATA_AND_FAILED_UNCOMPRESSED_EVIDENCE",
+    "reserve_bytes": 17179869184,
+    "workspace_bytes": 549755813888
+  },
+  "status": "ACCEPTED_IMPLEMENTATION_ONLY"
+}

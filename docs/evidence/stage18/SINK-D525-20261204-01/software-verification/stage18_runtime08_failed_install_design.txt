@@ -1,0 +1,53 @@
+Runtime08 PRE-WINDOW failed installation handling — REVIEW-ONLY DESIGN
+
+No recovery, cleanup, reinstall, retry or custody-changing code is provided.
+The six deployment scripts retain fail-stop and exclusive creation semantics.
+Preparation did not execute any of the observations or actions discussed below.
+
+Observed base behavior and risk
+
+The inherited installer writes the package/profile and private-runtime-loader
+receipt before probing historical evidence. A failed historical-file guard can
+therefore leave a partial package plus an exclusive loader receipt. Failure
+later during recovery/unit verification can leave recovery files or unit files.
+Absence of installation.json alone does not establish an untouched stand or
+absence of a service start. A successful software qualification alone does not
+authorize adoption, erasure, rerun or resumption of a partial installation.
+
+Read-only classification before any separately reviewed action
+
+- Capture exact08 manager fragment, loaded argv, loaded state, MainPID/ControlPID,
+  InvocationID, start/exit timestamps, journal and available attempt receipts.
+  Distinguish files present but never loaded from units loaded or ever started.
+  Also observe recovery/observer cgroups and any remaining processes/descriptors.
+- Read and retain inventory, ownership/mode/link counts, device/inode/timestamps,
+  sizes and hashes for partial package, profile, recovery, units and stage receipts.
+  Verify final clean operator/archive/profile identity and every listed package
+  member. Report unexpected files or mismatched bytes; do not silently omit them.
+- Observe campaign08, reservation/signature08, Window, execution-admission,
+  native/start-grant/Store artifacts and journal. Classify as PRE-WINDOW only
+  with positive evidence of no runtime Window/reservation/source permission or
+  grant, no08 campaign execution and no live owner. Unknown state stays unknown.
+- Recheck original04 source authority, exact05/06/07 stopped identities and
+  restoration, D513/D521 retained evidence, D524 root custody, compaction value1
+  and empty lease. A partial installer must not modify those histories.
+
+Boundary after classification
+
+Stop and retain the complete failure record. Do not remove exclusive outputs,
+move partial artifacts automatically, reset units, delete start receipts, alter
+ownership, accept a failed qualification report, rerun the installer or launch08.
+Any future preservation action must be a separate concrete reviewed operation
+with exact identities/destinations and verified no-Window conditions. D524's
+historical07 preservation/custody action is evidence, not an automatic08 retry
+mechanism. If a Window or reservation was consumed, a restart cannot be relabeled
+as pre-Window handling.
+
+Possible future resilience work, requiring separate implementation review
+
+Validate all feasible archive/manifests/argument bindings and exclusive output
+absence before first mutation; record a durable installation attempt/failure
+receipt with phase and inventory; preserve partial artifacts under a unique
+forensic identity only after independent verification. Final-path authentication
+currently imports from the installed package, so staging/promotion is not a
+drop-in transactional change. No such lifecycle change is implemented here.

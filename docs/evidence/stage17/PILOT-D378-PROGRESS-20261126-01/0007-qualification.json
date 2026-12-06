@@ -1,0 +1,22 @@
+{
+  "files": {
+    "clock-qualification/attempt.json": {
+      "document": {
+        "automatic_retries": 0,
+        "deadline_monotonic_ns": 2079137500311122,
+        "execution_authority": false,
+        "plan_sha256": "304e93292a56c275ec8bb3850337fc37d904a99fb742dca72702e44f09f1cf31",
+        "started_monotonic_ns": 2077337500349759,
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2150817502073778,
+          "start_monotonic_ns": 2064417502073778
+        }
+      },
+      "sha256": "00ff738cc320d8f18169d224821c407f8601415ef223d13b1840a207178491ca",
+      "size_bytes": 355
+    }
+  },
+  "observed_at_utc": "2026-11-25T21:07:21.608135+00:00",
+  "q15_directory_exists": false
+}

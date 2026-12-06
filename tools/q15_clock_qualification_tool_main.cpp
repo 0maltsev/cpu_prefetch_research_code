@@ -1,18 +1,16 @@
 #include "cpu_prefetch/platform/platform.hpp"
 #include "cpu_prefetch/platform/q15_msr.hpp"
-#include "cpu_prefetch/protocol/json.hpp"
 #include "cpu_prefetch/qualification/q15_clock_pair_qualification.hpp"
 #include "cpu_prefetch/runner/runner.hpp"
 #include "cpu_prefetch/timing/cross_core_exchange.hpp"
 
+#include <array>
 #include <atomic>
-#include <charconv>
 #include <fstream>
 #include <iostream>
 #include <optional>
 #include <string>
 #include <string_view>
-#include <system_error>
 
 namespace {
 
@@ -30,6 +28,10 @@ void usage(std::ostream& output) {
          << "  cpu_prefetch_q15_clock_qualification_tool --self-test\n"
          << "  cpu_prefetch_q15_clock_qualification_tool --qualify-pair near|far "
             "[--output PATH]\n"
+         << "  cpu_prefetch_q15_clock_qualification_tool --qualify-pair near|far "
+            "--output PATH --clock-policy CLOCK-QUAL-LMRV2-DEMO-ONLY\n"
+            "  cpu_prefetch_q15_clock_qualification_tool --qualify-pair near|far "
+            "--output PATH --clock-policy CLOCK-QUAL-LMRV3-DEMO-ONLY\n"
          << "  cpu_prefetch_q15_clock_qualification_tool --qualify-pair near|far "
             "--prime-read-count N\n"
          << "  cpu_prefetch_q15_clock_qualification_tool --qualify-pair near|far "
@@ -64,7 +66,14 @@ void usage(std::ostream& output) {
             "run only -- the matching accepted_policy_sample_count check "
             "will correctly read false since N no longer matches the "
             "accepted constant, this can never produce real qualification "
-            "evidence, and it cannot be combined with --output.\n";
+            "evidence, and it cannot be combined with --output.\n"
+         << "The exact --output PATH --clock-policy CLOCK-QUAL-LMRV2-DEMO-ONLY "
+            "suffix explicitly selects the exploratory raw-v2 policy and retains "
+            "both selected and strict outcomes from the same observations.\n"
+         << "The exact --output PATH --clock-policy CLOCK-QUAL-LMRV3-DEMO-ONLY "
+            "suffix selects raw-v3 with a 20000000ps per-core p99.999 limit "
+            "and the same cross-core limits as raw-v2. Strict diagnostics remain "
+            "available from the same observations.\n";
 }
 
 // Returns the real CPU's far worker pair iff a hardware-prefetch mapping is
@@ -115,64 +124,30 @@ auto self_test() -> int {
   return 0;
 }
 
-namespace json = cpu_prefetch::protocol::json;
-
-[[nodiscard]] auto uint_value(std::uint64_t value) -> json::Value {
-  return json::Value(
-      json::Number{json::Number::Kind::unsigned_integer, std::to_string(value), value});
-}
-
-// Writes only what run_clock_pair_qualification actually measured -- see
-// usage()'s --output paragraph for exactly which SELECTED_PAIR_CLOCK
-// envelope fields this deliberately omits and why. Takes the per-core/
-// cross-core evidence already unwrapped, rather than the optionals
-// ClockPairQualificationResult holds them in, so the caller's single
-// has_value() check (immediately before calling this) is the only one
-// needed.
-[[nodiscard]] auto
-write_raw_output(const std::string& path, std::string_view pair_name, WorkerPair pair,
-                 bool producer_pinned, bool consumer_pinned,
-                 const cpu_prefetch::timing::PerCoreQualificationEvidence& producer,
-                 const cpu_prefetch::timing::PerCoreQualificationEvidence& consumer,
-                 const cpu_prefetch::timing::CrossCorePairEvidence& cross_core)
+[[nodiscard]] auto write_raw_output(const std::string& path, std::string_view pair_name,
+                                    WorkerPair pair,
+                                    const ClockPairQualificationResult& result)
     -> bool {
-  const auto document = json::Value(json::Value::Object{
-      {"schema_version",
-       json::Value(std::string("cpu-prefetch-stage17-q15-clock-pair-raw/1"))},
-      {"pair", json::Value(std::string(pair_name))},
-      {"producer_cpu", uint_value(pair.producer_cpu)},
-      {"consumer_cpu", uint_value(pair.consumer_cpu)},
-      {"producer_pinned", json::Value(producer_pinned)},
-      {"consumer_pinned", json::Value(consumer_pinned)},
-      {"producer_prime_read_count",
-       uint_value(kAcceptedClockPairQualificationCounts.prime_read_count)},
-      {"consumer_prime_read_count",
-       uint_value(kAcceptedClockPairQualificationCounts.prime_read_count)},
-      {"producer_delta_count", uint_value(producer.sequence.delta_count)},
-      {"consumer_delta_count", uint_value(consumer.sequence.delta_count)},
-      {"producer_to_consumer_window_count",
-       uint_value(cross_core.producer_to_consumer.windows.size())},
-      {"consumer_to_producer_window_count",
-       uint_value(cross_core.consumer_to_producer.windows.size())},
-      {"exchanges_per_window",
-       uint_value(cross_core.producer_to_consumer.exchange_count_per_window)},
-      {"producer_per_core_passed", json::Value(producer.passes)},
-      {"consumer_per_core_passed", json::Value(consumer.passes)},
-      {"cross_core_passed", json::Value(cross_core.passes)},
-  });
-  const auto canonical = json::canonicalize(document);
-  if (!canonical) {
+  const auto serialized =
+      cpu_prefetch::qualification::serialize_clock_pair_raw(pair_name, pair, result);
+  if (!serialized.has_value()) {
     return false;
   }
   std::ofstream file(path, std::ios::binary | std::ios::trunc);
-  file.write(canonical.value().data(),
-             static_cast<std::streamsize>(canonical.value().size()));
+  file.write(serialized->data(), static_cast<std::streamsize>(serialized->size()));
   return static_cast<bool>(file);
 }
 
-auto qualify_pair(std::string_view pair_name, std::optional<std::string> output_path,
-                  ClockPairQualificationCounts counts =
-                      kAcceptedClockPairQualificationCounts) -> int {
+auto qualify_pair(
+    std::string_view pair_name, std::optional<std::string> output_path,
+    ClockPairQualificationCounts counts = kAcceptedClockPairQualificationCounts,
+    cpu_prefetch::timing::CrossCoreQualificationPolicy policy =
+        cpu_prefetch::timing::CrossCoreQualificationPolicy::strict) -> int {
+  if ((pair_name != "near" && pair_name != "far") ||
+      !cpu_prefetch::timing::cross_core_qualification_limits(policy).has_value()) {
+    std::cerr << "q15-clock-tool: FAIL rule=Q15-CLOCK-PAIR-ARGV before_hardware=true\n";
+    return 2;
+  }
   const auto far_pair = require_selected_model();
   if (!far_pair) {
     return 1;
@@ -180,10 +155,6 @@ auto qualify_pair(std::string_view pair_name, std::optional<std::string> output_
   const auto pair = pair_name == "near"  ? kNearWorkerPair
                     : pair_name == "far" ? far_pair.value()
                                          : cpu_prefetch::runner::WorkerPair{0U, 0U};
-  if (pair_name != "near" && pair_name != "far") {
-    std::cerr << "q15-clock-tool: FAIL rule=Q15-CLOCK-PAIR-ARGV\n";
-    return 2;
-  }
   if (counts.prime_read_count !=
           kAcceptedClockPairQualificationCounts.prime_read_count ||
       counts.delta_count != kAcceptedClockPairQualificationCounts.delta_count) {
@@ -194,7 +165,7 @@ auto qualify_pair(std::string_view pair_name, std::optional<std::string> output_
               << " (accepted=" << kAcceptedClockPairQualificationCounts.delta_count
               << ") -- cannot produce real qualification evidence\n";
   }
-  const auto result = run_clock_pair_qualification(pair, counts);
+  const auto result = run_clock_pair_qualification(pair, counts, policy);
   if (!result.producer_pinned || !result.consumer_pinned || !result.complete) {
     std::cerr << "q15-clock-tool: FAIL pair=" << pair_name
               << " producer_pinned=" << result.producer_pinned
@@ -203,29 +174,28 @@ auto qualify_pair(std::string_view pair_name, std::optional<std::string> output_
     return 1;
   }
   if (!result.producer_per_core.has_value() || !result.consumer_per_core.has_value() ||
-      !result.cross_core.has_value()) {
+      !result.cross_core.has_value() || !result.strict_cross_core.has_value()) {
     std::cerr << "q15-clock-tool: FAIL evidence missing despite complete=true\n";
     return 1;
   }
   const auto& producer = result.producer_per_core.value();
   const auto& consumer = result.consumer_per_core.value();
   const auto& cross_core = result.cross_core.value();
-  if (output_path &&
-      !write_raw_output(*output_path, pair_name, pair, result.producer_pinned,
-                        result.consumer_pinned, producer, consumer, cross_core)) {
+  if (output_path && !write_raw_output(*output_path, pair_name, pair, result)) {
     std::cerr << "q15-clock-tool: FAIL cannot write raw output: " << *output_path
               << '\n';
     return 1;
   }
   std::cout << "q15-clock-pair-qualification: " << (result.passes ? "PASS" : "FAIL")
             << " pair=" << pair_name << " producer_cpu=" << pair.producer_cpu
-            << " consumer_cpu=" << pair.consumer_cpu
-            << " producer_per_core_passes=" << producer.passes
-            << " consumer_per_core_passes=" << consumer.passes
+            << " consumer_cpu=" << pair.consumer_cpu << " producer_per_core_passes="
+            << cpu_prefetch::qualification::per_core_passes(producer, policy)
+            << " consumer_per_core_passes="
+            << cpu_prefetch::qualification::per_core_passes(consumer, policy)
             << " cross_core_passes=" << cross_core.passes
             << " independent_role=EXTERNALLY_ENFORCED"
             << (output_path ? " output=" + *output_path : std::string()) << '\n';
-  // Diagnostic only (not part of the raw artifact schema): PerCoreQualificationEvidence
+  // Strict diagnostics: PerCoreQualificationEvidence
   // reduces call_failure_count/invalid_timespec_count into a single read_status_passes
   // bool, but the per-core delta-sequence stats (evaluate_clock_sequence's own real
   // regression/tie/percentile numbers) are printed here in full so a real failure's
@@ -253,45 +223,49 @@ auto qualify_pair(std::string_view pair_name, std::optional<std::string> output_
       };
   print_per_core("producer", producer);
   print_per_core("consumer", consumer);
+  cpu_prefetch::qualification::write_clock_pair_cross_core_diagnostics(std::cout,
+                                                                       result);
+  if (policy != cpu_prefetch::timing::CrossCoreQualificationPolicy::strict) {
+    std::cout
+        << "q15-clock-pair-qualification: policy_id="
+        << (policy == cpu_prefetch::timing::CrossCoreQualificationPolicy::demo_tail_only
+                ? cpu_prefetch::timing::kDemoTailClockQualificationPolicyId
+                : cpu_prefetch::timing::kDemoClockQualificationPolicyId)
+        << " strict_cross_core_passed=" << result.strict_cross_core.value().passes
+        << " strict_pair_passed=" << result.strict_pair_passed << '\n';
+  }
   return result.passes ? 0 : 1;
 }
 
 auto run(int argc, char** argv) -> int {
-  if (argc == 2 && std::string_view(argv[1]) == "--self-test") {
+  if (argc < 2 || argc > 7) {
+    usage(std::cerr);
+    return 2;
+  }
+  std::array<std::string_view, 6> arguments{};
+  for (int index = 1; index < argc; ++index) {
+    arguments[static_cast<std::size_t>(index - 1)] = argv[index];
+  }
+  const auto request = cpu_prefetch::qualification::parse_clock_pair_tool_arguments(
+      std::span<const std::string_view>(arguments).first(
+          static_cast<std::size_t>(argc - 1)));
+  if (!request.has_value()) {
+    std::cerr << "q15-clock-tool: FAIL rule=Q15-CLOCK-PAIR-ARGV before_hardware=true\n";
+    usage(std::cerr);
+    return 2;
+  }
+  if (request->action == cpu_prefetch::qualification::ClockPairToolAction::self_test) {
     return self_test();
   }
-  if (argc == 3 && std::string_view(argv[1]) == "--qualify-pair") {
-    return qualify_pair(argv[2], std::nullopt);
-  }
-  if (argc == 5 && std::string_view(argv[1]) == "--qualify-pair" &&
-      std::string_view(argv[3]) == "--output") {
-    return qualify_pair(argv[2], std::string(argv[4]));
-  }
-  if (argc == 5 && std::string_view(argv[1]) == "--qualify-pair" &&
-      (std::string_view(argv[3]) == "--prime-read-count" ||
-       std::string_view(argv[3]) == "--delta-count")) {
-    std::size_t count = 0U;
-    const auto [pointer, error] =
-        std::from_chars(argv[4], argv[4] + std::string_view(argv[4]).size(), count);
-    if (error != std::errc{} || pointer != argv[4] + std::string_view(argv[4]).size()) {
-      usage(std::cerr);
-      return 2;
-    }
-    auto counts = kAcceptedClockPairQualificationCounts;
-    if (std::string_view(argv[3]) == "--prime-read-count") {
-      counts.prime_read_count = count;
-    } else {
-      counts.delta_count = count;
-    }
-    return qualify_pair(argv[2], std::nullopt, counts);
-  }
-  if (argc == 2 &&
-      (std::string_view(argv[1]) == "--help" || std::string_view(argv[1]) == "-h")) {
+  if (request->action == cpu_prefetch::qualification::ClockPairToolAction::help) {
     usage(std::cout);
     return 0;
   }
-  usage(std::cerr);
-  return 2;
+  const auto output =
+      request->output_path.has_value()
+          ? std::optional<std::string>(std::string(*request->output_path))
+          : std::nullopt;
+  return qualify_pair(request->pair_name, output, request->counts, request->policy);
 }
 
 } // namespace

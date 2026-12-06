@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "28d08965015844da52f5e34c23e95bdad7bd47f8d820e01368c4be8f36d4724c",
+      "size_bytes": 5787
+    },
+    {
+      "path": "installation.json",
+      "sha256": "f4483e2ae8e7571aa03f08dfbcd64dac7510c272a4b98e571df7113f22a4e733",
+      "size_bytes": 65646
+    },
+    {
+      "path": "launch-observation.json",
+      "sha256": "a12c9864a8020c78332169f1471c65adce22cf1b4b5e4d039a3b273342678c2d",
+      "size_bytes": 236182
+    },
+    {
+      "path": "pc-cleanup-initial.json",
+      "sha256": "c529d6e8b144b9c40ac690a0559873efbe6315aabda1479d7e58a2a7d55b1503",
+      "size_bytes": 995
+    },
+    {
+      "path": "pc-cleanup-new.json",
+      "sha256": "ef5215d22f056a349990c823e7ebef809b66e8452b1a404fff6bbf7720817fbd",
+      "size_bytes": 527
+    },
+    {
+      "path": "results-qualified.json",
+      "sha256": "2753a507fc3fb68fe64ba0e5ef33cc6fe33e16cb837378d3895d9e3b67e842ca",
+      "size_bytes": 9317
+    },
+    {
+      "path": "run-unit.json",
+      "sha256": "e2fa3e8ef5e32dee02301df9969621bc2d83edd217727331f130fd6f6a44f6f3",
+      "size_bytes": 1221
+    },
+    {
+      "path": "successful-check.json",
+      "sha256": "d98bd983eabe1813f4fd7302a2ea95b4b1b65804db1b973fd6e38fc63a3ffee1",
+      "size_bytes": 2250
+    },
+    {
+      "path": "verify_packet.py",
+      "sha256": "b5cae9bda03706e541377edacfa7cf60641ed16609321e437daed3c511400cc6",
+      "size_bytes": 4104
+    }
+  ],
+  "observed_scope": "RETAINED_SOURCE_COPIED_REPLAY_IN_PROGRESS_NOT_COLLECTION",
+  "replacement_attempts_started": 1
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "final-format",
+    "command": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+      "--build",
+      "build/stage17-s180-native/dev-gcc16",
+      "--target",
+      "format-check"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 4.577636198000619
+  },
+  {
+    "name": "production-symbol",
+    "command": [
+      "nm",
+      "--undefined-only",
+      "build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_pilot_worker.a"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.032258859000648954,
+    "stdout_sha256": "af6153e2d3e7070559da94a46d25b2f737d0de1a6d689ae28ccb6220a98b826e",
+    "stdout_bytes": 2734,
+    "retained_symbol_lines": 1,
+    "selection": "Exact native function and explicit test wrap symbols only"
+  },
+  {
+    "name": "software-symbol",
+    "command": [
+      "nm",
+      "--defined-only",
+      "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_worker_tests"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.03204508300041198,
+    "stdout_sha256": "428e969d3e03d657d7e7286a4dd9d691c3720c9f91415386e4230085faa8d87f",
+    "stdout_bytes": 2819492,
+    "retained_symbol_lines": 3,
+    "selection": "Exact native function and explicit test wrap symbols only"
+  }
+]

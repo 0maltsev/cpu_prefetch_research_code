@@ -1,0 +1,152 @@
+{
+  "accepted_checks": [
+    {
+      "exit_code": 0,
+      "log": "native-normal.log",
+      "name": "native-normal.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "native-sanitizer.log",
+      "name": "native-sanitizer.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "source-normal.log",
+      "name": "source-normal.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "source-debug.log",
+      "name": "source-debug.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "checkpoint-normal.log",
+      "name": "checkpoint-normal.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "checkpoint-debug.log",
+      "name": "checkpoint-debug.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "owner-regression.log",
+      "name": "owner-regression.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "static-analysis.log",
+      "name": "static-analysis.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "repository-checks.log",
+      "name": "repository-checks.log"
+    }
+  ],
+  "base_revision": "7fa42ba93f16a075972d32aa3145af80d10cb611",
+  "checkpoint_interop_cases_per_mode": 8,
+  "execution_authority": false,
+  "failed_checks_retained": [
+    "initial-python-timeout.log",
+    "initial-native-sanitizer-timeout.log",
+    "initial-debug-native-peer-timeout.log",
+    "initial-checkpoint-compatibility.log"
+  ],
+  "full_native_dispatcher_complete": false,
+  "native_checkpoint_cases_per_mode": 63,
+  "native_images": {
+    "normal_checkpoint_channel_tests": {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests",
+      "sha256": "26a01d4fbdbfbecbf51ba74e9c13550ce1cddda3952d44448f6d5181592d5ab3",
+      "size_bytes": 4918856
+    },
+    "normal_checkpoint_peer": {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_peer",
+      "sha256": "79f9ebbd0b53594b277d6975c1de92e85712b18615ee2bbdc806067c3ea4f25a",
+      "size_bytes": 2736256
+    },
+    "normal_source_channel_tests": {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_source_channel_tests",
+      "sha256": "0fcc795884a8ecc205716472b1191001de2e59a5f0b80ab30023a13eb4308dbe",
+      "size_bytes": 20549504
+    },
+    "normal_source_peer": {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_source_peer",
+      "sha256": "f7e216b9f3f174cae97755f390b05386ec9f8c455bb2804d56731ae4a29a614a",
+      "size_bytes": 19017304
+    },
+    "sanitizer_checkpoint_channel_tests": {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_checkpoint_channel_tests",
+      "sha256": "ebd31504d6a5a14b863c08430a7c5a4988df6f18632f18caea621748bf5d08e9",
+      "size_bytes": 13783648
+    },
+    "sanitizer_checkpoint_peer": {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_checkpoint_peer",
+      "sha256": "bc8a8b278f33d74e47fae7a0b55f7af4e436d236eb90f508913dde735629cdbf",
+      "size_bytes": 7755624
+    },
+    "sanitizer_source_channel_tests": {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_source_channel_tests",
+      "sha256": "d0193ca8cc5f8e73e9ca0d602416d4cce11489c94a46a9b9ed63b5dd57307f9f",
+      "size_bytes": 68331168
+    },
+    "sanitizer_source_peer": {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_source_peer",
+      "sha256": "e4937e14dd1d3e483d02815f00db65916c47b5aeda085802f6a18540fce3e852",
+      "size_bytes": 63822496
+    }
+  },
+  "native_source_cases_per_mode": 31,
+  "operational_window_started": false,
+  "python_debug_environment": {
+    "PYTHONDEVMODE": "1",
+    "PYTHONMALLOC": "debug"
+  },
+  "raw_release_authority": false,
+  "read_only_stand_observations": 0,
+  "readiness_state": "BLOCKED",
+  "recorded_at_utc": "2026-12-01T09:57:38.169715+00:00",
+  "research_measurements": 0,
+  "review": {
+    "independent_coding_source_review": true,
+    "resolved_sender_authentication_finding": true,
+    "scientific_treatment_blind_review": false,
+    "sender_authentication_reproductions": {
+      "checkpoint_after": "native-normal.log and native-sanitizer.log: ForeignPidAckRejectedWhileSocketCreatorRemainsAlive",
+      "checkpoint_before": "d437-checkpoint-auth-before.log",
+      "software_only": true,
+      "source_after": [
+        "d438-source-auth-after-both.log",
+        "d438-source-auth-after-release.log"
+      ],
+      "source_before": {
+        "kind": "selected_fields_transcribed_from_completed_tool_session",
+        "path": "d438-source-auth-before-observation.json"
+      }
+    },
+    "unresolved_actionable_findings": []
+  },
+  "review_completed": false,
+  "reviewer_assignment_approved": true,
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "scientific_deadlines_counts_sources_gates_unchanged": true,
+  "scientific_stand_commands": 0,
+  "socket_tests_outside_managed_getsockopt_boundary": true,
+  "software_fixture_budgets": {
+    "cpp_parent_loading_ns": 120000000000,
+    "native_registered_timeout_seconds": 300,
+    "native_trace_timeout_seconds": 240,
+    "source_parent_registered_timeout_seconds": 600
+  },
+  "source_descriptor_physical_qualification": false,
+  "source_descriptor_transfer_complete": true,
+  "source_owner_regression_cases": 14,
+  "source_parent_cases_per_mode": 18,
+  "whole_storage_policy_admitted": false
+}

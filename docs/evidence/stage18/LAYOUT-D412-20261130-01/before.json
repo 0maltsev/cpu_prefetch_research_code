@@ -1,0 +1,12 @@
+{
+  "checkpoint": "2aa2171",
+  "gap": "D411 declares 1440 inputs but no separate D402 native layout adapter exists",
+  "required_paths": {
+    "tools/stage18_pilot_layout_v1.py": false,
+    "include/cpu_prefetch/runner/stage18_pilot_layout.hpp": false,
+    "src/runner/stage18_pilot_layout.cpp": false,
+    "tools/stage18_pilot_layout_main.cpp": false
+  },
+  "source_generation_performed": false,
+  "execution_authority": false
+}

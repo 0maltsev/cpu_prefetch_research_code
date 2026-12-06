@@ -1,0 +1,279 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 759
+    Start 759: analysis.stage18_archive_final_capture_v1
+
+759: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_archive_final_capture_v1.py" "--library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so" "--zigzag-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so" "--reference-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so" "--join-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so" "--reference-join-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_join_native.so" "--zstd" "/usr/lib/libzstd.so.1.5.7"
+759: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+759: Test timeout computed to be: 600
+759: .FEFFEF
+759: ======================================================================
+759: ERROR: test_exact_full_validator_equivalence_without_raw_reanalysis_or_raw_decode (__main__.FinalTests.test_exact_full_validator_equivalence_without_raw_reanalysis_or_raw_decode)
+759: ----------------------------------------------------------------------
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 122, in finalize_capture
+759:     and type(analysis_arguments['pair']) is checkpoint.phase.sources._Pair
+759:                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 67, in _copy
+759:     return checkpoint._snapshot(value,limits.maximum_metadata_bytes,limits.maximum_metadata_nodes,limits.deadline_ns)
+759:            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_checkpoint_v1.py", line 54, in _snapshot
+759:     value,pages=capture.controls._snapshot(value,maximum_bytes,maximum_nodes,deadline)
+759:                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 82, in _snapshot
+759:     result=copy(value);before(deadline);return result,stores
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 76, in copy
+759:     charged+=2+len(item);result=[copy(v,depth+1) for v in item]
+759:                                  ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 46, in need
+759:     if not value:raise Error(message)
+759:                  ^^^^^^^^^^^^^^^^^^^^
+759: stage18_pilot_controls_v1.Error: Stage18 controls: control metadata byte budget exceeded
+759: 
+759: The above exception was the direct cause of the following exception:
+759: 
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_archive_final_capture_v1.py", line 59, in test_exact_full_validator_equivalence_without_raw_reanalysis_or_raw_decode
+759:     result=final.finalize_capture(**kwargs)
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 330, in finalize_capture
+759:     original_archives_preserved=True,reconstructed_control_released=True,**{k:False for k in FALSE_FLAGS}),limits)
+759:             ^^^^^^^^^^^^^^^^^^^^^^^^
+759: stage18_archive_final_capture_v1.Error: Stage18 archive final capture: Stage18 controls: control metadata byte budget exceeded
+759: 
+759: ======================================================================
+759: ERROR: test_repeat_finalization_never_adopts_old_workspace_or_overwrites_evidence (__main__.FinalTests.test_repeat_finalization_never_adopts_old_workspace_or_overwrites_evidence)
+759: ----------------------------------------------------------------------
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 122, in finalize_capture
+759:     and type(analysis_arguments['pair']) is checkpoint.phase.sources._Pair
+759:                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 67, in _copy
+759:     return checkpoint._snapshot(value,limits.maximum_metadata_bytes,limits.maximum_metadata_nodes,limits.deadline_ns)
+759:            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_checkpoint_v1.py", line 54, in _snapshot
+759:     value,pages=capture.controls._snapshot(value,maximum_bytes,maximum_nodes,deadline)
+759:                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 82, in _snapshot
+759:     result=copy(value);before(deadline);return result,stores
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 76, in copy
+759:     charged+=2+len(item);result=[copy(v,depth+1) for v in item]
+759:                                  ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 46, in need
+759:     if not value:raise Error(message)
+759:                  ^^^^^^^^^^^^^^^^^^^^
+759: stage18_pilot_controls_v1.Error: Stage18 controls: control metadata byte budget exceeded
+759: 
+759: The above exception was the direct cause of the following exception:
+759: 
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_archive_final_capture_v1.py", line 127, in test_repeat_finalization_never_adopts_old_workspace_or_overwrites_evidence
+759:     result=final.finalize_capture(**kwargs)
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 330, in finalize_capture
+759:     original_archives_preserved=True,reconstructed_control_released=True,**{k:False for k in FALSE_FLAGS}),limits)
+759:             ^^^^^^^^^^^^^^^^^^^^^^^^
+759: stage18_archive_final_capture_v1.Error: Stage18 archive final capture: Stage18 controls: control metadata byte budget exceeded
+759: 
+759: ======================================================================
+759: FAIL: test_descriptor_alias_withholds_cache_release (__main__.FinalTests.test_descriptor_alias_withholds_cache_release)
+759: ----------------------------------------------------------------------
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 122, in finalize_capture
+759:     and type(analysis_arguments['pair']) is checkpoint.phase.sources._Pair
+759:                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 67, in _copy
+759:     return checkpoint._snapshot(value,limits.maximum_metadata_bytes,limits.maximum_metadata_nodes,limits.deadline_ns)
+759:            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_checkpoint_v1.py", line 54, in _snapshot
+759:     value,pages=capture.controls._snapshot(value,maximum_bytes,maximum_nodes,deadline)
+759:                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 82, in _snapshot
+759:     result=copy(value);before(deadline);return result,stores
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 76, in copy
+759:     charged+=2+len(item);result=[copy(v,depth+1) for v in item]
+759:                                  ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 46, in need
+759:     if not value:raise Error(message)
+759:                  ^^^^^^^^^^^^^^^^^^^^
+759: stage18_pilot_controls_v1.Error: Stage18 controls: control metadata byte budget exceeded
+759: 
+759: The above exception was the direct cause of the following exception:
+759: 
+759: stage18_archive_final_capture_v1.Error: Stage18 archive final capture: Stage18 controls: control metadata byte budget exceeded
+759: 
+759: During handling of the above exception, another exception occurred:
+759: 
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_archive_final_capture_v1.py", line 113, in test_descriptor_alias_withholds_cache_release
+759:     with self.assertRaisesRegex(final.Error,'descriptor alias'):final.finalize_capture(**kwargs)
+759:          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759: AssertionError: "descriptor alias" does not match "Stage18 archive final capture: Stage18 controls: control metadata byte budget exceeded"
+759: 
+759: ======================================================================
+759: FAIL: test_late_control_mutation_is_retained_and_never_unlinked (__main__.FinalTests.test_late_control_mutation_is_retained_and_never_unlinked)
+759: ----------------------------------------------------------------------
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_archive_final_capture_v1.py", line 101, in test_late_control_mutation_is_retained_and_never_unlinked
+759:     self.assertTrue((self.workspace/self.tx/'s18-e0-control.json').is_file())
+759:     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759: AssertionError: False is not true
+759: 
+759: ======================================================================
+759: FAIL: test_metadata_quota_failure_retains_regenerated_control (__main__.FinalTests.test_metadata_quota_failure_retains_regenerated_control)
+759: ----------------------------------------------------------------------
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 122, in finalize_capture
+759:     and type(analysis_arguments['pair']) is checkpoint.phase.sources._Pair
+759:                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 67, in _copy
+759:     return checkpoint._snapshot(value,limits.maximum_metadata_bytes,limits.maximum_metadata_nodes,limits.deadline_ns)
+759:            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_checkpoint_v1.py", line 54, in _snapshot
+759:     value,pages=capture.controls._snapshot(value,maximum_bytes,maximum_nodes,deadline)
+759:                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 82, in _snapshot
+759:     result=copy(value);before(deadline);return result,stores
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 76, in copy
+759:     charged+=2+len(item);result=[copy(v,depth+1) for v in item]
+759:                                  ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 46, in need
+759:     if not value:raise Error(message)
+759:                  ^^^^^^^^^^^^^^^^^^^^
+759: stage18_pilot_controls_v1.Error: Stage18 controls: control metadata byte budget exceeded
+759: 
+759: The above exception was the direct cause of the following exception:
+759: 
+759: stage18_archive_final_capture_v1.Error: Stage18 archive final capture: Stage18 controls: control metadata byte budget exceeded
+759: 
+759: During handling of the above exception, another exception occurred:
+759: 
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_archive_final_capture_v1.py", line 121, in test_metadata_quota_failure_retains_regenerated_control
+759:     with self.assertRaisesRegex(final.Error,'metadata quota'):final.finalize_capture(**kwargs)
+759:          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759: AssertionError: "metadata quota" does not match "Stage18 archive final capture: Stage18 controls: control metadata byte budget exceeded"
+759: 
+759: ======================================================================
+759: FAIL: test_wrong_frozen_phase_controls_stop_before_reconstruction (__main__.FinalTests.test_wrong_frozen_phase_controls_stop_before_reconstruction)
+759: ----------------------------------------------------------------------
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 122, in finalize_capture
+759:     and type(analysis_arguments['pair']) is checkpoint.phase.sources._Pair
+759:                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_archive_final_capture_v1.py", line 67, in _copy
+759:     return checkpoint._snapshot(value,limits.maximum_metadata_bytes,limits.maximum_metadata_nodes,limits.deadline_ns)
+759:            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_checkpoint_v1.py", line 54, in _snapshot
+759:     value,pages=capture.controls._snapshot(value,maximum_bytes,maximum_nodes,deadline)
+759:                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 82, in _snapshot
+759:     result=copy(value);before(deadline);return result,stores
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 76, in copy
+759:     charged+=2+len(item);result=[copy(v,depth+1) for v in item]
+759:                                  ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                                                                                                ~~~~^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 74, in copy
+759:     for k,v in item.items():charged+=6*len(k)+3;need(charged<=maximum_bytes,'control metadata byte budget exceeded');result[k]=copy(v,depth+1)
+759:                                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 46, in need
+759:     if not value:raise Error(message)
+759:                  ^^^^^^^^^^^^^^^^^^^^
+759: stage18_pilot_controls_v1.Error: Stage18 controls: control metadata byte budget exceeded
+759: 
+759: The above exception was the direct cause of the following exception:
+759: 
+759: stage18_archive_final_capture_v1.Error: Stage18 archive final capture: Stage18 controls: control metadata byte budget exceeded
+759: 
+759: During handling of the above exception, another exception occurred:
+759: 
+759: Traceback (most recent call last):
+759:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_archive_final_capture_v1.py", line 81, in test_wrong_frozen_phase_controls_stop_before_reconstruction
+759:     with self.assertRaisesRegex(final.Error,'arena/phase controls'):final.finalize_capture(**dict(kwargs,analysis_arguments=args))
+759:          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+759: AssertionError: "arena/phase controls" does not match "Stage18 archive final capture: Stage18 controls: control metadata byte budget exceeded"
+759: 
+759: ----------------------------------------------------------------------
+759: Ran 7 tests in 129.290s
+759: 
+759: FAILED (failures=4, errors=2)
+1/1 Test #759: analysis.stage18_archive_final_capture_v1 ...***Failed  129.97 sec
+
+0% tests passed, 1 tests failed out of 1
+
+Label Time Summary:
+analysis     = 129.97 sec*proc (1 test)
+archive      = 129.97 sec*proc (1 test)
+control      = 129.97 sec*proc (1 test)
+pilot        = 129.97 sec*proc (1 test)
+python       = 129.97 sec*proc (1 test)
+synthetic    = 129.97 sec*proc (1 test)
+
+Total Test time (real) = 129.98 sec
+
+The following tests FAILED:
+	759 - analysis.stage18_archive_final_capture_v1 (Failed) analysis archive control pilot python synthetic
+Errors while running CTest
+Output from these tests are in: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.

@@ -1,0 +1,141 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 915: analysis.stage18_native_hardware_v1
+    Start 914: analysis.stage18_native_contexts_v1
+1/4 Test #914: analysis.stage18_native_contexts_v1 ...   Passed   18.78 sec
+    Start 916: analysis.stage18_demo_contexts_v1
+2/4 Test #916: analysis.stage18_demo_contexts_v1 .....***Failed    4.58 sec
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 19 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 19 tests from ContextTest
+[ RUN      ] ContextTest.ColdFactoryAndExactMappingBudgetPrecedeAllMappings
+[       OK ] ContextTest.ColdFactoryAndExactMappingBudgetPrecedeAllMappings (1484 ms)
+[ RUN      ] ContextTest.PreparesFortyEightRealMappingsPairsAndRetainsRequestedEvidence
+[       OK ] ContextTest.PreparesFortyEightRealMappingsPairsAndRetainsRequestedEvidence (30 ms)
+[ RUN      ] ContextTest.EveryDefinitionSharesExactlyThirtyUsesPerContextWithoutExportingViews
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.EveryDefinitionSharesExactlyThirtyUsesPerContextWithoutExportingViews (30 ms)
+[ RUN      ] ContextTest.ReleaseDuringWorkerCannotInvalidateMappingsAndPoisonsHandoff
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.ReleaseDuringWorkerCannotInvalidateMappingsAndPoisonsHandoff (31 ms)
+[ RUN      ] ContextTest.ReentrantWorkerIsRejectedWithoutSecondDispatch
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.ReentrantWorkerIsRejectedWithoutSecondDispatch (31 ms)
+[ RUN      ] ContextTest.CallerCanDropLastHandleWhileSynchronousWorkerKeepsMappingsAlive
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.CallerCanDropLastHandleWhileSynchronousWorkerKeepsMappingsAlive (30 ms)
+[ RUN      ] ContextTest.DuplicatePreparationNeverRemapsOrAllowsDispatch
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.DuplicatePreparationNeverRemapsOrAllowsDispatch (31 ms)
+[ RUN      ] ContextTest.PartialPreparationFailureRetainsEvidenceAndReleasesEveryCreatedMapping
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.PartialPreparationFailureRetainsEvidenceAndReleasesEveryCreatedMapping (0 ms)
+[ RUN      ] ContextTest.FailedUnmapObservationDoesNotSkipOtherContextsOrAuthorizeRetry
+[       OK ] ContextTest.FailedUnmapObservationDoesNotSkipOtherContextsOrAuthorizeRetry (30 ms)
+[ RUN      ] ContextTest.ForeignFamilyDefinitionAndWrongOrderRejectBeforeWorker
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.ForeignFamilyDefinitionAndWrongOrderRejectBeforeWorker (834 ms)
+[ RUN      ] ContextTest.WorkerFailuresAndExceptionsRetainTheirFirstResultAndStop
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.WorkerFailuresAndExceptionsRetainTheirFirstResultAndStop (31 ms)
+[ RUN      ] ContextTest.RealD428WorkerRetainsFailedNativeCheckpointInsideOwnedArenaLifetime
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.RealD428WorkerRetainsFailedNativeCheckpointInsideOwnedArenaLifetime (31 ms)
+[ RUN      ] ContextTest.ReleasedOrUnpreparedOwnerCannotDispatchOrRecreateMappings
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.ReleasedOrUnpreparedOwnerCannotDispatchOrRecreateMappings (0 ms)
+[ RUN      ] ContextTest.FailedMalformedOrOverflowingPreparationBeginNeverMaps
+[       OK ] ContextTest.FailedMalformedOrOverflowingPreparationBeginNeverMaps (1 ms)
+[ RUN      ] ContextTest.PreparationEndClockFailureRetainsMappingsAndStopsDispatch
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.PreparationEndClockFailureRetainsMappingsAndStopsDispatch (2 ms)
+[ RUN      ] ContextTest.WorkerBeginFailureDoesNotDispatchOrRelabelPreviousResult
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.WorkerBeginFailureDoesNotDispatchOrRelabelPreviousResult (30 ms)
+[ RUN      ] ContextTest.WorkerEndFailureRetainsActualResultWithoutSuccessfulHandoff
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.WorkerEndFailureRetainsActualResultWithoutSuccessfulHandoff (30 ms)
+[ RUN      ] ContextTest.CleanupClockFailuresStillUnmapEveryContextAndNeverResample
+[       OK ] ContextTest.CleanupClockFailuresStillUnmapEveryContextAndNeverResample (60 ms)
+[ RUN      ] ContextTest.RegressingSuccessfulSampleStaysVisibleAndCannotAdvance
+unknown file: Failure
+C++ exception with description "Stage18 source identity/hash/window differs" thrown in the test body.
+
+[  FAILED  ] ContextTest.RegressingSuccessfulSampleStaysVisibleAndCannotAdvance (3 ms)
+[----------] 19 tests from ContextTest (2728 ms total)
+
+[----------] Global test environment tear-down
+[==========] 19 tests from 1 test suite ran. (2728 ms total)
+[  PASSED  ] 5 tests.
+[  FAILED  ] 14 tests, listed below:
+[  FAILED  ] ContextTest.EveryDefinitionSharesExactlyThirtyUsesPerContextWithoutExportingViews
+[  FAILED  ] ContextTest.ReleaseDuringWorkerCannotInvalidateMappingsAndPoisonsHandoff
+[  FAILED  ] ContextTest.ReentrantWorkerIsRejectedWithoutSecondDispatch
+[  FAILED  ] ContextTest.CallerCanDropLastHandleWhileSynchronousWorkerKeepsMappingsAlive
+[  FAILED  ] ContextTest.DuplicatePreparationNeverRemapsOrAllowsDispatch
+[  FAILED  ] ContextTest.PartialPreparationFailureRetainsEvidenceAndReleasesEveryCreatedMapping
+[  FAILED  ] ContextTest.ForeignFamilyDefinitionAndWrongOrderRejectBeforeWorker
+[  FAILED  ] ContextTest.WorkerFailuresAndExceptionsRetainTheirFirstResultAndStop
+[  FAILED  ] ContextTest.RealD428WorkerRetainsFailedNativeCheckpointInsideOwnedArenaLifetime
+[  FAILED  ] ContextTest.ReleasedOrUnpreparedOwnerCannotDispatchOrRecreateMappings
+[  FAILED  ] ContextTest.PreparationEndClockFailureRetainsMappingsAndStopsDispatch
+[  FAILED  ] ContextTest.WorkerBeginFailureDoesNotDispatchOrRelabelPreviousResult
+[  FAILED  ] ContextTest.WorkerEndFailureRetainsActualResultWithoutSuccessfulHandoff
+[  FAILED  ] ContextTest.RegressingSuccessfulSampleStaysVisibleAndCannotAdvance
+
+14 FAILED TESTS
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_contexts_v1.py", line 68, in <module>
+    main()
+    ~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_contexts_v1.py", line 53, in main
+    raise RuntimeError('native SOFTWARE context checks failed')
+RuntimeError: native SOFTWARE context checks failed
+
+    Start 917: analysis.stage18_demo_hardware_v1
+3/4 Test #915: analysis.stage18_native_hardware_v1 ...   Passed   27.06 sec
+4/4 Test #917: analysis.stage18_demo_hardware_v1 .....   Passed    6.57 sec
+
+75% tests passed, 1 tests failed out of 4
+
+Label Time Summary:
+analysis     =  56.99 sec*proc (4 tests)
+control      =  56.99 sec*proc (4 tests)
+demo         =  11.16 sec*proc (2 tests)
+hardware     =  33.63 sec*proc (2 tests)
+memory       =  23.36 sec*proc (2 tests)
+pilot        =  45.83 sec*proc (2 tests)
+python       =  56.99 sec*proc (4 tests)
+synthetic    =  56.99 sec*proc (4 tests)
+
+Total Test time (real) =  29.97 sec
+
+The following tests FAILED:
+	916 - analysis.stage18_demo_contexts_v1 (Failed)        analysis control demo memory python synthetic
+Errors while running CTest

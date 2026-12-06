@@ -19,7 +19,7 @@ import time
 import stage17_formal_archive_v1 as archive
 import stage17_formal_archive_custody_v1 as custody
 import stage17_formal_archive_runtime_v1 as runtime
-import stage17_s180_archive_custody_v1 as stores
+import stage17_s180_archive_custody_v2 as stores
 import stage17_s180_authority_v1 as authority
 import stage17_s180_environment_v1 as environment
 import stage17_s180_journal_v1 as journal
@@ -31,8 +31,8 @@ import stage17_s180_verified_sources_v1 as sources
 import stage17_s180_admission_custody_v1 as admission_custody
 
 SCHEMA='cpu-prefetch-stage17-s180-live-resource-evidence/4'
-NATIVE_SHA='7460102040fb9685af75131e6810494960b149fcf82d95d776347e4379d8f0fc'
-NATIVE_SIZE=6151832
+NATIVE_SHA='e7caeb22079ad82e686953ea7cccd52e192be94bdc4b6f32b3b0b2e5dfacd7eb'
+NATIVE_SIZE=6148496
 GIB=1024**3
 _TOKEN=object()
 
@@ -114,9 +114,10 @@ def capacity_plan(plan,envelope,limits,*,workspace_committed_bytes,scratch_commi
     archive.uint(workspace_committed_bytes,'other committed workspace')
     archive.uint(scratch_committed_bytes,'other committed scratch')
     analysis=prospective.analysis_output_envelope(plan)
-    # Each eight-artifact capture uses CHECKPOINT, 6 transitions/artifact and
-    # CUSTODY_RECEIPT. Reserve16 extra records for first-failure/terminal evidence.
-    records=180*(2+6*8)+16
+    # CHECKPOINT + CUSTODY_RECEIPT, six custody transitions/artifact
+    # (including SOURCE_BOUND), and three retained CODEC_RESULT records/artifact.
+    # Reserve16 extra records for first-failure/terminal evidence.
+    records=180*(2+9*8)+16
     metadata=archive.checked_sum(records*limits.max_record_bytes,
         180*(2*limits.max_checkpoint_bytes+plan['storage']['maximum_custody_receipt_bytes']
             +parent.PARENT_RECORD_LIMIT),plan['budget']['final_metadata_bytes'],

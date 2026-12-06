@@ -1,0 +1,15 @@
+{
+  "files": {
+    "clock-qualification/completion.json": "eaf4ade3252ec4ad912bf0886e8dcddcfb392827c3e084e65e3550c5e6084724",
+    "clock-qualification/far/result.json": "bf3e35ace84d98e54536cb05ac5b944864febb1e97d175145a9198a451f5edf2",
+    "clock-qualification/near/result.json": "f16861c53aa1e25eebaa83585653ded206fd509462cd502ffb429f576f89b598",
+    "execution-admission.json": "7faf9c0c4c106d741e5d501c0038730782a8bd1b5d770b8ef2cab7afeb1bf761",
+    "platform/normal-platform.json": "097a2b4de036e0338107e28ac72dff5da43511f1d94b97eda7083907b056f94f",
+    "platform/normal-restoration.json": "8ff10f25efd149330915e4016384d276c55fda5a50437835d2c8b6b5a70f2d0a",
+    "q15-qualification/terminal.json": "e67b60559fdc867643477c8872ae90857914919c9033415c26037ce68a31f8fe",
+    "sources/failure.json": "f182c041a0989c3a62a98cb1fc2c67abe82ded8ae514e91eea7b5eb6c3c5c268",
+    "sources/verified-bank.json": "dd1249e6eb8501a1d00c21cecf592392ce12e7ede3042020fe29e208c658a92c",
+    "start.json": "bbdfa42d978062f88a378b8764908adaaaf5e546915bc5b14ee2b37822d1a84c"
+  },
+  "reservation_sha256": "8982dda33bd231b2821a2be9214c16aba469211f7ab601b689f839c7302e4dab"
+}

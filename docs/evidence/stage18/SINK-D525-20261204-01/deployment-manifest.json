@@ -1,0 +1,32 @@
+[
+  {
+    "path": "deployment/arm_stage18_restart_d525.py",
+    "sha256": "6b323f756deefa83c37443a2189bc785821d1a40076e1d448939f014d10b6288",
+    "size_bytes": 13514
+  },
+  {
+    "path": "deployment/capture_stage18_restart_d525.py",
+    "sha256": "0b40a507b7afd2c1f3ca102bc1ff025e4dd030eebb3e2a1cc2c04dde35613833",
+    "size_bytes": 4397
+  },
+  {
+    "path": "deployment/check_stage18_service_d525.py",
+    "sha256": "85c0b780b43fa9336bbe288f5e49794fceaa6b4d8d878356975dae19962b8c6a",
+    "size_bytes": 549
+  },
+  {
+    "path": "deployment/install_stage18_operator_d525.py",
+    "sha256": "0149a91b4d962a51f93b546d6c475cdc887e238c2711a5afe831ec985f16ed54",
+    "size_bytes": 26888
+  },
+  {
+    "path": "deployment/qualify_stage18_operator_d525.py",
+    "sha256": "451fac25b66be94bd5ba891b7bf4cd9826fc85e5b40b74d24ee4362520bd9d09",
+    "size_bytes": 16535
+  },
+  {
+    "path": "deployment/start_stage18_service_d525.py",
+    "sha256": "f66d57baec181046ccb21607e6aedef91707a3151356b386fe68ec03045b7698",
+    "size_bytes": 10272
+  }
+]

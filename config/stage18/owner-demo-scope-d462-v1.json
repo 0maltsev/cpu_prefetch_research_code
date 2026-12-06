@@ -1,0 +1,20 @@
+{
+  "decision_id": "D462",
+  "exact_sample_and_analysis_design_approved": false,
+  "execution_authority": false,
+  "full_campaign_deferred": true,
+  "full_campaign_manifest": {
+    "path": "docs/research-plans/stage18-full-qhcb8-deferred/manifest.json",
+    "sha256": "f02db60852ab6e3798fce9bc92433810c26bd9b8e32f296240c2fdcf9f86a54b",
+    "size_bytes": 1955
+  },
+  "implementation_preparation_authority": true,
+  "measurement_authority": false,
+  "operational_cap_seconds": 345600,
+  "operational_window_start_authority": false,
+  "owner_request": "let's make demo version with 4 day ceiling and save somewhere current big matrix - we will come to it after first version of article research - we have deadline",
+  "recorded_at_utc": "2026-12-01T18:19:12Z",
+  "schema_version": "cpu-prefetch-stage18-demo-owner-scope/1",
+  "source_generation_authority": false,
+  "state": "OWNER_APPROVED_SCOPE_EXACT_DESIGN_PENDING"
+}

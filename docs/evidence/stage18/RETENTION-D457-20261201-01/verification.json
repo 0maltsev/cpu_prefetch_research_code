@@ -1,0 +1,85 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "f3c9f3be1a89e4258483db6a8503f7c488466a36f18f4b458a6e7dbf64d11cac",
+      "size_bytes": 267413
+    },
+    {
+      "path": "tests/test_stage18_native_retention_v1.py",
+      "sha256": "d7f67f948656b2a839ad4838ec0b31e751295e85eab3001c906168bff1bcb479",
+      "size_bytes": 7484
+    },
+    {
+      "path": "docs/decisions/0457-stage18-native-guarded-retention.md",
+      "sha256": "bca372f037e7d65d149f5c3e721eda88866740a04c0c7f8985f69ea688764bb8",
+      "size_bytes": 2555
+    },
+    {
+      "path": "tools/stage18_pilot_raw_phase_v1.py",
+      "sha256": "ff00ab4bf0b43645c52c1c2946f0033d9b49f1adf43d07fe37ba359ea8e44e62",
+      "size_bytes": 13768
+    },
+    {
+      "path": "tools/stage18_pilot_lifecycle_v1.py",
+      "sha256": "c2e7f85a12badc5b1f5094ee72f0021d757f1192d09305629b04c11461018e1d",
+      "size_bytes": 19420
+    },
+    {
+      "path": "tools/stage18_pilot_publication_v1.py",
+      "sha256": "e4330a37b86c8cf6e4fe3f10f4beef836ce19f6e98330da7e7c4cafaf43217ff",
+      "size_bytes": 13585
+    },
+    {
+      "path": "tools/stage18_pilot_arena_v1.py",
+      "sha256": "4b43168a41a7290ed92a7df859cb2863a1a539ebd40ac9fa59c552622be4c76e",
+      "size_bytes": 19505
+    },
+    {
+      "path": "tools/stage18_session_archive_v1.py",
+      "sha256": "8c1e57f017ad2b363b0f94c3338b27c8951c8ef186a642e74b1f588e7481392c",
+      "size_bytes": 17760
+    },
+    {
+      "path": "tools/stage18_encoded_retention_v1.py",
+      "sha256": "d9a02165f8f5beaf81a548d7e67e0398ad055ef3229a64da01b3ddb8ef2b4592",
+      "size_bytes": 23683
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D457-20261201-01/REPORT.md",
+      "sha256": "bca372f037e7d65d149f5c3e721eda88866740a04c0c7f8985f69ea688764bb8",
+      "size_bytes": 2555
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D457-20261201-01/debug.log",
+      "sha256": "e71a692a655c22339c61be1b38dcf95c38995b29cbb661a602540739316cefad",
+      "size_bytes": 531
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D457-20261201-01/initial-integration.log",
+      "sha256": "73dd1dc41223160d63a8b3bf1a01421cc3f170b786110a8d9647c07fc5921fb7",
+      "size_bytes": 967
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D457-20261201-01/normal.log",
+      "sha256": "ce41873d6cd352f63d270655ee46533320b1bcdfdda4c33988e965ed603a66a1",
+      "size_bytes": 708
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D457-20261201-01/repository-checks.log",
+      "sha256": "29d0f41b31cf05e6ed5c914d9a1e87ea6c61dc7a4c28f5f9532c942baa787f78",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D457-20261201-01/stand-profile-reports.json",
+      "sha256": "eb364c12834422778dec88630229f0cceb62b4bb350800b820b99b025d3806d0",
+      "size_bytes": 22762
+    }
+  ],
+  "legacy_cases": 14,
+  "new_cases_per_mode": 8,
+  "readiness_state": "BLOCKED",
+  "scientific_measurements": 0,
+  "source_artifacts_generated": 0
+}

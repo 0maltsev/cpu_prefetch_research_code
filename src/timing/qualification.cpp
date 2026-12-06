@@ -154,8 +154,30 @@ auto characterize_capture_overhead(
                                    true};
 }
 
+auto cross_core_qualification_limits(CrossCoreQualificationPolicy policy) noexcept
+    -> std::optional<CrossCoreQualificationLimits> {
+  switch (policy) {
+  case CrossCoreQualificationPolicy::strict:
+    return CrossCoreQualificationLimits{200'000U, -100'000, 100'000, 100'000U};
+  case CrossCoreQualificationPolicy::demo_only:
+  case CrossCoreQualificationPolicy::demo_tail_only:
+    return CrossCoreQualificationLimits{500'000U, -250'000, 250'000, 200'000U};
+  }
+  return std::nullopt;
+}
+
 auto evaluate_cross_core_direction(std::span<const CrossCoreWindowInput> windows)
     -> std::optional<CrossCoreDirectionEvidence> {
+  return evaluate_cross_core_direction(windows, CrossCoreQualificationPolicy::strict);
+}
+
+auto evaluate_cross_core_direction(std::span<const CrossCoreWindowInput> windows,
+                                   CrossCoreQualificationPolicy policy)
+    -> std::optional<CrossCoreDirectionEvidence> {
+  const auto limits = cross_core_qualification_limits(policy);
+  if (!limits.has_value()) {
+    return std::nullopt;
+  }
   if (windows.size() != kCrossCoreWindowCount) {
     return std::nullopt;
   }
@@ -192,8 +214,9 @@ auto evaluate_cross_core_direction(std::span<const CrossCoreWindowInput> windows
     const bool nonempty = arithmetic_valid && lower <= upper;
     const auto width = nonempty ? interval_width(lower, upper)
                                 : std::numeric_limits<std::uint64_t>::max();
-    const bool bounds = nonempty && lower >= -100'000 && upper <= 100'000;
-    const bool width_pass = nonempty && width <= 200'000U;
+    const bool bounds = nonempty && lower >= limits->offset_lower_picoseconds &&
+                        upper <= limits->offset_upper_picoseconds;
+    const bool width_pass = nonempty && width <= limits->interval_width_picoseconds;
     std::int64_t midpoint_twice = 0;
     arithmetic_valid =
         (!nonempty || checked_sum(lower, upper, midpoint_twice)) && arithmetic_valid;
@@ -221,7 +244,8 @@ auto evaluate_cross_core_direction(std::span<const CrossCoreWindowInput> windows
   evidence.midpoint_range_twice_picoseconds =
       interval_width(minimum_midpoint->midpoint_twice_picoseconds,
                      maximum_midpoint->midpoint_twice_picoseconds);
-  evidence.midpoint_drift_passes = evidence.midpoint_range_twice_picoseconds <= 100'000;
+  evidence.midpoint_drift_passes = evidence.midpoint_range_twice_picoseconds <=
+                                   limits->midpoint_range_twice_picoseconds;
   evidence.limits_pass = arithmetic_valid && evidence.causal_regressions == 0U &&
                          evidence.window_span_passes && evidence.interval_limits_pass &&
                          evidence.midpoint_drift_passes;
@@ -231,8 +255,16 @@ auto evaluate_cross_core_direction(std::span<const CrossCoreWindowInput> windows
 
 auto evaluate_cross_core_pair(const CrossCorePairInput& input)
     -> std::optional<CrossCorePairEvidence> {
-  const auto forward = evaluate_cross_core_direction(input.producer_to_consumer);
-  const auto reverse = evaluate_cross_core_direction(input.consumer_to_producer);
+  return evaluate_cross_core_pair(input, CrossCoreQualificationPolicy::strict);
+}
+
+auto evaluate_cross_core_pair(const CrossCorePairInput& input,
+                              CrossCoreQualificationPolicy policy)
+    -> std::optional<CrossCorePairEvidence> {
+  const auto forward =
+      evaluate_cross_core_direction(input.producer_to_consumer, policy);
+  const auto reverse =
+      evaluate_cross_core_direction(input.consumer_to_producer, policy);
   if (!forward.has_value() || !reverse.has_value()) {
     return std::nullopt;
   }

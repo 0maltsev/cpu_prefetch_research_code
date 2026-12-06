@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "-std=c++20",
+    "-O3",
+    "-pthread",
+    "-Iinclude",
+    "build/stage18-clock-d521-diagnostic/diagnostic.cpp",
+    "build/stage18-native-release-build-d518/libcpu_prefetch_timing.a",
+    "build/stage18-native-release-build-d518/libcpu_prefetch_platform.a",
+    "build/stage18-native-release-build-d518/libcpu_prefetch_protocol.a",
+    "-ldl",
+    "-o",
+    "build/stage18-clock-d521-diagnostic/diagnostic"
+  ],
+  "compiler": "build/ext007-toolchain-20261101/root/usr/bin/g++",
+  "compiler_sha256": "f1ed0991022368fbb1b9c3fc4e56a5f6c44d45158589308cdbe7f56fdf07cb82",
+  "diagnostic_image_sha256": "ce629646fb2b403b9d1f96ae4a458d83fb2647d60e579c4f6a15811804472b51",
+  "diagnostic_image_size_bytes": 252272,
+  "exit_code": 0,
+  "production_image_replaced": false,
+  "stand_image_retained": true
+}

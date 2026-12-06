@@ -1,0 +1,70 @@
+{
+  "address_space_cap_bytes": 1073741824,
+  "affinity_requested": 2,
+  "affinity_verified": [
+    2
+  ],
+  "cpu_cap_seconds": [
+    150,
+    160
+  ],
+  "data_files_written": 0,
+  "elapsed_ns": 10804592363,
+  "execution_authority": false,
+  "fully_read_archive_count": 1,
+  "implementation_sha256": "fe637a46d1ec3eaabe724db626d0a965b2e4c1302c7a235bf6a3dd9a39568131",
+  "metadata_references_replayed": 6,
+  "new_research_measurements": 0,
+  "post_study_units": [
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n",
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n"
+  ],
+  "profile": {
+    "checksum": 1,
+    "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZIGZAG-BYTEPLANES8-ZSTD157-L3-W22-REFNATIVE-v3",
+    "content_size": 1,
+    "dictionary_id": 0,
+    "implementation_sha256": "fe637a46d1ec3eaabe724db626d0a965b2e4c1302c7a235bf6a3dd9a39568131",
+    "level": 3,
+    "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+    "reference_backend": "SEPARATE-COLUMN-SUM-CLOCK-INVERSE-v1",
+    "reference_image_sha256": "a18e7190b1a680b058fd6244ff323b9102b5d8ca397760ca634e39071d1b371c",
+    "reference_implementation_sha256": "be210a38b79da202758ab8462509875e997fd1eb9becf5ca5e40ffac2f5f6eaf",
+    "window_log": 22,
+    "worker_threads": 1,
+    "zigzag_image_sha256": "317390e9a5b7398a76c8e8239f1fefb9218dd4c7fef9cc060b8974197c248f37",
+    "zigzag_implementation_sha256": "c272df4b4c2b6ed02bed046c90205d724cf833cd6db676e9bfd3cb83c9a6c37e",
+    "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+    "zstd_version": "1.5.7"
+  },
+  "qualification_root": "/home/omaltsev/stage18-d407-software-0710tdub/store",
+  "readbacks": [
+    {
+      "backend": "native",
+      "canonical_bytes": 160263040,
+      "canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739",
+      "elapsed_ns": 1546919606
+    },
+    {
+      "backend": "reference",
+      "canonical_bytes": 160263040,
+      "canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739",
+      "elapsed_ns": 1442878323
+    },
+    {
+      "backend": "python-reference",
+      "canonical_bytes": 160263040,
+      "canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739",
+      "elapsed_ns": 7748404980
+    }
+  ],
+  "release_authority": false,
+  "scope_sha256": "1bf920c08955248df400b434166cf12e44daebba54d8b9cf7542c4effd639e7e",
+  "source_proof_sha256": "b810c2568da47d449b40bc0a7b453688f1967c9afc19ef1ceba689d4202efa15",
+  "status": "PASSED",
+  "store_usage": [
+    75456512,
+    33
+  ],
+  "wall_cap_seconds": 180
+}

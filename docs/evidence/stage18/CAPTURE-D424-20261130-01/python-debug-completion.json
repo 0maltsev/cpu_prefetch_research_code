@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+    "--test-dir",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+    "--output-on-failure",
+    "--no-tests=error",
+    "-R",
+    "^analysis.stage18_pilot_capture_v1$"
+  ],
+  "elapsed_until_observed_seconds": 297.60710466600005,
+  "execution_authority": false,
+  "exit_code": 0,
+  "maximum_job_seconds": 1200,
+  "name": "python-debug",
+  "research_measurements": 0,
+  "restarted_completed_suites": false,
+  "stand_commands": 0
+}

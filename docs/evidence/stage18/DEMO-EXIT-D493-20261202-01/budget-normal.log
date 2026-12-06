@@ -1,0 +1,33 @@
+test_binding_dictionary_is_exact_and_all_hashes_are_explicit (__main__.BudgetTests.test_binding_dictionary_is_exact_and_all_hashes_are_explicit) ... ok
+test_cap_boundary_and_excess (__main__.BudgetTests.test_cap_boundary_and_excess) ... ok
+test_complete_ordered_budget_includes_every_source_and_exit_cost (__main__.BudgetTests.test_complete_ordered_budget_includes_every_source_and_exit_cost) ... ok
+test_each_evidence_binding_and_allowance_changes_budget_identity (__main__.BudgetTests.test_each_evidence_binding_and_allowance_changes_budget_identity) ... ok
+test_inputs_and_returned_snapshots_cannot_change_budget (__main__.BudgetTests.test_inputs_and_returned_snapshots_cannot_change_budget) ... ok
+test_missing_extra_boolean_zero_and_huge_allowances_are_rejected (__main__.BudgetTests.test_missing_extra_boolean_zero_and_huge_allowances_are_rejected) ... ok
+test_named_target_matches_recorded_conservative_moscow_date (__main__.BudgetTests.test_named_target_matches_recorded_conservative_moscow_date) ... ok
+test_actual_start_record_and_original_deadlines_persist (__main__.WindowTests.test_actual_start_record_and_original_deadlines_persist) ... ok
+test_cap_cannot_be_extended_by_slow_wall_clock (__main__.WindowTests.test_cap_cannot_be_extended_by_slow_wall_clock) ... ok
+test_changed_budget_or_window_metadata_is_rejected (__main__.WindowTests.test_changed_budget_or_window_metadata_is_rejected) ... ok
+test_changed_prepared_budget_is_rejected (__main__.WindowTests.test_changed_prepared_budget_is_rejected) ... ok
+test_closed_window_cannot_be_restarted (__main__.WindowTests.test_closed_window_cannot_be_restarted) ... ok
+test_existing_even_empty_root_is_never_adopted (__main__.WindowTests.test_existing_even_empty_root_is_never_adopted) ... ok
+test_expired_target_and_insufficient_target_margin_create_no_root (__main__.WindowTests.test_expired_target_and_insufficient_target_margin_create_no_root) ... ok
+test_foreign_pid_cannot_consume_or_close_the_owner (__main__.WindowTests.test_foreign_pid_cannot_consume_or_close_the_owner) ... ok
+test_foreign_thread_cannot_check_or_close_window (__main__.WindowTests.test_foreign_thread_cannot_check_or_close_window) ... ok
+test_frozen_monotonic_target_cannot_move_with_a_slow_wall_clock (__main__.WindowTests.test_frozen_monotonic_target_cannot_move_with_a_slow_wall_clock) ... ok
+test_insecure_parent_and_symlink_root_are_rejected_without_adoption (__main__.WindowTests.test_insecure_parent_and_symlink_root_are_rejected_without_adoption) ... ok
+test_monotonic_rollback_and_reboot_reject_original_owner (__main__.WindowTests.test_monotonic_rollback_and_reboot_reject_original_owner) ... ok
+test_prepared_budget_cannot_start_a_second_window_in_another_root (__main__.WindowTests.test_prepared_budget_cannot_start_a_second_window_in_another_root) ... ok
+test_reboot_rejects_even_when_clocks_increase (__main__.WindowTests.test_reboot_rejects_even_when_clocks_increase) ... ok
+test_record_fsync_failure_keeps_prefix_and_forbids_reuse (__main__.WindowTests.test_record_fsync_failure_keeps_prefix_and_forbids_reuse) ... ok
+test_record_open_is_exclusive_and_file_and_directories_are_synced (__main__.WindowTests.test_record_open_is_exclusive_and_file_and_directories_are_synced) ... ok
+test_replaced_window_directory_cannot_be_adopted (__main__.WindowTests.test_replaced_window_directory_cannot_be_adopted) ... ok
+test_same_bytes_rewritten_start_record_is_rejected_by_epoch (__main__.WindowTests.test_same_bytes_rewritten_start_record_is_rejected_by_epoch) ... ok
+test_stage_expiry_is_original_and_latched (__main__.WindowTests.test_stage_expiry_is_original_and_latched) ... ok
+test_wall_forward_target_and_monotonic_target_are_both_enforced (__main__.WindowTests.test_wall_forward_target_and_monotonic_target_are_both_enforced) ... ok
+test_wall_rollback_latches_failure_instead_of_extending_target (__main__.WindowTests.test_wall_rollback_latches_failure_instead_of_extending_target) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.025s
+
+OK

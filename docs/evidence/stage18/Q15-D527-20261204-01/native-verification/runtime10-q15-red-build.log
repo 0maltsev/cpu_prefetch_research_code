@@ -1,0 +1,21 @@
+[1/3] Building CXX object CMakeFiles/cpu_prefetch_q15_probe_tests.dir/tests/q15_probe_test.cpp.o
+[2/3] Building CXX object CMakeFiles/cpu_prefetch_q15_probe_tests.dir/tests/q15_runtime_test.cpp.o
+FAILED: [code=1] CMakeFiles/cpu_prefetch_q15_probe_tests.dir/tests/q15_runtime_test.cpp.o 
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++ -DGTEST_LINKED_AS_SHARED_LIBRARY=1 -I/home/omaltsev/research/cpu_prefetch_research_code/include -isystem /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include -g -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -MD -MT CMakeFiles/cpu_prefetch_q15_probe_tests.dir/tests/q15_runtime_test.cpp.o -MF CMakeFiles/cpu_prefetch_q15_probe_tests.dir/tests/q15_runtime_test.cpp.o.d -o CMakeFiles/cpu_prefetch_q15_probe_tests.dir/tests/q15_runtime_test.cpp.o -c /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest-printers.h:122,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest-matchers.h:49,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-death-test-internal.h:47,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest-death-test.h:43,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:64,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:3:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp: In member function ‘virtual void {anonymous}::Q15DynamicFaultWindow_EnableAndDisableFaultsRemainPositiveAndDenyQualification_Test::TestBody()’:
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:456:21: error: ‘const struct cpu_prefetch::platform::Q15ProbePairAssessment’ has no member named ‘passes’
+  456 |   EXPECT_TRUE(clean.passes);
+      |                     ^~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:466:27: error: ‘const struct cpu_prefetch::platform::Q15ProbePairAssessment’ has no member named ‘fault_free’
+  466 |     EXPECT_FALSE(rejected.fault_free);
+      |                           ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp:467:27: error: ‘const struct cpu_prefetch::platform::Q15ProbePairAssessment’ has no member named ‘passes’
+  467 |     EXPECT_FALSE(rejected.passes);
+      |                           ^~~~~~
+ninja: build stopped: subcommand failed.

@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <new>
 #include <string>
 #include <utility>
@@ -59,25 +60,29 @@ public:
   }
 
   [[nodiscard]] auto bind_current_thread(std::uint32_t cpu) -> BackendResult override {
-    calls.push_back("bind-thread");
+    record("bind-thread");
     bound_cpu = cpu;
     return bind_succeeds ? success("fake-bind") : failure("fake bind failure");
   }
 
   [[nodiscard]] auto singleton_affinity_matches(std::uint32_t cpu)
       -> Result<bool> override {
-    calls.push_back("read-affinity");
+    record("read-affinity");
     return Result<bool>::success(affinity_matches && cpu == bound_cpu);
   }
 
   [[nodiscard]] auto current_cpu() -> Result<std::uint32_t> override {
-    calls.push_back("current-cpu");
+    record("current-cpu");
+    ++cpu_reads;
+    if (fail_cpu_read == cpu_reads)
+      return Result<std::uint32_t>::failure(
+          {ErrorCategory::io_error, "$fake", "FAKE-CPU", "injected CPU read failure"});
     return Result<std::uint32_t>::success(observed_cpu);
   }
 
   [[nodiscard]] auto map_private_anonymous(std::size_t byte_count)
       -> Result<std::byte*> override {
-    calls.push_back("map");
+    record("map");
     if (allocation_ != nullptr) {
       return Result<std::byte*>::failure(
           {ErrorCategory::apply_failure, "$fake", "FAKE-MAP", "duplicate map"});
@@ -90,7 +95,7 @@ public:
 
   [[nodiscard]] auto bind_memory(const Q15MemoryBindingRequest& request)
       -> BackendResult override {
-    calls.push_back("bind-memory");
+    record("bind-memory");
     EXPECT_EQ(request.address, allocation_);
     EXPECT_EQ(request.byte_count, allocation_bytes_);
     EXPECT_EQ(request.numa_node, expected_node);
@@ -100,7 +105,7 @@ public:
   [[nodiscard]] auto disable_transparent_huge_pages(std::byte* address,
                                                     std::size_t byte_count)
       -> BackendResult override {
-    calls.push_back("no-huge");
+    record("no-huge");
     EXPECT_EQ(address, allocation_);
     EXPECT_EQ(byte_count, allocation_bytes_);
     return no_huge_succeeds ? success("fake-nohuge") : failure("fake nohuge failure");
@@ -109,7 +114,7 @@ public:
   [[nodiscard]] auto query_residency(std::byte* address, std::size_t byte_count,
                                      std::size_t page_bytes)
       -> Result<Q15ResidencySnapshot> override {
-    calls.push_back("residency");
+    record("residency");
     EXPECT_EQ(address, allocation_);
     std::vector<std::int32_t> nodes(byte_count / page_bytes,
                                     static_cast<std::int32_t>(residency_node));
@@ -117,20 +122,34 @@ public:
   }
 
   [[nodiscard]] auto thread_faults() -> Result<Q15ThreadFaults> override {
-    calls.push_back("faults");
-    const auto result = fault_reads == 0U ? faults_before : faults_after;
+    record("faults");
+    const auto result = cumulative_faults
+                            ? live_faults
+                            : (fault_reads == 0U ? faults_before : faults_after);
     ++fault_reads;
+    if (fail_fault_read == fault_reads)
+      return Result<Q15ThreadFaults>::failure({ErrorCategory::io_error, "$fake",
+                                               "FAKE-FAULTS",
+                                               "injected fault read failure"});
     return Result<Q15ThreadFaults>::success(result);
   }
 
   [[nodiscard]] auto monotonic_raw_nanoseconds() -> Result<std::uint64_t> override {
-    calls.push_back("clock");
-    return Result<std::uint64_t>::success(clock_reads++ == 0U ? begin_time : end_time);
+    ++clock_reads;
+    record("clock");
+    const auto value = clock_reads == 1U   ? preparation_time
+                       : clock_reads == 2U ? begin_time
+                                           : end_time;
+    if (fail_clock_read == clock_reads)
+      return Result<std::uint64_t>::failure({ErrorCategory::io_error, "$fake",
+                                             "FAKE-CLOCK",
+                                             "injected clock read failure"});
+    return Result<std::uint64_t>::success(value);
   }
 
   [[nodiscard]] auto unmap(std::byte* address, std::size_t byte_count)
       -> BackendResult override {
-    calls.push_back("unmap");
+    record("unmap");
     EXPECT_EQ(address, allocation_);
     EXPECT_EQ(byte_count, allocation_bytes_);
     ::operator delete(allocation_, std::align_val_t(4096U));
@@ -139,6 +158,19 @@ public:
     return success("fake-unmap");
   }
 
+  void record(std::string name) {
+    calls.push_back(name);
+    if (trace)
+      trace->push_back(name);
+    if (event)
+      event(name);
+  }
+  std::vector<std::string>* trace{nullptr};
+  std::function<void(std::string_view)> event;
+  bool cumulative_faults{false};
+  Q15ThreadFaults live_faults{0U, 0U};
+  std::size_t fail_fault_read{0U}, fail_clock_read{0U}, fail_cpu_read{0U},
+      cpu_reads{0U};
   std::vector<std::string> calls;
   std::uint32_t bound_cpu{0U};
   std::uint32_t observed_cpu{0U};
@@ -150,6 +182,7 @@ public:
   bool affinity_matches{true};
   Q15ThreadFaults faults_before{10U, 2U};
   Q15ThreadFaults faults_after{10U, 2U};
+  std::uint64_t preparation_time{50U};
   std::uint64_t begin_time{100U};
   std::uint64_t end_time{150U};
   std::size_t fault_reads{0U};
@@ -164,38 +197,47 @@ class FakePerf final : public Q15PerfOperations {
 public:
   [[nodiscard]] auto open_event(const Q15PerfEventRequest& request)
       -> Result<int> override {
-    calls.push_back("open");
+    record("open");
     observed_request = request;
     ++open_count;
     return Result<int>::success(17);
   }
   [[nodiscard]] auto reset(int descriptor) noexcept -> bool override {
-    calls.push_back("reset");
+    record("reset");
     EXPECT_EQ(descriptor, 17);
     return reset_succeeds;
   }
   [[nodiscard]] auto enable(int descriptor) noexcept -> bool override {
-    calls.push_back("enable");
+    record("enable");
     EXPECT_EQ(descriptor, 17);
     return enable_succeeds;
   }
   [[nodiscard]] auto disable(int descriptor) noexcept -> bool override {
-    calls.push_back("disable");
+    record("disable");
     EXPECT_EQ(descriptor, 17);
     return disable_succeeds;
   }
   [[nodiscard]] auto read(int descriptor) -> Result<Q15CounterReading> override {
-    calls.push_back("read");
+    record("read");
     EXPECT_EQ(descriptor, 17);
     return Result<Q15CounterReading>::success(counter);
   }
   [[nodiscard]] auto close(int descriptor) noexcept -> bool override {
-    calls.push_back("close");
+    record("close");
     EXPECT_EQ(descriptor, 17);
     ++close_count;
     return true;
   }
 
+  void record(std::string name) {
+    calls.push_back(name);
+    if (trace)
+      trace->push_back(name);
+    if (event)
+      event(name);
+  }
+  std::vector<std::string>* trace{nullptr};
+  std::function<void(std::string_view)> event;
   std::vector<std::string> calls;
   Q15PerfEventRequest observed_request{};
   Q15CounterReading counter{7U, 100U, 100U};
@@ -347,6 +389,206 @@ TEST(Q15DynamicProbe, DisableFailureIsTerminalAndDoesNotRetryTraversal) {
   EXPECT_EQ(perf.close_count, 1U);
   EXPECT_EQ((std::vector<std::string>{"open", "reset", "enable", "disable", "close"}),
             perf.calls);
+}
+
+class Q15DynamicFaultWindow : public ::testing::Test {
+protected:
+  std::vector<std::string> trace;
+  FakePlatform platform;
+  FakePerf perf;
+  std::unique_ptr<Q15PreparedProbeMemory> memory;
+  void SetUp() override {
+    memory = prepared(platform);
+    ASSERT_NE(memory, nullptr);
+    platform.calls.clear();
+    platform.cpu_reads = 0U;
+    platform.cumulative_faults = true;
+    platform.trace = &trace;
+    perf.trace = &trace;
+    trace.reserve(32U);
+    perf.calls.reserve(8U);
+    platform.calls.reserve(16U);
+  }
+  auto run(Q15ProbeKind kind = Q15ProbeKind::regular_stream) {
+    return cpu_prefetch::platform::run_q15_probe_pass(kind, *memory, perf, platform);
+  }
+  void assert_counted_clock_fault_denies(std::size_t clock_read) {
+    platform.event = [&, clock_read](std::string_view call) {
+      if (call == "clock" && platform.clock_reads == clock_read) {
+        platform.live_faults.minor_faults += 1U;
+        platform.live_faults.major_faults += 1U;
+      }
+    };
+    const auto observation = run(Q15ProbeKind::pointer_dependent);
+    ASSERT_TRUE(observation.has_value());
+    const auto& evidence = observation.value();
+    EXPECT_EQ(evidence.counted.minor_faults, 1U);
+    EXPECT_EQ(evidence.counted.major_faults, 1U);
+    EXPECT_EQ(platform.clock_reads, 3U);
+    auto clean_h0 = evidence.counted;
+    clean_h0.minor_faults = clean_h0.major_faults = 0U;
+    auto h1 = clean_h0;
+    h1.counter.all_pf_count = 0U;
+    EXPECT_TRUE(cpu_prefetch::platform::evaluate_q15_probe_pair(
+                    Q15ProbeKind::pointer_dependent, clean_h0, h1, evidence.integrity,
+                    memory->line_count())
+                    .accepted);
+    for (bool minor : {true, false}) {
+      auto faulty = clean_h0;
+      if (minor)
+        faulty.minor_faults = evidence.counted.minor_faults;
+      else
+        faulty.major_faults = evidence.counted.major_faults;
+      const auto rejected = cpu_prefetch::platform::evaluate_q15_probe_pair(
+          Q15ProbeKind::pointer_dependent, faulty, h1, evidence.integrity,
+          memory->line_count());
+      EXPECT_FALSE(rejected.counted_pass_fault_free);
+      EXPECT_FALSE(rejected.accepted);
+    }
+  }
+  void assert_setup_observation_failure(std::string rule) {
+    const auto observation = run();
+    ASSERT_FALSE(observation.has_value());
+    ASSERT_FALSE(observation.errors().empty());
+    EXPECT_EQ(observation.errors().front().rule_id, rule);
+    EXPECT_EQ(perf.open_count, 1U);
+    EXPECT_EQ(perf.close_count, 1U);
+    EXPECT_EQ(perf.calls, (std::vector<std::string>{"open", "reset", "close"}));
+    EXPECT_EQ(std::count(trace.begin(), trace.end(), "enable"), 0);
+    EXPECT_EQ(std::count(trace.begin(), trace.end(), "disable"), 0);
+  }
+};
+TEST_F(Q15DynamicFaultWindow, OpenAndResetFaultsAreOutsideTheCountedBracket) {
+  perf.event = [&](std::string_view call) {
+    if (call == "open")
+      platform.live_faults.minor_faults += 1U;
+    if (call == "reset")
+      platform.live_faults.major_faults += 1U;
+  };
+  const auto observation = run();
+  ASSERT_TRUE(observation.has_value());
+  EXPECT_EQ(platform.live_faults.minor_faults, 1U);
+  EXPECT_EQ(platform.live_faults.major_faults, 1U);
+  EXPECT_EQ(observation.value().counted.minor_faults, 0U);
+  EXPECT_EQ(observation.value().counted.major_faults, 0U);
+  EXPECT_EQ(perf.open_count, 1U);
+  EXPECT_EQ(perf.close_count, 1U);
+}
+TEST_F(Q15DynamicFaultWindow,
+       EnableAndDisableFaultsRemainPositiveAndDenyQualification) {
+  perf.event = [&](std::string_view call) {
+    if (call == "enable")
+      platform.live_faults.minor_faults += 1U;
+    if (call == "disable")
+      platform.live_faults.major_faults += 1U;
+  };
+  const auto observation = run(Q15ProbeKind::pointer_dependent);
+  ASSERT_TRUE(observation.has_value());
+  const auto& evidence = observation.value();
+  EXPECT_EQ(evidence.counted.minor_faults, 1U);
+  EXPECT_EQ(evidence.counted.major_faults, 1U);
+  auto clean_h0 = evidence.counted;
+  clean_h0.minor_faults = clean_h0.major_faults = 0U;
+  auto h1 = clean_h0;
+  h1.counter.all_pf_count = 0U;
+  const auto clean = cpu_prefetch::platform::evaluate_q15_probe_pair(
+      Q15ProbeKind::pointer_dependent, clean_h0, h1, evidence.integrity,
+      memory->line_count());
+  EXPECT_TRUE(clean.accepted);
+  for (bool minor : {true, false}) {
+    auto faulty = clean_h0;
+    if (minor)
+      faulty.minor_faults = evidence.counted.minor_faults;
+    else
+      faulty.major_faults = evidence.counted.major_faults;
+    const auto rejected = cpu_prefetch::platform::evaluate_q15_probe_pair(
+        Q15ProbeKind::pointer_dependent, faulty, h1, evidence.integrity,
+        memory->line_count());
+    EXPECT_FALSE(rejected.counted_pass_fault_free);
+    EXPECT_FALSE(rejected.accepted);
+  }
+}
+TEST_F(Q15DynamicFaultWindow,
+       CountedBeginClockFaultsRemainPositiveAndDenyQualification) {
+  assert_counted_clock_fault_denies(2U);
+}
+TEST_F(Q15DynamicFaultWindow, CountedEndClockFaultsRemainPositiveAndDenyQualification) {
+  assert_counted_clock_fault_denies(3U);
+}
+TEST_F(Q15DynamicFaultWindow, PreparationClockFaultsAreOutsideTheCountedBracket) {
+  platform.event = [&](std::string_view call) {
+    if (call == "clock" && platform.clock_reads == 1U) {
+      platform.live_faults.minor_faults += 1U;
+      platform.live_faults.major_faults += 1U;
+    }
+  };
+  const auto observation = run();
+  ASSERT_TRUE(observation.has_value());
+  EXPECT_EQ(platform.live_faults.minor_faults, 1U);
+  EXPECT_EQ(platform.live_faults.major_faults, 1U);
+  EXPECT_EQ(observation.value().counted.minor_faults, 0U);
+  EXPECT_EQ(observation.value().counted.major_faults, 0U);
+  EXPECT_EQ(observation.value().diagnostic_begin_nanoseconds, 100U);
+  EXPECT_EQ(observation.value().diagnostic_end_nanoseconds, 150U);
+  EXPECT_EQ(platform.clock_reads, 3U);
+  EXPECT_EQ(platform.fault_reads, 2U);
+  EXPECT_EQ(perf.open_count, 1U);
+  EXPECT_EQ(perf.close_count, 1U);
+}
+TEST_F(Q15DynamicFaultWindow,
+       PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots) {
+  platform.fail_clock_read = 1U;
+  assert_setup_observation_failure("FAKE-CLOCK");
+  EXPECT_EQ(trace, (std::vector<std::string>{"read-affinity", "residency", "residency",
+                                             "open", "reset", "clock", "close"}));
+  EXPECT_EQ(platform.clock_reads, 1U);
+  EXPECT_EQ(platform.fault_reads, 0U);
+  EXPECT_EQ(platform.cpu_reads, 0U);
+}
+TEST_F(Q15DynamicFaultWindow, FaultReadFailureAfterSetupClosesExactlyOnce) {
+  platform.fail_fault_read = 1U;
+  assert_setup_observation_failure("FAKE-FAULTS");
+}
+TEST_F(Q15DynamicFaultWindow, BeginTimeFailureAfterSetupClosesExactlyOnce) {
+  platform.fail_clock_read = 2U;
+  assert_setup_observation_failure("FAKE-CLOCK");
+}
+TEST_F(Q15DynamicFaultWindow, EndTimeFailureAfterCountClosesExactlyOnce) {
+  platform.fail_clock_read = 3U;
+  const auto observation = run();
+  ASSERT_FALSE(observation.has_value());
+  ASSERT_FALSE(observation.errors().empty());
+  EXPECT_EQ(observation.errors().front().rule_id, "FAKE-CLOCK");
+  EXPECT_EQ(platform.clock_reads, 3U);
+  EXPECT_EQ(platform.fault_reads, 2U);
+  EXPECT_EQ(platform.cpu_reads, 2U);
+  EXPECT_EQ(perf.open_count, 1U);
+  EXPECT_EQ(perf.close_count, 1U);
+  EXPECT_EQ(perf.calls, (std::vector<std::string>{"open", "reset", "enable", "disable",
+                                                  "read", "close"}));
+  EXPECT_EQ(trace, (std::vector<std::string>{
+                       "read-affinity", "residency", "residency", "open", "reset",
+                       "clock", "faults", "clock", "current-cpu", "enable", "disable",
+                       "current-cpu", "clock", "faults", "read", "close"}));
+}
+TEST_F(Q15DynamicFaultWindow, EntryCpuFailureAfterSetupClosesExactlyOnce) {
+  platform.fail_cpu_read = 1U;
+  assert_setup_observation_failure("FAKE-CPU");
+}
+TEST_F(Q15DynamicFaultWindow, TracePreservesOneLifecycleAndAllResidencySnapshots) {
+  const auto observation = run(Q15ProbeKind::pointer_dependent);
+  ASSERT_TRUE(observation.has_value());
+  EXPECT_EQ(trace, (std::vector<std::string>{"read-affinity", "residency", "residency",
+                                             "open", "reset", "clock", "faults",
+                                             "clock", "current-cpu", "enable",
+                                             "disable", "current-cpu", "clock",
+                                             "faults", "read", "close", "residency"}));
+  EXPECT_EQ(platform.fault_reads, 2U);
+  EXPECT_EQ(platform.clock_reads, 3U);
+  EXPECT_EQ(perf.open_count, 1U);
+  EXPECT_EQ(perf.close_count, 1U);
+  EXPECT_TRUE(observation.value().integrity.passes_pointer_cycle(memory->line_count()));
+  EXPECT_TRUE(observation.value().residency_passes(0U, memory->page_count()));
 }
 
 TEST(Q15DynamicFraming, ExactU32BeCanonicalFramesRejectLengthAndJsonMutations) {

@@ -1,0 +1,58 @@
+FROZEN D529/runtime12 admission/history (runner seal pending)
+
+Owned files and SHA256:
+tools/stage18_demo_service_admission_v1.py
+0ff6ad84cce5d35c67f45ec854ce7df9eff018fe762d588bff09aa05b0309321
+tests/test_stage18_demo_service_admission_v1.py
+aa2b305d3193ec60605bb161be15661a7ff9e65668aeaaf64ea8ed58958fa444
+
+Fresh local tests normal71 PASS, debug71 PASS, both exit0; compile PASS.
+Logs /tmp/runtime12-admission-normal.log and /tmp/runtime12-admission-debug.log.
+Initial missing-helper regression: /tmp/runtime12-admission-red.log.
+
+New API for Lorentz:
+ _next_q15_stopped_attempt(probe,deadline)
+ NEXT_Q15_STOPPED_ATTEMPT=DATA/stage18-demo-11
+ NEXT_Q15_STOPPED_FILES exact9 metadata pins
+ NEXT_Q15_STOPPED_SOURCE_ADMISSION_SHA exact reservation pin
+Called after _handoff_stopped_attempt in active preflight.
+Labels q15stopped11/<filename> (9) plus q15stopped11-reservation (1).
+All96 old epochs retained unchanged;96+9+1=106 total.
+
+Actual records audited against build/stage18-q15-d529/predecessor-pins.json
+and existing tracked STATUS-20261205-1112-11/observed-status.json plus
+RESTART-LAUNCH-20261205-11/launch-observation-v2.json. All nine metadata records
+match their exact hashes and sizes; reservation matches its recorded hash.
+Positive tests use those actual tracked records, with systemd/root ancestry
+explicit SOFTWARE doubles. No historical raw copy or rehash occurs in the new
+helper. Guard checks each new epoch independently of current12 reservation.
+
+Actual original runtime11 invocation61ef33ece33f48899d8cc17b22374b17 failed,
+MainPID/ControlPID0, exit1. Both selected clocks passed; Q15 stopped on the exact
+CPU0 regular minor1/major0, pointer minor0/major0 console. Workers reaped/groups
+gone/no overruns;72 sources replayed without generation. Hardware/compaction/
+affinity/maintenance restoration verified. Native directory empty, Store seven
+transaction directories empty, controller/execution-admission/final/exit absent.
+The helper records history only and creates no old qualification or source owner.
+
+All previous module functions except active _preflight/_source_permission match
+the initial AST. All existing constants preserved except active12 paths and the
+new active runner revision/manifest binding. Profile5 and execution-admission5
+unchanged; worker e203, clock5f and legacy aaac lineages unchanged.
+
+Release blocker deliberately retained:
+ RUNNER_REVISION=RUNNER_REVISION_PENDING_D529
+Authentication and image qualification reject the unsealed runner. Main must
+seal the actual clean runner revision and provide the actual manifest:
+ docs/evidence/stage18/Q15-D529-20261205-01/runner-image.json
+No runner revision/image hash was guessed. Main owns authority13 and remaining
+service/namespace/ADR/deployment work. Source permission advanced to /12 and
+source-admission-12.json; plan path demo360-restart12-20261205/service-plan.json.
+
+Qualified local test environment:
+ PYTHONPATH=tools:build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages
+ LD_LIBRARY_PATH=build/ext007-toolchain-20261101/root/usr/lib
+ python3 -B tests/test_stage18_demo_service_admission_v1.py -v
+Debug additionally PYTHONDEVMODE=1 PYTHONMALLOC=debug.
+No SSH, stand, Git action, native build or new run performed by this task.
+Both owned files frozen until Main supplies the runner seal or further steering.

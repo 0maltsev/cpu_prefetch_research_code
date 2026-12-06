@@ -1,0 +1,22 @@
+[
+  {
+    "path": "REPORT.md",
+    "sha256": "1d436d7ce85bd37cdce0b2478c874775ed2b9379815ab4fb3f4f860891f8102e",
+    "size_bytes": 3754
+  },
+  {
+    "path": "failure-details.json",
+    "sha256": "4431093e00b65b2bb123577274257ffd41642dfb154b17baf7086ae5370509cf",
+    "size_bytes": 62381
+  },
+  {
+    "path": "readback.json",
+    "sha256": "c413db7873abceffcda994ee13521851d4d9c5384ea1d1b010e39eb953beeebd",
+    "size_bytes": 684
+  },
+  {
+    "path": "stand-status.json",
+    "sha256": "28f24c8b95ba699c0dbcf8dc7de73d510e6fd9434e27e2f6bc084d85ac345684",
+    "size_bytes": 7773
+  }
+]

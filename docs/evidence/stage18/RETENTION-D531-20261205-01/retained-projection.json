@@ -1,0 +1,41 @@
+{
+  "checkpoint_bytes": 16937,
+  "control_bytes": 16799329,
+  "checkpoint_sha256": "0eee0004875809697fd7adb54f5a7e91c071f899e5336b141fb844ee41a495e5",
+  "control_sha256": "1e263e2fb22d90caeb69c1518c9745f0968a9563419ce1a563debbdb79e267d0",
+  "metadata_bytes": 8388608,
+  "original_schema_checked": true,
+  "projection_checked": true,
+  "reader": {
+    "input_bytes": 16799329,
+    "scratch_bytes": 11999840,
+    "page_arrays": 108,
+    "scratch_payload_quota_bytes": 134217728,
+    "scratch_allocated_bytes_observed": 12001280,
+    "original_hash_verified": true,
+    "execution_authority": false
+  },
+  "final_control_snapshot_bytes_limit": 67108864,
+  "final_control_snapshot_nodes_limit": 2000000,
+  "final_control_page_arrays": 108,
+  "former_final_control_quota_rejected": true,
+  "shared_mapping_checked": true,
+  "native_lifecycle_checked": true,
+  "compaction": {
+    "policy": "D482",
+    "source_index": 86,
+    "recorded_group_count": 6,
+    "requested_value": 0,
+    "recorded_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "continuous_state_inferred": false,
+    "execution_authority": false
+  },
+  "research_captures_accepted": 0
+}

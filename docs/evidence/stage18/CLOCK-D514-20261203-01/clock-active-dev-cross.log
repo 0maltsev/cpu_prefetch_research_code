@@ -1,0 +1,32 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = TimingCrossCoreExchange.*
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from TimingCrossCoreExchange
+[ RUN      ] TimingCrossCoreExchange.AtomicSlotsAreAlwaysLockFreeAndCacheLineSeparated
+[       OK ] TimingCrossCoreExchange.AtomicSlotsAreAlwaysLockFreeAndCacheLineSeparated (0 ms)
+[ RUN      ] TimingCrossCoreExchange.SlotWaitForReturnsAlreadyPublishedPayloadWithoutSpinning
+[       OK ] TimingCrossCoreExchange.SlotWaitForReturnsAlreadyPublishedPayloadWithoutSpinning (0 ms)
+[ RUN      ] TimingCrossCoreExchange.InitiatorTimesOutWhenResponderNeverAnswers
+[       OK ] TimingCrossCoreExchange.InitiatorTimesOutWhenResponderNeverAnswers (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveWaitIsOptInAndPreservesLegacyInitializers
+[       OK ] TimingCrossCoreExchange.ActiveWaitIsOptInAndPreservesLegacyInitializers (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveFallbackReceivesDeterministicallyDelayedPayload
+[       OK ] TimingCrossCoreExchange.ActiveFallbackReceivesDeterministicallyDelayedPayload (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveFallbackTimesOutAtTheSameWallTickBoundary
+[       OK ] TimingCrossCoreExchange.ActiveFallbackTimesOutAtTheSameWallTickBoundary (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveWaitWithoutWallBudgetStillFailsImmediately
+[       OK ] TimingCrossCoreExchange.ActiveWaitWithoutWallBudgetStillFailsImmediately (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveFallbackSupportsBothExchangeEndpoints
+[       OK ] TimingCrossCoreExchange.ActiveFallbackSupportsBothExchangeEndpoints (0 ms)
+[ RUN      ] TimingCrossCoreExchange.SlotWaitForSurvivesADelayedPublishViaWallClockFallback
+[       OK ] TimingCrossCoreExchange.SlotWaitForSurvivesADelayedPublishViaWallClockFallback (30 ms)
+[ RUN      ] TimingCrossCoreExchange.SlotWaitForStillTimesOutWhenPeerNeverPublishesWithinMaxWaitTicks
+[       OK ] TimingCrossCoreExchange.SlotWaitForStillTimesOutWhenPeerNeverPublishesWithinMaxWaitTicks (30 ms)
+[ RUN      ] TimingCrossCoreExchange.TwoThreadsCompleteManyCausallyOrderedRoundTripsInBothDirections
+[       OK ] TimingCrossCoreExchange.TwoThreadsCompleteManyCausallyOrderedRoundTripsInBothDirections (4 ms)
+[----------] 11 tests from TimingCrossCoreExchange (65 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (65 ms total)
+[  PASSED  ] 11 tests.

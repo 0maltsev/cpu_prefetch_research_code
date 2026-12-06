@@ -1,0 +1,116 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "06e14035486249b1c2f24b7427d92e4e5bfe2e9f58d9ca154dbfb700103f8ae1",
+      "size_bytes": 4451
+    },
+    {
+      "path": "d380-controller-poll.json",
+      "sha256": "cf3815f6d32f77f33e4995e42684b268b27b463ca0b93f2c6d34260e2ee38efe",
+      "size_bytes": 6082
+    },
+    {
+      "path": "d380-handoff-poll.json",
+      "sha256": "d17eb5339dcda415e25662ea2a9a906376e85d91441fa47657fb80f082dfeb81",
+      "size_bytes": 11524
+    },
+    {
+      "path": "d380-history-recheck-passed.json",
+      "sha256": "073ad496b833930e3dfbb41fb138493959341643f6886e82e4f34b394b84d78a",
+      "size_bytes": 426
+    },
+    {
+      "path": "d380-initial-poll.json",
+      "sha256": "a758cb7c8819a0404bf47b1e457c8da366efb6f21c0a93a3d62f0e7f8fbb197d",
+      "size_bytes": 4452
+    },
+    {
+      "path": "d380-install-service.py",
+      "sha256": "52b36fadfd821c324bdc40b0a11608a71ada5115aebcaabd00be6cb7b9ea7a20",
+      "size_bytes": 3362
+    },
+    {
+      "path": "d380-install-units.py",
+      "sha256": "6195871aecda226d30f591fec6ea030811a68d3ea1e256abd0b256a332e3c289",
+      "size_bytes": 3173
+    },
+    {
+      "path": "d380-installed-service.json",
+      "sha256": "a0d43644df710d55ab5ceab7c03883f96d79f3be8670d84a84544942b3e668be",
+      "size_bytes": 1439
+    },
+    {
+      "path": "d380-installed-units.json",
+      "sha256": "3154eea05aa41b662d022a4bb163de7ec9f057fd966a7e2ce78154d120728a2f",
+      "size_bytes": 4173
+    },
+    {
+      "path": "d380-live-detail.json",
+      "sha256": "3343aace0ec4c3d4bffe3fd415e69b052bf008070472d6077883f25dfd982ba5",
+      "size_bytes": 14413
+    },
+    {
+      "path": "d380-live-detail.py",
+      "sha256": "37e91e7ade4716b9fa833e068ccf6db0a2701631356885dbc5234c1bf8107519",
+      "size_bytes": 1416
+    },
+    {
+      "path": "d380-poll.py",
+      "sha256": "53e3902d857bbcfe94a1d00351248d420efa4490e1b19fcc9bada35d2daf64c2",
+      "size_bytes": 3212
+    },
+    {
+      "path": "d380-preflight-diagnostic-error.txt",
+      "sha256": "f07f1231d18ebba6e69887593fe1fc80d140454013f4fd81d33c9a1650157b20",
+      "size_bytes": 482
+    },
+    {
+      "path": "d380-service-package.json",
+      "sha256": "22b8b1679574afeee6f66d9ca26e4f4899131ca2a5e70ba9ba8cbc83c81ec448",
+      "size_bytes": 432
+    },
+    {
+      "path": "d380-service-profile.json",
+      "sha256": "ef7e2f8cab2cda7e6fadd92c57e1a9299ad23fea0f8d039a84c38c8bd1da2685",
+      "size_bytes": 11390
+    },
+    {
+      "path": "d380-stand-preflight-initial.py",
+      "sha256": "47bb3fbe7c0134c4802ee31e463f40ae7985216e9102e030f54782278ee46197",
+      "size_bytes": 2893
+    },
+    {
+      "path": "d380-stand-preflight.json",
+      "sha256": "081fec3c4458d5746c3c32d91296792b21425e1f37d68e160b0391d037ac0d29",
+      "size_bytes": 12401
+    },
+    {
+      "path": "d380-stand-preflight.py",
+      "sha256": "28e56530817315691562a63e911955708ab751252ffeb47ca37d4341984d21a8",
+      "size_bytes": 2867
+    },
+    {
+      "path": "d380-start-once.json",
+      "sha256": "c8e35493527c4945b1ca311cf895e6332f491552072e1b1939809de483079695",
+      "size_bytes": 1744
+    },
+    {
+      "path": "d380-start-once.py",
+      "sha256": "20cb59833189a98f3c02a1fe2ee70c6569e6534263ebdfd62ca0a22c2f9ee923",
+      "size_bytes": 2435
+    },
+    {
+      "path": "launch-summary.json",
+      "sha256": "4114ff7bbf2ebda52d61343ec0913e2d0bd70641529924f24698ab7f58e82669",
+      "size_bytes": 1323
+    },
+    {
+      "path": "pc-transport-cleanup.json",
+      "sha256": "2a10196fc583e33fe9fe712a6ebb99cbe288e831411d86d92507c291ef334278",
+      "size_bytes": 468
+    }
+  ],
+  "raw_payload_transferred": false,
+  "stage17_complete": false
+}

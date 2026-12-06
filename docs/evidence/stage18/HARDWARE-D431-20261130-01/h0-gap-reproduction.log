@@ -1,0 +1,28 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = HardwareTest.DisabledH0BaselineRejectsBeforeHardwareIO
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from HardwareTest
+[ RUN      ] HardwareTest.DisabledH0BaselineRejectsBeforeHardwareIO
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:444: Failure
+Value of: e::PilotHardwareControl::create(*altered.value())
+  Actual: true
+Expected: false
+
+[  FAILED  ] HardwareTest.DisabledH0BaselineRejectsBeforeHardwareIO (9078 ms)
+[----------] 1 test from HardwareTest (9078 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (9078 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] HardwareTest.DisabledH0BaselineRejectsBeforeHardwareIO
+
+ 1 FAILED TEST
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_hardware_v1.py", line 68, in <module>
+    main()
+    ~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_hardware_v1.py", line 53, in main
+    raise RuntimeError('native SOFTWARE hardware checks failed')
+RuntimeError: native SOFTWARE hardware checks failed

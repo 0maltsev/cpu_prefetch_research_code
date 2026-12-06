@@ -1,0 +1,18 @@
+{
+  "original_restore_list_equality": false,
+  "reverse_restore_list_equality": true,
+  "all_restore_values_and_cpu_identities_match": true,
+  "apply_list_matches": true,
+  "expected_cpu_order": [
+    0,
+    1,
+    8
+  ],
+  "actual_restore_cpu_order": [
+    8,
+    1,
+    0
+  ],
+  "hardware_rerun": false,
+  "production_code_changed": false
+}

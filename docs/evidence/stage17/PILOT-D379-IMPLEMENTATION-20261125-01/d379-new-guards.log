@@ -1,0 +1,16 @@
+...........E........................................
+======================================================================
+ERROR: test_missing_old_family_or_later_ledger_activity_is_rejected (test_stage17_s180_restart_reservation_v1.RestartReservationTests.test_missing_old_family_or_later_ledger_activity_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_restart_reservation_v1.py", line 84, in test_missing_old_family_or_later_ledger_activity_is_rejected
+    limits=self.f.limits) as store:store.prepare_family('e'*64)
+                                   ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_formal_archive_custody_v1.py", line 272, in prepare_family
+    raise CustodyError("family differs from constructor binding")
+stage17_formal_archive_custody_v1.CustodyError: family differs from constructor binding
+
+----------------------------------------------------------------------
+Ran 52 tests in 17.108s
+
+FAILED (errors=1)

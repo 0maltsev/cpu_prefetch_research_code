@@ -1,0 +1,17 @@
+......E.......
+======================================================================
+ERROR: test_invalid_lossy_ticks_counts_lengths_and_deadlines_are_rejected (__main__.StabilityTests.test_invalid_lossy_ticks_counts_lengths_and_deadlines_are_rejected) (values=<list_iterator object at 0x7f91b63fa350>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_stability_v1.py", line 151, in test_invalid_lossy_ticks_counts_lengths_and_deadlines_are_rejected
+    with self.subTest(values=values),self.assertRaises(stability.Error):self.analyze(values)
+                                                                        ~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_stability_v1.py", line 44, in analyze
+    args=dict(ell=2,maximum_samples=max(1,len(values)),deadline_ns=time.monotonic_ns()+60*10**9)
+                                          ~~~^^^^^^^^
+TypeError: object of type 'list_iterator' has no len()
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.278s
+
+FAILED (errors=1)

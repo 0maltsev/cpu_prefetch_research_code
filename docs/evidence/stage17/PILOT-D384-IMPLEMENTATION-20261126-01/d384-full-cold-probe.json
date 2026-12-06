@@ -1,0 +1,125 @@
+{
+  "hardware_writes": 0,
+  "measurements": 0,
+  "original_programme_changed": false,
+  "results": [
+    {
+      "acknowledged": 0,
+      "archive_cap_seconds": 140,
+      "broker_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": true,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 1,
+        "namespace_snapshot": {
+          "local_pgid": 459998,
+          "local_pid": 459998,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            459998
+          ],
+          "nspid": [
+            459998
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 459998,
+          "visible_pid": 459998
+        },
+        "process_group_gone": true,
+        "returncode": -15,
+        "terminal_cleanup_outcome": "SIGTERM_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "cause": "no finite codec time remains before cleanup/authority deadline",
+      "elapsed_seconds": 130.186657315,
+      "error_type": "BrokerError",
+      "failure": "broker cleanup incomplete/descendant/deadline failure",
+      "fixture_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": false,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 0,
+        "namespace_snapshot": {
+          "local_pgid": 459998,
+          "local_pid": 459998,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            459998
+          ],
+          "nspid": [
+            459998
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 459998,
+          "visible_pid": 459998
+        },
+        "process_group_gone": true,
+        "returncode": -15,
+        "terminal_cleanup_outcome": "SIGTERM_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "fixture_stderr": "",
+      "fixture_stdout": "",
+      "inventory_baseline_files": 98310,
+      "measurements": 0,
+      "mode": "original",
+      "prefix_records": 79950,
+      "real_programme_writes": 0,
+      "setup_seconds": 21.681685674,
+      "software_only": true,
+      "status": "STOPPED",
+      "synthetic_admission": true,
+      "synthetic_source_bytes": 2365118524,
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_archive_broker_v1.py\", line 146, in _supervise_broker\n    limits.before_spawn()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_archive_runtime_v1.py\", line 128, in before_spawn\n    raise RuntimeError(\"no finite codec time remains before cleanup/authority deadline\")\nstage17_formal_archive_runtime_v1.RuntimeError: no finite codec time remains before cleanup/authority deadline\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 84, in <module>\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_s180_parent_v1.py\", line 224, in checkpoint\n    outcome=client.archive_capture(program_root=self.program_root,scope_sha256=storage['program_scope_sha256'],\n        family_id=family,custody_limits=custody_limits,request_document=self.request,\n        capture_ordinal=pending.ordinal,checkpoint=custody.BoundFile(**pending.binding))\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_s180_archive_broker_v1.py\", line 73, in archive_capture\n    value, cleanup = self._invoke(\"archive_s180_capture\", parameters)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_archive_broker_v1.py\", line 244, in _invoke\n    cleanup=_supervise_broker(argv,(executable,request_fd,result_fd,map_fd,*source_fds,*native_fds),\n        profile=self.profile,limits=self.limits,result_fd=result_fd,\n        identity_model=self.identity_model,native_worker=self.native_worker)\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_archive_broker_v1.py\", line 179, in _supervise_broker\n    raise exception from failure\nstage17_formal_archive_broker_v1.BrokerError: broker cleanup incomplete/descendant/deadline failure\n"
+    },
+    {
+      "acknowledged": 0,
+      "archive_cap_seconds": 140,
+      "cause": "None",
+      "elapsed_seconds": 142.17182496,
+      "error_type": "CustodyError",
+      "failure": "custody deadline expired",
+      "fixture_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": false,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 0,
+        "namespace_snapshot": {
+          "local_pgid": 459998,
+          "local_pid": 459998,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            459998
+          ],
+          "nspid": [
+            459998
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 459998,
+          "visible_pid": 459998
+        },
+        "process_group_gone": true,
+        "returncode": -9,
+        "terminal_cleanup_outcome": "SIGTERM_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "fixture_stderr": "",
+      "fixture_stdout": "",
+      "inventory_baseline_files": 98310,
+      "measurements": 0,
+      "mode": "accelerated",
+      "prefix_records": 79950,
+      "real_programme_writes": 0,
+      "setup_seconds": 22.007973802,
+      "software_only": true,
+      "status": "STOPPED",
+      "synthetic_admission": true,
+      "synthetic_source_bytes": 2365118524,
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 84, in <module>\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_s180_parent_v1.py\", line 237, in checkpoint\n    store.prepare_family(family)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_s180_archive_custody_v1.py\", line 67, in prepare_family\n    self._check()\n    ~~~~~~~~~~~^^\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_archive_custody_v1.py\", line 246, in _check\n    self.limits.check_time()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_archive_custody_v1.py\", line 125, in check_time\n    raise CustodyError(\"custody deadline expired\")\nstage17_formal_archive_custody_v1.CustodyError: custody deadline expired\n"
+    }
+  ],
+  "software_only": true
+}

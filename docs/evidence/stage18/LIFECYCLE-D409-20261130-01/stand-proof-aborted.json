@@ -1,0 +1,41 @@
+{
+  "elapsed_ns": 72235522935,
+  "error": "Failure('KeyboardInterrupt: ')",
+  "execution_authority": false,
+  "new_research_measurements": 0,
+  "phase18_authority": false,
+  "qualification_root": "/home/omaltsev/stage18-d409-software-v9lsl5hr",
+  "release_authority": false,
+  "status": "FAILED",
+  "trials": [],
+  "unreaped": [],
+  "workers": [
+    {
+      "done": null,
+      "pid": 510281,
+      "ready": {
+        "kind": "READY",
+        "parent_death_signal": 9,
+        "parent_pid": 510276,
+        "pid": 510281,
+        "process_group": 510281,
+        "requested_address_space_bytes": 1073741824,
+        "requested_cpu": 2,
+        "requested_cpu_seconds": 600,
+        "session": 510281,
+        "verified_address_space_bytes": [
+          1073741824,
+          1073741824
+        ],
+        "verified_cpu_seconds": [
+          600,
+          600
+        ],
+        "verified_cpus": [
+          2
+        ]
+      },
+      "wait_status": 9
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 775: runner.stage18_demo_q15_authority_v1
+1/2 Test #775: runner.stage18_demo_q15_authority_v1 ...   Passed    1.52 sec
+    Start 916: runner.s180_q15_authority_v1
+2/2 Test #916: runner.s180_q15_authority_v1 ...........***Failed    1.31 sec
+............E...
+======================================================================
+ERROR: test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority (__main__.AuthorityTests.test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_authority_v1.py", line 130, in test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority
+    doc=self.document(context);validator.validate(doc)
+                               ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages/jsonschema/validators.py", line 450, in validate
+    raise error
+jsonschema.exceptions.ValidationError: 6152256 was expected
+
+Failed validating 'const' in schema['properties']['runtime_binding']['properties']['size_bytes']:
+    {'const': 6152256}
+
+On instance['runtime_binding']['size_bytes']:
+    6148496
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.839s
+
+FAILED (errors=1)
+
+
+50% tests passed, 1 tests failed out of 2
+
+Label Time Summary:
+demo         =   1.52 sec*proc (1 test)
+pilot        =   1.31 sec*proc (1 test)
+python       =   2.83 sec*proc (2 tests)
+runner       =   2.83 sec*proc (2 tests)
+synthetic    =   2.83 sec*proc (2 tests)
+
+Total Test time (real) =   2.86 sec
+
+The following tests FAILED:
+	916 - runner.s180_q15_authority_v1 (Failed)             pilot python runner synthetic
+Errors while running CTest

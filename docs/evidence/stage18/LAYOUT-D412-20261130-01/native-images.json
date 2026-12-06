@@ -1,0 +1,20 @@
+{
+  "images": [
+    {
+      "build_directory": "build/stage17-s180-native/dev-gcc16",
+      "filename": "cpu_prefetch_stage18_pilot_layout_tool",
+      "size_bytes": 16713648,
+      "sha256": "0d9ef244975a97ed388fd65d01149a506a9c74502f641d552f73d85e56b2262c",
+      "qualification_scope": "DEVELOPMENT_SOFTWARE_ONLY"
+    },
+    {
+      "build_directory": "build/stage17-s180-native/asan-ubsan-gcc",
+      "filename": "cpu_prefetch_stage18_pilot_layout_tool",
+      "size_bytes": 55955240,
+      "sha256": "6a1897752181c65214209143b10b2d1bae8f886a7868672a150292f0c6ea2e73",
+      "qualification_scope": "DEVELOPMENT_SOFTWARE_ONLY"
+    }
+  ],
+  "clean_production_release_qualified": false,
+  "execution_authority": false
+}

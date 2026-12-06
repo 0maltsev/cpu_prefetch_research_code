@@ -1,0 +1,89 @@
+Start testing: Nov 25 01:20 MSK
+----------------------------------------------------------
+681/730 Testing: runner.s180_q15_authority_v1
+681/730 Test: runner.s180_q15_authority_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_authority_v1.py"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_q15_authority_v1" start time: Nov 25 01:20 MSK
+Output:
+----------------------------------------------------------
+............E...
+======================================================================
+ERROR: test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority (__main__.AuthorityTests.test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_authority_v1.py", line 130, in test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority
+    doc=self.document(context);validator.validate(doc)
+                               ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/python/lib/python3.14/site-packages/jsonschema/validators.py", line 450, in validate
+    raise error
+jsonschema.exceptions.ValidationError: 6151832 was expected
+
+Failed validating 'const' in schema['properties']['runtime_binding']['properties']['size_bytes']:
+    {'const': 6151832}
+
+On instance['runtime_binding']['size_bytes']:
+    6152256
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.635s
+
+FAILED (errors=1)
+<end of output>
+Test time =   0.89 sec
+----------------------------------------------------------
+Test Failed.
+"runner.s180_q15_authority_v1" end time: Nov 25 01:20 MSK
+"runner.s180_q15_authority_v1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+683/730 Testing: runner.s180_qualification_evidence_v1
+683/730 Test: runner.s180_qualification_evidence_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_qualification_evidence_v1.py" "--endpoint" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_s180_q15_fixture" "--helper" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_q15_qualification_evidence_tool"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_qualification_evidence_v1" start time: Nov 25 01:20 MSK
+Output:
+----------------------------------------------------------
+............s..
+----------------------------------------------------------------------
+Ran 15 tests in 184.195s
+
+OK (skipped=1)
+<end of output>
+Test time = 184.53 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_qualification_evidence_v1" end time: Nov 25 01:23 MSK
+"runner.s180_qualification_evidence_v1" time elapsed: 00:03:04
+----------------------------------------------------------
+
+690/730 Testing: runner.s180_execution_v1
+690/730 Test: runner.s180_execution_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_execution_v1.py" "--worker" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_runner"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+"runner.s180_execution_v1" start time: Nov 25 01:23 MSK
+Output:
+----------------------------------------------------------
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 15.971s
+
+OK
+<end of output>
+Test time =  16.56 sec
+----------------------------------------------------------
+Test Passed.
+"runner.s180_execution_v1" end time: Nov 25 01:23 MSK
+"runner.s180_execution_v1" time elapsed: 00:00:16
+----------------------------------------------------------
+
+End testing: Nov 25 01:23 MSK
+
+pilot = 201.98 sec*proc
+
+python = 201.98 sec*proc
+
+runner = 201.98 sec*proc
+
+synthetic = 201.98 sec*proc
+

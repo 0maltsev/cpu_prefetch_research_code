@@ -1,0 +1,14 @@
+{
+  "cpu_prefetch_stage18_demo_checkpoint_peer": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+    "scope": "SOFTWARE_IPC_PEER_ONLY_NO_CAPTURE_OR_HARDWARE_AUTHORITY",
+    "sha256": "41a0d6cd416808b86231dc2b06fb0270a19305bf8d6167031fdaedf2e841837a",
+    "size_bytes": 248208,
+    "source_clean": true
+  }
+}

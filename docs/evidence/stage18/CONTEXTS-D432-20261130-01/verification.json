@@ -1,0 +1,191 @@
+{
+  "acceptance": [
+    {
+      "criterion": "Exact-family shared ownership and finite mapping budget",
+      "evidence": "13 cases per mode; real mappings/sealed synthetic sources, all1440 scripted worker slots and30 uses per context",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Failure/lifetime retention and no retries",
+      "evidence": "Partial preparation, reentrant dispatch/release, last-handle loss, worker errors/exceptions, real failed checkpoint and cached cleanup cases",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Existing worker and capture binding compatibility",
+      "evidence": "10 D428 cases plus5 D415 cases per mode",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Physical placement/capture, recovery/custody/access and complete campaign admission",
+      "evidence": "Compile-time test memory operations and scripted workers; one failed link-wrapped native envelope only; no stand or operational window",
+      "status": "Unverified"
+    }
+  ],
+  "accepted_checks": [
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_contexts_v1$"
+      ],
+      "elapsed_seconds": 15.185972433999268,
+      "exit_code": 0,
+      "name": "final-normal-tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_contexts_v1$"
+      ],
+      "elapsed_seconds": 76.40305849699871,
+      "exit_code": 0,
+      "name": "final-sanitizer-tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_(contexts|worker)_v1$|^analysis.stage18_capture[.]"
+      ],
+      "elapsed_seconds": 15.674412165000831,
+      "exit_code": 0,
+      "name": "normal-tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_native_(contexts|worker)_v1$|^analysis.stage18_capture[.]"
+      ],
+      "elapsed_seconds": 75.87632584499806,
+      "exit_code": 0,
+      "name": "sanitizer-tests"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tools/run_clang_tidy.py",
+        "--clang-tidy",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/clang-tidy",
+        "--build-directory",
+        "build/stage17-s180-native/dev-gcc16",
+        "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_contexts.cpp",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_contexts_test.cpp"
+      ],
+      "elapsed_seconds": 50.814916749000986,
+      "exit_code": 0,
+      "name": "final-static-analysis"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "format-check",
+        "protocol-check",
+        "schema-fixture-check",
+        "canonical-check"
+      ],
+      "elapsed_seconds": 9.559813372001372,
+      "exit_code": 0,
+      "name": "repository-checks"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_worker[.]"
+      ],
+      "elapsed_seconds": 0.7576105420012027,
+      "exit_code": 0,
+      "name": "worker-native-normal"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_worker[.]"
+      ],
+      "elapsed_seconds": 4.164430070999515,
+      "exit_code": 0,
+      "name": "worker-native-sanitizer"
+    }
+  ],
+  "asan_ubsan_qualification_performed": true,
+  "base_revision": "a283f25",
+  "capture_compatibility_cases_per_mode": 5,
+  "compatibility_registered_checks_per_mode": 17,
+  "environment": {
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools"
+  },
+  "execution_authority": false,
+  "independent_agent_review_performed": false,
+  "native_images": {
+    "normal": {
+      "asan_instrumentation_present": false,
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_contexts_tests",
+      "sha256": "3d89c950078537f028a4af0714aa56946f6ddfe36d950ebbb5c6cbbcc989fbf3",
+      "size_bytes": 22606776,
+      "ubsan_instrumentation_present": false
+    },
+    "sanitizer": {
+      "asan_instrumentation_present": true,
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_contexts_tests",
+      "sha256": "20a18ca2eac96fdbbe77c9e61153586eff68c89c8be193295211150cb32e1154",
+      "size_bytes": 77425256,
+      "ubsan_instrumentation_present": true
+    }
+  },
+  "new_native_source_changed": true,
+  "operational_window_started": false,
+  "owner_cases_per_mode": 13,
+  "physical_hardware_qualification_performed": false,
+  "research_measurements": 0,
+  "review": {
+    "findings": [
+      "Bind all1440 definitions and48 complete plans before mapping; account exact shared bytes and30 uses per context",
+      "Keep the owner and borrowed arena alive throughout the fixed synchronous worker call; export no bound view",
+      "Reject nested dispatch/release before unmapping; retain original worker data after lifetime violations",
+      "Set terminal state before error/result construction can fail; retain originals independently of returned copies",
+      "Cache complete cleanup attempts, including unknown unmap errors; visit all contexts and never retry",
+      "Distinguish scripted worker success and constructed placement from one actual D428 failed checkpoint and physical qualification"
+    ],
+    "reviewer": "Coordinator source/diff, failure-mechanism and integrated evidence review",
+    "unresolved_implementation_findings": []
+  },
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "stand_commands": 0,
+  "tsan_qualification_performed": false,
+  "worker_compatibility_cases_per_mode": 10
+}

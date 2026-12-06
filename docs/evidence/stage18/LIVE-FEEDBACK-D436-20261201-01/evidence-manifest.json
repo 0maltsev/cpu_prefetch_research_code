@@ -1,0 +1,75 @@
+{
+  "base_revision": "3c05125ff4195b2f5c9faa20f7e43e9d3504b740",
+  "files": [
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/REPORT.md",
+      "sha256": "8f03305b743678b53e36cf0f4f04714d0b371883c2cfad2d9917129f7cd3f9c1",
+      "size_bytes": 4170
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/before-tests.log",
+      "sha256": "bc4e489a7dd896247ba38113c1f538dcd2aff703ab7eb06ba460fdab0a25e8ac",
+      "size_bytes": 7191
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/document-scope.json",
+      "sha256": "2a1e68e46526a42132522943793517225799f3599267a663af3bd665c0daab34",
+      "size_bytes": 372
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/live-debug-tests.log",
+      "sha256": "deb40f6627e643cb7d9c36bc9160daeb3ef21e53027463fc6ad899049f87f736",
+      "size_bytes": 2179
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/live-tests.log",
+      "sha256": "71b88f9e5aecb6ecb9d3679b44b3bda57f0b91979602314d99890f7874152897",
+      "size_bytes": 2179
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/normal-native-tests.log",
+      "sha256": "9727877e660d2f52d21f233f29828ffc5333956e31189f34e0a2082ea908094c",
+      "size_bytes": 15670
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/repository-checks.log",
+      "sha256": "8f9d3331d9e29fee4ec4ee4082d12130c5a618f4edbe37ba9185fb6967ab55d6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/sanitizer-native-tests.log",
+      "sha256": "97b40a5f82240002d9b999352537ab268e90ecf3f48f81160e8f648afb957683",
+      "size_bytes": 15741
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/source-bindings.json",
+      "sha256": "fc98707b3817cc103274f4daec76c0a55ab4706c17eee30df00d6eed90bf3722",
+      "size_bytes": 4058
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/stand-observation.json",
+      "sha256": "f9b5219c51ec45fea70edd46d5cbe08be4e07dea1710612f0102eb87fe439bae",
+      "size_bytes": 439
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/static-analysis.log",
+      "sha256": "0bd1603f31c23e76f80ae6185fc2f598220cf42541f5127d1a725397f6561c30",
+      "size_bytes": 476
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/verification.json",
+      "sha256": "32b02c569a901478510668c558acd22431ed67bfc61ad13bb4e38dd2ea9ab5db",
+      "size_bytes": 2951
+    },
+    {
+      "path": "docs/evidence/stage18/LIVE-FEEDBACK-D436-20261201-01/verify_packet.py",
+      "sha256": "d040dd3f04b318e621232570fcca1da671943d87855dffa1397b487f928d1805",
+      "size_bytes": 3818
+    }
+  ]
+}

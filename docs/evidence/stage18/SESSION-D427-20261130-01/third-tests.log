@@ -1,0 +1,44 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 17 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 17 tests from Stage18Session
+[ RUN      ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders
+[       OK ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders (4415 ms)
+[ RUN      ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor
+[       OK ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor (2 ms)
+[ RUN      ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks
+[       OK ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks (2 ms)
+[ RUN      ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork
+[       OK ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork (10 ms)
+[ RUN      ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce
+[       OK ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce (10 ms)
+[ RUN      ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry
+[       OK ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry (9 ms)
+[ RUN      ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp
+[       OK ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp (10 ms)
+[ RUN      ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop
+[       OK ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop (10 ms)
+[ RUN      ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore
+[       OK ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore (2 ms)
+[ RUN      ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture
+[       OK ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture (6 ms)
+[ RUN      ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration
+[       OK ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration (2 ms)
+[ RUN      ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit
+[       OK ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit (35 ms)
+[ RUN      ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork
+[       OK ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork (116 ms)
+[ RUN      ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline
+[       OK ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline (10 ms)
+[ RUN      ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix
+[       OK ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix (25 ms)
+[ RUN      ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure
+[       OK ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure (2 ms)
+[ RUN      ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback
+[       OK ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback (4374 ms)
+[----------] 17 tests from Stage18Session (9051 ms total)
+
+[----------] Global test environment tear-down
+[==========] 17 tests from 1 test suite ran. (9051 ms total)
+[  PASSED  ] 17 tests.
+{"accepted_generation_verified": false, "captures_in_complete_script": 1440, "data_kind": "SCRIPTED_NATIVE_SESSION_CONTROL_FLOW_ONLY", "durable_archive_custody_verified": false, "exact_native_definitions_checked": true, "execution_authority": false, "native_capture_envelope_executed": false, "native_cases": 17, "native_image_sha256": "7d519275fbaf27fda0d3ca8bac01d05c45b47718eb67cb111d38393e853b8d0b", "operational_window_started": false, "original_source_payloads_loaded": false, "phase18_authority": false, "physical_restoration_verified": false, "plots_in_complete_script": 16, "request_sha256": "cbff81d8633335a6baecbe902656fb304dc9bfa0ebf9024c897c64c39da44d01", "research_measurements": 0, "scripted_clock": true, "stand_commands": 0, "whole_process_memory_qualified": false}

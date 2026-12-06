@@ -1,0 +1,362 @@
+{
+  "affinity_cpu": 2,
+  "archive_profile_changed": false,
+  "compressed_frame_payload_bytes_read": 1288682,
+  "elapsed_ns": 2378977491,
+  "evidence_scope": "READ_ONLY_EXISTING_FRAME_SOFTWARE_COMPRESSION_TIMING_NOT_RESEARCH_MEASUREMENTS",
+  "execution_authority": false,
+  "joined_metadata": {
+    "measurement": {
+      "bytes": 36078183600,
+      "rows": 150325765
+    },
+    "warmup": {
+      "bytes": 180367266240,
+      "rows": 751530276
+    }
+  },
+  "library": {
+    "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+    "sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+    "version": "1.5.7"
+  },
+  "new_experiment_started": false,
+  "observed_at_utc": "2026-11-28T22:18:47.323933+00:00",
+  "original_files_written": 0,
+  "phase18_authority": false,
+  "raw_payload_transferred_to_pc": false,
+  "samples": [
+    {
+      "archive_name": "002476f69471f5281ee5b801c677f20ae24871109724f065f6679ac85ee76852.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 0,
+      "decoded_bytes": 1376256,
+      "levels": [
+        {
+          "compressed_bytes": 228978,
+          "compression_ns": 6559008,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true
+        },
+        {
+          "compressed_bytes": 226541,
+          "compression_ns": 33524825,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 221878,
+          "compression_ns": 139229572,
+          "level": 15,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 189391,
+          "compression_ns": 266500004,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        }
+      ],
+      "original_frame_bytes": 228978,
+      "phase": "measurement",
+      "source_archive_sha256": "b23b63d189ce1bdd141e8664ac424f1b84c7b7f3430aac4b4bd17c9f0aabe686",
+      "transformed_bytes_sha256": "fe83158c4eb0e2118ff56917cc927a87851fa78cba8a624fc49b4880416ed409",
+      "worker": "producer"
+    },
+    {
+      "archive_name": "002476f69471f5281ee5b801c677f20ae24871109724f065f6679ac85ee76852.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 1,
+      "decoded_bytes": 1376256,
+      "levels": [
+        {
+          "compressed_bytes": 228472,
+          "compression_ns": 5923136,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true
+        },
+        {
+          "compressed_bytes": 225290,
+          "compression_ns": 27926524,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 220757,
+          "compression_ns": 115086287,
+          "level": 15,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 189367,
+          "compression_ns": 218685093,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        }
+      ],
+      "original_frame_bytes": 228472,
+      "phase": "measurement",
+      "source_archive_sha256": "b23b63d189ce1bdd141e8664ac424f1b84c7b7f3430aac4b4bd17c9f0aabe686",
+      "transformed_bytes_sha256": "2f1e3c86eda93ee59909ece505a09322adfde2177c117b2d0da8e97c02e74e78",
+      "worker": "producer"
+    },
+    {
+      "archive_name": "007bf76a5871f37650feb9152157159e0432ebffaa88a3c67f142c5b1b95be72.cpfa",
+      "artifact_role": "S180_NODE_ORDER",
+      "block_index": 0,
+      "decoded_bytes": 65536,
+      "levels": [
+        {
+          "compressed_bytes": 29865,
+          "compression_ns": 495681,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true
+        },
+        {
+          "compressed_bytes": 28648,
+          "compression_ns": 2527793,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 26317,
+          "compression_ns": 8361815,
+          "level": 15,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 25780,
+          "compression_ns": 17493701,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        }
+      ],
+      "original_frame_bytes": 29865,
+      "phase": null,
+      "source_archive_sha256": "ea1fe52f97e0c6fa4e6f623b06a3a9d1b9a65cccc118957dd0d6918b89d73d99",
+      "transformed_bytes_sha256": "f0a23293e2025e16029aef85db32c1816786e04bf0074f56a6f16058844d7713",
+      "worker": null
+    },
+    {
+      "archive_name": "007bf76a5871f37650feb9152157159e0432ebffaa88a3c67f142c5b1b95be72.cpfa",
+      "artifact_role": "S180_NODE_ORDER",
+      "block_index": 1,
+      "decoded_bytes": 65536,
+      "levels": [
+        {
+          "compressed_bytes": 29792,
+          "compression_ns": 455278,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true
+        },
+        {
+          "compressed_bytes": 28609,
+          "compression_ns": 2495343,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 26032,
+          "compression_ns": 8187924,
+          "level": 15,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 25814,
+          "compression_ns": 17928862,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        }
+      ],
+      "original_frame_bytes": 29792,
+      "phase": null,
+      "source_archive_sha256": "ea1fe52f97e0c6fa4e6f623b06a3a9d1b9a65cccc118957dd0d6918b89d73d99",
+      "transformed_bytes_sha256": "5e35b86a18dad6b94ac87ace37b7f586f423a7f85d23e10ac34144c85da7cca9",
+      "worker": null
+    },
+    {
+      "archive_name": "0086baaff412b6b13d77c50d2fd573deed03f35039b2d6e9df3db8ec0c2008b2.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 0,
+      "decoded_bytes": 1048576,
+      "levels": [
+        {
+          "compressed_bytes": 161222,
+          "compression_ns": 3583806,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true
+        },
+        {
+          "compressed_bytes": 152749,
+          "compression_ns": 16424942,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 156419,
+          "compression_ns": 71641750,
+          "level": 15,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 127977,
+          "compression_ns": 149380897,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        }
+      ],
+      "original_frame_bytes": 161222,
+      "phase": "measurement",
+      "source_archive_sha256": "aea4e332de30541f25c4de2cb8dcb085a70ab5e8409854c54de07f252f0afd2c",
+      "transformed_bytes_sha256": "3e2825e99cc0abf061b165b52c19bc70a05d30f21949e138ad489170e7ed41b8",
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "0086baaff412b6b13d77c50d2fd573deed03f35039b2d6e9df3db8ec0c2008b2.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 1,
+      "decoded_bytes": 1048576,
+      "levels": [
+        {
+          "compressed_bytes": 160527,
+          "compression_ns": 3495116,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true
+        },
+        {
+          "compressed_bytes": 151511,
+          "compression_ns": 16423921,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 156284,
+          "compression_ns": 65229502,
+          "level": 15,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 128002,
+          "compression_ns": 149526323,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        }
+      ],
+      "original_frame_bytes": 160527,
+      "phase": "measurement",
+      "source_archive_sha256": "aea4e332de30541f25c4de2cb8dcb085a70ab5e8409854c54de07f252f0afd2c",
+      "transformed_bytes_sha256": "ce762e61885738c8c498e923c515930ecbab8c037d3afbbff7085da4339e0798",
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "00f70229b17f210babb4eca9e75b7f2d35d39f357b7c1f52b6683c47779b35a8.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 0,
+      "decoded_bytes": 1376256,
+      "levels": [
+        {
+          "compressed_bytes": 224251,
+          "compression_ns": 4792234,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true
+        },
+        {
+          "compressed_bytes": 220289,
+          "compression_ns": 23386747,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 216181,
+          "compression_ns": 115483455,
+          "level": 15,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 181542,
+          "compression_ns": 221627048,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        }
+      ],
+      "original_frame_bytes": 224251,
+      "phase": "warmup",
+      "source_archive_sha256": "402a35307ffae034458d50e16006fc04956bd29acfd0b6a1901d6ac36eb80b29",
+      "transformed_bytes_sha256": "dbfc69438cf5e0f7b7e5a32ecaef8c890d4088a51ec1ac0e75e0ac9b8ae0dc03",
+      "worker": "producer"
+    },
+    {
+      "archive_name": "00f70229b17f210babb4eca9e75b7f2d35d39f357b7c1f52b6683c47779b35a8.cpfa",
+      "artifact_role": "S180_PRIMARY_RAW",
+      "block_index": 1,
+      "decoded_bytes": 1376256,
+      "levels": [
+        {
+          "compressed_bytes": 225575,
+          "compression_ns": 4781415,
+          "level": 3,
+          "lossless_roundtrip": true,
+          "original_frame_identical": true
+        },
+        {
+          "compressed_bytes": 219711,
+          "compression_ns": 23502886,
+          "level": 9,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 215931,
+          "compression_ns": 101502258,
+          "level": 15,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        },
+        {
+          "compressed_bytes": 182074,
+          "compression_ns": 221930064,
+          "level": 19,
+          "lossless_roundtrip": true,
+          "original_frame_identical": false
+        }
+      ],
+      "original_frame_bytes": 225575,
+      "phase": "warmup",
+      "source_archive_sha256": "402a35307ffae034458d50e16006fc04956bd29acfd0b6a1901d6ac36eb80b29",
+      "transformed_bytes_sha256": "7a6552096bf916d63e3b855b99095970d271555883245d2909d5ea853fbf5f69",
+      "worker": "producer"
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-storage-frame-probe/1",
+  "source_family_report_sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+  "wall_cap_seconds": 60,
+  "whole_archive_reverification_performed": false
+}

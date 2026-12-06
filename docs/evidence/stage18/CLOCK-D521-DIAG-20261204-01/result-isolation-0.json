@@ -1,0 +1,104 @@
+{
+  "actual_campaign_root_cause_established": false,
+  "child_seconds": 30,
+  "compaction_condition": 0,
+  "compaction_restoration_verified": true,
+  "comparison_scope": "ISOLATION_CONTEXT_D521_WITH_SAME_PRIVATE_RUNTIME",
+  "config": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "evidence_root": "/var/lib/cpu-prefetch-stage18/diagnostics-d521/condition-0/isolation-01",
+    "lifecycle_seconds": 300,
+    "protected_work_ns": 90000000000,
+    "source_revision": "8cf26350b295f586ce94576b288a1cf131609770",
+    "stop_seconds": 60,
+    "unit_name": "cpu-prefetch-recovery-stage18-clock-diag-d521-0.service"
+  },
+  "controller_affinity_restored": true,
+  "core_sha256": "5671e794488aa2d82ee1f3c63e7542d82a5e7ddb747a810eb5ccb2e9e0ac0ce0",
+  "elapsed_ns": 916991323,
+  "errors": [],
+  "isolation": {
+    "captured_at_utc": "2026-12-04T12:35:06.053289+00:00",
+    "partition": {
+      "cgroup.events": "populated 0\nfrozen 0",
+      "cgroup.procs": "",
+      "cgroup.subtree_control": "",
+      "cgroup.type": "domain",
+      "cpuset.cpus": "0-2,8,16-18,24",
+      "cpuset.cpus.effective": "0-2,8,16-18,24",
+      "cpuset.cpus.exclusive": "0-2,8,16-18,24",
+      "cpuset.cpus.exclusive.effective": "0-2,8,16-18,24",
+      "cpuset.cpus.partition": "isolated",
+      "cpuset.mems": "0-1",
+      "cpuset.mems.effective": "0-1"
+    },
+    "root": {
+      "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+      "cgroup.subtree_control": "cpuset cpu memory pids",
+      "cpuset.cpus.effective": "3-7,9-15,19-23,25-31",
+      "cpuset.cpus.isolated": "0-2,8,16-18,24",
+      "cpuset.mems.effective": "0-1"
+    },
+    "supervisor_affinity": [
+      3
+    ],
+    "validation": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "control_identities": {
+        "cpuset.cpus": [
+          29,
+          1316244
+        ],
+        "cpuset.cpus.effective": [
+          29,
+          1316246
+        ],
+        "cpuset.cpus.exclusive": [
+          29,
+          1316249
+        ],
+        "cpuset.cpus.partition": [
+          29,
+          1316248
+        ],
+        "cpuset.mems.effective": [
+          29,
+          1316247
+        ]
+      },
+      "cpus": "0-2,8,16-18,24",
+      "effective": "0-2,8,16-18,24",
+      "exclusive": "0-2,8,16-18,24",
+      "exclusive_effective": "0-2,8,16-18,24",
+      "mems_effective": "0-1",
+      "outside_effective": {
+        "init.scope": "3-7,9-15,19-23,25-31",
+        "system.slice": "3-7,9-15,19-23,25-31",
+        "user.slice": "3-7,9-15,19-23,25-31"
+      },
+      "partition": "isolated",
+      "partition_path": "/sys/fs/cgroup/cpu-prefetch-recovery-stage18-clock-diag-d521-0.service/reserved",
+      "root_effective": "3-7,9-15,19-23,25-31",
+      "root_isolated": "0-2,8,16-18,24",
+      "root_subtree_control": "cpuset cpu memory pids",
+      "supervisor_affinity": [
+        3
+      ],
+      "unit_subtree_control": "cpuset"
+    }
+  },
+  "leader_reaped": true,
+  "observed_compaction": "0",
+  "prepare_seconds": 60,
+  "qualification_authority": false,
+  "reap_seconds": 5,
+  "restoration_verified": true,
+  "restore_deadline_monotonic_ns": 2824301284812633,
+  "restore_seconds": 60,
+  "returncode": 0,
+  "scientific_execution_authority": false,
+  "status": "DIAGNOSTIC_RESTORED",
+  "stderr": "",
+  "stdout": "{\"diagnostic_only\":true,\"qualification_authority\":false,\"samples\":[{\"cpu\":0,\"before_status\":0,\"after_status\":0,\"minor_faults\":0,\"major_faults\":0,\"voluntary_switches\":0,\"involuntary_switches\":0,\"sample_count\":10000001,\"sampling_span_picoseconds\":257190800000,\"gaps\":[],\"gaps_above_10us\":0},{\"cpu\":1,\"before_status\":0,\"after_status\":0,\"minor_faults\":0,\"major_faults\":0,\"voluntary_switches\":0,\"involuntary_switches\":0,\"sample_count\":10000001,\"sampling_span_picoseconds\":257263188000,\"gaps\":[],\"gaps_above_10us\":0}],\"p99999_picoseconds\":[2425000,2952000]}\n",
+  "unreaped_command_pids": []
+}

@@ -1,0 +1,10 @@
+{
+  "authenticated_stand_package": "/opt/cpu-prefetch-s180-service-6",
+  "path": "build/stage17-s180-repair-prep/d378-service.tar",
+  "profile_sha256": "7b8b09806434a75cd1fa2a11a72f10dc21ad0794fb2d336e74d01e0ab5b1ad17",
+  "raw_data_removed": false,
+  "recorded_at_utc": "2026-11-25T17:18:32.508788+00:00",
+  "sha256": "5798a91854c6ac335eeb36cca8d81a4031916e03cf3e957703b64b4216b753b9",
+  "size_bytes": 13260800,
+  "status": "VERIFIED_REDUNDANT_PC_TRANSPORT_REMOVED"
+}

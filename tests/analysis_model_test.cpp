@@ -4,6 +4,7 @@
 #include "cpu_prefetch/protocol/json.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -470,6 +471,97 @@ TEST(AnalysisDesign, FrozenModelIsFullRankAndContrastRegistriesAreExact) {
   EXPECT_EQ(analysis::stage_a_design_rank(), 40U);
   EXPECT_EQ(orchestration::h1_contrast_ids().size(), 7U);
   EXPECT_EQ(orchestration::h2_contrast_ids().size(), 20U);
+}
+
+TEST(AnalysisDesign, EveryCellCoefficientMatchesTheProtocolContrastDefinitions) {
+  // A unit response in each cell exposes all 27*180 coefficients. These
+  // closed-form weights come from specification 10.3, not the effect helpers.
+  for (const auto& [package, hardware, placement, working_set, load] :
+       orchestration::expected_stage_a_cells()) {
+    analysis::CompleteBlockResponse block{id<protocol::BlockId>("contrast-unit-basis"),
+                                          protocol::BlockRole::h3_train,
+                                          {}};
+    for (const auto& [g, h, p, w, a] : orchestration::expected_stage_a_cells()) {
+      const auto selected = g == package && h == hardware && p == placement &&
+                            w == working_set && a == load;
+      block.cells.push_back({g, h, p, w, a, selected ? 1.0 : 0.0});
+    }
+    const auto r0 = package == protocol::QueuePackage::r0 ? 1.0 : 0.0;
+    const auto r1 = package == protocol::QueuePackage::r1 ? 1.0 : 0.0;
+    const auto r2 = package == protocol::QueuePackage::r2 ? 1.0 : 0.0;
+    const auto l0 = package == protocol::QueuePackage::l0 ? 1.0 : 0.0;
+    const auto l1 = package == protocol::QueuePackage::l1 ? 1.0 : 0.0;
+    const auto hsign = hardware == protocol::RequestedHardwareState::h1 ? 1.0 : -1.0;
+    const std::array expected_h1{(r1 - r0 - l1 + l0) / 36.0,
+                                 (r2 - r0 - l1 + l0) / 36.0,
+                                 hsign * (l0 - r0) / 18.0,
+                                 hsign * (r1 - r0) / 18.0,
+                                 hsign * (r2 - r0) / 18.0,
+                                 hsign * (l1 - l0) / 18.0,
+                                 (r2 - r1) / 36.0};
+    const auto h1 = analysis::h1_block_contrasts(block);
+    ASSERT_TRUE(h1);
+    ASSERT_EQ(h1.value().size(), expected_h1.size());
+    for (std::size_t j = 0U; j < expected_h1.size(); ++j) {
+      EXPECT_NEAR(h1.value()[j], expected_h1[j], 1e-14);
+    }
+    const auto w12 =
+        working_set == protocol::WorkingSetClass::llc_resident
+            ? 1.0
+            : (working_set == protocol::WorkingSetClass::l2_resident ? -1.0 : 0.0);
+    const auto w23 =
+        working_set == protocol::WorkingSetClass::beyond_llc
+            ? 1.0
+            : (working_set == protocol::WorkingSetClass::llc_resident ? -1.0 : 0.0);
+    const auto a12 = load == protocol::LoadLevel::l050
+                         ? 1.0
+                         : (load == protocol::LoadLevel::l025 ? -1.0 : 0.0);
+    const auto a23 = load == protocol::LoadLevel::l075
+                         ? 1.0
+                         : (load == protocol::LoadLevel::l050 ? -1.0 : 0.0);
+    const std::array context_weights{
+        (placement == protocol::Placement::far ? 1.0 : -1.0) / 9.0, w12 / 6.0,
+        w23 / 6.0, a12 / 6.0, a23 / 6.0};
+    const std::array effect_weights{hsign / 5.0, (r1 - r0) / 2.0, (r2 - r0) / 2.0,
+                                    (l1 - l0) / 2.0};
+    const auto h2 = analysis::h2_block_contrasts(block);
+    ASSERT_TRUE(h2);
+    ASSERT_EQ(h2.value().size(), 20U);
+    std::size_t j = 0U;
+    for (const auto context : context_weights) {
+      for (const auto effect : effect_weights) {
+        EXPECT_NEAR(h2.value()[j], context * effect, 1e-14);
+        ++j;
+      }
+    }
+  }
+}
+
+TEST(AnalysisDesign, MissingOrDuplicatedCellCannotRenormalizeAContrast) {
+  analysis::CompleteBlockResponse block{
+      id<protocol::BlockId>("contrast-incomplete"), protocol::BlockRole::h3_train, {}};
+  for (const auto& [g, h, p, w, a] : orchestration::expected_stage_a_cells()) {
+    block.cells.push_back({g, h, p, w, a, 1.0});
+  }
+  const auto saved = block.cells.back();
+  block.cells.pop_back();
+  EXPECT_FALSE(analysis::h1_block_contrasts(block));
+  EXPECT_FALSE(analysis::h2_block_contrasts(block));
+  block.cells.push_back(block.cells.front());
+  EXPECT_FALSE(analysis::h1_block_contrasts(block));
+  EXPECT_FALSE(analysis::h2_block_contrasts(block));
+  block.cells.back() = saved;
+  std::reverse(block.cells.begin(), block.cells.end());
+  const auto h1 = analysis::h1_block_contrasts(block);
+  const auto h2 = analysis::h2_block_contrasts(block);
+  ASSERT_TRUE(h1);
+  ASSERT_TRUE(h2);
+  for (const auto value : h1.value()) {
+    EXPECT_DOUBLE_EQ(value, 0.0);
+  }
+  for (const auto value : h2.value()) {
+    EXPECT_DOUBLE_EQ(value, 0.0);
+  }
 }
 
 TEST(AnalysisPrecision, SelectsOnlyFromCompleteProspectiveFamilies) {

@@ -1,0 +1,53 @@
+{
+  "all_profiles_complete_block_reconstruction_passed": true,
+  "canonical_bytes": 2222380392,
+  "control_growth_sensitivity_fits_four_illustrative_extra_blocks": false,
+  "custody_profile_cases_passed": 38,
+  "elapsed_seconds": 86.775955011,
+  "level3_published_size_matches": true,
+  "lowest_tested_level_crossing_fixed_control_illustrative_capacity": 7,
+  "new_durable_candidate_container_publication_verified": false,
+  "new_research_measurements": 0,
+  "old_files_changed": false,
+  "phase18_authority": false,
+  "pilot_count_selected": false,
+  "production_default_changed": false,
+  "profiles": [
+    {
+      "call_time_ratio_vs_level3": 1.0,
+      "component_accounted_container_bytes": 126654248,
+      "compression_call_seconds": 4.106774513,
+      "level": 3,
+      "reduction_vs_level3_percent": 0.0
+    },
+    {
+      "call_time_ratio_vs_level3": 1.6882635596506634,
+      "component_accounted_container_bytes": 121909331,
+      "compression_call_seconds": 6.933317758,
+      "level": 5,
+      "reduction_vs_level3_percent": 3.746354405736163
+    },
+    {
+      "call_time_ratio_vs_level3": 3.0207937620460243,
+      "component_accounted_container_bytes": 116397481,
+      "compression_call_seconds": 12.405718831,
+      "level": 7,
+      "reduction_vs_level3_percent": 8.098241600234369
+    },
+    {
+      "call_time_ratio_vs_level3": 4.131394528063781,
+      "component_accounted_container_bytes": 115060649,
+      "compression_call_seconds": 16.966705751,
+      "level": 9,
+      "reduction_vs_level3_percent": 9.153738767609276
+    }
+  ],
+  "raw_payload_transferred": false,
+  "registered_suites_passed": 6,
+  "schema_version": "cpu-prefetch-stage18-primary-comparison-summary/1",
+  "source_archive_blocks": 1834,
+  "source_archives": 4,
+  "source_capture": 0,
+  "status": "WHOLE_CAPTURE_SOFTWARE_COMPARISON_PASSED",
+  "whole_campaign_budget_qualified": false
+}

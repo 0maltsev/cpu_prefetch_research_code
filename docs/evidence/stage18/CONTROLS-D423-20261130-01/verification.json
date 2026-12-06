@@ -1,0 +1,56 @@
+{
+  "analysis_scope": "SOFTWARE_ONLY_CONSTRUCTED_NATIVE_OBSERVATIONS_AND_EXPLICIT_TINY_SOURCE_RATE",
+  "base_revision": "5cba527",
+  "environment": {
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools"
+  },
+  "execution_authority": false,
+  "final_checks": [
+    {
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/ctest --test-dir build/stage17-s180-native/dev-gcc16 --output-on-failure --no-tests=error -R '^(analysis.stage18_pilot_(controls|input|lifecycle)_v1|analysis.stage18_control_reader_v1|runner.s180_capture_(controls|validation)_v1)$'",
+      "exit_code": 0,
+      "log": "normal-final.log",
+      "name": "six registered regression suites",
+      "seconds": 187.18
+    },
+    {
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/ctest --test-dir build/stage17-s180-native/dev-gcc16 --output-on-failure --no-tests=error -R '^analysis.stage18_pilot_controls_v1$'",
+      "exit_code": 0,
+      "log": "python-debug-final.log",
+      "name": "18-case registered controls suite under debug allocation",
+      "seconds": 90.11
+    },
+    {
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/cmake --build build/stage17-s180-native/dev-gcc16 --target format-check protocol-check schema-fixture-check canonical-check",
+      "exit_code": 0,
+      "log": "repository-checks.log",
+      "name": "format/protocol/schema/canonical checks"
+    },
+    {
+      "evidence": "schema-check.json",
+      "exit_code": 0,
+      "name": "three software receipts plus failure receipt and46 schema mutants"
+    },
+    {
+      "evidence": "test-registry.json",
+      "exit_code": 0,
+      "name": "CTest registration"
+    }
+  ],
+  "initial_debug_selection": {
+    "exit_code": 8,
+    "log": "python-debug-selection-initial.log",
+    "reason": "Selection occurred before CMake reconfiguration; corrected registered run passed."
+  },
+  "new_native_sanitizer_claim": false,
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "python_debug_environment": {
+    "PYTHONDEVMODE": "1",
+    "PYTHONMALLOC": "debug"
+  },
+  "research_measurements": 0,
+  "stand_commands": 0,
+  "status": "PASS_WITH_UNCHANGED_HISTORICAL_DOCUMENT_BASELINE"
+}

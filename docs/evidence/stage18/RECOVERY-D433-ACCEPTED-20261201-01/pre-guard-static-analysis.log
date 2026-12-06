@@ -1,0 +1,150 @@
+[1/3] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_hardware.cpp.
+31 warnings generated.
+[2/3] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_recovery.cpp.
+62 warnings generated.
+[3/3] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp.
+180 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:555:19: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  555 |                   r.recovery_begin->absolute_nanoseconds,
+      |                   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1893:57: note: expanded from macro 'EXPECT_GE'
+ 1893 |   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperGE, val1, val2)
+      |                                                         ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:36: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |                                    ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:39: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |                                       ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:52: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                                    ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:558:19: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  558 |                   r.recovery_begin->absolute_nanoseconds,
+      |                   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1895:57: note: expanded from macro 'EXPECT_GT'
+ 1895 |   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperGT, val1, val2)
+      |                                                         ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:36: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |                                    ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:39: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |                                       ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:52: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                                    ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:561:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  561 |               r.application_begin->absolute_nanoseconds);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1889:63: note: expanded from macro 'EXPECT_LE'
+ 1889 |   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperLE, val1, val2)
+      |                                                               ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:40: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |                                        ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:43: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |                                           ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:52: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                                    ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:562:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  562 |     EXPECT_LE(r.application_begin->absolute_nanoseconds,
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1889:57: note: expanded from macro 'EXPECT_LE'
+ 1889 |   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperLE, val1, val2)
+      |                                                         ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:36: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |                                    ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:39: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |                                       ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:52: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                                    ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:563:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  563 |               r.application_end->absolute_nanoseconds);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1889:63: note: expanded from macro 'EXPECT_LE'
+ 1889 |   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperLE, val1, val2)
+      |                                                               ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:40: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |                                        ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:43: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |                                           ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:52: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                                    ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:626:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  626 |   EXPECT_EQ(begin->status, cpu_prefetch::timing::ClockReadStatus::call_failed);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:645:17: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  645 |                 r.recovery_begin->absolute_nanoseconds,
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1891:57: note: expanded from macro 'EXPECT_LT'
+ 1891 |   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperLT, val1, val2)
+      |                                                         ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:36: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |                                    ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:39: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |                                       ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:52: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                                    ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:649:17: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  649 |                 r.recovery_begin->absolute_nanoseconds,
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1893:57: note: expanded from macro 'EXPECT_GE'
+ 1893 |   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperGE, val1, val2)
+      |                                                         ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:36: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |                                    ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:39: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |                                       ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:52: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                                    ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:667:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  667 |   EXPECT_EQ(before->status, cpu_prefetch::timing::ClockReadStatus::call_failed);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:729:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  729 |   EXPECT_EQ(lower->absolute_nanoseconds, application->absolute_nanoseconds);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:729:42: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  729 |   EXPECT_EQ(lower->absolute_nanoseconds, application->absolute_nanoseconds);
+      |                                          ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:730:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  730 |   EXPECT_GT(call_begin->absolute_nanoseconds, application_end->absolute_nanoseconds);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:730:47: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  730 |   EXPECT_GT(call_begin->absolute_nanoseconds, application_end->absolute_nanoseconds);
+      |                                               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:742:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  742 |   EXPECT_EQ(end->absolute_nanoseconds, 1U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_hardware_test.cpp:764:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  764 |   EXPECT_EQ(r.restore_begin->status,
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:63: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |                                                               ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:36: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |                                    ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:39: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |                                       ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:52: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                                    ^~~~~~~~~~
+Suppressed 165 warnings (162 in non-user code, 3 with check filters).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+15 warnings treated as errors

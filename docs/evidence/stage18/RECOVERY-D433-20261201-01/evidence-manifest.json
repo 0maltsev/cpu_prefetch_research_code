@@ -1,0 +1,96 @@
+{
+  "base_revision": "26f2d62",
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "PLAN.md",
+      "sha256": "b0ead091ceb2fa4205fc56839b3fb65f1dedea4be52f33a064305c068692593b",
+      "size_bytes": 197057
+    },
+    {
+      "path": "README.md",
+      "sha256": "67c64dd859b4eb0269584e92329b678d14056bfb115cef99dc0822763bd274f1",
+      "size_bytes": 203969
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "4afb573b9c2d10544673e7238abf70d218bf1fab26b3c7184a9672f638c7c706",
+      "size_bytes": 222886
+    },
+    {
+      "path": "config/stage18/proposals/d433-recovery-order-v1.json",
+      "sha256": "f84fa7356ae8e73dd851602b028f3e829161966e6218bc15d928a7e589052fd8",
+      "size_bytes": 12339
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "9b4a7bfc908d4657d3a48b5466ff20ca2d688e2e70b787e6e5f75f37e963bade",
+      "size_bytes": 28408
+    },
+    {
+      "path": "docs/decisions/0433-stage18-prospective-recovery-order-proposal.md",
+      "sha256": "a8e80350c568f901f51c194b7a7aa4a1dce4946e3398e15b3cae85fc90c4de9f",
+      "size_bytes": 6466
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/REPORT.md",
+      "sha256": "400e3d9228fe479dbda9c0f64d0b2bb475d879bf4e8db2f0a8eb079eb300b969",
+      "size_bytes": 4249
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/before.json",
+      "sha256": "2fa2dc088f984a55ed9f2cf8ca5a0bfba14336947fffd614f1dacfd9b1f0d79c",
+      "size_bytes": 298
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/document-scope.json",
+      "sha256": "8e3e9775c625aacc2556e9b1c9bdc0e946c43fe826a06ab5ead939638a1ea941",
+      "size_bytes": 2229
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/manuscript-recovery-extract.txt",
+      "sha256": "d8fda913c6f69bd908d363773794a8021dc54aedcec2a92b0451f7eda8b30a76",
+      "size_bytes": 359
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/repository-checks-result.json",
+      "sha256": "bbe8049c3a6325d07dc5f431a9e158fe403f6686d2a3cc5794e0141220d7be3a",
+      "size_bytes": 356
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/repository-checks.log",
+      "sha256": "8f9d3331d9e29fee4ec4ee4082d12130c5a618f4edbe37ba9185fb6967ab55d6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/review-bindings.json",
+      "sha256": "252975bd40d2104d384c1f91da2768343fce2b87c2f77b60befa4d44249f0c73",
+      "size_bytes": 1060
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/source-bindings.json",
+      "sha256": "db029ba03abdc8df86f19a3bec66c3860308ce9433309ba7b04ffbbdd423f496",
+      "size_bytes": 29225
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/verification.json",
+      "sha256": "6b5c31caeeba10400c4582df32de20dd7bd42cca91cbb521e0d228a2724e9553",
+      "size_bytes": 1437
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-20261201-01/verify_packet.py",
+      "sha256": "6da8c590abdae8c2a896b9b93fea271637eac9b24c3f6de885e22cf9aaae28da",
+      "size_bytes": 6727
+    },
+    {
+      "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-RECOVERY-ORDER-v1.md",
+      "sha256": "371471dbdb2a521283072002191f3e945ebae323fae05f1e7e466cc267b81451",
+      "size_bytes": 2986
+    }
+  ]
+}

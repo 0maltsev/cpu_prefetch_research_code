@@ -1,0 +1,23 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 218: analysis.stage18_publication.Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings
+1/6 Test #218: analysis.stage18_publication.Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings ...........   Passed    0.04 sec
+    Start 219: analysis.stage18_publication.Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold
+2/6 Test #219: analysis.stage18_publication.Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold ...........   Passed    0.24 sec
+    Start 220: analysis.stage18_publication.Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware
+3/6 Test #220: analysis.stage18_publication.Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware ................   Passed    0.04 sec
+    Start 221: analysis.stage18_publication.Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites
+4/6 Test #221: analysis.stage18_publication.Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites ...   Passed    0.03 sec
+    Start 222: analysis.stage18_publication.Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites
+5/6 Test #222: analysis.stage18_publication.Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites ..............   Passed    0.03 sec
+    Start 223: analysis.stage18_publication.Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals
+6/6 Test #223: analysis.stage18_publication.Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals ......   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Label Time Summary:
+analysis       =   0.42 sec*proc (6 tests)
+pilot          =   0.42 sec*proc (6 tests)
+publication    =   0.42 sec*proc (6 tests)
+synthetic      =   0.42 sec*proc (6 tests)
+
+Total Test time (real) =   0.44 sec

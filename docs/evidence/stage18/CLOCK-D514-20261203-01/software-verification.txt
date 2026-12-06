@@ -1,0 +1,63 @@
+Clock qualification active pacing, actual-start anchoring, and diagnostics
+Software verification handoff, 2026-12-03
+Working directory: /home/omaltsev/research/cpu_prefetch_research_code
+Compiler: provisioned GCC 16.1.1 20260430 with libstdc++
+
+Final source SHA256:
+b14fc315611cc6ce57f20cffafba32a98fc3ba30fdbfecd276bba2357f79ecfd  include/cpu_prefetch/qualification/q15_clock_pair_qualification.hpp
+39dcce3a9b8ced9ecba94d01b4c4b0cebca82ea24c610965b5cce79c830b9d08  include/cpu_prefetch/timing/cross_core_exchange.hpp
+b7b17c1dd50601616164b3b80dc4a2cd970b58ddf821207c6da0048c4722b5fe  src/qualification/q15_clock_pair_qualification.cpp
+c79cfd164c8eeb54c415caf47f12479b17fed835aaf1919bbbd601157c8c434a  tests/q15_clock_pair_qualification_test.cpp
+25290ecd3b92562a2b5920854271da904b6f4d4cd17a6ae3267c5113ca443a59  tests/timing_model_test.cpp
+3ca6e5419ec590eff4235995dce87c321507a2401fea740bce40ba06dd077a5c  tools/q15_clock_qualification_tool_main.cpp
+
+Authorized behavior:
+CrossCoreExchangeTimeoutPolicy adds named active_wait=false as its third field. Existing default, one-field, and two-field aggregate initializers retain the legacy behavior. Active fallback uses PAUSE in place of its 1 ms sleep and still checks the same now()-start >= max_wait_ticks predicate. Its initial fast-spin path and the 2,000,000,000 iteration production limit are unchanged.
+Only the clock qualification collector opts in in production: both initiator and responder explicitly pass active_wait=true, the original fast-spin constant, and the original nanosecond wall budget. Its inter-window initiator pacing now uses the existing X86PauseRelax mapping. Later window targets use the first recorded actual start, preserving the required 60-second recorded span and original spacing/counts.
+The pair result retains actual starts after capture/evaluation. CLI output adds two direction summaries and six window lines after capture, exposing starts/span, counts, bounds/width/midpoints, causal regressions, drift, and existing flags. Raw schema and gate interpretation are unchanged. Maximum-number diagnostic fixture remains 3032 bytes within reserved 8192-byte headroom under the existing 16384-byte supervisor console cap.
+
+CPU and authority scope:
+This is an opt-in high-CPU clock qualification path: the two selected endpoints remain runnable during inter-window pacing and wall-time fallback. Polling frequency and CPU occupancy increase; captured per-core delta counts and cross-core exchange counts do not. Existing wall/supervision allocations remain in force; no extension, retry, extra window, or extra exchange is added.
+The actual child placement code sets no RLIMIT_CPU. This patch adds no CPU limit setter and changes no inherited resource limits, cpuset, IRQ routing, governor, hardware-prefetch state, or other OS setting. The existing native experiment worker source and qualified worker image are unchanged; no old worker image was rebuilt. Existing callers stay in legacy mode unless they explicitly opt in.
+No timeout-clock error redesign is included. Timing evaluator source/header are unchanged. Per-core capture, including prime placement, allocation/prefaulting, phase barriers, sampling loop, and observations, is byte-identical to HEAD. No new inline comments were added.
+
+Scientific interpretation:
+Main reports a separate prepatch active-pacing diagnostic with all six interval bounds/widths passing, causal/drift checks passing, and first-to-last spans short by 513/48 ns. This report does not relabel that diagnostic as accepted qualification. The anchored-start regression repairs the proven span edge case; fresh qualification of a newly built clean image remains a separate task.
+
+Fresh checks:
+Normal: 21/21 pair tests plus 11/11 TimingCrossCoreExchange tests; CLI self-test PASS with clock=NOT_READ, threads=NOT_PINNED, device=NOT_OPENED.
+ASan+UBSan: 32/32 across the same two focused suites, no findings.
+TSan: 32/32 across the same two focused suites, no findings.
+No test hit its 45-second bound; CLI self-test stayed within 30 seconds. LeakSanitizer is disabled under the prescribed managed ptrace boundary; UBSan/TSan halt on first finding. No new suppressions.
+The five new cross-core tests cover opt-in/default compatibility and the 2-billion default, deterministically delayed active-fallback payload success, exact wall-tick timeout with repeated ticks, immediate failure with no wall budget, and both endpoint paths through active fallback.
+The 21 pair tests retain conversion/overflow/failure tests, early barrier dropout, phase ordering, actual-start retention, delayed-first-start regression, bounded diagnostics, and reduced near/far software integration.
+The delayed-first regression failed with the original phase-start target arithmetic before repair. Original failure log: /tmp/clock-anchor-regression-before.log. Previous anchor-only verification: /tmp/clock-anchor-verification.txt; its source hashes predate this active-pacing extension.
+
+Normal build, exit 0:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib:$PWD/build/ext007-runtime-20261101/root/usr/lib" cmake --build --preset dev-gcc --target cpu_prefetch_q15_clock_pair_qualification_tests cpu_prefetch_timing_tests cpu_prefetch_q15_clock_qualification_tool -j 2 > /tmp/clock-active-dev-build.log 2>&1
+Final timing-test rebuild after bounding the synthetic test clock fixture, exit 0:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib:$PWD/build/ext007-runtime-20261101/root/usr/lib" cmake --build --preset dev-gcc --target cpu_prefetch_timing_tests -j 2 > /tmp/clock-active-timing-rebuild.log 2>&1
+
+Normal pair tests, exit 0, 21/21:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib:$PWD/build/ext007-runtime-20261101/root/usr/lib" timeout 45s build/dev-gcc/cpu_prefetch_q15_clock_pair_qualification_tests --gtest_output=xml:/tmp/clock-active-dev-pair.xml > /tmp/clock-active-dev-pair.log 2>&1
+Normal cross-core tests, exit 0, 11/11:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib:$PWD/build/ext007-runtime-20261101/root/usr/lib" timeout 45s build/dev-gcc/cpu_prefetch_timing_tests '--gtest_filter=TimingCrossCoreExchange.*' --gtest_output=xml:/tmp/clock-active-dev-cross.xml > /tmp/clock-active-dev-cross.log 2>&1
+An earlier unquoted filter invocation was rejected by zsh glob expansion before test execution; quoting it resolved the command issue.
+CLI self-test, exit 0:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib:$PWD/build/ext007-runtime-20261101/root/usr/lib" timeout 30s build/dev-gcc/cpu_prefetch_q15_clock_qualification_tool --self-test > /tmp/clock-active-cli-self-test.log 2>&1
+
+Isolated sanitizer fixture provenance:
+python3 /tmp/extract-clock-active-cross-core-tests.py
+The extractor copies all 11 TimingCrossCoreExchange test bodies verbatim from current tests/timing_model_test.cpp, plus its existing optional-value helper and required aliases/includes, into /tmp/clock-active-cross-core-tests.cpp. No repository test file is generated or replaced. Provenance and source/destination hashes: /tmp/clock-active-cross-core-extraction.json. The same 11 cases were also executed directly from the normal CMake timing-test target.
+
+ASan+UBSan compile, exit 0:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib" build/ext007-toolchain-20261101/root/usr/bin/g++ -std=c++20 -g -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude -isystem build/ext007-toolchain-20261101/root/usr/include src/qualification/q15_clock_pair_qualification.cpp src/timing/clock.cpp src/timing/qualification.cpp src/timing/cross_core_exchange.cpp src/platform/owner_mapping.cpp tests/q15_clock_pair_qualification_test.cpp /tmp/clock-active-cross-core-tests.cpp -Lbuild/ext007-toolchain-20261101/root/usr/lib -Wl,-rpath,"$PWD/build/ext007-toolchain-20261101/root/usr/lib" -lgtest_main -lgtest -pthread -ldl -o /tmp/clock-active-asan-tests > /tmp/clock-active-asan-build.log 2>&1
+ASan+UBSan tests, exit 0, 32/32:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib" ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 timeout 45s /tmp/clock-active-asan-tests --gtest_output=xml:/tmp/clock-active-asan-tests.xml > /tmp/clock-active-asan-tests.log 2>&1
+
+TSan compile, exit 0:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib" build/ext007-toolchain-20261101/root/usr/bin/g++ -std=c++20 -g -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -fsanitize=thread -fno-omit-frame-pointer -Iinclude -isystem build/ext007-toolchain-20261101/root/usr/include src/qualification/q15_clock_pair_qualification.cpp src/timing/clock.cpp src/timing/qualification.cpp src/timing/cross_core_exchange.cpp src/platform/owner_mapping.cpp tests/q15_clock_pair_qualification_test.cpp /tmp/clock-active-cross-core-tests.cpp -Lbuild/ext007-toolchain-20261101/root/usr/lib -Wl,-rpath,"$PWD/build/ext007-toolchain-20261101/root/usr/lib" -lgtest_main -lgtest -pthread -ldl -o /tmp/clock-active-tsan-tests > /tmp/clock-active-tsan-build.log 2>&1
+TSan tests, exit 0, 32/32:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib" TSAN_OPTIONS=halt_on_error=1 timeout 45s /tmp/clock-active-tsan-tests --gtest_output=xml:/tmp/clock-active-tsan-tests.xml > /tmp/clock-active-tsan-tests.log 2>&1
+
+Whitespace and no-new-namespace-comments formatting checks pass for all six owned changed files. No protocol, ADR, operator, profile, source bank, stand setting, or native worker edits were made by this task. Other concurrent changes belong to main and were preserved. No clean Release image, full stand qualification, new experiment, deployment, or commit was performed. All builds and test processes are finished.

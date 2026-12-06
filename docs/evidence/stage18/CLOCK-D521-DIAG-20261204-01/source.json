@@ -1,0 +1,7 @@
+{
+  "diagnostic_sha256": "e22cf30abe5c580532949d717832458103bc950844107832da3145cb84bdff14",
+  "full_clock_qualification": false,
+  "original_sha256": "d8ee823aeedc7048c7dc6d4f5ce4ccf8e36b833abb69be824fa0cc03c0ac6c43",
+  "original_source": "/home/omaltsev/research/cpu_prefetch_research_code/src/qualification/q15_clock_pair_qualification.cpp",
+  "scientific_execution_authority": false
+}

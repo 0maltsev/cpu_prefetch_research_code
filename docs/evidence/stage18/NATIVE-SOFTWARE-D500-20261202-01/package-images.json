@@ -1,0 +1,119 @@
+{
+  "cpu_prefetch_q15_clock_qualification_tool": {
+    "embedded_revision_literal_observed": false,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_clock_qualification_tool",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "44b495c4fa4f1d3607f794c191790ef1174407fe8554ee5b90883c1d3c9fd460",
+    "size_bytes": 478656,
+    "source_clean": true
+  },
+  "cpu_prefetch_q15_qualification_evidence_tool": {
+    "embedded_revision_literal_observed": true,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_qualification_evidence_tool",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "b2ab492644a5e44d54260d5616f652640b86af59342db0bd4dd18be36650b5c1",
+    "size_bytes": 700592,
+    "source_clean": true
+  },
+  "cpu_prefetch_q15_tool": {
+    "embedded_revision_literal_observed": true,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_tool",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "4ba3309a4a430fa5fb105cfe7a0279bdec65989f8eeffcfdf01c679c78e2343b",
+    "size_bytes": 1141216,
+    "source_clean": true
+  },
+  "cpu_prefetch_runner": {
+    "embedded_revision_literal_observed": true,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_runner",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "0dbc64b2d57dceb952de3a6dfb3c32338204acb1f658c0bc461522203068cee2",
+    "size_bytes": 6161240,
+    "source_clean": true
+  },
+  "cpu_prefetch_stage18_pilot_exact_tool": {
+    "embedded_revision_literal_observed": false,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_pilot_exact_tool",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "549f6f32e7809e0e054ecd4f05b6c3350aa68e7e8097b6e6e9a88d32c3fbea5f",
+    "size_bytes": 1902568,
+    "source_clean": true
+  },
+  "cpu_prefetch_stage18_pilot_layout_tool": {
+    "embedded_revision_literal_observed": false,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_pilot_layout_tool",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "1abe7b08b75f6142dac89a8e59eb2662851b6edef4d07d6c60457a9fb836f9aa",
+    "size_bytes": 1877152,
+    "source_clean": true
+  },
+  "cpu_prefetch_stage18_pilot_sources_tool": {
+    "embedded_revision_literal_observed": false,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_pilot_sources_tool",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "3d200680a76d8effe1445083b010a18fe5baacd29bf626cbaa2c198d4eb77412",
+    "size_bytes": 200984,
+    "source_clean": true
+  },
+  "cpu_prefetch_stage18_worker": {
+    "embedded_revision_literal_observed": true,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_worker",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "e45a44a66c8080d173b8e8cb2fb337b69c9d0168c5744130a2726cf2baf53fc8",
+    "size_bytes": 6997560,
+    "source_clean": true
+  },
+  "libcpu_prefetch_stage18_join_native.so": {
+    "embedded_revision_literal_observed": false,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_join_native.so",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "1d917cb395f843fa815997397b273ad2f07bb096901d8e3eee87fdde067b63bc",
+    "size_bytes": 15608,
+    "source_clean": true
+  },
+  "libcpu_prefetch_stage18_predictor_native.so": {
+    "embedded_revision_literal_observed": false,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_predictor_native.so",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "f5e687c4cd1e20feb475135c34d17fee9944b38e0d39a2156ae8fb1bb88db1f3",
+    "size_bytes": 15568,
+    "source_clean": true
+  },
+  "libcpu_prefetch_stage18_reference_join_native.so": {
+    "embedded_revision_literal_observed": false,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_reference_join_native.so",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "6c42faf841069ea51a69fc2c28884ae79e86ed11a3ff64074e848a7cd0a69f25",
+    "size_bytes": 19936,
+    "source_clean": true
+  },
+  "libcpu_prefetch_stage18_reference_native.so": {
+    "embedded_revision_literal_observed": false,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_reference_native.so",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "1ee18042e2ad34b2ce145ab98670a6fc8617709bdaf7f0c76edf1429cd1ac213",
+    "size_bytes": 15208,
+    "source_clean": true
+  },
+  "libcpu_prefetch_stage18_zigzag_native.so": {
+    "embedded_revision_literal_observed": false,
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/libcpu_prefetch_stage18_zigzag_native.so",
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "revision_evidence": "current clean Release build graph and exact native input identities; unchanged objects may be reused. Runner additionally self-reports through identity CLI; this field does not invent an embedded/CLI revision for other images",
+    "sha256": "ea0b9750eee022b771277e330f129310e641d4ad69e015f2cc8e5cfee3b9e9cb",
+    "size_bytes": 19608,
+    "source_clean": true
+  }
+}

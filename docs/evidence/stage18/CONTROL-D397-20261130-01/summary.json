@@ -1,0 +1,45 @@
+{
+  "calculated_legacy_packed_heap_range_bytes": [
+    30146560,
+    79429632
+  ],
+  "canonical_control_bytes": 1033943072,
+  "conditional_legacy_control_limit_failure_contexts": [
+    "FAR_BEYOND_LLC_L050",
+    "FAR_L2_L050",
+    "FAR_LLC_L075",
+    "NEAR_L2_L050",
+    "NEAR_LLC_L075"
+  ],
+  "conditional_legacy_packed_limit_failure_contexts": [
+    "FAR_BEYOND_LLC_L050",
+    "FAR_BEYOND_LLC_L075",
+    "FAR_L2_L050",
+    "FAR_L2_L075",
+    "FAR_LLC_L075",
+    "NEAR_L2_L050",
+    "NEAR_LLC_L075"
+  ],
+  "conditional_raw_floor_max_bytes": 151877716920,
+  "elapsed_ns": 38069871107,
+  "execution_authority": false,
+  "nonarray_residual_bytes": 60626120,
+  "observed_control_extent_range_bytes": [
+    29900651,
+    85886343
+  ],
+  "page_array_fraction": {
+    "denominator": 1033943072,
+    "numerator": 973316952
+  },
+  "page_array_json_bytes": 973316952,
+  "peak_rss_bytes": 452501504,
+  "scientific_horizon_or_count_selected": false,
+  "source_bindings_sha256": "d7eec5080d131e5a99cb4f3b3e143357755731c202cb32306d70ec3eca272d2e",
+  "source_study_sha256": "232298b6a678a80247eae05d6cb3eee3aa1fd27832d31085452c516d6c379c70",
+  "status": "PASSED",
+  "verified_contexts": 18,
+  "verified_snapshots": 972,
+  "whole_capture_memory_upper_bound_established": false,
+  "whole_control_budget_established": false
+}

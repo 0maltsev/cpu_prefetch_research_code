@@ -1,0 +1,25 @@
+{
+  "asan_ubsan_tests_passed": 15,
+  "d394_proposal_sha256": "a829e4fee0ed10983adee7d1b64e68a7c1f46dd89eed015a8a5176e3e0347e24",
+  "d394_status": "PROPOSED_NOT_ACTIVE",
+  "native_tests_passed": 15,
+  "new_measurements": 0,
+  "original_common_horizon_retained": true,
+  "outstanding": [
+    "horizon_stability_and_block_sensitivity",
+    "legitimate_repeated_temporal_covariance",
+    "pilot_design_and_budget",
+    "bootstrap_and_precision_counts",
+    "empirical_adapter_and_custody_admission",
+    "access_trust_and_final_scientific_freeze",
+    "measured_whole_campaign_budget",
+    "separate_execution_authority"
+  ],
+  "phase18_authority": false,
+  "production_code_changed": false,
+  "raw_payload_transferred": false,
+  "schema_version": "cpu-prefetch-stage18-next-step-audit/1",
+  "scientific_configuration_changed": false,
+  "source_revision": "2424687",
+  "verified_h1_h2_coefficients": 4860
+}

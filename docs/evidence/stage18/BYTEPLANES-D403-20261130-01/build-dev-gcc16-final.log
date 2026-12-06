@@ -1,0 +1,4 @@
+[1/4] Building CXX object CMakeFiles/cpu_prefetch_stage18_byteplane_native.dir/tools/stage18_byteplanes_native_v1.cpp.o
+[2/4] Linking CXX shared library libcpu_prefetch_stage18_byteplane_native.so
+[3/4] Building CXX object CMakeFiles/cpu_prefetch_stage18_byteplane_native_tests.dir/tests/stage18_byteplanes_native_test.cpp.o
+[4/4] Linking CXX executable cpu_prefetch_stage18_byteplane_native_tests

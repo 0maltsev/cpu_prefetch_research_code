@@ -1,0 +1,16 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 772: analysis.stage18_demo_isolation_v1
+1/2 Test #772: analysis.stage18_demo_isolation_v1 ...........   Passed    0.57 sec
+    Start 774: analysis.stage18_demo_isolation_process_v1
+2/2 Test #774: analysis.stage18_demo_isolation_process_v1 ...   Passed   13.08 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+analysis                =  13.65 sec*proc (2 tests)
+artifact-integration    =  13.08 sec*proc (1 test)
+demo                    =  13.65 sec*proc (2 tests)
+python                  =  13.65 sec*proc (2 tests)
+synthetic               =  13.65 sec*proc (2 tests)
+
+Total Test time (real) =  13.68 sec

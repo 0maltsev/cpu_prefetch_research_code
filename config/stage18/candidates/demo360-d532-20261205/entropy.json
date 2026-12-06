@@ -1,0 +1,1 @@
+{"master_key_hex":"6dca8335a33f4ca30c6089b0e13b84ccc891bbd0f602f0d0e6c19c19074611a6","method":"D532-HMAC-SHA256","source":"one Linux getrandom(32) call"}

@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-12-06T07:45:20.125928+00:00",
+  "declaration_sha256": "8baf0ec06696a36b116a92d42a1f12fbc0b76c2aacea7661499dd06005dc7d9b",
+  "controller_status": "STOPPED_MEASUREMENT_FULL",
+  "archive_final_records_present": 150,
+  "final_failure_record_present": false,
+  "exit_receipt": null,
+  "settings_by_retained_block_count": {
+    "2": 174,
+    "1": 6
+  },
+  "totals": {
+    "offered": 295299109,
+    "accepted": 295298347,
+    "full": 762
+  }
+}

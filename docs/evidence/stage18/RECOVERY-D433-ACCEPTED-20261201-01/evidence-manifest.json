@@ -1,0 +1,85 @@
+{
+  "base_revision": "44d942b39400e1ac6d078343ca1be51a0ea9e224",
+  "files": [
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/REPORT.md",
+      "sha256": "1626d9cbf65497587a8a066ff12572630a4f5a5037093c4984f6a67a0031facb",
+      "size_bytes": 4600
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/document-scope.json",
+      "sha256": "4a0f21f05a608ce83fa01e37c9889844f8da421d6afd2b7fb3890ab845f3814f",
+      "size_bytes": 2166
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/final-normal-tests.log",
+      "sha256": "cb37a18de1fc8d98795019ad2ec77c8e046fd07bcae92ce2ffe4b5e7f61d0c4e",
+      "size_bytes": 9350
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/final-repository-checks.log",
+      "sha256": "8f9d3331d9e29fee4ec4ee4082d12130c5a618f4edbe37ba9185fb6967ab55d6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/final-sanitizer-tests.log",
+      "sha256": "887aeefad1b9b1b701ebd36d43b9dbf57b95b1e83592507ea44f9f4119c1a666",
+      "size_bytes": 9413
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/final-static-analysis.log",
+      "sha256": "ac99a903a11f0ff59a6ce5a3b46c165ea239f82c110b62380b734297e2986386",
+      "size_bytes": 635
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/initial-sanitizer-tests.log",
+      "sha256": "db0c5eec22d23c980dff460108a35858e7bea6e761849f16a47b667e40bb656c",
+      "size_bytes": 7952
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/owner-acceptance.json",
+      "sha256": "3fa0f767c7967efa501f4f5e1d8450c8c63bfb01a22a56516e6e2f2acfd93567",
+      "size_bytes": 2154
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/pre-guard-static-analysis.log",
+      "sha256": "d6744fda2614a5c63c652b62ee30986dd6728055a7ba6e8f35b16a72611e4fa6",
+      "size_bytes": 14919
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/reviewer-designation.json",
+      "sha256": "7d1ffbc080df03aaec68032bc3c7f6f91bde67712e29ea73658c072c0a1708ec",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/source-bindings.json",
+      "sha256": "65fb5fb670301ebd4d4221ad5774ab852cf86334e03bb97c67902457d940d509",
+      "size_bytes": 3901
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/ssh-check.log",
+      "sha256": "6f566c1ab062f6568c20256d5e2a551206524cdd4a88e858efe96f751498549f",
+      "size_bytes": 96
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/verification.json",
+      "sha256": "bbebe1a0d4be07acbc27b0808d73a5b0e080bb0fad9c8aef1a498135353a2a26",
+      "size_bytes": 2154
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/verify_acceptance.py",
+      "sha256": "a6a39a1e25c92f3b7e29ef0a3376b53a619af3e50eca3d7f1bc4eb31b1339cc1",
+      "size_bytes": 3677
+    },
+    {
+      "path": "docs/evidence/stage18/RECOVERY-D433-ACCEPTED-20261201-01/verify_packet.py",
+      "sha256": "9c25b7ab32584e747177b6529bb4f1612a53c34d52a951efa7c89861a883ba13",
+      "size_bytes": 3267
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "additional_confirmation_required": false,
+  "additional_invocations": 1,
+  "amendment": "AMEND-2.0.0-pre.3-S180-RUNTIME-BRIDGE-RESTART-v1",
+  "approved": true,
+  "authorization_source": "EXPLICIT_OWNER_REPAIR_AND_NEW_RUN_INSTRUCTION",
+  "automatic_retry": false,
+  "decision": "D380",
+  "decision_record": {
+    "path": "docs/decisions/0380-s180-runtime-bridge-and-authorized-restart.md",
+    "sha256": "2bc56c14db32d2dfd713a81cb6ff152d04ea4d3d0113bdd0cc8168907a931c83",
+    "size_bytes": 5687
+  },
+  "exact_document_review_claim": false,
+  "execution_authority": false,
+  "fresh_verification_and_qualification_authorized": true,
+  "measurement_captures": 180,
+  "new_window_authorized": true,
+  "operational_cap_seconds": 86400,
+  "owner_answer": "fix it and start new run, no approve need",
+  "phase18_authority": false,
+  "recorded_at_utc": "2026-11-25T21:54:12.292672+00:00",
+  "source_generation_authorized": false,
+  "verification_and_sealing_cap_seconds": 14400
+}

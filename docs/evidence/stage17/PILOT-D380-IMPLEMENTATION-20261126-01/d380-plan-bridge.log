@@ -1,0 +1,26 @@
+..E..............
+======================================================================
+ERROR: test_bridged_carrier_reaches_signed_ext008_ext009_ext010_without_dispatch (test_stage17_s180_plan_admission_v1.PlanAdmissionTests.test_bridged_carrier_reaches_signed_ext008_ext009_ext010_without_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 274, in test_bridged_carrier_reaches_signed_ext008_ext009_ext010_without_dispatch
+    gate.authority.verify_authorization(authorization_bytes=raw,signature_path=signature,plan=self.plan,validation=view)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_authority_v1.py", line 235, in verify_authorization
+    return _verify_authorization(authorization_bytes=authorization_bytes,
+        signature_path=signature_path, plan=plan, validation=validation, live=True)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_authority_v1.py", line 159, in _verify_authorization
+    require(plan.get("schema_version") == "cpu-prefetch-stage17-s180-session-plan/1"
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            and sha(archive.canonical(plan["blueprint"])) == BLUEPRINT_SHA256,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "exact approved plan blueprint required")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_authority_v1.py", line 46, in require
+    raise AuthorityError("S180 authority: " + message)
+stage17_s180_authority_v1.AuthorityError: S180 authority: exact approved plan blueprint required
+
+----------------------------------------------------------------------
+Ran 17 tests in 134.341s
+
+FAILED (errors=1)

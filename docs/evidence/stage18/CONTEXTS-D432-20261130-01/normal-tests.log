@@ -1,0 +1,245 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 224
+    Start 224: analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution
+
+224: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_capture_tests "--gtest_filter=Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution" "--gtest_also_run_disabled_tests"
+224: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+224: Test timeout computed to be: 60
+224: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+224: Note: Google Test filter = Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution
+224: [==========] Running 1 test from 1 test suite.
+224: [----------] Global test environment set-up.
+224: [----------] 1 test from Stage18Capture
+224: [ RUN      ] Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution
+224: [       OK ] Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution (13 ms)
+224: [----------] 1 test from Stage18Capture (13 ms total)
+224: 
+224: [----------] Global test environment tear-down
+224: [==========] 1 test from 1 test suite ran. (13 ms total)
+224: [  PASSED  ] 1 test.
+1/7 Test #224: analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution ...   Passed    0.02 sec
+test 225
+    Start 225: analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles
+
+225: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_capture_tests "--gtest_filter=Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles" "--gtest_also_run_disabled_tests"
+225: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+225: Test timeout computed to be: 60
+225: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+225: Note: Google Test filter = Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles
+225: [==========] Running 1 test from 1 test suite.
+225: [----------] Global test environment set-up.
+225: [----------] 1 test from Stage18Capture
+225: [ RUN      ] Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles
+225: [       OK ] Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles (12 ms)
+225: [----------] 1 test from Stage18Capture (12 ms total)
+225: 
+225: [----------] Global test environment tear-down
+225: [==========] 1 test from 1 test suite ran. (12 ms total)
+225: [  PASSED  ] 1 test.
+2/7 Test #225: analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles .......   Passed    0.02 sec
+test 226
+    Start 226: analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages
+
+226: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_capture_tests "--gtest_filter=Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages" "--gtest_also_run_disabled_tests"
+226: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+226: Test timeout computed to be: 60
+226: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+226: Note: Google Test filter = Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages
+226: [==========] Running 1 test from 1 test suite.
+226: [----------] Global test environment set-up.
+226: [----------] 1 test from Stage18Capture
+226: [ RUN      ] Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages
+226: [       OK ] Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages (11 ms)
+226: [----------] 1 test from Stage18Capture (11 ms total)
+226: 
+226: [----------] Global test environment tear-down
+226: [==========] 1 test from 1 test suite ran. (11 ms total)
+226: [  PASSED  ] 1 test.
+3/7 Test #226: analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages .....................   Passed    0.02 sec
+test 227
+    Start 227: analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation
+
+227: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_capture_tests "--gtest_filter=Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation" "--gtest_also_run_disabled_tests"
+227: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+227: Test timeout computed to be: 60
+227: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+227: Note: Google Test filter = Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation
+227: [==========] Running 1 test from 1 test suite.
+227: [----------] Global test environment set-up.
+227: [----------] 1 test from Stage18Capture
+227: [ RUN      ] Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation
+227: [       OK ] Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation (11 ms)
+227: [----------] 1 test from Stage18Capture (11 ms total)
+227: 
+227: [----------] Global test environment tear-down
+227: [==========] 1 test from 1 test suite ran. (11 ms total)
+227: [  PASSED  ] 1 test.
+4/7 Test #227: analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation ..............   Passed    0.02 sec
+test 228
+    Start 228: analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement
+
+228: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_capture_tests "--gtest_filter=Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement" "--gtest_also_run_disabled_tests"
+228: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+228: Test timeout computed to be: 60
+228: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+228: Note: Google Test filter = Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement
+228: [==========] Running 1 test from 1 test suite.
+228: [----------] Global test environment set-up.
+228: [----------] 1 test from Stage18Capture
+228: [ RUN      ] Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement
+228: [       OK ] Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement (11 ms)
+228: [----------] 1 test from Stage18Capture (11 ms total)
+228: 
+228: [----------] Global test environment tear-down
+228: [==========] 1 test from 1 test suite ran. (11 ms total)
+228: [  PASSED  ] 1 test.
+5/7 Test #228: analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement ....   Passed    0.02 sec
+test 790
+    Start 790: analysis.stage18_native_contexts_v1
+
+790: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_contexts_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_contexts_tests"
+790: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+790: Test timeout computed to be: 360
+790: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+790: [==========] Running 13 tests from 1 test suite.
+790: [----------] Global test environment set-up.
+790: [----------] 13 tests from ContextTest
+790: [ RUN      ] ContextTest.ColdFactoryAndExactMappingBudgetPrecedeAllMappings
+790: [       OK ] ContextTest.ColdFactoryAndExactMappingBudgetPrecedeAllMappings (5365 ms)
+790: [ RUN      ] ContextTest.PreparesFortyEightRealMappingsPairsAndRetainsRequestedEvidence
+790: [       OK ] ContextTest.PreparesFortyEightRealMappingsPairsAndRetainsRequestedEvidence (115 ms)
+790: [ RUN      ] ContextTest.All1440DefinitionsShareExactlyThirtyUsesPerContextWithoutExportingViews
+790: [       OK ] ContextTest.All1440DefinitionsShareExactlyThirtyUsesPerContextWithoutExportingViews (320 ms)
+790: [ RUN      ] ContextTest.ReleaseDuringWorkerCannotInvalidateMappingsAndPoisonsHandoff
+790: [       OK ] ContextTest.ReleaseDuringWorkerCannotInvalidateMappingsAndPoisonsHandoff (113 ms)
+790: [ RUN      ] ContextTest.ReentrantWorkerIsRejectedWithoutSecondDispatch
+790: [       OK ] ContextTest.ReentrantWorkerIsRejectedWithoutSecondDispatch (113 ms)
+790: [ RUN      ] ContextTest.CallerCanDropLastHandleWhileSynchronousWorkerKeepsMappingsAlive
+790: [       OK ] ContextTest.CallerCanDropLastHandleWhileSynchronousWorkerKeepsMappingsAlive (112 ms)
+790: [ RUN      ] ContextTest.DuplicatePreparationNeverRemapsOrAllowsDispatch
+790: [       OK ] ContextTest.DuplicatePreparationNeverRemapsOrAllowsDispatch (113 ms)
+790: [ RUN      ] ContextTest.PartialPreparationFailureRetainsEvidenceAndReleasesEveryCreatedMapping
+790: [       OK ] ContextTest.PartialPreparationFailureRetainsEvidenceAndReleasesEveryCreatedMapping (113 ms)
+790: [ RUN      ] ContextTest.FailedUnmapObservationDoesNotSkipOtherContextsOrAuthorizeRetry
+790: [       OK ] ContextTest.FailedUnmapObservationDoesNotSkipOtherContextsOrAuthorizeRetry (114 ms)
+790: [ RUN      ] ContextTest.ForeignFamilyDefinitionAndWrongOrderRejectBeforeWorker
+790: [       OK ] ContextTest.ForeignFamilyDefinitionAndWrongOrderRejectBeforeWorker (3229 ms)
+790: [ RUN      ] ContextTest.WorkerFailuresAndExceptionsRetainTheirFirstResultAndStop
+790: [       OK ] ContextTest.WorkerFailuresAndExceptionsRetainTheirFirstResultAndStop (342 ms)
+790: [ RUN      ] ContextTest.RealD428WorkerRetainsFailedNativeCheckpointInsideOwnedArenaLifetime
+790: [       OK ] ContextTest.RealD428WorkerRetainsFailedNativeCheckpointInsideOwnedArenaLifetime (115 ms)
+790: [ RUN      ] ContextTest.ReleasedOrUnpreparedOwnerCannotDispatchOrRecreateMappings
+790: [       OK ] ContextTest.ReleasedOrUnpreparedOwnerCannotDispatchOrRecreateMappings (114 ms)
+790: [----------] 13 tests from ContextTest (10284 ms total)
+790: 
+790: [----------] Global test environment tear-down
+790: [==========] 13 tests from 1 test suite ran. (10284 ms total)
+790: [  PASSED  ] 13 tests.
+790: {"accepted_generation_verified": false, "captures_in_complete_script": 1440, "constructed_original_source_payloads_loaded": true, "data_kind": "REAL_SHARED_MAPPINGS_AND_SEALED_TWO_EVENT_SOURCES_WITH_SCRIPTED_WORKERS", "durable_archive_custody_verified": false, "exact_native_definitions_checked": true, "execution_authority": false, "memory_placement_observations_constructed": true, "native_capture_envelope_executed": false, "native_cases": 13, "native_image_sha256": "780fe3bfef72ed942e7b7759b2d71ec954a89470abb08418f48fcbaedb84dd91", "operational_window_started": false, "phase18_authority": false, "physical_restoration_verified": false, "plots_in_complete_script": 16, "real_worker_failed_checkpoint_exercised": true, "request_sha256": "3f18bcb710aba80c4f9ca747f45ebd6409f12527cbaca84bf48889791364d76b", "research_measurements": 0, "stand_commands": 0, "whole_process_memory_qualified": false, "worker_successes_scripted": true}
+6/7 Test #790: analysis.stage18_native_contexts_v1 ..............................................................................   Passed   15.21 sec
+test 793
+    Start 793: analysis.stage18_native_worker_v1
+
+793: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_worker_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_worker_tests"
+793: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+793: Test timeout computed to be: 120
+793: {
+793:   "accepted_research_sources_generated": false,
+793:   "artifacts": [
+793:     {
+793:       "file_name": "s18-e0-checkpoint.json",
+793:       "sha256": "a4f656df35c9e005d521d3845902c2a532e49c9f05dd2def6f0df5da23433774",
+793:       "size_bytes": 7898
+793:     },
+793:     {
+793:       "file_name": "s18-e0-control.json",
+793:       "sha256": "35b0aafda10f9924940992befa4e7fc682cab326a5676a9195e8703120c0a9c8",
+793:       "size_bytes": 18205
+793:     },
+793:     {
+793:       "file_name": "s18-e0-measurement-consumer.bin",
+793:       "sha256": "9b377d1c5ea1d16f572b45f4933cb2bf89e9d0d0e8668578c92148c303aeb21d",
+793:       "size_bytes": 864
+793:     },
+793:     {
+793:       "file_name": "s18-e0-measurement-producer.bin",
+793:       "sha256": "e04a664d109c376aed70418221f1f1c56962ffbec17c3b45d01cdd38195dac52",
+793:       "size_bytes": 1024
+793:     },
+793:     {
+793:       "file_name": "s18-e0-node-order.bin",
+793:       "sha256": "d6597ed19d358be4e15fcd8a02d4a4c92da187fad21f5ff71ecf1f726fb99678",
+793:       "size_bytes": 32776
+793:     },
+793:     {
+793:       "file_name": "s18-e0-warmup-consumer.bin",
+793:       "sha256": "c3e783f3df6b0eb3d54fbde9cb924b2e6093ee33e68409f30f6fdb8b389526e1",
+793:       "size_bytes": 896
+793:     },
+793:     {
+793:       "file_name": "s18-e0-warmup-producer.bin",
+793:       "sha256": "e4e86e6e9181827d6d7807481e3480278d2f3a097571fc73ca091070b3646b0d",
+793:       "size_bytes": 1056
+793:     }
+793:   ],
+793:   "capture_and_final_checkpoint_bindings_checked": true,
+793:   "checkpoint_schema_mutants_rejected": 8,
+793:   "cleanup_observations_constructed": true,
+793:   "data_kind": "TEST_LINKED_WORKER_AND_ORIGINAL_CHECKPOINT_ONLY",
+793:   "durable_archive_custody_verified": false,
+793:   "execution_authority": false,
+793:   "joined_phases": [
+793:     {
+793:       "joined_sha256": "26025766044b24ab9a8d0244634e99f4658577765a21f9b99e8ea89ac4e4a1a3",
+793:       "joined_size_bytes": 1344,
+793:       "rows": 4
+793:     },
+793:     {
+793:       "joined_sha256": "5948828a4e6e427160f8334e2a15625de29f9de985fa6456db00954c1f590f93",
+793:       "joined_size_bytes": 1312,
+793:       "rows": 4
+793:     }
+793:   ],
+793:   "native_envelope_executed": false,
+793:   "native_envelope_explicitly_link_wrapped": true,
+793:   "native_image_sha256": "db321fecd363ec85b0627a2accfbbc7104f3430b8b00f1c1b404e45cb10d7b96",
+793:   "operational_window_started": false,
+793:   "original_artifact_count": 7,
+793:   "phase18_authority": false,
+793:   "physical_cleanup_verified": false,
+793:   "primary_effective_count_qualified": false,
+793:   "research_measurements": 0,
+793:   "stand_commands": 0,
+793:   "whole_process_memory_qualified": false
+793: }
+7/7 Test #793: analysis.stage18_native_worker_v1 ................................................................................   Passed    0.33 sec
+
+The following tests passed:
+	analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution
+	analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles
+	analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages
+	analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation
+	analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement
+	analysis.stage18_native_contexts_v1
+	analysis.stage18_native_worker_v1
+
+100% tests passed, 0 tests failed out of 7
+
+Label Time Summary:
+analysis     =  15.63 sec*proc (7 tests)
+control      =  15.21 sec*proc (1 test)
+memory       =  15.21 sec*proc (1 test)
+pilot        =  15.63 sec*proc (7 tests)
+python       =  15.54 sec*proc (2 tests)
+synthetic    =  15.63 sec*proc (7 tests)
+worker       =   0.33 sec*proc (1 test)
+
+Total Test time (real) =  15.65 sec

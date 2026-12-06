@@ -1,0 +1,161 @@
+Runtime08 / D525 — FROZEN preparation handoff
+
+Artifacts are exclusively under /tmp. No deployment script was imported or
+executed, no native test or loader command was executed, no SSH or stand action
+was performed, and no tracked source was edited by this preparation task.
+No native rebuild, clock-policy change, custody change or retry is implemented.
+
+Six matched deployment scripts:
+  /tmp/qualify_stage18_operator_d525.py
+  /tmp/install_stage18_operator_d525.py
+  /tmp/check_stage18_service_d525.py
+  /tmp/arm_stage18_restart_d525.py
+  /tmp/start_stage18_service_d525.py
+  /tmp/capture_stage18_restart_d525.py
+
+Review and reproducibility:
+  /tmp/stage18_runtime08_review.json       final SHA256s, base hashes, checks
+  /tmp/stage18_runtime08_review.diff       diff against reviewed D523 bases
+  /tmp/stage18_runtime08_qualification_labels.json
+  /tmp/prepare_stage18_runtime08_scripts.py
+  /tmp/review_stage18_runtime08_scripts.py
+  /tmp/stage18_runtime08_failed_install_design.txt
+
+The immutable bases are CLOCK-D522-20261204-01/deployment/*d523.py. All six
+compile; the static review passes. This is script preparation evidence only,
+not execution evidence for the37 software commands or stand qualification.
+
+Bindings and invariants
+
+- Stage basename operator-d525-20261204-08; package
+  /opt/cpu-prefetch-stage18-demo-08; recovery
+  /run/cpu-prefetch-stage18-demo-operator-08; campaign
+  /var/lib/cpu-prefetch-stage18/stage18-demo-08. Operator/exit/recovery units use08.
+- Plan config/stage18/candidates/demo360-restart08-20261204/service-plan.json;
+  profile/3 and plan/3 remain. Source Q15 carrier9 may preserve historical8.
+- CLOCK-QUAL-LMRV3-DEMO-ONLY remains exactly canonical SHA256
+  ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc.
+  Clock helper/fixture keep CLOCK-D522-20261204-01 manifests and native-clock
+  revision5f7b1e85ad48479f8b148b472c5920dda9db7e52. The CLI clock revision
+  must equal that identity. Original strict outcomes remain retained.
+- Worker/native revision aaac33b769c525698e450766a400c70fc6b21815 is unchanged.
+  Qualification reads the reviewed private05 native runtime. Before executing
+  software tests it checks worker, runner and five codec images against their
+  original qualified manifest; both private libraries must equal the pinned
+  original native archive members. Clock helper/fixture have separate D522 pins.
+  Installation copies the original native package/reconciler plus D522 helper.
+  Loader checks cover clock helper, runner AND worker, requiring both libraries
+  from the installed08 private runtime. No ambient runtime fallback is accepted.
+- Final operator revision is a required CLI input, never inferred or invented.
+  Archive SHA256 and PAX identity, qualification SHA256, installation SHA256,
+  profile SHA256 and check/run invocation receipts remain separate exact bindings.
+- Sink total is3500000065536, session output3500000000000; headroom65536.
+  Installer validates plans.NATIVE_ENTRY_BYTES==65536 and these exact values.
+  D525 finite service RuntimeMaxSec=323120 (manager string3d17h45min20s),
+  bounded by the unchanged96h operational cap. Observer remains bounded600s.
+  Restart=no and stop-on-first-failure remain;360 captures and72 sources unchanged.
+
+Historical custody and exact39 epochs
+
+Installer calls, with one shared read-only probe deadline:
+  helper._retained_predecessor(probe,deadline)
+  helper._stopped_attempt(probe,deadline)
+  helper._last_stopped_attempt(probe,deadline)
+  helper._prestart_stopped_attempt(probe,deadline)
+
+Exact union:
+  PRIOR_FILES keys (10) + original-source-admission
+  stopped05/<STOPPED_FILES keys> (6) + stopped05-reservation
+  stopped06/<LAST_STOPPED_FILES keys> (6) + stopped06-reservation
+  d521/<DIAGNOSTIC_FILES keys> (3)
+  prestart07/<PRESTART_STOPPED_FILES keys> (10) + prestart07-reservation
+Total39. All new file hashes/reservation hashes come from authenticated Main
+source. Runtime04 is the original source authority; new ownership replays its
+same72 original bytes. Historical clock/Q15 capsules create no new live authority.
+
+The exact07 keys are start.json, sources/failure.json,
+sources/verified-bank.json, clock-qualification/completion.json,
+clock-qualification/near/result.json, clock-qualification/far/result.json,
+q15-qualification/terminal.json, execution-admission.json,
+platform/normal-restoration.json, platform/normal-platform.json.
+
+Installer/armer/starter require failed, MainPID=ControlPID=0, ExecMainStatus=1:
+  04 24e8c0dc63a14b4695ddfef4d9edf325 (source authority)
+  05 d8465fe54c6a4849be305ce384a5e048
+  06 509a7293fa2946f28037928b2ef1ae2d
+  07 e8a4814b2cf8492cb02ec1e11511d34a
+Installation predecessor_invocation now identifies07; stopped06_invocation,
+stopped05_invocation and retained_source_predecessor_invocation stay distinct.
+Exact data inventory preserves01–07 campaigns/reservations/signatures, lock,
+diagnostics-d513 and diagnostics-d521. D524 root custody stays intact. No chown,
+deletion, history rewrite, forensic package adoption or diagnostic rerun occurs.
+
+Exactly37 software labels
+
+Original15 parts normal, then debug (30); legacy_clock_policy-normal/debug (2);
+native_prestart-normal/debug (2); protocol, corrected-clock-self-test,
+private-runtime-resolution (3). Original35 label identities stay unchanged.
+
+Each new native label runs the FULL tests/test_stage18_demo_native_process_v1.py
+with the five codec-library arguments, --zstd, --native PRIVATE/bin/worker,
+--revision aaac33b769c525698e450766a400c70fc6b21815, mandatory
+--prospective-plan SOURCE/config/stage18/candidates/demo360-restart08-20261204/service-plan.json,
+and -v. No --raw-library. This passes all actual prospective numeric ceilings
+using a software family; no start grant or measurement is sent.
+
+Exactly one successful unittest output line is required for each:
+  ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short
+  ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant
+  ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced
+Missing/skipped/failed cases reject either mode. The qualifier records the
+observed Ran N tests count dynamically; installer verifies exact argv, named
+success lines and count/metadata agreement. No fixture-case count is hardcoded.
+Existing actual Store regression enforcement and full service -v stay intact.
+
+Future operator sequence — NOT EXECUTED
+
+All steps use qualified /usr/bin/python3.14 -S -B as full root, without -O.
+Set R08_STAGE to the actual stage ending operator-d525-20261204-08. Supply
+R08_OPERATOR_REVISION from Main's final clean commit and archive SHA from exact
+source.tar.gz bytes. Clock revision is fixed above. Step failures stop the process.
+
+1. Qualify software:
+   python3.14 -S -B /tmp/qualify_stage18_operator_d525.py \
+     "$R08_OPERATOR_REVISION" "$R08_STAGE" "$R08_ARCHIVE_SHA256" "$R08_CLOCK_REVISION"
+   Review all37 rows and both native regression/count records; hash complete report.
+2. Install CHECK-mode08 without starting:
+   python3.14 -S -B /tmp/install_stage18_operator_d525.py \
+     --operator-revision "$R08_OPERATOR_REVISION" --clock-revision "$R08_CLOCK_REVISION" \
+     --stage "$R08_STAGE" --archive-sha256 "$R08_ARCHIVE_SHA256" \
+     --clock-image "$R08_STAGE/cpu_prefetch_q15_clock_qualification_tool" \
+     --qualification-sha256 "$R08_QUALIFICATION_SHA256"
+   Review installation.json, private-runtime-loader.json and exact39-epoch probe;
+   obtain profile SHA and exact installation.json SHA from reviewed bytes.
+3. Explicit no-Window CHECK:
+   python3.14 -S -B /tmp/check_stage18_service_d525.py \
+     --stage "$R08_STAGE" --operator-revision "$R08_OPERATOR_REVISION" \
+     --clock-revision "$R08_CLOCK_REVISION" --profile-sha256 "$R08_PROFILE_SHA256" \
+     --installation-sha256 "$R08_INSTALLATION_SHA256"
+   Wait for the exact check invocation to complete successfully. Inactive manager
+   InvocationID must be empty; its completed identity comes from journal/receipts.
+4. Arm without starting:
+   python3.14 -S -B /tmp/arm_stage18_restart_d525.py \
+     --operator-revision "$R08_OPERATOR_REVISION" --clock-revision "$R08_CLOCK_REVISION" \
+     --stage "$R08_STAGE" --check-invocation "$R08_CHECK_INVOCATION" \
+     --installation-sha256 "$R08_INSTALLATION_SHA256"
+   Review run-unit.json and disclose complete budget/ETA through Main's process.
+5. One explicit RUN:
+   python3.14 -S -B /tmp/start_stage18_service_d525.py \
+     --stage "$R08_STAGE" --action run --operator-revision "$R08_OPERATOR_REVISION" \
+     --clock-revision "$R08_CLOCK_REVISION" --profile-sha256 "$R08_PROFILE_SHA256" \
+     --installation-sha256 "$R08_INSTALLATION_SHA256"
+   Keep both exclusive start receipts. No automatic retry follows failure.
+6. Observe that exact run invocation:
+   python3.14 -S -B /tmp/capture_stage18_restart_d525.py "$R08_STAGE" "$R08_RUN_INVOCATION"
+
+Remaining integration is Main's final clean operator archive/commit and actual
+stand qualification/admission/ETA. The scripts need no further scientific or
+native constants. Main must keep source operator, recovery and exit observer
+names08; installer explicitly checks the loaded source constants before units.
+The handoff SHA256s are in stage18_runtime08_review.json. Changing any script
+requires fresh review; changing the starter also requires repinning the wrapper.

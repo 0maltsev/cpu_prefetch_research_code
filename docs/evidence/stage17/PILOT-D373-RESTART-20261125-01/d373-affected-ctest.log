@@ -1,0 +1,57 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 676: runner.s180_environment_v1
+ 1/13 Test #676: runner.s180_environment_v1 ...........   Passed    5.02 sec
+      Start 679: runner.s180_compaction_v1
+ 2/13 Test #679: runner.s180_compaction_v1 ............   Passed   22.19 sec
+      Start 681: runner.s180_q15_authority_v1
+ 3/13 Test #681: runner.s180_q15_authority_v1 .........   Passed    0.88 sec
+      Start 686: runner.s180_namespace_admission_v1
+ 4/13 Test #686: runner.s180_namespace_admission_v1 ...   Passed    7.27 sec
+      Start 687: runner.s180_source_author_v1
+ 5/13 Test #687: runner.s180_source_author_v1 .........***Failed   78.10 sec
+...............F
+======================================================================
+FAIL: test_retained_packet_changes_only_repaired_native_and_fresh_monitoring_locator (__main__.RequirementTests.test_retained_packet_changes_only_repaired_native_and_fresh_monitoring_locator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 41, in test_retained_packet_changes_only_repaired_native_and_fresh_monitoring_locator
+    self.assertEqual(self.sizing,old)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: {'blu[257658 chars]s180-4.service/reserved/cpuset.cpus', 'request[3118895 chars]c2'}} != {'blu[257658 chars]s180-3.service/reserved/cpuset.cpus', 'request[3118895 chars]c2'}}
+Diff is 14449684 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 16 tests in 77.780s
+
+FAILED (failures=1)
+
+      Start 688: runner.s180_retained_bank_v1
+ 6/13 Test #688: runner.s180_retained_bank_v1 .........   Passed   13.54 sec
+      Start 689: runner.s180_same_window_v1
+ 7/13 Test #689: runner.s180_same_window_v1 ...........   Passed    0.39 sec
+      Start 690: runner.s180_q15_restart_v1
+ 8/13 Test #690: runner.s180_q15_restart_v1 ...........   Passed    0.32 sec
+      Start 691: runner.s180_execution_v1
+ 9/13 Test #691: runner.s180_execution_v1 .............   Passed   16.18 sec
+      Start 692: runner.s180_exit_v1
+10/13 Test #692: runner.s180_exit_v1 ..................   Passed   28.92 sec
+      Start 693: runner.s180_service_v1
+11/13 Test #693: runner.s180_service_v1 ...............   Passed    1.64 sec
+      Start 695: runner.s180_plan_admission_v1
+12/13 Test #695: runner.s180_plan_admission_v1 ........   Passed   46.98 sec
+      Start 708: runner.s180_resource_admission_v1
+13/13 Test #708: runner.s180_resource_admission_v1 ....   Passed   65.07 sec
+
+92% tests passed, 1 tests failed out of 13
+
+Label Time Summary:
+pilot        = 286.50 sec*proc (13 tests)
+python       = 286.50 sec*proc (13 tests)
+runner       = 286.50 sec*proc (13 tests)
+synthetic    = 286.50 sec*proc (13 tests)
+
+Total Test time (real) = 286.52 sec
+
+The following tests FAILED:
+	687 - runner.s180_source_author_v1 (Failed)             pilot python runner synthetic
+Errors while running CTest

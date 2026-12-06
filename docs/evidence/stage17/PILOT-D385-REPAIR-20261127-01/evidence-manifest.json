@@ -1,0 +1,154 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "0790e5855cabfb10f1910b98e0175f03c25ba31bd09a62561ec5435ab999ddb2",
+      "size_bytes": 3688
+    },
+    {
+      "path": "d385-asan-build.log",
+      "sha256": "bd4c0c8c21419499fd134cee9a73fcba68a6be0e1f4d767c071a3c535c6abf05",
+      "size_bytes": 2815
+    },
+    {
+      "path": "d385-asan-tests.log",
+      "sha256": "509a78e448537f30fec54a31419c8478fd0d38e5666ce74673fd4809f6818cbc",
+      "size_bytes": 1469
+    },
+    {
+      "path": "d385-contract-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "d385-dev-build.log",
+      "sha256": "4375ac0acc90887d51ac17a423a412396fd654a9596213594ff0d8c7e6f26965",
+      "size_bytes": 1893
+    },
+    {
+      "path": "d385-final-caller-tests.log",
+      "sha256": "bccbd4a72961147c71c278285af1e0ea457d1eb26378d65e37d4eb67f9e87941",
+      "size_bytes": 822
+    },
+    {
+      "path": "d385-install-native.json",
+      "sha256": "db8eafa5c0d8613bd85f3fef1b10aa544507f83c7682b683c2f1136943bd0d99",
+      "size_bytes": 2410
+    },
+    {
+      "path": "d385-install-native.py",
+      "sha256": "30052c5da1cec6008e7fd5ff4824ccba933e60acee8494c80c9bcb9808ad948d",
+      "size_bytes": 3924
+    },
+    {
+      "path": "d385-integration-tests-2.log",
+      "sha256": "5afc5d8a202a3e7a8b9cb24e12072ccf96cfa9af61d67f12db3af0559b2d76d9",
+      "size_bytes": 8143
+    },
+    {
+      "path": "d385-integration-tests.log",
+      "sha256": "b9f088912f384d5fd762b5fdc7282cea792760b697dccc75a83449916a6e3d50",
+      "size_bytes": 8539
+    },
+    {
+      "path": "d385-native-package.json",
+      "sha256": "3838dab0dd47968fb583f199a21446044b684862a1821683acb97eb7108d975e",
+      "size_bytes": 988
+    },
+    {
+      "path": "d385-native-q15-regression.log",
+      "sha256": "bc9b0adc697d931a49252771ac545f97aa2c05c0ef2fbb42920e5f1fbef56649",
+      "size_bytes": 1464
+    },
+    {
+      "path": "d385-native-source-manifest.json",
+      "sha256": "2cc7eb2bad014839716518324d7e0b4f8dbcf35a7924ef6311d64d7a55d5f855",
+      "size_bytes": 156364
+    },
+    {
+      "path": "d385-native-targeted-tests.log",
+      "sha256": "fff31be70bc12b6b7829354a1044da71957e4c7e4a09e2cf71fa73f213bae48a",
+      "size_bytes": 1468
+    },
+    {
+      "path": "d385-package-native.py",
+      "sha256": "6feb22085ac355009d6f1fd86e7d83ce8a3b89e77594bee51592bc00108e5fb4",
+      "size_bytes": 3942
+    },
+    {
+      "path": "d385-release-build.log",
+      "sha256": "180142bf2722df85ee5100efd4d2bf674bbe4cb38fd2f63856bf247502b58cfb",
+      "size_bytes": 7707
+    },
+    {
+      "path": "d385-release-codegen.log",
+      "sha256": "72da49ab0e452d930c0fabeb5f08ec1bc684d0736f352bfc52e39ca9ac7156c6",
+      "size_bytes": 3970
+    },
+    {
+      "path": "d385-release-configure.log",
+      "sha256": "bea2b453b690466db7089333d6df998733fad39e1838894e0597b88714d7af82",
+      "size_bytes": 524
+    },
+    {
+      "path": "d385-restart-tests-2.log",
+      "sha256": "95129758a9edaf4f1824a40ee372c58696a3dfc773a01b630a235f046487363d",
+      "size_bytes": 757
+    },
+    {
+      "path": "discovery_codegen_report.json",
+      "sha256": "ea7d38c44d0efb96d4a360cb3e5e9948d5c5209a346a08965061797bfd0f5d7c",
+      "size_bytes": 130563
+    },
+    {
+      "path": "native-source-diff.patch",
+      "sha256": "45080a092f062641a6736621896eca68a0d2b7df0a5433fafee3e99aae179df9",
+      "size_bytes": 4911
+    },
+    {
+      "path": "native-transport-cleanup.json",
+      "sha256": "55f18c5bce53bad5cb5f230ad41f6658dd884185299d855511e17eaa49e9267e",
+      "size_bytes": 270
+    },
+    {
+      "path": "q15_runtime_codegen_report.json",
+      "sha256": "aeced6f9c1957b1c04858e93027f240e49deb2313dd1578ca490bb8650c6e6d3",
+      "size_bytes": 4149
+    },
+    {
+      "path": "queue_codegen_report.json",
+      "sha256": "92c7e6fb845a2ef65b7afa9d2d3ea59914652e4dc6be07d25e1c3d20c425568e",
+      "size_bytes": 4136
+    },
+    {
+      "path": "runner_combined_codegen_report.json",
+      "sha256": "10a42a1178ec3a901b8a74129fb619f69633677d67944e30e0bb54ed44b034c4",
+      "size_bytes": 38571
+    },
+    {
+      "path": "runner_relax_codegen_report.json",
+      "sha256": "a376a1d7ddf6d32c2f1cfc45e2c84971c04513eeb2898c600dfe1a40493a60cb",
+      "size_bytes": 2147
+    },
+    {
+      "path": "s180_codegen_report.json",
+      "sha256": "7e3fb5e778b5ce9075875d79d9e52252c92f92210edceb5ab28d80696c5543b9",
+      "size_bytes": 4010028
+    },
+    {
+      "path": "storage_codegen_report.json",
+      "sha256": "2a13d54b45fb552276185d9819f483a10de5a2322ed18a53621b4b14e4b6ee04",
+      "size_bytes": 4114
+    },
+    {
+      "path": "timing_codegen_report.json",
+      "sha256": "16f193e53f58fc54d994c6eaac044f8232681dcf544ba421aa8d1d443b4ec02e",
+      "size_bytes": 11709
+    },
+    {
+      "path": "workload_codegen_report.json",
+      "sha256": "61faa6be5c9d5797fbddebef835a06c7ee1d8f10dcec646525457cf2c10399f4",
+      "size_bytes": 4714
+    }
+  ]
+}

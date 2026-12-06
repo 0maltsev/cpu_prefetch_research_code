@@ -1,0 +1,35 @@
+{
+  "schema_version": "cpu-prefetch-stage18-one-additional-attempt-instruction/1",
+  "decision": "D523",
+  "owner_request_verbatim": "fix it and start new run",
+  "owner_scientific_acceptance_verbatim": "approve",
+  "accepted_proposal": "D522",
+  "accepted_proposal_sha256": "78a7f88c666c5a787525d43bb895fb51bda3bcc16a8abc6919c93f400e4631af",
+  "predecessor_invocation": "509a7293fa2946f28037928b2ef1ae2d",
+  "source_policy": "SAME_D507_D511_BYTE_IDENTICAL_RETAINED_SOURCES_FROM_RUNTIME04",
+  "scientific_declaration_unchanged": true,
+  "source_redraw_permitted": false,
+  "replacement_attempts": 1,
+  "runtime_namespace": "07",
+  "new_operational_cap_seconds": 345600,
+  "article_target_utc": "2026-12-09T21:00:00Z",
+  "clock_policy_id": "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+  "per_core_policy_limits": {
+    "p999_delta_picoseconds": 1000000,
+    "p99999_delta_picoseconds": 20000000
+  },
+  "strict_per_core_policy_limits": {
+    "p999_delta_picoseconds": 1000000,
+    "p99999_delta_picoseconds": 10000000
+  },
+  "cross_core_limits_unchanged_from_D518": true,
+  "clock_counts_and_non_tail_gates_unchanged": true,
+  "retain_original_strict_outcomes": true,
+  "qualified_active_pacing_and_private_loader_required": true,
+  "preserve_all_predecessors_and_diagnostics": true,
+  "os_tuning_or_reboot_authorized_here": false,
+  "automatic_retry_allowed": false,
+  "qualification_and_exact_admission_required": true,
+  "measurement_authority": false,
+  "accepted_scientific_amendment": "D522_CLOCK-QUAL-LMRV3-DEMO-ONLY"
+}

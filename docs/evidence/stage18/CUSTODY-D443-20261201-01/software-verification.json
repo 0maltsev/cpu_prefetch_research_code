@@ -1,0 +1,103 @@
+{
+  "capture_validity_verified": false,
+  "execution_authority": false,
+  "manifest": {
+    "file_name": "f531312a5e74917b4d712a98a0b8e755.json",
+    "sha256": "5cae6ee790f5981475dba07e689abbe8ec0ab25ef3bca408044bd785740ac9a3",
+    "size_bytes": 5234
+  },
+  "measurement_authority": false,
+  "phase18_authority": false,
+  "readbacks": [
+    {
+      "artifacts": [
+        {
+          "artifact_id": "w-producer",
+          "sha256": "a4ef8962447f5910deb88c0afea9fd01cf278e59a8eebfca80db121e0b866353",
+          "size_bytes": 128
+        },
+        {
+          "artifact_id": "w-consumer",
+          "sha256": "909d5c339b0f54190650d59b565f724349e7aa608d4fb74718137490b539bd30",
+          "size_bytes": 88
+        },
+        {
+          "artifact_id": "w-joined",
+          "sha256": "8914f6bc2346af6549326b5081165ef3fd701ee6cca5e58a87e5184bd327436f",
+          "size_bytes": 200
+        },
+        {
+          "artifact_id": "r-producer",
+          "sha256": "0b3b8e2e04e78874fe51dc1327f9dd735a5fac0115b9ee9c274497402c0a005a",
+          "size_bytes": 128
+        },
+        {
+          "artifact_id": "r-consumer",
+          "sha256": "8df260865830168776b6c0d1fa3bb733b56e349407b58bb303cf26dcd9fe9ece",
+          "size_bytes": 88
+        },
+        {
+          "artifact_id": "r-joined",
+          "sha256": "497f8e3ce0b3e47717195aaa14052cef944f1f18b3641203233f8f69bb3c5331",
+          "size_bytes": 200
+        },
+        {
+          "artifact_id": "control",
+          "sha256": "cbc189d7e20fb915570065c6e38a35f8402585b5d6432b529e00123049bbc741",
+          "size_bytes": 17
+        }
+      ],
+      "backend": "native"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "w-producer",
+          "sha256": "a4ef8962447f5910deb88c0afea9fd01cf278e59a8eebfca80db121e0b866353",
+          "size_bytes": 128
+        },
+        {
+          "artifact_id": "w-consumer",
+          "sha256": "909d5c339b0f54190650d59b565f724349e7aa608d4fb74718137490b539bd30",
+          "size_bytes": 88
+        },
+        {
+          "artifact_id": "w-joined",
+          "sha256": "8914f6bc2346af6549326b5081165ef3fd701ee6cca5e58a87e5184bd327436f",
+          "size_bytes": 200
+        },
+        {
+          "artifact_id": "r-producer",
+          "sha256": "0b3b8e2e04e78874fe51dc1327f9dd735a5fac0115b9ee9c274497402c0a005a",
+          "size_bytes": 128
+        },
+        {
+          "artifact_id": "r-consumer",
+          "sha256": "8df260865830168776b6c0d1fa3bb733b56e349407b58bb303cf26dcd9fe9ece",
+          "size_bytes": 88
+        },
+        {
+          "artifact_id": "r-joined",
+          "sha256": "497f8e3ce0b3e47717195aaa14052cef944f1f18b3641203233f8f69bb3c5331",
+          "size_bytes": 200
+        },
+        {
+          "artifact_id": "control",
+          "sha256": "cbc189d7e20fb915570065c6e38a35f8402585b5d6432b529e00123049bbc741",
+          "size_bytes": 17
+        }
+      ],
+      "backend": "reference"
+    }
+  ],
+  "release_authority": false,
+  "schema_version": "cpu-prefetch-stage18-pilot-store-verification/1",
+  "scope_sha256": "50e2643bb9034f3c3723b015f0ef6e715989ab4850a93cbd1e076e80ed427f12",
+  "status": "VERIFIED_BYTES_ONLY",
+  "sweeps": [
+    "native",
+    "reference"
+  ],
+  "transaction_id": "f531312a5e74917b4d712a98a0b8e755",
+  "whole_pilot_resources_qualified": false
+}

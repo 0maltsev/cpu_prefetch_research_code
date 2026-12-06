@@ -1,0 +1,59 @@
+17 historical document errors only: PASS
+eight historical documentation files: PASS
+changed/new Markdown local links: PASS
+reproducer matches complete summary byte for byte: PASS
+23 Stage18 suites: PASS
+repaired lifecycle/pool integration: PASS
+14 lifecycle cases: PASS
+12 worker cases: PASS
+five native ASan/UBSan suites: PASS
+canonical-check: PASS: PASS
+protocol-check: PASS: PASS
+protocol-fixtures: PASS: PASS
+Checking C++ formatting: PASS
+wait-horizon defect reproduced before repair: PASS
+check_canonical frozen source binding: PASS
+stage17_archive_inverse_native_v1 frozen source binding: PASS
+stage17_formal_archive_v1 frozen source binding: PASS
+stage17_raw_stream_decoder_v1 frozen source binding: PASS
+stage18_archive_predictor_native_v1 frozen source binding: PASS
+stage18_archive_predictor_v1 frozen source binding: PASS
+stage18_byteplanes_v1 frozen source binding: PASS
+stage18_capture_cold_lifecycle_v1 frozen source binding: PASS
+stage18_cold_archive_v1 frozen source binding: PASS
+stage18_cold_archive_v2 frozen source binding: PASS
+stage18_cold_archive_v3 frozen source binding: PASS
+stage18_cold_archive_v4 frozen source binding: PASS
+stage18_cold_qualification_pool_v1 frozen source binding: PASS
+stage18_cold_store_v1 frozen source binding: PASS
+stage18_join_native_v1 frozen source binding: PASS
+stage18_join_reconstruction_v1 frozen source binding: PASS
+stage18_reference_decoder_v1 frozen source binding: PASS
+stage18_source_recipe_v1 frozen source binding: PASS
+stage18_zigzag_byteplanes_v1 frozen source binding: PASS
+config/stage18/approved-method-d402-v1.json unchanged from D408: PASS
+config/stage18/selected-science-d388-d389-d394-v1.json unchanged from D408: PASS
+config/stage18/proposals/d402-qhcb8-v1.json unchanged from D408: PASS
+tools/stage18_cold_archive_v1.py unchanged from D408: PASS
+tools/stage18_cold_archive_v2.py unchanged from D408: PASS
+tools/stage18_cold_archive_v3.py unchanged from D408: PASS
+tools/stage18_cold_archive_v4.py unchanged from D408: PASS
+tools/stage18_cold_store_v1.py unchanged from D408: PASS
+tools/stage18_join_reconstruction_v1.py unchanged from D408: PASS
+tools/stage18_join_native_v1.py unchanged from D408: PASS
+tools/stage18_join_native_v1.cpp unchanged from D408: PASS
+tools/stage18_join_native_v1.hpp unchanged from D408: PASS
+tools/stage18_archive_predictor_native_v1.cpp unchanged from D408: PASS
+tools/stage18_reference_decoder_native_v1.cpp unchanged from D408: PASS
+tools/stage18_zigzag_byteplanes_native_v1.cpp unchanged from D408: PASS
+post-proof metadata inspection without raw reads/writes: PASS
+all three completed inventories: PASS
+stopped prefix preserved and incomplete: PASS
+deliberately stopped initial invocation killed/reaped: PASS
+stopped root continuity: PASS
+completed root continuity: PASS
+fresh inactive successful study services: PASS
+libcpu_prefetch_stage18_predictor_native.so unchanged frozen image: PASS
+libcpu_prefetch_stage18_zigzag_native.so unchanged frozen image: PASS
+libcpu_prefetch_stage18_reference_native.so unchanged frozen image: PASS
+libcpu_prefetch_stage18_join_native.so unchanged frozen image: PASS

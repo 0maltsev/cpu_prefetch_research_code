@@ -1,0 +1,9 @@
+{
+  "checked_files": 91727,
+  "observed_at_utc": "2026-11-25T12:26:21.960723+00:00",
+  "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-history-preflight-pspt84kq/stand-history.json",
+  "published": true,
+  "sha256": "be2dfda4680a97e54268964dcbe93a1a5ba954b05a65db25248f607f78607cb1",
+  "size_bytes": 21780507,
+  "status": "PASS_SCOPED_HISTORY_AUDIT"
+}

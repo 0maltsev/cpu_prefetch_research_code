@@ -1,0 +1,93 @@
+{
+  "clock_artifact_hashes_verified": 32,
+  "collection_started": false,
+  "explicit_skips": 2,
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "aa81ab428b6099264fad88c58e28e19095172865e4c3f8b9e35091ebc1e0d3d4",
+      "size_bytes": 4100
+    },
+    {
+      "path": "arm_stage18_restart_d511.py",
+      "sha256": "bf53c757e2863fc9728b810d5c74e2087d5b4137d4da6ae811837ac24cb533d8",
+      "size_bytes": 6966
+    },
+    {
+      "path": "capture_stage18_restart_d511.py",
+      "sha256": "6cd2bb00919a20155ddfa3906f066d6fa1f82a8bf358d641dd624b1a772cfc0a",
+      "size_bytes": 3050
+    },
+    {
+      "path": "install.log",
+      "sha256": "ea74a94e7ea3c3c0b3339753ce9d2bd6bd0fc0ff1374ce27c920539857e70d6a",
+      "size_bytes": 1110
+    },
+    {
+      "path": "install_stage18_operator_d511.py",
+      "sha256": "b37991e697234d592b3a2ab24e80ceb7259566f49681754ac96213372c37f08b",
+      "size_bytes": 13815
+    },
+    {
+      "path": "installation.json",
+      "sha256": "306ee00a277926b4755fa640a3bc3d924efb2771e0207da173e10352ad9c1751",
+      "size_bytes": 67117
+    },
+    {
+      "path": "launch-observation.json",
+      "sha256": "0fe725a7ed68fe4157b9377fa4147fc72811117f2445d8f26fb5327ac99f9ccb",
+      "size_bytes": 236400
+    },
+    {
+      "path": "pc-cleanup.json",
+      "sha256": "2d4b654f3d56e00cdd2c3a47bc5613260222678dbf973a77d5ca893814bc6b8a",
+      "size_bytes": 508
+    },
+    {
+      "path": "qualify_stage18_operator_d511.py",
+      "sha256": "f69d1bfd9e217c6f6b20118a98c47b08c0aec8c87ea438c9d798e25c3dd452d7",
+      "size_bytes": 3962
+    },
+    {
+      "path": "results-qualified.json",
+      "sha256": "13f8ed6aae035f0fad20ecd5b18e33f3a7871961a40556a9112f5b5e311055f2",
+      "size_bytes": 13106
+    },
+    {
+      "path": "resume-bootstrap.json",
+      "sha256": "90a6104fe4cbbf4c4f8c72c4e625456486d710cb0610db04969f3dd9717a9b62",
+      "size_bytes": 946
+    },
+    {
+      "path": "resume_stage18_operator_d511.py",
+      "sha256": "754f8f46d7682d56695e76df9a1d70787d89357d02c7f1f8f9b9b03576517a5d",
+      "size_bytes": 7419
+    },
+    {
+      "path": "run-started.json",
+      "sha256": "72a001faf210738f5ae204522072279044b970ee8b0b9e6b07ff9498e8acb631",
+      "size_bytes": 336
+    },
+    {
+      "path": "run-unit.json",
+      "sha256": "2bf9fe657bbcada0cbf8d8edb33bd0c2914e40b429efc8e9f0010a2ef15fcaff",
+      "size_bytes": 1391
+    },
+    {
+      "path": "start_stage18_service_d511.py",
+      "sha256": "8fbb5a6e8746b4237adf3e1ebe0f6662cc5d98dbe9704992f2dde3e0e92043b2",
+      "size_bytes": 2809
+    },
+    {
+      "path": "successful-check.json",
+      "sha256": "d90e9411d1ef58f49776d929b8ce9ec838ce7022c85be9c6d6453164573bbe86",
+      "size_bytes": 2308
+    }
+  ],
+  "root_software_commands": 20,
+  "source_files_copied": 216,
+  "source_generation_performed": false,
+  "source_payload_count": 72,
+  "status": "PASS",
+  "total_test_cases": 326
+}

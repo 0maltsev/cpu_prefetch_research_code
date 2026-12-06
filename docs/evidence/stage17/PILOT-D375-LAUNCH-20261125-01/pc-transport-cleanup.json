@@ -1,0 +1,11 @@
+{
+  "authenticated_stand_package": "/opt/cpu-prefetch-s180-service-5",
+  "historical_evidence_preserved": true,
+  "path": "build/stage17-s180-repair-prep/d375-service.tar",
+  "profile_sha256": "5df0a5afac9b8ec2d68e08517a6c7395c45e2749009588706c1799d350904d60",
+  "raw_data_removed": false,
+  "recorded_at_utc": "2026-11-25T12:18:42.535564+00:00",
+  "sha256": "e99c187b6a0cd6f88c003d4e928c28f23afd824a14434769fe146efcbf15e498",
+  "size_bytes": 13168640,
+  "status": "VERIFIED_REDUNDANT_PC_TRANSPORT_REMOVED"
+}

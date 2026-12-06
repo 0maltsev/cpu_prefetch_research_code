@@ -1,0 +1,470 @@
+{
+  "$defs": {
+    "binding": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_ordinal": {
+          "maximum": 1439,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "prospective_capture_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "warmup_run_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "program_scope_sha256",
+        "source_bank_report_sha256",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns",
+        "execution_ordinal",
+        "run_id",
+        "warmup_run_id",
+        "prospective_capture_sha256"
+      ],
+      "type": "object"
+    },
+    "loaded": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "deadline_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-source-loaded/1"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/loaded_source"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "transfer_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "binding",
+        "deadline_monotonic_ns",
+        "execution_authority",
+        "transfer_sha256",
+        "sources"
+      ],
+      "type": "object"
+    },
+    "loaded_source": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "canonical_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "descriptor_closed": {
+          "const": true
+        },
+        "device": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "first_deadline": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "horizon_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "inode": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "last_deadline": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "loaded_count": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offered_count": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "origin_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "phase": {
+          "enum": [
+            "warmup",
+            "measurement"
+          ]
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_ordinal": {
+          "maximum": 287,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "phase",
+        "source_ordinal",
+        "artifact_id",
+        "canonical_sha256",
+        "offered_count",
+        "origin_ticks",
+        "horizon_ticks",
+        "device",
+        "inode",
+        "size_bytes",
+        "offset_bytes",
+        "loaded_count",
+        "first_deadline",
+        "last_deadline",
+        "descriptor_closed"
+      ],
+      "type": "object"
+    },
+    "offer": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "block_ordinal": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "context_ordinal": {
+          "maximum": 17,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "deadline_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "maximum_vector_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-source-offer/1"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "binding",
+        "deadline_monotonic_ns",
+        "execution_authority",
+        "maximum_vector_bytes",
+        "block_ordinal",
+        "context_ordinal",
+        "sources"
+      ],
+      "type": "object"
+    },
+    "released": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "deadline_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-source-released/1"
+        },
+        "source_pair_released": {
+          "const": true
+        },
+        "transfer_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "binding",
+        "deadline_monotonic_ns",
+        "execution_authority",
+        "transfer_sha256",
+        "source_pair_released"
+      ],
+      "type": "object"
+    },
+    "request": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "deadline_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "maximum_vector_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-source-request/1"
+        }
+      },
+      "required": [
+        "schema_version",
+        "binding",
+        "deadline_monotonic_ns",
+        "execution_authority",
+        "maximum_vector_bytes"
+      ],
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "program_scope_sha256",
+        "source_bank_report_sha256",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "canonical_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "device": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "horizon_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "inode": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offered_count": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "origin_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "phase": {
+          "enum": [
+            "warmup",
+            "measurement"
+          ]
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_ordinal": {
+          "maximum": 287,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "phase",
+        "source_ordinal",
+        "artifact_id",
+        "canonical_sha256",
+        "offered_count",
+        "origin_ticks",
+        "horizon_ticks",
+        "device",
+        "inode",
+        "size_bytes",
+        "offset_bytes"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/offer"
+    },
+    {
+      "$ref": "#/$defs/loaded"
+    },
+    {
+      "$ref": "#/$defs/released"
+    }
+  ]
+}

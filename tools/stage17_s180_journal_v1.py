@@ -35,7 +35,9 @@ JOURNAL_FIELDS = frozenset(("schema_version scope_id plan_sha256 blueprint_sha25
     "generation previous_journal_sha256 records execution_authority phase18_authority").split())
 LIMIT = 16 * 1024**2
 MAX_READ_BYTES = 256 * 1024**2
-METADATA_NS = 120_000_000_000
+# D383: one prospective transaction, including every signed-prefix replay and
+# the final launch check. The outer 600-second metadata budget is unchanged.
+METADATA_NS = 360_000_000_000
 CALIBRATION_SCOPE = "STAGE17_EXT007_DESCRIPTIVE_DATA_ONLY"
 
 

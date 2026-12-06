@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -113,6 +114,15 @@ class CompactionTests(unittest.TestCase):
         self.assertFalse(self.environment._entry_used)
         result=owned.check(boundary='FAMILY_ENTRY')
         self.assertFalse(result['execution_authority']);self.assertEqual(result['requested_value'],0)
+
+    def test_fixed_owner_encoder_matches_canonical_bytes_and_rejects_json_aliases(self):
+        value=dict(a=[None,True,False,0,2**64-1,'é'],z=dict(cpu=8))
+        self.assertEqual(compaction._owner_bytes(value),compaction.archive.canonical(value))
+        for bad in (dict(a=(1,2)),{1:'alias'},dict(a=b'bytes')):
+            with self.subTest(value=bad),self.assertRaises(compaction.CompactionError):
+                compaction._owner_bytes(bad)
+        self.assertNotEqual(compaction._owner_bytes(dict(cpu=True)),compaction.archive.canonical(dict(cpu=1)))
+        self.assertNotEqual(compaction._owner_bytes(dict(cpu=1.0)),compaction.archive.canonical(dict(cpu=1)))
 
     def test_actual_script_hash_and_loaded_systemd_command_are_required(self):
         root=self.hardware.root;script=root/'verified-stop-post.py';script.write_bytes(compaction.stop_post_script());script.chmod(0o444)
@@ -232,6 +242,87 @@ class CompactionTests(unittest.TestCase):
             with self.assertRaisesRegex(compaction.CompactionError,'foreign, partial or changed'):
                 compaction._recover(owned.owner,owned.owner_raw,deadline=time.monotonic_ns()+30*10**9)
         self.assertEqual(control.read_text().strip(),'0');self.assertTrue(compaction.original.LEASE.read_bytes())
+
+    def pre_hardware_fixture(self):
+        stack=compaction.contextlib.ExitStack();self.addCleanup(stack.close)
+        root=self.hardware.root
+        stack.enter_context(mock.patch.object(compaction,'ROOT',root/'compaction'))
+        stack.enter_context(mock.patch.object(compaction.environment,'EVIDENCE',root/'isolation'))
+        stack.enter_context(mock.patch.object(compaction.environment,'CG',root/'recovery-unit/reserved'))
+        group=root/'operator-cgroup';group.mkdir();(group/'cgroup.procs').write_text(str(os.getpid())+'\n')
+        stack.enter_context(mock.patch.object(compaction,'OPERATOR_CGROUP',group))
+        control=root/'untouched-control';control.write_text('1\n')
+        lease=root/'empty-lease';lease.write_bytes(b'');lease.chmod(0o600)
+        stack.enter_context(mock.patch.object(compaction.original,'CONTROL',control))
+        stack.enter_context(mock.patch.object(compaction.original,'LEASE',lease))
+        self.hardware.core.TIMER_SERVICES={}
+        self.hardware.core.root_state=lambda:dict(software_root='original')
+        stack.enter_context(mock.patch.object(compaction.environment,'_load_core',return_value=self.hardware.core))
+        stack.enter_context(mock.patch.object(compaction,'_membership',return_value='/'+compaction.UNIT))
+        stack.enter_context(mock.patch.object(compaction,'_unit',return_value=dict(
+            ControlPID=str(os.getpid()),MainPID='0',KillMode='control-group')))
+        compaction.record_pre_hardware(window_binding=self.hardware.window,
+            hardware_prestate=self.hardware.plan['hardware']['prestate'])
+        return control,lease,group
+
+    def pre_hardware_owner_dead(self):
+        return mock.patch.object(compaction,'_ticks',side_effect=ProcessLookupError('explicit owner-death OS boundary'))
+
+    def test_source_only_abort_verifies_original_state_without_control_or_msr_writes(self):
+        control,lease,_=self.pre_hardware_fixture()
+        before={p:p.read_bytes() for p in (*self.hardware.files.values(),control,lease)}
+        epoch=control.stat().st_mtime_ns
+        with self.pre_hardware_owner_dead():result=compaction.recover()
+        self.assertEqual(result['status'],'PRE_HARDWARE_ABORT_VERIFIED')
+        self.assertEqual(result['hardware_writes'],0);self.assertFalse(result['stage17_complete'])
+        self.assertEqual(before,{p:p.read_bytes() for p in before})
+        self.assertEqual(control.stat().st_mtime_ns,epoch)
+        self.assertTrue((self.hardware.root/'pre-hardware-abort.json').is_file())
+        self.assertFalse(compaction.ROOT.exists())
+
+    def test_preparation_intent_prevents_missing_owner_from_becoming_a_noop(self):
+        control,lease,_=self.pre_hardware_fixture()
+        compaction.begin_hardware_preparation(window_binding=self.hardware.window,plan_sha256=self.hardware.sha)
+        with self.pre_hardware_owner_dead(),self.assertRaisesRegex(compaction.CompactionError,'may have begun'):
+            compaction.recover()
+        self.assertEqual(control.read_text(),'1\n');self.assertEqual(lease.read_bytes(),b'')
+        self.assertTrue(json.loads((self.hardware.root/'stop-post-failure.json').read_bytes())['quarantined'])
+
+    def test_missing_pre_hardware_witness_cannot_reconstruct_ownership_from_failure_reports(self):
+        self.pre_hardware_fixture();(self.hardware.root/'pre-hardware-state.json').unlink()
+        (self.hardware.root/'controller-failure.json').write_text('{"source_only":true}')
+        with self.pre_hardware_owner_dead(),self.assertRaises(FileNotFoundError):compaction.recover()
+        self.assertFalse((self.hardware.root/'pre-hardware-abort.json').exists())
+
+    def test_live_original_source_owner_blocks_noop_recovery(self):
+        self.pre_hardware_fixture()
+        with self.assertRaisesRegex(compaction.CompactionError,'owner remains live'):compaction.recover()
+
+    def test_changed_original_msr_blocks_noop_without_repair(self):
+        self.pre_hardware_fixture();self.hardware.set_value(8,15)
+        with self.pre_hardware_owner_dead(),self.assertRaisesRegex(compaction.CompactionError,'MSR changed'):
+            compaction.recover()
+        self.assertEqual(self.hardware.value(8),15)
+
+    def test_occupied_lease_blocks_noop_without_clearing(self):
+        _,lease,_=self.pre_hardware_fixture();lease.write_bytes(b'foreign-owner')
+        with self.pre_hardware_owner_dead(),self.assertRaisesRegex(compaction.CompactionError,'lease is occupied'):
+            compaction.recover()
+        self.assertEqual(lease.read_bytes(),b'foreign-owner')
+
+    def test_changed_original_control_or_unknown_tasks_cannot_be_repaired(self):
+        control,_,group=self.pre_hardware_fixture();control.write_text('0\n')
+        with self.pre_hardware_owner_dead(),self.assertRaisesRegex(compaction.CompactionError,'controls changed'):
+            compaction.recover()
+        self.assertEqual(control.read_text(),'0\n');control.write_text('1\n')
+        (group/'cgroup.procs').write_text(str(os.getpid())+'\n9999999\n')
+        with self.pre_hardware_owner_dead(),self.assertRaisesRegex(compaction.CompactionError,'unknown tasks'):
+            compaction.recover()
+
+    def test_partial_isolation_without_owner_stays_quarantined(self):
+        self.pre_hardware_fixture();compaction.environment.EVIDENCE.mkdir()
+        with self.pre_hardware_owner_dead(),self.assertRaisesRegex(compaction.CompactionError,'preparation evidence'):
+            compaction.recover()
 
 
 if __name__=='__main__':unittest.main()

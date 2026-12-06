@@ -1,0 +1,37 @@
+[
+  {
+    "elapsed_ns": 241639162,
+    "part": "clock_policy",
+    "returncode": 0,
+    "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.039s\n\nOK\n",
+    "stdout": ""
+  },
+  {
+    "elapsed_ns": 631253049,
+    "part": "namespace",
+    "returncode": 0,
+    "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.227s\n\nOK\n",
+    "stdout": ""
+  },
+  {
+    "elapsed_ns": 344277268,
+    "part": "service_plan",
+    "returncode": 0,
+    "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.216s\n\nOK\n",
+    "stdout": ""
+  },
+  {
+    "elapsed_ns": 659621776,
+    "part": "service_admission",
+    "returncode": 0,
+    "stderr": "......................\n----------------------------------------------------------------------\nRan 22 tests in 0.510s\n\nOK\n",
+    "stdout": ""
+  },
+  {
+    "elapsed_ns": 4568323207,
+    "part": "service",
+    "returncode": 0,
+    "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 4.197s\n\nOK\n",
+    "stdout": ""
+  }
+]

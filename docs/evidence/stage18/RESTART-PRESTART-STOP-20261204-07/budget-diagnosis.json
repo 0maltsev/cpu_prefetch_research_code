@@ -1,0 +1,18 @@
+{
+  "admitted_headroom_bytes": 32768,
+  "experiment_started_here": false,
+  "maximum_files": 4096,
+  "minimum_files": 3242,
+  "native_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+  "native_source_sha256": "57e9161a122bbf9432357999c2cfb6cd747ec9f1cd501fa759ba484fc248fe51",
+  "native_total_output_bytes": 3500000000000,
+  "operator_revision": "cc80c8c8afe0b22b32e1239feb4e17c8b08a5646",
+  "plan_path": "config/stage18/candidates/demo360-restart07-20261204/service-plan.json",
+  "plan_sha256": "a04801cbbddb72e2f42686d936e43097ecdfb64f8550c92873e97a3a140ed409",
+  "required_native_entry_headroom_bytes": 65536,
+  "research_code_changed": false,
+  "shortfall_bytes": 32768,
+  "sink_total_bytes": 3500000032768,
+  "status": "PINNED_CONFIGURATION_CONTRADICTION_CONFIRMED_READ_ONLY",
+  "validator_source_sha256": "83bd2a200abbfc626fb8eea2515b0c91bb6dd76458688ed82eb4dca321d45efd"
+}

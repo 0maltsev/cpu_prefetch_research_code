@@ -1,0 +1,89 @@
+{
+  "formats": [
+    {
+      "path": "controller-intent.json",
+      "canonical_object_bytes": true,
+      "trailing_newline": false
+    },
+    {
+      "path": "controller-failure.json",
+      "canonical_object_bytes": true,
+      "trailing_newline": false
+    },
+    {
+      "path": "source-author/completion.json",
+      "canonical_object_bytes": true,
+      "trailing_newline": false
+    },
+    {
+      "path": "source-author/failure.json",
+      "canonical_object_bytes": true,
+      "trailing_newline": false
+    },
+    {
+      "path": "namespace/source-binding.json",
+      "canonical_object_bytes": true,
+      "trailing_newline": false
+    },
+    {
+      "path": "namespace/failure.json",
+      "canonical_object_bytes": true,
+      "trailing_newline": false
+    },
+    {
+      "path": "isolation/s180-restoration.json",
+      "canonical_object_bytes": false,
+      "trailing_newline": true
+    },
+    {
+      "path": "isolation/restoration.json",
+      "canonical_object_bytes": false,
+      "trailing_newline": true
+    },
+    {
+      "path": "clock-qualification/completion.json",
+      "canonical_object_bytes": true,
+      "trailing_newline": false
+    },
+    {
+      "path": "q15-qualification/terminal.json",
+      "canonical_object_bytes": true,
+      "trailing_newline": false
+    },
+    {
+      "path": "q15-qualification/q15-w-output-v3.json",
+      "canonical_object_bytes": true,
+      "trailing_newline": false
+    },
+    {
+      "path": "compaction/guard/restoration.json",
+      "canonical_object_bytes": true,
+      "trailing_newline": false
+    }
+  ],
+  "status": "READ_ONLY_FULL_HISTORY_FACTS_PASS",
+  "pure_assessment": {
+    "status": "ELIGIBLE_D372_RESTART",
+    "approval_sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367",
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "previous_window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "start_monotonic_ns": 1962749428595552,
+      "end_monotonic_ns": 2049149428595552
+    },
+    "failed_metadata_charge_ns": 0,
+    "remaining_metadata_ns": 600000000000,
+    "remaining_declared_caps_ns": 71281000000000,
+    "old_failure_preserved": true,
+    "old_live_owners_reconstructed": false,
+    "operational_window_started": false,
+    "historical_source_verification_passes": 1,
+    "fresh_source_verification_required": true,
+    "stop_post_status_cleared_by_reload": false,
+    "execution_authority": false,
+    "phase18_authority": false
+  },
+  "inspection_seam": "json.loads decodes hash-pinned originals; no software or source owner reconstructed",
+  "new_window_started": false,
+  "hardware_writes": 0
+}

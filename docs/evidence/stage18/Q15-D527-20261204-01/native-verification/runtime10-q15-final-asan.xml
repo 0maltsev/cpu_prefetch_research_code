@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="22" failures="0" disabled="0" errors="0" time="0.012" timestamp="2026-12-04T22:54:51.177" name="AllTests">
+  <testsuite name="Q15ProbeDeterminism" tests="2" failures="0" disabled="0" skipped="0" errors="0" time="0.003" timestamp="2026-12-04T22:54:51.177">
+    <testcase name="AcceptedMasterSeedKeyOrderAndRawBufferHashMatchGolden" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_probe_test.cpp" line="38" status="run" result="completed" time="0.003" timestamp="2026-12-04T22:54:51.177" classname="Q15ProbeDeterminism" />
+    <testcase name="CompleteCycleHasOneIndexPerLineAndZeroFilledRemainder" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_probe_test.cpp" line="54" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.180" classname="Q15ProbeDeterminism" />
+  </testsuite>
+  <testsuite name="Q15ProbeTraversal" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-04T22:54:51.181">
+    <testcase name="RegularAndPointerBodiesCompleteExactDemandedLoads" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_probe_test.cpp" line="76" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.181" classname="Q15ProbeTraversal" />
+  </testsuite>
+  <testsuite name="Q15ProbeValidation" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-04T22:54:51.181">
+    <testcase name="RejectsMalformedOrNoncyclicBuffersAndInvalidCounts" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_probe_test.cpp" line="92" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.181" classname="Q15ProbeValidation" />
+  </testsuite>
+  <testsuite name="Q15ProbeIntegrity" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-04T22:54:51.181">
+    <testcase name="RequiresFullHashEqualityExactCycleAndExactClosure" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_probe_test.cpp" line="116" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.181" classname="Q15ProbeIntegrity" />
+  </testsuite>
+  <testsuite name="Q15ProbeClassification" tests="2" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-04T22:54:51.181">
+    <testcase name="AppliesRegularAndWherePossiblePointerRulesExactly" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_probe_test.cpp" line="130" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.181" classname="Q15ProbeClassification" />
+    <testcase name="FailsClosedOnH1FaultMultiplexOrIntegrityMismatch" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_probe_test.cpp" line="159" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.181" classname="Q15ProbeClassification" />
+  </testsuite>
+  <testsuite name="Q15DynamicProfile" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-04T22:54:51.181">
+    <testcase name="PerfRequestAndWorkingSetAreExactAndFailClosed" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="288" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.181" classname="Q15DynamicProfile" />
+  </testsuite>
+  <testsuite name="Q15DynamicMemory" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-04T22:54:51.181">
+    <testcase name="FakePreparationUsesRequiredOrderAndExternalInitializer" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="314" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.181" classname="Q15DynamicMemory" />
+  </testsuite>
+  <testsuite name="Q15DynamicProbe" tests="3" failures="0" disabled="0" skipped="0" errors="0" time="0.001" timestamp="2026-12-04T22:54:51.182">
+    <testcase name="FakePassUsesOneExactCounterLifecycleAndRetainsRawEvidence" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="334" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.182" classname="Q15DynamicProbe" />
+    <testcase name="CounterFailureClosesOnceWithoutRetryOrFallback" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="358" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.183" classname="Q15DynamicProbe" />
+    <testcase name="DisableFailureIsTerminalAndDoesNotRetryTraversal" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="372" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.183" classname="Q15DynamicProbe" />
+  </testsuite>
+  <testsuite name="Q15DynamicFaultWindow" tests="6" failures="0" disabled="0" skipped="0" errors="0" time="0.003" timestamp="2026-12-04T22:54:51.184">
+    <testcase name="OpenAndResetFaultsAreOutsideTheCountedBracket" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="420" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.184" classname="Q15DynamicFaultWindow" />
+    <testcase name="EnableAndDisableFaultsRemainPositiveAndDenyQualification" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="436" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.184" classname="Q15DynamicFaultWindow" />
+    <testcase name="FaultReadFailureAfterSetupClosesExactlyOnce" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="470" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.185" classname="Q15DynamicFaultWindow" />
+    <testcase name="BeginTimeFailureAfterSetupClosesExactlyOnce" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="474" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.185" classname="Q15DynamicFaultWindow" />
+    <testcase name="EntryCpuFailureAfterSetupClosesExactlyOnce" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="478" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.186" classname="Q15DynamicFaultWindow" />
+    <testcase name="TracePreservesOneLifecycleAndAllResidencySnapshots" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="482" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.186" classname="Q15DynamicFaultWindow" />
+  </testsuite>
+  <testsuite name="Q15DynamicFraming" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-04T22:54:51.187">
+    <testcase name="ExactU32BeCanonicalFramesRejectLengthAndJsonMutations" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="498" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.187" classname="Q15DynamicFraming" />
+  </testsuite>
+  <testsuite name="Q15DynamicSession" tests="3" failures="0" disabled="0" skipped="0" errors="0" time="0.002" timestamp="2026-12-04T22:54:51.188">
+    <testcase name="ExactLegalSequenceRetainsOneBufferAcrossBothPhases" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="524" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.188" classname="Q15DynamicSession" />
+    <testcase name="WrongPeerExpiryAndBufferMismatchFailTerminally" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="569" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.188" classname="Q15DynamicSession" />
+    <testcase name="DisconnectRetainsActorTimestampAndPartialTransitions" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_runtime_test.cpp" line="620" status="run" result="completed" time="0." timestamp="2026-12-04T22:54:51.189" classname="Q15DynamicSession" />
+  </testsuite>
+</testsuites>

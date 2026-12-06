@@ -1,0 +1,24 @@
+.E
+======================================================================
+ERROR: test_native_sink_covers_all_capture_files_and_two_fixed_records (__main__.PlanTests.test_native_sink_covers_all_capture_files_and_two_fixed_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_plan_v1.py", line 46, in test_native_sink_covers_all_capture_files_and_two_fixed_records
+    self.assertEqual(plan.validate(value),value)
+                     ~~~~~~~~~~~~~^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_plan_v1.py", line 115, in validate
+    need(plan_document['sink_limits']['total_bytes']>=native_budgets['total_output_bytes']+NATIVE_ENTRY_BYTES
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         and plan_document['sink_limits']['maximum_artifact_bytes']>=max(native_budgets['worker_output_bytes'],native_budgets['ledger_bytes']),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'bounded native sink cannot hold admitted output')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_plan_v1.py", line 48, in need
+    if not condition:raise Error('Stage18 service plan: '+message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_service_plan_v1.Error: Stage18 service plan: bounded native sink cannot hold admitted output
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.165s
+
+FAILED (errors=1)

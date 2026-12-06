@@ -1,0 +1,12 @@
+{
+  "base_revision": "26f2d62",
+  "recovery_order_proposal_absent_at_base": true,
+  "evidence_kind": "SOURCE_RECORD_ABSENCE_NOT_A_CLAIMED_FAILING_TEST",
+  "command": [
+    "git",
+    "cat-file",
+    "-e",
+    "26f2d62:config/stage18/proposals/d433-recovery-order-v1.json"
+  ],
+  "exit_code": 128
+}

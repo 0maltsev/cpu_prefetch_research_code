@@ -1,0 +1,16 @@
+{
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "effective_uid": 0,
+  "experiment_started": false,
+  "hardware_modified": false,
+  "host": "cpu-prefetch-v5",
+  "live_research_services": [],
+  "memory": {
+    "MemAvailable": "254823996 kB",
+    "MemTotal": "259621220 kB"
+  },
+  "observation_only": true,
+  "recorded_at_utc": "2026-12-01T08:00:08.423377+00:00",
+  "root_disk_free_bytes": 5968361308160,
+  "service_query_exit": 0
+}

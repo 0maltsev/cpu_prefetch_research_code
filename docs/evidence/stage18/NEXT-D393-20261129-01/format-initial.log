@@ -1,0 +1,81 @@
+tests/analysis_model_test.cpp:481:43: error: code should be clang-formatted [-Wclang-format-violations]
+    analysis::CompleteBlockResponse block{
+                                          ^
+tests/analysis_model_test.cpp:482:54: error: code should be clang-formatted [-Wclang-format-violations]
+        id<protocol::BlockId>("contrast-unit-basis"),
+                                                     ^
+tests/analysis_model_test.cpp:483:39: error: code should be clang-formatted [-Wclang-format-violations]
+        protocol::BlockRole::h3_train,
+                                      ^
+tests/analysis_model_test.cpp:495:23: error: code should be clang-formatted [-Wclang-format-violations]
+    const auto hsign =
+                      ^
+tests/analysis_model_test.cpp:497:34: error: code should be clang-formatted [-Wclang-format-violations]
+    const std::array expected_h1{
+                                 ^
+tests/analysis_model_test.cpp:498:36: error: code should be clang-formatted [-Wclang-format-violations]
+        (r1 - r0 - l1 + l0) / 36.0, (r2 - r0 - l1 + l0) / 36.0,
+                                   ^
+tests/analysis_model_test.cpp:498:64: error: code should be clang-formatted [-Wclang-format-violations]
+        (r1 - r0 - l1 + l0) / 36.0, (r2 - r0 - l1 + l0) / 36.0,
+                                                               ^
+tests/analysis_model_test.cpp:499:34: error: code should be clang-formatted [-Wclang-format-violations]
+        hsign * (l0 - r0) / 18.0, hsign * (r1 - r0) / 18.0,
+                                 ^
+tests/analysis_model_test.cpp:499:60: error: code should be clang-formatted [-Wclang-format-violations]
+        hsign * (l0 - r0) / 18.0, hsign * (r1 - r0) / 18.0,
+                                                           ^
+tests/analysis_model_test.cpp:500:34: error: code should be clang-formatted [-Wclang-format-violations]
+        hsign * (r2 - r0) / 18.0, hsign * (l1 - l0) / 18.0,
+                                 ^
+tests/analysis_model_test.cpp:500:60: error: code should be clang-formatted [-Wclang-format-violations]
+        hsign * (r2 - r0) / 18.0, hsign * (l1 - l0) / 18.0,
+                                                           ^
+tests/analysis_model_test.cpp:508:21: error: code should be clang-formatted [-Wclang-format-violations]
+    const auto w12 = working_set == protocol::WorkingSetClass::llc_resident
+                    ^
+tests/analysis_model_test.cpp:508:76: error: code should be clang-formatted [-Wclang-format-violations]
+    const auto w12 = working_set == protocol::WorkingSetClass::llc_resident
+                                                                           ^
+tests/analysis_model_test.cpp:509:31: error: code should be clang-formatted [-Wclang-format-violations]
+                         ? 1.0
+                              ^
+tests/analysis_model_test.cpp:510:82: error: code should be clang-formatted [-Wclang-format-violations]
+                         : (working_set == protocol::WorkingSetClass::l2_resident
+                                                                                 ^
+tests/analysis_model_test.cpp:511:39: error: code should be clang-formatted [-Wclang-format-violations]
+                                ? -1.0
+                                      ^
+tests/analysis_model_test.cpp:513:21: error: code should be clang-formatted [-Wclang-format-violations]
+    const auto w23 = working_set == protocol::WorkingSetClass::beyond_llc
+                    ^
+tests/analysis_model_test.cpp:513:74: error: code should be clang-formatted [-Wclang-format-violations]
+    const auto w23 = working_set == protocol::WorkingSetClass::beyond_llc
+                                                                         ^
+tests/analysis_model_test.cpp:514:31: error: code should be clang-formatted [-Wclang-format-violations]
+                         ? 1.0
+                              ^
+tests/analysis_model_test.cpp:515:83: error: code should be clang-formatted [-Wclang-format-violations]
+                         : (working_set == protocol::WorkingSetClass::llc_resident
+                                                                                  ^
+tests/analysis_model_test.cpp:516:39: error: code should be clang-formatted [-Wclang-format-violations]
+                                ? -1.0
+                                      ^
+tests/analysis_model_test.cpp:525:68: error: code should be clang-formatted [-Wclang-format-violations]
+        (placement == protocol::Placement::far ? 1.0 : -1.0) / 9.0,
+                                                                   ^
+tests/analysis_model_test.cpp:526:19: error: code should be clang-formatted [-Wclang-format-violations]
+        w12 / 6.0, w23 / 6.0, a12 / 6.0, a23 / 6.0};
+                  ^
+tests/analysis_model_test.cpp:527:66: error: code should be clang-formatted [-Wclang-format-violations]
+    const std::array effect_weights{hsign / 5.0, (r1 - r0) / 2.0,
+                                                                 ^
+tests/analysis_model_test.cpp:528:54: error: code should be clang-formatted [-Wclang-format-violations]
+                                     (r2 - r0) / 2.0, (l1 - l0) / 2.0};
+                                                     ^
+tests/analysis_model_test.cpp:544:52: error: code should be clang-formatted [-Wclang-format-violations]
+      id<protocol::BlockId>("contrast-incomplete"),
+                                                   ^
+tests/analysis_model_test.cpp:545:37: error: code should be clang-formatted [-Wclang-format-violations]
+      protocol::BlockRole::h3_train,
+                                    ^

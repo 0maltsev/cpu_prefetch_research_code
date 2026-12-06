@@ -1,0 +1,264 @@
+{
+  "hardware_qualification": false,
+  "operational_window_started": false,
+  "operator_revision": "4a410a497a78b2a1ad6cb49a9adc4228174f5395",
+  "production_start_grant": false,
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 625186775,
+      "label": "service_plan-normal",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.507s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_retained_sources_v1.py"
+      ],
+      "elapsed_ns": 14952931524,
+      "label": "retained_sources-normal",
+      "returncode": 0,
+      "stderr": "s....................\n----------------------------------------------------------------------\nRan 21 tests in 14.576s\n\nOK (skipped=1)\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 1006205959,
+      "label": "service_admission-normal",
+      "returncode": 0,
+      "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.881s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 5787461783,
+      "label": "service-normal",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 5.029s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_namespace_v1.py"
+      ],
+      "elapsed_ns": 909269613,
+      "label": "namespace-normal",
+      "returncode": 0,
+      "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.182s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_operator_v1.py"
+      ],
+      "elapsed_ns": 57139890788,
+      "label": "operator-normal",
+      "returncode": 0,
+      "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 56.568s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_platform_v1.py"
+      ],
+      "elapsed_ns": 3346299930,
+      "label": "platform-normal",
+      "returncode": 0,
+      "stderr": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 2.743s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 777386637,
+      "label": "service_plan-debug",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.625s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_retained_sources_v1.py"
+      ],
+      "elapsed_ns": 17952406977,
+      "label": "retained_sources-debug",
+      "returncode": 0,
+      "stderr": "s....................\n----------------------------------------------------------------------\nRan 21 tests in 17.508s\n\nOK (skipped=1)\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 1174526183,
+      "label": "service_admission-debug",
+      "returncode": 0,
+      "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 1.027s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 6850456969,
+      "label": "service-debug",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 5.956s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_namespace_v1.py"
+      ],
+      "elapsed_ns": 1097190989,
+      "label": "namespace-debug",
+      "returncode": 0,
+      "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.200s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_operator_v1.py"
+      ],
+      "elapsed_ns": 68586400468,
+      "label": "operator-debug",
+      "returncode": 0,
+      "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 67.894s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_platform_v1.py"
+      ],
+      "elapsed_ns": 4054921287,
+      "label": "platform-debug",
+      "returncode": 0,
+      "stderr": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 3.335s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tests/test_stage18_demo_isolation_v1.py",
+        "--native",
+        "/opt/cpu-prefetch-stage18-demo-01/native/bin/cpu_prefetch_stage18_worker",
+        "--revision",
+        "aaac33b769c525698e450766a400c70fc6b21815",
+        "--library",
+        "/opt/cpu-prefetch-stage18-demo-01/native/bin/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/opt/cpu-prefetch-stage18-demo-01/native/bin/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/opt/cpu-prefetch-stage18-demo-01/native/bin/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/opt/cpu-prefetch-stage18-demo-01/native/bin/libcpu_prefetch_stage18_join_native.so",
+        "--reference-join-library",
+        "/opt/cpu-prefetch-stage18-demo-01/native/bin/libcpu_prefetch_stage18_reference_join_native.so",
+        "--zstd",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+        "NativePlacementTests"
+      ],
+      "elapsed_ns": 17802802315,
+      "label": "native-placement",
+      "returncode": 0,
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 17.254s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/tools/check_protocol.py"
+      ],
+      "elapsed_ns": 16889088839,
+      "label": "protocol",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "protocol-check: PASS (3 snapshots, 54 artifacts, 12 authoritative hashes, 21 imported and 514 implementation Draft 2020-12 schemas)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source/docs/evidence/stage18/METADATA-D509-20261203-01/verify_packet.py"
+      ],
+      "elapsed_ns": 37386775,
+      "label": "packet",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "D509:21 normal/debug cases pass; original hashes/bytes and independent semantic replay retained\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "-c",
+        "import json,time;from pathlib import Path;from stage18_demo_retained_sources_v1 import RetainedBank;root=Path('/var/lib/cpu-prefetch-stage18/stage18-demo-01/sources');declaration=json.loads((root/'declaration.json').read_bytes());started=time.monotonic_ns();bank=RetainedBank(root,declaration,'b51f14b45984dcfb8227b7cbc309348f78acffba7a68bc739f628ef0be2b1f8a',started+180*10**9);bank.check(started+180*10**9);print(json.dumps(dict(status='ORIGINAL_RETAINED_BANK_HASH_CHECKED',elapsed_ns=time.monotonic_ns()-started,source_count=72,scientific_source_generation=False,window_started=False)))"
+      ],
+      "elapsed_ns": 4429091328,
+      "label": "actual-retained-readonly",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"status\": \"ORIGINAL_RETAINED_BANK_HASH_CHECKED\", \"elapsed_ns\": 4343001486, \"source_count\": 72, \"scientific_source_generation\": false, \"window_started\": false}\n"
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_archive_sha256": "1b0c93cdb5a1bb554f5496ff947b4a64c6d723ad39648ce153b4676713e8f727",
+  "source_bank_generated": false,
+  "system_packages_modified": false
+}

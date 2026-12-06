@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import time
 import types
 
@@ -13,6 +15,7 @@ import stage17_public_namespace_audit_v1 as public
 BLUEPRINT_SHA256 = "e95183365023a06b9da0d6cdff042bce556b9eb60c701dfb0f9e6df6ca22685c"
 SCHEMA = "cpu-prefetch-stage17-s180-prospective-identities/1"
 AUDIT_SCHEMA = "cpu-prefetch-stage17-s180-namespace-audit/1"
+STAND_AUDIT_SCHEMA = "cpu-prefetch-stage17-s180-namespace-audit/6"
 LEDGER_SCHEMA = "cpu-prefetch-stage17-formal-representation-ledger/1"
 REQUIRED_PLANS = (*public.FAMILIES, public.PLAN_SHA,
     "4a0eb6531c93141b1215a5aa5c18bae0831a0d6f4d6e80f949856c77d9b9fda8",
@@ -20,6 +23,63 @@ REQUIRED_PLANS = (*public.FAMILIES, public.PLAN_SHA,
 EXTRA_PREPARATION_PREFIXES = ("q16c-configuration", "q16c-preparation", "d260-collection-preparation")
 LOCAL_HISTORY_PREFIXES = ("stage17-q16c-", "stage17-d260-")
 LEGACY_STDOUT_SHA256 = "37d26cfb0208d17f521f57ac7a208304b792c8c0062911d6c517a542fb764f30"
+RETAINED_PLAN_SHA = '217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122'
+RETAINED_PLAN_SIZE = 3285609
+RETAINED_PROGRAM = 'local-authoring-cpuprefetchv5-23/formal-archive-program-1'
+RETAINED_PLAN = 'local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/plan.json'
+RETAINED_OWNER = 0
+RETAINED_RECORD = dict(file_name='0000000000079869.json',size_bytes=767,
+    sha256='3e7ee44667508a2f438954b01d6af07f8f3a9f5e71e98238c836dd85e51b202a')
+RETAINED_EXTENSION = dict(file_name='s180-extension-'+RETAINED_PLAN_SHA+'.json',size_bytes=938,
+    sha256='d8526dc2c54a24e91ae108864c196d3dfdc19c1eb0a8b0fd169c8456681901e4')
+RETAINED_RESERVATION = dict(file_name='s180-reservation-'+RETAINED_PLAN_SHA+'.json',size_bytes=923,
+    sha256='71ddb26ddd245d9aef0d9576c8adcdd70a25397e153d5f29adcf0dfcd83020be')
+RETAINED_APPROVAL = 'docs/evidence/stage17/PILOT-D372-ACCEPTED-20261125-01/owner-acceptance.json'
+RETAINED_APPROVAL_SHA = 'ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367'
+
+SECOND_PLAN_SHA = '8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48'
+SECOND_PLAN_SIZE = 3285609
+SECOND_PLAN = 'local-authoring-cpuprefetchv5-32/s180-d375-1/source-author/plan.json'
+SECOND_RECORD = dict(file_name='0000000000079870.json',size_bytes=767,
+    sha256='5e5db28f63d26d287e165a51aaddaca5b95b1a67eccad2032902bc76afeab1f4')
+SECOND_EXTENSION = dict(file_name='s180-extension-'+SECOND_PLAN_SHA+'.json',size_bytes=938,
+    sha256='9309cb6967b0c176cafd1bf2c3a62f0f1b0dbad497d457eaa73e0d1b9825681d')
+SECOND_RESERVATION = dict(file_name='s180-reservation-'+SECOND_PLAN_SHA+'.json',size_bytes=923,
+    sha256='8ff1718fa60565992d086d3c90c9c64fa76cb5d1ddb408f1ad4ca39b70d836f4')
+SECOND_APPROVAL = 'docs/evidence/stage17/PILOT-D375-ACCEPTED-20261125-01/owner-acceptance.json'
+SECOND_APPROVAL_SHA = 'f5ece6d42bbee8e38e9a1e872ec645ceeeea6fb2c48eef737633ebe8828a0259'
+
+THIRD_PLAN_SHA = '304e93292a56c275ec8bb3850337fc37d904a99fb742dca72702e44f09f1cf31'
+THIRD_PLAN_SIZE = 3285609
+THIRD_PLAN = 'local-authoring-cpuprefetchv5-32/s180-d378-1/source-author/plan.json'
+THIRD_RECORD = dict(file_name='0000000000079871.json',size_bytes=767,
+    sha256='b21d16df0733b33a221ca3cc1a2d5f0c46843f1b9e327f9c9872141138f2da20')
+THIRD_EXTENSION = dict(file_name='s180-extension-'+THIRD_PLAN_SHA+'.json',size_bytes=938,
+    sha256='7b55e64be1f3c646b6e52af99e37c42c6d2146c90c554f8a1dff288fcacf8242')
+THIRD_RESERVATION = dict(file_name='s180-reservation-'+THIRD_PLAN_SHA+'.json',size_bytes=923,
+    sha256='d6596a732386988ac100d04cbcf4a513f51e6ceacf8818dceebc3fd186671908')
+THIRD_APPROVAL = 'docs/evidence/stage17/PILOT-D378-ACCEPTED-20261125-01/owner-acceptance.json'
+THIRD_APPROVAL_SHA = '26c0b2c7c655769bc48730bb8acc95ae54966913052a5888d6477a21dc1b561d'
+
+FOURTH_PLAN_SHA='5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d'
+FOURTH_PLAN_SIZE=3285609
+FOURTH_PLAN='local-authoring-cpuprefetchv5-32/s180-d380-1/source-author/plan.json'
+FOURTH_RECORD={'file_name': '0000000000079872.json', 'size_bytes': 767, 'sha256': 'd528b169d7a1408ed89d574350167f9c3ef5a80e4550e47e1132286b19f69102'}
+FOURTH_EXTENSION={'file_name': 's180-extension-5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d.json', 'size_bytes': 938, 'sha256': 'bf84c669d721eb3781f66e0a5fff97e8ceaa334e0209f4e796e0c932e0865651'}
+FOURTH_RESERVATION={'file_name': 's180-reservation-5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d.json', 'size_bytes': 923, 'sha256': '865e3b0223e9bb25913b4716b7fbe05321e599dabde8c4f4f12a5788e1250a9a'}
+FOURTH_APPROVAL='docs/evidence/stage17/PILOT-D380-ACCEPTED-20261126-01/owner-acceptance.json'
+FOURTH_APPROVAL_SHA='c9b94d6e9e51e7e02f047588aed1c442f7b18d6e237ff050e3c0552138cd1313'
+
+FIFTH_PLAN_SHA='3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae'
+FIFTH_PLAN_SIZE=3285609
+FIFTH_PLAN='local-authoring-cpuprefetchv5-32/s180-d381-1/source-author/plan.json'
+FIFTH_RECORD={'file_name': '0000000000079873.json', 'size_bytes': 767, 'sha256': '9f1c87bccd10413b42c760c07e0c624b2a85331139778621e4313caa8b0fc84c'}
+FIFTH_EXTENSION={'file_name': 's180-extension-3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae.json', 'size_bytes': 938, 'sha256': '1542a1cc622e26e4303d0ce7081ea432c9e864022117735a6b2f8f68c8fff76f'}
+FIFTH_RESERVATION={'file_name': 's180-reservation-3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae.json', 'size_bytes': 923, 'sha256': 'c9564e37eeaa6f74e60b24a2955b8c5733faeef4325af2735e2f75f3f6d74ea3'}
+FIFTH_ADMISSION={'file_name': 's180-admission-3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae.json', 'size_bytes': 601, 'sha256': '6cc40a6034040a0234e1eb6def35a76440d693bafe2e673f30de5a5fca73fca9'}
+FIFTH_APPROVAL='docs/evidence/stage17/PILOT-D381-ACCEPTED-20261126-01/owner-acceptance.json'
+FIFTH_APPROVAL_SHA='8976af58f9f8daae12744fb31ff0f861a1d48cf2b90e5c639feeda480cc807c4'
+FIFTH_EXT009_SHA='c62759b3075a116797c6338878deef061a4937394c1ac8fa258fc02c75b501b0'
 
 
 def sha(value):
@@ -137,6 +197,100 @@ def _clone(function,scope):
     return result
 
 
+def _retained_history(base,blueprint,matcher,read,children,snapshot,limits,*,second=False,third=False,fourth=False,fifth=False,tip=None):
+    """Recognize one member of the exact retained chain; keep public collisions.
+
+    Require exact protected bytes, an empty unadmitted directory and known tip.
+    Identity matches in this original remain visible in the separate review.
+    The original collision scanner and every other missing-plan gate stay intact.
+    """
+    family,plan_path,plan_size=(SECOND_PLAN_SHA,SECOND_PLAN,SECOND_PLAN_SIZE) if second else (RETAINED_PLAN_SHA,RETAINED_PLAN,RETAINED_PLAN_SIZE)
+    record_ref,extension_ref,reservation_ref=(SECOND_RECORD,SECOND_EXTENSION,SECOND_RESERVATION) if second else (RETAINED_RECORD,RETAINED_EXTENSION,RETAINED_RESERVATION)
+    approval_ref,approval_sha,decision=(SECOND_APPROVAL,SECOND_APPROVAL_SHA,'D375') if second else (RETAINED_APPROVAL,RETAINED_APPROVAL_SHA,'D372')
+    if third:
+        family,plan_path,plan_size=THIRD_PLAN_SHA,THIRD_PLAN,THIRD_PLAN_SIZE
+        record_ref,extension_ref,reservation_ref=THIRD_RECORD,THIRD_EXTENSION,THIRD_RESERVATION
+        approval_ref,approval_sha,decision=THIRD_APPROVAL,THIRD_APPROVAL_SHA,'D378'
+    if fourth:
+        family,plan_path,plan_size=FOURTH_PLAN_SHA,FOURTH_PLAN,FOURTH_PLAN_SIZE
+        record_ref,extension_ref,reservation_ref=FOURTH_RECORD,FOURTH_EXTENSION,FOURTH_RESERVATION
+        approval_ref,approval_sha,decision=FOURTH_APPROVAL,FOURTH_APPROVAL_SHA,'D380'
+    if fifth:
+        family,plan_path,plan_size=FIFTH_PLAN_SHA,FIFTH_PLAN,FIFTH_PLAN_SIZE
+        record_ref,extension_ref,reservation_ref=FIFTH_RECORD,FIFTH_EXTENSION,FIFTH_RESERVATION
+        approval_ref,approval_sha,decision=FIFTH_APPROVAL,FIFTH_APPROVAL_SHA,'D381'
+    tip=record_ref if tip is None else tip
+    approval_path=Path(__file__).resolve().parents[1]/approval_ref
+    approval_raw=read(approval_path)
+    public.require(hashlib.sha256(approval_raw).hexdigest()==approval_sha,'exact retained-plan approval required')
+    approval=public.parse(approval_raw)
+    public.require(approval['approved'] is True and approval['decision']==decision
+        and approval['source_generation_authorized'] is False and approval['measurement_captures']==180,
+        'retained-plan approval scope differs')
+    program=Path(base)/RETAINED_PROGRAM
+    def original(path,expected):
+        raw=read(path);st=path.stat(follow_symlinks=False)
+        public.require(st.st_uid==RETAINED_OWNER and st.st_nlink==1 and not st.st_mode&0o022,
+            'retained historical original protection differs')
+        public.require(len(raw)==expected['size_bytes'] and hashlib.sha256(raw).hexdigest()==expected['sha256'],
+            'retained historical original bytes differ: '+str(path))
+        return public.parse(raw)
+    record=original(program/'ledger'/record_ref['file_name'],record_ref)
+    original(program/'metadata'/extension_ref['file_name'],extension_ref)
+    reservation=original(program/'metadata'/reservation_ref['file_name'],reservation_ref)
+    public.require(record['kind']=='FAMILY' and record['artifact_id'] is None
+        and record['payload']['family_id']==family
+        and record['payload']['storage_extension']==extension_ref,'exact original retained FAMILY required')
+    ledger=children(program/'ledger',limits.max_entries)
+    public.require(record['sequence']==int(Path(record_ref['file_name']).stem) and len(ledger)==int(Path(tip['file_name']).stem)+1
+        and max(p.name for p in ledger)==tip['file_name'],'later ledger activity forbids retained-plan review')
+    if second:
+        public.require(record['sequence']==int(Path(RETAINED_RECORD['file_name']).stem)+1
+            and record['previous_sha256']==RETAINED_RECORD['sha256'],'original retained ledger chain differs')
+    if third:
+        public.require(record['sequence']==int(Path(SECOND_RECORD['file_name']).stem)+1
+            and record['previous_sha256']==SECOND_RECORD['sha256'],'original retained third ledger chain differs')
+    if fourth:
+        public.require(record['sequence']==int(Path(THIRD_RECORD['file_name']).stem)+1
+            and record['previous_sha256']==THIRD_RECORD['sha256'],'original retained fourth ledger chain differs')
+    if fifth:
+        public.require(record['sequence']==int(Path(FOURTH_RECORD['file_name']).stem)+1
+            and record['previous_sha256']==FOURTH_RECORD['sha256'],'original retained fifth ledger chain differs')
+    directory=program/'working'/family;snapshot(directory);st=directory.stat(follow_symlinks=False)
+    public.require(stat.S_ISDIR(st.st_mode) and st.st_uid==RETAINED_OWNER and not st.st_mode&0o022
+        and (st.st_dev,st.st_ino)==(record['payload']['device'],record['payload']['inode']),
+        'original retained directory identity differs')
+    public.require(not children(directory,limits.max_entries),'retained directory is not empty and unadmitted')
+    admission_path=program/'metadata'/('s180-admission-'+family+'.json')
+    if fifth:
+        bound=original(admission_path,FIFTH_ADMISSION)
+        public.require(bound['family_id']==family and bound['ext009_resolution_sha256']==FIFTH_EXT009_SHA
+            and bound['reservation']==reservation_ref and bound['execution_authority'] is False,
+            'exact original bound but unattempted admission required')
+        from stage17_s180_parent_v1 import _attempt_name
+        public.require(not os.path.lexists(program/'metadata'/_attempt_name(family)),
+            'retained fifth native attempt was already consumed')
+    else:public.require(not os.path.lexists(admission_path),'retained directory is not empty and unadmitted')
+    public.require(reservation['family_id']==family and reservation['admission_bound'] is False
+        and reservation['family_record']==record_ref and reservation['storage_extension']==extension_ref
+        and reservation['evidence_root_binding']==dict(absolute_path=str(directory),device=st.st_dev,inode=st.st_ino),
+        'original retained reservation differs')
+    path=Path(base)/plan_path
+    raw=read(path)
+    st=path.stat(follow_symlinks=False)
+    public.require(st.st_uid==RETAINED_OWNER and st.st_nlink==1 and not st.st_mode&0o022,
+        'retained original plan protection differs')
+    public.require(len(raw)==plan_size and hashlib.sha256(raw).hexdigest()==family,
+        'exact original retained S180 plan bytes required')
+    plan=public.parse(raw)
+    public.require(public.canonical(plan)==raw and plan['schema_version']=='cpu-prefetch-stage17-s180-session-plan/1'
+        and sha(plan['blueprint'])==sha(blueprint) and len(plan['captures'])==180,'retained original plan scope differs')
+    original_matches,_=matcher.inspect(raw,limits=limits)
+    return dict(plan_binding=public.binding(path,raw),approval_binding=public.binding(approval_path,approval_raw),
+        original_identity_matches=original_matches,old_directory_empty=True,old_admission_absent=not fifth,old_bound_admission_preserved=fifth,
+        historical_plan_accepted=True,global_unused_claim=False,execution_authority=False,phase18_authority=False)
+
+
 def audit(mode,base,blueprint,*,limits=public.Limits()):
     """All selected public history, no caller exclusions or unused assertions.
 
@@ -176,6 +330,47 @@ def audit(mode,base,blueprint,*,limits=public.Limits()):
     scope["selected_roots"]=selected_roots
     scope["exclusions"]=_clone(public.exclusions,scope)
     result=_clone(public.audit,scope)(mode,Path(base),matcher,limits)
+    review=None;extra=dict(reads=0,bytes=0);original_checked_bytes=result['checked_bytes']
+    def read_extra(path):
+        matcher._before()
+        public.require(result['attempted_file_reads']+extra['reads']<limits.max_files,'supplemental metadata file count bound')
+        public.require(result['visited_entries']+extra['reads']<limits.max_entries,'supplemental metadata entry bound')
+        extra['reads']+=1
+        remaining=limits.max_total_bytes-result['checked_bytes']-extra['bytes']
+        raw=read_metadata(path,min(limits.max_file_bytes,remaining));extra['bytes']+=len(raw)
+        return raw
+    reviews=[]
+    if mode=='stand' and RETAINED_PLAN_SHA in matcher.registered_plans:
+        try:
+            has_second=SECOND_PLAN_SHA in matcher.registered_plans
+            has_third=THIRD_PLAN_SHA in matcher.registered_plans
+            has_fourth=FOURTH_PLAN_SHA in matcher.registered_plans
+            has_fifth=FIFTH_PLAN_SHA in matcher.registered_plans
+            public.require(not has_fifth or has_fourth,'fifth original omits preceding retained family')
+            public.require(not has_fourth or has_third,'fourth original omits preceding retained family')
+            public.require(not has_third or has_second,'third original omits preceding retained family')
+            tip=FIFTH_RECORD if has_fifth else FOURTH_RECORD if has_fourth else THIRD_RECORD if has_third else SECOND_RECORD if has_second else RETAINED_RECORD
+            review=_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,
+                tip=tip)
+            reviews=[review]
+            if has_second:reviews.append(_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,second=True,tip=tip))
+            if has_third:reviews.append(_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,third=True,tip=tip))
+            if has_fourth:reviews.append(_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,fourth=True,tip=tip))
+            if has_fifth:reviews.append(_retained_history(base,blueprint,matcher,read_extra,children,snapshot,limits,fifth=True,tip=tip))
+            for item in reviews:
+                result['historical_plan_sha256']=sorted(set(result['historical_plan_sha256'])|{item['plan_binding']['sha256']})
+                result['checked_inventory'].append(dict(item['plan_binding'],metadata_status='EXACT_APPROVED_RETAINED_S180_PLAN'))
+                result['checked_bytes']+=item['plan_binding']['size_bytes']
+            public.require(len(result['checked_inventory'])<=limits.max_files,'metadata file count bound')
+        except (OSError,ValueError,KeyError,TypeError) as error:
+            result['errors'].append(dict(path='<retained-s180-plan-review>',reason=str(error)))
+    result['checked_files']=len(result['checked_inventory'])
+    result['checked_inventory_sha256']=public.sha(public.canonical(result['checked_inventory']))
+    result['supplemental_metadata_reads']=extra['reads'];result['supplemental_metadata_bytes']=extra['bytes']
+    result['attempted_file_reads']+=extra['reads']
+    result['total_metadata_bytes_read']=original_checked_bytes+extra['bytes']
+    result['retained_s180_history_review']=review
+    result['retained_s180_history_reviews']=reviews
     try:
         for i,path in enumerate(tuple(snapshots)):
             if i % 256 == 0:matcher._before()
@@ -186,7 +381,7 @@ def audit(mode,base,blueprint,*,limits=public.Limits()):
     missing=sorted(required-set(result["historical_plan_sha256"]))
     if missing and not any(e.get("missing") == missing for e in result["errors"]):
         result["errors"].append(dict(path="<all-observed-archive-families>",reason="missing original registered plans",missing=missing))
-    result.update(schema_version=AUDIT_SCHEMA,blueprint_sha256=BLUEPRINT_SHA256,
+    result.update(schema_version=STAND_AUDIT_SCHEMA if mode=='stand' else AUDIT_SCHEMA,blueprint_sha256=BLUEPRINT_SHA256,
         prospective_identities_sha256=sha(matcher.identities),plan_sha256=None,
         final_snapshot_objects=len(snapshots),
         accepted_legacy_stdout_wrappers=[dict(path=r["path"],sha256=r["sha256"],

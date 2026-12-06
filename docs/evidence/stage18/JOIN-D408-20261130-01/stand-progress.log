@@ -1,0 +1,14 @@
+New software-only store: /home/omaltsev/stage18-d408-software-4_2ix0sm/store
+Published and independently verified ('measurement', 'consumer')
+Published and independently verified ('measurement', 'producer')
+Published and independently verified ('warmup', 'consumer')
+Published and independently verified ('warmup', 'producer')
+Published twice-reconstructed joined recipe warmup
+Published twice-reconstructed joined recipe measurement
+Complete original-Python decode/join oracle passed warmup
+Complete original-Python decode/join oracle passed measurement
+Closed owner; reopening the durable store
+Reopened joined reconstruction passed warmup / native
+Reopened joined reconstruction passed warmup / reference
+Reopened joined reconstruction passed measurement / native
+Reopened joined reconstruction passed measurement / reference

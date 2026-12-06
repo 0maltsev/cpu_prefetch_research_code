@@ -1,0 +1,62 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 659: runner.s180_launcher_v1
+      Start 682: runner.s180_q15_session_v1
+ 1/25 Test #682: runner.s180_q15_session_v1 ..............   Passed   29.72 sec
+      Start 683: runner.s180_qualification_evidence_v1
+ 2/25 Test #659: runner.s180_launcher_v1 .................   Passed   39.24 sec
+      Start 685: runner.s180_platform_v1
+ 3/25 Test #685: runner.s180_platform_v1 .................   Passed   14.78 sec
+      Start 677: runner.s180_final_environment_v1
+ 4/25 Test #683: runner.s180_qualification_evidence_v1 ...   Passed   27.41 sec
+      Start 680: runner.s180_clock_qualification_v1
+ 5/25 Test #677: runner.s180_final_environment_v1 ........   Passed   14.91 sec
+      Start 699: runner.s180_plan_admission_v1
+ 6/25 Test #680: runner.s180_clock_qualification_v1 ......   Passed   19.99 sec
+      Start 696: runner.s180_exit_v1
+ 7/25 Test #696: runner.s180_exit_v1 .....................   Passed   29.20 sec
+      Start 712: runner.s180_resource_admission_v1
+ 8/25 Test #699: runner.s180_plan_admission_v1 ...........   Passed   64.76 sec
+      Start 688: runner.s180_retained_bank_v1
+ 9/25 Test #712: runner.s180_resource_admission_v1 .......   Passed   32.48 sec
+      Start 679: runner.s180_compaction_v1
+10/25 Test #688: runner.s180_retained_bank_v1 ............   Passed   13.69 sec
+      Start 714: runner.s180_resource_plan_v1
+11/25 Test #679: runner.s180_compaction_v1 ...............   Passed   18.02 sec
+      Start 695: runner.s180_execution_v1
+12/25 Test #695: runner.s180_execution_v1 ................   Passed   16.75 sec
+      Start 687: runner.s180_source_author_v1
+13/25 Test #714: runner.s180_resource_plan_v1 ............   Passed   34.71 sec
+      Start 686: runner.s180_namespace_admission_v1
+14/25 Test #687: runner.s180_source_author_v1 ............   Passed   15.08 sec
+      Start 673: runner.s180_journal_v1
+15/25 Test #686: runner.s180_namespace_admission_v1 ......   Passed    7.33 sec
+      Start 713: runner.s180_namespace_audit_v1
+16/25 Test #713: runner.s180_namespace_audit_v1 ..........   Passed    5.86 sec
+      Start 671: runner.s180_authority_v1
+17/25 Test #673: runner.s180_journal_v1 ..................   Passed   13.15 sec
+      Start 676: runner.s180_environment_v1
+18/25 Test #671: runner.s180_authority_v1 ................   Passed    9.92 sec
+      Start 694: runner.s180_restart_reservation_v1
+19/25 Test #676: runner.s180_environment_v1 ..............   Passed    3.52 sec
+      Start 697: runner.s180_service_v1
+20/25 Test #694: runner.s180_restart_reservation_v1 ......   Passed    1.25 sec
+      Start 691: runner.s180_runtime_restart_v1
+21/25 Test #691: runner.s180_runtime_restart_v1 ..........   Passed    0.48 sec
+      Start 692: runner.s180_schema_restart_v1
+22/25 Test #692: runner.s180_schema_restart_v1 ...........   Passed    0.34 sec
+      Start 693: runner.s180_history_restart_v1
+23/25 Test #693: runner.s180_history_restart_v1 ..........   Passed    0.33 sec
+      Start 681: runner.s180_q15_authority_v1
+24/25 Test #697: runner.s180_service_v1 ..................   Passed    2.43 sec
+25/25 Test #681: runner.s180_q15_authority_v1 ............   Passed    0.86 sec
+
+100% tests passed out of 25
+
+Label Time Summary:
+archive      =  39.24 sec*proc (1 test)
+pilot        = 416.20 sec*proc (25 tests)
+python       = 416.20 sec*proc (25 tests)
+runner       = 416.20 sec*proc (25 tests)
+synthetic    = 416.20 sec*proc (25 tests)
+
+Total Test time (real) = 208.47 sec

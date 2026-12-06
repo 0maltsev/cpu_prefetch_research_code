@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/d418_review_gate.py", line 11, in <module>
+    else:raise AssertionError('forged primary count PASS accepted despite all1440 bound FAIL reports')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: forged primary count PASS accepted despite all1440 bound FAIL reports

@@ -1,0 +1,3 @@
+[1/3] Building CXX object CMakeFiles/cpu_prefetch_platform.dir/src/platform/q15_runtime.cpp.o
+[2/3] Linking CXX static library libcpu_prefetch_platform.a
+[3/3] Linking CXX executable cpu_prefetch_q15_probe_tests

@@ -1,0 +1,336 @@
+{
+  "base_revision": "4d4004c",
+  "execution_authority": false,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "e306bbad3d80541c73f6d9661cab109ba734f5564dc2edfbac09580f06c8842b",
+      "size_bytes": 5263
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "1944c452b6ea6bd475c9e2e8ce9922f714262d0744eefcdec0dc6852452315ae",
+      "size_bytes": 243763
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "979db1dc6d3ab063ca10ae2d0482f902badd616a8b83e746c8af5061ae5e6b8d",
+      "size_bytes": 195202
+    },
+    {
+      "path": "README.md",
+      "sha256": "3fb17abef79e4f4943b2d95bb2edabd6bf5e3013cdbb54d3a703e06e8222d21a",
+      "size_bytes": 202114
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "8b8f5a96fe77ffb29e9da8708e271fd6c518b32c0506ee7ff985592012a6ef39",
+      "size_bytes": 221031
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "0fff60a74166de8b71d5549041e1e068ef864c2cebc276e517ac9fee57315114",
+      "size_bytes": 27379
+    },
+    {
+      "path": "docs/decisions/0431-stage18-fixed-native-whole-plot-hardware-adapter.md",
+      "sha256": "23aa41a9b478833696906e4e9401af2b6c2bbd193e5f8a8f51566e56f04f05e9",
+      "size_bytes": 4119
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/REPORT.md",
+      "sha256": "b141e3412e8ea4a389c154e28898580475978841858d089365b124101dd0f7ae",
+      "size_bytes": 5666
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/before.json",
+      "sha256": "a89f5f4f45bf78bd30b4900fcb2a9eb538012ca87a46f6a9dd0a30d870e09253",
+      "size_bytes": 273
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/document-scope.json",
+      "sha256": "3950a4589c289f828db36a5e450e9f5cb973663e14e779c553876b2e01749eba",
+      "size_bytes": 2145
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-build-result.json",
+      "sha256": "2452f52477197bc92bf83f981a5b05832705363eab5956f1b7ba3ff092318789",
+      "size_bytes": 331
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-build.log",
+      "sha256": "82524427fb3e9e88bce9bf2dece7bb0dd98792d7c9084662648f65d5826aa8b3",
+      "size_bytes": 385
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-normal-result.json",
+      "sha256": "5194dbdbbcdac3cdd95d3ad9493cc0ce313d5af4128842aa45fe377057690ee5",
+      "size_bytes": 349
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-normal.log",
+      "sha256": "e9a6cd303b859dde6491f42672ee3e47fe1b2bc4503ee567e44928ebff6f130a",
+      "size_bytes": 10881
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-normal19-build-result.json",
+      "sha256": "5ba01ecfe931965dc4ae9c1ffa8f247ed48efe576c0fd645d88074b3d53b9ae1",
+      "size_bytes": 332
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-normal19-build.log",
+      "sha256": "047561d0d8345e8abdf809b8db325ffe1a0a223b8fb632b0736c79bdbf52ea09",
+      "size_bytes": 262
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-normal19-tests-result.json",
+      "sha256": "5f9aeaa83b919791bd0c5db8b881d71a55ea7c601d3913463b49ee5873eb716e",
+      "size_bytes": 340
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-normal19-tests.log",
+      "sha256": "cfcd12dbe882f508c45efec52411839b49ed6d67ffaaf339dc097f7caac57e15",
+      "size_bytes": 6052
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-repository-checks-result.json",
+      "sha256": "7ddc8b08dce5225fa2c29d05e91e05e39eb1298ad60429a78e20298714618064",
+      "size_bytes": 356
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-repository-checks.log",
+      "sha256": "8f9d3331d9e29fee4ec4ee4082d12130c5a618f4edbe37ba9185fb6967ab55d6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-sanitizer19-build-result.json",
+      "sha256": "c710e5ad0247692450b4d4c1d2c40b5b930d080376e460097ee837750c712963",
+      "size_bytes": 336
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-sanitizer19-build.log",
+      "sha256": "82524427fb3e9e88bce9bf2dece7bb0dd98792d7c9084662648f65d5826aa8b3",
+      "size_bytes": 385
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-sanitizer19-tests-result.json",
+      "sha256": "9603c4597a601aa4ad1c7e3cd99e9a819d2e83ce9df90432b0e301ebe5c14763",
+      "size_bytes": 345
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-sanitizer19-tests.log",
+      "sha256": "b78bc480e909c5887b968e80855093262c98f8681409333cf5e51ca0d3603aae",
+      "size_bytes": 6096
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-static-analysis-result.json",
+      "sha256": "5f41b6c8090a25010df99a30d3f76ac9692e542b1b738e1042ccc21ba22af9ae",
+      "size_bytes": 530
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/final-static-analysis.log",
+      "sha256": "6bcca4fc2ffd877ed676cabaa23e5afb7fd0a9f09b09254cf05192e7af32b45d",
+      "size_bytes": 478
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/h0-gap-build-result.json",
+      "sha256": "89233d5ef106c63ccebca07da7abb55c0b92b2390677efe719d74cc88433ac24",
+      "size_bytes": 407
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/h0-gap-build.log",
+      "sha256": "62a328bfade52f95d9fdf5d3806e738f516cc981ca3b5260b789e9ffc2cfec66",
+      "size_bytes": 194
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/h0-gap-reproduction-result.json",
+      "sha256": "6c030e50caa6b69a819303f0384d4f89254c8f353f54d6cf5c7b0b1dc93c36d1",
+      "size_bytes": 482
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/h0-gap-reproduction.log",
+      "sha256": "f09115e01a01828152d3dd5c4556c1ed40f7f0d2a325b28035ce148606fda550",
+      "size_bytes": 1359
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/initial-build-result.json",
+      "sha256": "924e4bacd90b7a272daf4a62d9880fc43704b5e7d9efe17e154d3e3dc003a6d3",
+      "size_bytes": 331
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/initial-build.log",
+      "sha256": "156d9aa05c852c2df6e0321a3e7f570b4f3af5d59caed243d0af368255609683",
+      "size_bytes": 5435
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/initial-tests-result.json",
+      "sha256": "b02c30812db2636b9057ac0e2e19c96dfda8145138599a7d5e97cb0beda3d3b0",
+      "size_bytes": 339
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/initial-tests.log",
+      "sha256": "0061c8b1869c3dd2b244582c0ea2884e0b9725a9d89c8857c710907d7298f1b8",
+      "size_bytes": 5896
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/platform-normal-result.json",
+      "sha256": "45734a48c42ea72fb04a07b02f8600bc27891cd87d124c7454e77893bad22c9c",
+      "size_bytes": 328
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/platform-normal.log",
+      "sha256": "8022f0802d7f82ffa63e388b1b970c33c4d854a99406fbe60a790ab3ad88b216",
+      "size_bytes": 7720
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/platform-sanitizer-result.json",
+      "sha256": "92e6cdf03bc9cc201c6d921bc77fbfd30d44cbbcea8348a6165d1ca38399439e",
+      "size_bytes": 332
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/platform-sanitizer.log",
+      "sha256": "61822f0440ba95962e06d8ad2bea772ccca587c15b97b709020eb3137328e93f",
+      "size_bytes": 7785
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/repository-checks-result.json",
+      "sha256": "6c362d5e9090f29580dfaed0b12a217014a5e41a839b29ae8d4108937209d210",
+      "size_bytes": 356
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/repository-checks.log",
+      "sha256": "8f9d3331d9e29fee4ec4ee4082d12130c5a618f4edbe37ba9185fb6967ab55d6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-normal-build-result.json",
+      "sha256": "01d77e56aefdb6f1745a30de529ce5919d5505694175934af0ae32fd64bd577f",
+      "size_bytes": 367
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-normal-build.log",
+      "sha256": "9ae6cdb154bf73713b32c9072dee3404f885d816b0ceb7c156e91b567f0cdf6b",
+      "size_bytes": 621
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-normal-tests-result.json",
+      "sha256": "d729b2c272700627af4168bd535dc9926956dcf32b4d7762f96af43daa213742",
+      "size_bytes": 377
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-normal-tests.log",
+      "sha256": "8e2061dd8223aa40c101bb251d42e3e80f95bbf21e1c48288f19ff0a4e588659",
+      "size_bytes": 10881
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-sanitizer-build-result.json",
+      "sha256": "c3664a04c851ca534ccb17bc0a796bedbc3f827b115a9a961e0ebcd527d637c7",
+      "size_bytes": 371
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-sanitizer-build.log",
+      "sha256": "a232aae6a882e1c70a524bfff40d9261d624fe68ff4fc901528874b7c5e919a2",
+      "size_bytes": 626
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-sanitizer-tests-result.json",
+      "sha256": "b0d6ae41e0cec1836ce3e5a5392c0e6224df6ea747692532bcb16238efaad756",
+      "size_bytes": 382
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-sanitizer-tests.log",
+      "sha256": "2f5b6afcaf4bba23332561bdcbe9f1c474541a90259eafc4af2a83c74627694e",
+      "size_bytes": 10945
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-static-analysis-result.json",
+      "sha256": "ab25ec9a3ca24d92a1ae66878304d13a8655280a5ef49ea9aa72bc74e43b7b45",
+      "size_bytes": 530
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-static-analysis.log",
+      "sha256": "a963c957467779bcffff8b17009d704a1bfadaa3b8f2f10ac3b9a20f76b35f21",
+      "size_bytes": 478
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/sanitizer-build-result.json",
+      "sha256": "d2434f0851f4553e8dbd532b81a373ae91e55024978aca09ef39c6f0a256cb4e",
+      "size_bytes": 384
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/sanitizer-build.log",
+      "sha256": "8f8b1619ea3ecb4db5e7c4c5d53615cabcdfbe8e3c3a98aab5d8f52404d9833d",
+      "size_bytes": 593
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/sanitizer-tests-result.json",
+      "sha256": "6198d2f0125c6a8051aafc84297180087ad3f286a1d765fc345dc2aa6ef6c77b",
+      "size_bytes": 354
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/sanitizer-tests.log",
+      "sha256": "a0d3fb92582936b470d6f811b58fe412852ddc98f6fcde7704b3dd954b9da0bd",
+      "size_bytes": 8435
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/second-build-result.json",
+      "sha256": "d160dae6be5c3f62051921c2dd374ee6b6ad25128fc794fd075f24d71f039fe5",
+      "size_bytes": 331
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/second-build.log",
+      "sha256": "82524427fb3e9e88bce9bf2dece7bb0dd98792d7c9084662648f65d5826aa8b3",
+      "size_bytes": 385
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/source-bindings.json",
+      "sha256": "c154c8f3445ddd0e64bd6867f3045d7b8af4d0347b10be0487293dc0961c6aa4",
+      "size_bytes": 26358
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/static-analysis-result.json",
+      "sha256": "243eb5db31fbc94a732ced2fb94a00025bace16ccf2fb71d979cd65a39bbb63c",
+      "size_bytes": 530
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/static-analysis.log",
+      "sha256": "7ce5e0e89f364efc7698170640bf21256df89ff021eee0049f9e575978be98f0",
+      "size_bytes": 1850
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/verification.json",
+      "sha256": "c6bed95f1d3aceceeb7be7cbc212213e92d8ca302d1bf8f089bde0fa74ec4c37",
+      "size_bytes": 7149
+    },
+    {
+      "path": "docs/evidence/stage18/HARDWARE-D431-20261130-01/verify_packet.py",
+      "sha256": "7be5d9baaf9c62b824fb03fc6017f3a7a0e2095f5a8dfe9ad509d736a0671a76",
+      "size_bytes": 5594
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_hardware.hpp",
+      "sha256": "6c280502cdb8d8afb1f56244b396af9c0a314ce0b52fe4902d3adfe0b20dda57",
+      "size_bytes": 2421
+    },
+    {
+      "path": "src/runner/stage18_pilot_hardware.cpp",
+      "sha256": "a8917f1a503f3a40414cadef7cbaadbe69da3a1a9570419249454d528bce8af6",
+      "size_bytes": 8386
+    },
+    {
+      "path": "tests/stage18_pilot_hardware_test.cpp",
+      "sha256": "c01a2e6b5866b531c9db43e9543feb93440e9cc4be02d1345586f3c2fb376a78",
+      "size_bytes": 16603
+    },
+    {
+      "path": "tests/test_stage18_native_hardware_v1.py",
+      "sha256": "78cf857af73acfc607e401c4f4563fd733e86c2a4d267b707419b4efa92c1e24",
+      "size_bytes": 3403
+    }
+  ]
+}

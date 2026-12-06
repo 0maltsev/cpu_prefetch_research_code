@@ -1,0 +1,81 @@
+software-only candidate proof: PASS
+complete matrix/plots/run identities: PASS
+paired source/context identity cardinalities: PASS
+exact declared floor matches approved D402 worksheet: PASS
+actual_counts_bound remains false: PASS
+physical_sources_generated remains false: PASS
+randomization_provenance_verified remains false: PASS
+native_adapter_implemented remains false: PASS
+whole_operational_eta_qualified remains false: PASS
+research_data_read remains false: PASS
+stand_commands_issued remains false: PASS
+execution_authority remains false: PASS
+phase18_authority remains false: PASS
+no new measurements: PASS
+compact full-declaration proof reproduces byte for byte: PASS
+implementation binding: PASS
+schema binding: PASS
+campaign_plan_selected cannot be elevated under schema: PASS
+randomization_provenance_verified cannot be elevated under schema: PASS
+seed_role_disjointness_verified cannot be elevated under schema: PASS
+namespace_reservation_verified cannot be elevated under schema: PASS
+namespace_consumed cannot be elevated under schema: PASS
+physical_sources_generated cannot be elevated under schema: PASS
+source_bytes_verified cannot be elevated under schema: PASS
+accepted_generation_verified cannot be elevated under schema: PASS
+native_input_adapter_implemented cannot be elevated under schema: PASS
+native_layouts_verified cannot be elevated under schema: PASS
+hardware_state_verified cannot be elevated under schema: PASS
+whole_operational_eta_qualified cannot be elevated under schema: PASS
+whole_resource_profile_qualified cannot be elevated under schema: PASS
+storage_policy_selected cannot be elevated under schema: PASS
+independent_review_verified cannot be elevated under schema: PASS
+operational_window_started cannot be elevated under schema: PASS
+launch_ready cannot be elevated under schema: PASS
+source_generation_authority cannot be elevated under schema: PASS
+measurement_authority cannot be elevated under schema: PASS
+execution_authority cannot be elevated under schema: PASS
+phase18_authority cannot be elevated under schema: PASS
+verified_tsc_hz remains unknown: PASS
+window_start_monotonic_ns remains unknown: PASS
+window_end_monotonic_ns remains unknown: PASS
+captures exact schema extent: PASS
+shared_contexts exact schema extent: PASS
+schedules exact schema extent: PASS
+source_limits exact schema extent: PASS
+whole_plots exact schema extent: PASS
+block_inputs exact schema extent: PASS
+18 focused/mutation/schema tests: PASS
+25 Stage18 suites and native-plan legacy check: PASS
+eight legacy blueprint cases: PASS
+canonical-check: PASS: PASS
+protocol-fixtures: PASS: PASS
+protocol-check: PASS: PASS
+455 implementation Draft 2020-12 schemas: PASS
+Checking C++ formatting: PASS
+feature gap recorded before implementation: PASS
+config/stage18/approved-method-d402-v1.json unchanged from D410: PASS
+config/stage18/proposals/d402-qhcb8-v1.json unchanged from D410: PASS
+docs/decisions/0402-stage18-eight-block-pilot-design-proposal.md unchanged from D410: PASS
+docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-QHCB8-IMPLEMENTATION-v1.md unchanged from D410: PASS
+docs/evidence/stage18/ENTRY-D406-20261130-01/owner-acceptance.json unchanged from D410: PASS
+config/stage18/selected-science-d388-d389-d394-v1.json unchanged from D410: PASS
+docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-QHCB8-v1.md unchanged from D410: PASS
+tools/stage18_pilot_stability_v1.py unchanged from D410: PASS
+tests/test_stage18_pilot_stability_v1.py unchanged from D410: PASS
+config/schemas/stage18-pilot-stability-v1.schema.json unchanged from D410: PASS
+tools/stage17_s180_blueprint_v1.py unchanged from D410: PASS
+tools/stage17_s180_plan_prepare_v1.py unchanged from D410: PASS
+tools/stage17_s180_source_provenance_v1.py unchanged from D410: PASS
+tools/stage17_s180_resource_plan_v1.py unchanged from D410: PASS
+tools/stage17_formal_plan_v1.py unchanged from D410: PASS
+tools/generate_schedule.py unchanged from D410: PASS
+src/runner/stage17_s180_sources.cpp unchanged from D410: PASS
+src/runner/stage17_s180_input.cpp unchanged from D410: PASS
+src/runner/stage17_formal_input_detail.hpp unchanged from D410: PASS
+src/runner/stage17_schedule_source.cpp unchanged from D410: PASS
+docs/evidence/stage18/PILOT-D402-PROPOSAL-20261130-01/budget.json unchanged from D410: PASS
+only17 pre-existing documentation errors: PASS
+eight historical documentation files: PASS
+changed/new local Markdown links: PASS
+Pure Python metadata/schema work; no new native sanitizer/codegen, source generation or stand qualification claimed.

@@ -1,0 +1,20 @@
+test_candidate_cannot_alias_checkpoint (__main__.LiveAnalysisTests.test_candidate_cannot_alias_checkpoint) ... ok
+test_checkpoint_hash_and_explicit_quotas_reject_without_gate (__main__.LiveAnalysisTests.test_checkpoint_hash_and_explicit_quotas_reject_without_gate) ... ok
+test_foreign_control_binding_rejects_before_candidate_writes (__main__.LiveAnalysisTests.test_foreign_control_binding_rejects_before_candidate_writes) ... ok
+test_full_keeps_true_primary_unresolved_separate_from_combined_fail (__main__.LiveAnalysisTests.test_full_keeps_true_primary_unresolved_separate_from_combined_fail) ... ok
+test_guard_covers_parent_retention_until_successful_context_exit (__main__.LiveAnalysisTests.test_guard_covers_parent_retention_until_successful_context_exit) ... ok
+test_incomplete_or_uncertain_checkpoint_cannot_supply_a_gate (__main__.LiveAnalysisTests.test_incomplete_or_uncertain_checkpoint_cannot_supply_a_gate) ... ok
+test_input_identity_and_bounds_are_snapshotted_before_analysis (__main__.LiveAnalysisTests.test_input_identity_and_bounds_are_snapshotted_before_analysis) ... ok
+test_late_candidate_mutation_withholds_result (__main__.LiveAnalysisTests.test_late_candidate_mutation_withholds_result) ... ok
+test_late_original_mutation_withholds_result_and_retains_candidates (__main__.LiveAnalysisTests.test_late_original_mutation_withholds_result_and_retains_candidates) ... ok
+test_mutable_metadata_cannot_change_a_guarded_handoff (__main__.LiveAnalysisTests.test_mutable_metadata_cannot_change_a_guarded_handoff) ... ok
+test_native_final_counts_must_match_original_control_and_raw (__main__.LiveAnalysisTests.test_native_final_counts_must_match_original_control_and_raw) ... ok
+test_original_receipt_mismatch_rejects_before_candidate_writes (__main__.LiveAnalysisTests.test_original_receipt_mismatch_rejects_before_candidate_writes) ... ok
+test_original_unresolved_without_final_cleanup_or_custody (__main__.LiveAnalysisTests.test_original_unresolved_without_final_cleanup_or_custody) ... ok
+test_selected_original_arena_mutation_cannot_pass_replay (__main__.LiveAnalysisTests.test_selected_original_arena_mutation_cannot_pass_replay) ... ok
+test_source_owner_pair_must_be_exact_and_live (__main__.LiveAnalysisTests.test_source_owner_pair_must_be_exact_and_live) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 98.008s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "deleted": [
+    {
+      "path": "build/stage17-s180-repair-prep/d383-service.tar",
+      "sha256": "1d6127036ab9c286800b5de4b3736c8d2b8aecaed5648e6cffe7e96a13a274b8",
+      "size_bytes": 13875200
+    },
+    {
+      "path": "build/stage17-s180-repair-prep/d383-software-probe.tar",
+      "sha256": "a91d324cf9ac2c2ecc4f90cc7fdac2aa122c4b5690f104ec6792e3093178e262",
+      "size_bytes": 17766400
+    },
+    {
+      "path": "build/stage17-s180-repair-prep/d383-probe-fixture-fix.tar",
+      "sha256": "fe4d2b0db78980f5b7974dbf98fe0cefd888735b613f99d61090eb02c560fc4d",
+      "size_bytes": 30720
+    },
+    {
+      "path": "build/stage17-s180-repair-prep/d383-probe-update.tar",
+      "sha256": "1af51a62022d49fff827e93e6c0f238eae919a5414aa716c8ab767e500c900ab",
+      "size_bytes": 61440
+    }
+  ],
+  "observed_at_utc": "2026-11-26T14:10:15.251969+00:00",
+  "original_research_payload_deleted": false,
+  "software_probes_verified": true,
+  "stand_package_authenticated": true
+}

@@ -1,0 +1,73 @@
+{
+  "actual_calibration_software_edge_verified": true,
+  "actual_full_recovery_copy_files": 6030,
+  "capacity_snapshot": {
+    "free_bytes": 6275328983040,
+    "free_inodes": 233482161,
+    "in_flight_reserved_bytes": 0,
+    "retained_bytes": 579599806464,
+    "unrelated_reserved_bytes": 8589934592,
+    "unrelated_reserved_inodes": 131072
+  },
+  "census": {
+    "charged_extent_upper_bytes": 86685749248,
+    "objects_scanned": 296696,
+    "payload_bytes_read": 0,
+    "requested_commitment_bytes": 94489280512
+  },
+  "compatibility_metadata_files": 347,
+  "declared_caps": {
+    "execution_authority": false,
+    "expected_elapsed_time_verified": false,
+    "external_stage_caps_ns": {
+      "independent_validation_ns": 5400000000000,
+      "public_preflight_ns": 600000000000,
+      "qualification_ns": 1800000000000,
+      "restoration_and_exit_ns": 1800000000000,
+      "source_generation_and_verification_ns": 14400000000000
+    },
+    "native_family_watchdog_ns": 47281000000000,
+    "phase18_authority": false,
+    "remaining_window_margin_ns": 15119000000000,
+    "requested_operational_cap_ns": 86400000000000,
+    "resource_admission_performed": false,
+    "source_preparation_started": false,
+    "total_declared_stage_caps_ns": 71281000000000
+  },
+  "elapsed_ns": 168355343838,
+  "execution_authority": false,
+  "fixed_runtime_directory_created": false,
+  "hardware_writes": 0,
+  "old_operator": {
+    "ActiveState": "failed",
+    "MainPID": "0",
+    "NRestarts": "0"
+  },
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "pilot_captures_collected": 0,
+  "profile_sha256": "15aeb4aae2b0cc44ba6482e0d2cb769be3493c78ead65c055df68c1013b8a956",
+  "qualification_performed": false,
+  "source_generation_repeated": false,
+  "source_payload_bytes_read": 0,
+  "source_preparation_performed": false,
+  "source_provenance_verified": false,
+  "source_revision": "726f38b65d5b1d3c7e67b6ad94998afd96951cbd",
+  "status": "D367_FULL_READONLY_STAND_PREFLIGHT_PASSED",
+  "whole_run_budget": {
+    "analysis_cap_ns": 5400000000000,
+    "context_projection_ns": 19529296447,
+    "estimate_is_guarantee": false,
+    "estimated_analysis_margin_ns": 51065484905,
+    "estimated_analysis_ns": 5348934515095,
+    "estimated_whole_run_ns": 44888000000000,
+    "execution_authority": false,
+    "final_environment_allowance_ns": 120000000000,
+    "measured_metadata_ns": 15823346197,
+    "metadata_allowance_ns": 60000000000,
+    "operational_cap_ns": 86400000000000,
+    "page_projection_ns": 440992782339,
+    "primary_projection_ns": 4673412436309,
+    "prospective_ledger_allowance_ns": 35000000000
+  }
+}

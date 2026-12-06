@@ -1,0 +1,65 @@
+{
+  "archives": [
+    {
+      "file_name": "native-software-aaac33b.tar.gz",
+      "sha256": "84aa2f8559961bc8e01883119fe4d34406a37eb712bc56583cf8665a8836de77",
+      "size_bytes": 17933429
+    },
+    {
+      "file_name": "source-aaac33b.tar.gz",
+      "sha256": "7b0c901164c9b9e04044e690bd7162bf402138693dcbf9119ca7d5b8166b8b0b",
+      "size_bytes": 42714416
+    },
+    {
+      "file_name": "source-full-aaac33b.tar.gz",
+      "sha256": "1c9741ea76e8c26e79b7db4dbbf6b2fe57d3dc2f59c78bd2ad45a9b9d97baac9",
+      "size_bytes": 66058643
+    }
+  ],
+  "execution_authority": false,
+  "files": {
+    "completion.json": {
+      "sha256": "0d6ce5da585c15ec0a3b6f0c233151a81c739bc6e33f4c2300622f3b4473a7d7",
+      "size_bytes": 2260,
+      "text": "{\n  \"execution_authority\": false,\n  \"hardware_qualification\": false,\n  \"post_state\": {\n    \"boot_id\": \"4c08cd05-b362-49dd-b37f-629e9c7ad79a\",\n    \"control\": 1,\n    \"fresh_campaign_leaf_absent\": true,\n    \"lease_bytes\": 0\n  },\n  \"production_start_grant_sent\": false,\n  \"records\": [\n    {\n      \"cases\": 12,\n      \"elapsed_ns\": 65967937592,\n      \"hardware_qualification\": false,\n      \"log\": {\n        \"file_name\": \"stage18_demo_native_process_v1-normal.log\",\n        \"sha256\": \"29b17aaa431e49eb1b85b949df67a385e4ea26a8796c7496b648931c6fa0efdc\",\n        \"size_bytes\": 112\n      },\n      \"mode\": \"normal\",\n      \"production_start_grant_sent\": false,\n      \"returncode\": 0,\n      \"test\": \"analysis.stage18_demo_native_process_v1\"\n    },\n    {\n      \"cases\": 2,\n      \"elapsed_ns\": 17512137141,\n      \"hardware_qualification\": false,\n      \"log\": {\n        \"file_name\": \"stage18_demo_isolation_process_v1-normal.log\",\n        \"sha256\": \"e8cbbcaeb5ff426698166dd4e0844a6bcd853d8ebf64bd3ae0cc782c6124c922\",\n        \"size_bytes\": 101\n      },\n      \"mode\": \"normal\",\n      \"production_start_grant_sent\": false,\n      \"returncode\": 0,\n      \"test\": \"analysis.stage18_demo_isolation_process_v1\"\n    },\n    {\n      \"cases\": 12,\n      \"elapsed_ns\": 76783634212,\n      \"hardware_qualification\": false,\n      \"log\": {\n        \"file_name\": \"stage18_demo_native_process_v1-debug.log\",\n        \"sha256\": \"39364f371f8b4c6b782de968ee6472380fa100f1bf0841bb6e9deff404d2e923\",\n        \"size_bytes\": 112\n      },\n      \"mode\": \"debug\",\n      \"production_start_grant_sent\": false,\n      \"returncode\": 0,\n      \"test\": \"analysis.stage18_demo_native_process_v1\"\n    },\n    {\n      \"cases\": 2,\n      \"elapsed_ns\": 20346279988,\n      \"hardware_qualification\": false,\n      \"log\": {\n        \"file_name\": \"stage18_demo_isolation_process_v1-debug.log\",\n        \"sha256\": \"38d58b081e05dae37b427ab0c1b299e76a73fc23e50d1ec29abfe49cf429bed2\",\n        \"size_bytes\": 101\n      },\n      \"mode\": \"debug\",\n      \"production_start_grant_sent\": false,\n      \"returncode\": 0,\n      \"test\": \"analysis.stage18_demo_isolation_process_v1\"\n    }\n  ],\n  \"scientific_measurements\": 0,\n  \"source_revision\": \"aaac33b769c525698e450766a400c70fc6b21815\",\n  \"status\": \"ROOT_SOFTWARE_PRESTART_AND_PLACEMENT_PASSED\"\n}\n"
+    },
+    "initial-filtered-source-failure.log": {
+      "sha256": "df5126e2b0f4b4e8f5cd126f5ebf65d42afc4c4a357e22732ddd784b4385ce62",
+      "size_bytes": 2908,
+      "text": "E\n======================================================================\nERROR: setUpClass (__main__.ProcessTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-01/source/tools/stage18_demo_input_v1.py\", line 80, in build\n    full=_full(**arguments);deadline=arguments['deadline_ns'];result=copy.deepcopy(full);aliases=[];seen=set()\n  File \"/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-01/source/tools/stage18_demo_input_v1.py\", line 36, in _full\n    approved,profile,_=contract.approval(deadline_ns)\n                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-01/source/tools/stage18_demo_contract_v1.py\", line 30, in approval\n    row=selector[key];documents[key]=bounds._bound_file(row['path'],row['size_bytes'],row['sha256'])\n                                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-01/source/tools/stage18_pilot_stability_v1.py\", line 45, in _bound_file\n    with (ROOT/path).open('rb') as f:raw=f.read(size+1)\n         ~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-01/source/docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-EXPLORATORY-DEMO-v2.md'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-01/source/tests/test_stage18_demo_native_process_v1.py\", line 30, in setUpClass\n    cls.declaration=inputs.build(**declared(),deadline_ns=time.monotonic_ns()+90*10**9)\n                    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-01/source/tools/stage18_demo_input_v1.py\", line 92, in build\n    except (ValueError,TypeError,KeyError,OSError,ArithmeticError) as error:raise Error('Stage18 demo input: '+str(error)) from error\n                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstage18_pilot_input_v1.Error: Stage18 demo input: [Errno 2] No such file or directory: '/home/omaltsev/stage18-software-preparation/native-aaac33b-20261202-01/source/docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-EXPLORATORY-DEMO-v2.md'\n\n----------------------------------------------------------------------\nRan 0 tests in 0.024s\n\nFAILED (errors=1)\n"
+    },
+    "stage18_demo_isolation_process_v1-debug.log": {
+      "sha256": "38d58b081e05dae37b427ab0c1b299e76a73fc23e50d1ec29abfe49cf429bed2",
+      "size_bytes": 101,
+      "text": "..\n----------------------------------------------------------------------\nRan 2 tests in 19.687s\n\nOK\n"
+    },
+    "stage18_demo_isolation_process_v1-normal.log": {
+      "sha256": "e8cbbcaeb5ff426698166dd4e0844a6bcd853d8ebf64bd3ae0cc782c6124c922",
+      "size_bytes": 101,
+      "text": "..\n----------------------------------------------------------------------\nRan 2 tests in 16.910s\n\nOK\n"
+    },
+    "stage18_demo_native_process_v1-debug.log": {
+      "sha256": "39364f371f8b4c6b782de968ee6472380fa100f1bf0841bb6e9deff404d2e923",
+      "size_bytes": 112,
+      "text": "............\n----------------------------------------------------------------------\nRan 12 tests in 76.125s\n\nOK\n"
+    },
+    "stage18_demo_native_process_v1-normal.log": {
+      "sha256": "29b17aaa431e49eb1b85b949df67a385e4ea26a8796c7496b648931c6fa0efdc",
+      "size_bytes": 112,
+      "text": "............\n----------------------------------------------------------------------\nRan 12 tests in 65.445s\n\nOK\n"
+    },
+    "test-results.json": {
+      "sha256": "c30f676eb9197e7d666aacc9ebb754289ae7ed96acba6d46d95578f92243a60c",
+      "size_bytes": 1904,
+      "text": "{\n  \"execution_authority\": false,\n  \"records\": [\n    {\n      \"cases\": 12,\n      \"elapsed_ns\": 65967937592,\n      \"hardware_qualification\": false,\n      \"log\": {\n        \"file_name\": \"stage18_demo_native_process_v1-normal.log\",\n        \"sha256\": \"29b17aaa431e49eb1b85b949df67a385e4ea26a8796c7496b648931c6fa0efdc\",\n        \"size_bytes\": 112\n      },\n      \"mode\": \"normal\",\n      \"production_start_grant_sent\": false,\n      \"returncode\": 0,\n      \"test\": \"analysis.stage18_demo_native_process_v1\"\n    },\n    {\n      \"cases\": 2,\n      \"elapsed_ns\": 17512137141,\n      \"hardware_qualification\": false,\n      \"log\": {\n        \"file_name\": \"stage18_demo_isolation_process_v1-normal.log\",\n        \"sha256\": \"e8cbbcaeb5ff426698166dd4e0844a6bcd853d8ebf64bd3ae0cc782c6124c922\",\n        \"size_bytes\": 101\n      },\n      \"mode\": \"normal\",\n      \"production_start_grant_sent\": false,\n      \"returncode\": 0,\n      \"test\": \"analysis.stage18_demo_isolation_process_v1\"\n    },\n    {\n      \"cases\": 12,\n      \"elapsed_ns\": 76783634212,\n      \"hardware_qualification\": false,\n      \"log\": {\n        \"file_name\": \"stage18_demo_native_process_v1-debug.log\",\n        \"sha256\": \"39364f371f8b4c6b782de968ee6472380fa100f1bf0841bb6e9deff404d2e923\",\n        \"size_bytes\": 112\n      },\n      \"mode\": \"debug\",\n      \"production_start_grant_sent\": false,\n      \"returncode\": 0,\n      \"test\": \"analysis.stage18_demo_native_process_v1\"\n    },\n    {\n      \"cases\": 2,\n      \"elapsed_ns\": 20346279988,\n      \"hardware_qualification\": false,\n      \"log\": {\n        \"file_name\": \"stage18_demo_isolation_process_v1-debug.log\",\n        \"sha256\": \"38d58b081e05dae37b427ab0c1b299e76a73fc23e50d1ec29abfe49cf429bed2\",\n        \"size_bytes\": 101\n      },\n      \"mode\": \"debug\",\n      \"production_start_grant_sent\": false,\n      \"returncode\": 0,\n      \"test\": \"analysis.stage18_demo_isolation_process_v1\"\n    }\n  ],\n  \"scientific_measurements\": 0\n}\n"
+    }
+  },
+  "post_state": {
+    "control": 1,
+    "fresh_campaign_leaf_absent": true,
+    "lease_bytes": 0,
+    "operator_state": "inactive"
+  },
+  "scientific_measurements": 0,
+  "status": "ROOT_SOFTWARE_NATIVE_AAAC33B_PASSED_NO_GRANT"
+}

@@ -1,0 +1,3 @@
+Changed/new documents: PASS (9 documents, 557 local links).
+Owner proposal/selected profile bindings and non-authority flags: PASS.
+Global document-check: 17 pre-existing link failures in 8 historical documents, all byte-identical to HEAD.

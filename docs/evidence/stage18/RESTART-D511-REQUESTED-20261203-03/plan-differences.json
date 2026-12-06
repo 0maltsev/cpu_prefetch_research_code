@@ -1,0 +1,24 @@
+{
+  "differences": [
+    {
+      "new": "STAGE18-DEMO360-20261202-01/FAMILY/RESTART-03",
+      "old": "STAGE18-DEMO360-20261202-01/FAMILY/RESTART-02",
+      "path": "/identity/family_id"
+    },
+    {
+      "new": "STAGE18-DEMO360-20261202-01/RESTART-03",
+      "old": "STAGE18-DEMO360-20261202-01/RESTART-02",
+      "path": "/identity/session_id"
+    },
+    {
+      "new": "c3bdee0486c2209d5aa088dc91f00245ac0731fd3ba360067f134f7913b9d330",
+      "old": "111d4991b054c3dc651c9e6becb47bbba1cbb0d0d30d899c30ad6739e83a7dca",
+      "path": "/measured_budget_sha256"
+    }
+  ],
+  "predecessor": "RESTART-02",
+  "scientific_matrix_unchanged": true,
+  "service_allocation_seconds": 323120,
+  "successor": "RESTART-03",
+  "window_allocation_seconds": 321920
+}

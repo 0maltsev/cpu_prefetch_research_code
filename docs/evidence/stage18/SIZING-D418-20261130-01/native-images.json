@@ -1,0 +1,18 @@
+{
+  "images": [
+    {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_sizing_tool",
+      "size_bytes": 17518952,
+      "sha256": "30a5f71a124acb8d61d089600369a6b9b1acd7c20bb29032d2b50d138f37d4e9",
+      "scope": "DEVELOPMENT_SOFTWARE_ONLY"
+    },
+    {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_sizing_tool",
+      "size_bytes": 54469120,
+      "sha256": "68062119108fadeda7127c67566cf92722200cf9d693d059cb7f2abef14fc282",
+      "scope": "DEVELOPMENT_SOFTWARE_ONLY"
+    }
+  ],
+  "production_release_qualified": false,
+  "execution_authority": false
+}

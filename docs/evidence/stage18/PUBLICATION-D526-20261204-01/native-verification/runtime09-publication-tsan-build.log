@@ -1,0 +1,13 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/omaltsev/research/cpu_prefetch_research_code/build/accepted-tsan-gcc
+[1/63] Linking CXX static library libcpu_prefetch_protocol.a
+FAILED: [code=127] libcpu_prefetch_protocol.a 
+: && /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake -E rm -f libcpu_prefetch_protocol.a && /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/ar qc libcpu_prefetch_protocol.a  CMakeFiles/cpu_prefetch_protocol.dir/src/protocol/json.cpp.o CMakeFiles/cpu_prefetch_protocol.dir/src/protocol/load.cpp.o CMakeFiles/cpu_prefetch_protocol.dir/src/protocol/model.cpp.o CMakeFiles/cpu_prefetch_protocol.dir/src/protocol/semantic.cpp.o CMakeFiles/cpu_prefetch_protocol.dir/src/protocol/validation.cpp.o && /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/ranlib libcpu_prefetch_protocol.a && :
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/ar: error while loading shared libraries: libbfd-2.46.0.so: cannot open shared object file: No such file or directory
+[2/63] Linking CXX static library libcpu_prefetch_queue.a
+FAILED: [code=127] libcpu_prefetch_queue.a 
+: && /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake -E rm -f libcpu_prefetch_queue.a && /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/ar qc libcpu_prefetch_queue.a  CMakeFiles/cpu_prefetch_queue.dir/src/queue/common.cpp.o CMakeFiles/cpu_prefetch_queue.dir/src/queue/linked_spsc.cpp.o CMakeFiles/cpu_prefetch_queue.dir/src/queue/ring_spsc.cpp.o && /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/ranlib libcpu_prefetch_queue.a && :
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/ar: error while loading shared libraries: libbfd-2.46.0.so: cannot open shared object file: No such file or directory
+ninja: build stopped: subcommand failed.

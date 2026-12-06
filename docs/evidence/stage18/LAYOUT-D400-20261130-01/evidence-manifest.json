@@ -1,0 +1,162 @@
+{
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "4513a978941a2ac957368126b7c71eda97a051edab3b65eb1939f96d665c69a3",
+      "size_bytes": 215553
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "97150d0c55ece7545a5a4d220cce41ed313f7d5e119c3ab86fbb1263def10d5a",
+      "size_bytes": 168577
+    },
+    {
+      "path": "README.md",
+      "sha256": "0b321a4647c512d92a8a0053851a4acf07aab59c9a9da4bd471735e5672c1eb7",
+      "size_bytes": 175489
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "1256d0fbb1d474eafdc80fd5e5adb10e0f1b3b510944c00e83e9e65a78f8b3ac",
+      "size_bytes": 194406
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+      "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+      "size_bytes": 8722
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "f18e14dd7633aeaa8360621715e1834db4e14770662f623c3f6a3fb954950804",
+      "size_bytes": 9554
+    },
+    {
+      "path": "docs/decisions/0400-stage18-retained-native-layout-replay.md",
+      "sha256": "0c6a3e5587257d5480b735c011da1b75dd1e37179c95eaa43bde3e02c0e91bac",
+      "size_bytes": 3665
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/REPORT.md",
+      "sha256": "1ebb64e02c8a5b11a0fa4dd3c48cd0a4e36bd65dd7a14a098b2c60615da83299",
+      "size_bytes": 7665
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/approval-review.json",
+      "sha256": "bd125b5326d99410fc7ef92233c49b36a1c40113391db2283f96e77be2b0ede9",
+      "size_bytes": 305
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/ctest.log",
+      "sha256": "b831b272ed8a557ae3fa37d11f5d90fc3d376e5b2ff878cff7ad57da81b516b5",
+      "size_bytes": 1882
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/document-baseline-check.log",
+      "sha256": "cd37a53372f7bc9e5d12433153b4a4656a9dc5ead94a59f1a8684b1949913774",
+      "size_bytes": 170
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/initial-imported-regressions.log",
+      "sha256": "ad1b2c1b86f3d755ccb82743f4e822cb781f512d2e05f038041b3ac4abf06777",
+      "size_bytes": 117
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/layout-and-writer-models.json",
+      "sha256": "2b9bfb6cc5d63ad4e4a1c82966961cc911786e6d5de26f7467632169f2201c79",
+      "size_bytes": 52222
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/probe-body.py",
+      "sha256": "96cb5ac5939e8b86d7aeba249a7c60899f2373495f9746791b7bc396313d1c66",
+      "size_bytes": 3444
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/probe-launcher.py",
+      "sha256": "474cc93add828c020447811bbb29a151139af8f0f04324232eb2a756def0be66",
+      "size_bytes": 246954
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/python-development-checks.log",
+      "sha256": "60ad449c8a10d1a309ca363aee6515ee5769ead876cffb1ca30efb11b2390379",
+      "size_bytes": 105
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/repository-checks.log",
+      "sha256": "fe66a220212e7de1a8ca98867eb9df328dc1b470badc2e616867eca2f3d4c09e",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/source-bindings.json",
+      "sha256": "87a32e5db41ac16f183628cd5ec3bfdb62a405289b0f02d319154c8a9582a354",
+      "size_bytes": 1240
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/stand-layout-comparison.json",
+      "sha256": "77fff66f912c846bd52601268f1863f1db064a35b0a5da519160ade0047f2401",
+      "size_bytes": 536845
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/stand-progress.log",
+      "sha256": "574852f37afd052f45715d676139107b2dbe8e344a951f0d1aa2fe1245a24719",
+      "size_bytes": 94
+    },
+    {
+      "path": "docs/evidence/stage18/LAYOUT-D400-20261130-01/verify_layouts.py",
+      "sha256": "cdbcfef4469494e83cfb9dcfb2ceb60585dd79ae8382394e4ff0154f49632a46",
+      "size_bytes": 7673
+    },
+    {
+      "path": "include/cpu_prefetch/calibration/mapped_pilot_capture.hpp",
+      "sha256": "19da86114085b1958032f4b04c42873728dbaaf6baf23eec9116df0fe6c4e395",
+      "size_bytes": 15982
+    },
+    {
+      "path": "src/calibration/native_pilot_capture.cpp",
+      "sha256": "e20cc30087ff0203e545270982db6f326f0fd6d0b729307acd2750bcf1c3be9d",
+      "size_bytes": 7784
+    },
+    {
+      "path": "src/runner/stage17_discovery_publication.cpp",
+      "sha256": "27faf8bf3d16d7566f4d10e266a4a6a46ddf638691dba747a0a4c9cc57d11413",
+      "size_bytes": 96220
+    },
+    {
+      "path": "tests/test_stage18_retained_layout_replay_v1.py",
+      "sha256": "29a6fb4eb092e976419a22c2fcbf97f91ee3b6aac36f1043ce213c629c8fcc41",
+      "size_bytes": 6711
+    },
+    {
+      "path": "tools/runner_main.cpp",
+      "sha256": "df6f464b97f7c513ce26c3c647c46ca4f42f3f0f75173f0b3add023b87f7b8dd",
+      "size_bytes": 15403
+    },
+    {
+      "path": "tools/stage17_formal_archive_runtime_v1.py",
+      "sha256": "fecc8b915a6184be24695770a081ca2ceac418ca750c54c451abf232aeda9744",
+      "size_bytes": 36150
+    },
+    {
+      "path": "tools/stage17_s180_plan_prepare_v1.py",
+      "sha256": "c66cb5fb22ea32bd082262d86ca372c0f0c3f14c4ab65a7a882e92fc0ddb5968",
+      "size_bytes": 13336
+    },
+    {
+      "path": "tools/stage18_native_memory_v1.py",
+      "sha256": "a34f03fbdd7f4e187d4b2f8b04302296776efd661cc7fa6793c75c6dd98a58b8",
+      "size_bytes": 6500
+    },
+    {
+      "path": "tools/stage18_retained_layout_replay_v1.py",
+      "sha256": "5e7194cdd2db754416fe72033168a0e3ffed4f5a49b03b8ecb214015f2888958",
+      "size_bytes": 10370
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-engineering-evidence-manifest/1",
+  "self_excluded": true,
+  "source_base_revision": "31e2c397407c6b40143f15b6538235a547c3d725"
+}

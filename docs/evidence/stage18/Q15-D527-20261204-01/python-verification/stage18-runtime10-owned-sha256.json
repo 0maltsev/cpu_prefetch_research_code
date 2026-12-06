@@ -1,0 +1,54 @@
+{
+  "config/schemas/stage18-demo-q15-authorization-v11.schema.json": {
+    "sha256": "b963745b731d0280180907d993288c5d67d86b81455243d43ad306bfaf3dc42e",
+    "size_bytes": 13177
+  },
+  "config/stage18/candidates/demo360-restart10-20261204/measured-budget.json": {
+    "sha256": "a0681d272aa7b57c92a522b05ced4770b07d7409841c74a81e3cfc5160d869e6",
+    "size_bytes": 6625
+  },
+  "config/stage18/candidates/demo360-restart10-20261204/service-plan.json": {
+    "sha256": "45af5e2c5ae8852b96c97e9f7386df0fbf56f0a051384baa3c8c578c9b1163be",
+    "size_bytes": 6315
+  },
+  "tests/test_stage18_demo_isolation_v1.py": {
+    "sha256": "5e023da6c8dfb0910da74d0493a2708ed7a11ab8fcc86e4d98aea73b811b4281",
+    "size_bytes": 17904
+  },
+  "tests/test_stage18_demo_namespace_v1.py": {
+    "sha256": "58c2d792ff5281ac1620531ef67f544431994631f7e088e8863dfdadc6bab3ba",
+    "size_bytes": 17718
+  },
+  "tests/test_stage18_demo_service_plan_v1.py": {
+    "sha256": "4f1404af2a61dfa2bf875d1516a20219614b4a5d03788711da427505d27df995",
+    "size_bytes": 11161
+  },
+  "tests/test_stage18_demo_service_v1.py": {
+    "sha256": "e2a4317d3e4ba05bae64c2255f31c92af43eb4d692665806c5518c8d7b86d4d0",
+    "size_bytes": 35506
+  },
+  "tools/stage18_demo_exit_v1.py": {
+    "sha256": "d63b0f826de9f8607abfdc7a840ea371d419f73e02350d405939b36aa15fd443",
+    "size_bytes": 25847
+  },
+  "tools/stage18_demo_isolation_v1.py": {
+    "sha256": "8b7afb6f9ade11166edc04eb30794fadda7ab20be72b604ab15a76e2969e6ba7",
+    "size_bytes": 16678
+  },
+  "tools/stage18_demo_platform_v1.py": {
+    "sha256": "a2e9626327c1b66f738e0874fb1fd0bb131ecc2128d76b586ac80a20bb17e10b",
+    "size_bytes": 38504
+  },
+  "tools/stage18_demo_q15_authority_v1.py": {
+    "sha256": "d6f7011715370058666e6caf663da3634e7cb51f42e5453c31d0eaefc23af887",
+    "size_bytes": 9979
+  },
+  "tools/stage18_demo_service_plan_v1.py": {
+    "sha256": "3469dcdc20a977ddc7d007fda9ee32467c696e2fda69cbe6394fbc812ab1739b",
+    "size_bytes": 18656
+  },
+  "tools/stage18_demo_service_v1.py": {
+    "sha256": "ac635b8f9e0b5ed8add225764d05b2ec7c611233962324c688207a3530a0dea6",
+    "size_bytes": 25998
+  }
+}

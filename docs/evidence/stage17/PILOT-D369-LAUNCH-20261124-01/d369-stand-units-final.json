@@ -1,0 +1,100 @@
+{
+  "eligibility_after_daemon_reload": {
+    "approval_sha256": "07c275aacc4274d3b83cafd6c309dc90cf860c25a85086feedf2f7bf04aa519d",
+    "deadline_reset": false,
+    "execution_authority": false,
+    "failed_metadata_charge_ns": 30000000000,
+    "old_failure_preserved": true,
+    "old_live_owners_reconstructed": false,
+    "original_bank_metadata_verified": true,
+    "original_files": [
+      {
+        "path": "controller-failure.json",
+        "sha256": "73b98488cb8213f017dcfe19dbd9e7217a4835580e7abaff385ef3d14094f06f",
+        "size_bytes": 418
+      },
+      {
+        "path": "controller-intent.json",
+        "sha256": "fead30b92e9e65f6d81c067eeb5f7d9c04247fc8bd5365bf566d3be082699cb5",
+        "size_bytes": 377
+      },
+      {
+        "path": "pre-hardware-abort.json",
+        "sha256": "97832098810d7ef7cc8168f2d30dbfbca40ed27f993dc00b0a52933781b5654b",
+        "size_bytes": 1052
+      }
+    ],
+    "original_stop_post_success_durably_verified": true,
+    "phase18_authority": false,
+    "remaining_declared_caps_ns": 71251000000000,
+    "remaining_metadata_ns": 570000000000,
+    "remaining_window_ns": 77881335276551,
+    "source_payload_bytes_read": 0,
+    "source_provenance_verified": false,
+    "stop_post_status_cleared_by_reload": true,
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2049149428595552,
+      "start_monotonic_ns": 1962749428595552
+    }
+  },
+  "execution_authority": false,
+  "observed": {
+    "cpu-prefetch-s180-exit-3.service": {
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "DropInPaths": "",
+      "KillMode": "control-group",
+      "LoadState": "loaded",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "NeedDaemonReload": "no",
+      "Restart": "no",
+      "RuntimeMaxUSec": "30min",
+      "SubState": "dead",
+      "TimeoutStartUSec": "2min",
+      "TimeoutStopUSec": "2min"
+    },
+    "cpu-prefetch-s180-operator-3.service": {
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "DropInPaths": "",
+      "KillMode": "control-group",
+      "LoadState": "loaded",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "NeedDaemonReload": "no",
+      "Restart": "no",
+      "RuntimeMaxUSec": "21h 33min 2s",
+      "SubState": "dead",
+      "TimeoutStartUSec": "2min",
+      "TimeoutStopUSec": "2min"
+    }
+  },
+  "observed_monotonic_ns": 1971266959390988,
+  "original_window": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "end_monotonic_ns": 2049149428595552,
+    "start_monotonic_ns": 1962749428595552
+  },
+  "profile_sha256": "e1d35b195b53be4932c68f98980493100c48cc1b3a6fe676b0e927eb3c00c729",
+  "publication_reserve_seconds": 60,
+  "requested_operator_runtime_seconds": 77582,
+  "restart_started": false,
+  "source_revision": "4af94f90118baaf871513559fc2408826668fd90",
+  "startup_reserve_seconds": 120,
+  "status": "D369_FIXED_UNITS_INSTALLED_NOT_STARTED",
+  "stop_reserve_seconds": 120,
+  "units": [
+    {
+      "path": "/run/systemd/system/cpu-prefetch-s180-operator-3.service",
+      "sha256": "3ed38c7f179b45db7b30160167e55dc08ac0c25ce982044c3cedf4715452b9b5",
+      "size_bytes": 959
+    },
+    {
+      "path": "/run/systemd/system/cpu-prefetch-s180-exit-3.service",
+      "sha256": "d45a51ced8b502b40d7b2367f4206e827613ee54670c2ec1ea3262f600c0bd9b",
+      "size_bytes": 543
+    }
+  ]
+}

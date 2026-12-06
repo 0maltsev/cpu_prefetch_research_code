@@ -1,0 +1,5 @@
+[1/5] Building CXX object CMakeFiles/cpu_prefetch_stage18_reconcile_native.dir/tools/stage18_join_native_v1.cpp.o
+[2/5] Building CXX object CMakeFiles/cpu_prefetch_stage18_reconcile_native.dir/tools/stage18_reconcile_native_v1.cpp.o
+[3/5] Linking CXX shared library libcpu_prefetch_stage18_reconcile_native.so
+[4/5] Building CXX object CMakeFiles/cpu_prefetch_stage18_reconcile_tests.dir/tests/stage18_reconcile_native_test.cpp.o
+[5/5] Linking CXX executable cpu_prefetch_stage18_reconcile_tests

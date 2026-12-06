@@ -1,0 +1,32 @@
+{
+  "binding": {
+    "declaration_sha256": "a36f6e8b3d8e96530ff6e13ebb86ce890882f3ddb7e793ff864ecf8cad9c1c4d",
+    "exact_request_sha256": "e13adfe487e656aa2f35c40e844a32ba4c06f1b2db59ebd97d82f0c1dc37f35f",
+    "execution_ordinal": 0,
+    "program_scope_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "prospective_capture_sha256": "dac594f14c54b455ae372fdd54b8427df47402e93d89307199d8fca44ee98282",
+    "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D411/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+    "session_id": "SOFTWARE-D439",
+    "source_bank_report_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "warmup_run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D411/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP",
+    "window_end_monotonic_ns": 684849374783261,
+    "window_start_monotonic_ns": 80049374783261
+  },
+  "compression_authority": false,
+  "deadlines": {
+    "checkpoint_deadline_monotonic_ns": 80302833756584,
+    "feedback_deadline_monotonic_ns": 80332833756584,
+    "marked_monotonic_ns": 80056833756584,
+    "source_deadline_monotonic_ns": 80086833756584,
+    "worker_deadline_monotonic_ns": 80292833756584
+  },
+  "execution_authority": false,
+  "final_custody_verified": false,
+  "measurement_authority": false,
+  "native_process_exit_verified": false,
+  "phase18_authority": false,
+  "physical_qualification_verified": false,
+  "retry_allowed": false,
+  "schema_version": "cpu-prefetch-stage18-native-attempt/1",
+  "storage_release_authority": false
+}

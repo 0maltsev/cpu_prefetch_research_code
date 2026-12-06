@@ -1,0 +1,84 @@
+[1/64] Building CXX object CMakeFiles/cpu_prefetch_q15_qualification.dir/src/qualification/p4_k_a_controller.cpp.o
+[2/64] Building CXX object CMakeFiles/cpu_prefetch_q15_qualification.dir/src/qualification/q15_clock_pair_qualification.cpp.o
+[3/64] Building CXX object CMakeFiles/cpu_prefetch_q15_qualification.dir/src/qualification/q15_controller.cpp.o
+[4/64] Building CXX object CMakeFiles/cpu_prefetch_q15_qualification.dir/src/qualification/q15_collectors.cpp.o
+[5/64] Building CXX object CMakeFiles/cpu_prefetch_q15_qualification.dir/src/qualification/q15_prestate.cpp.o
+[6/64] Building CXX object CMakeFiles/cpu_prefetch_q15_qualification.dir/src/qualification/q15_trust_anchor_adapter.cpp.o
+[7/64] Linking CXX static library libcpu_prefetch_q15_qualification.a
+[8/64] Building CXX object CMakeFiles/cpu_prefetch_queue_codegen_probe.dir/tools/queue_codegen_probe.cpp.o
+[9/64] Building CXX object CMakeFiles/cpu_prefetch_queue_codegen_mutant.dir/tools/queue_codegen_mutant.cpp.o
+[10/64] Building CXX object CMakeFiles/cpu_prefetch_workload_codegen_probe.dir/tools/workload_codegen_probe.cpp.o
+[11/64] Building CXX object CMakeFiles/cpu_prefetch_runner.dir/tools/runner_main.cpp.o
+[12/64] Building CXX object CMakeFiles/cpu_prefetch_workload_codegen_mutant.dir/tools/workload_codegen_mutant.cpp.o
+[13/64] Building CXX object CMakeFiles/cpu_prefetch_timing_codegen_probe.dir/tools/timing_codegen_probe.cpp.o
+[14/64] Building CXX object CMakeFiles/cpu_prefetch_timing_codegen_mutant.dir/tools/timing_codegen_mutant.cpp.o
+[15/64] Building CXX object CMakeFiles/cpu_prefetch_storage_codegen_probe.dir/tools/storage_codegen_probe.cpp.o
+[16/64] Building CXX object CMakeFiles/cpu_prefetch_storage_codegen_mutant.dir/tools/storage_codegen_mutant.cpp.o
+[17/64] Building CXX object CMakeFiles/cpu_prefetch_runner_codegen_mutant.dir/tools/runner_codegen_mutant.cpp.o
+[18/64] Building CXX object CMakeFiles/cpu_prefetch_runner_codegen_probe.dir/tools/runner_codegen_probe.cpp.o
+[19/64] Building CXX object CMakeFiles/cpu_prefetch_software_prefetch_mapping_codegen_mutant.dir/tools/software_prefetch_mapping_codegen_mutant.cpp.o
+[20/64] Building CXX object CMakeFiles/cpu_prefetch_software_prefetch_mapping_codegen_probe.dir/tools/software_prefetch_mapping_codegen_probe.cpp.o
+[21/64] Building CXX object CMakeFiles/cpu_prefetch_runner_combined_codegen_mutant.dir/tools/runner_combined_codegen_mutant.cpp.o
+[22/64] Building CXX object CMakeFiles/cpu_prefetch_q15_probe_codegen_probe.dir/tools/q15_probe_codegen_probe.cpp.o
+[23/64] Building CXX object CMakeFiles/cpu_prefetch_q15_probe_codegen_mutant.dir/tools/q15_probe_codegen_mutant.cpp.o
+[24/64] Building CXX object CMakeFiles/cpu_prefetch_q15_runtime_codegen_probe.dir/tools/q15_runtime_codegen_probe.cpp.o
+[25/64] Building CXX object CMakeFiles/cpu_prefetch_runner_combined_codegen_probe.dir/tools/runner_combined_codegen_probe.cpp.o
+[26/64] Building CXX object CMakeFiles/cpu_prefetch_q15_runtime_codegen_mutant.dir/tools/q15_runtime_codegen_mutant.cpp.o
+[27/64] Building CXX object CMakeFiles/cpu_prefetch_q15_controller_codegen_probe.dir/tools/q15_controller_codegen_probe.cpp.o
+[28/64] Linking CXX executable cpu_prefetch_runner
+[29/64] Linking CXX executable cpu_prefetch_queue_codegen_probe
+[30/64] Linking CXX executable cpu_prefetch_queue_codegen_mutant
+[31/64] Building CXX object CMakeFiles/cpu_prefetch_q15_controller_codegen_mutant.dir/tools/q15_controller_codegen_mutant.cpp.o
+[32/64] Linking CXX executable cpu_prefetch_workload_codegen_probe
+[33/64] Linking CXX executable cpu_prefetch_workload_codegen_mutant
+[34/64] Linking CXX executable cpu_prefetch_timing_codegen_probe
+[35/64] Linking CXX executable cpu_prefetch_timing_codegen_mutant
+[36/64] Linking CXX executable cpu_prefetch_storage_codegen_probe
+[37/64] Linking CXX executable cpu_prefetch_storage_codegen_mutant
+[38/64] Linking CXX executable cpu_prefetch_runner_codegen_mutant
+[39/64] Linking CXX executable cpu_prefetch_runner_codegen_probe
+[40/64] Linking CXX executable cpu_prefetch_software_prefetch_mapping_codegen_probe
+[41/64] Linking CXX executable cpu_prefetch_software_prefetch_mapping_codegen_mutant
+[42/64] Linking CXX executable cpu_prefetch_runner_combined_codegen_mutant
+[43/64] Linking CXX executable cpu_prefetch_runner_combined_codegen_probe
+[44/64] Linking CXX executable cpu_prefetch_q15_probe_codegen_mutant
+[45/64] Linking CXX executable cpu_prefetch_q15_probe_codegen_probe
+[46/64] Linking CXX executable cpu_prefetch_q15_runtime_codegen_probe
+[47/64] Linking CXX executable cpu_prefetch_q15_runtime_codegen_mutant
+[48/64] Linking CXX executable cpu_prefetch_q15_controller_codegen_probe
+[49/64] Linking CXX executable cpu_prefetch_q15_controller_codegen_mutant
+[50/64] Checking queue provenance, source hashes, mode, and license boundary
+queue-provenance-check: PASS (2 independent no-source-reuse records)
+[51/64] Requiring dual-disassembler Stage 6 generated-code evidence
+workload-codegen-check: PASS (two disassemblers, six operations, one mutant)
+[52/64] Requiring dual-disassembler Stage 8 timestamp evidence
+timing-codegen-check: PASS (11 operations, 6 source mutants, 3 machine mutants)
+[53/64] Requiring dual-disassembler queue generated-code evidence
+queue-codegen-check: PASS (two disassemblers, four operations, one mutant)
+[54/64] Requiring dual-disassembler Stage 11 bounded-writer evidence
+storage-codegen-check: PASS (two disassemblers, two append bodies, one mutant)
+[55/64] Requiring dual-disassembler Q13 one-PAUSE relax evidence
+runner-relax-codegen-check: PASS (two disassemblers, one PAUSE, mutant)
+[56/64] Requiring dual-disassembler D-047 PREFETCHW/PREFETCHT0 mapping evidence
+software-prefetch-mapping-codegen-check: PASS (two disassemblers, three mapped sites, 2 mutants)
+[57/64] Requiring dual-disassembler ADR-0175 T0-only mapping evidence
+software-prefetch-mapping-codegen-check: PASS (two disassemblers, three mapped sites, 5 mutants)
+[58/64] Requiring resolved Q14 combined-operation generated code
+runner-combined-codegen-check: PASS (two disassemblers, 16 operations, exact D-047/ADR-0175 mappings, five mutants)
+[59/64] Requiring both disassemblers to qualify the actual native discovery worker
+discovery-codegen-check: PASS
+[60/64] Requiring dual-disassembler D-052/D-053 counted-traversal evidence
+q15-probe-codegen-check: PASS (two disassemblers, exact loads, forbidden-operation mutant)
+[61/64] Requiring dual-disassembler D-055 enable/traversal/disable evidence
+q15-runtime-codegen-check: PASS (two disassemblers, exact counter boundary, two rejected mutants)
+[62/64] Requiring dual-disassembler D-057 fixed-graph and no-retry evidence
+q15-controller-codegen-check: PASS (15 fixed steps, one run_step site, retry mutant rejected, two disassemblers)
+[63/64] Rejecting unsafe or host-native release flags
+release-policy-check: PASS (264 compile commands)
+[64/64] Auditing all20 actual pilot and42 formal workers with both disassemblers and machine mutants
+s180-codegen-check: PASS
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.431s
+
+OK

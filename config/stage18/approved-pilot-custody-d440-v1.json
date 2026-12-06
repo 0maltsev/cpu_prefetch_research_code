@@ -1,0 +1,64 @@
+{
+  "acceptance": {
+    "owner_reply": "Approve D440 pilot storage policy",
+    "question_item_id": "[\"request_user_input_async\",\"call_84e21009053149a9a500f27ce7f4acc5\",0]",
+    "recorded_at_utc": "2026-12-01T10:29:29.780990+00:00"
+  },
+  "acceptance_decision": {
+    "path": "docs/decisions/0441-stage18-d440-custody-acceptance.md",
+    "sha256": "0ecd9e22320329c6e1a8d659dfe931809a919c120dc55a5de0f0d6ff72e50d91"
+  },
+  "authority": {
+    "empirical_qualification": false,
+    "execution": false,
+    "measurement": false,
+    "operational_window_start_or_reset": false,
+    "policy_implementation": true,
+    "present_file_release": false,
+    "source_generation": false,
+    "working_copy_release_before_separate_exact_admission": false
+  },
+  "failure_rules": {
+    "count_reduction_or_new_draw": false,
+    "historical_deletion": false,
+    "quota_or_limit_exhaustion": "STOP_INCOMPLETE_NO_AUTOMATIC_RETRY",
+    "retain_all_observations_losslessly": true,
+    "retain_failed_and_partial_evidence": true
+  },
+  "policy_id": "STAGE18-QHCB8-STAND-ONLY-LOSSLESS-v1",
+  "proposal": {
+    "path": "config/stage18/proposals/d440-stand-only-custody-v1.json",
+    "sha256": "87496d6caaf11aee13cedf5eb366bfe8f66a935ff869436476a927cd5d8261fb"
+  },
+  "release_conditions": [
+    "SEPARATELY_ADMITTED_NEW_PILOT_NAMESPACE_ONLY",
+    "QUALIFIED_FROZEN_PRODUCTION_LOSSLESS_FORMAT_AND_EXACT_CODEC_IMAGES",
+    "DURABLE_ARCHIVE_AND_TRANSITIVE_SOURCE_JOIN_RECIPE_DEPENDENCIES_COMMITTED",
+    "COMPLETE_NATIVE_AND_INDEPENDENT_REFERENCE_BYTE_HASH_RECONSTRUCTION_AFTER_DURABLE_PUBLICATION",
+    "ALL_LIVE_ORIGINAL_GUARDS_SAFELY_RETIRED",
+    "EXACT_ORIGINAL_PATH_INODE_SIZE_HASH_IDENTITY_RECHECKED",
+    "DURABLE_RELEASE_INTENT_AND_COMPLETION_OR_UNCERTAINTY_LEDGER"
+  ],
+  "risk": "Loss of the stand filesystem can lose the sole authoritative raw copy of this pilot.",
+  "schema_version": "cpu-prefetch-stage18-approved-storage-policy/1",
+  "selected_scope": {
+    "captures": 1440,
+    "confirmatory_families_covered": false,
+    "family": "D402_QHCB8_QUALIFICATION_PILOT_ONLY",
+    "historical_data_affected": false,
+    "research_settings": 180,
+    "stage": "STAGE18",
+    "temporal_blocks": 8
+  },
+  "selected_storage": {
+    "analysis_scratch_bytes": 274877906944,
+    "archive_quota_bytes": 5000000000000,
+    "authoritative_raw_domain": "STAND_FILESYSTEM_RAID_SINGLE_FAILURE_DOMAIN",
+    "independent_raw_backup_required": false,
+    "pc_receives": "REPORTS_MANIFESTS_ONLY",
+    "quota_includes": "ALL_NEW_PILOT_RETAINED_ARCHIVES_SOURCES_METADATA_AND_FAILED_UNCOMPRESSED_EVIDENCE",
+    "reserve_bytes": 17179869184,
+    "workspace_bytes": 549755813888
+  },
+  "status": "ACCEPTED_IMPLEMENTATION_ONLY"
+}

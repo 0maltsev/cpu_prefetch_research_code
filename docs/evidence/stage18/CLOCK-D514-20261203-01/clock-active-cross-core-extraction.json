@@ -1,0 +1,9 @@
+{
+  "source": "/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp",
+  "source_sha256": "25290ecd3b92562a2b5920854271da904b6f4d4cd17a6ae3267c5113ca443a59",
+  "destination": "/tmp/clock-active-cross-core-tests.cpp",
+  "destination_sha256": "d7f5daeb0e33c85daccd5c0c0bc908f6da1827289c6d7cfb83039f584936b76f",
+  "suite": "TimingCrossCoreExchange",
+  "test_count": 11,
+  "test_bodies_copied_verbatim": true
+}

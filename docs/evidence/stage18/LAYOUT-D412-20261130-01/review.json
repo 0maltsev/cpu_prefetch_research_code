@@ -1,0 +1,22 @@
+{
+  "independent_review": "read-only source inspection",
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "P2",
+      "finding": "Wrapper accepted bound report missing layout evidence",
+      "repair": "Exact report/context/capture/layout shapes, unsigned numbers and region/shared accounting precede proof",
+      "regression": "test_missing_malformed_layouts_and_extra_authority_cannot_be_proof"
+    },
+    {
+      "id": "R2",
+      "severity": "P2",
+      "finding": "Byte limits applied after potentially oversized canonical encoding",
+      "repair": "Aggregate pre-encoding budget includes keys, punctuation, UTF8 and conservative control escaping; native parser also has nesting bound",
+      "regression": "test_aggregate_and_escaped_metadata_reject_before_canonical_encoding; analysis.stage18_pilot_layout_bounds"
+    }
+  ],
+  "additional_matrix_or_pairing_findings": false,
+  "execution_authority": false,
+  "final_review": "Both findings resolved; no new material findings in metadata arithmetic, strict report shape/types/false flags or source pairing"
+}

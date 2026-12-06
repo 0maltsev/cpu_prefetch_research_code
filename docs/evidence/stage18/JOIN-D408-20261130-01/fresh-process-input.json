@@ -1,0 +1,31 @@
+{
+  "proof_sha256": "a5082dfe1fe52185ec29aa4262225cc9534ede46d5ba4b7d6ebb1b8636cc299e",
+  "reference": {
+    "file_name": "6af258567e61dd6d3092a4dacecb4af0a0b06f4b69fff96ff46cfca50528f306.json",
+    "identity": {
+      "artifact_id": "D408/measurement/original-joined",
+      "phase": "measurement",
+      "run_id": "CPU-PREFETCH-V5-D310-S180-1:C137:R000",
+      "sha256": "1ec133cf7099cadad35c8730d285b30c761bff20861195c4b9fb6711583a2f94",
+      "size_bytes": 300493200
+    },
+    "kind": "recipes",
+    "physical": {
+      "sha256": "6af258567e61dd6d3092a4dacecb4af0a0b06f4b69fff96ff46cfca50528f306",
+      "size_bytes": 3887
+    },
+    "receipt": {
+      "file_name": "6af258567e61dd6d3092a4dacecb4af0a0b06f4b69fff96ff46cfca50528f306.json",
+      "sha256": "7590e1b9ac1a56cd426d2b092e140cb1ab2ec319b0b3b208efb5203f5b67eb65",
+      "size_bytes": 1945
+    },
+    "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+    "scope_sha256": "7ccc8b62694d2b5fd9e9f0528209ff61a9d0150a1d70e32123b4e39a2e79799f"
+  },
+  "root": "/home/omaltsev/stage18-d408-software-4_2ix0sm/store",
+  "scope_sha256": "7ccc8b62694d2b5fd9e9f0528209ff61a9d0150a1d70e32123b4e39a2e79799f",
+  "usage": [
+    75460608,
+    33
+  ]
+}

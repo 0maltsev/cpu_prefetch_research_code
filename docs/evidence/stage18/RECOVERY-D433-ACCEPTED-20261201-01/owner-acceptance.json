@@ -1,0 +1,52 @@
+{
+  "authority_role": "repository owner, explicit conversation reply",
+  "clock_q15_qualification_authority": false,
+  "deletion_authority": false,
+  "empirical_qualification_authority": false,
+  "execution_authority": false,
+  "implementation_authority": true,
+  "independent_review_verified": false,
+  "measurement_authority": false,
+  "operational_window_reset_authority": false,
+  "operational_window_start_authority": false,
+  "owner_answer": "Approve A: recover at H0, then apply (recommended)",
+  "preserved_draft": {
+    "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-RECOVERY-ORDER-v1.md",
+    "sha256": "371471dbdb2a521283072002191f3e945ebae323fae05f1e7e466cc267b81451",
+    "size_bytes": 2986
+  },
+  "previous_approved_method": {
+    "path": "config/stage18/approved-method-d402-v1.json",
+    "sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+    "size_bytes": 3076
+  },
+  "proposal": {
+    "path": "config/stage18/proposals/d433-recovery-order-v1.json",
+    "sha256": "f84fa7356ae8e73dd851602b028f3e829161966e6218bc15d928a7e589052fd8",
+    "size_bytes": 12339
+  },
+  "proposal_document": {
+    "path": "docs/decisions/0433-stage18-prospective-recovery-order-proposal.md",
+    "sha256": "a8e80350c568f901f51c194b7a7aa4a1dce4946e3398e15b3cae85fc90c4de9f",
+    "size_bytes": 6466
+  },
+  "recorded_at_utc": "2026-11-30T21:49:58.868299+00:00",
+  "schema_version": "cpu-prefetch-stage18-d433-owner-acceptance/1",
+  "selected_profile": {
+    "chronology": [
+      "VERIFY_COMPLETE_H0_BASELINE",
+      "RECOVER_60S_AT_H0",
+      "RECHECK_H0_AND_ORIGINAL_WINDOW",
+      "APPLY_AND_VERIFY_DECLARED_NEXT_STATE",
+      "EXISTING_WARMUP_DRAIN_RESET_AND_CAPTURE"
+    ],
+    "profile_id": "BASELINE_H0_THEN_APPLY",
+    "recovery_hardware_state": "ORIGINAL_COMPLETE_H0_PRESTATE"
+  },
+  "selected_profile_canonical_sha256": "1a83c806ca55b5f012a4a82150fe53d939e1080484284cf43760b61b336fdec2",
+  "signature_claimed": false,
+  "software_qualification_authority": true,
+  "source_commit": "44d942b39400e1ac6d078343ca1be51a0ea9e224",
+  "source_generation_authority": false,
+  "storage_release_authority": false
+}

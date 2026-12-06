@@ -1,0 +1,12 @@
+{
+  "control": "1",
+  "data_entries": [
+    "admission.lock"
+  ],
+  "fresh_campaign_leaf_absent": true,
+  "journal": "Traceback (most recent call last):\n  File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 384, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 381, in main\n    print(json.dumps(execute(arguments.action,arguments.profile_sha256),sort_keys=True))\n                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 371, in execute\n    if errors[0] is not None:raise errors[0]\n                             ^^^^^^^^^^^^^^^\n  File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 363, in execute\n    _admitted(components,admitted,profile,profile_sha256,preflight_deadline_ns)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py\", line 162, in _admitted\n    components.operator.archive.sha(value)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\nTypeError: sha() missing 1 required positional argument: 'label'\n",
+  "lease_bytes": 0,
+  "scientific_measurements": 0,
+  "source_permission_absent": true,
+  "unit": "ActiveState=failed\nSubState=failed\nInvocationID=5eaca330d32f455ead00da28a3aee619\nMainPID=0\nResult=exit-code\nExecMainCode=1\nExecMainStatus=1\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-stage18-demo-operator-01/stop_post.py ; ignore_errors=no ; start_time=[Thu 2026-12-03 00:40:49 MSK] ; stop_time=[Thu 2026-12-03 00:40:49 MSK] ; pid=557389 ; code=exited ; status=0 }\n"
+}

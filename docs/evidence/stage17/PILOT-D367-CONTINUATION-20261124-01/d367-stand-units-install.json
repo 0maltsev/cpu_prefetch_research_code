@@ -1,0 +1,46 @@
+{
+  "execution_authority": false,
+  "observed": {
+    "cpu-prefetch-s180-exit-2.service": {
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "FragmentPath": "/run/systemd/system/cpu-prefetch-s180-exit-2.service",
+      "KillMode": "control-group",
+      "LoadState": "loaded",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "NeedDaemonReload": "no",
+      "Restart": "no",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-operator-2.service": {
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "FragmentPath": "/run/systemd/system/cpu-prefetch-s180-operator-2.service",
+      "KillMode": "control-group",
+      "LoadState": "loaded",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "NeedDaemonReload": "no",
+      "Restart": "no",
+      "SubState": "dead"
+    }
+  },
+  "operational_window_started": false,
+  "profile_sha256": "15aeb4aae2b0cc44ba6482e0d2cb769be3493c78ead65c055df68c1013b8a956",
+  "qualification_performed": false,
+  "source_revision": "726f38b65d5b1d3c7e67b6ad94998afd96951cbd",
+  "status": "D367_FIXED_UNITS_INSTALLED_NOT_STARTED",
+  "units": [
+    {
+      "path": "/run/systemd/system/cpu-prefetch-s180-operator-2.service",
+      "sha256": "fed9c16ca7381df1e1a16ab50ac5abff89a6ed13a675b1f2b8b4b9cb82ddf461",
+      "size_bytes": 939
+    },
+    {
+      "path": "/run/systemd/system/cpu-prefetch-s180-exit-2.service",
+      "sha256": "deb6934d9ae77a61661794f1c9bee1b27a6fb2e89b2807d86d2ea98d090f845c",
+      "size_bytes": 523
+    }
+  ]
+}

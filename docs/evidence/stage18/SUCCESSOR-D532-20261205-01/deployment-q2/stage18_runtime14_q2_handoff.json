@@ -1,0 +1,61 @@
+{
+  "external_extra_files_required": [],
+  "hashlist": "/tmp/stage18_runtime14_q2_scripts.sha256",
+  "original_six_preserved": true,
+  "review": {
+    "path": "/tmp/stage18_runtime14_q2_review.json",
+    "sha256": "90d47f384075422c38e6f73f767fcc862738ca3539d6d744c4a35639bf4cbd94"
+  },
+  "scripts": [
+    {
+      "changes": "preparation stage basename only",
+      "original_path": "/tmp/qualify_stage18_operator_d532.py",
+      "original_sha256": "d3ce46e3df9e2f8f259638fcd3568609fe901dc98bea28b6d47c95e756908933",
+      "path": "/tmp/stage18-runtime14-q2/qualify_stage18_operator_d532.py",
+      "sha256": "b48571973d967777fdededae85f782272ac3b332bf0e13e975d36639eee20fa5",
+      "syntax": "COMPILED_IN_MEMORY"
+    },
+    {
+      "changes": "preparation stage basename only",
+      "original_path": "/tmp/install_stage18_operator_d532.py",
+      "original_sha256": "f1adc87164cd07692f6dbabcf538d6572eac37f2f0faf00476a609274afaf753",
+      "path": "/tmp/stage18-runtime14-q2/install_stage18_operator_d532.py",
+      "sha256": "c6d8392efe9c3046a0019897f4ba5e27a75f0b2e165e44a206aa0c0f94adaba2",
+      "syntax": "COMPILED_IN_MEMORY"
+    },
+    {
+      "changes": "pinned sibling starter SHA256 only",
+      "original_path": "/tmp/check_stage18_service_d532.py",
+      "original_sha256": "ea0758fb3d8c9fca511aefdc02c4e9ddad7181529985df9766c98a6db5c66dfc",
+      "path": "/tmp/stage18-runtime14-q2/check_stage18_service_d532.py",
+      "sha256": "4cdaa19655ea9f2c85d54eb022d19b8d3fb39b13f97be12a4b1ec431d3a9f2da",
+      "syntax": "COMPILED_IN_MEMORY"
+    },
+    {
+      "changes": "preparation stage basename only",
+      "original_path": "/tmp/arm_stage18_restart_d532.py",
+      "original_sha256": "6b80234574ab0ef56416f61bcc3f2ea9dc6ecfd79f1a45829f6329e7c405ecba",
+      "path": "/tmp/stage18-runtime14-q2/arm_stage18_restart_d532.py",
+      "sha256": "964bff0ca59b58ad66e7a5dd9f196c1f45e5bde164058271b0b0adc930ea46ce",
+      "syntax": "COMPILED_IN_MEMORY"
+    },
+    {
+      "changes": "preparation stage basename only",
+      "original_path": "/tmp/start_stage18_service_d532.py",
+      "original_sha256": "1eaa2298bc86f9e3965b71ec330ea2cdad88f49115f10ebf2db2f949ef29ad69",
+      "path": "/tmp/stage18-runtime14-q2/start_stage18_service_d532.py",
+      "sha256": "173fdb7424fd1664ac13a8442a579de45e9c13cf5ff1dc0136c76d9e9e807421",
+      "syntax": "COMPILED_IN_MEMORY"
+    },
+    {
+      "changes": "preparation stage basename only",
+      "original_path": "/tmp/capture_stage18_restart_d532.py",
+      "original_sha256": "a12c1e74403247acc914653fc248ed6a4577e0e8a04ac8a36e6d3cb70725c674",
+      "path": "/tmp/stage18-runtime14-q2/capture_stage18_restart_d532.py",
+      "sha256": "0c222ac610181cb975a8961840cc1a475249b2a93f8daa08af5582d6e6a43773",
+      "syntax": "COMPILED_IN_MEMORY"
+    }
+  ],
+  "stage": "operator-d532-20261205-14-q2",
+  "status": "Q2_FROZEN_EXACT_DIFF_SYNTAX_PASS"
+}

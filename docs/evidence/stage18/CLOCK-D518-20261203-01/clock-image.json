@@ -1,0 +1,31 @@
+{
+  "cpu_prefetch_q15_clock_qualification_tool": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "evidence_directory": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-clock-d518/release",
+    "full_clock_qualification_performed": false,
+    "native_software_tests": {
+      "failed": 0,
+      "pair_passed": 30,
+      "passed": 49,
+      "timeout_seconds": 45,
+      "timing_passed": 19
+    },
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d518/cpu_prefetch_q15_clock_qualification_tool",
+    "qualification_source_revision": "8cf26350b295f586ce94576b288a1cf131609770",
+    "revision_evidence": "fresh clean detached Release build and generated metadata; no embedded revision claim",
+    "self_test": "PASS",
+    "sha256": "143a06baa1b5c1243a5bcc83ae42c9cbc2df28ac1953a53d010c4e47f5ae5270",
+    "size_bytes": 544752,
+    "source_clean": true,
+    "supported_clock_policy_ids": [
+      "CLOCK-QUAL-LMRV1",
+      "CLOCK-QUAL-LMRV2-DEMO-ONLY"
+    ],
+    "timing_codegen_report": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-clock-d518/release/timing_codegen_report.json",
+    "timing_codegen_status": "PASS"
+  }
+}

@@ -1,0 +1,20 @@
+[1/3] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/timing/qualification.cpp.
+26 warnings generated.
+[2/3] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/qualification/q15_clock_pair_qualification.cpp.
+94 warnings generated.
+[3/3] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage17_s180_clock_fixture.cpp.
+135 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/src/qualification/q15_clock_pair_qualification.cpp:78:63: error: 2 adjacent parameters of 'window_target' of similar type ('std::uint64_t') are easily swapped by mistake [bugprone-easily-swappable-parameters,-warnings-as-errors]
+   78 | auto ClockDirectionCapture::window_target(std::size_t window, std::uint64_t spacing,
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~
+   79 |                                           std::uint64_t phase_start) const noexcept
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/qualification/q15_clock_pair_qualification.cpp:78:77: note: the first parameter in the range is 'spacing'
+   78 | auto ClockDirectionCapture::window_target(std::size_t window, std::uint64_t spacing,
+      |                                                                             ^~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/qualification/q15_clock_pair_qualification.cpp:79:57: note: the last parameter in the range is 'phase_start'
+   79 |                                           std::uint64_t phase_start) const noexcept
+      |                                                         ^~~~~~~~~~~
+Suppressed 134 warnings (134 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+1 warning treated as error

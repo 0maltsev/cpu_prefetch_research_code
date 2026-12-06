@@ -1,0 +1,682 @@
+{
+  "address_space_cap_bytes": 1073741824,
+  "affinity_cpu_requested": 2,
+  "affinity_cpus_verified": [
+    2
+  ],
+  "archives": [
+    {
+      "file_name": "a3b794ccf88a65da0d9388226b9cb9cf9651bd8cc42978a80419b0f588ff35e2.cp18",
+      "identity": {
+        "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e0-measurement-consumer.bin",
+        "byte_fallback_reason": null,
+        "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+        "encoding": "primary",
+        "phase": "measurement",
+        "row_bytes": 128,
+        "row_count": 1252055,
+        "run_id": "CPU-PREFETCH-V5-D310-S180-1:C137:R000",
+        "sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739",
+        "size_bytes": 160263040,
+        "worker": "consumer"
+      },
+      "kind": "objects",
+      "physical": {
+        "sha256": "a3b794ccf88a65da0d9388226b9cb9cf9651bd8cc42978a80419b0f588ff35e2",
+        "size_bytes": 4387240
+      },
+      "receipt": {
+        "file_name": "a3b794ccf88a65da0d9388226b9cb9cf9651bd8cc42978a80419b0f588ff35e2.json",
+        "sha256": "d9d9244035a4846cc183b68b583e800de05a159e3a692f21919885ef2a483206",
+        "size_bytes": 1631
+      },
+      "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+      "scope_sha256": "4992c378f268a4521d6a8c571aca972a5857cc65fbcc72f0a2c91f26f38794a5"
+    },
+    {
+      "file_name": "99d0493bea4390fc0b0ee380edae94f7aadc580888db03878e55482717461288.cp18",
+      "identity": {
+        "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e0-measurement-producer.bin",
+        "byte_fallback_reason": null,
+        "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+        "encoding": "primary",
+        "phase": "measurement",
+        "row_bytes": 168,
+        "row_count": 1252055,
+        "run_id": "CPU-PREFETCH-V5-D310-S180-1:C137:R000",
+        "sha256": "bf5a3ca5618ab3ec9ba584df6bd4a3e529ce17fae5ec198c004957db4c6e9e53",
+        "size_bytes": 210345240,
+        "worker": "producer"
+      },
+      "kind": "objects",
+      "physical": {
+        "sha256": "99d0493bea4390fc0b0ee380edae94f7aadc580888db03878e55482717461288",
+        "size_bytes": 8225852
+      },
+      "receipt": {
+        "file_name": "99d0493bea4390fc0b0ee380edae94f7aadc580888db03878e55482717461288.json",
+        "sha256": "c1e738ec7e9c6058fca6d08343d349f210cab425496cc28eaae2d13b029c12e7",
+        "size_bytes": 1631
+      },
+      "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+      "scope_sha256": "4992c378f268a4521d6a8c571aca972a5857cc65fbcc72f0a2c91f26f38794a5"
+    },
+    {
+      "file_name": "591a47b7c505c1fdbc91670ba9799310bb552433aa8ff620a4d5b0043af6e91b.cp18",
+      "identity": {
+        "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e0-warmup-consumer.bin",
+        "byte_fallback_reason": null,
+        "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+        "encoding": "primary",
+        "phase": "warmup",
+        "row_bytes": 128,
+        "row_count": 6248428,
+        "run_id": "CPU-PREFETCH-V5-D310-S180-1:C137:R000:WARMUP",
+        "sha256": "d570abffcae69b547b0aefd2bd288058b71064bcacc67a1897ade686543326af",
+        "size_bytes": 799798784,
+        "worker": "consumer"
+      },
+      "kind": "objects",
+      "physical": {
+        "sha256": "591a47b7c505c1fdbc91670ba9799310bb552433aa8ff620a4d5b0043af6e91b",
+        "size_bytes": 21845645
+      },
+      "receipt": {
+        "file_name": "591a47b7c505c1fdbc91670ba9799310bb552433aa8ff620a4d5b0043af6e91b.json",
+        "sha256": "7124675678b3c8915a0b792c55f6b0b718b5f64a7ba0077b26b1c8100eaf38fa",
+        "size_bytes": 1630
+      },
+      "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+      "scope_sha256": "4992c378f268a4521d6a8c571aca972a5857cc65fbcc72f0a2c91f26f38794a5"
+    },
+    {
+      "file_name": "92f8fa0f1984acc96f71636a9d1f804216ad2af8573aa7f96a347bd7f09ff122.cp18",
+      "identity": {
+        "artifact_id": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190:s180-e0-warmup-producer.bin",
+        "byte_fallback_reason": null,
+        "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+        "encoding": "primary",
+        "phase": "warmup",
+        "row_bytes": 168,
+        "row_count": 6261746,
+        "run_id": "CPU-PREFETCH-V5-D310-S180-1:C137:R000:WARMUP",
+        "sha256": "ddda2367ddb2246ec0bfb61014cf06d7e0b30e135735e2b963da841082b2f3f5",
+        "size_bytes": 1051973328,
+        "worker": "producer"
+      },
+      "kind": "objects",
+      "physical": {
+        "sha256": "92f8fa0f1984acc96f71636a9d1f804216ad2af8573aa7f96a347bd7f09ff122",
+        "size_bytes": 40871778
+      },
+      "receipt": {
+        "file_name": "92f8fa0f1984acc96f71636a9d1f804216ad2af8573aa7f96a347bd7f09ff122.json",
+        "sha256": "ed2ea20f3ae9546cde11224b817afffd94912c560cf81cae776c32a16e10c985",
+        "size_bytes": 1631
+      },
+      "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+      "scope_sha256": "4992c378f268a4521d6a8c571aca972a5857cc65fbcc72f0a2c91f26f38794a5"
+    }
+  ],
+  "codec_timings": [
+    {
+      "canonical_bytes": 160263040,
+      "complete": true,
+      "elapsed_ns": 2249203963,
+      "includes_source_walk": true,
+      "operation": "codec_write",
+      "stage": "PUBLISH_PRIMARY/measurement/consumer"
+    },
+    {
+      "active_ns": 1012461503,
+      "backend": "native",
+      "blocks": 153,
+      "canonical_bytes": 160263040,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "PUBLISH_PRIMARY/measurement/consumer",
+      "worker": "consumer"
+    },
+    {
+      "active_ns": 7301392155,
+      "backend": "reference",
+      "blocks": 153,
+      "canonical_bytes": 160263040,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "PUBLISH_PRIMARY/measurement/consumer",
+      "worker": "consumer"
+    },
+    {
+      "canonical_bytes": 210345240,
+      "complete": true,
+      "elapsed_ns": 2971310752,
+      "includes_source_walk": true,
+      "operation": "codec_write",
+      "stage": "PUBLISH_PRIMARY/measurement/producer"
+    },
+    {
+      "active_ns": 1344494525,
+      "backend": "native",
+      "blocks": 153,
+      "canonical_bytes": 210345240,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "PUBLISH_PRIMARY/measurement/producer",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 9531087621,
+      "backend": "reference",
+      "blocks": 153,
+      "canonical_bytes": 210345240,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "PUBLISH_PRIMARY/measurement/producer",
+      "worker": "producer"
+    },
+    {
+      "canonical_bytes": 799798784,
+      "complete": true,
+      "elapsed_ns": 10700188925,
+      "includes_source_walk": true,
+      "operation": "codec_write",
+      "stage": "PUBLISH_PRIMARY/warmup/consumer"
+    },
+    {
+      "active_ns": 5046869896,
+      "backend": "native",
+      "blocks": 763,
+      "canonical_bytes": 799798784,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "PUBLISH_PRIMARY/warmup/consumer",
+      "worker": "consumer"
+    },
+    {
+      "active_ns": 36589896220,
+      "backend": "reference",
+      "blocks": 763,
+      "canonical_bytes": 799798784,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "PUBLISH_PRIMARY/warmup/consumer",
+      "worker": "consumer"
+    },
+    {
+      "canonical_bytes": 1051973328,
+      "complete": true,
+      "elapsed_ns": 14842234275,
+      "includes_source_walk": true,
+      "operation": "codec_write",
+      "stage": "PUBLISH_PRIMARY/warmup/producer"
+    },
+    {
+      "active_ns": 6732264308,
+      "backend": "native",
+      "blocks": 765,
+      "canonical_bytes": 1051973328,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "PUBLISH_PRIMARY/warmup/producer",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 47916334559,
+      "backend": "reference",
+      "blocks": 765,
+      "canonical_bytes": 1051973328,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "PUBLISH_PRIMARY/warmup/producer",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 6956447583,
+      "backend": "native",
+      "blocks": 765,
+      "canonical_bytes": 1051973328,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "PUBLISH_JOINED/warmup",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 5154089859,
+      "backend": "native",
+      "blocks": 763,
+      "canonical_bytes": 799798784,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "PUBLISH_JOINED/warmup",
+      "worker": "consumer"
+    },
+    {
+      "active_ns": 47897808474,
+      "backend": "reference",
+      "blocks": 765,
+      "canonical_bytes": 1051973328,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "PUBLISH_JOINED/warmup",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 36814771172,
+      "backend": "reference",
+      "blocks": 763,
+      "canonical_bytes": 799798784,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "PUBLISH_JOINED/warmup",
+      "worker": "consumer"
+    },
+    {
+      "canonical_bytes": 1499622720,
+      "complete": true,
+      "elapsed_ns": 142640973181,
+      "operation": "publish_joined",
+      "stage": "PUBLISH_JOINED/warmup"
+    },
+    {
+      "active_ns": 1391132016,
+      "backend": "native",
+      "blocks": 153,
+      "canonical_bytes": 210345240,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "PUBLISH_JOINED/measurement",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 1011729264,
+      "backend": "native",
+      "blocks": 153,
+      "canonical_bytes": 160263040,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "PUBLISH_JOINED/measurement",
+      "worker": "consumer"
+    },
+    {
+      "active_ns": 9502096327,
+      "backend": "reference",
+      "blocks": 153,
+      "canonical_bytes": 210345240,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "PUBLISH_JOINED/measurement",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 7303383813,
+      "backend": "reference",
+      "blocks": 153,
+      "canonical_bytes": 160263040,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "PUBLISH_JOINED/measurement",
+      "worker": "consumer"
+    },
+    {
+      "canonical_bytes": 300493200,
+      "complete": true,
+      "elapsed_ns": 28390801004,
+      "operation": "publish_joined",
+      "stage": "PUBLISH_JOINED/measurement"
+    },
+    {
+      "active_ns": 6914107611,
+      "backend": "native",
+      "blocks": 765,
+      "canonical_bytes": 1051973328,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "REOPEN_JOINED/warmup/native",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 5151886251,
+      "backend": "native",
+      "blocks": 763,
+      "canonical_bytes": 799798784,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "REOPEN_JOINED/warmup/native",
+      "worker": "consumer"
+    },
+    {
+      "active_ns": 47809603297,
+      "backend": "reference",
+      "blocks": 765,
+      "canonical_bytes": 1051973328,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "REOPEN_JOINED/warmup/reference",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 36968653909,
+      "backend": "reference",
+      "blocks": 763,
+      "canonical_bytes": 799798784,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "warmup",
+      "stage": "REOPEN_JOINED/warmup/reference",
+      "worker": "consumer"
+    },
+    {
+      "active_ns": 1394251687,
+      "backend": "native",
+      "blocks": 153,
+      "canonical_bytes": 210345240,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "REOPEN_JOINED/measurement/native",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 1012089459,
+      "backend": "native",
+      "blocks": 153,
+      "canonical_bytes": 160263040,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "REOPEN_JOINED/measurement/native",
+      "worker": "consumer"
+    },
+    {
+      "active_ns": 9599012743,
+      "backend": "reference",
+      "blocks": 153,
+      "canonical_bytes": 210345240,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "REOPEN_JOINED/measurement/reference",
+      "worker": "producer"
+    },
+    {
+      "active_ns": 7395155736,
+      "backend": "reference",
+      "blocks": 153,
+      "canonical_bytes": 160263040,
+      "complete": true,
+      "operation": "codec_read",
+      "phase": "measurement",
+      "stage": "REOPEN_JOINED/measurement/reference",
+      "worker": "consumer"
+    }
+  ],
+  "cpu_cap_seconds": [
+    1080,
+    1140
+  ],
+  "elapsed_ns": 499462776235,
+  "execution_ordinal": 0,
+  "filesystem_after": {
+    "device": 2307,
+    "free_bytes": 5968854585344,
+    "free_inodes": 233440844
+  },
+  "filesystem_before": {
+    "device": 2307,
+    "free_bytes": 5968930070528,
+    "free_inodes": 233440878
+  },
+  "hardware_controls_changed": false,
+  "implementation_sha256": "9bade4a2548a47dd9be813db8098dc4ae714dd8a4e412fbae1721cb07fbb3539",
+  "joined_payload_files_written": 0,
+  "joined_recipes_written": 2,
+  "maximum_entries": 256,
+  "maximum_object_bytes": 2147483648,
+  "minimum_free_reserve_bytes": 17179869184,
+  "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+  "new_research_measurements": 0,
+  "observed_at_utc": "2026-11-30T00:22:38.391302+00:00",
+  "old_data_deleted": false,
+  "phase18_authority": false,
+  "post_study_units": [
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n",
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n"
+  ],
+  "primary_qualification_files_written": 4,
+  "profile": {
+    "checksum": 1,
+    "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZIGZAG-BYTEPLANES8-ZSTD157-L3-W22-v2",
+    "content_size": 1,
+    "dictionary_id": 0,
+    "implementation_sha256": "9bade4a2548a47dd9be813db8098dc4ae714dd8a4e412fbae1721cb07fbb3539",
+    "level": 3,
+    "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+    "window_log": 22,
+    "worker_threads": 1,
+    "zigzag_image_sha256": "317390e9a5b7398a76c8e8239f1fefb9218dd4c7fef9cc060b8974197c248f37",
+    "zigzag_implementation_sha256": "c272df4b4c2b6ed02bed046c90205d724cf833cd6db676e9bfd3cb83c9a6c37e",
+    "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+    "zstd_version": "1.5.7"
+  },
+  "qualification_root": "/home/omaltsev/stage18-d405-software-qfw1g__m/store",
+  "quota_bytes": 4294967296,
+  "raw_copied_to_pc": false,
+  "recipes": [
+    {
+      "file_name": "fc6de280ff587096c051f68828e305f6227a9e4af151b674acfff9fc89f5a8b2.json",
+      "identity": {
+        "artifact_id": "D405/warmup/original-joined",
+        "phase": "warmup",
+        "run_id": "CPU-PREFETCH-V5-D310-S180-1:C137:R000:WARMUP",
+        "sha256": "d1f380e0207adf869ce201b6ca81228ecc0d2ce0d870343e10b84e5e42da1a27",
+        "size_bytes": 1499622720
+      },
+      "kind": "recipes",
+      "physical": {
+        "sha256": "fc6de280ff587096c051f68828e305f6227a9e4af151b674acfff9fc89f5a8b2",
+        "size_bytes": 3338
+      },
+      "receipt": {
+        "file_name": "fc6de280ff587096c051f68828e305f6227a9e4af151b674acfff9fc89f5a8b2.json",
+        "sha256": "218c6d773dcae0fd8891d993a755f72253ffcbea2ef14b8f79e6f453b8e7e009",
+        "size_bytes": 1406
+      },
+      "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+      "scope_sha256": "4992c378f268a4521d6a8c571aca972a5857cc65fbcc72f0a2c91f26f38794a5"
+    },
+    {
+      "file_name": "4d3726e7700a45710818ccc1c1c644826fe1b085800a83c9d8ebbcbb9e39f28f.json",
+      "identity": {
+        "artifact_id": "D405/measurement/original-joined",
+        "phase": "measurement",
+        "run_id": "CPU-PREFETCH-V5-D310-S180-1:C137:R000",
+        "sha256": "1ec133cf7099cadad35c8730d285b30c761bff20861195c4b9fb6711583a2f94",
+        "size_bytes": 300493200
+      },
+      "kind": "recipes",
+      "physical": {
+        "sha256": "4d3726e7700a45710818ccc1c1c644826fe1b085800a83c9d8ebbcbb9e39f28f",
+        "size_bytes": 3343
+      },
+      "receipt": {
+        "file_name": "4d3726e7700a45710818ccc1c1c644826fe1b085800a83c9d8ebbcbb9e39f28f.json",
+        "sha256": "9a0a0c347978a89e11087fba1d99b97fde927a3f6bf1fe12cbbab0c7eb6ff533",
+        "size_bytes": 1408
+      },
+      "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+      "scope_sha256": "4992c378f268a4521d6a8c571aca972a5857cc65fbcc72f0a2c91f26f38794a5"
+    }
+  ],
+  "release_authority": false,
+  "reopened_readbacks": [
+    {
+      "backend": "native",
+      "elapsed_ns": 39167883410,
+      "matches_original_joined": true,
+      "phase": "warmup",
+      "sha256": "d1f380e0207adf869ce201b6ca81228ecc0d2ce0d870343e10b84e5e42da1a27",
+      "size_bytes": 1499622720
+    },
+    {
+      "backend": "reference",
+      "elapsed_ns": 111986848926,
+      "matches_original_joined": true,
+      "phase": "warmup",
+      "sha256": "d1f380e0207adf869ce201b6ca81228ecc0d2ce0d870343e10b84e5e42da1a27",
+      "size_bytes": 1499622720
+    },
+    {
+      "backend": "native",
+      "elapsed_ns": 7833874760,
+      "matches_original_joined": true,
+      "phase": "measurement",
+      "sha256": "1ec133cf7099cadad35c8730d285b30c761bff20861195c4b9fb6711583a2f94",
+      "size_bytes": 300493200
+    },
+    {
+      "backend": "reference",
+      "elapsed_ns": 22435993299,
+      "matches_original_joined": true,
+      "phase": "measurement",
+      "sha256": "1ec133cf7099cadad35c8730d285b30c761bff20861195c4b9fb6711583a2f94",
+      "size_bytes": 300493200
+    }
+  ],
+  "run_validity_reassessed": false,
+  "schema_version": "cpu-prefetch-stage18-durable-software-proof/1",
+  "scope": {
+    "execution_authority": false,
+    "nonce": "9df259e8ba3c812c039ae1b88a462dc7",
+    "phase18_authority": false,
+    "profile": {
+      "checksum": 1,
+      "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZIGZAG-BYTEPLANES8-ZSTD157-L3-W22-v2",
+      "content_size": 1,
+      "dictionary_id": 0,
+      "implementation_sha256": "9bade4a2548a47dd9be813db8098dc4ae714dd8a4e412fbae1721cb07fbb3539",
+      "level": 3,
+      "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+      "window_log": 22,
+      "worker_threads": 1,
+      "zigzag_image_sha256": "317390e9a5b7398a76c8e8239f1fefb9218dd4c7fef9cc060b8974197c248f37",
+      "zigzag_implementation_sha256": "c272df4b4c2b6ed02bed046c90205d724cf833cd6db676e9bfd3cb83c9a6c37e",
+      "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+      "zstd_version": "1.5.7"
+    },
+    "quota_bytes": 4294967296,
+    "release_authority": false,
+    "root_identity": [
+      2307,
+      209780950
+    ],
+    "schema_version": "cpu-prefetch-stage18-software-custody/2",
+    "store_id": "D405-retained-capture-0-software-only"
+  },
+  "scope_sha256": "4992c378f268a4521d6a8c571aca972a5857cc65fbcc72f0a2c91f26f38794a5",
+  "source_bindings": {
+    "check_canonical": "68a914c321d6a5f03e5e1aca687eb9bf09c4245dc074adb5fe116341b0b8b044",
+    "stage17_archive_inverse_native_v1": "5a5e42072355d3db5261258a27e4c654b50bc4497b89ca5652b2aecc6a7b49e0",
+    "stage17_formal_archive_v1": "31cd041dba72d185e63d73fa6b28af0816d944328745e57217f4e14d5568457a",
+    "stage17_raw_stream_decoder_v1": "6a393bbd7c6721f715cd7b23c5a5c59368365ad3e77d950f2337d52089bfcab3",
+    "stage18_archive_predictor_native_v1": "80fb7a1294a422a6fb6d89776e20246ae1b59779f256eb7c74902adeb2b96522",
+    "stage18_archive_predictor_v1": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+    "stage18_byteplanes_v1": "03cd0c0e766609433494b665a6596fdc339e03b67589cae3d00b2b2bf330f535",
+    "stage18_cold_archive_v1": "9d9ea8fac850a9319a6dfd8b361f556f8ed6fe4f96765c834bf1b70d1f9700f5",
+    "stage18_cold_archive_v2": "9c09cc7af83a695ad4c58d72559c3fe840ee5da85975ce3b0ab932de3c473bde",
+    "stage18_cold_store_v1": "7682c95baf23395fdb4a86266e036d0ec2b80c753108918159c9b2a23a81a50f",
+    "stage18_join_reconstruction_v1": "8b1eff2a4566e1dba9c1f39f9fc379be4bc42d9964080aae33301e60f1f62f5c",
+    "stage18_source_recipe_v1": "21f67f0c4d9e9498ea8fb467d9b1f59dec89b72850e7ff516efb4de5c08d92cf",
+    "stage18_zigzag_byteplanes_v1": "a57acb20ceb481197e97d9ff02a65aecd51777e108a6ef0b2546c7e38911598f"
+  },
+  "source_capture_validation_sha256": "a97bd6a339a61a17206088f7ec5f95fcaa9ed83ee1ac25c3d8b1d7edb191f827",
+  "source_family_report_sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+  "source_publication_sha256": "8c285f4fee95692671320c6e7b0f83f647affd09f2e222da8b0d663f163c7e84",
+  "sources": [
+    {
+      "canonical_bytes": 160263040,
+      "canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739",
+      "frames": 153,
+      "full_source_hashes_verified": true,
+      "original_archive_name": "3683764854e23404bbff73a3343d3849ee5b8c06c00dbe52d1a891fca289c897.cpfa",
+      "original_physical": {
+        "sha256": "5b950d27b87ede9a573c598d5e3f78382e3005838f514dbe826530ae63ccc580",
+        "size_bytes": 19186293
+      },
+      "phase": "measurement",
+      "publication_elapsed_ns": 10595394323,
+      "rows": 1252055,
+      "worker": "consumer"
+    },
+    {
+      "canonical_bytes": 210345240,
+      "canonical_sha256": "bf5a3ca5618ab3ec9ba584df6bd4a3e529ce17fae5ec198c004957db4c6e9e53",
+      "frames": 153,
+      "full_source_hashes_verified": true,
+      "original_archive_name": "ab1e13e0ee229818adf4ae73c39cc2f009927a5fc0d2c5ed5db88bf2eeb50d10.cpfa",
+      "original_physical": {
+        "sha256": "fa382327707b0fa76c61fcd36676fa956a1c58a5a2ab061720f7ab3f8471b424",
+        "size_bytes": 28949594
+      },
+      "phase": "measurement",
+      "publication_elapsed_ns": 13904692005,
+      "rows": 1252055,
+      "worker": "producer"
+    },
+    {
+      "canonical_bytes": 799798784,
+      "canonical_sha256": "d570abffcae69b547b0aefd2bd288058b71064bcacc67a1897ade686543326af",
+      "frames": 763,
+      "full_source_hashes_verified": true,
+      "original_archive_name": "4dd8bc0470eb48d5d3c778fc6b409efa322a316ef45659980504e99423358778.cpfa",
+      "original_physical": {
+        "sha256": "a3eaab1d19d5c9b71f6258ca417982ae1cbc41b4b7890a14a46387db76afeb13",
+        "size_bytes": 95146443
+      },
+      "phase": "warmup",
+      "publication_elapsed_ns": 52453078126,
+      "rows": 6248428,
+      "worker": "consumer"
+    },
+    {
+      "canonical_bytes": 1051973328,
+      "canonical_sha256": "ddda2367ddb2246ec0bfb61014cf06d7e0b30e135735e2b963da841082b2f3f5",
+      "frames": 765,
+      "full_source_hashes_verified": true,
+      "original_archive_name": "9a31a9bc78ddeaa0a8e21ac9f43b6cd1f361874c16b900629db36ea75088a425.cpfa",
+      "original_physical": {
+        "sha256": "0054a16f7cb3c7b598cba388478f4a03a0c25eb29d78e604f726627740a62fe3",
+        "size_bytes": 144264301
+      },
+      "phase": "warmup",
+      "publication_elapsed_ns": 69743565679,
+      "rows": 6261746,
+      "worker": "producer"
+    }
+  ],
+  "status": "PASSED",
+  "store_allocated_charge_bytes": 75456512,
+  "store_entry_count": 33,
+  "wall_cap_seconds": 1200,
+  "zigzag_image_sha256": "317390e9a5b7398a76c8e8239f1fefb9218dd4c7fef9cc060b8974197c248f37",
+  "zigzag_implementation_sha256": "c272df4b4c2b6ed02bed046c90205d724cf833cd6db676e9bfd3cb83c9a6c37e"
+}

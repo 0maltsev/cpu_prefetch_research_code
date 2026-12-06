@@ -1,0 +1,115 @@
+{
+  "accepted": false,
+  "base_revision": "8ff86b09963b4c085f7e013b71eb88261b192ca0",
+  "changed_document_link_failures": [],
+  "changed_document_links_checked": 765,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d68993fe8c87e173b181114518c6a402b138bebc30e5796f3af3a6396251000",
+      "size_bytes": 4287
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "ba42fcd50a95dcda5e5ff0ea4c7123cb349e4fd53431cdeb9df32b90bf9aaaee",
+      "size_bytes": 203250
+    },
+    {
+      "path": "README.md",
+      "sha256": "e1df895fd1287b3e95c27097794f28dedea6dcf7a071d6bc4538063810fcbfc5",
+      "size_bytes": 210162
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "e2295ca7ab9c34c9aea9a8c89ab4cc9d6e276531756e29d21eaa38cdabf22dfe",
+      "size_bytes": 229079
+    },
+    {
+      "path": "config/stage18/approved-method-d402-d433-a-v1.json",
+      "sha256": "54fa1ffdc816c291fcd63d50a2d9a800fd713407d1ab20cc45ba855eef0c537c",
+      "size_bytes": 1997
+    },
+    {
+      "path": "config/stage18/proposals/d440-stand-only-custody-v1.json",
+      "sha256": "87496d6caaf11aee13cedf5eb366bfe8f66a935ff869436476a927cd5d8261fb",
+      "size_bytes": 2399
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "78f027513e9fe37ce1e9748457f7ba3a2706c73e94066783105b08c17de01b5b",
+      "size_bytes": 33585
+    },
+    {
+      "path": "docs/decisions/0440-stage18-stand-only-custody-proposal.md",
+      "sha256": "011a38177fce7627961748cb8138bda9703158f3f2befa85b6580ffd16ebec75",
+      "size_bytes": 3231
+    },
+    {
+      "path": "docs/evidence/stage18/CUSTODY-D440-PROPOSAL-20261201-01/REPORT.md",
+      "sha256": "f23d02a39948c2562fbf817f3037ba31d3c8695e98425bedf468c8d0559c5ab4",
+      "size_bytes": 1767
+    },
+    {
+      "path": "docs/evidence/stage18/CUSTODY-D440-PROPOSAL-20261201-01/resource-check.json",
+      "sha256": "c55040a3c2b5857e9bc9c511f9bff1715c27de2f29cbba4ecdfce64a4ef4ab5d",
+      "size_bytes": 304
+    },
+    {
+      "path": "docs/evidence/stage18/CUSTODY-D440-PROPOSAL-20261201-01/stand-observation.json",
+      "sha256": "bcba6429b06dd4af5352fd49ce395910fc16b53663b6399424b049069dfd1e8a",
+      "size_bytes": 788
+    },
+    {
+      "path": "docs/evidence/stage18/CUSTODY-D440-PROPOSAL-20261201-01/verify_proposal.py",
+      "sha256": "8eef867705ebc25f696a2eca0c1911a196c151f37b6235e7204d698e39a1ea26",
+      "size_bytes": 2007
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_source_channel.hpp",
+      "sha256": "2a520fdb516fbf7335be1ebad2903bd8039953ee9fc66ba00faf02b20b1df7bf",
+      "size_bytes": 2031
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md",
+      "sha256": "a32a518d146d76ce81165db049c72d4bf7367841b1b6d59e1ad031888a816cb7",
+      "size_bytes": 78625
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/main.pdf",
+      "sha256": "f7dccf3db2a4809c8d703d294f1407f91322cbc918cb2083b689c1c755b8d60e",
+      "size_bytes": 511984
+    },
+    {
+      "path": "src/runner/stage18_checkpoint_channel.cpp",
+      "sha256": "0386cc60bd3eb7f874256b14953dc9cf5b60e9d5e1222b0b592c2529adaf8b87",
+      "size_bytes": 15562
+    },
+    {
+      "path": "src/runner/stage18_source_channel.cpp",
+      "sha256": "3f6c91d563729dafe72fd19ca743681badbfc6d1ce5cc11d7b488619d6ad250a",
+      "size_bytes": 18833
+    },
+    {
+      "path": "tools/stage18_source_channel_v1.py",
+      "sha256": "c0324794964d61fc646647ec066c9ad068b720c56027fe7db4c0d30ad09afcfc",
+      "size_bytes": 15098
+    }
+  ],
+  "metadata_only": true,
+  "policy_proposal_sha256": "87496d6caaf11aee13cedf5eb366bfe8f66a935ff869436476a927cd5d8261fb",
+  "read_only_stand_observations": 1,
+  "recorded_at_utc": "2026-12-01T10:12:28.856514+00:00",
+  "research_measurements": 0,
+  "scientific_and_code_bindings_unchanged": [
+    "AGENTS.md",
+    "protocol/2.0.0-pre.3/main.pdf",
+    "protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md",
+    "config/stage18/approved-method-d402-d433-a-v1.json",
+    "include/cpu_prefetch/runner/stage18_source_channel.hpp",
+    "src/runner/stage18_source_channel.cpp",
+    "src/runner/stage18_checkpoint_channel.cpp",
+    "tools/stage18_source_channel_v1.py"
+  ],
+  "scientific_stand_commands": 0
+}

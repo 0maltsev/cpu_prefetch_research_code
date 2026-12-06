@@ -10,3 +10,73 @@ docs/evidence/stage17/PILOT-D335-CLOCK-QUALIFICATION-20261123-01/repository-chec
 # Preserve the two original D337 diagnostic transcripts' trailing spaces.
 docs/evidence/stage17/PILOT-D337-Q15-SESSION-20261123-01/initial-build-failure.txt whitespace=-blank-at-eol
 docs/evidence/stage17/PILOT-D337-Q15-SESSION-20261123-01/initial-sanitizer-harness-failure.txt whitespace=-blank-at-eol
+# Preserve the exact original D403 compiler diagnostics, including Ninja's trailing space.
+docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-normal.log whitespace=-blank-at-eol
+docs/evidence/stage18/BYTEPLANES-D403-20261130-01/build-asan-ubsan.log whitespace=-blank-at-eol
+# Preserve the exact D407 clang-tidy diagnostic transcript, including its note spacing.
+docs/evidence/stage18/REFERENCE-D407-20261130-01/static-analysis.log whitespace=-blank-at-eol
+docs/evidence/stage18/JOIN-D408-20261130-01/static-analysis.log whitespace=-blank-at-eol
+docs/evidence/stage18/LIFECYCLE-D409-20261130-01/stand-progress-aborted.log whitespace=-blank-at-eol
+# Preserve exact D412 initial compiler/static diagnostics, including note spacing.
+docs/evidence/stage18/LAYOUT-D412-20261130-01/normal-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/LAYOUT-D412-20261130-01/targeted-static.log whitespace=-blank-at-eol
+# Preserve unittest's exact progress-line spacing in the D413 mutation diagnostic.
+docs/evidence/stage18/SOURCES-D413-20261130-01/review-mutant.log whitespace=-blank-at-eol
+# Preserve exact D415 initial test compiler diagnostics, including Ninja spacing.
+docs/evidence/stage18/EXACT-CAPTURE-D415-20261130-01/native-test-build.log whitespace=-blank-at-eol
+# Preserve exact D418 initial test compiler diagnostics, including Ninja spacing.
+docs/evidence/stage18/SIZING-D418-20261130-01/native-test-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/SIZING-D418-20261130-01/native-test-build-fixed.log whitespace=-blank-at-eol
+docs/evidence/stage18/SIZING-D418-20261130-01/sanitizer-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/SIZING-D418-20261130-01/sanitizer-build-fixed.log whitespace=-blank-at-eol
+# Preserve the exact D426 initial compiler diagnostic, including Ninja spacing.
+docs/evidence/stage18/PUBLISHER-D426-20261130-01/build-initial.log whitespace=-blank-at-eol
+# Preserve exact D427 compiler/verbose CTest diagnostics, including tool spacing.
+docs/evidence/stage18/SESSION-D427-20261130-01/initial-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/SESSION-D427-20261130-01/first-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/SESSION-D427-20261130-01/normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/SESSION-D427-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol
+
+# Preserve exact D428 raw diagnostic and verbose CTest spacing.
+docs/evidence/stage18/WORKER-D428-20261130-01/final-normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/WORKER-D428-20261130-01/final-sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/WORKER-D428-20261130-01/normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/WORKER-D428-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol
+
+# Preserve exact D429 diagnostic transcript spacing.
+docs/evidence/stage18/CHECKPOINT-D429-20261130-01/compatibility.log whitespace=-blank-at-eol
+docs/evidence/stage18/CHECKPOINT-D429-20261130-01/initial-suite.log whitespace=-blank-at-eol
+
+# Preserve exact D430 CTest evidence output.
+docs/evidence/stage18/HANDOFF-D430-20261130-01/compatibility.log whitespace=-blank-at-eol
+
+# Preserve exact D431 native and CTest evidence output.
+docs/evidence/stage18/HARDWARE-D431-20261130-01/final-normal.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/final-normal19-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/final-sanitizer19-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/initial-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/initial-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/platform-normal.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/platform-sanitizer.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/reviewed-sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/HARDWARE-D431-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol
+
+# Preserve exact D432 compiler and CTest evidence output.
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/initial-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/initial-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/worker-native-normal.log whitespace=-blank-at-eol
+docs/evidence/stage18/CONTEXTS-D432-20261130-01/worker-native-sanitizer.log whitespace=-blank-at-eol
+
+# Preserve exact D434 compiler and CTest evidence output.
+docs/evidence/stage18/CLOCKS-D434-20261201-01/final-normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/final-sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/initial-build.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/initial-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/normal-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/sanitizer-tests.log whitespace=-blank-at-eol
+docs/evidence/stage18/CLOCKS-D434-20261201-01/second-build.log whitespace=-blank-at-eol

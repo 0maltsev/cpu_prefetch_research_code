@@ -1,0 +1,492 @@
+{
+  "adaptive_level_selection": false,
+  "address_space_cap_bytes": 536870912,
+  "affinity_cpu_requested": 2,
+  "affinity_cpus_verified": [
+    2
+  ],
+  "aggregate": [
+    {
+      "component_accounted_container_bytes": 126654248,
+      "compression_call_ns": 4106774513,
+      "level": 3
+    },
+    {
+      "component_accounted_container_bytes": 121909331,
+      "compression_call_ns": 6933317758,
+      "level": 5
+    },
+    {
+      "component_accounted_container_bytes": 116397481,
+      "compression_call_ns": 12405718831,
+      "level": 7
+    },
+    {
+      "component_accounted_container_bytes": 115060649,
+      "compression_call_ns": 16966705751,
+      "level": 9
+    }
+  ],
+  "all_canonical_bytes_roundtrip": true,
+  "capture_execution_ordinal": 0,
+  "cpu_cap_seconds": [
+    270,
+    280
+  ],
+  "elapsed_ns": 86775955011,
+  "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+  "level3_matches_original_d392_published_byte_count": true,
+  "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+  "new_container_publication_performed": false,
+  "new_research_measurements": 0,
+  "observed_at_utc": "2026-11-29T20:38:29.253832+00:00",
+  "old_files_changed": false,
+  "phase18_authority": false,
+  "production_default_changed": false,
+  "raw_payload_transferred_to_pc": false,
+  "release_authority": false,
+  "schema_version": "cpu-prefetch-stage18-primary-compression-comparison/1",
+  "source_archives_physically_and_canonically_verified": true,
+  "source_capture_validation_sha256": "a97bd6a339a61a17206088f7ec5f95fcaa9ed83ee1ac25c3d8b1d7edb191f827",
+  "source_family_report_sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+  "source_modules_sha256": {
+    "check_canonical": "68a914c321d6a5f03e5e1aca687eb9bf09c4245dc074adb5fe116341b0b8b044",
+    "stage17_archive_inverse_native_v1": "5a5e42072355d3db5261258a27e4c654b50bc4497b89ca5652b2aecc6a7b49e0",
+    "stage17_formal_archive_v1": "31cd041dba72d185e63d73fa6b28af0816d944328745e57217f4e14d5568457a",
+    "stage17_raw_stream_decoder_v1": "6a393bbd7c6721f715cd7b23c5a5c59368365ad3e77d950f2337d52089bfcab3",
+    "stage18_archive_predictor_native_v1": "80fb7a1294a422a6fb6d89776e20246ae1b59779f256eb7c74902adeb2b96522",
+    "stage18_archive_predictor_v1": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+    "stage18_cold_archive_v1": "9d9ea8fac850a9319a6dfd8b361f556f8ed6fe4f96765c834bf1b70d1f9700f5"
+  },
+  "source_publication_sha256": "8c285f4fee95692671320c6e7b0f83f647affd09f2e222da8b0d663f163c7e84",
+  "sources": [
+    {
+      "archive_name": "3683764854e23404bbff73a3343d3849ee5b8c06c00dbe52d1a891fca289c897.cpfa",
+      "canonical_bytes": 160263040,
+      "canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739",
+      "full_source_hashes_verified": true,
+      "levels": [
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 7694164,
+          "compressed_payload_bytes": 7677182,
+          "compression_call_ns": 293959065,
+          "encoded_frame_components_sha256": "7d358fe7265c2145c87552858f92821deff2e71b31a761322e4baa3b709cd91e",
+          "frames": 153,
+          "level": 3,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L3-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 3,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 7475217,
+          "compressed_payload_bytes": 7458235,
+          "compression_call_ns": 489120082,
+          "encoded_frame_components_sha256": "1d8e0e41e351e8d5fa218a10d773433b26007755cc935ebc77841d88d477fe9f",
+          "frames": 153,
+          "level": 5,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L5-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 5,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 7138173,
+          "compressed_payload_bytes": 7121191,
+          "compression_call_ns": 865156722,
+          "encoded_frame_components_sha256": "232a3abd9dc194a4196576f6bec52ab2b506d9f19678ce1ee84067b97cbcf40b",
+          "frames": 153,
+          "level": 7,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L7-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 7,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 7159427,
+          "compressed_payload_bytes": 7142445,
+          "compression_call_ns": 1198517181,
+          "encoded_frame_components_sha256": "858188f111c7d072a7b616eb01491b76a7efb9ceea4913f03e0bc9eb0e2006bf",
+          "frames": 153,
+          "level": 9,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L9-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 9,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "07b91a12e51c9d3a7ca73f7a094f0b7c1b0122effa8d777e0ac43bc1d7fc8739"
+        }
+      ],
+      "original_physical": {
+        "sha256": "5b950d27b87ede9a573c598d5e3f78382e3005838f514dbe826530ae63ccc580",
+        "size_bytes": 19186293
+      },
+      "phase": "measurement",
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "ab1e13e0ee229818adf4ae73c39cc2f009927a5fc0d2c5ed5db88bf2eeb50d10.cpfa",
+      "canonical_bytes": 210345240,
+      "canonical_sha256": "bf5a3ca5618ab3ec9ba584df6bd4a3e529ce17fae5ec198c004957db4c6e9e53",
+      "full_source_hashes_verified": true,
+      "levels": [
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 13509929,
+          "compressed_payload_bytes": 13492947,
+          "compression_call_ns": 393554526,
+          "encoded_frame_components_sha256": "ecc72c43e158e48125d6fc6b880c3a2c6c606d878351fb80721971b61be8faea",
+          "frames": 153,
+          "level": 3,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L3-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 3,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "bf5a3ca5618ab3ec9ba584df6bd4a3e529ce17fae5ec198c004957db4c6e9e53"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 13194972,
+          "compressed_payload_bytes": 13177990,
+          "compression_call_ns": 703239267,
+          "encoded_frame_components_sha256": "c2a0c53e6500dee6da613a5cf8a474bfff33829d93d251e432706fbbf8a2cec8",
+          "frames": 153,
+          "level": 5,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L5-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 5,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "bf5a3ca5618ab3ec9ba584df6bd4a3e529ce17fae5ec198c004957db4c6e9e53"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 12358203,
+          "compressed_payload_bytes": 12341221,
+          "compression_call_ns": 1221478083,
+          "encoded_frame_components_sha256": "bfa55ebf7311c2ce68e166b2608a65831ab5a20cbdd13111107783454cc0781e",
+          "frames": 153,
+          "level": 7,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L7-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 7,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "bf5a3ca5618ab3ec9ba584df6bd4a3e529ce17fae5ec198c004957db4c6e9e53"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 12103290,
+          "compressed_payload_bytes": 12086308,
+          "compression_call_ns": 1660329080,
+          "encoded_frame_components_sha256": "a04f544959c54e217b1d35cfb3e94a57d68a6b0dd41aca3763812244106abe72",
+          "frames": 153,
+          "level": 9,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L9-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 9,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "bf5a3ca5618ab3ec9ba584df6bd4a3e529ce17fae5ec198c004957db4c6e9e53"
+        }
+      ],
+      "original_physical": {
+        "sha256": "fa382327707b0fa76c61fcd36676fa956a1c58a5a2ab061720f7ab3f8471b424",
+        "size_bytes": 28949594
+      },
+      "phase": "measurement",
+      "worker": "producer"
+    },
+    {
+      "archive_name": "4dd8bc0470eb48d5d3c778fc6b409efa322a316ef45659980504e99423358778.cpfa",
+      "canonical_bytes": 799798784,
+      "canonical_sha256": "d570abffcae69b547b0aefd2bd288058b71064bcacc67a1897ade686543326af",
+      "full_source_hashes_verified": true,
+      "levels": [
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 38315796,
+          "compressed_payload_bytes": 38235377,
+          "compression_call_ns": 1449254311,
+          "encoded_frame_components_sha256": "88987fcc349bafff9bc24a8e99a58d59f60eea3183090fcc7ba245fd2718e0e8",
+          "frames": 763,
+          "level": 3,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L3-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 3,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "d570abffcae69b547b0aefd2bd288058b71064bcacc67a1897ade686543326af"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 36460438,
+          "compressed_payload_bytes": 36380019,
+          "compression_call_ns": 2297751845,
+          "encoded_frame_components_sha256": "568ccbce416a26093f2f137e81db2fd74a7b0d6855118ddff6d4c690586a352b",
+          "frames": 763,
+          "level": 5,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L5-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 5,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "d570abffcae69b547b0aefd2bd288058b71064bcacc67a1897ade686543326af"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 35561551,
+          "compressed_payload_bytes": 35481132,
+          "compression_call_ns": 4244734146,
+          "encoded_frame_components_sha256": "b26fbe226b53cc0e7449c1fd7f1f02fec1ee8db42193e3e64a587af849ba4791",
+          "frames": 763,
+          "level": 7,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L7-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 7,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "d570abffcae69b547b0aefd2bd288058b71064bcacc67a1897ade686543326af"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 35705066,
+          "compressed_payload_bytes": 35624647,
+          "compression_call_ns": 5874590092,
+          "encoded_frame_components_sha256": "e4f1f7983bef3d1f30660fc100cf5d5f071d4e91a1ff69216fe305b705edded8",
+          "frames": 763,
+          "level": 9,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L9-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 9,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "d570abffcae69b547b0aefd2bd288058b71064bcacc67a1897ade686543326af"
+        }
+      ],
+      "original_physical": {
+        "sha256": "a3eaab1d19d5c9b71f6258ca417982ae1cbc41b4b7890a14a46387db76afeb13",
+        "size_bytes": 95146443
+      },
+      "phase": "warmup",
+      "worker": "consumer"
+    },
+    {
+      "archive_name": "9a31a9bc78ddeaa0a8e21ac9f43b6cd1f361874c16b900629db36ea75088a425.cpfa",
+      "canonical_bytes": 1051973328,
+      "canonical_sha256": "ddda2367ddb2246ec0bfb61014cf06d7e0b30e135735e2b963da841082b2f3f5",
+      "full_source_hashes_verified": true,
+      "levels": [
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 67134359,
+          "compressed_payload_bytes": 67053731,
+          "compression_call_ns": 1970006611,
+          "encoded_frame_components_sha256": "5b58af38d1c23089548226268d94aef07e56574e3d395b3bcd68b44026a59c85",
+          "frames": 765,
+          "level": 3,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L3-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 3,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "ddda2367ddb2246ec0bfb61014cf06d7e0b30e135735e2b963da841082b2f3f5"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 64778704,
+          "compressed_payload_bytes": 64698076,
+          "compression_call_ns": 3443206564,
+          "encoded_frame_components_sha256": "68c74cc3e3ba7aec2d45c9a6768cf4aabaae718f7d45af9a7ebd6d56f7bc6766",
+          "frames": 765,
+          "level": 5,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L5-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 5,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "ddda2367ddb2246ec0bfb61014cf06d7e0b30e135735e2b963da841082b2f3f5"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 61339554,
+          "compressed_payload_bytes": 61258926,
+          "compression_call_ns": 6074349880,
+          "encoded_frame_components_sha256": "a9c0852dd76f3a2e321f33377b947ef66d584b13941228fb94d5f4ccf07499bf",
+          "frames": 765,
+          "level": 7,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L7-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 7,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "ddda2367ddb2246ec0bfb61014cf06d7e0b30e135735e2b963da841082b2f3f5"
+        },
+        {
+          "all_block_roundtrips_match": true,
+          "component_accounted_container_bytes": 60092866,
+          "compressed_payload_bytes": 60012238,
+          "compression_call_ns": 8233269398,
+          "encoded_frame_components_sha256": "8233b500341e6dd529d4c0ed9cdd5e044f1d8a88b0ef90fbae0f0484e79c4753",
+          "frames": 765,
+          "level": 9,
+          "profile": {
+            "checksum": 1,
+            "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZSTD157-L9-W22-v1",
+            "content_size": 1,
+            "dictionary_id": 0,
+            "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+            "level": 9,
+            "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+            "window_log": 22,
+            "worker_threads": 1,
+            "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80",
+            "zstd_version": "1.5.7"
+          },
+          "reconstructed_canonical_sha256": "ddda2367ddb2246ec0bfb61014cf06d7e0b30e135735e2b963da841082b2f3f5"
+        }
+      ],
+      "original_physical": {
+        "sha256": "0054a16f7cb3c7b598cba388478f4a03a0c25eb29d78e604f726627740a62fe3",
+        "size_bytes": 144264301
+      },
+      "phase": "warmup",
+      "worker": "producer"
+    }
+  ],
+  "status": "PASSED",
+  "transform_ns": 1148416904,
+  "wall_cap_seconds": 300,
+  "zstd_image_sha256": "060eeb79531d435306665fd78329d8a9dd579f95876c5960bb67937825362a80"
+}

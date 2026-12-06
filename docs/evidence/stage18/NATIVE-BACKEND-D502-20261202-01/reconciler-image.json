@@ -1,0 +1,10 @@
+{
+  "libcpu_prefetch_stage18_reconcile_native.so": {
+    "embedded_revision_literal_observed": false,
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "scope": "COLD_RECONCILIATION_ONLY_NO_MEASUREMENT_LOOP_LINK",
+    "sha256": "af92d5bf56b2addbe8c8c65f30aaf0900a9f7c51d029d758ee48dc94060f1bed",
+    "size_bytes": 19952,
+    "source_clean": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "canonical_equal_input": true,
+  "canonicalize_ns": 1685872159,
+  "compare_and_destroy_ns": 303291932,
+  "elapsed_ns": 15672165433,
+  "engineering_only": true,
+  "execution_authority": false,
+  "input_buffer_release_in_parent_elapsed_only": true,
+  "input_bytes": 234133415,
+  "output_bytes": 234133415,
+  "parent_elapsed_ns": 15880905627,
+  "parse_ns": 13414123593,
+  "peak_rss_kib": 4042848,
+  "read_ns": 268877749,
+  "schema_version": "cpu-prefetch-software-json-volume-cost/1",
+  "scientific_measurements": 0
+}

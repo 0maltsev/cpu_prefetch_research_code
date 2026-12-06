@@ -1,0 +1,5 @@
+[1/5] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_worker.dir/src/runner/stage18_pilot_worker.cpp.o
+[2/5] Linking CXX static library libcpu_prefetch_stage18_pilot_worker.a
+[3/5] Linking CXX executable cpu_prefetch_s180_io_tests
+[4/5] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_worker_tests.dir/tests/stage18_pilot_worker_test.cpp.o
+[5/5] Linking CXX executable cpu_prefetch_stage18_pilot_worker_tests

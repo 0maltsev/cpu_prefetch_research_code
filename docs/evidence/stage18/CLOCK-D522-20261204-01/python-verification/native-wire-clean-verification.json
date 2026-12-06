@@ -1,0 +1,112 @@
+{
+  "outcomes": {
+    "cross_core_observations": {
+      "consumer_to_producer": {
+        "causal_regressions": 0,
+        "exchange_count_per_window": 100000,
+        "midpoint_range_twice_picoseconds": 0,
+        "window_start_span_nanoseconds": 60000000000,
+        "windows": [
+          {
+            "interval_nonempty": true,
+            "lower_picoseconds": -70000,
+            "midpoint_twice_picoseconds": 0,
+            "upper_picoseconds": 70000,
+            "width_picoseconds": 140000
+          },
+          {
+            "interval_nonempty": true,
+            "lower_picoseconds": -70000,
+            "midpoint_twice_picoseconds": 0,
+            "upper_picoseconds": 70000,
+            "width_picoseconds": 140000
+          },
+          {
+            "interval_nonempty": true,
+            "lower_picoseconds": -70000,
+            "midpoint_twice_picoseconds": 0,
+            "upper_picoseconds": 70000,
+            "width_picoseconds": 140000
+          }
+        ]
+      },
+      "producer_to_consumer": {
+        "causal_regressions": 0,
+        "exchange_count_per_window": 100000,
+        "midpoint_range_twice_picoseconds": 0,
+        "window_start_span_nanoseconds": 60000000000,
+        "windows": [
+          {
+            "interval_nonempty": true,
+            "lower_picoseconds": -70000,
+            "midpoint_twice_picoseconds": 0,
+            "upper_picoseconds": 70000,
+            "width_picoseconds": 140000
+          },
+          {
+            "interval_nonempty": true,
+            "lower_picoseconds": -70000,
+            "midpoint_twice_picoseconds": 0,
+            "upper_picoseconds": 70000,
+            "width_picoseconds": 140000
+          },
+          {
+            "interval_nonempty": true,
+            "lower_picoseconds": -70000,
+            "midpoint_twice_picoseconds": 0,
+            "upper_picoseconds": 70000,
+            "width_picoseconds": 140000
+          }
+        ]
+      }
+    },
+    "per_core_observations": {
+      "consumer": {
+        "accepted_policy_sample_count": true,
+        "affinity_passes": true,
+        "delta_count": 10000000,
+        "equal_count": 0,
+        "maximum_delta_picoseconds": 12000000,
+        "p99999_delta_picoseconds": 12000000,
+        "p999_delta_picoseconds": 1000,
+        "prime_count_passes": true,
+        "read_status_passes": true,
+        "regression_count": 0,
+        "selected_passed": true,
+        "strict_passed": false
+      },
+      "producer": {
+        "accepted_policy_sample_count": true,
+        "affinity_passes": true,
+        "delta_count": 10000000,
+        "equal_count": 0,
+        "maximum_delta_picoseconds": 12000000,
+        "p99999_delta_picoseconds": 12000000,
+        "p999_delta_picoseconds": 1000,
+        "prime_count_passes": true,
+        "read_status_passes": true,
+        "regression_count": 0,
+        "selected_passed": true,
+        "strict_passed": false
+      }
+    },
+    "per_core_outcomes": {
+      "consumer": {
+        "selected_passed": true,
+        "strict_passed": false
+      },
+      "producer": {
+        "selected_passed": true,
+        "strict_passed": false
+      }
+    },
+    "selected_cross_core_passed": true,
+    "selected_pair_passed": true,
+    "strict_cross_core_passed": true,
+    "strict_pair_passed": false
+  },
+  "qualification_authority": false,
+  "source_revision": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+  "status": "CLEAN_NATIVE_SERIALIZER_PYTHON_V3_AGREE",
+  "synthetic_fixture_only": true
+}

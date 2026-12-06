@@ -1,0 +1,9 @@
+{
+  "owner_instruction": "fix it and start new run",
+  "authorized_successor": "runtime10",
+  "new_attempts": 1,
+  "automatic_retry_allowed": false,
+  "zero_fault_gate_unchanged": true,
+  "exact_runtime09_fault_page_known": false,
+  "scope": "Q15 setup/observation boundary conformance repair, software verification, exact qualification and one launch"
+}

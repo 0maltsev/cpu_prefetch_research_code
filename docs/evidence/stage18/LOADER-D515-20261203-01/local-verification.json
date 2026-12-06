@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "loader-clocks-debug.log": {
+      "cases": 31,
+      "sha256": "8381d6acbdb0fa46863638390dc269e5aec8edb193d9077ac67bcf6e593c9f2a"
+    },
+    "loader-clocks-normal.log": {
+      "cases": 31,
+      "sha256": "69def573c562152734c67aefeee13fb5da4f7fe90368c273603016869c7a0461"
+    },
+    "loader-q15_session-debug.log": {
+      "cases": 40,
+      "sha256": "05d0bd93cf12f2b367d92028a79629a3a68481ddb10ebaedab27d7aa4e009ffa"
+    },
+    "loader-q15_session-normal.log": {
+      "cases": 40,
+      "sha256": "a86bb2cc6b098d15068a5fcd29aa285399dee8ffe71e248c1673e5ed6dd6d551"
+    }
+  },
+  "interpreter_identity_fixture_mapping": true,
+  "stand_execution": false,
+  "status": "PASS"
+}

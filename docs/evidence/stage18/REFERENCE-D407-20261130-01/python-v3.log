@@ -1,0 +1,14 @@
+......................F........................
+======================================================================
+FAIL: test_primary_source_interruption_preserves_written_frame_without_commit (__main__.FastColdTests.test_primary_source_interruption_preserves_written_frame_without_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_store_v2.py", line 129, in test_primary_source_interruption_preserves_written_frame_without_commit
+    self.assertEqual(wire[:8],v2.MAGIC)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: b'CP18AR03' != b'CP18AR02'
+
+----------------------------------------------------------------------
+Ran 47 tests in 1.781s
+
+FAILED (failures=1)

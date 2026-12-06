@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "endpoint": "/home/omaltsev/research/cpu_prefetch_research_code/build/dev-gcc/cpu_prefetch_s180_clock_fixture",
+  "canonical_cases": 22,
+  "old_byte_cases": 12,
+  "cases": [
+    {
+      "pair": "near",
+      "version": 1,
+      "mode": "",
+      "bytes": 485,
+      "returncode": 0
+    },
+    {
+      "pair": "near",
+      "version": 1,
+      "mode": "strict-fail-demo-pass",
+      "bytes": 486,
+      "returncode": 7
+    },
+    {
+      "pair": "near",
+      "version": 1,
+      "mode": "fail-near",
+      "bytes": 486,
+      "returncode": 7
+    },
+    {
+      "pair": "near",
+      "version": 2,
+      "mode": "",
+      "bytes": 1958,
+      "returncode": 0
+    },
+    {
+      "pair": "near",
+      "version": 2,
+      "mode": "strict-fail-demo-pass",
+      "bytes": 1972,
+      "returncode": 0
+    },
+    {
+      "pair": "near",
+      "version": 2,
+      "mode": "fail-near",
+      "bytes": 1973,
+      "returncode": 7
+    },
+    {
+      "pair": "near",
+      "version": 3,
+      "mode": "",
+      "bytes": 2829,
+      "returncode": 0
+    },
+    {
+      "pair": "near",
+      "version": 3,
+      "mode": "strict-fail-demo-pass",
+      "bytes": 2843,
+      "returncode": 0
+    },
+    {
+      "pair": "near",
+      "version": 3,
+      "mode": "fail-near",
+      "bytes": 2844,
+      "returncode": 7
+    },
+    {
+      "pair": "near",
+      "version": 3,
+      "mode": "strict-tail-fail-demo-pass",
+      "bytes": 2848,
+      "returncode": 0
+    },
+    {
+      "pair": "near",
+      "version": 3,
+      "mode": "tail-over-limit",
+      "bytes": 2852,
+      "returncode": 7
+    },
+    {
+      "pair": "far",
+      "version": 1,
+      "mode": "",
+      "bytes": 484,
+      "returncode": 0
+    },
+    {
+      "pair": "far",
+      "version": 1,
+      "mode": "strict-fail-demo-pass",
+      "bytes": 485,
+      "returncode": 7
+    },
+    {
+      "pair": "far",
+      "version": 1,
+      "mode": "fail-far",
+      "bytes": 485,
+      "returncode": 7
+    },
+    {
+      "pair": "far",
+      "version": 2,
+      "mode": "",
+      "bytes": 1957,
+      "returncode": 0
+    },
+    {
+      "pair": "far",
+      "version": 2,
+      "mode": "strict-fail-demo-pass",
+      "bytes": 1971,
+      "returncode": 0
+    },
+    {
+      "pair": "far",
+      "version": 2,
+      "mode": "fail-far",
+      "bytes": 1972,
+      "returncode": 7
+    },
+    {
+      "pair": "far",
+      "version": 3,
+      "mode": "",
+      "bytes": 2828,
+      "returncode": 0
+    },
+    {
+      "pair": "far",
+      "version": 3,
+      "mode": "strict-fail-demo-pass",
+      "bytes": 2842,
+      "returncode": 0
+    },
+    {
+      "pair": "far",
+      "version": 3,
+      "mode": "fail-far",
+      "bytes": 2843,
+      "returncode": 7
+    },
+    {
+      "pair": "far",
+      "version": 3,
+      "mode": "strict-tail-fail-demo-pass",
+      "bytes": 2847,
+      "returncode": 0
+    },
+    {
+      "pair": "far",
+      "version": 3,
+      "mode": "tail-over-limit",
+      "bytes": 2851,
+      "returncode": 7
+    }
+  ]
+}

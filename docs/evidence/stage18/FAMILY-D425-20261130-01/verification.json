@@ -1,0 +1,137 @@
+{
+  "actual_1440_raw_validations_performed": false,
+  "actual_combined_capture_validation_successes": 1,
+  "base_revision": "3bb2c7d",
+  "environment": {
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools"
+  },
+  "execution_authority": false,
+  "final_checks": [
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_pilot_family_v1$"
+      ],
+      "exit_code": 0,
+      "log": "normal-final.log",
+      "name": "final19-case registered family suite",
+      "seconds": 109.1
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_pilot_family_v1$"
+      ],
+      "exit_code": 0,
+      "log": "python-debug-final.log",
+      "name": "final19-case debug/development registered family suite",
+      "seconds": 129.4
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_pilot_(capture|family)_v1|runner.s180_family_validation_v1)$"
+      ],
+      "exit_code": 0,
+      "log": "normal-compatibility.log",
+      "name": "three-suite compatibility batch",
+      "seconds": 303.67
+    },
+    {
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/cmake --build build/stage17-s180-native/dev-gcc16 --target format-check protocol-check schema-fixture-check canonical-check",
+      "exit_code": 0,
+      "log": "repository-checks.log",
+      "name": "format/protocol/schema/canonical checks"
+    },
+    {
+      "command": "python3 -B docs/evidence/stage18/FAMILY-D425-20261130-01/reproduce_family.py",
+      "evidence": "family-proof.json",
+      "exit_code": 0,
+      "name": "four SOFTWARE metadata reports and one original frame"
+    },
+    {
+      "evidence": "schema-check.json",
+      "exit_code": 0,
+      "name": "101 schema mutants"
+    }
+  ],
+  "independent_agent_review_performed": false,
+  "new_native_sanitizer_claim": false,
+  "nonfinal_results": [
+    {
+      "classification": "absent implementation",
+      "exit_code": 1,
+      "log": "before-tests.log"
+    },
+    {
+      "classification": "fixture pair deadline exceeded existing loading budget",
+      "exit_code": 1,
+      "log": "initial-tests.log"
+    },
+    {
+      "classification": "first complete matrix",
+      "exit_code": 0,
+      "log": "initial-repaired.log"
+    },
+    {
+      "classification": "earlier17-case suite",
+      "exit_code": 0,
+      "log": "expanded-tests.log"
+    },
+    {
+      "classification": "invalid first regression target; no mutation applied",
+      "exit_code": 1,
+      "log": "review-before-invalid-target.log"
+    },
+    {
+      "classification": "18pass/1 test-target mistake",
+      "exit_code": 8,
+      "log": "normal-before-target-fix.log"
+    },
+    {
+      "classification": "18pass/1 test-target mistake",
+      "exit_code": 8,
+      "log": "python-debug-before-target-fix.log"
+    },
+    {
+      "classification": "corrected regression reproduces old-source context-digest defect",
+      "exit_code": 1,
+      "log": "review-before.log"
+    },
+    {
+      "classification": "corrected regression passes repair",
+      "exit_code": 0,
+      "log": "normal-regression-after.log"
+    },
+    {
+      "classification": "corrected regression passes repair/debug",
+      "exit_code": 0,
+      "log": "python-debug-regression-after.log"
+    }
+  ],
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "python_debug_environment": {
+    "PYTHONDEVMODE": "1",
+    "PYTHONMALLOC": "debug"
+  },
+  "research_measurements": 0,
+  "stand_commands": 0,
+  "status": "PASS_AFTER_RETAINED_TEST_TARGET_CORRECTION_WITH_UNCHANGED_DOCUMENT_BASELINE"
+}

@@ -1,0 +1,21 @@
+{
+  "deleted_at_utc": "2026-12-03T10:17:39.196437+00:00",
+  "raw_research_deleted": false,
+  "records": [
+    {
+      "pc_path": "build/stage18-restart-d508/source-c467e1ae.tar.gz",
+      "sha256": "aba3c1e78166aa08724253b4acbd6f927349f19d710639bcfd13e405c012d062",
+      "size_bytes": 67202027,
+      "stand_retained_path": "/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source-c467e1ae.tar.gz",
+      "stand_sha256_readback": "aba3c1e78166aa08724253b4acbd6f927349f19d710639bcfd13e405c012d062"
+    },
+    {
+      "pc_path": "build/stage18-restart-d509/source-4a410a49.tar.gz",
+      "sha256": "1b0c93cdb5a1bb554f5496ff947b4a64c6d723ad39648ce153b4676713e8f727",
+      "size_bytes": 67207362,
+      "stand_retained_path": "/home/omaltsev/stage18-software-preparation/operator-4a410a49-20261203-01/source-4a410a49.tar.gz",
+      "stand_sha256_readback": "1b0c93cdb5a1bb554f5496ff947b4a64c6d723ad39648ce153b4676713e8f727"
+    }
+  ],
+  "total_bytes_removed": 134409389
+}

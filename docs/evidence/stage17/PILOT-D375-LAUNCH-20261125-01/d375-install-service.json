@@ -1,0 +1,66 @@
+{
+  "status": "D375_LITERAL_FIXED_PATH_PACKAGE_AUTHENTICATED",
+  "package_root": "/opt/cpu-prefetch-s180-service-5",
+  "source_revision": "c40e14d00491648de2db8cf412d4641372ef25f8",
+  "profile_sha256": "5df0a5afac9b8ec2d68e08517a6c7395c45e2749009588706c1799d350904d60",
+  "profile_files": 58,
+  "actual_auditor": "/opt/cpu-prefetch-s180-service-5/tools/stage17_s180_namespace_audit_v1.py",
+  "old_failed_eligibility": {
+    "status": "ELIGIBLE_D375_RESTART",
+    "approval_sha256": "f5ece6d42bbee8e38e9a1e872ec645ceeeea6fb2c48eef737633ebe8828a0259",
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "previous_window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "start_monotonic_ns": 2018653500189290,
+      "end_monotonic_ns": 2105053500189290
+    },
+    "failed_metadata_charge_ns": 0,
+    "remaining_metadata_ns": 600000000000,
+    "remaining_declared_caps_ns": 71281000000000,
+    "old_failure_preserved": true,
+    "old_live_owners_reconstructed": false,
+    "old_pre_hardware_abort_verified": true,
+    "operational_window_started": false,
+    "fresh_source_verification_required": true,
+    "stop_post_status_cleared_by_reload": false,
+    "execution_authority": false,
+    "phase18_authority": false,
+    "original_files": [
+      {
+        "path": "controller-intent.json",
+        "size_bytes": 2896,
+        "sha256": "b1d696b04fa6eb5c7fb9805ca78967ee9a184922fb26ca26bc2c9454b7829afe"
+      },
+      {
+        "path": "controller-failure.json",
+        "size_bytes": 375,
+        "sha256": "7ac3c782de918f1fc8b2a31691331fd7b5398a55d58434f1181910cf88d61386"
+      },
+      {
+        "path": "pre-hardware-state.json",
+        "size_bytes": 1103,
+        "sha256": "a7b02a3a797f71f608c340211e66ede62d2b984be7ce4bd8bb9826ecd45d9ef8"
+      },
+      {
+        "path": "pre-hardware-abort.json",
+        "size_bytes": 1052,
+        "sha256": "1fbce907ac3eb2f1f98c58f475d475ccbf814c8fe2724c64a60c3e37786e9c87"
+      },
+      {
+        "path": "namespace/intent.json",
+        "size_bytes": 4098,
+        "sha256": "79511fc45566a728b477657cb0d366f41d54bee831d01a3da76cad4c083cc695"
+      },
+      {
+        "path": "namespace/failure.json",
+        "size_bytes": 286,
+        "sha256": "ff696ed7ffadd4ccbf61925b4d97d0bfa74a93de564d56a8aa5878e646c30ed9"
+      }
+    ],
+    "original_bank_metadata_verified": true,
+    "source_payload_bytes_read": 0,
+    "source_provenance_verified": false
+  },
+  "operational_window_started": false,
+  "execution_authority": false
+}

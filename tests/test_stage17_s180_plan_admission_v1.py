@@ -22,6 +22,9 @@ import test_stage17_s180_source_author_v1 as source_tests
 
 
 class PlanAdmissionTests(unittest.TestCase):
+    # Optional stand-only software timing probe. Never a production backend or
+    # a source of scientific performance/qualification evidence.
+    replay_probe=None
     def setUp(self):
         self.fixture=source_tests.AuthorTests();self.fixture.setUp();self.addCleanup(self.fixture.doCleanups)
         self.stack=gate.author.contextlib.ExitStack();self.addCleanup(self.stack.close)
@@ -33,7 +36,7 @@ class PlanAdmissionTests(unittest.TestCase):
         self.stack.enter_context(mock.patch.object(gate.author,'SIZING_SHA',gate.author.planning.sha(self.fixture.sizing)))
         self.authored=self.stack.enter_context(self.fixture.prepare());self.plan=self.authored.plan
         self.family=gate.author.planning.sha(self.plan);self.base=self.fixture.base;self.profile='b'*64
-        self.limits=gate.resources.custody.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+120*10**9)
+        self.limits=gate.resources.custody.CustodyLimits(131072,500000,500000,2*1024**2,time.monotonic_ns()+gate.journal.METADATA_NS)
         with gate.resources.stores.ProgramStore(self.program,scope_sha256=scope,family_id=self.family,
                 limits=self.limits,ext009_resolution_sha256=None) as store:store.reserve_family()
         self.working=self.program/'working'/self.family
@@ -54,7 +57,7 @@ class PlanAdmissionTests(unittest.TestCase):
         self.software_proof=dict(plan_sha256=self.family,base_resolutions=original,software_compatibility_verified=True,
             inspection_mirror=False,current_source_revision=gate.resources.environment.NATIVE_REVISION)
         self.qualified_proof=dict(plan_sha256=self.family,base_resolutions=original,window_binding=window,
-            measurement_runtime_binding=dict(role=gate.authority.ROLE,profile=gate.authority.PROFILE,
+            measurement_runtime_binding=dict(role=gate.qualification.q15.authority.ROLE,profile=gate.qualification.q15.authority.PROFILE,
                 sha256=gate.resources.NATIVE_SHA,size_bytes=gate.resources.NATIVE_SIZE),
             qualification_sha256='a'*64,qualification_profile_sha256=self.profile,dynamic_qualification_verified=True,envelope_count=10)
         raw=gate.archive.canonical(dict(schema_version='SOFTWARE-PLATFORM',plan_sha256=self.family))
@@ -97,6 +100,28 @@ class PlanAdmissionTests(unittest.TestCase):
         self.assertEqual(self.replay(owner,for_execution=False),context)
         self.assertEqual(before,{p.name:p.read_bytes() for p in (self.program/'ledger').iterdir()})
         self.assertFalse(any(self.working.iterdir()));self.assertEqual(len(list(self.root.iterdir())),4)
+
+    def test_historical_qualification_cannot_qualify_the_new_diagnostic_image(self):
+        path=Path(__file__).resolve().parents[1]/'docs/evidence/stage17/PILOT-D378-STOP-20261126-01/failure-restoration.json'
+        original=json.loads(path.read_bytes())['reports']['qualification-evidence/index.json']['document']
+        binding=copy.deepcopy(original['measurement_runtime_binding']);before=copy.deepcopy(binding)
+        self.qualified_proof['measurement_runtime_binding']=binding
+        with self.assertRaisesRegex(gate.PlanAdmissionError,'qualified Q15 runtime differs'):self.verify()
+        self.assertEqual(binding,before);self.assertFalse(self.root.exists())
+
+    def test_exact_carrier_image_revision_and_no_extra_fields_required(self):
+        original=copy.deepcopy(self.qualified_proof['measurement_runtime_binding'])
+        cases=[dict(original,role=gate.authority.ROLE),dict(original,profile=gate.authority.PROFILE),
+            dict(original,sha256='f'*64),dict(original,size_bytes=original['size_bytes']+1),dict(original,extra=True)]
+        for binding in cases:
+            self.qualified_proof['measurement_runtime_binding']=binding
+            with self.subTest(binding=binding),self.assertRaises(gate.PlanAdmissionError):self.verify()
+            self.assertFalse(self.root.exists())
+        self.qualified_proof['measurement_runtime_binding']=original
+        self.software_proof['current_source_revision']='f'*40
+        self.platform_proof['software_compatibility_sha256']=gate._sha(self.software_proof)
+        with self.assertRaises(gate.PlanAdmissionError):self.verify()
+        self.assertFalse(self.root.exists())
 
     def test_reports_different_owners_and_inspection_mirrors_cannot_substitute(self):
         with self.assertRaisesRegex(gate.PlanAdmissionError,'actual live'):
@@ -166,6 +191,15 @@ class PlanAdmissionTests(unittest.TestCase):
         self.assertEqual(self.replay(owner)['runtime_profile_sha256'],self.profile)
         self.assertNotEqual(owner.payload,payload)
 
+    def test_final_handoff_cannot_release_programme_after_resource_deadline(self):
+        release=mock.Mock();router=object.__new__(gate.ScopedSemantics)
+        router.plan=SimpleNamespace(deadline=time.monotonic_ns()+gate.journal.METADATA_NS,
+            programme=SimpleNamespace(release_for_launch=release))
+        router.resources=SimpleNamespace(_deadline=time.monotonic_ns()-1)
+        with self.assertRaisesRegex(gate.PlanAdmissionError,'metadata deadline expired'):
+            router.release_for_launch(view=None,verified=None)
+        release.assert_not_called()
+
     def test_fixed_router_delegates_only_owned_plan_resource_and_leaves_ext010_to_journal(self):
         plan=self.verify();resource=object.__new__(gate.resources._VerifiedResources)
         resource._environment=self.environment;resource._sources=self.authored.source_owner;resource._family=self.family
@@ -207,11 +241,81 @@ class PlanAdmissionTests(unittest.TestCase):
                 for name,original in self.base.resolutions.items():
                     self.assertEqual(vars(view.resolutions[name]),vars(original))
 
+    def test_bridged_carrier_reaches_signed_ext008_ext009_ext010_without_dispatch(self):
+        import stage17_s180_execution_v1 as execution
+        # The typed qualification producer is a software boundary double for
+        # the current image; no historical qualification is relabeled.
+        self.assertEqual(self.qualified_proof['measurement_runtime_binding']['sha256'],gate.resources.NATIVE_SHA)
+        key=self.fixture.root/'chain-owner'
+        subprocess.run(['/usr/bin/ssh-keygen','-q','-t','ed25519','-N','','-f',str(key)],check=True,capture_output=True,timeout=10)
+        allowed=self.fixture.root/'chain-signers';allowed.write_text('software-owner namespaces="cpu-prefetch-stage17" '+key.with_suffix('.pub').read_text())
+        self.base.resolutions['S17-EXT-003'].semantic_context=dict(trust=dict(measurements=dict(principal='software-owner',
+            sshsig_namespace='cpu-prefetch-stage17',allowed_signers_path=str(allowed),allowed_signers_size_bytes=allowed.stat().st_size,
+            allowed_signers_sha256=gate.authority.sha(allowed.read_bytes()))))
+        probe=type(self).replay_probe
+        deadline=min(self.limits.deadline_ns,time.monotonic_ns()+int(os.environ.get('STAGE17_TEST_ADMISSION_NS',gate.journal.METADATA_NS)))
+        if probe is not None:probe('PREPARE')
+        self.base.latest_journal_sha256='c'*64;plan=self.verify(deadline_ns=deadline);context=self.replay(plan)
+        resource=object.__new__(gate.resources._VerifiedResources)
+        resource._environment=self.environment;resource._sources=self.authored.source_owner;resource._family=self.family
+        resource._programme=self.programme;resource._worker=gate.resources.runtime.ImageBinding(Path('/SOFTWARE/qualified-native'),gate.resources.NATIVE_SIZE,gate.resources.NATIVE_SHA)
+        resource._pid=os.getpid();resource._failed=False;resource._context=None;resource._prior=None
+        resource._deadline=deadline
+        resource._report=gate.archive.canonical(dict(software_resource_observation=True,plan_sha256=self.family))
+        observed=dict(hardware=dict(window_binding=self.fixture.window),storage=dict(evidence_root_binding=context['evidence_root_binding']))
+        facts=plan._facts
+        def checked_facts():
+            if probe is not None:probe('PLAN')
+            return facts()
+        def checked_observation():
+            gate.resources._before(resource._deadline)
+            if probe is not None:probe('RESOURCE')
+            gate.resources._before(resource._deadline)
+            return copy.deepcopy(observed)
+        router=gate.ScopedSemantics(plan_owner=plan,resource_owner=resource)
+        def sign(path):
+            subprocess.run(['/usr/bin/ssh-keygen','-Y','sign','-f',str(key),'-n','cpu-prefetch-stage17',str(path)],check=True,capture_output=True,timeout=10)
+            return Path(str(path)+'.sig')
+        def binding(path):
+            raw=path.read_bytes();return dict(path=str(path),size_bytes=len(raw),sha256=gate.authority.sha(raw))
+        def append(book,name,payload):
+            path=self.fixture.root/(name+'-signed.json');path.write_bytes(book.prepare_record(input_id=name,resolution_id='SOFTWARE-'+name,payload=payload))
+            return book.append(record_binding=binding(path),signature_binding=binding(sign(path)))
+        with mock.patch.object(gate.journal,'BLUEPRINT_SHA256',gate._sha(self.plan['blueprint'])), \
+                mock.patch.object(gate.authority,'BLUEPRINT_SHA256',gate._sha(self.plan['blueprint'])), \
+                mock.patch.object(plan,'_facts',side_effect=checked_facts), \
+                mock.patch.object(gate.resources._VerifiedResources,'_observe',side_effect=checked_observation), \
+                mock.patch.object(execution,'PRINCIPAL','software-owner'):
+            book=gate.journal.ScopedJournal(self.fixture.root/'complete-scoped-chain',base_validation=self.base,plan=self.plan,
+                semantic_policy_sha256=gate.POLICY_SHA,semantic_replay=router,synthetic_test_only=False)
+            book.initialize()
+            with book:
+                append(book,'S17-EXT-008',plan.payload)
+                view=append(book,'S17-EXT-009',dict(resource_proof_sha256=gate.authority.sha(resource.report())))
+                self.programme.bind_resource_admission(view=view)
+                auth=execution._authorize(self.plan,view,self.fixture.window,context['evidence_root_binding'])
+                raw=gate.archive.canonical(auth);path=self.fixture.root/'pilot-auth.json';path.write_bytes(raw);signature=sign(path)
+                gate.authority.verify_authorization(authorization_bytes=raw,signature_path=signature,plan=self.plan,validation=view)
+                view=append(book,'S17-EXT-010',dict(authorization=binding(path),signature=binding(signature)))
+                verified=gate.authority.verify_admitted_authorization(authorization_bytes=raw,signature_path=signature,plan=self.plan,validation=view)
+                self.assertEqual(view.generation,3)
+                self.assertEqual(json.loads(verified.request_bytes)['runtime_binding'],context['runtime_binding'])
+                self.assertEqual(book.inspect(for_execution=True).generation,3)
+                # The actual launcher begins with one more live full replay.
+                launch_view=book.inspect(for_execution=True)
+                gate.authority.verify_admitted_authorization(authorization_bytes=raw,signature_path=signature,
+                    plan=self.plan,validation=launch_view)
+                self.programme.release_for_launch(view=launch_view,verified=verified)
+                self.assertTrue(self.programme.released)
+                self.assertEqual(plan.deadline,deadline);self.assertEqual(resource._deadline,deadline)
+        self.assertFalse(any(self.working.iterdir()))
+        self.assertEqual(self.qualified_proof['measurement_runtime_binding']['role'],'STAGE17_FIXED_ACTION_WORKER')
+
     def test_launcher_checks_actual_frozen_identity_then_releases_programme_before_relocking(self):
         launch=gate.resources.launcher;plan=self.verify();context=self.replay(plan)
         resource=object.__new__(gate.resources._VerifiedResources)
         resource._environment=self.environment;resource._sources=self.authored.source_owner
-        resource._family=self.family;resource._programme=self.programme
+        resource._family=self.family;resource._programme=self.programme;resource._deadline=self.programme.deadline
         router=gate.ScopedSemantics(plan_owner=plan,resource_owner=resource)
         rows=self.view.resolutions
         rows['S17-EXT-008']=SimpleNamespace(input_id='S17-EXT-008',resolution_id='SOFTWARE-EXT008',sha256='8'*64,semantic_context=context)

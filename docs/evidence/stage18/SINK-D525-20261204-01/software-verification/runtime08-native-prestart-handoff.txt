@@ -1,0 +1,16 @@
+FROZEN: tests/test_stage18_demo_native_process_v1.py only.
+SHA256: 462e19a69963ddeffb8e86259ce748859fe31ed8906adca006f556466a0c392e
+
+Added3 test methods /5 native boundary scenarios. --prospective-plan injects current runtime08 native_budgets and sink_limits into existing SOFTWARE prepared fixture, preserving SOFTWARE declaration/family/window and binding deadline to its own window end. No accepted source generation, start grant, measurement, hardware, SSH, production native edits or rebuild.
+
+Main's qualifier command: existing tests/test_stage18_demo_native_process_v1.py --native ... --revision aaac33b769c525698e450766a400c70fc6b21815 plus existing codec arguments, append --prospective-plan <source>/config/stage18/candidates/demo360-restart08-20261204/service-plan.json -v. Run whole file normally and with PYTHONMALLOC=debug PYTHONDEVMODE=1. Use TMPDIR on filesystem with >16GiB free for unchanged sink reserve. Expected15 test methods including the three additions.
+Focused unittest suffixes:
+ProcessTests.test_actual_native_sink_headroom_rejects_32k_and_one_byte_short
+ProcessTests.test_actual_native_sink_exact_64k_reaches_waiting_without_grant
+ProcessTests.test_actual_native_sink_file_and_deadline_guards_remain_enforced
+
+Local evidence: qualified aaac worker SHA256 e45a44a66c8080d173b8e8cb2fb337b69c9d0168c5744130a2726cf2baf53fc8 matches historical record. Python imported/discovered15 methods. Execution blocked before native launch: default sandbox denies SO_PASSCRED; outside-sandbox execution permits socket setup but supervisor cannot read /proc/1/ns/pid (EACCES). Both failure logs retained. No native-boundary PASS claim; main owns stand runs. No remaining sessions.
+
+Owner bridge: /tmp/runtime08-native-prestart-owner-manifest.json
+Exact local command/environment: /tmp/runtime08-native-prestart-command.json
+Logs: /tmp/runtime08-native-prestart-normal.log and /tmp/runtime08-native-prestart-normal-outside-sandbox.log

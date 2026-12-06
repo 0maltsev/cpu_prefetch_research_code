@@ -1,0 +1,11 @@
+{
+  "base_revision": "b0d8d44",
+  "owner_boundary_clock_records_absent_at_base": true,
+  "evidence_kind": "SOURCE_API_ABSENCE_NOT_A_CLAIMED_FAILING_TEST",
+  "command": [
+    "git",
+    "show",
+    "b0d8d44:include/cpu_prefetch/runner/stage18_pilot_contexts.hpp"
+  ],
+  "exit_code": 0
+}

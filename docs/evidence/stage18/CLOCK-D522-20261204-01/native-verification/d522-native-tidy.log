@@ -1,0 +1,1090 @@
+[1/6] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/timing/qualification.cpp.
+26 warnings generated.
+[2/6] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/qualification/q15_clock_pair_qualification.cpp.
+94 warnings generated.
+[3/6] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tools/q15_clock_qualification_tool_main.cpp.
+163 warnings generated.
+[4/6] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp.
+362 warnings generated.
+[5/6] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp.
+549 warnings generated.
+[6/6] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage17_s180_clock_fixture.cpp.
+590 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/src/qualification/q15_clock_pair_qualification.cpp:78:63: error: 2 adjacent parameters of 'window_target' of similar type ('std::uint64_t') are easily swapped by mistake [bugprone-easily-swappable-parameters,-warnings-as-errors]
+   78 | auto ClockDirectionCapture::window_target(std::size_t window, std::uint64_t spacing,
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~
+   79 |                                           std::uint64_t phase_start) const noexcept
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/qualification/q15_clock_pair_qualification.cpp:78:77: note: the first parameter in the range is 'spacing'
+   78 | auto ClockDirectionCapture::window_target(std::size_t window, std::uint64_t spacing,
+      |                                                                             ^~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/qualification/q15_clock_pair_qualification.cpp:79:57: note: the last parameter in the range is 'phase_start'
+   79 |                                           std::uint64_t phase_start) const noexcept
+      |                                                         ^~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:69:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   69 |   EXPECT_EQ(converted->request_send, 11'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:70:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   70 |   EXPECT_EQ(converted->request_receive, 23'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:71:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   71 |   EXPECT_EQ(converted->response_send, 24'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:72:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   72 |   EXPECT_EQ(converted->response_receive, 37'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:83:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   83 |   EXPECT_EQ(boundary->response_receive, maximum_delta * 1'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:120:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  120 |   const auto& interval = evidence->producer_to_consumer.windows.front();
+      |                          ^~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:124:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  124 |   EXPECT_TRUE(evidence->producer_to_consumer.interval_limits_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:125:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  125 |   EXPECT_FALSE(evidence->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:142:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  142 |   EXPECT_TRUE(evidence->producer_to_consumer.window_span_passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:143:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  143 |   EXPECT_TRUE(evidence->consumer_to_producer.window_span_passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:170:19: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  170 |   auto& forward = result.cross_core->producer_to_consumer;
+      |                   ^~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:187:9: error: suspicious string literal, probably missing a comma [bugprone-suspicious-missing-comma,-warnings-as-errors]
+  187 |         "midpoint_twice_picoseconds=-40000 interval_nonempty=1 bounds_pass=0 "
+      |         ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:200:28: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  200 |   for (auto* direction : {&result.cross_core->producer_to_consumer,
+      |                            ^~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:201:28: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  201 |                           &result.cross_core->consumer_to_producer}) {
+      |                            ^~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:242:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  242 |   EXPECT_FALSE(evidence->producer_to_consumer.interval_limits_pass);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:243:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  243 |   EXPECT_FALSE(evidence->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:508:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  508 |   EXPECT_FALSE(result.strict_cross_core->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1827:52: note: expanded from macro 'EXPECT_FALSE'
+ 1827 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+      |                                                    ^~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1811:25: note: expanded from macro 'GTEST_EXPECT_FALSE'
+ 1811 |   GTEST_TEST_BOOLEAN_(!(condition), #condition, true, false, \
+      |                         ^~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1450:38: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1450 |           ::testing::AssertionResult(expression))                     \
+      |                                      ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:510:28: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  510 |     const auto& selected = result.cross_core->producer_to_consumer.windows[window];
+      |                            ^~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:511:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  511 |     const auto& strict = result.strict_cross_core->producer_to_consumer.windows[window];
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:521:24: error: The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy' [clang-analyzer-optin.core.EnumCastOutOfRange,-warnings-as-errors]
+  521 |   const auto invalid = static_cast<timing::CrossCoreQualificationPolicy>(255U);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/timing/qualification.hpp:21:12: note: enum declared here
+   21 | enum class CrossCoreQualificationPolicy : std::uint8_t {
+      | ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   22 |   strict,
+      |   ~~~~~~~
+   23 |   demo_only,
+      |   ~~~~~~~~~~
+   24 |   demo_tail_only
+      |   ~~~~~~~~~~~~~~
+   25 | };
+      | ~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:521:24: note: The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy'
+  521 |   const auto invalid = static_cast<timing::CrossCoreQualificationPolicy>(255U);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:539:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  539 |   EXPECT_EQ(demo->policy, timing::CrossCoreQualificationPolicy::demo_only);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:540:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  540 |   EXPECT_EQ(demo->output_path, "/tmp/raw.json");
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:541:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  541 |   EXPECT_EQ(demo->counts.delta_count, timing::kQualificationDeltaCount);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:544:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  544 |   EXPECT_EQ(strict->policy, timing::CrossCoreQualificationPolicy::strict);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:549:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  549 |   EXPECT_EQ(reduced->policy, timing::CrossCoreQualificationPolicy::strict);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:550:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  550 |   EXPECT_EQ(reduced->counts.delta_count, 5'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:551:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  551 |   EXPECT_FALSE(reduced->output_path.has_value());
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:597:14: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  597 |   EXPECT_EQ(*raw, expected);
+      |              ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:606:36: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  606 |   const auto parsed = json::parse(*raw);
+      |                                    ^~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:641:14: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  641 |   EXPECT_EQ(*raw, expected);
+      |              ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:679:28: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  679 |   for (auto* direction : {&result.cross_core->producer_to_consumer,
+      |                            ^~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:680:28: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  680 |                           &result.cross_core->consumer_to_producer}) {
+      |                            ^~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:694:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  694 |   EXPECT_LT(raw->size(), 8'192U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:695:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  695 |   EXPECT_NE(raw->find("-9223372036854775808"), std::string::npos);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:696:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  696 |   EXPECT_NE(raw->find("18446744073709551615"), std::string::npos);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:697:62: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  697 |   RecordProperty("demo_raw_v2_extreme_bytes", std::to_string(raw->size()));
+      |                                                              ^~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:722:28: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  722 |     const auto& selected = result.cross_core->producer_to_consumer.windows[window];
+      |                            ^~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:723:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  723 |     const auto& strict = result.strict_cross_core->producer_to_consumer.windows[window];
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:729:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  729 |   EXPECT_EQ(result.producer_per_core->sequence.delta_count, kReducedCounts.delta_count);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:63: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |                                                               ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:36: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |                                    ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:39: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |                                       ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:52: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                                    ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:740:28: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  740 |     const auto& selected = result.cross_core->producer_to_consumer.windows[window];
+      |                            ^~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:741:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  741 |     const auto& strict = result.strict_cross_core->producer_to_consumer.windows[window];
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:747:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  747 |   EXPECT_EQ(result.producer_per_core->sequence.delta_count, kReducedCounts.delta_count);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:63: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |                                                               ^~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:36: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |                                    ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:39: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |                                       ^~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:52: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                                    ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:785:5: error: switching on non-enum value without default case may not cover all cases [bugprone-switch-missing-default-case,-warnings-as-errors]
+  785 |     switch (gate) {
+      |     ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:830:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  830 |   EXPECT_EQ(request->policy, timing::CrossCoreQualificationPolicy::demo_tail_only);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:831:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  831 |   EXPECT_EQ(request->output_path, "raw.json");
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:832:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  832 |   EXPECT_EQ(request->counts.prime_read_count, timing::kQualificationPrimeReadCount);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:833:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  833 |   EXPECT_EQ(request->counts.delta_count, timing::kQualificationDeltaCount);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:855:21: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  855 |   auto& producer = *result.producer_per_core;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:867:36: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  867 |   const auto parsed = json::parse(*raw);
+      |                                    ^~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:869:58: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  869 |   EXPECT_EQ(json::canonicalize(parsed.value()).value(), *raw);
+      |                                                          ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:915:40: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  915 |   const auto old_parsed = json::parse(*old_raw);
+      |                                        ^~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:925:76: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  925 |   EXPECT_EQ(json::canonicalize(json::Value(std::move(expected))).value(), *raw);
+      |                                                                            ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:930:19: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  930 |   auto& failed = *result.consumer_per_core;
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:942:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  942 |   EXPECT_LT(raw->size(), 8'192U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:943:36: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  943 |   const auto parsed = json::parse(*raw);
+      |                                    ^~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:969:19: error: The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy' [clang-analyzer-optin.core.EnumCastOutOfRange,-warnings-as-errors]
+  969 |   result.policy = static_cast<timing::CrossCoreQualificationPolicy>(255U);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/timing/qualification.hpp:21:12: note: enum declared here
+   21 | enum class CrossCoreQualificationPolicy : std::uint8_t {
+      | ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   22 |   strict,
+      |   ~~~~~~~
+   23 |   demo_only,
+      |   ~~~~~~~~~~
+   24 |   demo_tail_only
+      |   ~~~~~~~~~~~~~~
+   25 | };
+      | ~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:941:3: note: Control jumps to 'case 0:'  at line 941
+  941 |   ASSERT_TRUE(raw.has_value());
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1831:32: note: expanded from macro 'ASSERT_TRUE'
+ 1831 | #define ASSERT_TRUE(condition) GTEST_ASSERT_TRUE(condition)
+      |                                ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1814:3: note: expanded from macro 'GTEST_ASSERT_TRUE'
+ 1814 |   GTEST_TEST_BOOLEAN_(condition, #condition, false, true, GTEST_FATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1448:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1448 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                       \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:941:3: note: Assuming the condition is true
+  941 |   ASSERT_TRUE(raw.has_value());
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1831:32: note: expanded from macro 'ASSERT_TRUE'
+ 1831 | #define ASSERT_TRUE(condition) GTEST_ASSERT_TRUE(condition)
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1814:3: note: expanded from macro 'GTEST_ASSERT_TRUE'
+ 1814 |   GTEST_TEST_BOOLEAN_(condition, #condition, false, true, GTEST_FATAL_FAILURE_)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1449:40: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1449 |   if (const ::testing::AssertionResult gtest_ar_ =                    \
+      |                                        ^~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:941:3: note: Taking true branch
+  941 |   ASSERT_TRUE(raw.has_value());
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1831:32: note: expanded from macro 'ASSERT_TRUE'
+ 1831 | #define ASSERT_TRUE(condition) GTEST_ASSERT_TRUE(condition)
+      |                                ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1814:3: note: expanded from macro 'GTEST_ASSERT_TRUE'
+ 1814 |   GTEST_TEST_BOOLEAN_(condition, #condition, false, true, GTEST_FATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1449:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1449 |   if (const ::testing::AssertionResult gtest_ar_ =                    \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:942:3: note: Control jumps to 'case 0:'  at line 942
+  942 |   EXPECT_LT(raw->size(), 8'192U);
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1891:3: note: expanded from macro 'EXPECT_LT'
+ 1891 |   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperLT, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:78:3: note: expanded from macro 'GTEST_ASSERT_'
+   78 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                 \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:942:3: note: Assuming the condition is true
+  942 |   EXPECT_LT(raw->size(), 8'192U);
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1891:3: note: expanded from macro 'EXPECT_LT'
+ 1891 |   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperLT, val1, val2)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:40: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                        ^~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:942:3: note: Taking true branch
+  942 |   EXPECT_LT(raw->size(), 8'192U);
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1891:3: note: expanded from macro 'EXPECT_LT'
+ 1891 |   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperLT, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:3: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:944:3: note: Control jumps to 'case 0:'  at line 944
+  944 |   ASSERT_TRUE(parsed);
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1831:32: note: expanded from macro 'ASSERT_TRUE'
+ 1831 | #define ASSERT_TRUE(condition) GTEST_ASSERT_TRUE(condition)
+      |                                ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1814:3: note: expanded from macro 'GTEST_ASSERT_TRUE'
+ 1814 |   GTEST_TEST_BOOLEAN_(condition, #condition, false, true, GTEST_FATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1448:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1448 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                       \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:944:3: note: Assuming the condition is true
+  944 |   ASSERT_TRUE(parsed);
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1831:32: note: expanded from macro 'ASSERT_TRUE'
+ 1831 | #define ASSERT_TRUE(condition) GTEST_ASSERT_TRUE(condition)
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1814:3: note: expanded from macro 'GTEST_ASSERT_TRUE'
+ 1814 |   GTEST_TEST_BOOLEAN_(condition, #condition, false, true, GTEST_FATAL_FAILURE_)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1449:40: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1449 |   if (const ::testing::AssertionResult gtest_ar_ =                    \
+      |                                        ^~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:944:3: note: Taking true branch
+  944 |   ASSERT_TRUE(parsed);
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1831:32: note: expanded from macro 'ASSERT_TRUE'
+ 1831 | #define ASSERT_TRUE(condition) GTEST_ASSERT_TRUE(condition)
+      |                                ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1814:3: note: expanded from macro 'GTEST_ASSERT_TRUE'
+ 1814 |   GTEST_TEST_BOOLEAN_(condition, #condition, false, true, GTEST_FATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1449:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1449 |   if (const ::testing::AssertionResult gtest_ar_ =                    \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:946:3: note: Control jumps to 'case 0:'  at line 946
+  946 |   EXPECT_FALSE(*root.at("consumer_per_core_passed").as_bool());
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1827:33: note: expanded from macro 'EXPECT_FALSE'
+ 1827 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+      |                                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1811:3: note: expanded from macro 'GTEST_EXPECT_FALSE'
+ 1811 |   GTEST_TEST_BOOLEAN_(!(condition), #condition, true, false, \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1448:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1448 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                       \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:946:3: note: Assuming the condition is true
+  946 |   EXPECT_FALSE(*root.at("consumer_per_core_passed").as_bool());
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1827:33: note: expanded from macro 'EXPECT_FALSE'
+ 1827 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1811:23: note: expanded from macro 'GTEST_EXPECT_FALSE'
+ 1811 |   GTEST_TEST_BOOLEAN_(!(condition), #condition, true, false, \
+      |   ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1812 |                       GTEST_NONFATAL_FAILURE_)
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1450:38: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1450 |           ::testing::AssertionResult(expression))                     \
+      |                                      ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:946:3: note: Taking true branch
+  946 |   EXPECT_FALSE(*root.at("consumer_per_core_passed").as_bool());
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1827:33: note: expanded from macro 'EXPECT_FALSE'
+ 1827 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+      |                                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1811:3: note: expanded from macro 'GTEST_EXPECT_FALSE'
+ 1811 |   GTEST_TEST_BOOLEAN_(!(condition), #condition, true, false, \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1449:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1449 |   if (const ::testing::AssertionResult gtest_ar_ =                    \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:947:3: note: Control jumps to 'case 0:'  at line 947
+  947 |   EXPECT_TRUE(*root.at("producer_per_core_passed").as_bool());
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1823:32: note: expanded from macro 'EXPECT_TRUE'
+ 1823 | #define EXPECT_TRUE(condition) GTEST_EXPECT_TRUE(condition)
+      |                                ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1808:3: note: expanded from macro 'GTEST_EXPECT_TRUE'
+ 1808 |   GTEST_TEST_BOOLEAN_(condition, #condition, false, true, \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1448:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1448 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                       \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:947:3: note: Assuming the condition is true
+  947 |   EXPECT_TRUE(*root.at("producer_per_core_passed").as_bool());
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1823:32: note: expanded from macro 'EXPECT_TRUE'
+ 1823 | #define EXPECT_TRUE(condition) GTEST_EXPECT_TRUE(condition)
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1808:3: note: expanded from macro 'GTEST_EXPECT_TRUE'
+ 1808 |   GTEST_TEST_BOOLEAN_(condition, #condition, false, true, \
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1809 |                       GTEST_NONFATAL_FAILURE_)
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1449:40: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1449 |   if (const ::testing::AssertionResult gtest_ar_ =                    \
+      |                                        ^~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:947:3: note: Taking true branch
+  947 |   EXPECT_TRUE(*root.at("producer_per_core_passed").as_bool());
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1823:32: note: expanded from macro 'EXPECT_TRUE'
+ 1823 | #define EXPECT_TRUE(condition) GTEST_EXPECT_TRUE(condition)
+      |                                ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1808:3: note: expanded from macro 'GTEST_EXPECT_TRUE'
+ 1808 |   GTEST_TEST_BOOLEAN_(condition, #condition, false, true, \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1449:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1449 |   if (const ::testing::AssertionResult gtest_ar_ =                    \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:950:3: note: Control jumps to 'case 0:'  at line 950
+  950 |   EXPECT_EQ(stat.at("delta_count").as_number()->lexical, "9999999");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:78:3: note: expanded from macro 'GTEST_ASSERT_'
+   78 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                 \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:950:3: note: Assuming the condition is true
+  950 |   EXPECT_EQ(stat.at("delta_count").as_number()->lexical, "9999999");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:40: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                        ^~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:950:3: note: Taking true branch
+  950 |   EXPECT_EQ(stat.at("delta_count").as_number()->lexical, "9999999");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:3: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:951:3: note: Control jumps to 'case 0:'  at line 951
+  951 |   EXPECT_EQ(stat.at("regression_count").as_number()->lexical, "1");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:78:3: note: expanded from macro 'GTEST_ASSERT_'
+   78 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                 \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:951:3: note: Assuming the condition is true
+  951 |   EXPECT_EQ(stat.at("regression_count").as_number()->lexical, "1");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:40: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                        ^~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:951:3: note: Taking true branch
+  951 |   EXPECT_EQ(stat.at("regression_count").as_number()->lexical, "1");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:3: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:952:3: note: Control jumps to 'case 0:'  at line 952
+  952 |   EXPECT_EQ(stat.at("equal_count").as_number()->lexical, "11");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:78:3: note: expanded from macro 'GTEST_ASSERT_'
+   78 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                 \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:952:3: note: Assuming the condition is true
+  952 |   EXPECT_EQ(stat.at("equal_count").as_number()->lexical, "11");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:40: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                        ^~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:952:3: note: Taking true branch
+  952 |   EXPECT_EQ(stat.at("equal_count").as_number()->lexical, "11");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:3: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:953:3: note: Control jumps to 'case 0:'  at line 953
+  953 |   EXPECT_EQ(stat.at("p999_delta_picoseconds").as_number()->lexical, "1000001");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:78:3: note: expanded from macro 'GTEST_ASSERT_'
+   78 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                 \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:953:3: note: Assuming the condition is true
+  953 |   EXPECT_EQ(stat.at("p999_delta_picoseconds").as_number()->lexical, "1000001");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:40: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                        ^~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:953:3: note: Taking true branch
+  953 |   EXPECT_EQ(stat.at("p999_delta_picoseconds").as_number()->lexical, "1000001");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:3: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:954:3: note: Control jumps to 'case 0:'  at line 954
+  954 |   EXPECT_EQ(stat.at("p99999_delta_picoseconds").as_number()->lexical, "20000001");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:78:3: note: expanded from macro 'GTEST_ASSERT_'
+   78 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                 \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:954:3: note: Assuming the condition is true
+  954 |   EXPECT_EQ(stat.at("p99999_delta_picoseconds").as_number()->lexical, "20000001");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:40: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                        ^~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:954:3: note: Taking true branch
+  954 |   EXPECT_EQ(stat.at("p99999_delta_picoseconds").as_number()->lexical, "20000001");
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:3: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:955:3: note: Control jumps to 'case 0:'  at line 955
+  955 |   EXPECT_EQ(stat.at("maximum_delta_picoseconds").as_number()->lexical,
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:78:3: note: expanded from macro 'GTEST_ASSERT_'
+   78 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                 \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:955:3: note: Assuming the condition is true
+  955 |   EXPECT_EQ(stat.at("maximum_delta_picoseconds").as_number()->lexical,
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:40: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |                                        ^~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:955:3: note: Taking true branch
+  955 |   EXPECT_EQ(stat.at("maximum_delta_picoseconds").as_number()->lexical,
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1885:3: note: expanded from macro 'EXPECT_EQ'
+ 1885 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:144:3: note: expanded from macro 'EXPECT_PRED_FORMAT2'
+  144 |   GTEST_PRED_FORMAT2_(pred_format, v1, v2, GTEST_NONFATAL_FAILURE_)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:134:3: note: expanded from macro 'GTEST_PRED_FORMAT2_'
+  134 |   GTEST_ASSERT_(pred_format(#v1, #v2, v1, v2), on_failure)
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest_pred_impl.h:79:3: note: expanded from macro 'GTEST_ASSERT_'
+   79 |   if (const ::testing::AssertionResult gtest_ar = (expression)) \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:957:24: note: Assuming '__begin1' is equal to '__end1'
+  957 |   for (const auto* key :
+      |                        ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:963:3: note: Control jumps to 'case 0:'  at line 963
+  963 |   EXPECT_FALSE(
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1827:33: note: expanded from macro 'EXPECT_FALSE'
+ 1827 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+      |                                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1811:3: note: expanded from macro 'GTEST_EXPECT_FALSE'
+ 1811 |   GTEST_TEST_BOOLEAN_(!(condition), #condition, true, false, \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1448:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1448 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                       \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:963:3: note: Assuming the condition is true
+  963 |   EXPECT_FALSE(
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1827:33: note: expanded from macro 'EXPECT_FALSE'
+ 1827 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1811:23: note: expanded from macro 'GTEST_EXPECT_FALSE'
+ 1811 |   GTEST_TEST_BOOLEAN_(!(condition), #condition, true, false, \
+      |   ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1812 |                       GTEST_NONFATAL_FAILURE_)
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1450:38: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1450 |           ::testing::AssertionResult(expression))                     \
+      |                                      ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:963:3: note: Taking true branch
+  963 |   EXPECT_FALSE(
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1827:33: note: expanded from macro 'EXPECT_FALSE'
+ 1827 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+      |                                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1811:3: note: expanded from macro 'GTEST_EXPECT_FALSE'
+ 1811 |   GTEST_TEST_BOOLEAN_(!(condition), #condition, true, false, \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1449:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1449 |   if (const ::testing::AssertionResult gtest_ar_ =                    \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:967:3: note: Control jumps to 'case 0:'  at line 967
+  967 |   EXPECT_FALSE(
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1827:33: note: expanded from macro 'EXPECT_FALSE'
+ 1827 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+      |                                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1811:3: note: expanded from macro 'GTEST_EXPECT_FALSE'
+ 1811 |   GTEST_TEST_BOOLEAN_(!(condition), #condition, true, false, \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1448:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1448 |   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                       \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-port.h:728:3: note: expanded from macro 'GTEST_AMBIGUOUS_ELSE_BLOCKER_'
+  728 |   switch (0)                          \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:967:3: note: Assuming the condition is true
+  967 |   EXPECT_FALSE(
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1827:33: note: expanded from macro 'EXPECT_FALSE'
+ 1827 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1811:23: note: expanded from macro 'GTEST_EXPECT_FALSE'
+ 1811 |   GTEST_TEST_BOOLEAN_(!(condition), #condition, true, false, \
+      |   ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1812 |                       GTEST_NONFATAL_FAILURE_)
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1450:38: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1450 |           ::testing::AssertionResult(expression))                     \
+      |                                      ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:967:3: note: Taking true branch
+  967 |   EXPECT_FALSE(
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1827:33: note: expanded from macro 'EXPECT_FALSE'
+ 1827 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+      |                                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/gtest.h:1811:3: note: expanded from macro 'GTEST_EXPECT_FALSE'
+ 1811 |   GTEST_TEST_BOOLEAN_(!(condition), #condition, true, false, \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/gtest/internal/gtest-internal.h:1449:3: note: expanded from macro 'GTEST_TEST_BOOLEAN_'
+ 1449 |   if (const ::testing::AssertionResult gtest_ar_ =                    \
+      |   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:969:19: note: The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy'
+  969 |   result.policy = static_cast<timing::CrossCoreQualificationPolicy>(255U);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:992:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  992 |     EXPECT_EQ(evidence->sequence.delta_count, 10'000'000U);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:993:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  993 |     EXPECT_EQ(evidence->sequence.p999_delta_picoseconds, 1'000'000U);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:994:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  994 |     EXPECT_EQ(evidence->sequence.p99999_delta_picoseconds, tail);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:995:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  995 |     EXPECT_EQ(evidence->sequence.maximum_delta_picoseconds, 90'000'000U);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:996:17: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  996 |     EXPECT_TRUE(evidence->sequence.accepted_policy_sample_count);
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:997:17: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  997 |     EXPECT_TRUE(evidence->prime_count_passes);
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:998:17: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  998 |     EXPECT_TRUE(evidence->read_status_passes);
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:999:17: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  999 |     EXPECT_TRUE(evidence->affinity_passes);
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:1000:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+ 1000 |     EXPECT_FALSE(evidence->sequence.limits_pass);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:1001:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+ 1001 |     EXPECT_FALSE(evidence->sequence.passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:1002:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+ 1002 |     EXPECT_FALSE(evidence->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:1003:35: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+ 1003 |     EXPECT_FALSE(per_core_passes(*evidence, Policy::strict));
+      |                                   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:1004:35: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+ 1004 |     EXPECT_FALSE(per_core_passes(*evidence, Policy::demo_only));
+      |                                   ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/q15_clock_pair_qualification_test.cpp:1005:32: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+ 1005 |     EXPECT_EQ(per_core_passes(*evidence, Policy::demo_tail_only), tail == 20'000'000U);
+      |                                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:504:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  504 |   EXPECT_TRUE(demo->passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:505:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  505 |   EXPECT_FALSE(strict->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:506:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  506 |   EXPECT_EQ(demo->windows[0].width_picoseconds, 500'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:507:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  507 |   EXPECT_TRUE(demo->windows[0].bounds_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:508:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  508 |   EXPECT_TRUE(demo->windows[0].width_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:512:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  512 |   EXPECT_EQ(limits->interval_width_picoseconds, 500'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:513:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  513 |   EXPECT_EQ(limits->offset_lower_picoseconds, -250'000);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:514:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  514 |   EXPECT_EQ(limits->offset_upper_picoseconds, 250'000);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:515:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  515 |   EXPECT_EQ(limits->midpoint_range_twice_picoseconds, 200'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:525:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  525 |     EXPECT_FALSE(evidence->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:526:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  526 |     EXPECT_FALSE(evidence->windows[0].bounds_pass);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:527:17: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  527 |     EXPECT_TRUE(evidence->windows[0].width_pass);
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:532:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  532 |   EXPECT_FALSE(evidence->windows[0].width_pass);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:533:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  533 |   EXPECT_FALSE(evidence->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:542:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  542 |   EXPECT_EQ(edge->midpoint_range_twice_picoseconds, 200'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:543:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  543 |   EXPECT_TRUE(edge->midpoint_drift_passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:544:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  544 |   EXPECT_TRUE(edge->passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:548:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  548 |   EXPECT_EQ(beyond->midpoint_range_twice_picoseconds, 200'001U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:549:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  549 |   EXPECT_TRUE(beyond->interval_limits_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:550:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  550 |   EXPECT_FALSE(beyond->midpoint_drift_passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:551:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  551 |   EXPECT_FALSE(beyond->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:561:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  561 |   EXPECT_TRUE(demo->passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:562:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  562 |   EXPECT_FALSE(strict->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:563:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  563 |   EXPECT_EQ(demo->windows[0].width_picoseconds, 500'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:564:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  564 |   EXPECT_TRUE(demo->windows[0].bounds_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:565:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  565 |   EXPECT_TRUE(demo->windows[0].width_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:569:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  569 |   EXPECT_EQ(limits->interval_width_picoseconds, 500'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:570:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  570 |   EXPECT_EQ(limits->offset_lower_picoseconds, -250'000);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:571:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  571 |   EXPECT_EQ(limits->offset_upper_picoseconds, 250'000);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:572:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  572 |   EXPECT_EQ(limits->midpoint_range_twice_picoseconds, 200'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:582:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  582 |     EXPECT_FALSE(evidence->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:583:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  583 |     EXPECT_FALSE(evidence->windows[0].bounds_pass);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:584:17: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  584 |     EXPECT_TRUE(evidence->windows[0].width_pass);
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:589:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  589 |   EXPECT_FALSE(evidence->windows[0].width_pass);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:590:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  590 |   EXPECT_FALSE(evidence->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:599:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  599 |   EXPECT_EQ(edge->midpoint_range_twice_picoseconds, 200'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:600:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  600 |   EXPECT_TRUE(edge->midpoint_drift_passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:601:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  601 |   EXPECT_TRUE(edge->passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:605:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  605 |   EXPECT_EQ(beyond->midpoint_range_twice_picoseconds, 200'001U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:606:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  606 |   EXPECT_TRUE(beyond->interval_limits_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:607:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  607 |   EXPECT_FALSE(beyond->midpoint_drift_passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:608:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  608 |   EXPECT_FALSE(beyond->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:617:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  617 |   EXPECT_TRUE(edge->passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:618:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  618 |   EXPECT_EQ(edge->midpoint_range_twice_picoseconds, 100'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:627:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  627 |   EXPECT_TRUE(defaults->passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:628:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  628 |   EXPECT_EQ(defaults->windows[0].width_picoseconds, 200'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:632:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  632 |   EXPECT_FALSE(beyond->midpoint_drift_passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:633:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  633 |   EXPECT_FALSE(beyond->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:646:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  646 |     EXPECT_FALSE(wrong_count->accepted_policy_sample_count);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:647:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  647 |     EXPECT_FALSE(wrong_count->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:654:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  654 |     EXPECT_FALSE(short_span->window_span_passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:655:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  655 |     EXPECT_FALSE(short_span->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:660:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  660 |     EXPECT_EQ(regression->causal_regressions, 1U);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:661:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  661 |     EXPECT_FALSE(regression->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:665:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  665 |     EXPECT_FALSE(empty_interval->windows[0].interval_nonempty);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:666:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  666 |     EXPECT_FALSE(empty_interval->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:677:7: error: The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy' [clang-analyzer-optin.core.EnumCastOutOfRange,-warnings-as-errors]
+  677 |       static_cast<cpu_prefetch::timing::CrossCoreQualificationPolicy>(255U);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/timing/qualification.hpp:21:12: note: enum declared here
+   21 | enum class CrossCoreQualificationPolicy : std::uint8_t {
+      | ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   22 |   strict,
+      |   ~~~~~~~
+   23 |   demo_only,
+      |   ~~~~~~~~~~
+   24 |   demo_tail_only
+      |   ~~~~~~~~~~~~~~
+   25 | };
+      | ~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:677:7: note: The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy'
+  677 |       static_cast<cpu_prefetch::timing::CrossCoreQualificationPolicy>(255U);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:856:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  856 |   EXPECT_EQ(payload->first, 333U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:857:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  857 |   EXPECT_EQ(payload->second, 444U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:906:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  906 |   EXPECT_EQ(sample->request_send, 100U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:907:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  907 |   EXPECT_EQ(sample->request_receive, 101U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:908:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  908 |   EXPECT_EQ(sample->response_send, 102U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:909:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  909 |   EXPECT_EQ(sample->response_receive, 103U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:925:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  925 |   EXPECT_EQ(reply->first, 202U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:926:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  926 |   EXPECT_EQ(reply->second, 203U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/q15_clock_qualification_tool_main.cpp:234:44: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  234 |         << " strict_cross_core_passed=" << result.strict_cross_core->passes
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~
+Suppressed 453 warnings (453 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+137 warnings treated as errors

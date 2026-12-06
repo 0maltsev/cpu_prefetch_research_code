@@ -1,0 +1,6 @@
+{
+  "accepted_decision": "D320 lines8-24 and45-57",
+  "mandatory_actual_audit": "s180-codegen-check and direct actual Stage18 image check:20 pilot+42 complete original formal roots, both GNU/LLVM22, original and pilot machine mutants, same full disassembly and source/rule/binary bindings",
+  "source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+  "standalone_formal_gate": "NOT_INVOKED: documented pre-S180 scope; historical7248226 failure and exact symbol diagnosis retained in final-d498"
+}

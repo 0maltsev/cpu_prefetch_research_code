@@ -1,0 +1,62 @@
+all examples explicitly synthetic: PASS
+six complete example reports: PASS
+split-ratio-exact-limit no authority/qualification: PASS
+split-ratio-one-tick-above-limit no authority/qualification: PASS
+defined-zero-dispersion no authority/qualification: PASS
+unresolved-global-length-known-zero no authority/qualification: PASS
+insufficient-count no authority/qualification: PASS
+empty-series no authority/qualification: PASS
+global_horizon_population_verified elevation rejected by schema: PASS
+aggregate_block_length_selected elevation rejected by schema: PASS
+ips_effective_count_computed elevation rejected by schema: PASS
+repeated_block_covariance_estimated elevation rejected by schema: PASS
+raw_reconciliation_performed elevation rejected by schema: PASS
+source_provenance_verified elevation rejected by schema: PASS
+run_validity_assessed elevation rejected by schema: PASS
+prospective_horizon_qualified elevation rejected by schema: PASS
+long_window_resources_qualified elevation rejected by schema: PASS
+additional_measurements_authorized elevation rejected by schema: PASS
+execution_authority elevation rejected by schema: PASS
+phase18_authority elevation rejected by schema: PASS
+status extra overall claim rejected: PASS
+pilot_qualification extra overall claim rejected: PASS
+run_validity extra overall claim rejected: PASS
+readiness extra overall claim rejected: PASS
+all synthetic examples reproduce byte for byte: PASS
+example implementation binding: PASS
+example schema binding: PASS
+17 exact-oracle/boundary/schema cases: PASS
+24 integrated Stage18 suites: PASS
+unchanged D346 regression: PASS
+canonical-check: PASS: PASS
+protocol-fixtures: PASS: PASS
+protocol-check: PASS: PASS
+454 implementation Draft 2020-12 schemas: PASS
+Checking C++ formatting: PASS
+missing feature demonstrated before implementation: PASS
+exact approved D402 selector: PASS
+approved_method_contract exact approved binding: PASS
+approved_method_document exact approved binding: PASS
+accepted_amendment exact approved binding: PASS
+owner_acceptance exact approved binding: PASS
+previous_selected_science exact approved binding: PASS
+preserved_draft_amendment exact approved binding: PASS
+tools/stage17_s180_tail_numerics_v1.py unchanged from D409: PASS
+tests/test_stage17_s180_tail_numerics_v1.py unchanged from D409: PASS
+config/schemas/stage17-s180-tail-numerics-v1.schema.json unchanged from D409: PASS
+config/stage18/approved-method-d402-v1.json unchanged from D409: PASS
+config/stage18/proposals/d402-qhcb8-v1.json unchanged from D409: PASS
+docs/decisions/0402-stage18-eight-block-pilot-design-proposal.md unchanged from D409: PASS
+docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-QHCB8-IMPLEMENTATION-v1.md unchanged from D409: PASS
+docs/evidence/stage18/ENTRY-D406-20261130-01/owner-acceptance.json unchanged from D409: PASS
+config/stage18/selected-science-d388-d389-d394-v1.json unchanged from D409: PASS
+docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-QHCB8-v1.md unchanged from D409: PASS
+tools/stage18_capture_cold_lifecycle_v1.py unchanged from D409: PASS
+tools/stage18_cold_qualification_pool_v1.py unchanged from D409: PASS
+tools/stage17_s180_plan_prepare_v1.py unchanged from D409: PASS
+src/runner/stage17_s180_sources.cpp unchanged from D409: PASS
+config/stage18/selected-science-d388-d389-v1.json unchanged from D409: PASS
+17 existing historical link errors only: PASS
+eight unchanged historical document files: PASS
+changed/new local Markdown links: PASS
+Pure Python numerical/schema work; no new native sanitizer/codegen or stand execution claim.

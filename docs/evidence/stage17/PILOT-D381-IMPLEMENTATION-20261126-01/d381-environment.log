@@ -1,0 +1,70 @@
+....E.E.....FE.....
+======================================================================
+ERROR: test_expired_preparation_allows_core_internal_restoration_commands (__main__.EnvironmentTests.test_expired_preparation_allows_core_internal_restoration_commands)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_environment_v1.py", line 253, in test_expired_preparation_allows_core_internal_restoration_commands
+    env.prepare_environment(plan=plan,window=self.window,operator_config=config)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_environment_v1.py", line 447, in prepare_environment
+    _plan(plan);_window(window);require(os.geteuid()==0,'root operator required')
+                                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_environment_v1.py", line 41, in require
+    if not value:raise EnvironmentError('S180 environment: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_environment_v1.EnvironmentError: S180 environment: root operator required
+
+======================================================================
+ERROR: test_frozen_core_is_exact_original_source_with_no_import_actions (__main__.EnvironmentTests.test_frozen_core_is_exact_original_source_with_no_import_actions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_environment_v1.py", line 97, in test_frozen_core_is_exact_original_source_with_no_import_actions
+    core=env._load_core()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_environment_v1.py", line 100, in _load_core
+    require(st.st_uid==0 and not st.st_mode&0o022 and len(raw)==CORE_SIZE
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        and hashlib.sha256(raw).hexdigest()==CORE_SHA
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        and archive.file_stamp(os.fstat(stream.fileno()))==archive.file_stamp(st),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'original root-owned frozen isolation source required')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_environment_v1.py", line 41, in require
+    if not value:raise EnvironmentError('S180 environment: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_environment_v1.EnvironmentError: S180 environment: original root-owned frozen isolation source required
+
+======================================================================
+ERROR: test_preparation_factory_pins_actual_msr_prestate_before_actions (__main__.EnvironmentTests.test_preparation_factory_pins_actual_msr_prestate_before_actions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_environment_v1.py", line 224, in test_preparation_factory_pins_actual_msr_prestate_before_actions
+    guard=self.factory()
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_environment_v1.py", line 221, in factory
+    return env.prepare_environment(plan=plan,window=self.window,operator_config=config)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_environment_v1.py", line 447, in prepare_environment
+    _plan(plan);_window(window);require(os.geteuid()==0,'root operator required')
+                                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_environment_v1.py", line 41, in require
+    if not value:raise EnvironmentError('S180 environment: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_environment_v1.EnvironmentError: S180 environment: root operator required
+
+======================================================================
+FAIL: test_post_prepare_keeper_overrun_rolls_back_environment_and_affinity (__main__.EnvironmentTests.test_post_prepare_keeper_overrun_rolls_back_environment_and_affinity)
+----------------------------------------------------------------------
+stage17_s180_environment_v1.EnvironmentError: S180 environment: root operator required
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_environment_v1.py", line 230, in test_post_prepare_keeper_overrun_rolls_back_environment_and_affinity
+    with self.assertRaisesRegex(env.EnvironmentError,'exceeds original window'):self.factory(overrun=True)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "exceeds original window" does not match "S180 environment: root operator required"
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.027s
+
+FAILED (failures=1, errors=3)

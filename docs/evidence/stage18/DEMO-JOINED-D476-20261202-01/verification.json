@@ -1,0 +1,83 @@
+{
+  "compatibility_ctest_entries": 3,
+  "distinct_cases_per_mode": 17,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "afd426da4bc14fd5f07e29bdd024e26fd8d75cc2c89eba101b6327b5d855037b",
+      "size_bytes": 276659
+    },
+    {
+      "path": "tools/stage18_demo_joined_workspace_v1.py",
+      "sha256": "e50dfdd968c9acf6f40dc820186c6117a9320ea41a4d841c3cab23e6bc233a78",
+      "size_bytes": 18353
+    },
+    {
+      "path": "tools/stage18_encoded_retention_v1.py",
+      "sha256": "082451b6f856bfdaa919d49705c19a761ad241d4bbf5660d3f41272df6c5048a",
+      "size_bytes": 24867
+    },
+    {
+      "path": "tests/test_stage18_demo_joined_workspace_v1.py",
+      "sha256": "f676bb44089791078281775d7396ee11e14843b0b4b3b052d20c7a00e6f1abb2",
+      "size_bytes": 14618
+    },
+    {
+      "path": "config/schemas/stage18-demo-joined-retirement-v1.schema.json",
+      "sha256": "53f746457d51eba53bfeadaf646c1607a91fe81a609108e7c4b0791cd6889e1f",
+      "size_bytes": 21442
+    },
+    {
+      "path": "docs/decisions/0476-demo-guarded-joined-workspace-retirement.md",
+      "sha256": "24d3d93af9b4553fe0936bc1f5ebbcf78cdd01d4a494a8c85921cb3bd1b4009c",
+      "size_bytes": 5897
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-JOINED-D476-20261202-01/REPORT.md",
+      "sha256": "24d3d93af9b4553fe0936bc1f5ebbcf78cdd01d4a494a8c85921cb3bd1b4009c",
+      "size_bytes": 5897
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-JOINED-D476-20261202-01/compatibility.log",
+      "sha256": "b9574a36e12b387c033b22427fa16009088c245230c76c21dc9f323deb29cd41",
+      "size_bytes": 872
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-JOINED-D476-20261202-01/completion-debug-asan-peer.log",
+      "sha256": "6099b0d56fa7e6ac1831792f154a82cdaab1c1be67a1d749456c872d0d60174b",
+      "size_bytes": 616
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-JOINED-D476-20261202-01/completion-normal.log",
+      "sha256": "ddeb80019947ef7a75f96a1ac47dcaba58f5e63e31d61c88151d06e5b3e23a4d",
+      "size_bytes": 616
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-JOINED-D476-20261202-01/repository.log",
+      "sha256": "8e1ebc54468ec3477a8af1b30ba474dcc273884c217e649b8e5abc898cafcbe1",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-JOINED-D476-20261202-01/stand-status.json",
+      "sha256": "8643df448bd6bf47d4d713b5681dfaff6b199eb6607163ff1274cb5acfef7047",
+      "size_bytes": 103
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-JOINED-D476-20261202-01/workspace-debug-asan-peer.log",
+      "sha256": "69d3ebf4cb242a77e03fa4bdb4addf39df85fb09339cc39bc3996bde1a671f60",
+      "size_bytes": 2449
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-JOINED-D476-20261202-01/workspace-normal.log",
+      "sha256": "01c760808c3119ebbf1c6853abb1aedf7030906152ba0e249f291b09aa82fa0a",
+      "size_bytes": 2449
+    }
+  ],
+  "final_completion_cases_per_mode": 3,
+  "initial_cases_per_mode": 16,
+  "production_release_issuer_implemented": false,
+  "readiness_state": "BLOCKED_DEMO_SUPERVISION_AND_EXACT_ADMISSION",
+  "scientific_measurements": 0,
+  "source_generation_authority": false
+}

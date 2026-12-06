@@ -1,0 +1,49 @@
+{
+  "all_captures": 360,
+  "all_contexts": 12,
+  "files": [
+    {
+      "path": "docs/evidence/stage18/SUCCESSOR-D532-20261205-01/selection-start.json",
+      "sha256": "222233f5d2f35dae205e46f005e1894fbf1729708f2de0b0b9afc351d14d9a63",
+      "size_bytes": 59
+    },
+    {
+      "path": "docs/evidence/stage18/SUCCESSOR-D532-20261205-01/owner-instruction.json",
+      "sha256": "a39a35bba4eeca6a78aaf55ca4b1bd93f08c59c73d098b53335a3ad1e8720b02",
+      "size_bytes": 243
+    },
+    {
+      "path": "docs/evidence/stage18/SUCCESSOR-D532-20261205-01/screen.py",
+      "sha256": "fb553c37250eb1480816a57efdf04d6cb904238126283d7f7de8e8a10433ce58",
+      "size_bytes": 6828
+    },
+    {
+      "path": "docs/evidence/stage18/SUCCESSOR-D532-20261205-01/candidate-0.json",
+      "sha256": "b93daa3069db190a8cf8e7c677e26da44a517317385619c4b41231ac6b0d990b",
+      "size_bytes": 13334
+    },
+    {
+      "path": "config/stage18/candidates/demo360-d532-20261205/entropy.json",
+      "sha256": "8da104fb3f790d34716123b27d467c1b06ec8c541a007cbfdb9583ff86110d59",
+      "size_bytes": 153
+    },
+    {
+      "path": "config/stage18/candidates/demo360-d532-20261205/declaration.json",
+      "sha256": "8baf0ec06696a36b116a92d42a1f12fbc0b76c2aacea7661499dd06005dc7d9b",
+      "size_bytes": 925510
+    },
+    {
+      "path": "config/stage18/candidates/demo360-d532-20261205/source-envelope.json",
+      "sha256": "95a7a0cb7d4506447e2d59898d8ed0d28dfce0fa45ad3eb3d3f2bd61ecc344bb",
+      "size_bytes": 1376
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-EXPLORATORY-DEMO-v8-D532.md",
+      "sha256": "a69901dd6ac6280ac8cf6f3169a079fc40324137f2fcacbdbb26a3bcddb09756",
+      "size_bytes": 3975
+    }
+  ],
+  "previous_captures_in_new_dataset": 0,
+  "selected_candidate": 0,
+  "status": "FROZEN_NEW_EXPLORATORY_DECLARATION"
+}

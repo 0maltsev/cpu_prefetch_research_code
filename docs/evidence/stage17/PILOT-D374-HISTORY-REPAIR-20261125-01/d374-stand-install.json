@@ -1,0 +1,19 @@
+{
+  "status": "D374_CLEAN_CANDIDATE_AUTHENTICATED",
+  "candidate_root": "/opt/cpu-prefetch-s180-history-repair-1ce4aba-1",
+  "source_revision": "1ce4abaa86a4d437c00367ffd2d63dc1cc9caa80",
+  "profile_sha256": "6e1905365258fbf4c13644da8c75a8101cb9fa102ac31ffbcdbba7aa40e41209",
+  "profile_files": 55,
+  "actual_auditor": "/opt/cpu-prefetch-s180-history-repair-1ce4aba-1/tools/stage17_s180_namespace_audit_v1.py",
+  "software_inspection_seam": "PACKAGE candidate location for authentication only",
+  "failed_production_unit": {
+    "ActiveState": "failed",
+    "InvocationID": "c886cbaa7e32478f85179ca41c2a5d74",
+    "MainPID": "0",
+    "ControlPID": "0",
+    "NRestarts": "0"
+  },
+  "production_profile_unchanged": true,
+  "operational_window_started": false,
+  "execution_authority": false
+}

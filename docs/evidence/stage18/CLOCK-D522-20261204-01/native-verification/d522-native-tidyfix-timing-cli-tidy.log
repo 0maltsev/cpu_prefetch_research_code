@@ -1,0 +1,219 @@
+[1/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp.
+187 warnings generated.
+[2/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tools/q15_clock_qualification_tool_main.cpp.
+256 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:504:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  504 |   EXPECT_TRUE(demo->passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:505:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  505 |   EXPECT_FALSE(strict->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:506:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  506 |   EXPECT_EQ(demo->windows[0].width_picoseconds, 500'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:507:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  507 |   EXPECT_TRUE(demo->windows[0].bounds_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:508:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  508 |   EXPECT_TRUE(demo->windows[0].width_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:512:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  512 |   EXPECT_EQ(limits->interval_width_picoseconds, 500'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:513:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  513 |   EXPECT_EQ(limits->offset_lower_picoseconds, -250'000);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:514:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  514 |   EXPECT_EQ(limits->offset_upper_picoseconds, 250'000);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:515:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  515 |   EXPECT_EQ(limits->midpoint_range_twice_picoseconds, 200'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:525:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  525 |     EXPECT_FALSE(evidence->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:526:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  526 |     EXPECT_FALSE(evidence->windows[0].bounds_pass);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:527:17: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  527 |     EXPECT_TRUE(evidence->windows[0].width_pass);
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:532:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  532 |   EXPECT_FALSE(evidence->windows[0].width_pass);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:533:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  533 |   EXPECT_FALSE(evidence->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:542:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  542 |   EXPECT_EQ(edge->midpoint_range_twice_picoseconds, 200'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:543:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  543 |   EXPECT_TRUE(edge->midpoint_drift_passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:544:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  544 |   EXPECT_TRUE(edge->passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:548:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  548 |   EXPECT_EQ(beyond->midpoint_range_twice_picoseconds, 200'001U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:549:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  549 |   EXPECT_TRUE(beyond->interval_limits_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:550:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  550 |   EXPECT_FALSE(beyond->midpoint_drift_passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:551:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  551 |   EXPECT_FALSE(beyond->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:561:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  561 |   EXPECT_TRUE(demo.value().passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:562:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  562 |   EXPECT_FALSE(strict.value().passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:563:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  563 |   EXPECT_EQ(demo.value().windows[0].width_picoseconds, 500'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:564:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  564 |   EXPECT_TRUE(demo.value().windows[0].bounds_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:565:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  565 |   EXPECT_TRUE(demo.value().windows[0].width_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:569:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  569 |   EXPECT_EQ(limits.value().interval_width_picoseconds, 500'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:570:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  570 |   EXPECT_EQ(limits.value().offset_lower_picoseconds, -250'000);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:571:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  571 |   EXPECT_EQ(limits.value().offset_upper_picoseconds, 250'000);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:572:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  572 |   EXPECT_EQ(limits.value().midpoint_range_twice_picoseconds, 200'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:582:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  582 |     EXPECT_FALSE(evidence.value().passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:583:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  583 |     EXPECT_FALSE(evidence.value().windows[0].bounds_pass);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:584:17: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  584 |     EXPECT_TRUE(evidence.value().windows[0].width_pass);
+      |                 ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:589:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  589 |   EXPECT_FALSE(evidence.value().windows[0].width_pass);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:590:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  590 |   EXPECT_FALSE(evidence.value().passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:599:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  599 |   EXPECT_EQ(edge.value().midpoint_range_twice_picoseconds, 200'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:600:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  600 |   EXPECT_TRUE(edge.value().midpoint_drift_passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:601:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  601 |   EXPECT_TRUE(edge.value().passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:605:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  605 |   EXPECT_EQ(beyond.value().midpoint_range_twice_picoseconds, 200'001U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:606:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  606 |   EXPECT_TRUE(beyond.value().interval_limits_pass);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:607:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  607 |   EXPECT_FALSE(beyond.value().midpoint_drift_passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:608:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  608 |   EXPECT_FALSE(beyond.value().passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:617:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  617 |   EXPECT_TRUE(edge->passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:618:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  618 |   EXPECT_EQ(edge->midpoint_range_twice_picoseconds, 100'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:627:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  627 |   EXPECT_TRUE(defaults->passes);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:628:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  628 |   EXPECT_EQ(defaults->windows[0].width_picoseconds, 200'000U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:632:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  632 |   EXPECT_FALSE(beyond->midpoint_drift_passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:633:16: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  633 |   EXPECT_FALSE(beyond->passes);
+      |                ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:646:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  646 |     EXPECT_FALSE(wrong_count->accepted_policy_sample_count);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:647:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  647 |     EXPECT_FALSE(wrong_count->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:654:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  654 |     EXPECT_FALSE(short_span->window_span_passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:655:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  655 |     EXPECT_FALSE(short_span->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:660:15: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  660 |     EXPECT_EQ(regression->causal_regressions, 1U);
+      |               ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:661:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  661 |     EXPECT_FALSE(regression->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:665:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  665 |     EXPECT_FALSE(empty_interval->windows[0].interval_nonempty);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:666:18: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  666 |     EXPECT_FALSE(empty_interval->passes);
+      |                  ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:677:7: error: The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy' [clang-analyzer-optin.core.EnumCastOutOfRange,-warnings-as-errors]
+  677 |       static_cast<cpu_prefetch::timing::CrossCoreQualificationPolicy>(255U);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/timing/qualification.hpp:21:12: note: enum declared here
+   21 | enum class CrossCoreQualificationPolicy : std::uint8_t {
+      | ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   22 |   strict,
+      |   ~~~~~~~
+   23 |   demo_only,
+      |   ~~~~~~~~~~
+   24 |   demo_tail_only
+      |   ~~~~~~~~~~~~~~
+   25 | };
+      | ~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:677:7: note: The value '255' provided to the cast expression is not in the valid range of values for 'CrossCoreQualificationPolicy'
+  677 |       static_cast<cpu_prefetch::timing::CrossCoreQualificationPolicy>(255U);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:856:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  856 |   EXPECT_EQ(payload->first, 333U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:857:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  857 |   EXPECT_EQ(payload->second, 444U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:906:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  906 |   EXPECT_EQ(sample->request_send, 100U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:907:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  907 |   EXPECT_EQ(sample->request_receive, 101U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:908:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  908 |   EXPECT_EQ(sample->response_send, 102U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:909:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  909 |   EXPECT_EQ(sample->response_receive, 103U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:925:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  925 |   EXPECT_EQ(reply->first, 202U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/timing_model_test.cpp:926:13: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  926 |   EXPECT_EQ(reply->second, 203U);
+      |             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/q15_clock_qualification_tool_main.cpp:234:44: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+  234 |         << " strict_cross_core_passed=" << result.strict_cross_core.value().passes
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~
+Suppressed 190 warnings (190 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+66 warnings treated as errors

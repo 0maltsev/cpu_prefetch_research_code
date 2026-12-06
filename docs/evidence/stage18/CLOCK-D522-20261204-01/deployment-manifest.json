@@ -1,0 +1,32 @@
+[
+  {
+    "path": "deployment/qualify_stage18_operator_d523.py",
+    "sha256": "4310916c0ddd429ecf030edc95cbe1b00496b2db8358b29b6145ec5330f9bfdb",
+    "size_bytes": 12698
+  },
+  {
+    "path": "deployment/install_stage18_operator_d523.py",
+    "sha256": "63986d134242ad10c8e9e75f35f53660dd860e5bc7655509df08da6afd68fee2",
+    "size_bytes": 22172
+  },
+  {
+    "path": "deployment/start_stage18_service_d523.py",
+    "sha256": "ec5ea350ff81925a358da75a2c580cf93b7fa40b66bc7d346a4c45666f7f31f5",
+    "size_bytes": 9493
+  },
+  {
+    "path": "deployment/check_stage18_service_d523.py",
+    "sha256": "a7ec743acea606bf353abd55e1fb9df7e321a1e1688cad98d143f5588d5b53eb",
+    "size_bytes": 549
+  },
+  {
+    "path": "deployment/arm_stage18_restart_d523.py",
+    "sha256": "9d58a2c5c4670b4f333d95def9ffa03e07e45dd2232b891508ef99891622f8c7",
+    "size_bytes": 11885
+  },
+  {
+    "path": "deployment/capture_stage18_restart_d523.py",
+    "sha256": "935b79f004892040c0c0ebd4a9b12a1338531f7868517ee732048160460ae34e",
+    "size_bytes": 4397
+  }
+]

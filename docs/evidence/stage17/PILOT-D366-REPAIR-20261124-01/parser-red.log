@@ -1,0 +1,31 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = S180Input.ApprovedNamespacedArtifactIdsSurviveDescriptorAndPhaseParsing:S180Input.ReadOnlySizingAcceptsActualApprovedSourceIdentityGrammar
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from S180Input
+[ RUN      ] S180Input.ApprovedNamespacedArtifactIdsSurviveDescriptorAndPhaseParsing
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage17_s180_input_test.cpp:348: Failure
+Value of: parsed
+  Actual: false
+Expected: true
+formal identity is not a bounded opaque ID
+
+[  FAILED  ] S180Input.ApprovedNamespacedArtifactIdsSurviveDescriptorAndPhaseParsing (260 ms)
+[ RUN      ] S180Input.ReadOnlySizingAcceptsActualApprovedSourceIdentityGrammar
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage17_s180_input_test.cpp:362: Failure
+Value of: described
+  Actual: false
+Expected: true
+formal identity is not a bounded opaque ID
+
+[  FAILED  ] S180Input.ReadOnlySizingAcceptsActualApprovedSourceIdentityGrammar (262 ms)
+[----------] 2 tests from S180Input (523 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (523 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 2 tests, listed below:
+[  FAILED  ] S180Input.ApprovedNamespacedArtifactIdsSurviveDescriptorAndPhaseParsing
+[  FAILED  ] S180Input.ReadOnlySizingAcceptsActualApprovedSourceIdentityGrammar
+
+ 2 FAILED TESTS

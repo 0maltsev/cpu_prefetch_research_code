@@ -1,0 +1,27 @@
+{
+  "acknowledged": 0,
+  "archived": 0,
+  "attempted": 1,
+  "deeper_root_cause_established": false,
+  "files": {
+    "REPORT.md": "134e5cd5962706e0b11ef943eddbcbd1b470f9d0760ed0a6a0154db4c3f7cd87",
+    "native-metadata.json": "95d220820aabc64e41d49c4fe3d745fea0a0d6cd098b6daa697718fc41109416",
+    "read_native_metadata.py": "b80ea5854cb1bbd59df2132f3d840efdc5af9d71166c6c4e0400c15fd5a62882",
+    "read_status.py": "53e2ace60d197833f8aee642ecc9fd090bf1b430fd19f6fd2e775b15e20db7c1",
+    "stopped-status.json": "31525a8f7f2884ad878b123a30c7d77e84351c66efebedd0e6a4446c7a4a5e23"
+  },
+  "first_publication_write_failed": true,
+  "invocation": "138e3e09454a455ca91498803a82ade1",
+  "native_prestart_passed": true,
+  "native_start_grant_sent": true,
+  "observed_utc": "2026-12-04T17:51:11.710120+00:00",
+  "production_code_modified": false,
+  "q15_passed": true,
+  "raw_samples_transferred_or_deleted": false,
+  "restart_performed": false,
+  "restoration_verified": true,
+  "retained": 0,
+  "selected_clock_pairs_passed": 2,
+  "source_replay_passed": true,
+  "status": "FAILED_FIRST_CAPTURE_PUBLICATION_AND_RESTORATION_VERIFIED"
+}

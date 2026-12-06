@@ -1,0 +1,75 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 646
+    Start 646: analysis.stage18_cold_store_v4
+
+646: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_store_v4.py" "--library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so" "--zigzag-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so" "--reference-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so" "--join-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so" "--zstd" "/usr/lib/libzstd.so.1.5.7"
+646: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+646: Test timeout computed to be: 180
+646: ...................................................
+646: ----------------------------------------------------------------------
+646: Ran 51 tests in 2.085s
+646: 
+646: OK
+1/4 Test #646: analysis.stage18_cold_store_v4 ............   Passed    2.24 sec
+test 647
+    Start 647: analysis.stage18_capture_cold_lifecycle
+
+647: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_capture_cold_lifecycle_v1.py" "--library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so" "--zigzag-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so" "--reference-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so" "--join-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so" "--zstd" "/usr/lib/libzstd.so.1.5.7"
+647: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+647: Test timeout computed to be: 180
+647: ..............
+647: ----------------------------------------------------------------------
+647: Ran 14 tests in 2.487s
+647: 
+647: OK
+2/4 Test #647: analysis.stage18_capture_cold_lifecycle ...   Passed    2.65 sec
+test 793
+    Start 793: analysis.stage18_pilot_capture_v1
+
+793: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_capture_v1.py"
+793: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+793: Test timeout computed to be: 900
+793: .............
+793: ----------------------------------------------------------------------
+793: Ran 13 tests in 136.980s
+793: 
+793: OK
+3/4 Test #793: analysis.stage18_pilot_capture_v1 .........   Passed  137.41 sec
+test 794
+    Start 794: analysis.stage18_pilot_family_v1
+
+794: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_family_v1.py"
+794: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+794: Test timeout computed to be: 900
+794: ...................
+794: ----------------------------------------------------------------------
+794: Ran 19 tests in 106.050s
+794: 
+794: OK
+4/4 Test #794: analysis.stage18_pilot_family_v1 ..........   Passed  106.49 sec
+
+The following tests passed:
+	analysis.stage18_cold_store_v4
+	analysis.stage18_capture_cold_lifecycle
+	analysis.stage18_pilot_capture_v1
+	analysis.stage18_pilot_family_v1
+
+100% tests passed, 0 tests failed out of 4
+
+Label Time Summary:
+analysis     = 248.79 sec*proc (4 tests)
+archive      =   4.89 sec*proc (2 tests)
+control      = 243.90 sec*proc (2 tests)
+pilot        = 243.90 sec*proc (2 tests)
+python       = 248.79 sec*proc (4 tests)
+synthetic    = 248.79 sec*proc (4 tests)
+
+Total Test time (real) = 248.82 sec

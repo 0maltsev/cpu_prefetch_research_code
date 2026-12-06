@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/usr/bin/python3.14",
+    "-B",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-d527/tools/check_q15_runtime_codegen.py",
+    "--binary",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_runner",
+    "--mutant",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_q15_runtime_codegen_mutant",
+    "--output",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/runner_actual_q15_runtime_codegen_report.json",
+    "--gnu-objdump",
+    "/usr/bin/objdump",
+    "--llvm-objdump",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/llvm-objdump"
+  ],
+  "binary_sha256_after": "c8e8e077ea182bee82dafbc84cf0a27d7e324e684a446c115cb879dfc7e6101a",
+  "binary_sha256_before": "c8e8e077ea182bee82dafbc84cf0a27d7e324e684a446c115cb879dfc7e6101a",
+  "exit_code": 1,
+  "finished_realtime_ns": 1796414517660879115,
+  "source_metadata": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "generator": "Ninja",
+    "language_standard": "C++20",
+    "protocol_version": "2.0.0-pre.3",
+    "schema_version": "cpu-prefetch-build-metadata/1",
+    "source_dirty": false,
+    "source_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+    "source_revision_short": "9fc6e44",
+    "standard_library": "libstdc++"
+  },
+  "started_realtime_ns": 1796414514724853394
+}

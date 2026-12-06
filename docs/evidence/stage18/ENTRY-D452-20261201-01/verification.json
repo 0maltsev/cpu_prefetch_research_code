@@ -1,0 +1,57 @@
+{
+  "asan_debug_exit_code": 0,
+  "base_revision": "83ac2c39d086f771b49827a06919229157b64ffa",
+  "cases_per_mode": 16,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "c6f8e2a2decd6463bd1d7fa2bc8d6c39aa90cea9a3d48f86929c46629755487e",
+      "size_bytes": 263979
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_native_worker.hpp",
+      "sha256": "37fda716f75ba0f3fa0883e98b87065bf233e2be6caf26cddf58c99643045473",
+      "size_bytes": 1757
+    },
+    {
+      "path": "src/runner/stage18_native_worker.cpp",
+      "sha256": "614a34336548ddd232e6f0dfb4dc7f210d0c5668eb80d2442bfdf76b3f774cca",
+      "size_bytes": 25935
+    },
+    {
+      "path": "tools/stage18_native_worker_main.cpp",
+      "sha256": "433a4f894abd53be3acc69078f99cbd9d1304aebf3f9823c264c94446afbd77b",
+      "size_bytes": 826
+    },
+    {
+      "path": "tests/stage18_native_worker_peer.cpp",
+      "sha256": "8177d6003eb0393d79f1dd9bd48198a4cb732f73429f5113e74743f79ce9711e",
+      "size_bytes": 1821
+    },
+    {
+      "path": "tests/test_stage18_native_entry_v1.py",
+      "sha256": "dd3030c39ecfeed4b17c22ea3abc0776153c07c3b88484647ae43dca8011dc1b",
+      "size_bytes": 13482
+    },
+    {
+      "path": "config/schemas/stage18-native-worker-entry-v1.schema.json",
+      "sha256": "d3842a2d89105b7360644483fc077f1b1298807b545008d17a89eb0a0988423e",
+      "size_bytes": 121703
+    },
+    {
+      "path": "docs/decisions/0452-stage18-fixed-native-worker-entry.md",
+      "sha256": "4b87c33af96b333c3819cb9a786da8e4d0aa07176ae45ea0c21b737ed120e44a",
+      "size_bytes": 3495
+    }
+  ],
+  "implementation_schemas": 494,
+  "normal_exit_code": 0,
+  "operational_window_started": false,
+  "readiness_state": "BLOCKED",
+  "repository_checks_exit_code": 0,
+  "research_measurements": 0,
+  "stand_commands_read_only": true,
+  "stand_mutations": 0,
+  "static_analysis_exit_code": 0
+}

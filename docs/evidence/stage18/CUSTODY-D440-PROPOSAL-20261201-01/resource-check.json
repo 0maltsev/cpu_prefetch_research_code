@@ -1,0 +1,9 @@
+{
+  "actual_required_pilot_bytes_qualified": false,
+  "capacity_observation_only": true,
+  "complete_runtime_qualified": false,
+  "execution_authority": false,
+  "headroom_at_observation_bytes": 126547378176,
+  "observed_free_bytes": 5968360968192,
+  "proposed_quota_and_reserves_bytes": 5841813590016
+}

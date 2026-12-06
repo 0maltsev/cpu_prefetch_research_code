@@ -1,0 +1,115 @@
+{
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "LD_LIBRARY_PATH": "build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:tools",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "execution_authority": false,
+  "implementation_schemas": 463,
+  "measurements": 0,
+  "native_capture_cases": 5,
+  "normal_elapsed_seconds": 326.42,
+  "python_integration_cases": 13,
+  "repository_check_targets": [
+    "format-check",
+    "protocol-check",
+    "schema-fixture-check",
+    "canonical-check"
+  ],
+  "sanitizer_elapsed_seconds": 461.83,
+  "stand_commands": 0,
+  "targeted_static_analysis_translation_units": [
+    "src/runner/stage18_pilot_capture.cpp",
+    "src/runner/stage18_pilot_layout.cpp",
+    "tools/stage18_pilot_exact_main.cpp",
+    "tests/stage18_pilot_capture_test.cpp"
+  ],
+  "variants": [
+    {
+      "command_argv": [
+        "build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "--output-on-failure",
+        "-j2",
+        "-R",
+        "^(analysis\\.stage18_pilot_layout_v1|analysis\\.stage18_pilot_owned_sources_v1|analysis\\.stage18_pilot_sources_v1|analysis\\.stage18_pilot_input_v1|analysis\\.stage18_retained_layout_replay_v1|runner\\.s180_verified_sources_v1|analysis\\.stage18_zigzag_python|runner\\.s180_source_provenance_v1|analysis\\.stage18_pilot_stability_v1|analysis\\.stage18_byteplanes_python|analysis\\.stage18_cold_qualification_pool|analysis\\.stage18_cold_store_v4|runner\\.s180_plan_prepare_v1|analysis\\.stage18_capture_cold_lifecycle|analysis\\.stage18_cold_store_v2|analysis\\.stage18_cold_store_v3|analysis\\.stage18_reference_python|analysis\\.stage18_cold_store_v1|analysis\\.stage18_join_native_python|analysis\\.stage18_pilot_layout_bounds|analysis\\.stage18_pilot_metadata_audit_v1|analysis\\.stage18_reference_native|analysis\\.stage18_control_reader_v1|analysis\\.stage18_predictor_native_python|analysis\\.stage18_zigzag_native|analysis\\.stage18_byteplanes_native|analysis\\.stage18_join_native|analysis\\.stage18_predictor_native|analysis\\.stage18_native_memory_v1|analysis\\.stage18_join_reconstruction_v1|analysis\\.stage18_capture\\.Stage18Capture\\.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution|analysis\\.stage18_capture\\.Stage18Capture\\.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles|analysis\\.stage18_control_budget_v1|analysis\\.stage18_archive_predictor_v1|analysis\\.stage18_capture\\.Stage18Capture\\.CompleteContextIdentityIsRequiredEvenForRingPackages|analysis\\.stage18_capture\\.Stage18Capture\\.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement|analysis\\.stage18_capture\\.Stage18Capture\\.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation|analysis\\.stage18_owned_sources\\.Stage18PilotSources\\.AllEighteenWindowsAndEightBlocksLoadGoldenAndPreserveOffsets|analysis\\.stage18_owned_sources\\.Stage18PilotSources\\.AggregateTransientBudgetRejectsOneByteBelowExactBoundary|analysis\\.stage18_owned_sources\\.Stage18PilotSources\\.WritableSourceAndInvalidContextOrWindowRefuse|analysis\\.stage18_owned_sources\\.Stage18PilotSources\\.BothOriginalEmptyArtifactsRemainEmpty|analysis\\.stage18_owned_sources\\.Stage18PilotSources\\.ReservedPhysicalAliasesAndPhaseAliasesRefuse|analysis\\.stage18_owned_sources\\.Stage18PilotSources\\.HashExtentOriginAndExpiredDeadlineRefuse|analysis\\.stage18_owned_sources\\.Stage18PilotSources\\.ChecksSecondDescriptorBeforeReadingFirstSource|analysis\\.stage18_owned_sources\\.Stage18PilotSources\\.SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy|analysis\\.stage18_pilot_exact_v1)$"
+      ],
+      "exit_code": 0,
+      "log": "regression-reviewed.log",
+      "tests": [
+        "analysis.stage18_pilot_layout_v1",
+        "analysis.stage18_pilot_owned_sources_v1",
+        "analysis.stage18_pilot_sources_v1",
+        "analysis.stage18_pilot_input_v1",
+        "analysis.stage18_retained_layout_replay_v1",
+        "runner.s180_verified_sources_v1",
+        "analysis.stage18_zigzag_python",
+        "runner.s180_source_provenance_v1",
+        "analysis.stage18_pilot_stability_v1",
+        "analysis.stage18_byteplanes_python",
+        "analysis.stage18_cold_qualification_pool",
+        "analysis.stage18_cold_store_v4",
+        "runner.s180_plan_prepare_v1",
+        "analysis.stage18_capture_cold_lifecycle",
+        "analysis.stage18_cold_store_v2",
+        "analysis.stage18_cold_store_v3",
+        "analysis.stage18_reference_python",
+        "analysis.stage18_cold_store_v1",
+        "analysis.stage18_join_native_python",
+        "analysis.stage18_pilot_layout_bounds",
+        "analysis.stage18_pilot_metadata_audit_v1",
+        "analysis.stage18_reference_native",
+        "analysis.stage18_control_reader_v1",
+        "analysis.stage18_predictor_native_python",
+        "analysis.stage18_zigzag_native",
+        "analysis.stage18_byteplanes_native",
+        "analysis.stage18_join_native",
+        "analysis.stage18_predictor_native",
+        "analysis.stage18_native_memory_v1",
+        "analysis.stage18_join_reconstruction_v1",
+        "analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution",
+        "analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles",
+        "analysis.stage18_control_budget_v1",
+        "analysis.stage18_archive_predictor_v1",
+        "analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages",
+        "analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement",
+        "analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation",
+        "analysis.stage18_owned_sources.Stage18PilotSources.AllEighteenWindowsAndEightBlocksLoadGoldenAndPreserveOffsets",
+        "analysis.stage18_owned_sources.Stage18PilotSources.AggregateTransientBudgetRejectsOneByteBelowExactBoundary",
+        "analysis.stage18_owned_sources.Stage18PilotSources.WritableSourceAndInvalidContextOrWindowRefuse",
+        "analysis.stage18_owned_sources.Stage18PilotSources.BothOriginalEmptyArtifactsRemainEmpty",
+        "analysis.stage18_owned_sources.Stage18PilotSources.ReservedPhysicalAliasesAndPhaseAliasesRefuse",
+        "analysis.stage18_owned_sources.Stage18PilotSources.HashExtentOriginAndExpiredDeadlineRefuse",
+        "analysis.stage18_owned_sources.Stage18PilotSources.ChecksSecondDescriptorBeforeReadingFirstSource",
+        "analysis.stage18_owned_sources.Stage18PilotSources.SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy",
+        "analysis.stage18_pilot_exact_v1"
+      ],
+      "variant": "normal"
+    },
+    {
+      "command_argv": [
+        "build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/asan-ubsan-gcc",
+        "--output-on-failure",
+        "-j1",
+        "-R",
+        "^(analysis\\.stage18_capture\\.Stage18Capture\\.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution|analysis\\.stage18_capture\\.Stage18Capture\\.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles|analysis\\.stage18_capture\\.Stage18Capture\\.CompleteContextIdentityIsRequiredEvenForRingPackages|analysis\\.stage18_capture\\.Stage18Capture\\.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation|analysis\\.stage18_capture\\.Stage18Capture\\.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement|analysis\\.stage18_pilot_layout_bounds|analysis\\.stage18_pilot_exact_v1)$"
+      ],
+      "exit_code": 0,
+      "log": "sanitizer-tests.log",
+      "tests": [
+        "analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution",
+        "analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles",
+        "analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages",
+        "analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation",
+        "analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement",
+        "analysis.stage18_pilot_layout_bounds",
+        "analysis.stage18_pilot_exact_v1"
+      ],
+      "variant": "asan_ubsan"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "access_requirement_waived": false,
+  "account": null,
+  "assignment_approval_owner_answer": "just approve it",
+  "assignment_approved": true,
+  "authenticated_identity_verified": false,
+  "designated_name": "oleg",
+  "designation_owner_answer": "oleg",
+  "execution_authority": false,
+  "independence_verified": false,
+  "readiness_state": "BLOCKED",
+  "recorded_at_utc": "2026-11-30T21:49:58.868299+00:00",
+  "restricted_access_verified": false,
+  "review_completed": false,
+  "schema_version": "cpu-prefetch-stage18-reviewer-designation/1",
+  "signature_claimed": false,
+  "signing_key": null,
+  "source_commit": "44d942b39400e1ac6d078343ca1be51a0ea9e224"
+}

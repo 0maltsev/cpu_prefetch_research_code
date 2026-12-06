@@ -1,0 +1,50 @@
+{
+  "approved_demo": {
+    "path": "config/stage18/approved-demo-d463-d464-v2.json",
+    "sha256": "e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef0956659212e7",
+    "size_bytes": 3021
+  },
+  "automatic_retry": false,
+  "complete_blocks": 2,
+  "complete_measured_eta_before_start_required": true,
+  "control": {
+    "actual_prestate": null,
+    "actual_prestate_must_be_observed": true,
+    "path": "/proc/sys/vm/compact_unevictable_allowed",
+    "requested_value": 0
+  },
+  "durable_restoration_before_lease_clear": true,
+  "empirical_qualification_authority": false,
+  "exclusive_existing_lease": "/run/cpu-prefetch-locked-compaction-v1.lease",
+  "execution_authority": false,
+  "extension_or_topup": false,
+  "full_qhcb8_authority": false,
+  "historical_data_changes": false,
+  "keep_actual_low_or_undefined_neff": true,
+  "keep_page_location_numa_and_observation_failure_gates": true,
+  "keep_phase_control_readbacks": true,
+  "maximum_captures": 360,
+  "measurement_seconds": 1,
+  "operational_cap_seconds": 345600,
+  "operational_window_start_authority": false,
+  "owner_approved": false,
+  "predecessor_method": {
+    "path": "docs/decisions/0333-s180-locked-compaction-extension-proposal.md",
+    "sha256": "59f230259b7ec63c9eb995b45116aaa9261b8ebb975991e37e4742dbe1c3261a",
+    "size_bytes": 3788
+  },
+  "proposal_id": "D482-DEMO360-LOCKED-COMPACTION-v1",
+  "reap_owned_workers_before_restoration": true,
+  "recovery_seconds": 60,
+  "restore_exact_observed_prestate": true,
+  "schema_version": "cpu-prefetch-stage18-demo-locked-compaction-proposal/1",
+  "scope": "SINGLE_D463_D464_V2_EXPLORATORY_DEMO360_FAMILY",
+  "settings_per_block": 180,
+  "source_generation_authority": false,
+  "stage17_rerun_authority": false,
+  "state": "PROPOSED_REQUIRES_OWNER_SCIENTIFIC_DECISION",
+  "storage_release_authority": false,
+  "supervised_stop_post_required": true,
+  "unknown_ownership_leaves_lease_quarantined": true,
+  "warmup_seconds": 5
+}

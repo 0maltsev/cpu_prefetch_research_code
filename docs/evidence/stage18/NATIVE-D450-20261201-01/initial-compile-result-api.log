@@ -1,0 +1,49 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.4s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+[1/11] Building CXX object CMakeFiles/cpu_prefetch_foundation.dir/src/repository_info.cpp.o
+[2/11] Linking CXX static library libcpu_prefetch_foundation.a
+[3/11] Building CXX object CMakeFiles/cpu_prefetch_stage18_directory_sink.dir/src/runner/stage18_directory_sink.cpp.o
+FAILED: [code=1] CMakeFiles/cpu_prefetch_stage18_directory_sink.dir/src/runner/stage18_directory_sink.cpp.o 
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++  -I/home/omaltsev/research/cpu_prefetch_research_code/include -I/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/generated/include -g -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -MD -MT CMakeFiles/cpu_prefetch_stage18_directory_sink.dir/src/runner/stage18_directory_sink.cpp.o -MF CMakeFiles/cpu_prefetch_stage18_directory_sink.dir/src/runner/stage18_directory_sink.cpp.o.d -o CMakeFiles/cpu_prefetch_stage18_directory_sink.dir/src/runner/stage18_directory_sink.cpp.o -c /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_directory_sink.cpp
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_directory_sink.cpp:1:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_directory_sink.hpp:30:8: error: ‘optional’ in namespace ‘std’ does not name a template type
+   30 |   std::optional<std::uint64_t> last_;
+      |        ^~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_directory_sink.hpp:5:1: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
+    4 | #include <thread>
+  +++ |+#include <optional>
+    5 | 
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_directory_sink.cpp: In member function ‘void cpu_prefetch::runner::stage18::PilotDirectorySink::guard()’:
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_directory_sink.cpp:105:10: error: ‘last_’ was not declared in this scope
+  105 |   need((!last_ || current >= *last_) && current < limits_.deadline_monotonic_ns,
+      |          ^~~~~
+In file included from /home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/memory:80,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:5,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/json.hpp:12,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage17_fixed_action.hpp:4,
+                 from /home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/runner/stage18_directory_sink.hpp:3:
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/unique_ptr.h: In instantiation of ‘std::__detail::__unique_ptr_t<_Tp> std::make_unique(_Args&& ...) [with _Tp = unique_ptr<cpu_prefetch::runner::stage18::PilotDirectorySink>; _Args = {const unique_ptr<cpu_prefetch::runner::stage18::PilotDirectorySink, default_delete<cpu_prefetch::runner::stage18::PilotDirectorySink> >&}; __detail::__unique_ptr_t<_Tp> = __detail::__unique_ptr_t<unique_ptr<cpu_prefetch::runner::stage18::PilotDirectorySink> >]’:
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:69:63:   required from ‘cpu_prefetch::protocol::Result<T>::Result(const T&) [with T = std::unique_ptr<cpu_prefetch::runner::stage18::PilotDirectorySink>]’
+   69 |   explicit Result(const T& value) : value_(std::make_unique<T>(value)) {}
+      |                                            ~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/include/cpu_prefetch/protocol/validation.hpp:44:58:   required from ‘static cpu_prefetch::protocol::Result<T> cpu_prefetch::protocol::Result<T>::success(const T&) [with T = std::unique_ptr<cpu_prefetch::runner::stage18::PilotDirectorySink>; cpu_prefetch::protocol::Result<T> = cpu_prefetch::protocol::Result<std::unique_ptr<cpu_prefetch::runner::stage18::PilotDirectorySink> >]’
+   44 |   static auto success(const T& value) -> Result { return Result(value); }
+      |                                                          ^~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_directory_sink.cpp:85:74:   required from here
+   85 |     return protocol::Result<std::unique_ptr<PilotDirectorySink>>::success(
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+   86 |         std::move(sink));
+      |         ~~~~~~~~~~~~~~~~                                                  
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/unique_ptr.h:1086:30: error: use of deleted function ‘std::unique_ptr<_Tp, _Dp>::unique_ptr(const std::unique_ptr<_Tp, _Dp>&) [with _Tp = cpu_prefetch::runner::stage18::PilotDirectorySink; _Dp = std::default_delete<cpu_prefetch::runner::stage18::PilotDirectorySink>]’
+ 1086 |     { return unique_ptr<_Tp>(new _Tp(std::forward<_Args>(__args)...)); }
+      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/unique_ptr.h:524:7: note: declared here
+  524 |       unique_ptr(const unique_ptr&) = delete;
+      |       ^~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/include/c++/16.1.1/bits/unique_ptr.h:1086:30: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+ 1086 |     { return unique_ptr<_Tp>(new _Tp(std::forward<_Args>(__args)...)); }
+      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[4/11] Building CXX object CMakeFiles/cpu_prefetch_stage18_source_channel.dir/src/runner/stage18_source_channel.cpp.o
+ninja: build stopped: subcommand failed.

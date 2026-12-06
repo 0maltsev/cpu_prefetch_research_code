@@ -1,0 +1,5 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/d522-native-tsan
+ninja: no work to do.

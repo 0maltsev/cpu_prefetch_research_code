@@ -1,0 +1,32 @@
+{
+  "documents": [
+    {
+      "path": "docs/decisions/0433-stage18-prospective-recovery-order-proposal.md",
+      "sha256": "a8e80350c568f901f51c194b7a7aa4a1dce4946e3398e15b3cae85fc90c4de9f",
+      "size_bytes": 6466
+    },
+    {
+      "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-RECOVERY-ORDER-v1.md",
+      "sha256": "371471dbdb2a521283072002191f3e945ebae323fae05f1e7e466cc267b81451",
+      "size_bytes": 2986
+    }
+  ],
+  "execution_authority": false,
+  "owner_approved": false,
+  "profiles": [
+    {
+      "canonical_sha256": "1a83c806ca55b5f012a4a82150fe53d939e1080484284cf43760b61b336fdec2",
+      "profile_id": "BASELINE_H0_THEN_APPLY"
+    },
+    {
+      "canonical_sha256": "bb180802bea81883073c6333df9766c05a47a3548d95cc345d6c5b65a7a01880",
+      "profile_id": "APPLY_THEN_RECOVER_TARGET"
+    }
+  ],
+  "proposal": {
+    "path": "config/stage18/proposals/d433-recovery-order-v1.json",
+    "sha256": "f84fa7356ae8e73dd851602b028f3e829161966e6218bc15d928a7e589052fd8",
+    "size_bytes": 12339
+  },
+  "selected_profile": null
+}

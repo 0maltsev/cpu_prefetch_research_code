@@ -1,0 +1,65 @@
+{
+  "authoritative_source_or_native_build_image_removed": false,
+  "engineering_reports_and_scripts_retained": true,
+  "files": [
+    {
+      "path": "build/d446-package/images/join.so",
+      "sha256": "0d6f1a324ad37287d044c83ce7b571590a1477a1bb280649d03e8d4c45dd8754",
+      "size_bytes": 42168
+    },
+    {
+      "path": "build/d446-package/images/predictor.so",
+      "sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+      "size_bytes": 43544
+    },
+    {
+      "path": "build/d446-package/images/reference-join.so",
+      "sha256": "274d273979a8c6a8d2e82cffb4d734ae340a1ee78124c484ed6ca80ae7ad3cb3",
+      "size_bytes": 62144
+    },
+    {
+      "path": "build/d446-package/images/reference.so",
+      "sha256": "a18e7190b1a680b058fd6244ff323b9102b5d8ca397760ca634e39071d1b371c",
+      "size_bytes": 32192
+    },
+    {
+      "path": "build/d446-package/images/zigzag.so",
+      "sha256": "317390e9a5b7398a76c8e8239f1fefb9218dd4c7fef9cc060b8974197c248f37",
+      "size_bytes": 43448
+    },
+    {
+      "path": "build/d446-package/launch.py",
+      "sha256": "94713c7c3fe7248d7ed622993bed4747fdf5cebb16bd56efcb60dccad50cc8b6",
+      "size_bytes": 2793
+    },
+    {
+      "path": "build/d446-package/probe.py",
+      "sha256": "8b16954ac883fa25435e8c055c7eace254f996a8e2aa37c104b5f13d329d6401",
+      "size_bytes": 14424
+    },
+    {
+      "path": "build/d446-package/source.tar.gz",
+      "sha256": "a77f7ec34a707d20ae458c2b72e13380d27565d686dcf023d135b70a34da65f3",
+      "size_bytes": 36920741
+    },
+    {
+      "path": "build/d446-package/package-manifest.json",
+      "sha256": "94f3641b976093a8f0c9616de2489c85e5eb7728627c940e1c60e06c530f835c",
+      "size_bytes": 327729
+    },
+    {
+      "path": "build/d446-source.tar.gz",
+      "sha256": "a77f7ec34a707d20ae458c2b72e13380d27565d686dcf023d135b70a34da65f3",
+      "size_bytes": 36920741
+    },
+    {
+      "path": "build/d446-bundle.tar.gz",
+      "sha256": "11483e30326a8676319386decea15140d96b4ce7b3e4bb0a4e572f64f86e9fb6",
+      "size_bytes": 36791065
+    }
+  ],
+  "removed_bytes": 111200989,
+  "research_raw_data_on_pc": false,
+  "stand_package_retained": true,
+  "status": "VERIFIED_REDUNDANT_PC_CODE_PACKAGES_REMOVED"
+}

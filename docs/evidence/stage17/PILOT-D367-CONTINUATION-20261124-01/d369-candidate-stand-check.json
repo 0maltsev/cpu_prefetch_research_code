@@ -1,0 +1,63 @@
+{
+  "actual_frozen_declarations_verified": 3,
+  "actual_local_audit": {
+    "path": "/opt/cpu-prefetch-s180-common-0919b87-1/inputs/d342-local-audit.json",
+    "sha256": "36b26846c28842645346d3e67959c8a0d7e1a00ea5dfbaeaf2b9bad0f6534311",
+    "size_bytes": 12165984
+  },
+  "candidate_root": "/opt/cpu-prefetch-s180-service-repair-1248201-1",
+  "declared_software_path_seam": "PACKAGE points to read-only candidate for authentication inspection only",
+  "execution_authority": false,
+  "failed_operator": {
+    "ActiveState": "failed",
+    "ControlPID": "0",
+    "MainPID": "0",
+    "NRestarts": "0"
+  },
+  "hardware_writes": 0,
+  "pilot_captures_collected": 0,
+  "production_package_or_units_modified": false,
+  "profile_files": 44,
+  "profile_sha256": "f47402f5a461c1faca70b5de8fa7d744ea4013160f27ff60bd02dead72b1cbfd",
+  "qualification_performed": false,
+  "review": {
+    "execution_authority": false,
+    "frozen_local_antecedent_only": true,
+    "global_unused_claim": false,
+    "namespace_registration_performed": false,
+    "original_checked_files": 36946,
+    "original_checked_inventory_sha256": "511f10009712ba4f01dbf7768bc48c5cd907a1cdd483af82acdd362d266a3b4f",
+    "original_observed_at_utc": "2026-11-23T13:03:38.567835+00:00",
+    "original_status": "FAIL",
+    "phase18_authority": false,
+    "recognized_prospective_declarations": [
+      {
+        "classification": "EXACT_SOFTWARE_SIZING_WITHOUT_ORIGINAL_SOURCES",
+        "relative_path": "docs/evidence/stage17/PILOT-D326-RESOURCES-20261122-01/bounded-sizing.json",
+        "sha256": "f7d1f971f49fd1efbda1a4a83eab88fa85c5377d00c194a3242c4bedcdf3088f",
+        "size_bytes": 3061798
+      },
+      {
+        "classification": "EXACT_SOFTWARE_SIZING_WITHOUT_ORIGINAL_SOURCES",
+        "relative_path": "docs/evidence/stage17/PILOT-D329-ENVIRONMENT-20261123-01/managed-sizing-v2.json",
+        "sha256": "0269ca1d6fd598d41d3bfce0d7139f7852591a8affe5deb1203789fea7e35448",
+        "size_bytes": 3071698
+      },
+      {
+        "classification": "EXACT_SOFTWARE_SIZING_WITHOUT_ORIGINAL_SOURCES",
+        "relative_path": "docs/evidence/stage17/PILOT-D334-COMPACTION-INTEGRATION-20261123-01/d333-sizing-v3.json",
+        "sha256": "2f33f33a070be20f2c6a00f86a51f52c1912bb4393113178a95431b247e1cc86",
+        "size_bytes": 3098878
+      }
+    ],
+    "schema_version": "cpu-prefetch-stage17-s180-reviewed-local-history/1",
+    "selected_history_reviewed": true,
+    "source_generation_performed": false,
+    "unrecognized_consumption_matches": 0
+  },
+  "source_generation_repeated": false,
+  "source_payload_bytes_read": 0,
+  "source_revision": "1248201bd5f53f29f39a57f1f1a5f40cd89221b9",
+  "status": "D369_RELOCATED_DECLARATION_CANDIDATE_AUTHENTICATION_PASSED",
+  "window_restarted": false
+}

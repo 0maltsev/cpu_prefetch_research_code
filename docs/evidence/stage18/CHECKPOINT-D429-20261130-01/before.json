@@ -1,0 +1,12 @@
+{
+  "base_revision": "e2c9c54",
+  "checkpoint_integration_module_absent_at_base": true,
+  "evidence_kind": "SOURCE_API_ABSENCE_NOT_A_CLAIMED_FAILING_TEST",
+  "command": [
+    "git",
+    "cat-file",
+    "-e",
+    "e2c9c54:tools/stage18_pilot_checkpoint_v1.py"
+  ],
+  "exit_code": 128
+}

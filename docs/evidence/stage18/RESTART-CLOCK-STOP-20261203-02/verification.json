@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "2f58e0cb02b35712efdd6ac08ad5f256ebea3f165a29a63cfabfa1032af0c721",
+      "size_bytes": 3393
+    },
+    {
+      "path": "stopped-status.json",
+      "sha256": "3ea5249411e2b79c9224709ce2c6736f17a8698ba989be57877c196d1b7e181a",
+      "size_bytes": 20543
+    }
+  ],
+  "production_changed": false,
+  "restarted": false,
+  "verdict": "STOPPED_NEAR_CLOCK_TAIL_LIMIT_NO_COLLECTION"
+}

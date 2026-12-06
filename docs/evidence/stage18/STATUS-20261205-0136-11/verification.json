@@ -1,0 +1,20 @@
+{
+  "acknowledged_captures": 0,
+  "artifacts": {
+    "REPORT.md": "c71d82bf38aa68d7404f816e312de4517b1b1d3ebfccfedc640435a2f9fac0f9",
+    "observed-status.json": "34dd6c6f82928eb0402c7dfe2aaf999fa846df60c3e142200de91dd37725f167",
+    "read_replay_processes.py": "2eff16ff79777c989d3cb059a4ea42ae49049e718e592739836c2f6884f4d55f",
+    "read_status.py": "9e563a9ee09ff2b38c0806fa1bbf7a56e47faa30482920a8e092bbd8037949aa",
+    "replay-processes.json": "852c905f779774adc945c40eceb7e68f8b5a4f820dea5e9edbc9d0d7bcde169c",
+    "verify_status.py": "1070a14d9c4e2afff686599aabcb431f0f1e39588250b6023e1a34b630db4cb6"
+  },
+  "invocation": "61ef33ece33f48899d8cc17b22374b17",
+  "live_authority": false,
+  "live_qualification_pending": true,
+  "observed_utc": "2026-12-04T22:37:08.575636+00:00",
+  "repair_performed": false,
+  "restart_performed": false,
+  "runnable_replay_workers": 16,
+  "source_files": 216,
+  "status": "ACTIVE_SOURCE_REPLAY_VERIFIED"
+}

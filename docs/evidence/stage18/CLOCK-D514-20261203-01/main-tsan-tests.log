@@ -1,0 +1,76 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 32 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 21 tests from Q15ClockPairQualification
+[ RUN      ] Q15ClockPairQualification.ExchangeConversionUsesSharedOriginAndPicoseconds
+[       OK ] Q15ClockPairQualification.ExchangeConversionUsesSharedOriginAndPicoseconds (0 ms)
+[ RUN      ] Q15ClockPairQualification.ExchangeConversionChecksEveryTimestamp
+[       OK ] Q15ClockPairQualification.ExchangeConversionChecksEveryTimestamp (0 ms)
+[ RUN      ] Q15ClockPairQualification.ConvertedIntervalsRetainPublishedPicosecondSemantics
+[       OK ] Q15ClockPairQualification.ConvertedIntervalsRetainPublishedPicosecondSemantics (0 ms)
+[ RUN      ] Q15ClockPairQualification.DelayedFirstWindowAnchorsLaterStartsToActualCapture
+[       OK ] Q15ClockPairQualification.DelayedFirstWindowAnchorsLaterStartsToActualCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.UndelayedFirstWindowRetainsNominalTargets
+[       OK ] Q15ClockPairQualification.UndelayedFirstWindowRetainsNominalTargets (0 ms)
+[ RUN      ] Q15ClockPairQualification.CrossCoreDiagnosticsRetainWindowStartsAndGateDetails
+[       OK ] Q15ClockPairQualification.CrossCoreDiagnosticsRetainWindowStartsAndGateDetails (0 ms)
+[ RUN      ] Q15ClockPairQualification.MaximumCrossCoreDiagnosticsFitReservedConsoleHeadroom
+[       OK ] Q15ClockPairQualification.MaximumCrossCoreDiagnosticsFitReservedConsoleHeadroom (0 ms)
+[ RUN      ] Q15ClockPairQualification.MissingCrossCoreEvidenceProducesNoInventedDiagnostics
+[       OK ] Q15ClockPairQualification.MissingCrossCoreEvidenceProducesNoInventedDiagnostics (0 ms)
+[ RUN      ] Q15ClockPairQualification.ConvertedIntervalsRejectExcessiveOffset
+[       OK ] Q15ClockPairQualification.ConvertedIntervalsRejectExcessiveOffset (0 ms)
+[ RUN      ] Q15ClockPairQualification.MissingInitiatorExchangeInvalidatesWholeCapture
+[       OK ] Q15ClockPairQualification.MissingInitiatorExchangeInvalidatesWholeCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.OverflowInvalidatesWholeCapture
+[       OK ] Q15ClockPairQualification.OverflowInvalidatesWholeCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.BothResponderFailuresInvalidateWholeCapture
+[       OK ] Q15ClockPairQualification.BothResponderFailuresInvalidateWholeCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.TimeoutCannotBecomeAPassingZeroExchange
+[       OK ] Q15ClockPairQualification.TimeoutCannotBecomeAPassingZeroExchange (0 ms)
+[ RUN      ] Q15ClockPairQualification.PreparationAndSamplingAreIsolatedFromPeerAnalysis
+[       OK ] Q15ClockPairQualification.PreparationAndSamplingAreIsolatedFromPeerAnalysis (61 ms)
+[ RUN      ] Q15ClockPairQualification.EarlyPreparationFailureDropsBothBarriers
+[       OK ] Q15ClockPairQualification.EarlyPreparationFailureDropsBothBarriers (0 ms)
+[ RUN      ] Q15ClockPairQualification.FailureAfterPreparationDropsSamplingBarrier
+[       OK ] Q15ClockPairQualification.FailureAfterPreparationDropsSamplingBarrier (0 ms)
+[ RUN      ] Q15ClockPairQualification.RealTwoThreadRunOnNearPairCompletesWithNoFailuresOrRegressions
+[       OK ] Q15ClockPairQualification.RealTwoThreadRunOnNearPairCompletesWithNoFailuresOrRegressions (466 ms)
+[ RUN      ] Q15ClockPairQualification.PinningFailsClosedForACpuOutsideTheAffinityRange
+[       OK ] Q15ClockPairQualification.PinningFailsClosedForACpuOutsideTheAffinityRange (27 ms)
+[ RUN      ] Q15ClockPairQualification.InvalidProducerDropsBothBarriers
+[       OK ] Q15ClockPairQualification.InvalidProducerDropsBothBarriers (23 ms)
+[ RUN      ] Q15ClockPairQualification.BothInvalidCpusDropBothBarriers
+[       OK ] Q15ClockPairQualification.BothInvalidCpusDropBothBarriers (0 ms)
+[ RUN      ] Q15ClockPairQualification.RegisteredV5PairCompletesBothCapturePhases
+[       OK ] Q15ClockPairQualification.RegisteredV5PairCompletesBothCapturePhases (448 ms)
+[----------] 21 tests from Q15ClockPairQualification (1029 ms total)
+
+[----------] 11 tests from TimingCrossCoreExchange
+[ RUN      ] TimingCrossCoreExchange.AtomicSlotsAreAlwaysLockFreeAndCacheLineSeparated
+[       OK ] TimingCrossCoreExchange.AtomicSlotsAreAlwaysLockFreeAndCacheLineSeparated (0 ms)
+[ RUN      ] TimingCrossCoreExchange.SlotWaitForReturnsAlreadyPublishedPayloadWithoutSpinning
+[       OK ] TimingCrossCoreExchange.SlotWaitForReturnsAlreadyPublishedPayloadWithoutSpinning (0 ms)
+[ RUN      ] TimingCrossCoreExchange.InitiatorTimesOutWhenResponderNeverAnswers
+[       OK ] TimingCrossCoreExchange.InitiatorTimesOutWhenResponderNeverAnswers (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveWaitIsOptInAndPreservesLegacyInitializers
+[       OK ] TimingCrossCoreExchange.ActiveWaitIsOptInAndPreservesLegacyInitializers (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveFallbackReceivesDeterministicallyDelayedPayload
+[       OK ] TimingCrossCoreExchange.ActiveFallbackReceivesDeterministicallyDelayedPayload (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveFallbackTimesOutAtTheSameWallTickBoundary
+[       OK ] TimingCrossCoreExchange.ActiveFallbackTimesOutAtTheSameWallTickBoundary (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveWaitWithoutWallBudgetStillFailsImmediately
+[       OK ] TimingCrossCoreExchange.ActiveWaitWithoutWallBudgetStillFailsImmediately (0 ms)
+[ RUN      ] TimingCrossCoreExchange.ActiveFallbackSupportsBothExchangeEndpoints
+[       OK ] TimingCrossCoreExchange.ActiveFallbackSupportsBothExchangeEndpoints (0 ms)
+[ RUN      ] TimingCrossCoreExchange.SlotWaitForSurvivesADelayedPublishViaWallClockFallback
+[       OK ] TimingCrossCoreExchange.SlotWaitForSurvivesADelayedPublishViaWallClockFallback (30 ms)
+[ RUN      ] TimingCrossCoreExchange.SlotWaitForStillTimesOutWhenPeerNeverPublishesWithinMaxWaitTicks
+[       OK ] TimingCrossCoreExchange.SlotWaitForStillTimesOutWhenPeerNeverPublishesWithinMaxWaitTicks (30 ms)
+[ RUN      ] TimingCrossCoreExchange.TwoThreadsCompleteManyCausallyOrderedRoundTripsInBothDirections
+[       OK ] TimingCrossCoreExchange.TwoThreadsCompleteManyCausallyOrderedRoundTripsInBothDirections (8 ms)
+[----------] 11 tests from TimingCrossCoreExchange (69 ms total)
+
+[----------] Global test environment tear-down
+[==========] 32 tests from 2 test suites ran. (1099 ms total)
+[  PASSED  ] 32 tests.

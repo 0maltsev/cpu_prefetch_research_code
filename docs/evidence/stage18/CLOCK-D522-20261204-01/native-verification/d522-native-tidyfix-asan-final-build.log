@@ -1,0 +1,4 @@
+[1/4] Building CXX object CMakeFiles/cpu_prefetch_timing_tests.dir/tests/timing_model_test.cpp.o
+[2/4] Linking CXX executable cpu_prefetch_timing_tests
+[3/4] Building CXX object CMakeFiles/cpu_prefetch_q15_clock_pair_qualification_tests.dir/tests/q15_clock_pair_qualification_test.cpp.o
+[4/4] Linking CXX executable cpu_prefetch_q15_clock_pair_qualification_tests

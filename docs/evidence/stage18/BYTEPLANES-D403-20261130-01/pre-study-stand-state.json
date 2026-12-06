@@ -1,0 +1,12 @@
+{
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "filesystem": {
+    "available": 5968930242560,
+    "free": 6352120283136,
+    "total": 7601879351296
+  },
+  "units": [
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n",
+    "ActiveState=inactive\nMainPID=0\nResult=success\nNRestarts=0\n"
+  ]
+}

@@ -1,0 +1,22 @@
+[1/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_reference_decoder_native_v1.cpp.
+16 warnings generated.
+[2/2] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_reference_decoder_native_test.cpp.
+45 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_reference_decoder_native_v1.cpp:23:28: error: 2 adjacent parameters of 'cpu_prefetch_stage18_reference_decode_v1' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters,-warnings-as-errors]
+   23 |     std::size_t row_bytes, std::uint32_t worker, std::uint64_t origin) noexcept {
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_reference_decoder_native_v1.cpp:23:42: note: the first parameter in the range is 'worker'
+   23 |     std::size_t row_bytes, std::uint32_t worker, std::uint64_t origin) noexcept {
+      |                                          ^~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_reference_decoder_native_v1.cpp:23:64: note: the last parameter in the range is 'origin'
+   23 |     std::size_t row_bytes, std::uint32_t worker, std::uint64_t origin) noexcept {
+      |                                                                ^~~~~~
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_reference_decoder_native_v1.cpp:23:28: note: 
+   23 |     std::size_t row_bytes, std::uint32_t worker, std::uint64_t origin) noexcept {
+      |                            ^
+/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_reference_decoder_native_v1.cpp:23:50: note: 'std::uint32_t' and 'std::uint64_t' may be implicitly converted: 'std::uint32_t' (as 'unsigned int') -> 'std::uint64_t' (as 'unsigned long'), 'std::uint64_t' (as 'unsigned long') -> 'std::uint32_t' (as 'unsigned int')
+   23 |     std::size_t row_bytes, std::uint32_t worker, std::uint64_t origin) noexcept {
+      |                                                  ^
+Suppressed 46 warnings (44 in non-user code, 2 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+1 warning treated as error

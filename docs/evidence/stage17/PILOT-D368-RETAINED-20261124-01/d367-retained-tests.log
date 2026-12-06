@@ -1,0 +1,225 @@
+test_changed_bank_metadata_rejected_without_reading_payloads (test_stage17_s180_retained_bank_v1.RetainedTests.test_changed_bank_metadata_rejected_without_reading_payloads) ... ERROR
+test_changed_payload_epoch_after_verification_latches_owner (test_stage17_s180_retained_bank_v1.RetainedTests.test_changed_payload_epoch_after_verification_latches_owner) ... ERROR
+test_corrupted_original_payload_fails_independent_check_and_cannot_retry (test_stage17_s180_retained_bank_v1.RetainedTests.test_corrupted_original_payload_fails_independent_check_and_cannot_retry) ... ERROR
+test_four_hour_cap_and_closed_owner_reject (test_stage17_s180_retained_bank_v1.RetainedTests.test_four_hour_cap_and_closed_owner_reject) ... ERROR
+test_one_independent_verification_yields_sealed_sources_with_original_paths (test_stage17_s180_retained_bank_v1.RetainedTests.test_one_independent_verification_yields_sealed_sources_with_original_paths) ... ERROR
+test_reports_and_foreign_process_cannot_create_or_use_retained_owner (test_stage17_s180_retained_bank_v1.RetainedTests.test_reports_and_foreign_process_cannot_create_or_use_retained_owner) ... ERROR
+test_retained_metadata_never_claims_provenance_or_regenerates (test_stage17_s180_retained_bank_v1.RetainedTests.test_retained_metadata_never_claims_provenance_or_regenerates) ... ERROR
+test_retained_namespace_never_issues_generation_permit (test_stage17_s180_retained_bank_v1.RetainedTests.test_retained_namespace_never_issues_generation_permit) ... ERROR
+test_second_generation_or_reuse_never_creates_new_sources (test_stage17_s180_retained_bank_v1.RetainedTests.test_second_generation_or_reuse_never_creates_new_sources) ... ERROR
+test_unknown_bank_member_and_partial_old_hardware_state_reject (test_stage17_s180_retained_bank_v1.RetainedTests.test_unknown_bank_member_and_partial_old_hardware_state_reject) ... ERROR
+
+======================================================================
+ERROR: test_changed_bank_metadata_rejected_without_reading_payloads (test_stage17_s180_retained_bank_v1.RetainedTests.test_changed_bank_metadata_rejected_without_reading_payloads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py", line 27, in setUp
+    fixtures.AuthorTests.setUp(self);self.owner.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 68, in setUp
+    self.setUp_namespace();self.owner=self.reserve()
+                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 54, in reserve
+    args.update(changes);owner=admission.reserve(**args);self.addCleanup(owner.close);return owner
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 356, in reserve
+    require(os.geteuid()==0,'qualified root owner required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 52, in require
+    if not value:raise NamespaceError('S180 namespaces: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: qualified root owner required
+
+======================================================================
+ERROR: test_changed_payload_epoch_after_verification_latches_owner (test_stage17_s180_retained_bank_v1.RetainedTests.test_changed_payload_epoch_after_verification_latches_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py", line 27, in setUp
+    fixtures.AuthorTests.setUp(self);self.owner.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 68, in setUp
+    self.setUp_namespace();self.owner=self.reserve()
+                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 54, in reserve
+    args.update(changes);owner=admission.reserve(**args);self.addCleanup(owner.close);return owner
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 356, in reserve
+    require(os.geteuid()==0,'qualified root owner required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 52, in require
+    if not value:raise NamespaceError('S180 namespaces: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: qualified root owner required
+
+======================================================================
+ERROR: test_corrupted_original_payload_fails_independent_check_and_cannot_retry (test_stage17_s180_retained_bank_v1.RetainedTests.test_corrupted_original_payload_fails_independent_check_and_cannot_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py", line 27, in setUp
+    fixtures.AuthorTests.setUp(self);self.owner.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 68, in setUp
+    self.setUp_namespace();self.owner=self.reserve()
+                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 54, in reserve
+    args.update(changes);owner=admission.reserve(**args);self.addCleanup(owner.close);return owner
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 356, in reserve
+    require(os.geteuid()==0,'qualified root owner required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 52, in require
+    if not value:raise NamespaceError('S180 namespaces: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: qualified root owner required
+
+======================================================================
+ERROR: test_four_hour_cap_and_closed_owner_reject (test_stage17_s180_retained_bank_v1.RetainedTests.test_four_hour_cap_and_closed_owner_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py", line 27, in setUp
+    fixtures.AuthorTests.setUp(self);self.owner.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 68, in setUp
+    self.setUp_namespace();self.owner=self.reserve()
+                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 54, in reserve
+    args.update(changes);owner=admission.reserve(**args);self.addCleanup(owner.close);return owner
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 356, in reserve
+    require(os.geteuid()==0,'qualified root owner required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 52, in require
+    if not value:raise NamespaceError('S180 namespaces: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: qualified root owner required
+
+======================================================================
+ERROR: test_one_independent_verification_yields_sealed_sources_with_original_paths (test_stage17_s180_retained_bank_v1.RetainedTests.test_one_independent_verification_yields_sealed_sources_with_original_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py", line 27, in setUp
+    fixtures.AuthorTests.setUp(self);self.owner.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 68, in setUp
+    self.setUp_namespace();self.owner=self.reserve()
+                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 54, in reserve
+    args.update(changes);owner=admission.reserve(**args);self.addCleanup(owner.close);return owner
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 356, in reserve
+    require(os.geteuid()==0,'qualified root owner required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 52, in require
+    if not value:raise NamespaceError('S180 namespaces: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: qualified root owner required
+
+======================================================================
+ERROR: test_reports_and_foreign_process_cannot_create_or_use_retained_owner (test_stage17_s180_retained_bank_v1.RetainedTests.test_reports_and_foreign_process_cannot_create_or_use_retained_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py", line 27, in setUp
+    fixtures.AuthorTests.setUp(self);self.owner.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 68, in setUp
+    self.setUp_namespace();self.owner=self.reserve()
+                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 54, in reserve
+    args.update(changes);owner=admission.reserve(**args);self.addCleanup(owner.close);return owner
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 356, in reserve
+    require(os.geteuid()==0,'qualified root owner required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 52, in require
+    if not value:raise NamespaceError('S180 namespaces: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: qualified root owner required
+
+======================================================================
+ERROR: test_retained_metadata_never_claims_provenance_or_regenerates (test_stage17_s180_retained_bank_v1.RetainedTests.test_retained_metadata_never_claims_provenance_or_regenerates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py", line 27, in setUp
+    fixtures.AuthorTests.setUp(self);self.owner.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 68, in setUp
+    self.setUp_namespace();self.owner=self.reserve()
+                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 54, in reserve
+    args.update(changes);owner=admission.reserve(**args);self.addCleanup(owner.close);return owner
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 356, in reserve
+    require(os.geteuid()==0,'qualified root owner required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 52, in require
+    if not value:raise NamespaceError('S180 namespaces: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: qualified root owner required
+
+======================================================================
+ERROR: test_retained_namespace_never_issues_generation_permit (test_stage17_s180_retained_bank_v1.RetainedTests.test_retained_namespace_never_issues_generation_permit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py", line 27, in setUp
+    fixtures.AuthorTests.setUp(self);self.owner.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 68, in setUp
+    self.setUp_namespace();self.owner=self.reserve()
+                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 54, in reserve
+    args.update(changes);owner=admission.reserve(**args);self.addCleanup(owner.close);return owner
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 356, in reserve
+    require(os.geteuid()==0,'qualified root owner required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 52, in require
+    if not value:raise NamespaceError('S180 namespaces: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: qualified root owner required
+
+======================================================================
+ERROR: test_second_generation_or_reuse_never_creates_new_sources (test_stage17_s180_retained_bank_v1.RetainedTests.test_second_generation_or_reuse_never_creates_new_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py", line 27, in setUp
+    fixtures.AuthorTests.setUp(self);self.owner.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 68, in setUp
+    self.setUp_namespace();self.owner=self.reserve()
+                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 54, in reserve
+    args.update(changes);owner=admission.reserve(**args);self.addCleanup(owner.close);return owner
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 356, in reserve
+    require(os.geteuid()==0,'qualified root owner required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 52, in require
+    if not value:raise NamespaceError('S180 namespaces: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: qualified root owner required
+
+======================================================================
+ERROR: test_unknown_bank_member_and_partial_old_hardware_state_reject (test_stage17_s180_retained_bank_v1.RetainedTests.test_unknown_bank_member_and_partial_old_hardware_state_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_retained_bank_v1.py", line 27, in setUp
+    fixtures.AuthorTests.setUp(self);self.owner.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 68, in setUp
+    self.setUp_namespace();self.owner=self.reserve()
+                                      ~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_admission_v1.py", line 54, in reserve
+    args.update(changes);owner=admission.reserve(**args);self.addCleanup(owner.close);return owner
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 356, in reserve
+    require(os.geteuid()==0,'qualified root owner required')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_namespace_admission_v1.py", line 52, in require
+    if not value:raise NamespaceError('S180 namespaces: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: qualified root owner required
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.451s
+
+FAILED (errors=10)

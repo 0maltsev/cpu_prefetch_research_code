@@ -1,0 +1,251 @@
+{
+  "acceptance": [
+    {
+      "criterion": "Preflight/owned handles/native publication/final checkpoint",
+      "evidence": "Actual compiled worker and publisher exercised with test-only native envelope wrapping; physical envelope not executed",
+      "status": "Partial"
+    },
+    {
+      "criterion": "Failed/false sink receipts preserve prefix and uncertainty without retry",
+      "evidence": "FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty; FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Late checkpoint cannot claim on-time completion",
+      "evidence": "LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Seven-original hashes, two raw joins and checkpoint envelope schema",
+      "evidence": "Final normal/sanitizer worker proofs; eight schema mutants rejected",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Durable custody/full D424-D425/physical/resource/readiness admission",
+      "evidence": "No live admission or research execution",
+      "status": "Unverified"
+    }
+  ],
+  "affected_registered_checks_per_build": 41,
+  "base_revision": "a49b437",
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "execution_authority": false,
+  "final_checks": [
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "cpu_prefetch_stage18_pilot_worker_tests",
+        "cpu_prefetch_stage18_pilot_session_tests",
+        "cpu_prefetch_stage18_pilot_publication_tests",
+        "cpu_prefetch_stage18_pilot_capture_tests",
+        "cpu_prefetch_s180_io_tests",
+        "-j2"
+      ],
+      "configuration": "normal",
+      "elapsed_seconds": 11.196814525999798,
+      "exit_code": 0,
+      "name": "build"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_native_(session|publication|worker)_v1$|analysis.stage18_(publication|capture|worker)\\.|runner.s180.(S180Publication|S180Session)\\.)"
+      ],
+      "configuration": "normal",
+      "elapsed_seconds": 21.507805551000274,
+      "exit_code": 0,
+      "name": "tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "--target",
+        "cpu_prefetch_stage18_pilot_worker_tests",
+        "cpu_prefetch_stage18_pilot_session_tests",
+        "cpu_prefetch_stage18_pilot_publication_tests",
+        "cpu_prefetch_stage18_pilot_capture_tests",
+        "cpu_prefetch_s180_io_tests",
+        "-j2"
+      ],
+      "configuration": "sanitizer",
+      "elapsed_seconds": 30.576225941998928,
+      "exit_code": 0,
+      "name": "build"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_native_(session|publication|worker)_v1$|analysis.stage18_(publication|capture|worker)\\.|runner.s180.(S180Publication|S180Session)\\.)"
+      ],
+      "configuration": "sanitizer",
+      "elapsed_seconds": 98.88695807900149,
+      "exit_code": 0,
+      "name": "tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "cpu_prefetch_stage18_pilot_worker_tests",
+        "-j2"
+      ],
+      "configuration": "final-normal",
+      "elapsed_seconds": 7.576659438998831,
+      "exit_code": 0,
+      "name": "build"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_worker\\.|analysis.stage18_native_worker_v1$)"
+      ],
+      "configuration": "final-normal",
+      "elapsed_seconds": 1.2156836300000577,
+      "exit_code": 0,
+      "name": "tests"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "--target",
+        "cpu_prefetch_stage18_pilot_worker_tests",
+        "-j2"
+      ],
+      "configuration": "final-sanitizer",
+      "elapsed_seconds": 11.88666509900031,
+      "exit_code": 0,
+      "name": "build"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_worker\\.|analysis.stage18_native_worker_v1$)"
+      ],
+      "configuration": "final-sanitizer",
+      "elapsed_seconds": 4.7242978120011685,
+      "exit_code": 0,
+      "name": "tests"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tools/run_clang_tidy.py",
+        "--clang-tidy",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/clang-tidy",
+        "--build-directory",
+        "build/stage17-s180-native/dev-gcc16",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_worker_test.cpp"
+      ],
+      "elapsed_seconds": 38.537549149999904,
+      "exit_code": 0,
+      "name": "final-static-wrapper",
+      "scope": "Final changed test wrapper; other three affected translation units had no findings in the retained four-TU scan."
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "format-check",
+        "protocol-check",
+        "schema-fixture-check",
+        "canonical-check"
+      ],
+      "elapsed_seconds": 14.303833166999539,
+      "exit_code": 0,
+      "name": "repository-checks"
+    },
+    {
+      "command": [
+        "nm",
+        "--undefined-only",
+        "build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_pilot_worker.a"
+      ],
+      "exit_code": 0,
+      "name": "production-symbol",
+      "retained_symbol_lines": 1,
+      "selection": "Exact native function and explicit test wrap symbols only",
+      "stdout_bytes": 2734,
+      "stdout_sha256": "af6153e2d3e7070559da94a46d25b2f737d0de1a6d689ae28ccb6220a98b826e"
+    },
+    {
+      "command": [
+        "nm",
+        "--defined-only",
+        "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_worker_tests"
+      ],
+      "exit_code": 0,
+      "name": "software-symbol",
+      "retained_symbol_lines": 3,
+      "selection": "Exact native function and explicit test wrap symbols only",
+      "stdout_bytes": 2819492,
+      "stdout_sha256": "af1b709d91fd433e05c7989a9b23c60010b143f9cdfe449a73b7e3b429c9bfde"
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "format-check"
+      ],
+      "elapsed_seconds": 4.577636198000619,
+      "exit_code": 0,
+      "name": "final-format"
+    }
+  ],
+  "final_scope": "After the41-check selection, only test clock-wrapper spelling/guarding changed; final11 worker checks passed in both builds with fresh proof image hashes.",
+  "final_worker_checks_per_build": 11,
+  "independent_agent_review_performed": false,
+  "new_native_worker_cases": 10,
+  "operational_window_started": false,
+  "research_measurements": 0,
+  "review": {
+    "findings": [
+      "Preserve verified late checkpoint receipt while recording separate deadline failure",
+      "Record bounded checkpoint errors instead of hiding exceptions",
+      "Use owned handle/binding snapshots across native callbacks; tested caller reset",
+      "Use ABI symbol aliases and nonthrowing checked optional dereference in test clock wrapper"
+    ],
+    "reviewer": "Coordinator source/diff and integrated evidence review",
+    "unresolved_implementation_findings": []
+  },
+  "stand_commands": 0,
+  "static_scope": "Retained four-TU scan passed both production sources and legacy publication test; final check reran only the changed worker test wrapper after optional/ABI lint fixes."
+}

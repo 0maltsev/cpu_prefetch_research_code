@@ -1,0 +1,32 @@
+{
+  "actual_stand_retained_bank_layouts_passed": 180,
+  "changed_native_sources": [
+    "src/runner/stage17_s180_input.cpp"
+  ],
+  "controller_bindings_updated": false,
+  "execution_authority": false,
+  "hardware_qualification_performed": false,
+  "measurement_kernel_sources_changed": false,
+  "native_image": {
+    "execution_authority": false,
+    "phase18_authority": false,
+    "profile": "STAGE17-S180-NATIVE-WORKER-v1",
+    "role": "STAGE17_S180_NATIVE_WORKER",
+    "schema_version": "cpu-prefetch-stage17-s180-runtime-identity/1",
+    "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+    "size_bytes": 6152256,
+    "source_dirty": false,
+    "source_revision": "55f40650521ebe4e11378781437fccfcb3a29251",
+    "synthetic_test_only": false
+  },
+  "original_generated_code_gates_passed": 8,
+  "phase18_authority": false,
+  "recorded_at_utc": "2026-11-24T12:34:24.731385+00:00",
+  "retained_codegen_report_cases_passed": 6,
+  "scientific_captures_collected": 0,
+  "scientific_source_generation_repeated": false,
+  "separate_s180_formal_gate_passed": true,
+  "source_clean_verified": true,
+  "source_provenance_verified": false,
+  "source_revision": "55f40650521ebe4e11378781437fccfcb3a29251"
+}

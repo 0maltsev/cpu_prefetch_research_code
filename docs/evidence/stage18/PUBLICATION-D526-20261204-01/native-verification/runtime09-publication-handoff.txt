@@ -1,0 +1,54 @@
+Runtime09 / D526 publication tests FINAL HANDOFF — owner test surfaces FROZEN.
+
+Owned edits (only these three files):
+- tests/stage18_directory_sink_test.cpp
+- tests/stage18_native_session_test.cpp (separately granted)
+- tests/test_stage18_native_backend_v1.py (separately granted)
+Main owns all production edits, admission/protocol/config/deployment, commit/seal and clean Release.
+
+RED confirmed before main production patch:
+Original main-created strict sink rejects valid first-primary identity/name/media/bytes from another std::thread: publication owner PID/thread differs. Retained /tmp/runtime09-sink-red.log and /tmp/runtime09-sink-red.xml. This matches the retained actual worker PID620339 / controller pthread TID620352 failure context. Original strict code snapshot is main-owned build/stage18-publication-d526/original-source/.
+
+GREEN confirmed:
+Normal29 sink +3 fixed encoded composition =32 PASS.
+ASan+UBSan same32 PASS, no findings; detect_leaks=0 under managed ptrace for build discovery/runtime, UBSAN halt_on_error=1.
+TSan same32 PASS, no findings.
+Total96 passing scoped executions; no disabled/skipped sink tests. No1440 matrix was run. No native capture envelope, hardware, experiment, source-bank authoring, real Window, SSH, commit or push.
+
+Sink coverage retains strict default foreign-thread/fork/reentry behavior and adds explicit serialized factory tests: foreign controller primary write succeeds; six constructed artifact role/schema/media/name/hash/size/bytes survive with0400 and write/file-fsync/close/directory-fsync ordering; owner metadata remains publishable; contending caller returns without waiting and cannot poison writer or create its output; atomic failed observer; same-thread reentry keeps failed latch/prefix; fork during locked publish rejects without poisoning parent; invalid names reject; partial write/fsync/close/directory-fsync faults retain prefix and forbid retries.
+
+Actual cold composition uses existing real encoded Journal + real directory sink and existing scripted memory/recovery/IPC fixture. The wrapped worker alone is extended by a test-only mode to submit4 constructed primary binary blobs + node-order binary + control JSON on a joined controller thread. Main-thread checkpoint/native-record/ledger continue afterward. It verifies closed writers, exact bytes and0400. Strict factory still rejects foreign publication with uncertain-write ledger and underlying guard diagnostic retained. These payloads are explicit SOFTWARE bytes, not measured or schema-qualified scientific primary rows.
+
+Fixed scoped command (no caller-supplied loose filter):
+python3 -B tests/test_stage18_native_backend_v1.py --native <build>/cpu_prefetch_stage18_native_session_tests --profile publication-thread
+Exactly3 cases:
+NativeBackendSoftware.EncodedPrefixUsesDurableClosedNativeOutputs
+NativeDirectoryEncodedSoftware.ControllerThreadPublishesSixOriginalsThenCheckpointAndLedger
+NativeDirectoryEncodedSoftware.StrictFactoryRetainsForeignThreadFailureAndUnderlyingDiagnostic
+--demo with publication-thread rejects. Full legacy profile counts updated27->29 and encoded-sanitizer26->28; demo remains8. Those broad profiles were NOT run during this task.
+
+Builds used existing source-root trees and pre-provisioned GCC16.1.1 toolchain prefix build/ext007-toolchain-20261101/root/usr. Dev target directory sink tests and native session tests; sanitizer trees build/stage17-s180-native/asan-ubsan-gcc and .../tsan-gcc. Build jobs limited to2 per target build. Local encoded IPC cases ran outside the sandbox solely for required credential socket permissions; no stand access. The production worker target was deliberately not rebuilt here; Main clean Release must compile its create_serialized call and run all required codegen gates.
+
+Artifacts:
+/tmp/runtime09-publication-results.json
+/tmp/runtime09-publication-source-sha256.json
+/tmp/runtime09-publication-source-sha256.txt
+/tmp/runtime09-sink-{dev,asan,tsan}.log and.xml
+/tmp/runtime09-journal-{dev,asan,tsan}-final.log
+/tmp/runtime09-journal-commands.json
+/tmp/runtime09-publication-{dev,asan,tsan}-final-build.log
+/tmp/runtime09-publication-tsan-fixed-build.log
+/tmp/runtime09-publication-format.log
+
+Retained failures: initial ambiguous test-result compile initializer in runtime09-sink-red-build.log (fixed before actual red run); original strict thread-owner rejection; obsolete accepted-tsan archiver missing libbfd2.46 and system CMake4.4 mismatch (switched to existing correctly provisioned stage17-s180-native/tsan-gcc tree); initial composition test fixture expected9 bindings but actual correct10 includes custody receipt (/tmp/runtime09-journal-dev.log). Final green tests include corrected10-binding expectation. Production code was never edited by this test owner.
+
+No sessions remain running. No further source edits/tests are planned. Final hashes include Main's4 production source files for sealing traceability; only the3 test-file hashes are an ownership/freeze assertion by this agent.
+
+Final SHA256:
+0b5a2c1acaa34c10334bd53003d594d5f5f68a9a3a3438d306e174b513cceb28  include/cpu_prefetch/runner/stage18_directory_sink.hpp
+cc950ae20c3923c75f1066f6952bfe78295c4cd1ce2ffedc3909df1899e38be8  src/runner/stage18_directory_sink.cpp
+47c5d4b920d425f2eef882a19f311d6442c42e4e7129e442a7b2b832768d8095  src/runner/stage18_native_worker.cpp
+5e9811290ec5eb7ec6434057bb18ecb894bf451257bdfcae6defb417fad79750  src/runner/stage18_native_session.cpp
+a20a648710e46fb3829d94a262a9c5835c58c65c10d11d57bb83b6588362cc8e  tests/stage18_directory_sink_test.cpp
+6a261bbd7213d9f3be42eb48a52806423cc29a52f6b2ee709dfb20b37f8c9637  tests/stage18_native_session_test.cpp
+f337ec90728386c0efb076499883b2f46bb449b1a8ef557d09abbfcd7c763f91  tests/test_stage18_native_backend_v1.py

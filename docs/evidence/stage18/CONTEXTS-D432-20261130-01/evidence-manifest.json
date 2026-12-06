@@ -1,0 +1,256 @@
+{
+  "base_revision": "a283f25",
+  "execution_authority": false,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "c0c2b008ec09919790304e8b604ba9324104a023dc3a15f599d6089e942799a4",
+      "size_bytes": 6081
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "6b0742393023c69a20313d3c343631aaebc0f370a7bd6fc9d89cf897feadb583",
+      "size_bytes": 245361
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "932e8ba01ffed7c77811601b9d7765ce001fb864179de409275232b06fe0b52d",
+      "size_bytes": 196102
+    },
+    {
+      "path": "README.md",
+      "sha256": "93c048164172c24c60a43a20ef5f18abc728a457726747b353e8cb859aa8cf05",
+      "size_bytes": 203014
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "b1149e03e26bd960a62424c389bdf5fca16197c3f01e3d42f1304a63201e0f7a",
+      "size_bytes": 221931
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "91e2a8739e30f2886032a13e0ff1d518ef144396a474b87ed7a89d059ef4e13b",
+      "size_bytes": 27885
+    },
+    {
+      "path": "docs/decisions/0432-stage18-owned-shared-context-worker-route.md",
+      "sha256": "e3486e6846988e1f8b2a1f2fa21d06852063237a30f9887cbacdd39354cc0928",
+      "size_bytes": 4565
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/REPORT.md",
+      "sha256": "d727e6e82fa4a879468ebac86406830b4807ccf76cbaa9dc8eadede9633370fc",
+      "size_bytes": 5794
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/before.json",
+      "sha256": "5a1f003e534d180c36629b2bc7bcf77136c5d178261d083f0c53f3991e42aac5",
+      "size_bytes": 294
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/document-scope.json",
+      "sha256": "bd262014a701e7a022ab22713e45856a1913661a176143b0bc96ea98f0b0a9f2",
+      "size_bytes": 2138
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-normal-build-result.json",
+      "sha256": "9fb2804f8dbcabc1b283365563d8a139d4ab3fd950f517247663bfd19fb81f2e",
+      "size_bytes": 330
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-normal-build.log",
+      "sha256": "eff6e2a6c44fe652092f6fe6d57026096b50da90577fedc0f649c15a4dbe835d",
+      "size_bytes": 194
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-normal-tests-result.json",
+      "sha256": "a520333c59bc7f9a42145a406d821fd87a4658ed564944d224d1f05a978c165f",
+      "size_bytes": 340
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-normal-tests.log",
+      "sha256": "302fe02343354e4b056fe56c75c4c57a7b1bc419ccf30dc2f631892baf64c3f7",
+      "size_bytes": 5399
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-sanitizer-build-result.json",
+      "sha256": "896d4b74f6338ae561d507fc002feb235d0d3b3dc987d3be5cc0d0484c9e70ea",
+      "size_bytes": 336
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-sanitizer-build.log",
+      "sha256": "eff6e2a6c44fe652092f6fe6d57026096b50da90577fedc0f649c15a4dbe835d",
+      "size_bytes": 194
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-sanitizer-tests-result.json",
+      "sha256": "895c75b3477d8e281a8f25d6855d83eca58bf238a11b0c0f5afc6d323578986d",
+      "size_bytes": 344
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-sanitizer-tests.log",
+      "sha256": "5487b99f12e9d1026a7e8c01c83b4b72f5e5bef86bf1262a1fc91cfa6ef38174",
+      "size_bytes": 5428
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-static-analysis-result.json",
+      "sha256": "06ded992b470efaeb7bcd91f7218ee49cdbfb425b5ca1050b6be8495cd7cda93",
+      "size_bytes": 531
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/final-static-analysis.log",
+      "sha256": "b8ca8219ad468a3e175e39502ad12d749edf1846bfa66fe1566427c31d0a83ca",
+      "size_bytes": 478
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/initial-build-result.json",
+      "sha256": "99b1ac269c28cf89f2d775ba44a7d882f07fc225cec51113de4ce59532ad3873",
+      "size_bytes": 331
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/initial-build.log",
+      "sha256": "ce7bdb6243584c7622134219015395b36012d470ae228ca58b5bd1f680d00b8d",
+      "size_bytes": 27141
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/initial-tests-result.json",
+      "sha256": "a3ea17906b6e77c88266fd0b978eaac15c15fef4515d3dc28cd23184e639e5ff",
+      "size_bytes": 340
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/initial-tests.log",
+      "sha256": "d0db7efd536df51c3d434cf99a54d64a1ac60b59409fb777aad9ed0f9e771a25",
+      "size_bytes": 5399
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/normal-build-result.json",
+      "sha256": "393cf9d00e6a043aa81a2194c4593a8b9a8267e22cfcdba2030f361ac55d471a",
+      "size_bytes": 426
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/normal-build.log",
+      "sha256": "639573c33568c980c62799bc02dba5ea43173fc2d42a0308745341e295b27ddf",
+      "size_bytes": 454
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/normal-tests-result.json",
+      "sha256": "71a6648f128c26c37c029587624f15cc47f802b2119f59f178e9da8ab097e5b6",
+      "size_bytes": 378
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/normal-tests.log",
+      "sha256": "f3356c451600262afc766da0a7118a415d51fb104f7ac9ef44cad0665c3aa6ef",
+      "size_bytes": 16722
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/repository-checks-result.json",
+      "sha256": "de0d53edbad786022c88b888e5aaa5f11ecbdf5e8c54bcfdeeb127225c3c75d6",
+      "size_bytes": 356
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/repository-checks.log",
+      "sha256": "8f9d3331d9e29fee4ec4ee4082d12130c5a618f4edbe37ba9185fb6967ab55d6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/sanitizer-build-result.json",
+      "sha256": "20a13ce880a6ae9085de5f0b4acb6797e043e2b80e060d5830153c906202fe6f",
+      "size_bytes": 432
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/sanitizer-build.log",
+      "sha256": "7e06359e89c4d68272a24f5efffcab5c85c845155681334007cf16855bf1a463",
+      "size_bytes": 815
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/sanitizer-tests-result.json",
+      "sha256": "212f2fd76b159c2e30c0c8174ee5e44e3f03f9b5f3c6ee6fb6c13a71555feeaa",
+      "size_bytes": 382
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/sanitizer-tests.log",
+      "sha256": "d92151ccbbf209281601152a9f0d2bd61d21217e68175ccbd8a4b8ddc84634c2",
+      "size_bytes": 16811
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/second-build-result.json",
+      "sha256": "4e36d8530a9b14809ff203e24399788e95842a409daf3a3c8248b36fc8f4f742",
+      "size_bytes": 332
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/second-build.log",
+      "sha256": "4b98673dd943687497405be15786cc611c7ae4e2f4af49e8dc4fdb2f8d7c76fe",
+      "size_bytes": 385
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/source-bindings.json",
+      "sha256": "e1b69c782643f5bfaa0dedbaeedf3bf0bf66e83dba9e13502ca4f46b89b92895",
+      "size_bytes": 27257
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/static-analysis-result.json",
+      "sha256": "e7e1a0667e961cdda3df431949d2bfe83c97d4ed6ccbcb162171b75dd4466d77",
+      "size_bytes": 531
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/static-analysis.log",
+      "sha256": "1a48178c3f04dfc2eb3ab448ce0489c135cbf6aaf54e1828a5cf200545f73f41",
+      "size_bytes": 10193
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/verification.json",
+      "sha256": "f79755775b58e2dc88dd21ccdebf45da7409d0bed1b0f6549fa0c6b37eda2557",
+      "size_bytes": 7242
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/verify_packet.py",
+      "sha256": "68a84148dd07419d9a37fc79587f8037420f329ad69be4ce41038cdad0de430f",
+      "size_bytes": 5365
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/worker-native-normal-result.json",
+      "sha256": "ba07705f680531aac985bea5211de6f2a856edd81636ca0a71a165715e1c40bf",
+      "size_bytes": 330
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/worker-native-normal.log",
+      "sha256": "6c69cddf85b9d9a4a2acba78458b2b429acca7d86612fc668329e52b340fb933",
+      "size_bytes": 16142
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/worker-native-sanitizer-result.json",
+      "sha256": "281b7440ef5ba0de20664b133aa20d60bc83e388f10ff5ab0b00c2e62a58f2f0",
+      "size_bytes": 334
+    },
+    {
+      "path": "docs/evidence/stage18/CONTEXTS-D432-20261130-01/worker-native-sanitizer.log",
+      "sha256": "66945be8d20bc93eaf7fef497abb5775ed62cbe2f5dbe896f82bf3940991d7ae",
+      "size_bytes": 16287
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_contexts.hpp",
+      "sha256": "baca3435b0c58d6fa1a6d36e5f2688ae16c9286aeeda6fee37ed1e312c158ad7",
+      "size_bytes": 10070
+    },
+    {
+      "path": "src/runner/stage18_pilot_contexts.cpp",
+      "sha256": "eccd7ce4c965af14bcdd4158ffca33612e83139681906c52e3b94d4be03f2179",
+      "size_bytes": 183
+    },
+    {
+      "path": "tests/stage18_pilot_contexts_test.cpp",
+      "sha256": "a7ae7f34fce1fb69bdef8edee5eea95e9b0a0e8b9f09173927e34a6661dd8aa5",
+      "size_bytes": 16865
+    },
+    {
+      "path": "tests/test_stage18_native_contexts_v1.py",
+      "sha256": "1c4bb28cdd01828b02eeba2713e598a21b8703f0d36f76bce98cce70f821219b",
+      "size_bytes": 3264
+    }
+  ]
+}

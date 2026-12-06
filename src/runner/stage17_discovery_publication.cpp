@@ -4,6 +4,7 @@
 #include "cpu_prefetch/runner/stage17_formal_service_publication.hpp"
 #include "cpu_prefetch/runner/stage17_s180_publication.hpp"
 #include "stage17_formal_input_detail.hpp"
+#include "stage18_pilot_publication_detail.hpp"
 
 #include <algorithm>
 #include <concepts>
@@ -1811,3 +1812,49 @@ auto publish_s180_capture(ArtifactSink& sink, std::size_t ordinal,
 }
 
 } // namespace cpu_prefetch::runner::stage17
+
+namespace cpu_prefetch::runner::stage18::detail {
+auto capture_payloads(stage17::ArtifactSink& sink, const std::string& base,
+                      const calibration::NativePilotPublicationView& view)
+    -> protocol::json::Value::Object {
+  using namespace stage17;
+  Publisher publisher(sink);
+  Array phases;
+  for (std::size_t i = 0U; i < 2U; ++i)
+    phases.push_back(service_phase_raw(
+        publisher, base + (i == 0U ? "-warmup" : "-measurement"), view.producer[i],
+        view.consumer[i], "STAGE18_PRIMARY_RAW", false));
+  std::vector<std::byte> order;
+  if (view.shared.node_order.size() >
+      std::numeric_limits<std::size_t>::max() / sizeof(std::uint64_t))
+    throw std::overflow_error("Stage18 node-order byte extent overflows");
+  order.reserve(view.shared.node_order.size() * sizeof(std::uint64_t));
+  for (const auto node : view.shared.node_order)
+    for (unsigned shift = 0U; shift < 64U; shift += 8U)
+      order.push_back(
+          static_cast<std::byte>((static_cast<std::uint64_t>(node) >> shift) & 255U));
+  auto node = publisher.publish(base + "-node-order.bin", "STAGE18_NODE_ORDER",
+                                "NODEORDER-U64LE-v1", std::move(order),
+                                "application/octet-stream");
+  auto doc = observation_document(view.observations);
+  doc.emplace("native_result_before_publication_returns",
+              s180_capture_result_json(view.result));
+  doc.emplace(
+      "cleanup_observation_scope",
+      scalar("BEFORE_PRIVATE_CLEANUP_FAMILY_CLEANUP_REQUIRES_SEPARATE_EVIDENCE"));
+  doc.emplace("shared_data", pilot_shared(view.shared));
+  doc.emplace("arena", arena(view.shared.data ? &view.shared.data->arena() : nullptr));
+  doc.emplace("phases", Value(std::move(phases)));
+  doc.emplace("node_order", std::move(node));
+  doc.emplace("node_order_count", scalar(view.shared.node_order.size()));
+  doc.emplace(
+      "layout",
+      Value(Object{{"core_bytes", scalar(view.layout.core_bytes)},
+                   {"monitor_bytes", scalar(view.layout.monitor_bytes)},
+                   {"total_mapping_bytes", scalar(view.layout.total_mapping_bytes)},
+                   {"workers", pilot_private_layout(view.layout.workers)},
+                   {"region_bytes", sequence(view.layout.region_bytes,
+                                             [](auto n) { return scalar(n); })}}));
+  return doc;
+}
+} // namespace cpu_prefetch::runner::stage18::detail

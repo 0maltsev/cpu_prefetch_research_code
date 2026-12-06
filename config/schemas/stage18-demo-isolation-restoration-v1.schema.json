@@ -1,0 +1,142 @@
+{
+  "$defs": {
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "program_scope_sha256",
+        "source_bank_report_sha256",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://cpu-prefetch.example/schemas/stage18-demo-isolation-restoration-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "binding_scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "boot_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "cleanup_deadline_monotonic_ns": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "compaction_restoration_verified": {
+      "const": false
+    },
+    "controller_affinity_restoration_verified": {
+      "type": "boolean"
+    },
+    "cpu_isolation_restoration_verified": {
+      "type": "boolean"
+    },
+    "errors": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "type": "array"
+    },
+    "execution_authority": {
+      "const": false
+    },
+    "finished_monotonic_ns": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "hardware_restoration_verified": {
+      "const": false
+    },
+    "maintenance_restoration_verified": {
+      "type": "boolean"
+    },
+    "measurement_authority": {
+      "const": false
+    },
+    "native_start_grant_sent": {
+      "const": false
+    },
+    "operational_deadline_overrun": {
+      "type": "boolean"
+    },
+    "operational_exit_verified": {
+      "const": false
+    },
+    "physical_qualification_verified": {
+      "const": false
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-demo-isolation-restoration/1"
+    },
+    "started_monotonic_ns": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "binding_scope",
+    "boot_id",
+    "errors",
+    "cpu_isolation_restoration_verified",
+    "maintenance_restoration_verified",
+    "controller_affinity_restoration_verified",
+    "operational_deadline_overrun",
+    "hardware_restoration_verified",
+    "compaction_restoration_verified",
+    "operational_exit_verified",
+    "execution_authority",
+    "measurement_authority",
+    "physical_qualification_verified",
+    "native_start_grant_sent",
+    "started_monotonic_ns",
+    "finished_monotonic_ns",
+    "cleanup_deadline_monotonic_ns"
+  ],
+  "title": "Owned demo OS isolation restoration; no hardware or exit qualification",
+  "type": "object"
+}

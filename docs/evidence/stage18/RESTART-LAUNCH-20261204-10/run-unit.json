@@ -1,0 +1,45 @@
+{
+  "check_invocation": "8006eba1a7324998af36146fa719312b",
+  "clock_policy": {
+    "accepted_offset_bound_picoseconds": 250000,
+    "continuous_latency_error_guarantee": false,
+    "exploratory_only": true,
+    "latency_correction_applied": false,
+    "owner_instruction_sha256": "58197010927337ecf76b00d7cc5fff1836a274abe29d4ff1a3facd51f852a1ce",
+    "per_core_policy_limits": {
+      "p99999_delta_picoseconds": 20000000,
+      "p999_delta_picoseconds": 1000000
+    },
+    "policy_id": "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+    "policy_limits": {
+      "interval_width_picoseconds": 500000,
+      "midpoint_range_twice_picoseconds": 200000,
+      "offset_lower_picoseconds": -250000,
+      "offset_upper_picoseconds": 250000
+    },
+    "schema_version": "cpu-prefetch-stage18-demo-clock-policy/3",
+    "strict_per_core_policy_limits": {
+      "p99999_delta_picoseconds": 10000000,
+      "p999_delta_picoseconds": 1000000
+    },
+    "strict_policy_limits": {
+      "interval_width_picoseconds": 200000,
+      "midpoint_range_twice_picoseconds": 100000,
+      "offset_lower_picoseconds": -100000,
+      "offset_upper_picoseconds": 100000
+    }
+  },
+  "clock_policy_sha256": "ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc",
+  "clock_revision": "5f7b1e85ad48479f8b148b472c5920dda9db7e52",
+  "configured_realtime_ns": 1796415983227200668,
+  "installation_sha256": "dbf59635d51f8c6aa0cbb5a83d8a1c91361a95430bf855d58cf51f2e93c9b62a",
+  "loaded_unit": "OnSuccess=cpu-prefetch-stage18-demo-exit-10.service\nOnFailure=\nActiveState=inactive\nDropInPaths=\nNeedDaemonReload=no\nTimeoutStopUSec=4min\nRuntimeMaxUSec=3d 17h 45min 20s\nMainPID=0\nControlPID=0\nExecStart={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-10/stage18_demo_service_v1.py run --profile-sha256 cf6ebb85ccd2f354a7568de3df6e753e56d67bf7a868507fe281b41693473ba2 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-stage18-demo-operator-10/stop_post.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nSlice=-.slice\nMemoryMax=137438953472\nLimitNOFILE=8192\nLimitAS=34359738368\nLimitMEMLOCK=34359738368\n",
+  "operational_window_started": false,
+  "operator_revision": "cd1cf8f4e94c1cb4ad92121a7b273eaff9ba8787",
+  "profile_sha256": "cf6ebb85ccd2f354a7568de3df6e753e56d67bf7a868507fe281b41693473ba2",
+  "run_unit_sha256": "068706b36c0e97fdc1fa4d23c0f1745d081524eb7a1f4d93c14258709199072b",
+  "runner_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+  "scientific_measurements": 0,
+  "status": "RUN_UNIT_CONFIGURED_NOT_STARTED",
+  "worker_revision": "e203ea50b2b475f831911168fbb108dedf3e3bc5"
+}

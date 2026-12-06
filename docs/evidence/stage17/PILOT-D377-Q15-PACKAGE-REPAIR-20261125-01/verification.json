@@ -1,0 +1,58 @@
+{
+  "actual_stand_dependency_bindings": 8,
+  "affected_ctest_suites_passed": 6,
+  "candidate_root": "/opt/cpu-prefetch-s180-schema-repair-6706741-1",
+  "checks": [
+    "format-check",
+    "schema-fixture-check",
+    "canonical-check",
+    "protocol-check with pinned PYTHONPATH"
+  ],
+  "execution_authority": false,
+  "failed_production_profile_unchanged": true,
+  "hardware_actions_performed": false,
+  "initial_protocol_environment_mismatch": "First contract command omitted pinned PYTHONPATH and found system rpds-py2026.9.1 instead of required2026.5.1; protocol-check passed with the unchanged pre-provisioned prefix. No dependencies were installed or changed.",
+  "logs": [
+    {
+      "path": "d377-regression-before.log",
+      "sha256": "19e980115a51c55bf993961085b1081fc7cb7a9701d7754e81e2b94e924a9b19",
+      "size_bytes": 4428
+    },
+    {
+      "path": "d377-regression-after.log",
+      "sha256": "93b9c8139758f9ad0cc0bcf1c765992ad8aa46570d1ac56c7d45c175956a7c44",
+      "size_bytes": 102
+    },
+    {
+      "path": "d377-service-development.log",
+      "sha256": "6cf680c2d0000322770722958e9466fda8cb792b206db7ce1ad064e3b167e23a",
+      "size_bytes": 117
+    },
+    {
+      "path": "d377-affected-ctest.log",
+      "sha256": "fc2add93c7c52e6f047522ee3d5a9c5334da6e1dd99f235d1d649c5780950e10",
+      "size_bytes": 1086
+    },
+    {
+      "path": "d377-contract-checks.log",
+      "sha256": "7391d11f631da1894a3b6ad0fac533c771cf5c461f374e3ff0d736b6974fb59d",
+      "size_bytes": 744
+    },
+    {
+      "path": "d377-protocol-qualified-env.log",
+      "sha256": "43969417a0a18c80a6be233ced80f3c36765363ea29a95ede923ea7241b7e8e9",
+      "size_bytes": 187
+    }
+  ],
+  "new_regression_cases_passed": 4,
+  "operational_window_started": false,
+  "original_native_reports_validated": 8,
+  "phase18_authority": false,
+  "profile_files": 66,
+  "profile_sha256": "384cae0c30d3ac63d362f57bbcbb79dabed5d735129da1f973e5a648cadcd349",
+  "recorded_at_utc": "2026-11-25T16:38:59.083973+00:00",
+  "scientific_captures_collected": 0,
+  "service_development_cases_passed": 18,
+  "source_revision": "670674182de91b3153b8bb697c5b7cac0e9a3c34",
+  "status": "SOFTWARE_REPAIR_AND_ACTUAL_STAND_CONSUMERS_VERIFIED"
+}

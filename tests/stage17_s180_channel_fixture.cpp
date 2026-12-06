@@ -60,7 +60,8 @@ auto main(int argc, char** argv) -> int {
       throw std::invalid_argument("fixture arguments");
     UnusedOutput output;
     std::array<std::uint64_t, 180U> intervals{};
-    intervals.fill(90'000'000'000U);
+    // Cover the prospective D386 cap; smaller test windows remain valid.
+    intervals.fill(180'000'000'000U);
     S180ChannelSink sink(
         output,
         {integer<int>(argv[1]), static_cast<int>(::getppid()), argv[3], argv[4]},

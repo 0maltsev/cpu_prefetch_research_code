@@ -51,6 +51,7 @@ class S180BrokerTests(unittest.TestCase):
     encoder = None
     channel_fixture = None
     reserve_before_admission = False
+    store_class = store_module.ProgramStore
 
     def setUp(self):
         if self.encoder is None:
@@ -127,7 +128,7 @@ class S180BrokerTests(unittest.TestCase):
         args = dict(scope_sha256=self.scope, family_id=self.family, limits=self.custody_limits,
                     ext009_resolution_sha256="a"*64)
         args.update(changes)
-        return store_module.ProgramStore(self.root, **args)
+        return self.store_class(self.root, **args)
 
     def write_checkpoint(self):
         raw = archive.canonical(self.document)

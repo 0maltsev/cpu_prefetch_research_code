@@ -1,0 +1,123 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "521ce4babc6369af134e1218bd0d561ca25fda7a71ac87d94eab34b128092117",
+      "size_bytes": 3835
+    },
+    {
+      "path": "d378-controller-poll.json",
+      "sha256": "cd377ac079da36c86ce62c297113dd764274574e76a7776786a7366d8304454c",
+      "size_bytes": 4003
+    },
+    {
+      "path": "d378-handoff-poll.json",
+      "sha256": "e0be3ac3b1cb506ffa7bf38794374696778409164e640264e93bedd5faa6861e",
+      "size_bytes": 11075
+    },
+    {
+      "path": "d378-history-passed.json",
+      "sha256": "db9be6c892d916570723375a95bb12b9c8a8fe59cd34e95872a44d3d5063a49c",
+      "size_bytes": 426
+    },
+    {
+      "path": "d378-initial-poll.json",
+      "sha256": "551f7be3bca97911a4951ae125473e40a0032a32d66d1c682d8a59f92385d49d",
+      "size_bytes": 4003
+    },
+    {
+      "path": "d378-install-service.py",
+      "sha256": "6b5ad6fdded74c8626b81165318ba0673dde7df9302ebe15ab52a981675acb79",
+      "size_bytes": 3362
+    },
+    {
+      "path": "d378-install-units.py",
+      "sha256": "a6f218d9af207123eff685c56b8e29ab8db41791ad57274b40cc9dc8682cb4ad",
+      "size_bytes": 3173
+    },
+    {
+      "path": "d378-installed-service.json",
+      "sha256": "97a744d0b563ab8498c8f4883e7e1e6fe0455cd7ace5fab5c6449c48458b519b",
+      "size_bytes": 1439
+    },
+    {
+      "path": "d378-installed-units.json",
+      "sha256": "38844998e67cfd1d57dd548c76610f529e732e1b3db441f564e36e01b7f8a999",
+      "size_bytes": 4173
+    },
+    {
+      "path": "d378-live-summary.json",
+      "sha256": "80fae52b2b008d04b3faaaad3dcffe984f7af490c1124f04625ea6767855380b",
+      "size_bytes": 1222
+    },
+    {
+      "path": "d378-namespace-poll.json",
+      "sha256": "1f1754e170f4bbb7768da6111fb022745d47c9a41d87ac3b2efe6f9610f5d8b8",
+      "size_bytes": 5633
+    },
+    {
+      "path": "d378-poll.py",
+      "sha256": "d257ff4f540749ed68cfdbe3415035cc43499b0f432072888993885f028bbcfa",
+      "size_bytes": 3173
+    },
+    {
+      "path": "d378-service-history-passed.json",
+      "sha256": "ff9c5b05b0cf47e65aec5841ef395893025f2436d7eb8aa9a5aa090fbaa2e5da",
+      "size_bytes": 447
+    },
+    {
+      "path": "d378-service-package.json",
+      "sha256": "1bca294b3cc5edcf9d9702380ecc934081fe3c4bbbc29c38d8c4bb3094e7c4db",
+      "size_bytes": 432
+    },
+    {
+      "path": "d378-service-profile.json",
+      "sha256": "7b8b09806434a75cd1fa2a11a72f10dc21ad0794fb2d336e74d01e0ab5b1ad17",
+      "size_bytes": 10878
+    },
+    {
+      "path": "d378-stand-preflight.json",
+      "sha256": "d24757d73722256b852586c1dc9bec460e07512e8f8baa197dbbd7f7aa37784b",
+      "size_bytes": 9650
+    },
+    {
+      "path": "d378-stand-preflight.py",
+      "sha256": "6c19954300347ffad4ae22ed7077d3549ff082386c654438359dfc9009bc8ece",
+      "size_bytes": 2240
+    },
+    {
+      "path": "d378-start-once.json",
+      "sha256": "f945e02fcb3b89b61e6630045cb4106fcf9a8b84e4226e1bb2c59218d363ccd0",
+      "size_bytes": 1744
+    },
+    {
+      "path": "d378-start-once.py",
+      "sha256": "aa4ebf568d827919c10e86fcadb8d71e8160ffabf968100175a8331ecaaaffbd",
+      "size_bytes": 2435
+    },
+    {
+      "path": "d378-startup-poll.json",
+      "sha256": "9ae11b4cd2eaec9ed870a2f86e2e1521ed18f9d2e808c7b3879009ac4fdccccc",
+      "size_bytes": 4003
+    },
+    {
+      "path": "d378-verifier-process.json",
+      "sha256": "5c05aeb3ceb15df9b4a4b084e2f7e7d09ae1bfdc4eaf46bd3959e97f44e50d95",
+      "size_bytes": 276
+    },
+    {
+      "path": "d378-window-confirmation.json",
+      "sha256": "7a4c501f2c9b0e4473c8785907ad20ad2c56b4539121691ba47971d590530824",
+      "size_bytes": 5633
+    },
+    {
+      "path": "pc-transport-cleanup.json",
+      "sha256": "a6d24fd1950177905215a6b80210a6418406b638179eab592a6fcd5b44d8b725",
+      "size_bytes": 468
+    }
+  ],
+  "phase18_authority": false,
+  "raw_payload_transferred": false,
+  "schema_version": "cpu-prefetch-stage17-d378-launch-evidence/1",
+  "stage17_complete": false
+}

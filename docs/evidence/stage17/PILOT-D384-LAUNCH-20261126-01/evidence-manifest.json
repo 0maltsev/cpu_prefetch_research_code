@@ -1,0 +1,114 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "12fab0fcc82b9469f2854788083b242a92266091a5d589bbf539bfdc5e2dfefd",
+      "size_bytes": 4068
+    },
+    {
+      "path": "assemble-d384-service.py",
+      "sha256": "0e97126acde41ad4eb0f38a29a3fbf3f67c6df561f866b01eca824905baf1033",
+      "size_bytes": 1996
+    },
+    {
+      "path": "d384-clean-stand-software.json",
+      "sha256": "b7926180d740712f5c307dc9dafd9bf3a74761d5882a3ba2f7b22fd2ed57aee3",
+      "size_bytes": 827
+    },
+    {
+      "path": "d384-clean-stand-software.py",
+      "sha256": "ce44a3f8fdec832ef3bf29dd7208ebb4afbeb274fce7be4c9a7e6a3708665b07",
+      "size_bytes": 2287
+    },
+    {
+      "path": "d384-handoff-poll.json",
+      "sha256": "c64850406a9c4ce2cb414c010bc35d1c0a073f96767aae01db91866a973b435d",
+      "size_bytes": 13355
+    },
+    {
+      "path": "d384-initial-poll.json",
+      "sha256": "8261b7c6ba62aba7c89a392e49400cc28dd92df29ec52f145d3dff80e9abdb1e",
+      "size_bytes": 6184
+    },
+    {
+      "path": "d384-install-service.json",
+      "sha256": "0eab1ddf910973063098f619a2c6544bbcab229f7d1f758477aa00b3865d02c0",
+      "size_bytes": 1459
+    },
+    {
+      "path": "d384-install-service.py",
+      "sha256": "b21036bef2a743d34b060eef61f34d27a2e3fb6a4e8acc61612490b080149526",
+      "size_bytes": 3372
+    },
+    {
+      "path": "d384-install-units.json",
+      "sha256": "49de45545e857d385e914e2b2692822e1aa904a8c1b4a8613f1e7fe8313e45e8",
+      "size_bytes": 4210
+    },
+    {
+      "path": "d384-install-units.py",
+      "sha256": "7262d4a732bc16c310e100ea5e6d836d6855c6d3614b8f8a01998eebd53f16c9",
+      "size_bytes": 3183
+    },
+    {
+      "path": "d384-poll.py",
+      "sha256": "a85d25f956e76ba6bc0953c1da274079ccd103f445f6bb4df917961b936b27d0",
+      "size_bytes": 3368
+    },
+    {
+      "path": "d384-service-package.json",
+      "sha256": "c7d725760547643ec61878dbac018210783547ef09d913634f96f3d191d34325",
+      "size_bytes": 432
+    },
+    {
+      "path": "d384-service-profile.json",
+      "sha256": "d7808d8f846a09fe925adb02adaf9ab394d2ad58c0b48f3ff6c0f73b8c6c3ee8",
+      "size_bytes": 14548
+    },
+    {
+      "path": "d384-service-transport-cleanup.json",
+      "sha256": "fc36c0eb2ac29956dfd610e46568bf09107dc3014cb4661d9b6625aeecc781e0",
+      "size_bytes": 269
+    },
+    {
+      "path": "d384-stand-preflight.json",
+      "sha256": "dd41000231472578b5f99a1d7a1c022db5ebc6bb7cab1fe73c545b3255c3247a",
+      "size_bytes": 46558
+    },
+    {
+      "path": "d384-stand-preflight.py",
+      "sha256": "5a5cc7b8cfd6ee3983f597ca7fb9c336d83fa6e2f108aaba4f7ad29c284bb7fe",
+      "size_bytes": 2877
+    },
+    {
+      "path": "d384-start-once.json",
+      "sha256": "a03d779d5dd3c708a4e70b6e58ac55bb506ccf31e27280a79a53621234d9ffc1",
+      "size_bytes": 1744
+    },
+    {
+      "path": "d384-start-once.py",
+      "sha256": "43dec82e4c1ec80b38620374cd7c511df4db6d21b7fdb6349d76b477710439f6",
+      "size_bytes": 2447
+    },
+    {
+      "path": "d384-startup-poll-1.json",
+      "sha256": "c61b82ab444a86f0c186b8b00e84ea1594175be6825fecc276fcf1c521f58d36",
+      "size_bytes": 6184
+    },
+    {
+      "path": "d384-startup-poll-2.json",
+      "sha256": "e24d642d18f5b8a22095bcdbc367ffb1fcbf598c11e42f5761a2011400f427de",
+      "size_bytes": 6184
+    },
+    {
+      "path": "d384-startup-poll-3.json",
+      "sha256": "94680c65cb1644d1cbe258517d28a42227a28bc60630334d4c1e82beb3a3c6e2",
+      "size_bytes": 7912
+    },
+    {
+      "path": "launch-summary.json",
+      "sha256": "6521704ae5a100e2d6feeb6673c139e94775067a30ab1eb0026ece84edc3bee8",
+      "size_bytes": 1383
+    }
+  ]
+}

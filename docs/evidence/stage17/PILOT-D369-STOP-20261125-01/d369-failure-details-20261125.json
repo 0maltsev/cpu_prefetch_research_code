@@ -1,0 +1,767 @@
+{
+  "observed_utc": "2026-11-24T21:28:09.724711+00:00",
+  "documents": {
+    "source-author/completion.json": {
+      "size_bytes": 759,
+      "sha256": "caab2835fdc46a7435f4320473791eb251f5005b859311b720ed6510d8ffb828",
+      "document": {
+        "completed_monotonic_ns": 1984295696155813,
+        "execution_authority": false,
+        "full_ext008_admission": false,
+        "independent_generation_verification_passes": 1,
+        "namespace_source_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/namespace/source-binding.json",
+          "sha256": "e93593de956b26cde29a0ede224639e8bd6dcf4d9aef84fa54a3e9ab8199e387",
+          "size_bytes": 14126
+        },
+        "original_generation_passes": 1,
+        "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+        "original_generation_repeated": false,
+        "plan_sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+        "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+        "source_verification_deadline_ns": 1985867276182588
+      }
+    },
+    "clock-qualification/completion.json": {
+      "size_bytes": 1377,
+      "sha256": "277b400f8be5bd049dc25c298009a78847b309a24531f44afe70b1e50ebf87c1",
+      "document": {
+        "clock_pairs_qualified": true,
+        "completed_monotonic_ns": 1984657291420817,
+        "deadline_monotonic_ns": 1986175190271632,
+        "execution_authority": false,
+        "full_qualification": false,
+        "pair_results": [
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/clock-qualification/near/result.json",
+            "sha256": "8e2fb8d17f73683a6f5a3e371732c35dcf7186fcbeb63e7197271a2f46c8fdf7",
+            "size_bytes": 6201
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/clock-qualification/near/clock-raw.json",
+            "sha256": "a02cecc776c43aef4969ef40cc1f6b6aac170e5117947fd0afa5341d6916632c",
+            "size_bytes": 485
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/clock-qualification/far/result.json",
+            "sha256": "a450a75b98387181a306c9c02f76455cc7d0d704a90ba136c405076c7059d6c0",
+            "size_bytes": 6195
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/clock-qualification/far/clock-raw.json",
+            "sha256": "b2b7a9febe4a9a46dece2ae63def2e8e9f8dfaa7a95a1e4c524775458560daa3",
+            "size_bytes": 484
+          }
+        ],
+        "plan_sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+        "schema_version": "cpu-prefetch-stage17-s180-clock-qualification/1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2049149428595552,
+          "start_monotonic_ns": 1962749428595552
+        }
+      }
+    },
+    "q15-qualification/terminal.json": {
+      "size_bytes": 2739,
+      "sha256": "ac3b1fc3ca05027beb7baf89d417afdb02ba1e024c11ba3703d309418ca2a865",
+      "document": {
+        "automatic_retries": 0,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 405145,
+            "local_pid": 405145,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              405145
+            ],
+            "nspid": [
+              405145
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 405145,
+            "visible_pid": 405145
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "clock_and_q15_evidence_complete": false,
+        "completed_monotonic_ns": 1984700739802118,
+        "console_hex": "5331372d513135522d4350552d44494147206964656e746974795f70726573656e743d312066616d696c793d36206d6f64656c3d30783365206d617070696e675f726567697374657265643d31206370755f7365745f61636365707465643d310a",
+        "execution_authority": false,
+        "failure": "S180 Q15: Q15-W exact apply/restore readbacks differ",
+        "native_pid": 407793,
+        "native_start_ticks": 198468676,
+        "original_msr_readbacks": null,
+        "phase18_authority": false,
+        "plan_sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+        "qualification_deadline_monotonic_ns": 1986175190271632,
+        "read_barrier": {
+          "descriptor": 51,
+          "msr_readbacks": [
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 0
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 1
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 8
+            }
+          ],
+          "observed_monotonic_ns": 1984687957179997,
+          "observed_syscall": [
+            "0",
+            "0x33",
+            "0x7ffcebfbb2a4",
+            "0x4",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x7ffcebfbb260",
+            "0x730376aa03a6"
+          ],
+          "pid": 407793,
+          "pipe_device": 16,
+          "pipe_inode": 4777297,
+          "quiescence": {
+            "child_pids": [],
+            "measurement_authority": false,
+            "pid": 407793,
+            "start_ticks": 198468676,
+            "task_ids": [
+              407793
+            ]
+          },
+          "start_ticks": 198468676
+        },
+        "read_result": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/q15-qualification/stage17-q15-r-result-v4.json",
+          "sha256": "316169131675d7d0f160510db906a4dd084ad6973ff83739adf6a83e68fd255f",
+          "size_bytes": 3985
+        },
+        "schema_version": "cpu-prefetch-stage17-s180-q15-session/1",
+        "status": "STOPPED",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2049149428595552,
+          "start_monotonic_ns": 1962749428595552
+        },
+        "write_barrier": {
+          "descriptor": 51,
+          "msr_readbacks": [
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 0
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 1
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 8
+            }
+          ],
+          "observed_monotonic_ns": 1984699334224739,
+          "observed_syscall": [
+            "0",
+            "0x33",
+            "0x7ffcebfbb2a4",
+            "0x4",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x7ffcebfbb260",
+            "0x730376aa03a6"
+          ],
+          "pid": 407793,
+          "pipe_device": 16,
+          "pipe_inode": 4777297,
+          "quiescence": {
+            "child_pids": [],
+            "measurement_authority": false,
+            "pid": 407793,
+            "start_ticks": 198468676,
+            "task_ids": [
+              407793
+            ]
+          },
+          "start_ticks": 198468676
+        },
+        "write_result": null
+      }
+    },
+    "q15-qualification/q15-w-output-v3.json": {
+      "size_bytes": 1068,
+      "sha256": "da0c53a2e1573a03bea5727cc72ecd1e12c48e70bb88c3d6bbc125188910a6e4",
+      "document": {
+        "apply_readback": [
+          {
+            "complete_value_hex": "000000000000000f",
+            "cpu": 0
+          },
+          {
+            "complete_value_hex": "000000000000000f",
+            "cpu": 1
+          },
+          {
+            "complete_value_hex": "000000000000000f",
+            "cpu": 8
+          }
+        ],
+        "authorization_sha256": "457ba5e1e04c2bb7a153cad128ab0319241676a9752eb4b09efcb99696583262",
+        "complete": true,
+        "live_prestate_matches": true,
+        "pointer_probe": {
+          "accepted": true,
+          "counter_value": 32,
+          "integrity_verified": true
+        },
+        "q15_r_attempt_sha256": "8d3d5fce9783eacb29834d97cabb378f3a25526bff0af8eca20b6699dbb2798d",
+        "q15_r_result_sha256": "316169131675d7d0f160510db906a4dd084ad6973ff83739adf6a83e68fd255f",
+        "quarantine_operation": {
+          "performed": false,
+          "reason": "RESTORATION_VERIFIED"
+        },
+        "regular_probe": {
+          "accepted": true,
+          "counter_value": 33,
+          "integrity_verified": true
+        },
+        "restoration_verified": true,
+        "restore_readback": [
+          {
+            "complete_value_hex": "0000000000000000",
+            "cpu": 8
+          },
+          {
+            "complete_value_hex": "0000000000000000",
+            "cpu": 1
+          },
+          {
+            "complete_value_hex": "0000000000000000",
+            "cpu": 0
+          }
+        ],
+        "schema_version": "cpu-prefetch-stage17-q15-w-output/3",
+        "session_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-SESSION"
+      }
+    },
+    "q15-qualification/q15-w-request.json": {
+      "size_bytes": 2870,
+      "sha256": "d8a1356d989168dc153611c682f077fb519bc8966a14e537660b315b0aabc97c",
+      "document": {
+        "action_id": "Q15-W",
+        "action_inputs": {
+          "prestate": [
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 0
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 1
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 8
+            }
+          ],
+          "q15_r_attempt_sha256": "8d3d5fce9783eacb29834d97cabb378f3a25526bff0af8eca20b6699dbb2798d",
+          "q15_r_result_sha256": "316169131675d7d0f160510db906a4dd084ad6973ff83739adf6a83e68fd255f",
+          "session_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-SESSION"
+        },
+        "attempt_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-W-ATTEMPT",
+        "authorization_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-W-AUTH",
+        "evidence_root_binding": {
+          "absolute_path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/q15-qualification",
+          "device": 2307,
+          "inode": 211814523,
+          "mode": "0700",
+          "owner_uid": 0
+        },
+        "phase18_authority": false,
+        "predecessor_resolutions": [
+          {
+            "input_id": "S17-EXT-001",
+            "resolution_id": "S17-EXT-001-RESOLUTION-001",
+            "sha256": "7a6119a95334f3526fd28bfe05e78b06ffadf2c9210e1203cfe19e4445db8668"
+          },
+          {
+            "input_id": "S17-EXT-002",
+            "resolution_id": "S17-EXT-002-RESOLUTION-002",
+            "sha256": "a260dc4464195902810cf9f30401a23afdd3c243db95042bc5db517139c5bad3"
+          },
+          {
+            "input_id": "S17-EXT-003",
+            "resolution_id": "S17-EXT-003-RESOLUTION-003",
+            "sha256": "b7b64d2be119b07c906718ca0811a71d26b44c22a2527b70727368f01d11040e"
+          },
+          {
+            "input_id": "S17-EXT-004",
+            "resolution_id": "S17-EXT-004-RESOLUTION-005",
+            "sha256": "df4bcac1985bab99716d91042f612ec1a59f7670706e6d1a354c2c34d56a16bf"
+          },
+          {
+            "input_id": "S17-EXT-005",
+            "resolution_id": "S17-EXT-005-RESOLUTION-006",
+            "sha256": "9e162cfefc240eefa15d3c28c7a80af2a00f5dd5586f58967593129163c5b5d3"
+          },
+          {
+            "input_id": "S17-EXT-006",
+            "resolution_id": "S17-EXT-006-RESOLUTION-004",
+            "sha256": "0c45b4f94cd6229adea3a76ff9735c414f951e9fd088a7edaae88c04e28ac115"
+          },
+          {
+            "input_id": "S17-EXT-007",
+            "resolution_id": "S17-EXT-007-RESOLUTION-007",
+            "sha256": "fd4a2b1a1c0c9cf0ab6ecf47fa838de81e67746c67caebad8b15779f4c70f104"
+          }
+        ],
+        "release_binding": {
+          "artifact_role": "STAGE17_FIXED_ACTION_WORKER",
+          "runtime_profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+          "source_resolution_id": "D310-S180-Q15-QUALIFIED-PROFILE-v1",
+          "source_resolution_sha256": "e1d35b195b53be4932c68f98980493100c48cc1b3a6fe676b0e927eb3c00c729",
+          "worker_sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "worker_size_bytes": 6152256
+        },
+        "request_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-W-REQUEST",
+        "runtime_binding": {
+          "profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+          "role": "STAGE17_FIXED_ACTION_WORKER",
+          "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "size_bytes": 6152256
+        },
+        "schema_version": "cpu-prefetch-stage17-fixed-action-request/4",
+        "session_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-SESSION",
+        "stand_id": "CPU-PREFETCH-V5",
+        "synthetic_test_only": false
+      }
+    },
+    "q15-qualification/q15-w-authorization.json": {
+      "size_bytes": 4034,
+      "sha256": "457ba5e1e04c2bb7a153cad128ab0319241676a9752eb4b09efcb99696583262",
+      "document": {
+        "action_id": "Q15-W",
+        "action_inputs": {
+          "prestate": [
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 0
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 1
+            },
+            {
+              "complete_value_hex": "0000000000000000",
+              "cpu": 8
+            }
+          ],
+          "q15_r_attempt_sha256": "8d3d5fce9783eacb29834d97cabb378f3a25526bff0af8eca20b6699dbb2798d",
+          "q15_r_result_sha256": "316169131675d7d0f160510db906a4dd084ad6973ff83739adf6a83e68fd255f",
+          "session_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-SESSION"
+        },
+        "actor": "maltsev.oiu@phystech.edu",
+        "attempt_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-W-ATTEMPT",
+        "authorization_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-W-AUTH",
+        "base_resolutions": [
+          {
+            "input_id": "S17-EXT-001",
+            "resolution_id": "S17-EXT-001-RESOLUTION-001",
+            "sha256": "7a6119a95334f3526fd28bfe05e78b06ffadf2c9210e1203cfe19e4445db8668"
+          },
+          {
+            "input_id": "S17-EXT-002",
+            "resolution_id": "S17-EXT-002-RESOLUTION-002",
+            "sha256": "a260dc4464195902810cf9f30401a23afdd3c243db95042bc5db517139c5bad3"
+          },
+          {
+            "input_id": "S17-EXT-003",
+            "resolution_id": "S17-EXT-003-RESOLUTION-003",
+            "sha256": "b7b64d2be119b07c906718ca0811a71d26b44c22a2527b70727368f01d11040e"
+          },
+          {
+            "input_id": "S17-EXT-004",
+            "resolution_id": "S17-EXT-004-RESOLUTION-005",
+            "sha256": "df4bcac1985bab99716d91042f612ec1a59f7670706e6d1a354c2c34d56a16bf"
+          },
+          {
+            "input_id": "S17-EXT-005",
+            "resolution_id": "S17-EXT-005-RESOLUTION-006",
+            "sha256": "9e162cfefc240eefa15d3c28c7a80af2a00f5dd5586f58967593129163c5b5d3"
+          },
+          {
+            "input_id": "S17-EXT-006",
+            "resolution_id": "S17-EXT-006-RESOLUTION-004",
+            "sha256": "0c45b4f94cd6229adea3a76ff9735c414f951e9fd088a7edaae88c04e28ac115"
+          },
+          {
+            "input_id": "S17-EXT-007",
+            "resolution_id": "S17-EXT-007-RESOLUTION-007",
+            "sha256": "fd4a2b1a1c0c9cf0ab6ecf47fa838de81e67746c67caebad8b15779f4c70f104"
+          }
+        ],
+        "evidence_root_binding": {
+          "absolute_path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/q15-qualification",
+          "device": 2307,
+          "inode": 211814523,
+          "mode": "0700",
+          "owner_uid": 0
+        },
+        "expires_at_epoch_seconds": 1795549643,
+        "issued_at_epoch_seconds": 1795548163,
+        "permission_scope": {
+          "automatic_retry": false,
+          "pilot_execution": false,
+          "q15_r_max": 1,
+          "q15_w_max": 1,
+          "replace_completed_calibration": false,
+          "reset_window": false,
+          "same_process_and_buffer": true,
+          "stage18_execution": false
+        },
+        "phase18_authority": false,
+        "plan_sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+        "qualification_deadline_monotonic_ns": 1986175190271632,
+        "qualification_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-QUAL",
+        "qualification_started_monotonic_ns": 1984375190319381,
+        "release_binding": {
+          "artifact_role": "STAGE17_FIXED_ACTION_WORKER",
+          "runtime_profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+          "source_resolution_id": "D310-S180-Q15-QUALIFIED-PROFILE-v1",
+          "source_resolution_sha256": "e1d35b195b53be4932c68f98980493100c48cc1b3a6fe676b0e927eb3c00c729",
+          "source_revision": "55f40650521ebe4e11378781437fccfcb3a29251",
+          "worker_sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "worker_size_bytes": 6152256
+        },
+        "request_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-W-REQUEST",
+        "runtime_binding": {
+          "profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+          "role": "STAGE17_FIXED_ACTION_WORKER",
+          "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "size_bytes": 6152256
+        },
+        "schema_version": "cpu-prefetch-stage17-s180-q15-authorization/1",
+        "session_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-SESSION",
+        "stand_id": "CPU-PREFETCH-V5",
+        "synthetic_test_only": false,
+        "trust_context": {
+          "ext002_resolution": {
+            "input_id": "S17-EXT-002",
+            "resolution_id": "S17-EXT-002-RESOLUTION-002",
+            "sha256": "a260dc4464195902810cf9f30401a23afdd3c243db95042bc5db517139c5bad3"
+          },
+          "ext003_resolution": {
+            "input_id": "S17-EXT-003",
+            "resolution_id": "S17-EXT-003-RESOLUTION-003",
+            "sha256": "b7b64d2be119b07c906718ca0811a71d26b44c22a2527b70727368f01d11040e"
+          }
+        },
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2049149428595552,
+          "start_monotonic_ns": 1962749428595552
+        }
+      }
+    },
+    "q15-qualification/stage17-q15-w-result-v4.json": {
+      "size_bytes": 2860,
+      "sha256": "47d34ea2a2ddc443d034c7751f8d4d1d9f3c7fdbc61cea74bb4913fbc8891d4a",
+      "document": {
+        "action_id": "Q15-W",
+        "artifacts": [
+          {
+            "file_name": "q15-w-output-v3.json",
+            "media_type": "application/json",
+            "role": "Q15_W_TRANSACTION",
+            "schema_identity": "cpu-prefetch-stage17-q15-w-output/3",
+            "sha256": "da0c53a2e1573a03bea5727cc72ecd1e12c48e70bb88c3d6bbc125188910a6e4",
+            "size_bytes": 1068
+          }
+        ],
+        "attempt_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-W-ATTEMPT",
+        "authorization_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-W-AUTH",
+        "authorization_sha256": "457ba5e1e04c2bb7a153cad128ab0319241676a9752eb4b09efcb99696583262",
+        "completed_at_utc": "2026-11-24T19:22:46.231618Z",
+        "duration_ns": 1193774475,
+        "phase18_authority": false,
+        "predecessor_resolutions": [
+          {
+            "input_id": "S17-EXT-001",
+            "resolution_id": "S17-EXT-001-RESOLUTION-001",
+            "sha256": "7a6119a95334f3526fd28bfe05e78b06ffadf2c9210e1203cfe19e4445db8668"
+          },
+          {
+            "input_id": "S17-EXT-002",
+            "resolution_id": "S17-EXT-002-RESOLUTION-002",
+            "sha256": "a260dc4464195902810cf9f30401a23afdd3c243db95042bc5db517139c5bad3"
+          },
+          {
+            "input_id": "S17-EXT-003",
+            "resolution_id": "S17-EXT-003-RESOLUTION-003",
+            "sha256": "b7b64d2be119b07c906718ca0811a71d26b44c22a2527b70727368f01d11040e"
+          },
+          {
+            "input_id": "S17-EXT-004",
+            "resolution_id": "S17-EXT-004-RESOLUTION-005",
+            "sha256": "df4bcac1985bab99716d91042f612ec1a59f7670706e6d1a354c2c34d56a16bf"
+          },
+          {
+            "input_id": "S17-EXT-005",
+            "resolution_id": "S17-EXT-005-RESOLUTION-006",
+            "sha256": "9e162cfefc240eefa15d3c28c7a80af2a00f5dd5586f58967593129163c5b5d3"
+          },
+          {
+            "input_id": "S17-EXT-006",
+            "resolution_id": "S17-EXT-006-RESOLUTION-004",
+            "sha256": "0c45b4f94cd6229adea3a76ff9735c414f951e9fd088a7edaae88c04e28ac115"
+          },
+          {
+            "input_id": "S17-EXT-007",
+            "resolution_id": "S17-EXT-007-RESOLUTION-007",
+            "sha256": "fd4a2b1a1c0c9cf0ab6ecf47fa838de81e67746c67caebad8b15779f4c70f104"
+          }
+        ],
+        "quarantined": false,
+        "release_binding": {
+          "artifact_role": "STAGE17_FIXED_ACTION_WORKER",
+          "runtime_profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+          "source_resolution_id": "D310-S180-Q15-QUALIFIED-PROFILE-v1",
+          "source_resolution_sha256": "e1d35b195b53be4932c68f98980493100c48cc1b3a6fe676b0e927eb3c00c729",
+          "worker_sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "worker_size_bytes": 6152256
+        },
+        "request_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-W-REQUEST",
+        "request_sha256": "d8a1356d989168dc153611c682f077fb519bc8966a14e537660b315b0aabc97c",
+        "restoration_verified": true,
+        "result_id": "S180-Q15-217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122-W-ATTEMPT:result",
+        "runtime_binding": {
+          "profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+          "role": "STAGE17_FIXED_ACTION_WORKER",
+          "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+          "size_bytes": 6152256
+        },
+        "schema_version": "cpu-prefetch-stage17-phase-action-result/4",
+        "stand_id": "CPU-PREFETCH-V5",
+        "started_at_utc": "2026-11-24T19:22:45.037792Z",
+        "synthetic_test_only": false,
+        "terminal_state": "Q15_W_RESTORED_COMPLETE"
+      }
+    },
+    "isolation/s180-restoration.json": {
+      "size_bytes": 960,
+      "sha256": "1c6d251bb16c012780c6150015cd161b336c71c8da224a08e6f1cd7c2322eefc",
+      "document": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "cleanup_deadline_monotonic_ns": 2049149428595552,
+        "collection_authority_extended": false,
+        "compaction_restoration_verified": true,
+        "cpu_isolation_restoration_verified": true,
+        "errors": [],
+        "execution_authority": false,
+        "hardware_readbacks": [
+          {
+            "before_value": 0,
+            "cpu": 8,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          },
+          {
+            "before_value": 0,
+            "cpu": 1,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          },
+          {
+            "before_value": 0,
+            "cpu": 0,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          }
+        ],
+        "maintenance_restoration_verified": true,
+        "operational_deadline_overrun": false,
+        "phase18_authority": false,
+        "plan_sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+        "scientific_validity": "NOT_ASSESSED",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2049149428595552,
+          "start_monotonic_ns": 1962749428595552
+        }
+      }
+    },
+    "isolation/restoration.json": {
+      "size_bytes": 842,
+      "sha256": "a8e0f87f62ce0c935891ad4059f704a0171d3189ea43925ccbcc5a70f7cd2a45",
+      "document": {
+        "errors": [],
+        "maintenance": {
+          "apt-daily-upgrade.service": {
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "UnitFileState": "static"
+          },
+          "apt-daily-upgrade.timer": {
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "UnitFileState": "enabled"
+          },
+          "apt-daily.service": {
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "UnitFileState": "static"
+          },
+          "apt-daily.timer": {
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "UnitFileState": "enabled"
+          }
+        },
+        "maintenance_restoration_verified": true,
+        "partition_absent": true,
+        "partition_cleanup": {
+          "controller_already_absent": false,
+          "removed": true
+        },
+        "root": {
+          "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+          "cgroup.subtree_control": "cpu memory pids",
+          "cpuset.cpus.effective": "0-31",
+          "cpuset.cpus.isolated": "",
+          "cpuset.mems.effective": "0-1"
+        },
+        "root_restoration_verified": true,
+        "utc": "2026-11-24T19:22:46.842798+00:00",
+        "verified": true
+      }
+    },
+    "compaction/guard/restoration.json": {
+      "size_bytes": 252,
+      "sha256": "51edf4c39240d3cdf3991bc3ff0097e4b119c12eaa5707c477d8d0af2237043a",
+      "document": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "intent_sha256": "853c7e3436c0e29c45b8ca963051739d4a8b601efe66657ea732d26f53568d87",
+        "observed_value": 1,
+        "requested_value": 1,
+        "schema_version": "cpu-prefetch-locked-compaction-restoration/1",
+        "verified": true
+      }
+    },
+    "pre-hardware-state.json": {
+      "size_bytes": 1103,
+      "sha256": "6a59e4a31a328e33ff5377b99f01ef28e1ec5c32db5e58ba33d6f778a5e73921",
+      "document": {
+        "execution_authority": false,
+        "hardware_prestate": [
+          {
+            "cpu": 0,
+            "value": 0
+          },
+          {
+            "cpu": 1,
+            "value": 0
+          },
+          {
+            "cpu": 8,
+            "value": 0
+          }
+        ],
+        "observation": {
+          "compaction_value": 1,
+          "hardware": [
+            {
+              "cpu": 0,
+              "device": [
+                7,
+                171,
+                51712
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 1,
+              "device": [
+                7,
+                173,
+                51713
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 8,
+              "device": [
+                7,
+                187,
+                51720
+              ],
+              "observed_value": 0
+            }
+          ],
+          "lease_identity": [
+            28,
+            54699
+          ],
+          "maintenance": {
+            "apt-daily-upgrade.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily-upgrade.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            },
+            "apt-daily.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            }
+          },
+          "root": {
+            "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+            "cgroup.subtree_control": "cpu memory pids",
+            "cpuset.cpus.effective": "0-31",
+            "cpuset.cpus.isolated": "",
+            "cpuset.mems.effective": "0-1"
+          }
+        },
+        "owner_pid": 405145,
+        "owner_start_ticks": 197129732,
+        "phase18_authority": false,
+        "schema_version": "cpu-prefetch-stage17-s180-pre-hardware-state/1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2049149428595552,
+          "start_monotonic_ns": 1962749428595552
+        }
+      }
+    }
+  },
+  "live_readbacks": {
+    "0": "0000000000000000",
+    "1": "0000000000000000",
+    "8": "0000000000000000",
+    "compaction": "20",
+    "root_isolated": ""
+  }
+}

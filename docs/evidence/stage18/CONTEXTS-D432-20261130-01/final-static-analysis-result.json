@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tools/run_clang_tidy.py",
+    "--clang-tidy",
+    "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/clang-tidy",
+    "--build-directory",
+    "build/stage17-s180-native/dev-gcc16",
+    "/home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_pilot_contexts.cpp",
+    "/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_contexts_test.cpp"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 50.814916749000986
+}

@@ -1,0 +1,64 @@
+{
+  "affected_ctest_suites_passed": 22,
+  "checks": [
+    "format-check",
+    "protocol-check",
+    "schema-fixture-check",
+    "canonical-check"
+  ],
+  "execution_authority": false,
+  "focused_chain_history_development_cases": 48,
+  "focused_guard_reservation_development_cases": 18,
+  "initial_fixture_corrections": [
+    "Disjoint synthetic blueprint must be pinned at authority as well as journal",
+    "VerifiedRequest exposes request_bytes, not the Q15 request() accessor"
+  ],
+  "logs": [
+    {
+      "path": "d380-bridge-before.log",
+      "sha256": "ad2b286b5014fe80c3cb3c9e806a0eaf6f903ff09fe748d69f74029f877f6db6",
+      "size_bytes": 2540
+    },
+    {
+      "path": "d380-plan-bridge.log",
+      "sha256": "18293dbf08979a5cfa8dfc4dc92f1edb24d600b35a592933449794d9bfaa2c63",
+      "size_bytes": 2081
+    },
+    {
+      "path": "d380-signed-chain.log",
+      "sha256": "4c95bf2bf8264124445926692b228c037a91b32f4849e059c7912e33e043c82e",
+      "size_bytes": 890
+    },
+    {
+      "path": "d380-contract-chain-history.log",
+      "sha256": "dfd7d761a70e02a22e15bdfd7487c40ece6f095b7e95e246d29b0d6e723d9732",
+      "size_bytes": 148
+    },
+    {
+      "path": "d380-guards.log",
+      "sha256": "1dfd76899eb5a311b8f34dc81cd04d9e3a99c8f2ff3e8b32ffe5f7dc5bce594d",
+      "size_bytes": 117
+    },
+    {
+      "path": "d380-configure.log",
+      "sha256": "530ea220436cf023d5b3670f87131b4daab6e62afe743ed6183ea91eb7dc98f4",
+      "size_bytes": 177
+    },
+    {
+      "path": "d380-affected-ctest.log",
+      "sha256": "2d9492e821761cd1b9f4b8a082d69b7e3559345024d0022b9d2769ed31726934",
+      "size_bytes": 3171
+    },
+    {
+      "path": "d380-contract-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    }
+  ],
+  "measurement_image_unchanged": true,
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "recorded_at_utc": "2026-11-25T22:08:18.323135+00:00",
+  "scientific_captures_collected": 0,
+  "status": "D380_IMPLEMENTATION_VERIFIED_NOT_STARTED"
+}

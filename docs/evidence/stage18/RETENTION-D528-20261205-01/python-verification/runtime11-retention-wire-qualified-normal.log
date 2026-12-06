@@ -1,0 +1,9 @@
+test_early_checkpoint_archives_releases_and_acks_same_original_deadline (__main__.RetentionBudgetTests.test_early_checkpoint_archives_releases_and_acks_same_original_deadline) ... ok
+test_expired_scope_rejects_without_ack_or_original_release (__main__.RetentionBudgetTests.test_expired_scope_rejects_without_ack_or_original_release) ... ok
+test_request_beyond_caller_deadline_rejects_without_ack (__main__.RetentionBudgetTests.test_request_beyond_caller_deadline_rejects_without_ack) ... ok
+test_request_beyond_finite_composed_bound_rejects_without_ack (__main__.RetentionBudgetTests.test_request_beyond_finite_composed_bound_rejects_without_ack) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 18.615s
+
+OK

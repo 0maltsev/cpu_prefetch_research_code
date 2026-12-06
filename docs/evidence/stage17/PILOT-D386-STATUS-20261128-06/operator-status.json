@@ -1,0 +1,424 @@
+{
+  "controller_intent": {
+    "admission_transaction_cap_ns": 360000000000,
+    "automatic_retry": false,
+    "cumulative_metadata_cap_ns": 600000000000,
+    "execution_authority": false,
+    "history_repair_restart": {
+      "approval_sha256": "4ea8c55a83f7242b09707c1f77f0812a50fcefd989825d825dc20bf233553648",
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "execution_authority": false,
+      "failed_metadata_charge_ns": 0,
+      "fresh_source_verification_required": true,
+      "old_failure_preserved": true,
+      "old_live_owners_reconstructed": false,
+      "old_restoration_verified": true,
+      "operational_window_started": false,
+      "original_bank_metadata_verified": true,
+      "phase18_authority": false,
+      "previous_window_binding": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "end_monotonic_ns": 2300288144788564,
+        "start_monotonic_ns": 2213888144788564
+      },
+      "remaining_declared_caps_ns": 71281000000000,
+      "remaining_metadata_ns": 600000000000,
+      "source_payload_bytes_read": 0,
+      "source_provenance_verified": false,
+      "status": "ELIGIBLE_D386_RESTART",
+      "stop_post_status_cleared_by_reload": true
+    },
+    "invocation_started_monotonic_ns": 2295127782696068,
+    "operator_profile_sha256": "aa3e77d1680d011e97fa3017c262d972679faf25fb81822e9c37eb8c47ca5243",
+    "operator_revision": "cfdcffb54afa4976df7ce151604bfddf69d349ca",
+    "phase18_authority": false,
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2381527782696068,
+      "start_monotonic_ns": 2295127782696068
+    }
+  },
+  "deadline_estimated_utc_from_current_clock": "2026-11-29T09:36:33.485857+00:00",
+  "exists": {
+    "admission-complete.json": true,
+    "compaction/owner.json": true,
+    "controller-failure.json": false,
+    "controller-handoff.json": false,
+    "controller-intent.json": true,
+    "hardware-preparation-intent.json": true,
+    "isolation": true,
+    "namespace/failure.json": false,
+    "namespace/intent.json": true,
+    "namespace/ready.json": true,
+    "namespace/reuse-intent.json": true,
+    "namespace/source-binding.json": true,
+    "pre-hardware-state.json": true,
+    "source-author/completion.json": true,
+    "source-author/failure.json": false,
+    "source-author/intent.json": true,
+    "source-author/plan-preparation.json": true,
+    "source-author/plan.json": true
+  },
+  "failures": {},
+  "namespace_ready": {
+    "execution_authority": false,
+    "intent": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d386-1/namespace/intent.json",
+      "sha256": "c5affb455a47ada00bbc88b4d9df931e7c8772134ecbd7fe6c9bfdb5a989249d",
+      "size_bytes": 4098
+    },
+    "local_history_sha256": "36b26846c28842645346d3e67959c8a0d7e1a00ea5dfbaeaf2b9bad0f6534311",
+    "namespace_reservation_verified": true,
+    "phase18_authority": false,
+    "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+    "selected_history_scope_only": true,
+    "stand_history": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d386-1/namespace/stand-history.json",
+      "sha256": "fea17d529f9c3c2b5928c39eb9f842aada3f67dc2eee10922809b1a6bd1b793e",
+      "size_bytes": 30721140
+    }
+  },
+  "observed_at_utc": "2026-11-28T18:49:48.368025+00:00",
+  "observed_monotonic_ns": 2328322664856701,
+  "observed_realtime_ns": 1795891788368017688,
+  "retained_verification_intent": {
+    "automatic_retry": false,
+    "deadline_monotonic_ns": 2309545538491643,
+    "execution_authority": false,
+    "kind": "ONE_RETAINED_BANK_VERIFICATION_CONSUMED",
+    "phase18_authority": false,
+    "protected_remaining_ns": 56281000000000,
+    "retained_bank": {
+      "approval_sha256": "4ea8c55a83f7242b09707c1f77f0812a50fcefd989825d825dc20bf233553648",
+      "execution_authority": false,
+      "old_namespace_status": "FAILED_NO_RETRY",
+      "old_window_adopted": false,
+      "original_bank_sha256": "ac2e67a71a68c58522875ba8d8b6ec2e69c10f0946f72e1c3256e095cd145859",
+      "original_epochs_unchanged": true,
+      "original_generation_passes": 1,
+      "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+      "original_root": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1",
+      "phase18_authority": false,
+      "schema_version": "cpu-prefetch-stage17-s180-retained-bank/1",
+      "source_files": 108,
+      "source_generation_repeated": false,
+      "source_jobs": 36,
+      "source_provenance_verified": false
+    },
+    "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+    "started_monotonic_ns": 2295372805996904,
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2381527782696068,
+      "start_monotonic_ns": 2295127782696068
+    }
+  },
+  "root_exists": true,
+  "source_author_intent": {
+    "automatic_retry": false,
+    "execution_authority": false,
+    "original_generation_repeated": false,
+    "partial_source_admission": {
+      "complete_programme_quota_checked": false,
+      "execution_authority": false,
+      "free_filesystem_bytes": 6229799116800,
+      "free_filesystem_inodes": 233461190,
+      "full_resource_admission": false,
+      "observed_platform": {
+        "base_page_bytes": 4096,
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "highest_observed_fd": 8,
+        "memory_ancestors": [
+          {
+            "current_bytes": 749731840,
+            "maximum_bytes": null,
+            "path": "/sys/fs/cgroup/cpu-prefetch-s180-operator-12.service"
+          }
+        ],
+        "memory_available_bytes": 258530226176,
+        "observed_monotonic_ns": 2295370487666546,
+        "pid": 486508,
+        "rlimit_as": [
+          4294967296,
+          68719476736
+        ],
+        "rlimit_memlock": [
+          68719476736,
+          68719476736
+        ],
+        "rlimit_nofile": [
+          1024,
+          1024
+        ]
+      },
+      "protected_remaining_ns": 56281000000000,
+      "required_source_filesystem_bytes": 843487650176,
+      "source_commitments_checked": true,
+      "source_requirements": {
+        "execution_authority": false,
+        "full_resource_admission": false,
+        "maximum_source_bytes": 1443373440,
+        "maximum_vector_bytes": 1496831712,
+        "phase18_authority": false,
+        "source_bank_upper_bytes": 1518870912,
+        "source_bank_upper_inodes": 109,
+        "source_metadata_upper_bytes": 20971520,
+        "source_metadata_upper_inodes": 64,
+        "source_process_and_page_upper_bytes": 14328373248
+      }
+    },
+    "retained_bank": {
+      "approval_sha256": "4ea8c55a83f7242b09707c1f77f0812a50fcefd989825d825dc20bf233553648",
+      "execution_authority": false,
+      "old_namespace_status": "FAILED_NO_RETRY",
+      "old_window_adopted": false,
+      "original_bank_sha256": "ac2e67a71a68c58522875ba8d8b6ec2e69c10f0946f72e1c3256e095cd145859",
+      "original_epochs_unchanged": true,
+      "original_generation_passes": 1,
+      "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+      "original_root": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1",
+      "phase18_authority": false,
+      "schema_version": "cpu-prefetch-stage17-s180-retained-bank/1",
+      "source_files": 108,
+      "source_generation_repeated": false,
+      "source_jobs": 36,
+      "source_provenance_verified": false
+    },
+    "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+    "sizing_sha256": "d31e18b66a111e6b36677bea5bd9f7fbd3c287a9c86872d97b3f838b844b1777",
+    "source_deadline_ns": 2309545538491643,
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2381527782696068,
+      "start_monotonic_ns": 2295127782696068
+    }
+  },
+  "source_completion": {
+    "completed_monotonic_ns": 2308050199535123,
+    "execution_authority": false,
+    "full_ext008_admission": false,
+    "independent_generation_verification_passes": 1,
+    "namespace_source_binding": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d386-1/namespace/source-binding.json",
+      "sha256": "613f42337a6e05d9b3c2b5dff94d582141a8712245bb74d5236c6c70227f861f",
+      "size_bytes": 14126
+    },
+    "original_generation_passes": 1,
+    "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+    "original_generation_repeated": false,
+    "plan_sha256": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190",
+    "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+    "source_verification_deadline_ns": 2309545538491643
+  },
+  "units": {
+    "cpu-prefetch-s180-exit-10.service": {
+      "ActiveEnterTimestampMonotonic": "0",
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "success",
+      "RuntimeMaxUSec": "30min",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-exit-11.service": {
+      "ActiveEnterTimestampMonotonic": "0",
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "success",
+      "RuntimeMaxUSec": "30min",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-exit-12.service": {
+      "ActiveEnterTimestampMonotonic": "0",
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "success",
+      "RuntimeMaxUSec": "30min",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-exit-9.service": {
+      "ActiveEnterTimestampMonotonic": "0",
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "success",
+      "RuntimeMaxUSec": "30min",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-operator-1.service": {
+      "ActiveEnterTimestampMonotonic": "1943967742551",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "1943967721844",
+      "ExecMainStatus": "1",
+      "InvocationID": "b9e25b8ac2764d4b9922c9563de2af76",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "1d",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-10.service": {
+      "ActiveEnterTimestampMonotonic": "2161689356543",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2161689336236",
+      "ExecMainStatus": "1",
+      "InvocationID": "a9540fe87f7b47d2b5d57e56da7ea4d6",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-11.service": {
+      "ActiveEnterTimestampMonotonic": "2213544727521",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2213544707799",
+      "ExecMainStatus": "1",
+      "InvocationID": "5e74c3263ed9441295d0e4dd50946cb8",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-12.service": {
+      "ActiveEnterTimestampMonotonic": "2294718876603",
+      "ActiveState": "active",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2294718852505",
+      "ExecMainStatus": "0",
+      "InvocationID": "f0b5811219b940bc88739fec2a276cbf",
+      "MainPID": "486508",
+      "NRestarts": "0",
+      "Result": "success",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "running"
+    },
+    "cpu-prefetch-s180-operator-2.service": {
+      "ActiveEnterTimestampMonotonic": "1962581016759",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "1962580997309",
+      "ExecMainStatus": "1",
+      "InvocationID": "6dafa31c04b8435493d91e73041e5b95",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "1d",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-3.service": {
+      "ActiveEnterTimestampMonotonic": "1971297343702",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "1971297326609",
+      "ExecMainStatus": "1",
+      "InvocationID": "6b3c908f6ea440d287ebee2a44a280fd",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "21h 32min 39s",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-4.service": {
+      "ActiveEnterTimestampMonotonic": "2018483925531",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2018483904851",
+      "ExecMainStatus": "1",
+      "InvocationID": "c886cbaa7e32478f85179ca41c2a5d74",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-5.service": {
+      "ActiveEnterTimestampMonotonic": "2045919224642",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2045919201679",
+      "ExecMainStatus": "1",
+      "InvocationID": "a978cf4d933345eea8c58904ceab7ce7",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-6.service": {
+      "ActiveEnterTimestampMonotonic": "2064054471261",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2064054447896",
+      "ExecMainStatus": "1",
+      "InvocationID": "717845f9e54d48e79699a0e3e7b01828",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-7.service": {
+      "ActiveEnterTimestampMonotonic": "2082022603236",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2082022583186",
+      "ExecMainStatus": "1",
+      "InvocationID": "76f87f17dd484e12a7a833075bc465c0",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-8.service": {
+      "ActiveEnterTimestampMonotonic": "2116179900731",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2116179881067",
+      "ExecMainStatus": "1",
+      "InvocationID": "dbafbc8cb41e4ca894d7abcfe88c4a67",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-9.service": {
+      "ActiveEnterTimestampMonotonic": "2139487431304",
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStartTimestampMonotonic": "2139487411991",
+      "ExecMainStatus": "1",
+      "InvocationID": "395085a6f6eb4674ba9dbad6f81cdb01",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "RuntimeMaxUSec": "23h 55min",
+      "SubState": "failed"
+    }
+  },
+  "verification_deadline_estimated_utc_from_current_clock": "2026-11-28T13:36:51.241653+00:00"
+}

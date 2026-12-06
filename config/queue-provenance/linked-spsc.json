@@ -76,10 +76,10 @@
     "llvm_objdump": "PASS_WITH_NEGATIVE_MUTANT",
     "human_review": "GNU_AND_LLVM_OPERATION_BODIES_REVIEWED",
     "evidence": {
-      "release_probe_sha256": "84551849f1244cd0c7e9d1b05fbb9f55e74e4ab6fa7d6058fdb6fa97baec840c",
-      "negative_mutant_sha256": "d123671a0218b1d1b23b6a4c2c79991794ecffed95a876d4aa06b966e14ac577",
+      "release_probe_sha256": "1b4004ce6c9be1ab7915190cc328d69a41ae06609b4bef65b3ed0263009315c2",
+      "negative_mutant_sha256": "646d3fcc6679562fd5dc39446fa5f8310288c569a44074e29881798f16d4b529",
       "rule_set_sha256": "9661a970460ba4f0f04ee96cfde6f09b353e59beec44c9548c6e95a10d98aae6",
-      "gnu_objdump_version": "GNU Binutils 2.46.0",
+      "gnu_objdump_version": "GNU Binutils 2.47",
       "llvm_objdump_version": "LLVM 22.1.6",
       "gnu_try_enqueue_body_sha256": "fd3483b59f94601b91cfd41bb7013adae088664eceb5a2bc3e40c6a36c02032e",
       "gnu_try_dequeue_body_sha256": "fd09475a01f1171b0926c3bde1bb1c8eff2c710850d4c868f9434c823ed07384",
@@ -88,6 +88,6 @@
       "gnu_full_disassembly_sha256": "114d10186188bf3774ba7dfcf56f1a60ca04fdad7d77216d4cb6e003826c8352",
       "llvm_full_disassembly_sha256": "4cb1089a210fcc7d12b9089f0af27573c0bb0677693704a0ed300ac373d658cd"
     },
-    "build_report": "build/release-gcc/queue_codegen_report.json"
+    "build_report": "docs/evidence/stage18/NATIVE-QUEUE-RENEWAL-D498-20261202-01/queue_codegen_report.json"
   }
 }

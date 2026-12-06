@@ -1,0 +1,30 @@
+E
+======================================================================
+ERROR: test_actual_retained_qualification_carrier_is_bridged_without_relabeling (test_stage17_s180_plan_admission_v1.PlanAdmissionTests.test_actual_retained_qualification_carrier_is_bridged_without_relabeling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 106, in test_actual_retained_qualification_carrier_is_bridged_without_relabeling
+    before=copy.deepcopy(binding);owner=self.verify();context=self.replay(owner)
+                                        ~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_plan_admission_v1.py", line 78, in verify
+    args.update(changes);return gate.verify_plan(**args)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 196, in verify_plan
+    facts=owner._facts();ROOT.mkdir(mode=0o700);author.namespaces._sync_directory(ROOT.parent)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 125, in _facts
+    _same(qualified['measurement_runtime_binding'],dict(role=authority.ROLE,profile=authority.PROFILE,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        sha256=resources.NATIVE_SHA,size_bytes=resources.NATIVE_SIZE),'qualified native runtime differs')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 42, in _same
+    def _same(value,expected,message):require(archive.canonical(value)==archive.canonical(expected),message)
+                                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_plan_admission_v1.py", line 39, in require
+    if not value:raise PlanAdmissionError('S180 plan admission: '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage17_s180_plan_admission_v1.PlanAdmissionError: S180 plan admission: qualified native runtime differs
+
+----------------------------------------------------------------------
+Ran 1 test in 5.366s
+
+FAILED (errors=1)

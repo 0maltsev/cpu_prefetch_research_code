@@ -1,0 +1,93 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 27 tests from 11 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from Q15ProbeDeterminism
+[ RUN      ] Q15ProbeDeterminism.AcceptedMasterSeedKeyOrderAndRawBufferHashMatchGolden
+[       OK ] Q15ProbeDeterminism.AcceptedMasterSeedKeyOrderAndRawBufferHashMatchGolden (1 ms)
+[ RUN      ] Q15ProbeDeterminism.CompleteCycleHasOneIndexPerLineAndZeroFilledRemainder
+[       OK ] Q15ProbeDeterminism.CompleteCycleHasOneIndexPerLineAndZeroFilledRemainder (0 ms)
+[----------] 2 tests from Q15ProbeDeterminism (1 ms total)
+
+[----------] 1 test from Q15ProbeTraversal
+[ RUN      ] Q15ProbeTraversal.RegularAndPointerBodiesCompleteExactDemandedLoads
+[       OK ] Q15ProbeTraversal.RegularAndPointerBodiesCompleteExactDemandedLoads (0 ms)
+[----------] 1 test from Q15ProbeTraversal (0 ms total)
+
+[----------] 1 test from Q15ProbeValidation
+[ RUN      ] Q15ProbeValidation.RejectsMalformedOrNoncyclicBuffersAndInvalidCounts
+[       OK ] Q15ProbeValidation.RejectsMalformedOrNoncyclicBuffersAndInvalidCounts (0 ms)
+[----------] 1 test from Q15ProbeValidation (0 ms total)
+
+[----------] 1 test from Q15ProbeIntegrity
+[ RUN      ] Q15ProbeIntegrity.RequiresFullHashEqualityExactCycleAndExactClosure
+[       OK ] Q15ProbeIntegrity.RequiresFullHashEqualityExactCycleAndExactClosure (0 ms)
+[----------] 1 test from Q15ProbeIntegrity (0 ms total)
+
+[----------] 2 tests from Q15ProbeClassification
+[ RUN      ] Q15ProbeClassification.AppliesRegularAndWherePossiblePointerRulesExactly
+[       OK ] Q15ProbeClassification.AppliesRegularAndWherePossiblePointerRulesExactly (0 ms)
+[ RUN      ] Q15ProbeClassification.FailsClosedOnH1FaultMultiplexOrIntegrityMismatch
+[       OK ] Q15ProbeClassification.FailsClosedOnH1FaultMultiplexOrIntegrityMismatch (0 ms)
+[----------] 2 tests from Q15ProbeClassification (0 ms total)
+
+[----------] 1 test from Q15DynamicProfile
+[ RUN      ] Q15DynamicProfile.PerfRequestAndWorkingSetAreExactAndFailClosed
+[       OK ] Q15DynamicProfile.PerfRequestAndWorkingSetAreExactAndFailClosed (0 ms)
+[----------] 1 test from Q15DynamicProfile (0 ms total)
+
+[----------] 1 test from Q15DynamicMemory
+[ RUN      ] Q15DynamicMemory.FakePreparationUsesRequiredOrderAndExternalInitializer
+[       OK ] Q15DynamicMemory.FakePreparationUsesRequiredOrderAndExternalInitializer (0 ms)
+[----------] 1 test from Q15DynamicMemory (0 ms total)
+
+[----------] 3 tests from Q15DynamicProbe
+[ RUN      ] Q15DynamicProbe.FakePassUsesOneExactCounterLifecycleAndRetainsRawEvidence
+[       OK ] Q15DynamicProbe.FakePassUsesOneExactCounterLifecycleAndRetainsRawEvidence (0 ms)
+[ RUN      ] Q15DynamicProbe.CounterFailureClosesOnceWithoutRetryOrFallback
+[       OK ] Q15DynamicProbe.CounterFailureClosesOnceWithoutRetryOrFallback (0 ms)
+[ RUN      ] Q15DynamicProbe.DisableFailureIsTerminalAndDoesNotRetryTraversal
+[       OK ] Q15DynamicProbe.DisableFailureIsTerminalAndDoesNotRetryTraversal (0 ms)
+[----------] 3 tests from Q15DynamicProbe (0 ms total)
+
+[----------] 11 tests from Q15DynamicFaultWindow
+[ RUN      ] Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket
+[       OK ] Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.EnableAndDisableFaultsRemainPositiveAndDenyQualification
+[       OK ] Q15DynamicFaultWindow.EnableAndDisableFaultsRemainPositiveAndDenyQualification (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.CountedBeginClockFaultsRemainPositiveAndDenyQualification
+[       OK ] Q15DynamicFaultWindow.CountedBeginClockFaultsRemainPositiveAndDenyQualification (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.CountedEndClockFaultsRemainPositiveAndDenyQualification
+[       OK ] Q15DynamicFaultWindow.CountedEndClockFaultsRemainPositiveAndDenyQualification (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.PreparationClockFaultsAreOutsideTheCountedBracket
+[       OK ] Q15DynamicFaultWindow.PreparationClockFaultsAreOutsideTheCountedBracket (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots
+[       OK ] Q15DynamicFaultWindow.PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.FaultReadFailureAfterSetupClosesExactlyOnce
+[       OK ] Q15DynamicFaultWindow.FaultReadFailureAfterSetupClosesExactlyOnce (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce
+[       OK ] Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.EndTimeFailureAfterCountClosesExactlyOnce
+[       OK ] Q15DynamicFaultWindow.EndTimeFailureAfterCountClosesExactlyOnce (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.EntryCpuFailureAfterSetupClosesExactlyOnce
+[       OK ] Q15DynamicFaultWindow.EntryCpuFailureAfterSetupClosesExactlyOnce (0 ms)
+[ RUN      ] Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots
+[       OK ] Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots (0 ms)
+[----------] 11 tests from Q15DynamicFaultWindow (0 ms total)
+
+[----------] 1 test from Q15DynamicFraming
+[ RUN      ] Q15DynamicFraming.ExactU32BeCanonicalFramesRejectLengthAndJsonMutations
+[       OK ] Q15DynamicFraming.ExactU32BeCanonicalFramesRejectLengthAndJsonMutations (0 ms)
+[----------] 1 test from Q15DynamicFraming (0 ms total)
+
+[----------] 3 tests from Q15DynamicSession
+[ RUN      ] Q15DynamicSession.ExactLegalSequenceRetainsOneBufferAcrossBothPhases
+[       OK ] Q15DynamicSession.ExactLegalSequenceRetainsOneBufferAcrossBothPhases (0 ms)
+[ RUN      ] Q15DynamicSession.WrongPeerExpiryAndBufferMismatchFailTerminally
+[       OK ] Q15DynamicSession.WrongPeerExpiryAndBufferMismatchFailTerminally (0 ms)
+[ RUN      ] Q15DynamicSession.DisconnectRetainsActorTimestampAndPartialTransitions
+[       OK ] Q15DynamicSession.DisconnectRetainsActorTimestampAndPartialTransitions (0 ms)
+[----------] 3 tests from Q15DynamicSession (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 27 tests from 11 test suites ran. (2 ms total)
+[  PASSED  ] 27 tests.

@@ -1,0 +1,57 @@
+{
+  "hashlist": "/tmp/stage18_runtime12_scripts.sha256",
+  "history_epochs": 106,
+  "instructions": {
+    "path": "/tmp/stage18_runtime12_instructions.txt",
+    "sha256": "b25c2932ea7c6353d31a7989e585b8469822478ff661c11aae2b1e01302efd8d"
+  },
+  "isolated_parser_negative_trials": 32,
+  "mandatory_q15_cases": 11,
+  "minimum_q15_total": 27,
+  "release_images_manifests_audited_here": false,
+  "remaining_inputs": [
+    "Main final qualified D529 runner and Q15 fixture keyed manifests and staged images; consumed by hash/size/clean revision at invocation",
+    "Main final clean operator commit/archive hash and receipt/profile/check bindings supplied through CLI",
+    "Main authorized root43 SOFTWARE qualification, root106 epoch check and no-Window manager check before any one-shot run"
+  ],
+  "review": {
+    "path": "/tmp/stage18_runtime12_review.json",
+    "sha256": "904e280d9996279ff9e56fbcf3eb906a82c2b861ae1653069d00f0ad9abaaa58"
+  },
+  "runner_revision": "a466e07cadcb6d97fff33632ff6d464d3aef08db",
+  "scripts": [
+    {
+      "path": "/tmp/qualify_stage18_operator_d529.py",
+      "sha256": "4361e4748719ec976f3c4d45607cc8c6da79dd95f54249c8b9b841ed19a2bd10",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/install_stage18_operator_d529.py",
+      "sha256": "33cb969e47960e83fc2938ea0f1b2f3f33289391b7fe91d6e3f39fab956320d2",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/check_stage18_service_d529.py",
+      "sha256": "56733cd7a971463e9710bd4afebd1db650c2508b694a967339f84e294bb9c09b",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/arm_stage18_restart_d529.py",
+      "sha256": "17c949536c1661f1505a5b6834bf2f345b3c64897fb3480ca110efc83f495d83",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/start_stage18_service_d529.py",
+      "sha256": "564c086be8e4101fb64355df576169b3ee15a24e813d6184f351c60f7e95a4b8",
+      "syntax": "COMPILED_ONLY"
+    },
+    {
+      "path": "/tmp/capture_stage18_restart_d529.py",
+      "sha256": "79d5a4b2683741fcbfbffef70dc40e4ef1ac83bcb8e3d9a1bfebd3808d9ac2b4",
+      "syntax": "COMPILED_ONLY"
+    }
+  ],
+  "software_labels": 43,
+  "static_binding_checks": 140,
+  "status": "FROZEN_SCRIPT_CONTRACT_STATIC_REVIEW_PASS"
+}

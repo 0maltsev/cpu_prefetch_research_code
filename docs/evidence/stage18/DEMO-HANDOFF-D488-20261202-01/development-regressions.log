@@ -1,0 +1,57 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 769: analysis.stage18_demo_capture_v1
+1/7 Test #769: analysis.stage18_demo_capture_v1 .................   Passed   49.15 sec
+    Start 771: analysis.stage18_demo_guarded_channels_v1
+2/7 Test #771: analysis.stage18_demo_guarded_channels_v1 ........***Failed   55.68 sec
+F...F..........
+======================================================================
+FAIL: test_bad_retained_phase_value_stops_analysis_before_archive_or_release (__main__.CycleGuardTests.test_bad_retained_phase_value_stops_analysis_before_archive_or_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_guarded_channels_v1.py", line 165, in test_bad_retained_phase_value_stops_analysis_before_archive_or_release
+    with self.assertRaisesRegex(cycle_fixture.cycle.Error,'zero readback'):self.call(f)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_missing_retained_monitor_stops_demo_analysis_without_touching_originals (__main__.CycleGuardTests.test_missing_retained_monitor_stops_demo_analysis_without_touching_originals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_guarded_channels_v1.py", line 172, in test_missing_retained_monitor_stops_demo_analysis_without_touching_originals
+    with self.assertRaisesRegex(cycle_fixture.cycle.Error,'exactly one D482 monitor'):self.call(f)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+----------------------------------------------------------------------
+Ran 15 tests in 55.061s
+
+FAILED (failures=2)
+
+    Start 772: analysis.stage18_demo_checkpoint_cycle_v1
+3/7 Test #772: analysis.stage18_demo_checkpoint_cycle_v1 ........   Passed   59.77 sec
+    Start 780: analysis.stage18_demo_checkpoint_controller_v1
+4/7 Test #780: analysis.stage18_demo_checkpoint_controller_v1 ...   Passed    3.45 sec
+    Start 941: analysis.stage18_demo_source_channel_v1
+5/7 Test #941: analysis.stage18_demo_source_channel_v1 ..........   Passed   73.05 sec
+    Start 969: analysis.stage18_pilot_controls_v1
+6/7 Test #969: analysis.stage18_pilot_controls_v1 ...............   Passed   76.81 sec
+    Start 970: analysis.stage18_pilot_capture_v1
+7/7 Test #970: analysis.stage18_pilot_capture_v1 ................   Passed  128.75 sec
+
+86% tests passed, 1 tests failed out of 7
+
+Label Time Summary:
+analysis     = 446.65 sec*proc (7 tests)
+archive      = 168.05 sec*proc (4 tests)
+control      = 278.60 sec*proc (3 tests)
+demo         = 241.10 sec*proc (5 tests)
+pilot        = 205.56 sec*proc (2 tests)
+python       = 446.65 sec*proc (7 tests)
+schedule     =  73.05 sec*proc (1 test)
+synthetic    = 446.65 sec*proc (7 tests)
+
+Total Test time (real) = 446.68 sec
+
+The following tests FAILED:
+	771 - analysis.stage18_demo_guarded_channels_v1 (Failed) analysis archive demo python synthetic
+Errors while running CTest

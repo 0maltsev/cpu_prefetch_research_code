@@ -1,0 +1,13 @@
+{
+  "elapsed_ns": 131411225010,
+  "execution_authority": false,
+  "hardware_controls_changed": false,
+  "kind": "SOFTWARE_PYTHON_PEER_ONLY_NO_NATIVE_GRANT",
+  "log": {
+    "path": "/home/omaltsev/stage18-software-preparation/finalization-0f1531d-20261202-01/execution-compat-v5.log",
+    "sha256": "f7c44c6faa72e9b5b6f5d655319f04809f02d8f200618edbbe4f9009e2f04b82",
+    "size_bytes": 603
+  },
+  "returncode": 0,
+  "scientific_measurements": 0
+}

@@ -1,0 +1,387 @@
+{
+  "$defs": {
+    "file": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "path",
+        "size_bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_generation_verified": {
+          "const": true
+        },
+        "binary": {
+          "$ref": "#/$defs/file"
+        },
+        "binary_artifact_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "block_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "decoded_deadlines_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "derivation": {
+          "$ref": "#/$defs/file"
+        },
+        "derivation_record_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "derivation_record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "envelope": {
+          "$ref": "#/$defs/file"
+        },
+        "horizon_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "load_level": {
+          "enum": [
+            "L025",
+            "L050",
+            "L075"
+          ]
+        },
+        "master_seed_hex": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "maximum_offered_count": {
+          "maximum": 576460752303423487,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "namespace_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "nominal_offered_rate": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator_ticks": {
+              "maximum": 18446744073709551615,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "numerator_events": {
+              "maximum": 18446744073709551615,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numerator_events",
+            "denominator_ticks"
+          ],
+          "type": "object"
+        },
+        "offered_count": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "origin_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "parent_namespace_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "warmup",
+            "measurement"
+          ]
+        },
+        "placement": {
+          "enum": [
+            "NEAR",
+            "FAR"
+          ]
+        },
+        "schedule_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "schedule_kind": {
+          "enum": [
+            "WARMUP",
+            "PILOT"
+          ]
+        },
+        "schedule_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "seed_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_artifact": {
+          "additionalProperties": false,
+          "properties": {
+            "artifact_id": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "artifact_id",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "source_ordinal": {
+          "maximum": 287,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "working_set_class": {
+          "enum": [
+            "L2_RESIDENT",
+            "LLC_RESIDENT",
+            "BEYOND_LLC"
+          ]
+        }
+      },
+      "required": [
+        "block_id",
+        "context_id",
+        "namespace_id",
+        "parent_namespace_id",
+        "seed_id",
+        "schedule_id",
+        "binary_artifact_id",
+        "derivation_record_id",
+        "source_ordinal",
+        "placement",
+        "working_set_class",
+        "load_level",
+        "phase",
+        "schedule_kind",
+        "master_seed_hex",
+        "origin_ticks",
+        "horizon_ticks",
+        "maximum_offered_count",
+        "nominal_offered_rate",
+        "offered_count",
+        "source_artifact",
+        "binary",
+        "envelope",
+        "derivation",
+        "schedule_sha256",
+        "derivation_record_sha256",
+        "decoded_deadlines_sha256",
+        "accepted_generation_verified"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://cpu-prefetch.invalid/schemas/stage18-pilot-source-provenance-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Counts match complete original big-endian bytes and accepted generator including terminal draws. Source selection, freshness, native/layout admission and hardware remain separate.",
+  "properties": {
+    "accepted_generation_verified": {
+      "const": true
+    },
+    "approved_method_contract_sha256": {
+      "const": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6"
+    },
+    "approved_selector_sha256": {
+      "const": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd"
+    },
+    "campaign_plan_selected": {
+      "const": false
+    },
+    "declaration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "execution_authority": {
+      "const": false
+    },
+    "generation_replay_performed": {
+      "const": true
+    },
+    "hardware_state_verified": {
+      "const": false
+    },
+    "launch_ready": {
+      "const": false
+    },
+    "measurement_authority": {
+      "const": false
+    },
+    "namespace_freshness_verified": {
+      "const": false
+    },
+    "native_layout_recalculation_required": {
+      "const": true
+    },
+    "native_layouts_recalculated": {
+      "const": false
+    },
+    "native_sources_prepared": {
+      "const": false
+    },
+    "new_source_artifacts_written": {
+      "const": false
+    },
+    "original_bytes_verified": {
+      "const": true
+    },
+    "original_metadata_bytes": {
+      "maximum": 18446744073709551615,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "original_source_bytes": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "phase18_authority": {
+      "const": false
+    },
+    "randomization_provenance_verified": {
+      "const": false
+    },
+    "resource_admission_performed": {
+      "const": false
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-pilot-source-provenance/1"
+    },
+    "sealed_sources_prepared": {
+      "const": false
+    },
+    "seed_role_disjointness_verified": {
+      "const": false
+    },
+    "source_count": {
+      "const": 288
+    },
+    "source_count_basis": {
+      "const": "EXACT_REPLAYED_ORIGINAL_COUNTS"
+    },
+    "source_generation_authority": {
+      "const": false
+    },
+    "source_generation_performed": {
+      "const": false
+    },
+    "source_owner_created": {
+      "const": false
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "maxItems": 288,
+      "minItems": 288,
+      "type": "array"
+    },
+    "temporal_blocks": {
+      "const": 8
+    },
+    "verification_scope": {
+      "const": "POINT_IN_TIME_ORIGINALS_NOT_LIVE_SOURCE_OWNERSHIP"
+    },
+    "whole_operational_eta_qualified": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "declaration_sha256",
+    "approved_selector_sha256",
+    "approved_method_contract_sha256",
+    "source_count",
+    "temporal_blocks",
+    "sources",
+    "original_source_bytes",
+    "original_metadata_bytes",
+    "accepted_generation_verified",
+    "source_count_basis",
+    "native_layout_recalculation_required",
+    "verification_scope",
+    "campaign_plan_selected",
+    "randomization_provenance_verified",
+    "seed_role_disjointness_verified",
+    "namespace_freshness_verified",
+    "source_owner_created",
+    "sealed_sources_prepared",
+    "native_sources_prepared",
+    "native_layouts_recalculated",
+    "hardware_state_verified",
+    "resource_admission_performed",
+    "whole_operational_eta_qualified",
+    "launch_ready",
+    "source_generation_performed",
+    "source_generation_authority",
+    "measurement_authority",
+    "execution_authority",
+    "phase18_authority",
+    "original_bytes_verified",
+    "generation_replay_performed",
+    "new_source_artifacts_written"
+  ],
+  "title": "D413 point-in-time original-source provenance; no ownership or run authority",
+  "type": "object"
+}

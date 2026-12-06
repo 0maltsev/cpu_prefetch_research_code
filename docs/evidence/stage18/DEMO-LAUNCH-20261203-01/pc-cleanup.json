@@ -1,0 +1,10 @@
+{
+  "deleted_at_utc": "2026-12-02T22:10:18.454221+00:00",
+  "raw_research_deleted": false,
+  "removed_pc_path": "build/stage18-service-d505/source-425db6fc.tar.gz",
+  "sha256": "e4073c057c11309466215868842c275208a4dfbed2879439e26613b4d39a37b5",
+  "size_bytes": 67127287,
+  "stand_retained_path": "/home/omaltsev/stage18-software-preparation/operator-425db6fc-20261203-01/source-425db6fc.tar.gz",
+  "stand_sha256_readback": "e4073c057c11309466215868842c275208a4dfbed2879439e26613b4d39a37b5",
+  "stand_size_bytes_readback": 67127287
+}

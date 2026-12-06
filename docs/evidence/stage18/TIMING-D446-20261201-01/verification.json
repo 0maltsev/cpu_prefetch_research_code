@@ -1,0 +1,117 @@
+{
+  "changed_document_link_failures": [],
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "c305c9590f9b498030c726fec733bd637c43f71935d8306fda58f6937104f69a",
+      "size_bytes": 216338
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "1eb90d1351abdd82806bdd3d47de79a4f8959ba4908a1cb033ea38f6cd3ef943",
+      "size_bytes": 235255
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "f6d73544b883e2b614cceef6c2af377a03ef5c593f1ac4c33e51b3264868e440",
+      "size_bytes": 209426
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "e6a7b884bc728f10bb857f1a3aaf924467ee71cd4a5db174208da908724db89c",
+      "size_bytes": 38603
+    },
+    {
+      "path": "docs/decisions/0446-stage18-retained-byte-archive-timing.md",
+      "sha256": "ec6ef5897013d870e93f1133d0f25cbbae7dd124b91f7a4246f16c5daee960f6",
+      "size_bytes": 1858
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/launch.py",
+      "sha256": "94713c7c3fe7248d7ed622993bed4747fdf5cebb16bd56efcb60dccad50cc8b6",
+      "size_bytes": 2793
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/remote-root.json",
+      "sha256": "c22b66389d1766e0fb1e7e090cb3b03a2c97532bcef2614f6b36cf98d7da1b66",
+      "size_bytes": 151
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/parent-completion.json",
+      "sha256": "e9a6bfcbb1aa453f2f9dcaad3c4ffaaa51df4786b275ec419b10cb593ac96002",
+      "size_bytes": 11108
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/probe.py",
+      "sha256": "8b16954ac883fa25435e8c055c7eace254f996a8e2aa37c104b5f13d329d6401",
+      "size_bytes": 14424
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/bundle-binding.json",
+      "sha256": "56b3fb22ea74cd44d9e82959584c227e0ae36acbb489fd86cc60190b02edf3d7",
+      "size_bytes": 109
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/worker.stdout",
+      "sha256": "ab2895a187ece331b39332befc537224ef093fe98a7b862f1cc4bf7446ab3e17",
+      "size_bytes": 502
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/launch-summary.json",
+      "sha256": "1d19af53ebcdcb9c6ac6c545ab0d3a910c535aef37061d905ee3faab27e91309",
+      "size_bytes": 192
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/stand-preflight.json",
+      "sha256": "b05bfa49000d7c113c4f0891b2d50ce26e560777d3935dd387a0907ffab3f901",
+      "size_bytes": 745
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/REPORT.md",
+      "sha256": "43e56161fb33af54b35d146481337361c1299b4f338e15f202405316f77a93de",
+      "size_bytes": 3848
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/package-manifest.json",
+      "sha256": "94f3641b976093a8f0c9616de2489c85e5eb7728627c940e1c60e06c530f835c",
+      "size_bytes": 327729
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/verify_packet.py",
+      "sha256": "4e5a9206e723797400da483ceacc28f1a074bddc7315612323c7554ac6da3ea5",
+      "size_bytes": 3261
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/complete.json",
+      "sha256": "b1d717e9a7cb18f9766b01c4baf35cae1d1f196f508d8bcf8ed24fd3b3815c19",
+      "size_bytes": 6295
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/worker.stderr",
+      "sha256": "edbd068805115dde0f3f5dd260070ffed031e17bc073a50cfb70847361daf8a5",
+      "size_bytes": 317
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/package-verified.json",
+      "sha256": "fc05c82838c2d58580bac657ef95c393fcbb7236c7b70000fb66bbd2731fa13a",
+      "size_bytes": 349
+    },
+    {
+      "path": "docs/evidence/stage18/TIMING-D446-20261201-01/pc-cleanup.json",
+      "sha256": "92422b74a9564cdd548ec6df7b74693fa13aa7b7f29984d1cbf40abf49cf8a4d",
+      "size_bytes": 2216
+    }
+  ],
+  "independent_review_required": false,
+  "local_images": {
+    "images/join.so": "build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so",
+    "images/predictor.so": "build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so",
+    "images/reference-join.so": "build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_join_native.so",
+    "images/reference.so": "build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so",
+    "images/zigzag.so": "build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so"
+  },
+  "qualified_source_revision": "11d48729e31884c246de022027f046d119dd4378",
+  "readiness_state": "BLOCKED",
+  "whole_campaign_eta_qualified": false
+}

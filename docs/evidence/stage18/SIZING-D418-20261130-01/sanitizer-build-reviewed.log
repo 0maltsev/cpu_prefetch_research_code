@@ -1,0 +1,6 @@
+[1/6] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_sizing_tool.dir/tools/stage18_pilot_sizing_main.cpp.o
+[2/6] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_sizing.dir/src/analysis/stage18_pilot_sizing.cpp.o
+[3/6] Linking CXX static library libcpu_prefetch_stage18_pilot_sizing.a
+[4/6] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_sizing_tests.dir/tests/stage18_pilot_sizing_test.cpp.o
+[5/6] Linking CXX executable cpu_prefetch_stage18_pilot_sizing_tool
+[6/6] Linking CXX executable cpu_prefetch_stage18_pilot_sizing_tests

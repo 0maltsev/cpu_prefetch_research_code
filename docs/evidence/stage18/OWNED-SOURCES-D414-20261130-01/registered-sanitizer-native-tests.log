@@ -1,0 +1,27 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+    Start 203: analysis.stage18_owned_sources.Stage18PilotSources.AllEighteenWindowsAndEightBlocksLoadGoldenAndPreserveOffsets
+1/8 Test #203: analysis.stage18_owned_sources.Stage18PilotSources.AllEighteenWindowsAndEightBlocksLoadGoldenAndPreserveOffsets ...   Passed    0.03 sec
+    Start 204: analysis.stage18_owned_sources.Stage18PilotSources.SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy
+2/8 Test #204: analysis.stage18_owned_sources.Stage18PilotSources.SharedOwnedResultOutlivesDescriptorsWithoutAnotherVectorCopy ...   Passed    0.02 sec
+    Start 205: analysis.stage18_owned_sources.Stage18PilotSources.BothOriginalEmptyArtifactsRemainEmpty
+3/8 Test #205: analysis.stage18_owned_sources.Stage18PilotSources.BothOriginalEmptyArtifactsRemainEmpty ..........................   Passed    0.02 sec
+    Start 206: analysis.stage18_owned_sources.Stage18PilotSources.ChecksSecondDescriptorBeforeReadingFirstSource
+4/8 Test #206: analysis.stage18_owned_sources.Stage18PilotSources.ChecksSecondDescriptorBeforeReadingFirstSource .................   Passed    0.02 sec
+    Start 207: analysis.stage18_owned_sources.Stage18PilotSources.AggregateTransientBudgetRejectsOneByteBelowExactBoundary
+5/8 Test #207: analysis.stage18_owned_sources.Stage18PilotSources.AggregateTransientBudgetRejectsOneByteBelowExactBoundary .......   Passed    0.02 sec
+    Start 208: analysis.stage18_owned_sources.Stage18PilotSources.ReservedPhysicalAliasesAndPhaseAliasesRefuse
+6/8 Test #208: analysis.stage18_owned_sources.Stage18PilotSources.ReservedPhysicalAliasesAndPhaseAliasesRefuse ...................   Passed    0.02 sec
+    Start 209: analysis.stage18_owned_sources.Stage18PilotSources.WritableSourceAndInvalidContextOrWindowRefuse
+7/8 Test #209: analysis.stage18_owned_sources.Stage18PilotSources.WritableSourceAndInvalidContextOrWindowRefuse ..................   Passed    0.02 sec
+    Start 210: analysis.stage18_owned_sources.Stage18PilotSources.HashExtentOriginAndExpiredDeadlineRefuse
+8/8 Test #210: analysis.stage18_owned_sources.Stage18PilotSources.HashExtentOriginAndExpiredDeadlineRefuse .......................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Label Time Summary:
+analysis     =   0.15 sec*proc (8 tests)
+pilot        =   0.15 sec*proc (8 tests)
+schedule     =   0.15 sec*proc (8 tests)
+synthetic    =   0.15 sec*proc (8 tests)
+
+Total Test time (real) =   0.19 sec

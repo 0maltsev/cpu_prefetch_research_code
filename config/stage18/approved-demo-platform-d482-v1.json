@@ -1,0 +1,52 @@
+{
+  "accepted_amendment": {
+    "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-DEMO-LOCKED-COMPACTION-v1.md",
+    "sha256": "47a931d66b3a81008454cb713b1889df5120cab66349512da7149869a34f1060",
+    "size_bytes": 2261
+  },
+  "accepted_demo": {
+    "path": "config/stage18/approved-demo-d463-d464-v2.json",
+    "sha256": "e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef0956659212e7",
+    "size_bytes": 3021
+  },
+  "actual_prestate": null,
+  "automatic_retry": false,
+  "empirical_qualification_authority": false,
+  "exclusive_lease_path": "/run/cpu-prefetch-locked-compaction-v1.lease",
+  "execution_authority": false,
+  "extension_or_topup": false,
+  "full_qhcb8_authority": false,
+  "implementation_authority": true,
+  "independent_phase_and_boundary_readbacks_required": true,
+  "machine_proposal": {
+    "path": "config/stage18/proposals/d482-demo-locked-compaction-v1.json",
+    "sha256": "5e8d4df83caedc99a5b0be656cf17f59022af467adc12ebc60adf6aceefa425b",
+    "size_bytes": 1947
+  },
+  "maximum_captures": 360,
+  "measurement_authority": false,
+  "operational_cap_seconds": 345600,
+  "operational_window_start_authority": false,
+  "owner_acceptance": {
+    "path": "docs/evidence/stage18/DEMO-D482-ACCEPTED-20261202-01/owner-acceptance.json",
+    "sha256": "e61dd3af1ddc0ac664127f6619bf2eccaac82e76ede1534fbbbcd274467a61b4",
+    "size_bytes": 1571
+  },
+  "policy_id": "D482-DEMO360-LOCKED-COMPACTION-v1",
+  "proposal": {
+    "path": "docs/decisions/0482-demo-locked-compaction-extension-proposal.md",
+    "sha256": "2a6257bad31626783b1f97a00f16d11db1197d5d478bc55d053d76436448ac6e",
+    "size_bytes": 3629
+  },
+  "requested_control_path": "/proc/sys/vm/compact_unevictable_allowed",
+  "requested_control_value": 0,
+  "restore_exact_observed_prestate": true,
+  "schema_version": "cpu-prefetch-stage18-approved-demo-platform/1",
+  "scope": "SINGLE_D463_D464_V2_EXPLORATORY_DEMO360_FAMILY",
+  "software_qualification_authority": true,
+  "source_generation_authority": false,
+  "stage17_rerun_authority": false,
+  "state": "OWNER_APPROVED_FOR_IMPLEMENTATION_AND_SOFTWARE_QUALIFICATION_ONLY",
+  "storage_release_authority": false,
+  "supervised_stop_post_required": true
+}

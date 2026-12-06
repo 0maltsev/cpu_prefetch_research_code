@@ -1,0 +1,4 @@
+{"output_root": "/home/omaltsev/stage18-bank-owner-software-bd32jkmg", "software_only": true, "scientific_measurements": 0}
+{"preflight_returncode": 0, "output": "full method ancestry preflight PASS\n", "error": ""}
+{"output_root": "/home/omaltsev/stage18-bank-owner-software-bd32jkmg", "mode": "normal", "returncode": 0, "log": "......\n----------------------------------------------------------------------\nRan 6 tests in 33.090s\n\nOK\n"}
+{"output_root": "/home/omaltsev/stage18-bank-owner-software-bd32jkmg", "mode": "debug", "returncode": 0, "log": "......\n----------------------------------------------------------------------\nRan 6 tests in 39.095s\n\nOK\n"}

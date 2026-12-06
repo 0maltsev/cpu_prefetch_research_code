@@ -1,0 +1,7 @@
+{
+  "removed_path": "build/stage17-s180-repair-prep/d374-history-repair.tar",
+  "size_bytes": 13137920,
+  "sha256": "35cb442ee7f17279b10222841dbed7651d6047b80824ce141a57e44a37eeeb28",
+  "reason": "verified redundant PC transport after clean candidate authentication on stand",
+  "source_or_raw_deleted": false
+}

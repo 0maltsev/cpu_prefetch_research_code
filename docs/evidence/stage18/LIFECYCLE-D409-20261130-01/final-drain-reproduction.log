@@ -1,0 +1,26 @@
+E
+======================================================================
+ERROR: test_final_report_drain_after_all_children_exit (__main__.PoolTests.test_final_report_drain_after_all_children_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_cold_qualification_pool_v1.py", line 172, in qualify
+    readable=select.select(active,[],[],min(.05,max(0,(min(deadline_ns,*(w['job']['limits'].deadline_ns for w in pending))-time.monotonic_ns())/10**9)))[0] if active else []
+                                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not iterable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_qualification_pool_v1.py", line 143, in test_final_report_drain_after_all_children_exit
+    result=self.run_pool([self.job('final-drain')])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_qualification_pool_v1.py", line 38, in run_pool
+    return pool.qualify(jobs,**args)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_cold_qualification_pool_v1.py", line 229, in qualify
+    raise Failure(type(error).__name__+': '+str(error),workers=[dict(pid=pid,ready=w['ready'],done=w['done'],wait_status=w['status']) for pid,w in workers.items()],unreaped=unreaped) from error
+stage18_cold_qualification_pool_v1.Failure: TypeError: 'int' object is not iterable
+
+----------------------------------------------------------------------
+Ran 1 test in 0.531s
+
+FAILED (errors=1)

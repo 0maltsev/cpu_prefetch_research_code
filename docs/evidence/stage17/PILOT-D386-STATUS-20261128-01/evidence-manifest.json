@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "c9cc2f99918e9a8a470a330dacc749a0b7acbb330b9a13ee05829064d6aa46aa",
+      "size_bytes": 1730
+    },
+    {
+      "path": "operator-status.json",
+      "sha256": "28ea3ac1fce0b6f83cca31f39a76ddb582e64ce8e348a42643a740ca744a682e",
+      "size_bytes": 15023
+    },
+    {
+      "path": "summary.json",
+      "sha256": "4bd757d5d4858e34eb6c10ca2587bf04c084f7bf53913ae1b109151416f8fee1",
+      "size_bytes": 1133
+    },
+    {
+      "path": "verifier-liveness.json",
+      "sha256": "4282f72897a277be3577a4adc85422d70ca671f3b3637a466cc39726b95bc66e",
+      "size_bytes": 826
+    }
+  ]
+}

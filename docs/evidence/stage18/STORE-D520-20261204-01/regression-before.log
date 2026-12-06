@@ -1,0 +1,30 @@
+E
+======================================================================
+ERROR: test_real_store_opens_before_actual_execution_admission_and_closes_after_completion (__main__.ServiceTests.test_real_store_opens_before_actual_execution_admission_and_closes_after_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 301, in test_real_store_opens_before_actual_execution_admission_and_closes_after_completion
+    result=service.execute('run',DIGEST)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 381, in execute
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 377, in execute
+    else:result=_run(components,admitted)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 351, in _run
+    if errors[0] is not None:raise errors[0]
+                             ^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_v1.py", line 295, in _run
+    admission_sha = admitted.admit_execution(preparation,store,q15)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_v1.py", line 279, in admit
+    return admission.Prepared.admit_execution(owner,preparation,store,q15)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_service_admission_v1.py", line 292, in admit_execution
+    need(store.scope['binding_scope']==preparation.scope==q15.prepared.owner.owner['binding_scope'],
+         ^^^^^^^^^^^
+AttributeError: 'Store' object has no attribute 'scope'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.031s
+
+FAILED (errors=1)

@@ -1,0 +1,117 @@
+{
+  "hardware_qualification": false,
+  "operational_window_started": false,
+  "operator_revision": "eca6985ca72e5f4d17262011f3c46290fc72cfc7",
+  "private_dependencies_manifest_sha256": "1266ba9d3097d1e51087e845966d771eb5bc9c8aaa978c0dcbb5bc3a357f8cc5",
+  "production_start_grant": false,
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-eca6985c-20261203-01/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 622738483,
+      "label": "plan-normal",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.506s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-eca6985c-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 801406500,
+      "label": "admission-normal",
+      "returncode": 0,
+      "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.678s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-eca6985c-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 4682353378,
+      "label": "service-normal",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 4.543s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-eca6985c-20261203-01/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 734684301,
+      "label": "plan-debug",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.598s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-eca6985c-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 922696207,
+      "label": "admission-debug",
+      "returncode": 0,
+      "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.788s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-eca6985c-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 5546624640,
+      "label": "service-debug",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 5.376s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-eca6985c-20261203-01/source/tools/check_protocol.py"
+      ],
+      "elapsed_ns": 16729774219,
+      "label": "protocol",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "protocol-check: PASS (3 snapshots, 54 artifacts, 12 authoritative hashes, 21 imported and 513 implementation Draft 2020-12 schemas)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-eca6985c-20261203-01/source/docs/evidence/stage18/SERVICE-D503-20261203-01/verify_packet.py"
+      ],
+      "elapsed_ns": 39437982,
+      "label": "packet",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "D503 fixed-service SOFTWARE evidence verified; no actual launch admission asserted\n"
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_archive_sha256": "282ace42521b2b6e483d8c2f6232452806b7259fee132ea6126aa46c4f78dc59",
+  "source_bank_generated": false,
+  "system_packages_modified": false
+}

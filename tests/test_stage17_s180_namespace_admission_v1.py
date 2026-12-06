@@ -19,8 +19,9 @@ import test_stage17_s180_namespace_audit_v1 as histories
 
 class NamespaceAdmissionTests(unittest.TestCase):
     def setUp(self):
-        self.history=histories.NamespaceTests();self.history.setUp();self.addCleanup(self.history.doCleanups)
         self.stack=admission.contextlib.ExitStack();self.addCleanup(self.stack.close)
+        self.stack.enter_context(mock.patch.object(histories,'audit',admission.audit))
+        self.history=histories.NamespaceTests();self.history.setUp();self.addCleanup(self.history.doCleanups)
         self.blueprint=self.history.bp
         if getattr(self,'software_namespaces',False):
             self.blueprint=json.loads(json.dumps(self.blueprint).replace('CPU-PREFETCH-V5-D310-S180-1','SOFTWARE-NAMESPACE-SOURCE'))
@@ -67,7 +68,16 @@ class NamespaceAdmissionTests(unittest.TestCase):
         self.history.save(self.history.receipts/'consumed.json',dict(run=self.blueprint['captures'][0]['run_id']))
         with self.assertRaisesRegex(admission.NamespaceError,'stand history'):self.reserve()
         self.assertTrue((admission.ROOT/'failure.json').is_file());self.assertFalse((admission.ROOT/'ready.json').exists())
+        report=json.loads((admission.ROOT/'stand-history.json').read_bytes())
+        self.assertEqual(report['status'],'FAIL');self.assertTrue(report['matches'])
         with self.assertRaises(FileExistsError):self.reserve()
+
+    def test_audit_exception_is_saved_without_ready_or_execution_authority(self):
+        with mock.patch.object(admission.audit,'audit',side_effect=ValueError('software audit unavailable')):
+            with self.assertRaisesRegex(ValueError,'audit unavailable'):self.reserve()
+        report=json.loads((admission.ROOT/'stand-history.json').read_bytes())
+        self.assertEqual(report['status'],'FAIL');self.assertEqual(report['error_type'],'ValueError')
+        self.assertFalse(report['execution_authority']);self.assertFalse((admission.ROOT/'ready.json').exists())
 
     def test_existing_claim_is_never_adopted_even_after_close(self):
         owner=self.reserve();raw=(admission.ROOT/'intent.json').read_bytes();owner.close()

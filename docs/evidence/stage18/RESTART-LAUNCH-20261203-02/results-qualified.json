@@ -1,0 +1,136 @@
+{
+  "component_reuse_base_revision": "4a410a497a78b2a1ad6cb49a9adc4228174f5395",
+  "hardware_qualification": false,
+  "operational_window_started": false,
+  "operator_revision": "29fe7086f2684274428c21f7bad4ae6ff32df3e1",
+  "production_start_grant": false,
+  "records": [
+    {
+      "base_revision": "4a410a497a78b2a1ad6cb49a9adc4228174f5395",
+      "changed_files": [
+        "tests/test_stage18_demo_service_admission_v1.py",
+        "tools/stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 0,
+      "label": "component-byte-reuse",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "All other implementation, config and test bytes match the18-command actual root-qualified baseline",
+      "unchanged_files": 2398
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 1006295115,
+      "label": "service_admission-normal",
+      "returncode": 0,
+      "stderr": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.881s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 5855774097,
+      "label": "service-normal",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 5.028s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 1214054895,
+      "label": "service_admission-debug",
+      "returncode": 0,
+      "stderr": "..................\n----------------------------------------------------------------------\nRan 18 tests in 1.052s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 6811201330,
+      "label": "service-debug",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 5.913s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source/tools/check_protocol.py"
+      ],
+      "elapsed_ns": 16759974272,
+      "label": "protocol",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "protocol-check: PASS (3 snapshots, 54 artifacts, 12 authoritative hashes, 21 imported and 514 implementation Draft 2020-12 schemas)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source/docs/evidence/stage18/ROOT-CAPSULE-D510-20261203-01/verify_packet.py"
+      ],
+      "elapsed_ns": 36824268,
+      "label": "packet",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "D510 root-published authority repair verified; unchanged component/root receipts retained; fresh admission still required\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "-c",
+        "import json,time,hashlib;from pathlib import Path;from types import SimpleNamespace;import stage18_demo_service_admission_v1 as admission;current=Path.cwd();relative=Path('docs/evidence/stage18/RESTART-D507-ACCEPTED-20261203-01/owner-acceptance.json');assert (current/relative).read_bytes()==(admission.SOURCE/relative).read_bytes();assert (current/admission.DECLARATION).read_bytes()==(admission.SOURCE/admission.DECLARATION).read_bytes();declaration=json.loads((admission.SOURCE/admission.DECLARATION).read_bytes());assert admission.sha(admission.canonical(declaration))=='60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97';owner=SimpleNamespace(declaration=declaration,prior_epochs={});started=time.monotonic_ns();admission._retained_predecessor(owner,started+180*10**9);print(json.dumps(dict(status='ACTUAL_ROOT_CAPSULE_AND_RETAINED_PREDECESSOR_VERIFIED',elapsed_ns=time.monotonic_ns()-started,bindings=len(owner.prior_epochs),source_generation=False,window_started=False)))"
+      ],
+      "elapsed_ns": 5153791949,
+      "label": "actual-predecessor-readonly",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"status\": \"ACTUAL_ROOT_CAPSULE_AND_RETAINED_PREDECESSOR_VERIFIED\", \"elapsed_ns\": 5058557247, \"bindings\": 7, \"source_generation\": false, \"window_started\": false}\n"
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_archive_sha256": "75049251e34b33be42d0b310611816709ea686bcd4263a612765136261891623",
+  "source_bank_generated": false,
+  "superseded_harness_failure": {
+    "classification": "The staging-only probe incorrectly replaced the fixed protected policy path with a user-ancestor staging path; production protection correctly rejected it. Corrected probe executes new source code against byte-identical policy/declaration in the protected installed package.",
+    "original_report": "results.json",
+    "record": {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "-c",
+        "import json,time;from pathlib import Path;from types import SimpleNamespace;import stage18_demo_service_admission_v1 as admission;admission.SOURCE=Path.cwd();declaration=json.loads((admission.SOURCE/admission.DECLARATION).read_bytes());assert admission.sha(admission.canonical(declaration))=='60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97';owner=SimpleNamespace(declaration=declaration,prior_epochs={});started=time.monotonic_ns();admission._retained_predecessor(owner,started+180*10**9);print(json.dumps(dict(status='ACTUAL_ROOT_CAPSULE_AND_RETAINED_PREDECESSOR_VERIFIED',elapsed_ns=time.monotonic_ns()-started,bindings=len(owner.prior_epochs),source_generation=False,window_started=False)))"
+      ],
+      "elapsed_ns": 522256479,
+      "label": "actual-predecessor-readonly",
+      "returncode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json,time;from pathlib import Path;from types import SimpleNamespace;import stage18_demo_service_admission_v1 as admission;admission.SOURCE=Path.cwd();declaration=json.loads((admission.SOURCE/admission.DECLARATION).read_bytes());assert admission.sha(admission.canonical(declaration))=='60ab5fd45823df29ff18baa288642585287ea1aea2ed98398098a450b993df97';owner=SimpleNamespace(declaration=declaration,prior_epochs={});started=time.monotonic_ns();admission._retained_predecessor(owner,started+180*10**9);print(json.dumps(dict(status='ACTUAL_ROOT_CAPSULE_AND_RETAINED_PREDECESSOR_VERIFIED',elapsed_ns=time.monotonic_ns()-started,bindings=len(owner.prior_epochs),source_generation=False,window_started=False)))\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source/tools/stage18_demo_service_admission_v1.py\", line 383, in _retained_predecessor\n    acceptance=read(SOURCE/'docs/evidence/stage18/RESTART-D507-ACCEPTED-20261203-01/owner-acceptance.json',65536,deadline)\n  File \"/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source/tools/stage18_demo_service_admission_v1.py\", line 95, in read\n    before(deadline);info=protected(path);need(0<info.st_size<=maximum,'bounded software input required')\n                          ~~~~~~~~~^^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source/tools/stage18_demo_service_admission_v1.py\", line 86, in protected\n    need(stat.S_ISDIR(info.st_mode) and info.st_uid==0 and not info.st_mode&0o022,'unprotected software ancestor')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/operator-29fe7086-20261203-01/source/tools/stage18_demo_service_admission_v1.py\", line 60, in need\n    if not ok:raise Error('Stage18 fixed admission: '+message)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstage18_demo_service_admission_v1.Error: Stage18 fixed admission: unprotected software ancestor\n",
+      "stdout": ""
+    }
+  },
+  "system_packages_modified": false
+}

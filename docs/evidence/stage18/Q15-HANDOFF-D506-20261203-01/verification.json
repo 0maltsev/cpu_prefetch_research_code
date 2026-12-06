@@ -1,0 +1,66 @@
+{
+  "files": [
+    {
+      "path": "docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/REPORT.md",
+      "sha256": "bd1b6c6742d69642cd8696da5df7fedcfb647a4bb8b8c08f4924ac017363812b",
+      "size_bytes": 2916
+    },
+    {
+      "path": "docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/asan-build.log",
+      "sha256": "dc91f889c06a30fc6686d765d73837a96008fa2ca6a1a656f0d53c2c7acf128a",
+      "size_bytes": 420
+    },
+    {
+      "path": "docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/asan-helper-probe.log",
+      "sha256": "94c3532a59cb16ca6ac81d82ea87ddac0ddd681e22afb310285fae2aa4dd4a4e",
+      "size_bytes": 219
+    },
+    {
+      "path": "docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/asan-q15-direct.log",
+      "sha256": "7ed40f1f445785b803972ee2e71fd62d3d225c00e5c591e55e52b2ed1ddf2e0f",
+      "size_bytes": 104644
+    },
+    {
+      "path": "docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/registered-tests.log",
+      "sha256": "323207373155d048925a38d725d35ae70197a6e2e9f74e56d712ff3ecf8117ba",
+      "size_bytes": 1067
+    },
+    {
+      "path": "docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/registered-tests.xml",
+      "sha256": "52fb046b031eb24bb90d79cea8fc322c3fe19681242b0d581e87420d3f6c348b",
+      "size_bytes": 2201
+    },
+    {
+      "path": "docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/regression-before.log",
+      "sha256": "2e7ab6fd427c98eaf8beff572a427cae5511d46d2c96ba1517ba36031635b3ce",
+      "size_bytes": 11312
+    },
+    {
+      "path": "docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/service-debug.log",
+      "sha256": "570b0ba4b9d72007301b4bd34addee43d041222a3aa86b3399d617d40a0bfae6",
+      "size_bytes": 115
+    },
+    {
+      "path": "docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/service-normal.log",
+      "sha256": "f3c6a55e024ebb11446953db8304d48ae0cd30cec9108f7a7d9f7c3ab369a579",
+      "size_bytes": 115
+    },
+    {
+      "path": "docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/verify_packet.py",
+      "sha256": "b62ac89980968c6ee5f05ca5eb0f51bd6d57511c597bf3b5bb9ca0facc43a47a",
+      "size_bytes": 1256
+    },
+    {
+      "path": "tests/test_stage18_demo_service_v1.py",
+      "sha256": "1ea887da20a1cf23f511ef8a22eea75ce188027cbf277c3670bd099fda315e25",
+      "size_bytes": 27076
+    },
+    {
+      "path": "tools/stage18_demo_service_v1.py",
+      "sha256": "62b0cf717db06208e7640495b13fac6fabe7a1daa3df5a52127d1f42d664f00d",
+      "size_bytes": 25111
+    }
+  ],
+  "restart_authority": false,
+  "scientific_measurements": false
+}

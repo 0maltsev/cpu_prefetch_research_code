@@ -1,0 +1,20 @@
+Starting serial complete cold lifecycle
+serial-e0: publish/warmup_consumer
+serial-e0: publish/warmup_producer
+serial-e0: publish/measurement_consumer
+serial-e0: publish/measurement_producer
+serial-e0: publish/control
+serial-e0: publish/node_order
+serial-e0: publish/warmup_schedule
+serial-e0: publish/measurement_schedule
+serial-e0: publish/joined
+Traceback (most recent call last):
+  File "<stage18_cold_qualification_pool_v1>", line 172, in qualify
+KeyboardInterrupt
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 237, in <module>
+  File "<stage18_cold_qualification_pool_v1>", line 229, in qualify
+stage18_cold_qualification_pool_v1.Failure: KeyboardInterrupt: 

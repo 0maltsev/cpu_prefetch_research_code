@@ -1,0 +1,15 @@
+Runtime12/D529 FINAL v2: OWNED TEST FILE FROZEN
+Only tests/q15_runtime_test.cpp edited. SHA256 6adef2b27010d0497d70b82f216d14a50358618f49499a35deb3324f10657c7d
+Full cpu_prefetch_q15_probe_tests: 27/27 PASS each normal, ASan+UBSan, TSan (81 executions), zero failures/errors/disabled; no sanitizer findings. clang-format dry-run passed. All builds sequential, jobs=2.
+All 26-case logs/reports and old-source RED retained unchanged. Final fresh evidence /tmp/runtime12-q15-27-{dev,asan,tsan}.log/.xml and -build.log; final format /tmp/runtime12-q15-27-format.log.
+Complete source/binary hashes, commands/environments, XML totals and seven-case fixed filter: /tmp/runtime12-q15-final-v2-report.json
+Final end-time failure test verifies third-read FAKE-CLOCK with exact open/reset/enable/disable/read/close once, no retry; original six selected cases cover preparation exclusion/error, both counted clocks fault gates, counted begin error and exact three-clock/two-fault lifecycle.
+Seven selected cases (five new + two adjusted existing):
+Q15DynamicFaultWindow.PreparationClockFaultsAreOutsideTheCountedBracket
+Q15DynamicFaultWindow.CountedBeginClockFaultsRemainPositiveAndDenyQualification
+Q15DynamicFaultWindow.CountedEndClockFaultsRemainPositiveAndDenyQualification
+Q15DynamicFaultWindow.PreparationClockFailureClosesExactlyOnceBeforeFaultSnapshots
+Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce
+Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots
+Q15DynamicFaultWindow.EndTimeFailureAfterCountClosesExactlyOnce
+No further source edits. No running sessions. Main may seal native paths. Diagnostic remains frozen; Main owns production/ADR/git/Release/stand.

@@ -1,0 +1,6 @@
+test_actual_production_worker_waits_and_eof_exits_without_measurements (__main__.ProcessTests.test_actual_production_worker_waits_and_eof_exits_without_measurements) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 9.688s
+
+OK

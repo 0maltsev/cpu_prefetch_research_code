@@ -1,0 +1,10 @@
+{
+  "authenticated_candidate": "/opt/cpu-prefetch-s180-schema-repair-6706741-1",
+  "path": "build/stage17-s180-repair-prep/d377-schema-repair.tar",
+  "profile_sha256": "384cae0c30d3ac63d362f57bbcbb79dabed5d735129da1f973e5a648cadcd349",
+  "raw_data_removed": false,
+  "recorded_at_utc": "2026-11-25T16:41:20.678263+00:00",
+  "sha256": "4dd798b3137176ec2773baeb046bb2e1e8460fb68fc154f46d1f27b34395b657",
+  "size_bytes": 13209600,
+  "status": "VERIFIED_REDUNDANT_PC_TRANSPORT_REMOVED"
+}

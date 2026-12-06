@@ -1,0 +1,2 @@
+Changed/new document local links: PASS (6 documents, 535 links).
+Full document-check: FAIL with 17 pre-existing link errors in 8 documents; every affected document is byte-identical to HEAD. Historical evidence left unchanged.

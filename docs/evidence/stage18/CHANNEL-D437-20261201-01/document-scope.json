@@ -1,0 +1,13 @@
+{
+  "changed_document_link_failures": [],
+  "changed_documents": [
+    "docs/decisions/0437-stage18-owned-live-retention-checkpoint-channel.md",
+    "README.md",
+    "STATUS.md",
+    "PLAN.md",
+    "docs/STAGE18_PREPARATION_PLAN.md",
+    "docs/evidence/stage18/CHANNEL-D437-20261201-01/REPORT.md"
+  ],
+  "global_exit_code": 1,
+  "preexisting_missing_links": 17
+}

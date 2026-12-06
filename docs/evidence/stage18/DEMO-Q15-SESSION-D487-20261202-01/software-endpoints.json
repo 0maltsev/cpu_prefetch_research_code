@@ -1,0 +1,16 @@
+[
+  {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_s180_q15_fixture",
+    "physical_qualification": false,
+    "sha256": "5aecc9eaeadff5b5ea4713e445bc421ef346400d6fd107d7891ad079be9fe971",
+    "size_bytes": 2679760,
+    "software_only": true
+  },
+  {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_s180_clock_fixture",
+    "physical_qualification": false,
+    "sha256": "4521ce201dc300efb1aea47d79ac795a43c0dbf7369b9fac327044d4dddd19ae",
+    "size_bytes": 24568,
+    "software_only": true
+  }
+]

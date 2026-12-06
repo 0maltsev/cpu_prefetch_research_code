@@ -1,0 +1,199 @@
+{
+  "controller_intent": {
+    "automatic_retry": false,
+    "execution_authority": false,
+    "invocation_started_monotonic_ns": 2018653500189290,
+    "operator_profile_sha256": "5fefe049454acecb72f68dd45ea85a783a9773e623b5ac1b32a01b48660eb9f4",
+    "operator_revision": "446abdd878e4a6589db7403a78ee51bfa05b8403",
+    "phase18_authority": false,
+    "q15_repair_restart": {
+      "approval_sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367",
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "execution_authority": false,
+      "failed_metadata_charge_ns": 0,
+      "fresh_source_verification_required": true,
+      "historical_source_verification_passes": 1,
+      "old_failure_preserved": true,
+      "old_live_owners_reconstructed": false,
+      "operational_window_started": false,
+      "original_bank_metadata_verified": true,
+      "original_files": [
+        {
+          "path": "controller-intent.json",
+          "sha256": "752b3af5d70b1e5a13559010cda616fb417df6aece027873a381ec1175a0fe7f",
+          "size_bytes": 1581
+        },
+        {
+          "path": "controller-failure.json",
+          "sha256": "6dd6f26382b363e9ccc3494d6bebcab82ea5f42529e26ac0cfea020b040ba0f2",
+          "size_bytes": 339
+        },
+        {
+          "path": "source-author/completion.json",
+          "sha256": "caab2835fdc46a7435f4320473791eb251f5005b859311b720ed6510d8ffb828",
+          "size_bytes": 759
+        },
+        {
+          "path": "source-author/failure.json",
+          "sha256": "1f82fddd189a7eb1b8b8e1dc1e8ddd0439d8fcd2a904611d3837cf6a743e73c6",
+          "size_bytes": 277
+        },
+        {
+          "path": "namespace/source-binding.json",
+          "sha256": "e93593de956b26cde29a0ede224639e8bd6dcf4d9aef84fa54a3e9ab8199e387",
+          "size_bytes": 14126
+        },
+        {
+          "path": "namespace/failure.json",
+          "sha256": "b716500858da4514ad87dc140b2f4e15fbbd16e2ae19541a6cccf9319ebccc54",
+          "size_bytes": 251
+        },
+        {
+          "path": "isolation/s180-restoration.json",
+          "sha256": "1c6d251bb16c012780c6150015cd161b336c71c8da224a08e6f1cd7c2322eefc",
+          "size_bytes": 960
+        },
+        {
+          "path": "isolation/restoration.json",
+          "sha256": "a8e0f87f62ce0c935891ad4059f704a0171d3189ea43925ccbcc5a70f7cd2a45",
+          "size_bytes": 842
+        },
+        {
+          "path": "clock-qualification/completion.json",
+          "sha256": "277b400f8be5bd049dc25c298009a78847b309a24531f44afe70b1e50ebf87c1",
+          "size_bytes": 1377
+        },
+        {
+          "path": "q15-qualification/terminal.json",
+          "sha256": "ac3b1fc3ca05027beb7baf89d417afdb02ba1e024c11ba3703d309418ca2a865",
+          "size_bytes": 2739
+        },
+        {
+          "path": "q15-qualification/q15-w-output-v3.json",
+          "sha256": "da0c53a2e1573a03bea5727cc72ecd1e12c48e70bb88c3d6bbc125188910a6e4",
+          "size_bytes": 1068
+        },
+        {
+          "path": "compaction/guard/restoration.json",
+          "sha256": "51edf4c39240d3cdf3991bc3ff0097e4b119c12eaa5707c477d8d0af2237043a",
+          "size_bytes": 252
+        }
+      ],
+      "phase18_authority": false,
+      "previous_window_binding": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "end_monotonic_ns": 2049149428595552,
+        "start_monotonic_ns": 1962749428595552
+      },
+      "remaining_declared_caps_ns": 71281000000000,
+      "remaining_metadata_ns": 600000000000,
+      "source_payload_bytes_read": 0,
+      "source_provenance_verified": false,
+      "status": "ELIGIBLE_D372_RESTART",
+      "stop_post_status_cleared_by_reload": true
+    },
+    "window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2105053500189290,
+      "start_monotonic_ns": 2018653500189290
+    }
+  },
+  "deadline_estimated_utc_from_current_clock": "2026-11-26T04:48:39.203349+00:00",
+  "exists": {
+    "admission-complete.json": false,
+    "compaction/owner.json": false,
+    "controller-failure.json": true,
+    "controller-handoff.json": false,
+    "controller-intent.json": true,
+    "hardware-preparation-intent.json": false,
+    "isolation": false,
+    "namespace/failure.json": true,
+    "namespace/intent.json": true,
+    "namespace/reuse-intent.json": false,
+    "namespace/source-binding.json": false,
+    "pre-hardware-state.json": true,
+    "source-author/completion.json": false,
+    "source-author/failure.json": false,
+    "source-author/intent.json": false
+  },
+  "failures": {
+    "controller-failure.json": {
+      "automatic_retry": false,
+      "error_type": "NamespaceError",
+      "execution_authority": false,
+      "failure": "S180 namespaces: stand history contains a collision, missing evidence or audit failure",
+      "phase18_authority": false,
+      "stage17_complete": false,
+      "window_binding": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "end_monotonic_ns": 2105053500189290,
+        "start_monotonic_ns": 2018653500189290
+      }
+    },
+    "namespace/failure.json": {
+      "execution_authority": false,
+      "failure": "S180 namespaces: stand history contains a collision, missing evidence or audit failure",
+      "phase18_authority": false,
+      "schema_version": "cpu-prefetch-stage17-s180-namespace-reservation/1",
+      "source_generation_performed": false,
+      "status": "FAILED_NO_RETRY"
+    }
+  },
+  "journal_tail": "2026-11-25T07:45:42+03:00 cpu-prefetch-v5 systemd[1]: Starting cpu-prefetch-s180-operator-4.service - Approved once-only descriptive S180 pilot...\n2026-11-25T07:45:49+03:00 cpu-prefetch-v5 systemd[1]: Started cpu-prefetch-s180-operator-4.service - Approved once-only descriptive S180 pilot.\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]: Traceback (most recent call last):\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:   File \"/opt/cpu-prefetch-s180-service-4/stage17_s180_service_v1.py\", line 378, in <module>\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:     if __name__=='__main__':main()\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:                             ~~~~^^\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:   File \"/opt/cpu-prefetch-s180-service-4/stage17_s180_service_v1.py\", line 374, in main\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:     result=execution.execute_once(execution.Inputs(**inputs,supervision=supervision,operator_profile_sha256=args.profile_sha256))\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:   File \"/opt/cpu-prefetch-s180-service-4/tools/stage17_s180_execution_v1.py\", line 402, in execute_once\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:     return _run(inputs,base)\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:   File \"/opt/cpu-prefetch-s180-service-4/tools/stage17_s180_execution_v1.py\", line 338, in _run\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:     collected=_collect(inputs,base,window,metadata,retained_bank)\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:   File \"/opt/cpu-prefetch-s180-service-4/tools/stage17_s180_execution_v1.py\", line 242, in _collect\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:     owner=namespaces.reserve(blueprint=inputs.sizing['blueprint'],local_history_binding=inputs.local_history_binding,\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:         base_validation=base,operator_profile_sha256=inputs.operator_profile_sha256,window_binding=window,\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:         deadline_ns=metadata.deadline(window),retained_bank=retained_bank)\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:   File \"/opt/cpu-prefetch-s180-service-4/tools/stage17_s180_namespace_admission_v1.py\", line 386, in reserve\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:     require(report['status']=='PASS_SCOPED_HISTORY_AUDIT' and not report['matches'] and not report['errors'],\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:         'stand history contains a collision, missing evidence or audit failure')\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:   File \"/opt/cpu-prefetch-s180-service-4/tools/stage17_s180_namespace_admission_v1.py\", line 52, in require\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:     if not value:raise NamespaceError('S180 namespaces: '+message)\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-25T07:51:45+03:00 cpu-prefetch-v5 python3.14[425238]: stage17_s180_namespace_admission_v1.NamespaceError: S180 namespaces: stand history contains a collision, missing evidence or audit failure\n2026-11-25T07:51:46+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-4.service: Main process exited, code=exited, status=1/FAILURE\n2026-11-25T07:51:46+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-4.service: Failed with result 'exit-code'.\n2026-11-25T07:51:46+03:00 cpu-prefetch-v5 systemd[1]: cpu-prefetch-s180-operator-4.service: Consumed 6min 3.941s CPU time over 6min 4.163s wall clock time, 956.6M memory peak.\n",
+  "observed_at_utc": "2026-11-25T07:15:23.640404+00:00",
+  "observed_monotonic_ns": 2027457937234764,
+  "observed_realtime_ns": 1795590923640394884,
+  "root_exists": true,
+  "units": {
+    "cpu-prefetch-s180-exit-4.service": {
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-operator-1.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "b9e25b8ac2764d4b9922c9563de2af76",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-2.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "6dafa31c04b8435493d91e73041e5b95",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-3.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "6b3c908f6ea440d287ebee2a44a280fd",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-4.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "c886cbaa7e32478f85179ca41c2a5d74",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    }
+  }
+}

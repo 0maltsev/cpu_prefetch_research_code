@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "elapsed_ns": 1440680961,
+      "label": "pair",
+      "returncode": 0,
+      "tests": 30
+    },
+    {
+      "elapsed_ns": 195331151,
+      "label": "timing",
+      "returncode": 0,
+      "tests": 19
+    }
+  ],
+  "source_hashes": {
+    "include/cpu_prefetch/qualification/q15_clock_pair_qualification.hpp": "1a1b6dfb5b6b29e26ea6e2415b22f6f2e0868808c4476ebddb889ed20630f8bb",
+    "include/cpu_prefetch/timing/qualification.hpp": "7eb1a0274c5e5e591103da96e8aa3fdc83a43a15d070f77cd4237227405be679",
+    "src/qualification/q15_clock_pair_qualification.cpp": "d8ee823aeedc7048c7dc6d4f5ce4ccf8e36b833abb69be824fa0cc03c0ac6c43",
+    "src/timing/qualification.cpp": "deae386dd147e9efddc86f7031c621a369be22c81b0dfea0cbb45bff28114b65",
+    "tests/q15_clock_pair_qualification_test.cpp": "e9f243f6b9011189b778d4e9bd213a15bcc1301183395bbc8a0ec8ee4548f582",
+    "tests/stage17_s180_clock_fixture.cpp": "87cf88ef6446e03f2e0549a53a0d2222ad6154e6870ff20c263453dd7c0a43d0",
+    "tests/timing_model_test.cpp": "2db333abbcb9185b82383bd419fcbc87a6a0a8bf8e00d14bfd12de42e5f6869d",
+    "tools/q15_clock_qualification_tool_main.cpp": "888a58e0a62b3b97493509b491dc3e05fc045856c400e8989dd421d6746d6366"
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,12 @@
+{
+  "base_revision": "4d4004c",
+  "hardware_adapter_absent_at_base": true,
+  "evidence_kind": "SOURCE_API_ABSENCE_NOT_A_CLAIMED_FAILING_TEST",
+  "command": [
+    "git",
+    "cat-file",
+    "-e",
+    "4d4004c:src/runner/stage18_pilot_hardware.cpp"
+  ],
+  "exit_code": 128
+}

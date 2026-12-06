@@ -1,0 +1,20 @@
+{
+  "scientific_data_deleted": false,
+  "total_bytes": 359563,
+  "verified_software_duplicates_removed": [
+    {
+      "path": "/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/overlay-v1.tar.gz",
+      "pc_path": "build/demo-operator-overlay-v1.tar.gz",
+      "sha256": "936125ccdae7667e754863f8eb886a784ceac256adb77a36c7fa59ed30eda2b6",
+      "size_bytes": 142485,
+      "version": 1
+    },
+    {
+      "path": "/home/omaltsev/stage18-software-preparation/source-phase-d425239-20261202-01/overlay-v2.tar.gz",
+      "pc_path": "build/demo-operator-overlay-v2.tar.gz",
+      "sha256": "ce087231a9a080437606313ad7d4b4742c547ac71fa48447cf38a9f0683056e2",
+      "size_bytes": 217078,
+      "version": 2
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+test_exact_approved_empty_reservation_has_recognized_original_plan (test_stage17_s180_namespace_audit_v1.RetainedPlanTests.test_exact_approved_empty_reservation_has_recognized_original_plan) ... FAIL
+
+======================================================================
+FAIL: test_exact_approved_empty_reservation_has_recognized_original_plan (test_stage17_s180_namespace_audit_v1.RetainedPlanTests.test_exact_approved_empty_reservation_has_recognized_original_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_namespace_audit_v1.py", line 212, in test_exact_approved_empty_reservation_has_recognized_original_plan
+    self.assertEqual(report['status'],'PASS_SCOPED_HISTORY_AUDIT',report['errors'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS_SCOPED_HISTORY_AUDIT'
+- FAIL
++ PASS_SCOPED_HISTORY_AUDIT
+ : [{'path': '<all-observed-archive-families>', 'reason': 'missing original registered plans', 'missing': ['b68025fc3e8fdce2ec26303c0b0e4297f2ccbdb17aad272b121b5ff9e19d3ab6']}]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.024s
+
+FAILED (failures=1)

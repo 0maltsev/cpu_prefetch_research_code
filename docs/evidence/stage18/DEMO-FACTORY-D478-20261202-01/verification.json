@@ -1,0 +1,49 @@
+{
+  "clean_release_qualified": false,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "src/runner/stage18_pilot_capture.cpp",
+      "sha256": "b8f28992981bdd71679adae23fefef75220a6bb25b57284c0df3451791b1f9f6",
+      "size_bytes": 10705
+    },
+    {
+      "path": "docs/decisions/0478-stage18-capture-factory-release-ownership.md",
+      "sha256": "58aedc7ca9dde3f4597292964aad1a0ff08fe7bfdd003e4f715ce18f35f820f8",
+      "size_bytes": 2146
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FACTORY-D478-20261202-01/baseline-diagnostics.txt",
+      "sha256": "a6f0f72e8d145e616bd30f5a0bf1df5d78a5456bab762c974ec6372d152a217c",
+      "size_bytes": 3552
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FACTORY-D478-20261202-01/asan.log",
+      "sha256": "e6da8e324ce2b676e5b561e3366b4badd3374a7658c312793b1d82d61f01df8b",
+      "size_bytes": 1369
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FACTORY-D478-20261202-01/normal.log",
+      "sha256": "9a0cad313735c96072ae0e79c60d7910e57671d80b52a7e5f62df5f08928ba34",
+      "size_bytes": 1363
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FACTORY-D478-20261202-01/REPORT.md",
+      "sha256": "58aedc7ca9dde3f4597292964aad1a0ff08fe7bfdd003e4f715ce18f35f820f8",
+      "size_bytes": 2146
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FACTORY-D478-20261202-01/optimized-build.log",
+      "sha256": "36e159d31fff7284f9a0d11b29568b24be06bd2995a70ade14f125e4b5995a28",
+      "size_bytes": 2644
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FACTORY-D478-20261202-01/static.log",
+      "sha256": "799a04efd6facbc9fa0531f4e030a466df031306ac12446b0293eecf1f7aebe7",
+      "size_bytes": 228
+    }
+  ],
+  "optimized_build_passed": true,
+  "scientific_measurements": 0,
+  "software_capture_cases_per_mode": 5
+}

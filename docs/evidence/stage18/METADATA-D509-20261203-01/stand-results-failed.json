@@ -1,0 +1,90 @@
+{
+  "hardware_qualification": false,
+  "operational_window_started": false,
+  "operator_revision": "c467e1aea2278700add7af6759b337ca574fefe2",
+  "production_start_grant": false,
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 623478221,
+      "label": "service_plan-normal",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.506s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tests/test_stage18_demo_retained_sources_v1.py"
+      ],
+      "elapsed_ns": 14340773114,
+      "label": "retained_sources-normal",
+      "returncode": 0,
+      "stderr": "s...................\n----------------------------------------------------------------------\nRan 20 tests in 13.949s\n\nOK (skipped=1)\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 1015868162,
+      "label": "service_admission-normal",
+      "returncode": 0,
+      "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.890s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 5800785781,
+      "label": "service-normal",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 5.043s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tests/test_stage18_demo_namespace_v1.py"
+      ],
+      "elapsed_ns": 903436450,
+      "label": "namespace-normal",
+      "returncode": 0,
+      "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.184s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tests/test_stage18_demo_operator_v1.py"
+      ],
+      "elapsed_ns": 52141636645,
+      "label": "operator-normal",
+      "returncode": 1,
+      "stderr": "...............E.\n======================================================================\nERROR: test_retained_bank_is_copied_and_replayed_without_an_author (__main__.RootStandIntegrationTests.test_retained_bank_is_copied_and_replayed_without_an_author)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tools/stage18_demo_retained_sources_v1.py\", line 55, in call\n    return function(*args, **kwargs)\n  File \"/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tools/stage18_demo_retained_sources_v1.py\", line 294, in __init__\n    archive.parse_json(raw)\n    ~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tools/stage17_formal_archive_v1.py\", line 90, in parse_json\n    raise ArchiveError(\"JSON is not exact JCS-I64-v1 object bytes\")\nstage17_formal_archive_v1.ArchiveError: JSON is not exact JCS-I64-v1 object bytes\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tests/test_stage18_demo_operator_v1.py\", line 360, in test_retained_bank_is_copied_and_replayed_without_an_author\n    bank=retained.RetainedBank(phase.root,self.document,author_hash,time.monotonic_ns()+60*NS)\n  File \"/home/omaltsev/stage18-software-preparation/operator-c467e1ae-20261203-01/source/tools/stage18_demo_retained_sources_v1.py\", line 59, in call\n    raise Error('Stage18 retained sources: ' + str(error)) from error\nstage18_demo_retained_sources_v1.Error: Stage18 retained sources: JSON is not exact JCS-I64-v1 object bytes\n\n----------------------------------------------------------------------\nRan 17 tests in 51.574s\n\nFAILED (errors=1)\n",
+      "stdout": ""
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_archive_sha256": "aba3c1e78166aa08724253b4acbd6f927349f19d710639bcfd13e405c012d062",
+  "source_bank_generated": false,
+  "system_packages_modified": false
+}

@@ -1,0 +1,141 @@
+{
+  "adjacent_ctest_entries": 3,
+  "complete_release_qualified": false,
+  "controller_compatibility_cases": 3,
+  "execution_authority": false,
+  "family_cases": 14,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "967582b7e6a3265432c835d77404422d59e5bf869600fcbb71dd5191975ff8b3",
+      "size_bytes": 284510
+    },
+    {
+      "path": "docs/decisions/0492-demo-final-family-and-native-exit-composition.md",
+      "sha256": "63c0a3677e5f13794de019ecdfba09e0fd1202ac51e56dbbdf9e1e0fd0870503",
+      "size_bytes": 6821
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/REPORT.md",
+      "sha256": "2f663503b9e48fb11c068345ec2f30f393b50a26eb45304be8a8460144317c69",
+      "size_bytes": 4463
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/adjacent-ctest.log",
+      "sha256": "6bef2579376149252d07ac910c4bf9caaeeda4a8d390f0514a21d108ce73f5f6",
+      "size_bytes": 852
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/configure.log",
+      "sha256": "1a671857bb46d06e53e1defa9cba76eab4c5cdda856a9347e57c31648d1cf87e",
+      "size_bytes": 177
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/execution-compat-tests-v5.json",
+      "sha256": "be0edabbe964979c137663ac486da5dc397c98376e282e27a209e25ec0e65416",
+      "size_bytes": 445
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/execution-compat-v5.log",
+      "sha256": "f7c44c6faa72e9b5b6f5d655319f04809f02d8f200618edbbe4f9009e2f04b82",
+      "size_bytes": 603
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/family-normal.log",
+      "sha256": "b97851dadbaf83aa832b2a7d496227f91b3e15123799a3c34b08cbbb5af1c735",
+      "size_bytes": 114
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/finalization-v6-debug.log",
+      "sha256": "d64fa575a983ba66f3737f3fd6760173be95230dabf918f5245423f7f75e5d69",
+      "size_bytes": 2069
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/finalization-v6.log",
+      "sha256": "9a8d3144dae67ba534687a5fd9b15ce831b425852d362fb9c73a1c1dae313805",
+      "size_bytes": 2069
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/pc-cleanup.json",
+      "sha256": "e1655fde931fb86757078a36f10c53c6fc8fc889992ca3d28db369e6b8aa0f53",
+      "size_bytes": 1105
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/repository.log",
+      "sha256": "269894cf07829f1eda0d4a732784f2d7b606ee062324c04fb5ac8863c40f2ca6",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/software-package-manifest.json",
+      "sha256": "4327d3d3d3fc84aaa043c3f32506a5f3774814a9a664910f6a05b65e67f4460f",
+      "size_bytes": 378039
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/stand-reports.json",
+      "sha256": "94bd513c10b8465bbfaebfc99fce12a08fab78f54e73ae83f759cac88aa9a375",
+      "size_bytes": 9727
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/tests-v6-debug.json",
+      "sha256": "b933a2c07b38061469e8ffed4ef0f8690524442ec3bdeb950a1df18a81683755",
+      "size_bytes": 448
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/tests-v6.json",
+      "sha256": "887bc7c925d8ff9cb888a42bb56e7852e9bedd2744701f51519ded01e0ca3130",
+      "size_bytes": 442
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/verification-v6.json",
+      "sha256": "a98db5c8eb304dae39fee660c12df9951db77e8a615d7fa4cbe3b10787b4b49d",
+      "size_bytes": 157
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-FINAL-D492-20261202-01/verify_packet.py",
+      "sha256": "e6de08067f151cbde5a2cd6dbd6390ce5545219a0150392d55a54b6b058ffc9c",
+      "size_bytes": 2202
+    },
+    {
+      "path": "tests/stage18_demo_capture_fixtures.py",
+      "sha256": "ffe29c05957b4bda5cf3d86292a2b61b8a61a1410f6ee0a6772c323b0adb7bd4",
+      "size_bytes": 8229
+    },
+    {
+      "path": "tests/stage18_demo_finalization_fixtures.py",
+      "sha256": "bd00c7b8604cdcedc50e8418f141392354be53cebc28041113c7a6411791a44a",
+      "size_bytes": 7171
+    },
+    {
+      "path": "tests/test_stage18_demo_execution_v1.py",
+      "sha256": "4ca70577c4f6813436e8c792481c272fc3d1f08f6b71dee50571983f2dc9bc93",
+      "size_bytes": 22162
+    },
+    {
+      "path": "tests/test_stage18_demo_finalization_v1.py",
+      "sha256": "77103340c5e5f73a498fbb7f48326e965302eea25f28c279fd0e91dea49db555",
+      "size_bytes": 11199
+    },
+    {
+      "path": "tools/stage18_demo_execution_v1.py",
+      "sha256": "a22cca1a8748e70b47d3881744688e24a5b2a8bf46ee530c9829b26279a48ada",
+      "size_bytes": 25434
+    },
+    {
+      "path": "tools/stage18_demo_finalization_v1.py",
+      "sha256": "ae5f812d839508d6c75e8f0236f0e682d58b68e74295fb6167910f8de84ff1f4",
+      "size_bytes": 28452
+    }
+  ],
+  "finalizer_cases_per_mode": 12,
+  "physical_qualification": false,
+  "scientific_measurements": 0,
+  "status": "SOFTWARE_VERIFIED_NO_PRODUCTION_LAUNCH",
+  "tested_source_files": [
+    "tools/stage18_demo_finalization_v1.py",
+    "tools/stage18_demo_execution_v1.py",
+    "tests/test_stage18_demo_finalization_v1.py",
+    "tests/stage18_demo_finalization_fixtures.py",
+    "tests/test_stage18_demo_execution_v1.py",
+    "tests/stage18_demo_capture_fixtures.py"
+  ]
+}

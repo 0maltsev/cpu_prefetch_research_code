@@ -1,0 +1,32 @@
+[
+  {
+    "path": "deployment/qualify_stage18_operator_d520.py",
+    "sha256": "1b3c48139a62bdf9d9cf2858db3910076019ed207c0238c8859dffcca2c7fb52",
+    "size_bytes": 10256
+  },
+  {
+    "path": "deployment/install_stage18_operator_d520.py",
+    "sha256": "84d98a1fd3843a45a8138b66b7360f6eb9170cd8fe047879614f5e8b4bc243be",
+    "size_bytes": 19785
+  },
+  {
+    "path": "deployment/start_stage18_service_d520.py",
+    "sha256": "055773cc57b70d19c4b506b703034eac25f260d9294aeabb647c5d66af2c7af4",
+    "size_bytes": 8073
+  },
+  {
+    "path": "deployment/check_stage18_service_d520.py",
+    "sha256": "1b9585d1c666cf4234c588766d8fa337ae84bc28d9dac1776a3b82b0fa1ad108",
+    "size_bytes": 549
+  },
+  {
+    "path": "deployment/arm_stage18_restart_d520.py",
+    "sha256": "dac684c43d1db819191d565f20afb1d3a182defdb1aca67a43f9c8433235c8bf",
+    "size_bytes": 10355
+  },
+  {
+    "path": "deployment/capture_stage18_restart_d520.py",
+    "sha256": "b3e3a4b2ba980101a403eaf94721ef684802bbcf63556240a2cf953583b96e04",
+    "size_bytes": 4397
+  }
+]

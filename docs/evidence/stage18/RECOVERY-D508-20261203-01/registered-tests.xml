@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-g++"
+	tests="13"
+	failures="1"
+	disabled="0"
+	skipped="0"
+	hostname="archlinux"
+	time="63"
+	timestamp="2026-12-03T12:53:01"
+	>
+	<testcase name="runner.stage18_demo_service_plan_v1" classname="runner.stage18_demo_service_plan_v1" time="0.350587" status="run">
+		<properties>
+			<property name="cmake_labels" value="admission;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.216s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_retained_sources_v1" classname="runner.stage18_demo_retained_sources_v1" time="10.5187" status="run">
+		<properties>
+			<property name="cmake_labels" value="admission;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>....................
+----------------------------------------------------------------------
+Ran 20 tests in 10.291s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_service_admission_v1" classname="runner.stage18_demo_service_admission_v1" time="0.613702" status="run">
+		<properties>
+			<property name="cmake_labels" value="admission;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.469s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_service_v1" classname="runner.stage18_demo_service_v1" time="4.59903" status="run">
+		<properties>
+			<property name="cmake_labels" value="admission;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>................
+----------------------------------------------------------------------
+Ran 16 tests in 4.224s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_exit_v1" classname="runner.stage18_demo_exit_v1" time="3.16231" status="run">
+		<properties>
+			<property name="cmake_labels" value="archive;artifact-integration;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>s..................
+----------------------------------------------------------------------
+Ran 19 tests in 2.763s
+
+OK (skipped=1)
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_operator_v1" classname="runner.stage18_demo_operator_v1" time="14.1559" status="run">
+		<properties>
+			<property name="cmake_labels" value="artifact-integration;demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>...........s
+----------------------------------------------------------------------
+Ran 11 tests in 13.877s
+
+OK (skipped=1)
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_namespace_v1" classname="runner.stage18_demo_namespace_v1" time="0.482198" status="run">
+		<properties>
+			<property name="cmake_labels" value="demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>......
+----------------------------------------------------------------------
+Ran 6 tests in 0.128s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_demo_isolation_v1" classname="analysis.stage18_demo_isolation_v1" time="0.286793" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;demo;python;synthetic"/>
+		</properties>
+		<system-out>...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.034s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_demo_platform_v1" classname="analysis.stage18_demo_platform_v1" time="2.11009" status="run">
+		<properties>
+			<property name="cmake_labels" value="analysis;archive;demo;python;synthetic"/>
+		</properties>
+		<system-out>..................................
+----------------------------------------------------------------------
+Ran 34 tests in 1.788s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_clocks_v1" classname="runner.stage18_demo_clocks_v1" time="3.94946" status="run">
+		<properties>
+			<property name="cmake_labels" value="demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>............................
+----------------------------------------------------------------------
+Ran 28 tests in 3.613s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_q15_session_v1" classname="runner.stage18_demo_q15_session_v1" time="15.3334" status="run">
+		<properties>
+			<property name="cmake_labels" value="demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>......................................
+----------------------------------------------------------------------
+Ran 38 tests in 14.922s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="runner.stage18_demo_q15_authority_v1" classname="runner.stage18_demo_q15_authority_v1" time="0.867886" status="run">
+		<properties>
+			<property name="cmake_labels" value="demo;python;runner;synthetic"/>
+		</properties>
+		<system-out>................
+----------------------------------------------------------------------
+Ran 16 tests in 0.552s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="analysis.stage18_demo_isolation_process_v1" classname="analysis.stage18_demo_isolation_process_v1" time="6.74405" status="fail">
+		<failure message="Failed"/>
+		<properties>
+			<property name="cmake_labels" value="analysis;artifact-integration;demo;python;synthetic"/>
+		</properties>
+		<system-out>EE
+======================================================================
+ERROR: test_actual_no_grant_child_with_os_placement_doubles_and_reap_before_restore (__main__.NativePlacementTests.test_actual_no_grant_child_with_os_placement_doubles_and_reap_before_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_isolation_v1.py", line 229, in test_actual_no_grant_child_with_os_placement_doubles_and_reap_before_restore
+    with self.spawn(p,store) as worker:
+         ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 63, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_observed_membership_stops_after_move_until_actual_child_reaped (__main__.NativePlacementTests.test_wrong_observed_membership_stops_after_move_until_actual_child_reaped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_isolation_v1.py", line 253, in test_wrong_observed_membership_stops_after_move_until_actual_child_reaped
+    with self.spawn(p,store) as worker:
+         ~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_native_process_v1.py", line 63, in spawn
+    values.update(kwargs);return p.spawn_waiting(store=store,**values)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_native_process_v1.py", line 172, in spawn_waiting
+    for _ in range(3):channels.append(wire.create_channel())
+                                      ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_checkpoint_channel_v1.py", line 63, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED,1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.477s
+
+FAILED (errors=2)
+</system-out>
+	</testcase>
+</testsuite>

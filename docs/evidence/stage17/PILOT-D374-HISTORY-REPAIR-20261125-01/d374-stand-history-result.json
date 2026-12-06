@@ -1,0 +1,191 @@
+{
+  "status": "D374_ACTUAL_STAND_HISTORY_PREFLIGHT_PASSED",
+  "observed_at_utc": "2026-11-25T11:34:06.283802+00:00",
+  "elapsed_ns": 191092462188,
+  "profile_sha256": "6e1905365258fbf4c13644da8c75a8101cb9fa102ac31ffbcdbba7aa40e41209",
+  "source_revision": "1ce4abaa86a4d437c00367ffd2d63dc1cc9caa80",
+  "history_gate": {
+    "status": "PASS_SCOPED_HISTORY_AUDIT",
+    "report_binding": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-history-preflight-5wwmnk3s/stand-history.json",
+      "size_bytes": 21780522,
+      "sha256": "3a6c90a379f655847da76e9c13b197ff476a09070b1a9a08dd2553a54c76b598"
+    },
+    "checked_files": 91727,
+    "retained_s180_history_review": {
+      "plan_binding": {
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/plan.json",
+        "size_bytes": 3285609,
+        "sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122"
+      },
+      "approval_binding": {
+        "path": "/opt/cpu-prefetch-s180-history-repair-1ce4aba-1/docs/evidence/stage17/PILOT-D372-ACCEPTED-20261125-01/owner-acceptance.json",
+        "size_bytes": 768,
+        "sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367"
+      },
+      "original_identity_matches": [
+        "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+        "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+      ],
+      "old_directory_empty": true,
+      "old_admission_absent": true,
+      "historical_plan_accepted": true,
+      "global_unused_claim": false,
+      "execution_authority": false,
+      "phase18_authority": false
+    },
+    "namespace_registration_performed": false,
+    "operational_window_started": false,
+    "execution_authority": false
+  },
+  "report_summary": {
+    "accepted_legacy_stdout_wrappers": [],
+    "attempted_file_reads": 91731,
+    "base": "/home/omaltsev/stage17-owner-evidence",
+    "blueprint_sha256": "e95183365023a06b9da0d6cdff042bce556b9eb60c701dfb0f9e6df6ca22685c",
+    "checked_bytes": 911254334,
+    "checked_files": 91727,
+    "checked_inventory_sha256": "fd0bff8970f2a55bc5eecc79a52a75214892e43eb64e7838b498348652da9874",
+    "errors": [],
+    "excluded": [
+      {
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/continuation-prefix-1/analysis2/scratch",
+        "reason": "RAW_PAYLOAD_TREE_NOT_ENTERED"
+      },
+      {
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/continuation-prefix-1/analysis3/scratch",
+        "reason": "RAW_PAYLOAD_TREE_NOT_ENTERED"
+      },
+      {
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/continuation-prefix-1/analysis4/scratch",
+        "reason": "RAW_PAYLOAD_TREE_NOT_ENTERED"
+      }
+    ],
+    "execution_authority": false,
+    "final_snapshot_objects": 92168,
+    "historical_plan_sha256": [
+      "1212db59b9c12dd50837ca4b79897ddcd76a06fc4c3ea99b1fabd9b2b23b36a6",
+      "1ccafebafafea4b8491b4daf5b70f1065d1ea2c0b854d662bae388bfb031b2ba",
+      "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+      "36c15f402c7f20240da6b36472b9d0c56bcade8c1024604d0b1bd3deaef19a44",
+      "4a0eb6531c93141b1215a5aa5c18bae0831a0d6f4d6e80f949856c77d9b9fda8",
+      "53ef4baad885eeece98697d6c57b0dd0a375107504b277ffef7482185081e486",
+      "59898ca78f6b79c14e845859052027241c54298c9f65dcb1042b05b18be6af2e",
+      "6302de1e50b6178004eb3a8e4d24579c0b5ef74e8a1504e254297faed9f1f847",
+      "738547160e9732b7759dd0872b562dbb8022994671c720aab00d5810e3c49146",
+      "91c83558b5c5d891cabdd4d875da1292120df5940397298063d55c901a8866c2",
+      "a9bef1239ea03d3871e40a0c52a0a3375d1eac7512d299443dd18405e89572f7",
+      "ba4f0eb1371d3a4dfb0945f9177c98993a08bd6c7ebcf188b4ab40cf5ac2f702",
+      "d980ed9417ddf76e88931d849a62573971522b10604975c51f5fa709335698f4"
+    ],
+    "limits": {
+      "max_contexts": 64,
+      "max_depth": 64,
+      "max_entries": 400000,
+      "max_file_bytes": 100663296,
+      "max_files": 200000,
+      "max_json_nodes": 10000000,
+      "max_roots": 1024,
+      "max_total_bytes": 4294967296,
+      "wall_seconds": 300
+    },
+    "matches": [],
+    "mode": "stand",
+    "namespace_registration_performed": false,
+    "numeric_seeds_collision_scanned": true,
+    "observed_archive_family_sha256": [
+      "1212db59b9c12dd50837ca4b79897ddcd76a06fc4c3ea99b1fabd9b2b23b36a6",
+      "1ccafebafafea4b8491b4daf5b70f1065d1ea2c0b854d662bae388bfb031b2ba",
+      "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+      "36c15f402c7f20240da6b36472b9d0c56bcade8c1024604d0b1bd3deaef19a44",
+      "4a0eb6531c93141b1215a5aa5c18bae0831a0d6f4d6e80f949856c77d9b9fda8",
+      "53ef4baad885eeece98697d6c57b0dd0a375107504b277ffef7482185081e486",
+      "59898ca78f6b79c14e845859052027241c54298c9f65dcb1042b05b18be6af2e",
+      "6302de1e50b6178004eb3a8e4d24579c0b5ef74e8a1504e254297faed9f1f847",
+      "91c83558b5c5d891cabdd4d875da1292120df5940397298063d55c901a8866c2",
+      "a9bef1239ea03d3871e40a0c52a0a3375d1eac7512d299443dd18405e89572f7",
+      "ba4f0eb1371d3a4dfb0945f9177c98993a08bd6c7ebcf188b4ab40cf5ac2f702",
+      "d980ed9417ddf76e88931d849a62573971522b10604975c51f5fa709335698f4"
+    ],
+    "observed_at_utc": "2026-11-25T11:33:55.238882+00:00",
+    "own_prospective_exclusions": [],
+    "phase18_authority": false,
+    "plan_sha256": null,
+    "planned_linked_order_identities": 6,
+    "planned_namespaces_including_root": 52,
+    "planned_numeric_seeds": 1,
+    "planned_phase_identities": 360,
+    "planned_source_identities": 36,
+    "prior_registered_plan_sha256": [
+      "36c15f402c7f20240da6b36472b9d0c56bcade8c1024604d0b1bd3deaef19a44",
+      "4a0eb6531c93141b1215a5aa5c18bae0831a0d6f4d6e80f949856c77d9b9fda8",
+      "53ef4baad885eeece98697d6c57b0dd0a375107504b277ffef7482185081e486",
+      "6302de1e50b6178004eb3a8e4d24579c0b5ef74e8a1504e254297faed9f1f847",
+      "91c83558b5c5d891cabdd4d875da1292120df5940397298063d55c901a8866c2",
+      "a9bef1239ea03d3871e40a0c52a0a3375d1eac7512d299443dd18405e89572f7",
+      "ba4f0eb1371d3a4dfb0945f9177c98993a08bd6c7ebcf188b4ab40cf5ac2f702"
+    ],
+    "prospective_identities_sha256": "a45a0182454be2fb77c59852502d4815cdbdfdd94b643a51494a5a8dc59b5b96",
+    "registration_performed": false,
+    "required_history_plan_sha256": [
+      "1212db59b9c12dd50837ca4b79897ddcd76a06fc4c3ea99b1fabd9b2b23b36a6",
+      "1ccafebafafea4b8491b4daf5b70f1065d1ea2c0b854d662bae388bfb031b2ba",
+      "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+      "36c15f402c7f20240da6b36472b9d0c56bcade8c1024604d0b1bd3deaef19a44",
+      "4a0eb6531c93141b1215a5aa5c18bae0831a0d6f4d6e80f949856c77d9b9fda8",
+      "53ef4baad885eeece98697d6c57b0dd0a375107504b277ffef7482185081e486",
+      "59898ca78f6b79c14e845859052027241c54298c9f65dcb1042b05b18be6af2e",
+      "6302de1e50b6178004eb3a8e4d24579c0b5ef74e8a1504e254297faed9f1f847",
+      "91c83558b5c5d891cabdd4d875da1292120df5940397298063d55c901a8866c2",
+      "a9bef1239ea03d3871e40a0c52a0a3375d1eac7512d299443dd18405e89572f7",
+      "ba4f0eb1371d3a4dfb0945f9177c98993a08bd6c7ebcf188b4ab40cf5ac2f702",
+      "d980ed9417ddf76e88931d849a62573971522b10604975c51f5fa709335698f4"
+    ],
+    "resource_admission_performed": false,
+    "retained_s180_history_review": {
+      "approval_binding": {
+        "path": "/opt/cpu-prefetch-s180-history-repair-1ce4aba-1/docs/evidence/stage17/PILOT-D372-ACCEPTED-20261125-01/owner-acceptance.json",
+        "sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367",
+        "size_bytes": 768
+      },
+      "execution_authority": false,
+      "global_unused_claim": false,
+      "historical_plan_accepted": true,
+      "old_admission_absent": true,
+      "old_directory_empty": true,
+      "original_identity_matches": [
+        "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+        "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+      ],
+      "phase18_authority": false,
+      "plan_binding": {
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/plan.json",
+        "sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+        "size_bytes": 3285609
+      }
+    },
+    "schema_version": "cpu-prefetch-stage17-s180-namespace-audit/2",
+    "scope": "Finite selected public JSON/JSONL history; all-E stand contexts; no raw reads or whole-disk proof",
+    "source_generation_performed": false,
+    "status": "PASS_SCOPED_HISTORY_AUDIT",
+    "supplemental_metadata_bytes": 3289005,
+    "supplemental_metadata_reads": 5,
+    "total_metadata_bytes_read": 911257730,
+    "visited_entries": 92879
+  },
+  "failed_unit": {
+    "ActiveState": "failed",
+    "InvocationID": "c886cbaa7e32478f85179ca41c2a5d74",
+    "MainPID": "0",
+    "ControlPID": "0",
+    "NRestarts": "0",
+    "ExecStopPost": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-4/stop_post.py ; ignore_errors=no ; start_time=[Wed 2026-11-25 07:51:46 MSK] ; stop_time=[Wed 2026-11-25 07:51:46 MSK] ; pid=425999 ; code=exited ; status=0 }"
+  },
+  "production_profile_unchanged": true,
+  "source_verification_performed": false,
+  "hardware_writes": 0,
+  "namespace_registered": false,
+  "operational_window_started": false,
+  "experiment_restarted": false,
+  "execution_authority": false
+}

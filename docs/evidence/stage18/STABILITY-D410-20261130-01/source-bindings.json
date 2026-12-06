@@ -1,0 +1,107 @@
+{
+  "approved_selector_sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "a11bdfd91f98cd88883fde55b33cf8304714ef432629c1f70c4e71b662ac151d",
+      "size_bytes": 226011
+    },
+    {
+      "path": "config/schemas/stage17-s180-tail-numerics-v1.schema.json",
+      "sha256": "c6d5f914e7ce2ee67249abdb388c68733d115db403cc171ff77d342ab47a8f97",
+      "size_bytes": 10735
+    },
+    {
+      "path": "config/schemas/stage18-pilot-stability-v1.schema.json",
+      "sha256": "d1435b14a5c2c5366adab86e48db9498013777864f45665a0ba24a776a746385",
+      "size_bytes": 21392
+    },
+    {
+      "path": "config/stage18/approved-method-d402-v1.json",
+      "sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+      "size_bytes": 3076
+    },
+    {
+      "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+      "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+      "size_bytes": 18224
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+      "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+      "size_bytes": 8722
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-v1.json",
+      "sha256": "e04c18f70a5e105395be53cdaee1ef0a69b53d05dc86a845fec91f366d6abbe9",
+      "size_bytes": 2760
+    },
+    {
+      "path": "docs/decisions/0402-stage18-eight-block-pilot-design-proposal.md",
+      "sha256": "88e151b6069ed509f2daf5338784550497ab68ff3f1948b132f0c09bfa411d59",
+      "size_bytes": 11699
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D406-20261130-01/owner-acceptance.json",
+      "sha256": "1329ed488311734facb6416636549589ad50ba12cc7ea167bea346b6c8c2bfe7",
+      "size_bytes": 2192
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-QHCB8-IMPLEMENTATION-v1.md",
+      "sha256": "d616e789bb1e6079a17d782a09048e5cb72a18aee041c956a28aa69897bda094",
+      "size_bytes": 4413
+    },
+    {
+      "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-QHCB8-v1.md",
+      "sha256": "6bf5d106bd1c339c8414bd2811121b2d739d57fce6571431a2d135012304e7f0",
+      "size_bytes": 1851
+    },
+    {
+      "path": "src/runner/stage17_s180_sources.cpp",
+      "sha256": "93809d290f1066e1fa62696e75a9ae8304310bfcfdd0c49a5ad0f24efd09f0df",
+      "size_bytes": 5496
+    },
+    {
+      "path": "tests/test_stage17_s180_tail_numerics_v1.py",
+      "sha256": "e71716b9a5bbb86b6f3f3996a76018f1b855f322f4111cd3338c04c340d590bf",
+      "size_bytes": 12352
+    },
+    {
+      "path": "tests/test_stage18_pilot_stability_v1.py",
+      "sha256": "8e47baab1f441cbbe00d837e1bae90d0d53edc85fc018d880a61986aa7542d16",
+      "size_bytes": 12821
+    },
+    {
+      "path": "tools/stage17_s180_plan_prepare_v1.py",
+      "sha256": "c66cb5fb22ea32bd082262d86ca372c0f0c3f14c4ab65a7a882e92fc0ddb5968",
+      "size_bytes": 13336
+    },
+    {
+      "path": "tools/stage17_s180_tail_numerics_v1.py",
+      "sha256": "41bd1a22443537fe9cc4301d589e3521e12ee3dde3d7ddb7c0428c5dec9ccbd1",
+      "size_bytes": 11549
+    },
+    {
+      "path": "tools/stage18_capture_cold_lifecycle_v1.py",
+      "sha256": "8c154bafbcdf9dd5bd23071082891bd183b435a022dc8a51ee08fa6811835e7a",
+      "size_bytes": 11020
+    },
+    {
+      "path": "tools/stage18_cold_qualification_pool_v1.py",
+      "sha256": "7f2d92b8014553a608fac1ad3e99e91e9f468f587b1e8f777c420eb019380e9b",
+      "size_bytes": 15400
+    },
+    {
+      "path": "tools/stage18_pilot_stability_v1.py",
+      "sha256": "781421f9cdf1b4c43ada051ed22f3fefd8c1078608a4f473d4bcfb5b14d782c0",
+      "size_bytes": 9979
+    }
+  ],
+  "new_research_measurements": 0,
+  "phase18_authority": false,
+  "research_data_read": false,
+  "schema_version": "cpu-prefetch-stage18-stability-software-bindings/1",
+  "scientific_contract_changed": false,
+  "stand_commands_issued": false
+}

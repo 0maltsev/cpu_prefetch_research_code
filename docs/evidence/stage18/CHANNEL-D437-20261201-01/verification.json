@@ -1,0 +1,97 @@
+{
+  "accepted_checks": [
+    {
+      "exit_code": 0,
+      "log": "native-normal-tests.log",
+      "name": "62 native channel cases"
+    },
+    {
+      "exit_code": 0,
+      "log": "native-sanitizer-tests.log",
+      "name": "62 native ASan/UBSan channel cases"
+    },
+    {
+      "exit_code": 0,
+      "log": "retention-normal-tests.log",
+      "name": "19 local retention cases"
+    },
+    {
+      "exit_code": 0,
+      "log": "retention-debug-tests.log",
+      "name": "19 local retention Python debug cases"
+    },
+    {
+      "exit_code": 0,
+      "log": "interop-normal-tests.log",
+      "name": "8 final schema-bound real IPC cases"
+    },
+    {
+      "exit_code": 0,
+      "log": "interop-debug-tests.log",
+      "name": "8 final schema-bound Python debug IPC cases"
+    },
+    {
+      "exit_code": 0,
+      "log": "static-analysis.log",
+      "name": "targeted clang-tidy"
+    },
+    {
+      "exit_code": 0,
+      "log": "repository-checks.log",
+      "name": "format/protocol/schema/canonical"
+    }
+  ],
+  "base_revision": "722c9fd38b2a00c2b71f2b169f13b4ab8940b27b",
+  "execution_authority": false,
+  "final_custody_qualified": false,
+  "full_native_dispatcher_complete": false,
+  "interop_cases_per_mode": 8,
+  "native_channel_cases_per_mode": 62,
+  "native_images": {
+    "normal": {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests",
+      "sha256": "b45f8bd0ec28f5f12a963d3308158411fde65dc08b8254309b01cce4e94c7b26",
+      "size_bytes": 4879296
+    },
+    "peer": {
+      "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_peer",
+      "sha256": "6848e61fe29f71e1f2e66e63ac67a0def76712eaaaa96dadc9eb79b0cd19c0b5",
+      "size_bytes": 2735768
+    },
+    "sanitizer": {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_checkpoint_channel_tests",
+      "sha256": "2f99b287b04f2c97d35190b0df5eb564842d951c641213637aeecbafac8ada0c",
+      "size_bytes": 13659072
+    }
+  },
+  "operational_window_started": false,
+  "python_debug_environment": {
+    "PYTHONDEVMODE": "1",
+    "PYTHONMALLOC": "debug"
+  },
+  "raw_release_authority": false,
+  "read_only_stand_observations": 1,
+  "readiness_state": "BLOCKED",
+  "recorded_at_utc": "2026-12-01T09:11:04.920462+00:00",
+  "research_measurements": 0,
+  "retention_cases_per_mode": 19,
+  "retention_source_unchanged_during_receipt_schema_repair": true,
+  "review": {
+    "independent_coding_source_review": true,
+    "resolved_findings": [
+      "receipt schema label matched to actual Python writer and physical JSON file"
+    ],
+    "scientific_treatment_blind_review": false,
+    "unresolved_actionable_findings": []
+  },
+  "review_completed": false,
+  "reviewer_assignment_approved": true,
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "scientific_stand_commands": 0,
+  "socket_tests_outside_managed_getsockopt_boundary": true,
+  "source_descriptor_transfer_complete": false,
+  "whole_storage_policy_admitted": false
+}

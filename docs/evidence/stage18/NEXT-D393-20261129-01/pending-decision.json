@@ -1,0 +1,19 @@
+{
+  "amendment_id": "AMEND-2.0.0-pre.3-STAGE18-MATCHED-CONTEXT-HORIZONS-v1",
+  "execution_authority": false,
+  "owner_approval_record": null,
+  "proposal_id": "D394",
+  "proposal_path": "docs/decisions/0394-stage18-context-specific-horizons-proposal.md",
+  "proposal_sha256": "a829e4fee0ed10983adee7d1b64e68a7c1f46dd89eed015a8a5176e3e0347e24",
+  "requested_change": "18 fixed matched-context measurement windows; all180 settings retained; H2 compares context-specific finite-window regimes including duration",
+  "required_by": {
+    "instructions": "AGENTS.md",
+    "rule": "A contradiction or missing scientific decision blocks the affected implementation and requires a versioned protocol amendment.",
+    "source": "protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md#10.5"
+  },
+  "schema_version": "cpu-prefetch-stage18-pending-scientific-decision/1",
+  "selected_confirmatory_counts": null,
+  "selected_horizons": null,
+  "selected_pilot_count": null,
+  "status": "PENDING_OWNER_DECISION"
+}

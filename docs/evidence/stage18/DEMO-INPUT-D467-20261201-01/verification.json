@@ -1,0 +1,70 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "afa09f783f3e611b81d1ee297b9861a998416b80e3432cac14108363c9de5588",
+      "size_bytes": 268924
+    },
+    {
+      "path": "tools/stage18_pilot_input_v1.py",
+      "sha256": "3dea7cd14b59ec706c0c2ccf36d3a065af29d09e05e1f9c7fb416bee7e88bbea",
+      "size_bytes": 16166
+    },
+    {
+      "path": "tools/stage18_demo_contract_v1.py",
+      "sha256": "e90ebde9a08fde45687af21364dc47318c525e02b0db35c3d5e85f29bccc27d2",
+      "size_bytes": 2623
+    },
+    {
+      "path": "tools/stage18_demo_input_v1.py",
+      "sha256": "c83b9dde91ae8d0d71c9c1702c5fb29709d4e96249ffd1f90a16e40cf6324e6c",
+      "size_bytes": 7963
+    },
+    {
+      "path": "tests/test_stage18_demo_input_v1.py",
+      "sha256": "fc6672d195d993174fb3fe192f27a1f1ce386044084febe2323b954be0f80f78",
+      "size_bytes": 7678
+    },
+    {
+      "path": "config/schemas/stage18-demo-input-declaration-v1.schema.json",
+      "sha256": "5f229d1a3223b1a65d4077608f16061d4be6aa3682eb4c36c7d79479978988b5",
+      "size_bytes": 72185
+    },
+    {
+      "path": "docs/decisions/0467-stage18-exact-demo-input-declaration.md",
+      "sha256": "12bce5684f221db828509e02b6a9815d7d2d52817cedec420b110e011348cba8",
+      "size_bytes": 2481
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-INPUT-D467-20261201-01/REPORT.md",
+      "sha256": "12bce5684f221db828509e02b6a9815d7d2d52817cedec420b110e011348cba8",
+      "size_bytes": 2481
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-INPUT-D467-20261201-01/debug.log",
+      "sha256": "52e0b0c2930849e8489a9ec9479ae3adc952b6928a9f768a7c1bff90cc9de1a6",
+      "size_bytes": 107
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-INPUT-D467-20261201-01/legacy.log",
+      "sha256": "af9334e454da93e5cfd472d560b90c10285f3b6d7f152dd50f6de45fd738f237",
+      "size_bytes": 118
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-INPUT-D467-20261201-01/normal.log",
+      "sha256": "4e9705779c8330a6cbd82b4a052edc8834c93fda76e4efbdc84202825bc21435",
+      "size_bytes": 107
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-INPUT-D467-20261201-01/repository-checks.log",
+      "sha256": "35613e263d69550e87c7f0e3c2fdd33bc2bb1a7c77d871c19a4f4247b318230f",
+      "size_bytes": 462
+    }
+  ],
+  "legacy_cases": 18,
+  "new_cases_per_mode": 9,
+  "readiness_state": "BLOCKED_DEMO_PREPARATION",
+  "scientific_measurements": 0,
+  "scientific_source_artifacts_generated": 0
+}

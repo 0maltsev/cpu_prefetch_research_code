@@ -1,0 +1,34 @@
+{
+  "cleanup": {
+    "cleanup_deadline_overrun": false,
+    "cleanup_diagnostics": [],
+    "descendants_detected_after_leader_exit": false,
+    "leader_reaped": true,
+    "leader_wait_timed_out": false,
+    "maximum_descendant_count": 0,
+    "namespace_snapshot": {
+      "local_pgid": 552035,
+      "local_pid": 552035,
+      "namespace_inode": "4026531836",
+      "nspgid": [
+        552035
+      ],
+      "nspid": [
+        552035
+      ],
+      "procfs_namespace_inode": "4026531836",
+      "visible_pgid": 552035,
+      "visible_pid": 552035
+    },
+    "process_group_gone": true,
+    "returncode": 0,
+    "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+  },
+  "console_complete": true,
+  "execution_authority": false,
+  "failure": null,
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "{\"engineering_only\": true, \"execution_authority\": false, \"native_mapping_ceiling_bytes\": 4829786112, \"path\": \"/home/omaltsev/stage18-software-preparation/control-volume-aaac33b-20261202-01/synthetic-control.json\", \"requested_layout_execution_ordinal\": 1, \"scientific_measurements\": 0, \"sha256\": \"e07baaab0b01958df87bb8964aa8e69a1c929c4d62fa4e71581d1216c6bc78b1\", \"size_bytes\": 234133415, \"status\": \"SYNTHETIC_VOLUME_ONLY\"}\n",
+  "supervisor_released": true
+}

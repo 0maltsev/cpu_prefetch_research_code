@@ -1,0 +1,99 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "size_bytes": 4370,
+      "sha256": "9cb556369007289bc469bb263084f66a2b8b786e3710410e410487444d323522"
+    },
+    {
+      "path": "assemble-d371-repair.py",
+      "size_bytes": 2003,
+      "sha256": "fdce397ec5cc86b97160e39ed29fd777bc78b9caed7a9fcb77d36cb7fabea241"
+    },
+    {
+      "path": "d371-affected-ctest.log",
+      "size_bytes": 2116,
+      "sha256": "0f066a14b258a4f92bb1ed461cbbf6774c91669cd643e168b30e19665a14dc4c"
+    },
+    {
+      "path": "d371-authority-final.log",
+      "size_bytes": 115,
+      "sha256": "2a45bc324868548faf8342c2a225a3d422f03c78adf933e72cb268af7229fe3a"
+    },
+    {
+      "path": "d371-contract-final.log",
+      "size_bytes": 462,
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0"
+    },
+    {
+      "path": "d371-install-check-candidate.py",
+      "size_bytes": 5382,
+      "sha256": "a9fcc18fc9dd3bae007fb6242570e651e8709e378f3a7807f3634dbd43f8fa9b"
+    },
+    {
+      "path": "d371-original-authorization-schema.log",
+      "size_bytes": 89,
+      "sha256": "c6166dabe4a6c853dd7b512b0027a47b5c8b44fd3966ead3dc01133c063b2905"
+    },
+    {
+      "path": "d371-regression-after.log",
+      "size_bytes": 101,
+      "sha256": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0"
+    },
+    {
+      "path": "d371-regression-before.log",
+      "size_bytes": 4741,
+      "sha256": "0e3269a2b09a294d84bfef91ef44e8677d04a6fcdd97ed5beea433839b477840"
+    },
+    {
+      "path": "d371-repair-package.json",
+      "size_bytes": 431,
+      "sha256": "13c4ae742d8cf94af2d98afff7816201cb8463239eb5cbb3a2dccd1bc3990f75"
+    },
+    {
+      "path": "d371-repair-profile.json",
+      "size_bytes": 7538,
+      "sha256": "21c6f55831f245d505eecaea3fd9e106d33319afdaf0aec7fa983a55bbbb9db6"
+    },
+    {
+      "path": "d371-service-final.log",
+      "size_bytes": 111,
+      "sha256": "0ba2204257b19acff508e3d51d302454b1286b5311beef41f500724e5fa63563"
+    },
+    {
+      "path": "d371-service-tests.log",
+      "size_bytes": 1127,
+      "sha256": "c925d5a0539deb5bfc902aaeed362260a41c6d3a5d37296968f9289d5c634704"
+    },
+    {
+      "path": "d371-session-tests.log",
+      "size_bytes": 129,
+      "sha256": "43f06f91f0a927b20f91f4cd305cc03d7518787f14b26d59b53262625939d303"
+    },
+    {
+      "path": "d371-stand-candidate.json",
+      "size_bytes": 1153,
+      "sha256": "51a70902388328633c0e71a6925906492a8edae8293fd4099782238fbf524f44"
+    },
+    {
+      "path": "d372-stopped-stand-inspection.json",
+      "size_bytes": 4096,
+      "sha256": "eff8741908a78cc2f8a6978ae2a184c38465247ffd9c34c3b1f8ffb848826273"
+    },
+    {
+      "path": "neighbor-LastTest.log",
+      "size_bytes": 4332,
+      "sha256": "23ed62471ee196d066ae3b93da2a5cd763170432de327abb0c3305fdddd66760"
+    },
+    {
+      "path": "pc-cleanup.json",
+      "size_bytes": 328,
+      "sha256": "97989b634b93c977735a6ed25cca97055d339336750a36272507600106c60d75"
+    },
+    {
+      "path": "verification-summary.json",
+      "size_bytes": 1004,
+      "sha256": "59b2d1a27d89ef7ad48afd43cbe6e9b3e48b62236fcebc9fffea0d58e10f1ad6"
+    }
+  ]
+}

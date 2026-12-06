@@ -1,0 +1,92 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "docs/decisions/0501-stage18-synthetic-control-volume-cost.md",
+      "sha256": "84dbc9cea90a270b48c7242982c8497e562a2f8fa58ff9d6d0f45adb05cb9176",
+      "size_bytes": 2844
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/REPORT.md",
+      "sha256": "8bbfb168aa80e8eede475fbd7230f130eee291b496bb103aefe65767dd8c733a",
+      "size_bytes": 2900
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/asan-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/control-volume-inputs.json",
+      "sha256": "826f0d3354d24c36a9875ec9f09fae42045719389cabad4280ea19234d41e7b9",
+      "size_bytes": 810
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/final-tool-tests.json",
+      "sha256": "e419620c2a8a7ac6a33e44770e3995411d085f9cc8c33bbb37a0c895346e75ce",
+      "size_bytes": 5338
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/generate_control_volume.py",
+      "sha256": "cc9fdfb2e6a749e661955fa74ce106a021c9a1798710af2eb79d5440953b2f4b",
+      "size_bytes": 5282
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/native-json-volume.cpp",
+      "sha256": "af373473ad90c123bab5f73f9315d52bee63cf8b91d1acbb9a902ffff1aea49f",
+      "size_bytes": 3108
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/run_control_volume.py",
+      "sha256": "3d1fb624b07c103997b435efd148112ea47b2de0ea87a2ba4b9717d9f9f0d07a",
+      "size_bytes": 9693
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/stand-collection.json",
+      "sha256": "e38c588a7236fc854cceaa57cc493707132adafc3ded2b66b342416cf9ba73c1",
+      "size_bytes": 187079
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/stand-completion.json",
+      "sha256": "dea2d5eea3e4819a6282404be8e5dc46e7b23c31d0aefdbcc4cc172d03cbd7f9",
+      "size_bytes": 167659
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/stand-generation-child.json",
+      "sha256": "6d59c30cb1381d46042a01cbc8b9d00643a2d85e1e4e2c57faa93a5cac7a5cca",
+      "size_bytes": 1293
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/stand-generation.json",
+      "sha256": "0ce1efb83ee25604963855bf1f387adee816a7d01bbb6461a1d63a2126747c51",
+      "size_bytes": 443
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/stand-native-json-child.json",
+      "sha256": "441835ca2f80812af929632493a67d145c3f7720003cd41455b32f65c8a08a45",
+      "size_bytes": 1302
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/stand-native-json.json",
+      "sha256": "4d5aa888be6dde7baee4ad2a732ecfd83ecd227eb20c1a109822bef2c93417f0",
+      "size_bytes": 519
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/stand-python-reader.json",
+      "sha256": "e800c5c7cc202c5252ea08827566c7cdce8094ee715177d9f824d81b3fe4b489",
+      "size_bytes": 606
+    },
+    {
+      "path": "docs/evidence/stage18/CONTROL-COST-D501-20261202-01/verify_packet.py",
+      "sha256": "9150f0aeedcff7c24cb2d05aa3500afd7aa5eef0eb6178202f19469a46e34a15",
+      "size_bytes": 2417
+    }
+  ],
+  "scientific_measurements": 0,
+  "status": "SYNTHETIC_LARGE_CONTROL_COST_RETAINED_NOT_WHOLE_ETA"
+}

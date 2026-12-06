@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_empty_original_consumer_cannot_be_output_even_if_inner_paths_are_replaced (__main__.PublicationTests.test_empty_original_consumer_cannot_be_output_even_if_inner_paths_are_replaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_publication_v1.py", line 220, in test_empty_original_consumer_cannot_be_output_even_if_inner_paths_are_replaced
+    self.assertEqual((self.root/'SAVED_MEASUREMENT'/'consumer.bin').read_bytes() if (self.root/'SAVED_MEASUREMENT').exists() else path.read_bytes(),b'')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b"\x85\x00\x00\x002.0.0-pre.3/STAGE18/PILO[23166 chars]\x00" != b''
+
+----------------------------------------------------------------------
+Ran 1 test in 20.322s
+
+FAILED (failures=1)

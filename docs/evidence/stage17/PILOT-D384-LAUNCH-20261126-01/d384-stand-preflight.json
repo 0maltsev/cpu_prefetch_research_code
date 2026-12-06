@@ -1,0 +1,874 @@
+{
+  "actual_bridged_native_identity": {
+    "execution_authority": false,
+    "phase18_authority": false,
+    "profile": "STAGE17-S180-NATIVE-WORKER-v1",
+    "role": "STAGE17_S180_NATIVE_WORKER",
+    "schema_version": "cpu-prefetch-stage17-s180-runtime-identity/1",
+    "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+    "size_bytes": 6152256,
+    "source_dirty": false,
+    "source_revision": "55f40650521ebe4e11378781437fccfcb3a29251",
+    "synthetic_test_only": false
+  },
+  "actual_calibration_software_edge_verified": true,
+  "actual_retained_bank_cold_layouts": 180,
+  "actual_source_payload_bytes_read": 0,
+  "capacity_snapshot": {
+    "free_bytes": 6274262790144,
+    "free_inodes": 233479924,
+    "in_flight_reserved_bytes": 0,
+    "retained_bytes": 579915239424,
+    "unrelated_reserved_bytes": 8589934592,
+    "unrelated_reserved_inodes": 131072
+  },
+  "census": {
+    "charged_extent_upper_bytes": 87187709952,
+    "objects_scanned": 297425,
+    "payload_bytes_read": 0,
+    "requested_commitment_bytes": 94489280512
+  },
+  "declared_caps": {
+    "execution_authority": false,
+    "expected_elapsed_time_verified": false,
+    "external_stage_caps_ns": {
+      "independent_validation_ns": 5400000000000,
+      "public_preflight_ns": 600000000000,
+      "qualification_ns": 1800000000000,
+      "restoration_and_exit_ns": 1800000000000,
+      "source_generation_and_verification_ns": 14400000000000
+    },
+    "native_family_watchdog_ns": 47281000000000,
+    "phase18_authority": false,
+    "remaining_window_margin_ns": 15119000000000,
+    "requested_operational_cap_ns": 86400000000000,
+    "resource_admission_performed": false,
+    "source_preparation_started": false,
+    "total_declared_stage_caps_ns": 71281000000000
+  },
+  "elapsed_ns": 340719173198,
+  "execution_authority": false,
+  "hardware_writes": 0,
+  "history_repair_restart": {
+    "approval_sha256": "57915d3362ec16c01a2715014e74b9e53b0f5a83a5d4c928ecc251ef86fa054e",
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "execution_authority": false,
+    "failed_metadata_charge_ns": 0,
+    "fresh_source_verification_required": true,
+    "old_failure_preserved": true,
+    "old_live_owners_reconstructed": false,
+    "old_restoration_verified": true,
+    "operational_window_started": false,
+    "original_bank_metadata_verified": true,
+    "phase18_authority": false,
+    "previous_window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2226238201261109,
+      "start_monotonic_ns": 2139838201261109
+    },
+    "remaining_declared_caps_ns": 71281000000000,
+    "remaining_metadata_ns": 600000000000,
+    "source_payload_bytes_read": 0,
+    "source_provenance_verified": false,
+    "status": "ELIGIBLE_D384_RESTART",
+    "stop_post_status_cleared_by_reload": false
+  },
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "pilot_captures_collected": 0,
+  "profile_sha256": "d7808d8f846a09fe925adb02adaf9ab394d2ad58c0b48f3ff6c0f73b8c6c3ee8",
+  "q15_software_dependencies": {
+    "bindings": [
+      {
+        "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/config/schemas/stage17-phase-action-result-v4.schema.json",
+        "sha256": "f427b3ad11cb78be664799c46a2f2cccd630301fc9dcc328b32ff93bfa763e56",
+        "size_bytes": 2389
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/config/schemas/stage17-q15-r-address-residency-raw-v1.schema.json",
+        "sha256": "b21faa4036d3492115d3a459f450f988d7dc8ed7169cb157cbc00cf1beec06ed",
+        "size_bytes": 1675
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/config/schemas/stage17-q15-r-atomic-layout-raw-v1.schema.json",
+        "sha256": "62d6bec977f749270f48a4bf26a67663b8c68dd2550317e98b1f017e5369157f",
+        "size_bytes": 1558
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/config/schemas/stage17-q15-r-cpu-migration-raw-v1.schema.json",
+        "sha256": "8281f90294500ab25bb96ef79b191045bff557c4eb9b91efcf29411c0c9b5561",
+        "size_bytes": 1411
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/config/schemas/stage17-q15-r-output-v3.schema.json",
+        "sha256": "800deb616701f6927ab9d169ac101b455acc5a867037941834541c2a2f5cd14e",
+        "size_bytes": 2168
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/config/schemas/stage17-q15-r-software-prefetch-raw-v2.schema.json",
+        "sha256": "f55c891b2429d10911fd89ad4238a81e5f4f732d3e634f0b2c118edc9be558d6",
+        "size_bytes": 1410
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/config/schemas/stage17-q15-w-output-v3.schema.json",
+        "sha256": "860deeeb079fee5f4a34bcf814445e7b066127a155891d9b6746616e58c2f9f3",
+        "size_bytes": 1891
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/config/stage17/stage17-fixed-phase-actions-v5.json",
+        "sha256": "87f126ad630cdbd0c1a5164afc8829452bfe63a4a65b624277081e3060cd2904",
+        "size_bytes": 15134
+      }
+    ],
+    "execution_authority": false,
+    "hardware_writes": 0,
+    "phase18_authority": false,
+    "qualification_performed": false,
+    "status": "Q15_SOFTWARE_DEPENDENCIES_LOADED"
+  },
+  "qualification_performed": false,
+  "restart_started": false,
+  "retained_failed_reservation": {
+    "execution_authority": false,
+    "old_admission_absent": false,
+    "old_attempted_family_preserved": true,
+    "old_bound_admission_preserved": true,
+    "old_directory_empty": false,
+    "old_empty_family_ids": [
+      "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+      "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+      "304e93292a56c275ec8bb3850337fc37d904a99fb742dca72702e44f09f1cf31",
+      "5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d",
+      "3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae"
+    ],
+    "old_family_adopted": false,
+    "old_family_id": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+    "old_family_ids": [
+      "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+      "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+      "304e93292a56c275ec8bb3850337fc37d904a99fb742dca72702e44f09f1cf31",
+      "5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d",
+      "3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae",
+      "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d"
+    ],
+    "old_recovered_custody_preserved": true,
+    "original_reservation_preserved": true
+  },
+  "runtime_identity_bridge_check": {
+    "bridge": {
+      "execution_authority": false,
+      "live_qualification_reconstructed": false,
+      "phase18_authority": false,
+      "pilot_runtime_binding": {
+        "profile": "STAGE17-S180-NATIVE-WORKER-v1",
+        "role": "STAGE17_S180_NATIVE_WORKER",
+        "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+        "size_bytes": 6152256
+      },
+      "qualification_runtime_binding": {
+        "profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+        "role": "STAGE17_FIXED_ACTION_WORKER",
+        "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+        "size_bytes": 6152256
+      },
+      "qualified_source_revision": "55f40650521ebe4e11378781437fccfcb3a29251",
+      "same_image_verified": true,
+      "schema_version": "cpu-prefetch-stage17-s180-runtime-identity-bridge/1"
+    },
+    "execution_authority": false,
+    "historical_report_sha256": "c3f92bade34a97dabcf4b86fa10f346468765852a7c3c21b437eb91f833bce63",
+    "phase18_authority": false,
+    "qualification_performed": false,
+    "status": "RETAINED_ACTUAL_RUNTIME_BRIDGE_VERIFIED"
+  },
+  "source_preparation_performed": false,
+  "source_provenance_verified": false,
+  "source_revision": "04dff934913a09b029a5f68d834e598d316a8edb",
+  "stand_history_preflight": {
+    "checked_files": 91836,
+    "execution_authority": false,
+    "namespace_registration_performed": false,
+    "operational_window_started": false,
+    "report_binding": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-history-preflight-yf5zpk5g/stand-history.json",
+      "sha256": "1d67803438fb62453aa9f3234c0a5049f6a53e4daf853d4f2ffe704143dd0d59",
+      "size_bytes": 21846695
+    },
+    "retained_s180_history_review": {
+      "approval_binding": {
+        "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/docs/evidence/stage17/PILOT-D372-ACCEPTED-20261125-01/owner-acceptance.json",
+        "sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367",
+        "size_bytes": 768
+      },
+      "execution_authority": false,
+      "global_unused_claim": false,
+      "historical_plan_accepted": true,
+      "old_admission_absent": true,
+      "old_attempted_family_preserved": false,
+      "old_bound_admission_preserved": false,
+      "old_directory_empty": true,
+      "original_identity_matches": [
+        "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+        "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+      ],
+      "phase18_authority": false,
+      "plan_binding": {
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/plan.json",
+        "sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+        "size_bytes": 3285609
+      },
+      "reviewed_consumption_bindings": []
+    },
+    "retained_s180_history_reviews": [
+      {
+        "approval_binding": {
+          "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/docs/evidence/stage17/PILOT-D372-ACCEPTED-20261125-01/owner-acceptance.json",
+          "sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367",
+          "size_bytes": 768
+        },
+        "execution_authority": false,
+        "global_unused_claim": false,
+        "historical_plan_accepted": true,
+        "old_admission_absent": true,
+        "old_attempted_family_preserved": false,
+        "old_bound_admission_preserved": false,
+        "old_directory_empty": true,
+        "original_identity_matches": [
+          "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+          "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+        ],
+        "phase18_authority": false,
+        "plan_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/plan.json",
+          "sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+          "size_bytes": 3285609
+        },
+        "reviewed_consumption_bindings": []
+      },
+      {
+        "approval_binding": {
+          "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/docs/evidence/stage17/PILOT-D375-ACCEPTED-20261125-01/owner-acceptance.json",
+          "sha256": "f5ece6d42bbee8e38e9a1e872ec645ceeeea6fb2c48eef737633ebe8828a0259",
+          "size_bytes": 776
+        },
+        "execution_authority": false,
+        "global_unused_claim": false,
+        "historical_plan_accepted": true,
+        "old_admission_absent": true,
+        "old_attempted_family_preserved": false,
+        "old_bound_admission_preserved": false,
+        "old_directory_empty": true,
+        "original_identity_matches": [
+          "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+          "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+        ],
+        "phase18_authority": false,
+        "plan_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/source-author/plan.json",
+          "sha256": "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+          "size_bytes": 3285609
+        },
+        "reviewed_consumption_bindings": []
+      },
+      {
+        "approval_binding": {
+          "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/docs/evidence/stage17/PILOT-D378-ACCEPTED-20261125-01/owner-acceptance.json",
+          "sha256": "26c0b2c7c655769bc48730bb8acc95ae54966913052a5888d6477a21dc1b561d",
+          "size_bytes": 782
+        },
+        "execution_authority": false,
+        "global_unused_claim": false,
+        "historical_plan_accepted": true,
+        "old_admission_absent": true,
+        "old_attempted_family_preserved": false,
+        "old_bound_admission_preserved": false,
+        "old_directory_empty": true,
+        "original_identity_matches": [
+          "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+          "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+        ],
+        "phase18_authority": false,
+        "plan_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d378-1/source-author/plan.json",
+          "sha256": "304e93292a56c275ec8bb3850337fc37d904a99fb742dca72702e44f09f1cf31",
+          "size_bytes": 3285609
+        },
+        "reviewed_consumption_bindings": []
+      },
+      {
+        "approval_binding": {
+          "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/docs/evidence/stage17/PILOT-D380-ACCEPTED-20261126-01/owner-acceptance.json",
+          "sha256": "c9b94d6e9e51e7e02f047588aed1c442f7b18d6e237ff050e3c0552138cd1313",
+          "size_bytes": 976
+        },
+        "execution_authority": false,
+        "global_unused_claim": false,
+        "historical_plan_accepted": true,
+        "old_admission_absent": true,
+        "old_attempted_family_preserved": false,
+        "old_bound_admission_preserved": false,
+        "old_directory_empty": true,
+        "original_identity_matches": [
+          "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+          "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+        ],
+        "phase18_authority": false,
+        "plan_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d380-1/source-author/plan.json",
+          "sha256": "5a63e96fae01f87bd7b5115e9b37fa6887e0d947bfaf715d688862eb0a63464d",
+          "size_bytes": 3285609
+        },
+        "reviewed_consumption_bindings": []
+      },
+      {
+        "approval_binding": {
+          "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/docs/evidence/stage17/PILOT-D381-ACCEPTED-20261126-01/owner-acceptance.json",
+          "sha256": "8976af58f9f8daae12744fb31ff0f861a1d48cf2b90e5c639feeda480cc807c4",
+          "size_bytes": 983
+        },
+        "execution_authority": false,
+        "global_unused_claim": false,
+        "historical_plan_accepted": true,
+        "old_admission_absent": false,
+        "old_attempted_family_preserved": false,
+        "old_bound_admission_preserved": true,
+        "old_directory_empty": true,
+        "original_identity_matches": [
+          "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+          "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+        ],
+        "phase18_authority": false,
+        "plan_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d381-1/source-author/plan.json",
+          "sha256": "3b4caa40f0062a7556e778ef57ea3b4d39282c5f0d913813d2e17ea81a8470ae",
+          "size_bytes": 3285609
+        },
+        "reviewed_consumption_bindings": []
+      },
+      {
+        "approval_binding": {
+          "path": "/opt/cpu-prefetch-s180-service-10-sizing-1/docs/evidence/stage17/PILOT-D383-ACCEPTED-20261126-01/owner-acceptance.json",
+          "sha256": "30c22e39e90b13fefb1b4ba0e8a44f0f5da6aaefcec1ca558067e15438ed37be",
+          "size_bytes": 1123
+        },
+        "execution_authority": false,
+        "global_unused_claim": false,
+        "historical_plan_accepted": true,
+        "old_admission_absent": false,
+        "old_attempted_family_preserved": true,
+        "old_bound_admission_preserved": true,
+        "old_directory_empty": false,
+        "original_identity_matches": [
+          "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+          "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+        ],
+        "phase18_authority": false,
+        "plan_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d383-1/source-author/plan.json",
+          "sha256": "8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d",
+          "size_bytes": 3285609
+        },
+        "reviewed_consumption_bindings": [
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079869.json",
+            "sha256": "3e7ee44667508a2f438954b01d6af07f8f3a9f5e71e98238c836dd85e51b202a",
+            "size_bytes": 767
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079870.json",
+            "sha256": "5e5db28f63d26d287e165a51aaddaca5b95b1a67eccad2032902bc76afeab1f4",
+            "size_bytes": 767
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079871.json",
+            "sha256": "b21d16df0733b33a221ca3cc1a2d5f0c46843f1b9e327f9c9872141138f2da20",
+            "size_bytes": 767
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079872.json",
+            "sha256": "d528b169d7a1408ed89d574350167f9c3ef5a80e4550e47e1132286b19f69102",
+            "size_bytes": 767
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079873.json",
+            "sha256": "9f1c87bccd10413b42c760c07e0c624b2a85331139778621e4313caa8b0fc84c",
+            "size_bytes": 767
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079874.json",
+            "sha256": "2c3882e702e7efc13995e0c5bd1f722633b1a9d372deeca40ade73057f4d1be4",
+            "size_bytes": 767
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079875.json",
+            "sha256": "e86dcbde74538ddf135b906b071c7d968f6d9e93e52470974e9d2336df7eac15",
+            "size_bytes": 3870
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079876.json",
+            "sha256": "2800d0168e35cc2a0e51b1003e5ff040ce24de0886a5e6e623ebb87e94772f07",
+            "size_bytes": 935
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079877.json",
+            "sha256": "dea1e1c06f3bad0b1a260f867806fc8692489ffa9812c333621ecaad5079a492",
+            "size_bytes": 933
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079878.json",
+            "sha256": "b0734b9a84dfb4e01680f5583f28ddb3ad2cf72f6f3f54c6648f67cb51bd2d68",
+            "size_bytes": 948
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079879.json",
+            "sha256": "33c788e5e77fa65e8b976e7133a69286fadb887db5392fb2e590e26deef96e43",
+            "size_bytes": 948
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079880.json",
+            "sha256": "c0160a9a1697fd4ecc6154f3553ee1af6a0da0fd9d02954f59c5083de5c81f18",
+            "size_bytes": 908
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079881.json",
+            "sha256": "274260c5163a228fbb56f982031a8c04a7ad7901ad405a93253a6d28a896be9b",
+            "size_bytes": 931
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079882.json",
+            "sha256": "34b7c60d51006e83fa9eec3a4c97de8b13630310fedb85cfa387bb4d7a7465d6",
+            "size_bytes": 946
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079883.json",
+            "sha256": "3bd1cc31a0d662bb0a29b31b5e5e7d6b841756da16e40978aea202f5d3cb4777",
+            "size_bytes": 910
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079884.json",
+            "sha256": "0ea61f37650c3352973abf987d1b917e2436c6e6dbf544f6a510720739bb2fb8",
+            "size_bytes": 1006
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079885.json",
+            "sha256": "01f96a2fb31546602ef491603e7fac09cc029388da6722cdc13b78da278b5a74",
+            "size_bytes": 1338
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079886.json",
+            "sha256": "ff3177cf0f57455ea4f889d80db02c82922b3138364103326195c5ca25c430ba",
+            "size_bytes": 2375
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079887.json",
+            "sha256": "16876af514bc9abff3598f5bbd73ecf7f147b4e63602339b9c6f52b72784059d",
+            "size_bytes": 2438
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079888.json",
+            "sha256": "441346e85a636137f37a66189f50cff4fc17b2dcc5cea8defccac8524c56f809",
+            "size_bytes": 1338
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079889.json",
+            "sha256": "58ae45b7f747c8b9b50fcbf7712f0c8af2bc442fc9a4c0131cbbd6dd88529d43",
+            "size_bytes": 789
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079890.json",
+            "sha256": "81412929c3e398562a6e995bdf89c352afaf5f71b9a95d507630a888ce0e986b",
+            "size_bytes": 2615
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079891.json",
+            "sha256": "46371b6e26cbe6b5409c4c4248c20daaeb1541616e6748332e7a21a8cfc69a3c",
+            "size_bytes": 2479
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079892.json",
+            "sha256": "c00d8b4158817e62368d0eb8a7807f6156a9e17fb00f34ba5c20e252070cd7f2",
+            "size_bytes": 1338
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079893.json",
+            "sha256": "1141254b338b7173beb3e9d7e1334eefe134c051c65f4f41cc8d785d5d535cf6",
+            "size_bytes": 1004
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079894.json",
+            "sha256": "7b8e039290e379bdb21b4f19da0810573c3586286253aaae72d79e2b6ba8d021",
+            "size_bytes": 1338
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079895.json",
+            "sha256": "b60b9db550cce4681c4ab69829fadf28c86cad95e384d5af8e28de5f6a380d31",
+            "size_bytes": 2370
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079896.json",
+            "sha256": "3c7a5f31392bc77a45bc32b344e6edea90c3c197af28bd53a368bbf921f91fec",
+            "size_bytes": 2434
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079897.json",
+            "sha256": "9c3a7ee9030064c194db135e3705d67eed1151f75554000f24a5fd159ca19400",
+            "size_bytes": 1338
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079898.json",
+            "sha256": "8fa47b7d959acb380f82afd316e6024a39365d925874de8a78576c48c00f83e4",
+            "size_bytes": 2610
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079899.json",
+            "sha256": "83cde6787940f32dc1d0cbdbf6e24591515772e94fdde62b48c6fd74f6243962",
+            "size_bytes": 2475
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079900.json",
+            "sha256": "6d985ddc6ed5c3f40b6e99b0e0f209b43be0c4a01d4d8c15ca2b9c68819ba4e4",
+            "size_bytes": 1338
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079901.json",
+            "sha256": "d4a709b8e3fe2ff741e9fe31774050e855cf552914ccb69f606d1a8120f8d45f",
+            "size_bytes": 1019
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079902.json",
+            "sha256": "cc5ffea1a1c443c0d342f9959f76bdeeb479dda79b25d2133bea519bf9bc61b5",
+            "size_bytes": 1343
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079903.json",
+            "sha256": "a812c9b90dca942827b9e394fa8df6d49b11b832d1de72de8958f3878cab3cd3",
+            "size_bytes": 2388
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079904.json",
+            "sha256": "11ff54123e797ef50530376ab955c6d7bf3212a55c6d46e632e6296ea4fc32a8",
+            "size_bytes": 2452
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079905.json",
+            "sha256": "98bf737d2b0145405c83f140b2cdc95449bf4b8fe36fca383af1e4a21f38bdd1",
+            "size_bytes": 1343
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079906.json",
+            "sha256": "1a474abb02f889d2ae9b40429d1cd3698482e5807f8750cc0f73e5f110d0567f",
+            "size_bytes": 2628
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079907.json",
+            "sha256": "07f200d761fafd498e4a1608d5a3f69bbad978833ea82f9946dcec467c15df1c",
+            "size_bytes": 2493
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079908.json",
+            "sha256": "015b0b83e3dcdc5ee5785bbf8ce83fb50d229a02adaca071571d5e7a6f7ca21e",
+            "size_bytes": 1343
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079909.json",
+            "sha256": "c88c1eba3d87661b11a3817da430adeb3f39858f40db0f366dd87ec452e7395a",
+            "size_bytes": 1019
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079910.json",
+            "sha256": "e3868279048da93e598fda573158a4432862af6d8c4e5f406f2669e0c78e3d78",
+            "size_bytes": 1343
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079911.json",
+            "sha256": "f3d245c3a281be51ab8da8aa26bb9bac1860df3032b9e6d6a4ce83127bb474e2",
+            "size_bytes": 2388
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079912.json",
+            "sha256": "b840835ac487013ee8ce61220205f8c5cea585fc5abe701d3afa20ae3833a54a",
+            "size_bytes": 2452
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079913.json",
+            "sha256": "c44cd0d4a756b3cb7e198a33fdac85bbdcb68088ea5c28e36720093591f4fbee",
+            "size_bytes": 1343
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079914.json",
+            "sha256": "374e697b247c5530cfdc135661aab4ba2e272277c20064fcfc5d8f7a4ca53b00",
+            "size_bytes": 2628
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079915.json",
+            "sha256": "1d806e3cbc38831a2b823f188c459444d8caff7ff9339743bbb73672d0c00db9",
+            "size_bytes": 2493
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079916.json",
+            "sha256": "d5846a8ab5704426aa354dde31600c15d96b0ed9f43b5f04b5b25df1c966aebc",
+            "size_bytes": 1343
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079917.json",
+            "sha256": "7d342c2dbdf333371fca2aba951928103042de03a34d5e7a4a3bb3a03f25dd79",
+            "size_bytes": 979
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079918.json",
+            "sha256": "d67e0fc602ab14df8f324b66662e1d29a9aba936aca75a36519cbb236ceaf314",
+            "size_bytes": 1333
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079919.json",
+            "sha256": "e49f7b3629174f32c1b3daecfe86a73e69fc9171c756ba877a5ff2ea18c9b622",
+            "size_bytes": 2256
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079920.json",
+            "sha256": "1015a43ff717606590f703c61caf8a2e8479322b11123a92d104541e8c00a93d",
+            "size_bytes": 2312
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079921.json",
+            "sha256": "fe270e31c2b20a82e5384661c5339760a52943514aaebb5db7261147e6637071",
+            "size_bytes": 1333
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079922.json",
+            "sha256": "d2290fe34a119b6164d664e7b198cb0de558f352072a1c3ef94b61894d9cac43",
+            "size_bytes": 2483
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079923.json",
+            "sha256": "a2e9199c3865f1f369dd3539d3613f9d789d484e09243f0d9ea87d550a5b527a",
+            "size_bytes": 2353
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079924.json",
+            "sha256": "7e745065fa3b898478ff9047925d643f3a31cb2b218d013ba4dafd70aee434df",
+            "size_bytes": 1333
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079925.json",
+            "sha256": "dd3a083b6fa7aff75c8d5f83f600fca9ad6e3c386e7f3d1732865e8aa3cf483a",
+            "size_bytes": 1002
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079926.json",
+            "sha256": "2cf1810430d125e40723f89bd3a6a8698706e02348fc5ca5daae061e0bd248ee",
+            "size_bytes": 1338
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079927.json",
+            "sha256": "c85598c7ed2e2b1b8e5f375498e5a7357787ee339bad84b7ed6a8361dad6b3e8",
+            "size_bytes": 2364
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079928.json",
+            "sha256": "783ecfbf3778caaf202134d4a48f67f71467c512d01c53d8f16d968092bccc89",
+            "size_bytes": 2432
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079929.json",
+            "sha256": "494bbf0dd1ad8898b6c8936ec7950b102bc09bd6c22b59e780218767794fe566",
+            "size_bytes": 1338
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079930.json",
+            "sha256": "e5df7fb313f784b6f3f99d5033434119e6911777c3d345946360b76b38d86ac6",
+            "size_bytes": 2607
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079931.json",
+            "sha256": "a597f14268f29dcc8c8bf287b7f84b9ce45d89096b82e36ca5555a21ce0d24fd",
+            "size_bytes": 2473
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079932.json",
+            "sha256": "9e3635fedc6d12b4b7d77b3a9bf52b96e09a396bef24866b22d3b22bdd9c362b",
+            "size_bytes": 1338
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079933.json",
+            "sha256": "4767f79a12ed5cb3db8284b6dcbb756ab475ed6b3c5bbbc45e7cc75348bbf007",
+            "size_bytes": 1017
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079934.json",
+            "sha256": "cd8b5406864d39317f474cb2b87ede4d22c7176f1a57aa089123e5653b89ff6b",
+            "size_bytes": 1343
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079935.json",
+            "sha256": "19c6672ab3b15649d1fbf76b5af1ee56f0c331de0b4bc4b90d194eb2fa0fec01",
+            "size_bytes": 2381
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079936.json",
+            "sha256": "d3231d6d1d34689fa9e2bf637b012aa0130503144deb99b4549a160be41c2775",
+            "size_bytes": 2449
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079937.json",
+            "sha256": "29123d7ddd9bd5e68f1d22279f7117b8eb7cecd2f268ccc438d68175ad62ab30",
+            "size_bytes": 1343
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079938.json",
+            "sha256": "aaf176e2f1fc42a57b158fa7f15a4ac8c9e6834800679ba9c6735ffe2375e1f1",
+            "size_bytes": 2624
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079939.json",
+            "sha256": "1e134ade40131de330161e3e74cb1a1a862d93c1dd61e8467c6e366f2635153b",
+            "size_bytes": 2490
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079940.json",
+            "sha256": "c4cd441f5109afbaf985a035055d9c27c624578d558596375f3b825f20830d4b",
+            "size_bytes": 1343
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079941.json",
+            "sha256": "df3533d278902028d6e0a9e2953db4f0f685a1c21d1a7e328aea5328d4299a04",
+            "size_bytes": 981
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079942.json",
+            "sha256": "9a9b731d3f9a220c7c8807491361ed984a5de90c7820277328344c28836a7b37",
+            "size_bytes": 1331
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079943.json",
+            "sha256": "9ff9c8fbac28e9204f12d472a2ce4081552b8432ed492a02ef64241fc062976e",
+            "size_bytes": 2285
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079944.json",
+            "sha256": "47436f4eeebf21ae35fafa8db57419e895c142430f4b89c835777a08192e5dbd",
+            "size_bytes": 2369
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079945.json",
+            "sha256": "2463f20568ce8b2ef1884f27655c0729030a231689308aad5d49f02d6134d180",
+            "size_bytes": 1331
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079946.json",
+            "sha256": "6279eb45c7206fa0754bb0ffdeb87206af6df1e2ca7e8be0c1aaa90e6ddd4f7b",
+            "size_bytes": 2544
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079947.json",
+            "sha256": "523036f1cb3271558332f03e3261915330435c7672fc271215e75ee86efc4147",
+            "size_bytes": 2410
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079948.json",
+            "sha256": "57d67b8bfcd6ba083dec244e975cd2b69b07365cd8ec8ff1a3de2ab9ce89f142",
+            "size_bytes": 1331
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/ledger/0000000000079949.json",
+            "sha256": "01a2413cdb2b7387a213bbc468badd6b875c34ec6dac50cbccb9d549804c5fc6",
+            "size_bytes": 667
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/0e64658c46baf678923d287d3ef1a73d8303fdcd9a7f6a5986c13a7dc4e3f1bc.encoder-result.json",
+            "sha256": "a86eace6bd8396c7148bf677d5d3a920c8eb406c485518524766d81552f469dd",
+            "size_bytes": 1368
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/120446fc72ac332a09095b17f7107cbbb8640e9b6786e2d76e9dd808707f8365.encoder-result.json",
+            "sha256": "a58f86069f81b88177edba9827bad63707cd5a056222113c7b6c9d92cda47155",
+            "size_bytes": 1362
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/3c806ef8f09037a339d3870350f1e6610c5e717a58a841b99e61610a777114c3.encoder-result.json",
+            "sha256": "ed3a6a00364603b57071a4d42654e62ff5aaa1509d6237ddab340660eaf7f8b0",
+            "size_bytes": 1364
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/4587f56bf15eba89c45c9ad04013494df9b18a91c510c7c39c899a72b17c9fa8.encoder-result.json",
+            "sha256": "80a21bb0294b4ee70768e81e573b9680be0880d1f198d4840c9247137241907f",
+            "size_bytes": 1367
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/4c7557e2592fb013f02d9eecfb1b6d5db73ab48faba5e43e1673d38661813c91.encoder-result.json",
+            "sha256": "69deeb441f90a4ac2cb4a69ded0a19e0b5337df9146fc5593a5d1ed2cd2710bd",
+            "size_bytes": 1362
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/4e59b47994dbd7380132a81900d4f4e0423a0b12cb3049363d4c1d29ee81f8f1.encoder-result.json",
+            "sha256": "3b180e82f2fa619c1548c7cd3ad9f340cb41b79a8a7f635b99857cffaeaed9cd",
+            "size_bytes": 1344
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/65c7bcdb9ec81a2f0d1ccd6c9edbdcdfbb8cb9c388b32a4380e9f87840a319b6.encoder-result.json",
+            "sha256": "774307622559856f052db90a65fe1612c4f10b73013257ff90e790ae22b51c46",
+            "size_bytes": 1372
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/checkpoint-ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53.json",
+            "sha256": "ee58852078116658aca7c6be3a2718fc8076848e99019bd6592189d5e7d0ca53",
+            "size_bytes": 15464
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/ece94f0976a23c34b54bccce2ca445ce0c654eab2ed7777ee6738146601f1c37.encoder-result.json",
+            "sha256": "437dbbb3c22d8805eff09678b1b8e230f7da848fb37fe8698df849c042a72f16",
+            "size_bytes": 1357
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/s180-admission-8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d.json",
+            "sha256": "6b606818c2a5ac1e5ea8132fe6dac6a4430773176daf988ba8119310334ab93a",
+            "size_bytes": 601
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/s180-d384-custody-recovery-intent-8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d.json",
+            "sha256": "fdf9063b9b0d8ace2245683ef4783dc1ee07fe215a0c0abe4f3ca05258e35a95",
+            "size_bytes": 607
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/s180-extension-8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d.json",
+            "sha256": "a4939d0a36aed7df1809830de6ddc5d0648be427509c339e697876ce3171c4b6",
+            "size_bytes": 938
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/s180-launch-terminal-8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d.json",
+            "sha256": "e77350dd37c8a7e174ec6fc7ed76e1369d049f15bdf0247baae20ca654df7f5f",
+            "size_bytes": 2209
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/s180-parent-attempt-8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d.json",
+            "sha256": "e02d3c3a39e47019bb97d18f4512ae3ceb3c120875f59cd6126d8a58d2385018",
+            "size_bytes": 1623
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/s180-reservation-8bd837444c061e43b75ccd0dfa6ba2e93fa7d222d7288f3ded58c204c6af956d.json",
+            "sha256": "34dc16ca38b2d3cf2373252d38547334c2b1cc3b6d893e339ac7309a7a2b1c8a",
+            "size_bytes": 923
+          }
+        ]
+      }
+    ],
+    "status": "PASS_SCOPED_HISTORY_AUDIT"
+  },
+  "status": "D384_LITERAL_FIXED_PATH_PREFLIGHT_PASSED",
+  "whole_run_budget": {
+    "analysis_cap_ns": 5400000000000,
+    "context_projection_ns": 19529296447,
+    "estimate_is_guarantee": false,
+    "estimated_analysis_margin_ns": 49065484905,
+    "estimated_analysis_ns": 5350934515095,
+    "estimated_whole_run_ns": 44888000000000,
+    "execution_authority": false,
+    "final_environment_allowance_ns": 120000000000,
+    "measured_metadata_ns": 15823346197,
+    "metadata_allowance_ns": 60000000000,
+    "operational_cap_ns": 86400000000000,
+    "page_projection_ns": 440992782339,
+    "primary_projection_ns": 4673412436309,
+    "prospective_ledger_allowance_ns": 37000000000
+  }
+}

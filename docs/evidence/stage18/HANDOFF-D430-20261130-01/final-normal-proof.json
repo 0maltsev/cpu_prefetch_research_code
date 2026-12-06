@@ -1,0 +1,1594 @@
+{
+  "cases": 19,
+  "data_kind": "CONSTRUCTED_CAPTURE_WITH_REAL_OWNED_CUSTODY_WORKERS_AND_DURABLE_RECORDS",
+  "execution_authority": false,
+  "expected_rates_substituted_for_software_only": true,
+  "native_capture_executed": false,
+  "native_observations_constructed": true,
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "proofs": {
+    "entry_exception": {
+      "all_partial_evidence_must_be_retained": true,
+      "checkpoint_deadline_verified": false,
+      "complete_runtime_qualified": false,
+      "execution_authority": false,
+      "native_capture_worker_exit_verified": false,
+      "native_layout_binding_verified": false,
+      "native_publisher_qualified": false,
+      "operational_exit_verified": false,
+      "owned_worker_pid": 25,
+      "owned_worker_unreaped": false,
+      "phase18_authority": false,
+      "physical_cleanup_verified": false,
+      "reason": "Stage18 custody handoff: missing/truncated custody completion",
+      "release_authority": false,
+      "retry_authorized": false,
+      "scientific_family_qualified": false,
+      "status": "FAILED_NO_HANDOFF",
+      "storage_release_authorized": false,
+      "whole_process_memory_qualified": false
+    },
+    "full": {
+      "result": {
+        "checkpoint_deadline_verified": false,
+        "complete_runtime_qualified": false,
+        "execution_authority": false,
+        "measurement_estimability_gate": "FAIL",
+        "native_capture_worker_exit_verified": false,
+        "native_layout_binding_verified": false,
+        "native_publisher_qualified": false,
+        "operational_exit_verified": false,
+        "owned_custody_worker_exit_observed": true,
+        "owned_worker_pid": 12,
+        "parent_completion": {
+          "file_name": "parent-completion.json",
+          "sha256": "21e5c5834057f1cf12bfeaf9bd114a3672642d5f77bd618ff648e1c33a27bb14",
+          "size_bytes": 2214
+        },
+        "phase18_authority": false,
+        "physical_cleanup_verified": false,
+        "release_authority": false,
+        "retry_authorized": false,
+        "schema_version": "cpu-prefetch-stage18-live-custody-handoff/1",
+        "scientific_family_qualified": false,
+        "scope": {
+          "file_name": "scope.json",
+          "sha256": "fcc2cd73ab05a0b1fd701df981e5ae81a3afefc42e5cdeb04f1e9aa496338430",
+          "size_bytes": 2035
+        },
+        "storage_release_authorized": false,
+        "whole_process_memory_qualified": false,
+        "worker_receipt": {
+          "file_name": "worker-receipt.json",
+          "sha256": "f3811783ed536448e89cdd8f94a28bf12944da6a5f562d60db6649d40d7b12dc",
+          "size_bytes": 28357
+        }
+      },
+      "worker": {
+        "binding": {
+          "checkpoint_sha256": "752f823c0b646a56bf408294eff9f04b377f3eed695eab1211d1ee9759d77d77",
+          "checkpoint_validation_sha256": "85b4cdfb2aee17b31b0fdbc5cd05d855f09c3b9e1cb8a47b9d45a479446c2728",
+          "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+          "execution_ordinal": 0,
+          "prospective_capture_sha256": "7b22e558c17adff3a3e9b8cdd71d3493fa03f1bcd3743bee2fb1d43f0c830a82",
+          "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+          "source_bank_report_sha256": "c2bd87d657b4248b49bb0dae5d86e94627ede7ff6095410c662e8e35e6d0bcc3",
+          "warmup_run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP"
+        },
+        "checkpoint_deadline_verified": false,
+        "complete_runtime_qualified": false,
+        "custody_report": {
+          "checkpoint_deadline_verified": false,
+          "checkpoint_validation_sha256": "85b4cdfb2aee17b31b0fdbc5cd05d855f09c3b9e1cb8a47b9d45a479446c2728",
+          "complete_runtime_qualified": false,
+          "custody_result_durably_published": false,
+          "execution_authority": false,
+          "joined": {
+            "measurement": {
+              "file_name": "36fd21d3598f1e1ab54f51d884d4d166c65c0d6f51e45350149f97dca72e5242.json",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+                "phase": "measurement",
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+                "sha256": "930773f2b7fd390130c9f53c1626a2b18a388ac99eb92bbe6c67e4fbfdb75776",
+                "size_bytes": 13448
+              },
+              "kind": "recipes",
+              "physical": {
+                "sha256": "36fd21d3598f1e1ab54f51d884d4d166c65c0d6f51e45350149f97dca72e5242",
+                "size_bytes": 4392
+              },
+              "receipt": {
+                "file_name": "36fd21d3598f1e1ab54f51d884d4d166c65c0d6f51e45350149f97dca72e5242.json",
+                "sha256": "f9160590cb8550b3f8f4809c7b9aa9a1a64e5d6915fa4673e2173fd7257c434d",
+                "size_bytes": 2142
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5"
+            },
+            "warmup": {
+              "file_name": "aa53ba5605980274b9c2ba59d98ad429c47ad28a1c6d4c725b4bbbe9892f36ad.json",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+                "phase": "warmup",
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP",
+                "sha256": "1cc39e336fcf574dadb33a58bb76186a02aa651d41ce655b4bfb8ca5adee3db8",
+                "size_bytes": 8400
+              },
+              "kind": "recipes",
+              "physical": {
+                "sha256": "aa53ba5605980274b9c2ba59d98ad429c47ad28a1c6d4c725b4bbbe9892f36ad",
+                "size_bytes": 4381
+              },
+              "receipt": {
+                "file_name": "aa53ba5605980274b9c2ba59d98ad429c47ad28a1c6d4c725b4bbbe9892f36ad.json",
+                "sha256": "e8eeabb8026d73bd320c79abe38f575fe897d735b7d7e09b811c835a95eba362",
+                "size_bytes": 2138
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5"
+            }
+          },
+          "joined_recipes": 2,
+          "measurement_estimability_gate": "FAIL",
+          "native_layout_binding_verified": false,
+          "native_publisher_qualified": false,
+          "operational_exit_verified": false,
+          "original_archives": 7,
+          "originals": {
+            "s18-e0-checkpoint.json": {
+              "file_name": "f060fce33234fbb6ac32e8dd5f2ee78a14ce6eb9ad06ebed61f830e3292714fd.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+                "byte_fallback_reason": null,
+                "canonical_format": "cpu-prefetch-stage18-pilot-capture-checkpoint/1",
+                "encoding": "bytes",
+                "phase": null,
+                "row_bytes": null,
+                "row_count": null,
+                "run_id": null,
+                "sha256": "752f823c0b646a56bf408294eff9f04b377f3eed695eab1211d1ee9759d77d77",
+                "size_bytes": 16944,
+                "worker": null
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "f060fce33234fbb6ac32e8dd5f2ee78a14ce6eb9ad06ebed61f830e3292714fd",
+                "size_bytes": 4799
+              },
+              "receipt": {
+                "file_name": "f060fce33234fbb6ac32e8dd5f2ee78a14ce6eb9ad06ebed61f830e3292714fd.json",
+                "sha256": "637f28ac59d506da137319f5488c4c211fb7e809ca71549a9c39ae38c1db5191",
+                "size_bytes": 2186
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5"
+            },
+            "s18-e0-control.json": {
+              "file_name": "4dd1d284e59bbc9cce124ed5b64c30856e1dc0833078948d16b2da7351951f6f.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+                "byte_fallback_reason": null,
+                "canonical_format": "cpu-prefetch-stage18-pilot-capture-control/1",
+                "encoding": "bytes",
+                "phase": null,
+                "row_bytes": null,
+                "row_count": null,
+                "run_id": null,
+                "sha256": "5ea94d3270ac629ce3607b104caf61ddcefe6019d3c32698fdc57048b8cc9e6f",
+                "size_bytes": 130496,
+                "worker": null
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "4dd1d284e59bbc9cce124ed5b64c30856e1dc0833078948d16b2da7351951f6f",
+                "size_bytes": 10144
+              },
+              "receipt": {
+                "file_name": "4dd1d284e59bbc9cce124ed5b64c30856e1dc0833078948d16b2da7351951f6f.json",
+                "sha256": "47175a6ec39af8bf7f834383b21fd1f582d85c19e2dc0de5e7c1c90e5aef45eb",
+                "size_bytes": 2183
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5"
+            },
+            "s18-e0-measurement-consumer.bin": {
+              "file_name": "594b30c8a227adb037cba6f267b54f94dd4e8b944668eed5fc981d3bf3699a1b.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+                "byte_fallback_reason": null,
+                "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+                "encoding": "primary",
+                "phase": "measurement",
+                "row_bytes": 216,
+                "row_count": 41,
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+                "sha256": "4dcf716b0c93049d5a4479d99c32135ad7f843202060f407d08029e7000731e6",
+                "size_bytes": 8856,
+                "worker": "consumer"
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "594b30c8a227adb037cba6f267b54f94dd4e8b944668eed5fc981d3bf3699a1b",
+                "size_bytes": 2541
+              },
+              "receipt": {
+                "file_name": "594b30c8a227adb037cba6f267b54f94dd4e8b944668eed5fc981d3bf3699a1b.json",
+                "sha256": "93f41fd751b94903b93d670e734eb5a55e497872dc33c23f5e6f54b9e5834067",
+                "size_bytes": 2310
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5"
+            },
+            "s18-e0-measurement-producer.bin": {
+              "file_name": "7e0f4e7fcf085583f91210670d2e6c5cf58d2a6e9b82fd7e3b17c22605b96c78.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+                "byte_fallback_reason": null,
+                "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+                "encoding": "primary",
+                "phase": "measurement",
+                "row_bytes": 256,
+                "row_count": 42,
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+                "sha256": "41f2d3924801d5b57cf8346fefef97c08ae07e5501baadc112fbe0220cbf254f",
+                "size_bytes": 10752,
+                "worker": "producer"
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "7e0f4e7fcf085583f91210670d2e6c5cf58d2a6e9b82fd7e3b17c22605b96c78",
+                "size_bytes": 2829
+              },
+              "receipt": {
+                "file_name": "7e0f4e7fcf085583f91210670d2e6c5cf58d2a6e9b82fd7e3b17c22605b96c78.json",
+                "sha256": "75ffda5cb3a425b7dc6f6385fd72ec5092cd32bb52a9f7f7a2bee8d68632c017",
+                "size_bytes": 2311
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5"
+            },
+            "s18-e0-node-order.bin": {
+              "file_name": "f817a2bd5db05e3e87a8893d8242a54868dac27faaff599a1ec3bd53024c9af9.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+                "byte_fallback_reason": null,
+                "canonical_format": "NODEORDER-U64LE-v1",
+                "encoding": "bytes",
+                "phase": null,
+                "row_bytes": null,
+                "row_count": null,
+                "run_id": null,
+                "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+                "size_bytes": 32776,
+                "worker": null
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "f817a2bd5db05e3e87a8893d8242a54868dac27faaff599a1ec3bd53024c9af9",
+                "size_bytes": 11213
+              },
+              "receipt": {
+                "file_name": "f817a2bd5db05e3e87a8893d8242a54868dac27faaff599a1ec3bd53024c9af9.json",
+                "sha256": "57a4c5b6449c4d27ccb54bd9652dea318e400a744592e9fc7ebda5f8731832c4",
+                "size_bytes": 2158
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5"
+            },
+            "s18-e0-warmup-consumer.bin": {
+              "file_name": "43bded237724d31025f1165e2b1ae4d66fff2be4d6e7d11e8293bbdea226ac2d.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+                "byte_fallback_reason": null,
+                "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+                "encoding": "primary",
+                "phase": "warmup",
+                "row_bytes": 224,
+                "row_count": 25,
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP",
+                "sha256": "f06ce6ec7af2a42fb3665b57668dceed04fc68af648dca02c7da450bd95ae761",
+                "size_bytes": 5600,
+                "worker": "consumer"
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "43bded237724d31025f1165e2b1ae4d66fff2be4d6e7d11e8293bbdea226ac2d",
+                "size_bytes": 2436
+              },
+              "receipt": {
+                "file_name": "43bded237724d31025f1165e2b1ae4d66fff2be4d6e7d11e8293bbdea226ac2d.json",
+                "sha256": "01f6357ba3ea16434d44358d6a4f18bf8998221c01f548a1868e98f3ead75a45",
+                "size_bytes": 2307
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5"
+            },
+            "s18-e0-warmup-producer.bin": {
+              "file_name": "b40c2da7b05d6ca112660e8ac5e81de323837f5736bf6f8d3ae1718091f40b9c.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+                "byte_fallback_reason": null,
+                "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+                "encoding": "primary",
+                "phase": "warmup",
+                "row_bytes": 264,
+                "row_count": 26,
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP",
+                "sha256": "ac79a1d39838967f90815702b26b5653cc2f3620e5c92fe446aa47df28917dff",
+                "size_bytes": 6864,
+                "worker": "producer"
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "b40c2da7b05d6ca112660e8ac5e81de323837f5736bf6f8d3ae1718091f40b9c",
+                "size_bytes": 2638
+              },
+              "receipt": {
+                "file_name": "b40c2da7b05d6ca112660e8ac5e81de323837f5736bf6f8d3ae1718091f40b9c.json",
+                "sha256": "bd29e50ff04d6c8d9f0cf98ad8d922d9f8119c8ea854b2e9d0e4d5b7e718fbca",
+                "size_bytes": 2307
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5"
+            }
+          },
+          "owned_worker_completion_and_successful_exit_required": true,
+          "phase18_authority": false,
+          "physical_cleanup_verified": false,
+          "reopened_readbacks": [
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+              "backend": "native",
+              "sha256": "752f823c0b646a56bf408294eff9f04b377f3eed695eab1211d1ee9759d77d77",
+              "size_bytes": 16944
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+              "backend": "reference",
+              "sha256": "752f823c0b646a56bf408294eff9f04b377f3eed695eab1211d1ee9759d77d77",
+              "size_bytes": 16944
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+              "backend": "python-reference",
+              "sha256": "752f823c0b646a56bf408294eff9f04b377f3eed695eab1211d1ee9759d77d77",
+              "size_bytes": 16944
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+              "backend": "native",
+              "sha256": "ac79a1d39838967f90815702b26b5653cc2f3620e5c92fe446aa47df28917dff",
+              "size_bytes": 6864
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+              "backend": "reference",
+              "sha256": "ac79a1d39838967f90815702b26b5653cc2f3620e5c92fe446aa47df28917dff",
+              "size_bytes": 6864
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+              "backend": "python-reference",
+              "sha256": "ac79a1d39838967f90815702b26b5653cc2f3620e5c92fe446aa47df28917dff",
+              "size_bytes": 6864
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+              "backend": "native",
+              "sha256": "f06ce6ec7af2a42fb3665b57668dceed04fc68af648dca02c7da450bd95ae761",
+              "size_bytes": 5600
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+              "backend": "reference",
+              "sha256": "f06ce6ec7af2a42fb3665b57668dceed04fc68af648dca02c7da450bd95ae761",
+              "size_bytes": 5600
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+              "backend": "python-reference",
+              "sha256": "f06ce6ec7af2a42fb3665b57668dceed04fc68af648dca02c7da450bd95ae761",
+              "size_bytes": 5600
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+              "backend": "native",
+              "sha256": "41f2d3924801d5b57cf8346fefef97c08ae07e5501baadc112fbe0220cbf254f",
+              "size_bytes": 10752
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+              "backend": "reference",
+              "sha256": "41f2d3924801d5b57cf8346fefef97c08ae07e5501baadc112fbe0220cbf254f",
+              "size_bytes": 10752
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+              "backend": "python-reference",
+              "sha256": "41f2d3924801d5b57cf8346fefef97c08ae07e5501baadc112fbe0220cbf254f",
+              "size_bytes": 10752
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+              "backend": "native",
+              "sha256": "4dcf716b0c93049d5a4479d99c32135ad7f843202060f407d08029e7000731e6",
+              "size_bytes": 8856
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+              "backend": "reference",
+              "sha256": "4dcf716b0c93049d5a4479d99c32135ad7f843202060f407d08029e7000731e6",
+              "size_bytes": 8856
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+              "backend": "python-reference",
+              "sha256": "4dcf716b0c93049d5a4479d99c32135ad7f843202060f407d08029e7000731e6",
+              "size_bytes": 8856
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+              "backend": "native",
+              "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+              "size_bytes": 32776
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+              "backend": "reference",
+              "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+              "size_bytes": 32776
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+              "backend": "python-reference",
+              "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+              "size_bytes": 32776
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+              "backend": "native",
+              "sha256": "5ea94d3270ac629ce3607b104caf61ddcefe6019d3c32698fdc57048b8cc9e6f",
+              "size_bytes": 130496
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+              "backend": "reference",
+              "sha256": "5ea94d3270ac629ce3607b104caf61ddcefe6019d3c32698fdc57048b8cc9e6f",
+              "size_bytes": 130496
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+              "backend": "python-reference",
+              "sha256": "5ea94d3270ac629ce3607b104caf61ddcefe6019d3c32698fdc57048b8cc9e6f",
+              "size_bytes": 130496
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+              "backend": "native",
+              "sha256": "85b4cdfb2aee17b31b0fdbc5cd05d855f09c3b9e1cb8a47b9d45a479446c2728",
+              "size_bytes": 31455
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+              "backend": "reference",
+              "sha256": "85b4cdfb2aee17b31b0fdbc5cd05d855f09c3b9e1cb8a47b9d45a479446c2728",
+              "size_bytes": 31455
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+              "backend": "python-reference",
+              "sha256": "85b4cdfb2aee17b31b0fdbc5cd05d855f09c3b9e1cb8a47b9d45a479446c2728",
+              "size_bytes": 31455
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+              "backend": "native",
+              "sha256": "1cc39e336fcf574dadb33a58bb76186a02aa651d41ce655b4bfb8ca5adee3db8",
+              "size_bytes": 8400
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+              "backend": "reference",
+              "sha256": "1cc39e336fcf574dadb33a58bb76186a02aa651d41ce655b4bfb8ca5adee3db8",
+              "size_bytes": 8400
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+              "backend": "python-reference",
+              "sha256": "1cc39e336fcf574dadb33a58bb76186a02aa651d41ce655b4bfb8ca5adee3db8",
+              "size_bytes": 8400
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+              "backend": "native",
+              "sha256": "930773f2b7fd390130c9f53c1626a2b18a388ac99eb92bbe6c67e4fbfdb75776",
+              "size_bytes": 13448
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+              "backend": "reference",
+              "sha256": "930773f2b7fd390130c9f53c1626a2b18a388ac99eb92bbe6c67e4fbfdb75776",
+              "size_bytes": 13448
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+              "backend": "python-reference",
+              "sha256": "930773f2b7fd390130c9f53c1626a2b18a388ac99eb92bbe6c67e4fbfdb75776",
+              "size_bytes": 13448
+            }
+          ],
+          "retry_authorized": false,
+          "schema_version": "cpu-prefetch-stage18-pilot-checkpoint-custody/1",
+          "scientific_family_qualified": false,
+          "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5",
+          "source_bank_republished": false,
+          "status": "VERIFIED_BYTES_AND_RECORDED_CONSISTENCY",
+          "storage_release_authorized": false,
+          "store_allocated_charge_bytes": 233472,
+          "store_entry_count": 49,
+          "validation": {
+            "file_name": "43a28c712b9bc2bbbfea6988cdc926577baf4e7bfdfff07f2a5e2bf4d21bcb68.cp18",
+            "identity": {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+              "byte_fallback_reason": null,
+              "canonical_format": "cpu-prefetch-stage18-pilot-checkpoint-validation/1",
+              "encoding": "bytes",
+              "phase": null,
+              "row_bytes": null,
+              "row_count": null,
+              "run_id": null,
+              "sha256": "85b4cdfb2aee17b31b0fdbc5cd05d855f09c3b9e1cb8a47b9d45a479446c2728",
+              "size_bytes": 31455,
+              "worker": null
+            },
+            "kind": "objects",
+            "physical": {
+              "sha256": "43a28c712b9bc2bbbfea6988cdc926577baf4e7bfdfff07f2a5e2bf4d21bcb68",
+              "size_bytes": 8270
+            },
+            "receipt": {
+              "file_name": "43a28c712b9bc2bbbfea6988cdc926577baf4e7bfdfff07f2a5e2bf4d21bcb68.json",
+              "sha256": "d528aa2ffe4c2540ff83468126a51e132c723324150c8cfc321134cc470041c8",
+              "size_bytes": 2179
+            },
+            "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+            "scope_sha256": "7740a595eb929662ce900b1e79e69acf43d366b7c5ece65ea89a00ac2bc4c1c5"
+          },
+          "validation_archives": 1,
+          "whole_process_memory_qualified": false
+        },
+        "custody_report_sha256": "5c68d0012e468d96cd90fdeb79fa15801e2eee4214643a81b9b20c0d311355cc",
+        "execution_authority": false,
+        "native_capture_worker_exit_verified": false,
+        "native_layout_binding_verified": false,
+        "native_publisher_qualified": false,
+        "nonce": "351e19ef9730d5476dd7df13bb7a1dc9",
+        "operational_exit_verified": false,
+        "phase18_authority": false,
+        "physical_cleanup_verified": false,
+        "readbacks": [
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+            "backend": "native",
+            "sha256": "85b4cdfb2aee17b31b0fdbc5cd05d855f09c3b9e1cb8a47b9d45a479446c2728",
+            "size_bytes": 31455
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+            "backend": "reference",
+            "sha256": "85b4cdfb2aee17b31b0fdbc5cd05d855f09c3b9e1cb8a47b9d45a479446c2728",
+            "size_bytes": 31455
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+            "backend": "native",
+            "sha256": "752f823c0b646a56bf408294eff9f04b377f3eed695eab1211d1ee9759d77d77",
+            "size_bytes": 16944
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+            "backend": "reference",
+            "sha256": "752f823c0b646a56bf408294eff9f04b377f3eed695eab1211d1ee9759d77d77",
+            "size_bytes": 16944
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+            "backend": "native",
+            "sha256": "ac79a1d39838967f90815702b26b5653cc2f3620e5c92fe446aa47df28917dff",
+            "size_bytes": 6864
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+            "backend": "reference",
+            "sha256": "ac79a1d39838967f90815702b26b5653cc2f3620e5c92fe446aa47df28917dff",
+            "size_bytes": 6864
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+            "backend": "native",
+            "sha256": "f06ce6ec7af2a42fb3665b57668dceed04fc68af648dca02c7da450bd95ae761",
+            "size_bytes": 5600
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+            "backend": "reference",
+            "sha256": "f06ce6ec7af2a42fb3665b57668dceed04fc68af648dca02c7da450bd95ae761",
+            "size_bytes": 5600
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+            "backend": "native",
+            "sha256": "41f2d3924801d5b57cf8346fefef97c08ae07e5501baadc112fbe0220cbf254f",
+            "size_bytes": 10752
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+            "backend": "reference",
+            "sha256": "41f2d3924801d5b57cf8346fefef97c08ae07e5501baadc112fbe0220cbf254f",
+            "size_bytes": 10752
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+            "backend": "native",
+            "sha256": "4dcf716b0c93049d5a4479d99c32135ad7f843202060f407d08029e7000731e6",
+            "size_bytes": 8856
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+            "backend": "reference",
+            "sha256": "4dcf716b0c93049d5a4479d99c32135ad7f843202060f407d08029e7000731e6",
+            "size_bytes": 8856
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+            "backend": "native",
+            "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+            "size_bytes": 32776
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+            "backend": "reference",
+            "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+            "size_bytes": 32776
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+            "backend": "native",
+            "sha256": "5ea94d3270ac629ce3607b104caf61ddcefe6019d3c32698fdc57048b8cc9e6f",
+            "size_bytes": 130496
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+            "backend": "reference",
+            "sha256": "5ea94d3270ac629ce3607b104caf61ddcefe6019d3c32698fdc57048b8cc9e6f",
+            "size_bytes": 130496
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+            "backend": "native",
+            "sha256": "1cc39e336fcf574dadb33a58bb76186a02aa651d41ce655b4bfb8ca5adee3db8",
+            "size_bytes": 8400
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+            "backend": "reference",
+            "sha256": "1cc39e336fcf574dadb33a58bb76186a02aa651d41ce655b4bfb8ca5adee3db8",
+            "size_bytes": 8400
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+            "backend": "native",
+            "sha256": "930773f2b7fd390130c9f53c1626a2b18a388ac99eb92bbe6c67e4fbfdb75776",
+            "size_bytes": 13448
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+            "backend": "reference",
+            "sha256": "930773f2b7fd390130c9f53c1626a2b18a388ac99eb92bbe6c67e4fbfdb75776",
+            "size_bytes": 13448
+          }
+        ],
+        "ready": {
+          "kind": "READY",
+          "parent_death_signal": 9,
+          "parent_pid": 5,
+          "pid": 12,
+          "process_group": 12,
+          "requested_address_space_bytes": 2147483648,
+          "requested_cpu": 0,
+          "requested_cpu_seconds": 30,
+          "session": 12,
+          "verified_address_space_bytes": [
+            2147483648,
+            2147483648
+          ],
+          "verified_cpu_seconds": [
+            30,
+            30
+          ],
+          "verified_cpus": [
+            0
+          ]
+        },
+        "release_authority": false,
+        "retry_authorized": false,
+        "schema_version": "cpu-prefetch-stage18-custody-worker-completion/1",
+        "scientific_family_qualified": false,
+        "scope_sha256": "fcc2cd73ab05a0b1fd701df981e5ae81a3afefc42e5cdeb04f1e9aa496338430",
+        "storage_release_authorized": false,
+        "submitted_custody_metadata_durably_recorded": true,
+        "whole_process_memory_qualified": false,
+        "worker_exit_verified": false
+      }
+    },
+    "nonzero_after_receipt": {
+      "audit": {
+        "all_partial_evidence_must_be_retained": true,
+        "checkpoint_deadline_verified": false,
+        "complete_runtime_qualified": false,
+        "execution_authority": false,
+        "native_capture_worker_exit_verified": false,
+        "native_layout_binding_verified": false,
+        "native_publisher_qualified": false,
+        "operational_exit_verified": false,
+        "owned_worker_pid": 9,
+        "owned_worker_unreaped": false,
+        "phase18_authority": false,
+        "physical_cleanup_verified": false,
+        "reason": "Stage18 custody handoff: missing/truncated custody completion",
+        "release_authority": false,
+        "retry_authorized": false,
+        "scientific_family_qualified": false,
+        "status": "FAILED_NO_HANDOFF",
+        "storage_release_authorized": false,
+        "whole_process_memory_qualified": false
+      },
+      "parent_completion_absent": true,
+      "worker_receipt_retained": true
+    },
+    "successful": {
+      "inspection": {
+        "binding": {
+          "checkpoint_sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+          "checkpoint_validation_sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+          "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+          "execution_ordinal": 0,
+          "prospective_capture_sha256": "7b22e558c17adff3a3e9b8cdd71d3493fa03f1bcd3743bee2fb1d43f0c830a82",
+          "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+          "source_bank_report_sha256": "c2bd87d657b4248b49bb0dae5d86e94627ede7ff6095410c662e8e35e6d0bcc3",
+          "warmup_run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP"
+        },
+        "checkpoint_deadline_verified": false,
+        "complete_runtime_qualified": false,
+        "execution_authority": false,
+        "live_worker_exit_observed": false,
+        "native_capture_worker_exit_verified": false,
+        "native_layout_binding_verified": false,
+        "native_publisher_qualified": false,
+        "operational_exit_verified": false,
+        "parent_completion": {
+          "file_name": "parent-completion.json",
+          "sha256": "27770026ef616dc27cc5e8c73c57ea88008ee6b564e60742eeb5f771d462f9d6",
+          "size_bytes": 2214
+        },
+        "phase18_authority": false,
+        "physical_cleanup_verified": false,
+        "recorded_handoff_consistency_verified": true,
+        "release_authority": false,
+        "retry_authorized": false,
+        "schema_version": "cpu-prefetch-stage18-recorded-custody-handoff/1",
+        "scientific_family_qualified": false,
+        "storage_release_authorized": false,
+        "whole_process_memory_qualified": false
+      },
+      "parent": {
+        "binding": {
+          "checkpoint_sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+          "checkpoint_validation_sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+          "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+          "execution_ordinal": 0,
+          "prospective_capture_sha256": "7b22e558c17adff3a3e9b8cdd71d3493fa03f1bcd3743bee2fb1d43f0c830a82",
+          "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+          "source_bank_report_sha256": "c2bd87d657b4248b49bb0dae5d86e94627ede7ff6095410c662e8e35e6d0bcc3",
+          "warmup_run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP"
+        },
+        "checkpoint_deadline_verified": false,
+        "complete_runtime_qualified": false,
+        "custody_report_sha256": "2b5ae4178019e80536f50eb6ad1510354852eb5b736054a18ba8cfd1ed84cac9",
+        "execution_authority": false,
+        "native_capture_worker_exit_verified": false,
+        "native_layout_binding_verified": false,
+        "native_publisher_qualified": false,
+        "nonce": "a4307897cf7bb0b4553a0ed11d44ed64",
+        "observed_child_exit_code": 0,
+        "observed_child_wait_status": 0,
+        "operational_exit_verified": false,
+        "owned_custody_worker_exit_observed": true,
+        "parent_worker_exit_verified": false,
+        "phase18_authority": false,
+        "physical_cleanup_verified": false,
+        "ready": {
+          "kind": "READY",
+          "parent_death_signal": 9,
+          "parent_pid": 5,
+          "pid": 18,
+          "process_group": 18,
+          "requested_address_space_bytes": 2147483648,
+          "requested_cpu": 0,
+          "requested_cpu_seconds": 30,
+          "session": 18,
+          "verified_address_space_bytes": [
+            2147483648,
+            2147483648
+          ],
+          "verified_cpu_seconds": [
+            30,
+            30
+          ],
+          "verified_cpus": [
+            0
+          ]
+        },
+        "release_authority": false,
+        "retry_authorized": false,
+        "schema_version": "cpu-prefetch-stage18-custody-parent-completion/1",
+        "scientific_family_qualified": false,
+        "scope": {
+          "file_name": "scope.json",
+          "sha256": "845ef117723a492192e704d4369447e61bf51b6dc5f69bcb32c1aff2c9882a6d",
+          "size_bytes": 2030
+        },
+        "storage_release_authorized": false,
+        "whole_process_memory_qualified": false,
+        "worker_receipt": {
+          "file_name": "worker-receipt.json",
+          "sha256": "ae2f540d3c899a8fad4a68d48d1950316aab72e1b7e8a013f13a77f55dd5cea3",
+          "size_bytes": 28363
+        },
+        "worker_receipt_hash_verified": true
+      },
+      "result": {
+        "checkpoint_deadline_verified": false,
+        "complete_runtime_qualified": false,
+        "execution_authority": false,
+        "measurement_estimability_gate": "UNRESOLVED",
+        "native_capture_worker_exit_verified": false,
+        "native_layout_binding_verified": false,
+        "native_publisher_qualified": false,
+        "operational_exit_verified": false,
+        "owned_custody_worker_exit_observed": true,
+        "owned_worker_pid": 18,
+        "parent_completion": {
+          "file_name": "parent-completion.json",
+          "sha256": "27770026ef616dc27cc5e8c73c57ea88008ee6b564e60742eeb5f771d462f9d6",
+          "size_bytes": 2214
+        },
+        "phase18_authority": false,
+        "physical_cleanup_verified": false,
+        "release_authority": false,
+        "retry_authorized": false,
+        "schema_version": "cpu-prefetch-stage18-live-custody-handoff/1",
+        "scientific_family_qualified": false,
+        "scope": {
+          "file_name": "scope.json",
+          "sha256": "845ef117723a492192e704d4369447e61bf51b6dc5f69bcb32c1aff2c9882a6d",
+          "size_bytes": 2030
+        },
+        "storage_release_authorized": false,
+        "whole_process_memory_qualified": false,
+        "worker_receipt": {
+          "file_name": "worker-receipt.json",
+          "sha256": "ae2f540d3c899a8fad4a68d48d1950316aab72e1b7e8a013f13a77f55dd5cea3",
+          "size_bytes": 28363
+        }
+      },
+      "scope": {
+        "binding": {
+          "checkpoint_sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+          "checkpoint_validation_sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+          "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+          "execution_ordinal": 0,
+          "prospective_capture_sha256": "7b22e558c17adff3a3e9b8cdd71d3493fa03f1bcd3743bee2fb1d43f0c830a82",
+          "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+          "source_bank_report_sha256": "c2bd87d657b4248b49bb0dae5d86e94627ede7ff6095410c662e8e35e6d0bcc3",
+          "warmup_run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP"
+        },
+        "checkpoint_deadline_verified": false,
+        "complete_runtime_qualified": false,
+        "custody_report_sha256": "2b5ae4178019e80536f50eb6ad1510354852eb5b736054a18ba8cfd1ed84cac9",
+        "deadline_ns": 13568829255626,
+        "execution_authority": false,
+        "handoff_root": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-d430-v21pakia/handoff",
+        "maximum_metadata_bytes": 1048576,
+        "maximum_metadata_nodes": 100000,
+        "metadata_quota_bytes": 4194304,
+        "native_capture_worker_exit_verified": false,
+        "native_layout_binding_verified": false,
+        "native_publisher_qualified": false,
+        "nonce": "a4307897cf7bb0b4553a0ed11d44ed64",
+        "operational_exit_verified": false,
+        "parent_pid": 5,
+        "phase18_authority": false,
+        "physical_cleanup_verified": false,
+        "release_authority": false,
+        "requested_address_space_bytes": 2147483648,
+        "requested_cpu": 0,
+        "requested_cpu_seconds": 30,
+        "reserve_bytes": 0,
+        "retry_authorized": false,
+        "root_identity": [
+          66306,
+          1749099
+        ],
+        "schema_version": "cpu-prefetch-stage18-custody-handoff-scope/1",
+        "scientific_family_qualified": false,
+        "storage_release_authorized": false,
+        "store_root": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-d430-v21pakia/store",
+        "store_scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637",
+        "whole_process_memory_qualified": false
+      },
+      "worker": {
+        "binding": {
+          "checkpoint_sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+          "checkpoint_validation_sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+          "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+          "execution_ordinal": 0,
+          "prospective_capture_sha256": "7b22e558c17adff3a3e9b8cdd71d3493fa03f1bcd3743bee2fb1d43f0c830a82",
+          "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+          "source_bank_report_sha256": "c2bd87d657b4248b49bb0dae5d86e94627ede7ff6095410c662e8e35e6d0bcc3",
+          "warmup_run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP"
+        },
+        "checkpoint_deadline_verified": false,
+        "complete_runtime_qualified": false,
+        "custody_report": {
+          "checkpoint_deadline_verified": false,
+          "checkpoint_validation_sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+          "complete_runtime_qualified": false,
+          "custody_result_durably_published": false,
+          "execution_authority": false,
+          "joined": {
+            "measurement": {
+              "file_name": "abbe291e1b03ca7651d6e341ffc2aca440df8ebc71c576eca362aeffbde4a732.json",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+                "phase": "measurement",
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+                "sha256": "f6a5db8a81a54a57fdea6b71d080b2db45d0c705ad44501f4eae54fb0b1760b5",
+                "size_bytes": 13776
+              },
+              "kind": "recipes",
+              "physical": {
+                "sha256": "abbe291e1b03ca7651d6e341ffc2aca440df8ebc71c576eca362aeffbde4a732",
+                "size_bytes": 4392
+              },
+              "receipt": {
+                "file_name": "abbe291e1b03ca7651d6e341ffc2aca440df8ebc71c576eca362aeffbde4a732.json",
+                "sha256": "6a0fa5609cfcef5a0c24db121fdee127ed5d0c4618dd9bb905a2b683317e65f7",
+                "size_bytes": 2142
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637"
+            },
+            "warmup": {
+              "file_name": "6633135308c05e328630b0c473a9b7c99ef3856dc0cd3ce5195a9635f98da3ca.json",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+                "phase": "warmup",
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP",
+                "sha256": "ee0d1e01d3e2ccf386bf935cb44d40d13cdb5550302522acb4300e5722942a33",
+                "size_bytes": 8736
+              },
+              "kind": "recipes",
+              "physical": {
+                "sha256": "6633135308c05e328630b0c473a9b7c99ef3856dc0cd3ce5195a9635f98da3ca",
+                "size_bytes": 4381
+              },
+              "receipt": {
+                "file_name": "6633135308c05e328630b0c473a9b7c99ef3856dc0cd3ce5195a9635f98da3ca.json",
+                "sha256": "87f96421a60746cb43a25a8789b83510bb254559b9fad176e49ee791ed365c26",
+                "size_bytes": 2138
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637"
+            }
+          },
+          "joined_recipes": 2,
+          "measurement_estimability_gate": "UNRESOLVED",
+          "native_layout_binding_verified": false,
+          "native_publisher_qualified": false,
+          "operational_exit_verified": false,
+          "original_archives": 7,
+          "originals": {
+            "s18-e0-checkpoint.json": {
+              "file_name": "ec31efd373ca45faacbc808a13d2164740ba85cd88a0920c1277b9c395230eb9.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+                "byte_fallback_reason": null,
+                "canonical_format": "cpu-prefetch-stage18-pilot-capture-checkpoint/1",
+                "encoding": "bytes",
+                "phase": null,
+                "row_bytes": null,
+                "row_count": null,
+                "run_id": null,
+                "sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+                "size_bytes": 16944,
+                "worker": null
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "ec31efd373ca45faacbc808a13d2164740ba85cd88a0920c1277b9c395230eb9",
+                "size_bytes": 4798
+              },
+              "receipt": {
+                "file_name": "ec31efd373ca45faacbc808a13d2164740ba85cd88a0920c1277b9c395230eb9.json",
+                "sha256": "6a3c4c63ddaee796e72c8405d28a2deaf62e412186650671be96d9b03995c4e0",
+                "size_bytes": 2186
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637"
+            },
+            "s18-e0-control.json": {
+              "file_name": "10b2a954d9b8bf3936d8d79f4f57fa94b7bdffe8b2a4ec9922fe39a968f11379.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+                "byte_fallback_reason": null,
+                "canonical_format": "cpu-prefetch-stage18-pilot-capture-control/1",
+                "encoding": "bytes",
+                "phase": null,
+                "row_bytes": null,
+                "row_count": null,
+                "run_id": null,
+                "sha256": "88f503214ab78ada2f4c0d7981cfccdac58bf8469133f73550a4554e2caa1e5a",
+                "size_bytes": 130495,
+                "worker": null
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "10b2a954d9b8bf3936d8d79f4f57fa94b7bdffe8b2a4ec9922fe39a968f11379",
+                "size_bytes": 10143
+              },
+              "receipt": {
+                "file_name": "10b2a954d9b8bf3936d8d79f4f57fa94b7bdffe8b2a4ec9922fe39a968f11379.json",
+                "sha256": "5de918af898f2adce8d7b6a155599edd90e136aa6196b1b293b92d2bb6fed1ef",
+                "size_bytes": 2183
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637"
+            },
+            "s18-e0-measurement-consumer.bin": {
+              "file_name": "3e7bde506ca6331bee097298a12f76f61b9438a6d04788b979995b39b52209f7.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+                "byte_fallback_reason": null,
+                "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+                "encoding": "primary",
+                "phase": "measurement",
+                "row_bytes": 216,
+                "row_count": 42,
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+                "sha256": "5447e21d01b3c344f80696d2065a200c6500c26142553ab5b56047fa84abe1e5",
+                "size_bytes": 9072,
+                "worker": "consumer"
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "3e7bde506ca6331bee097298a12f76f61b9438a6d04788b979995b39b52209f7",
+                "size_bytes": 2551
+              },
+              "receipt": {
+                "file_name": "3e7bde506ca6331bee097298a12f76f61b9438a6d04788b979995b39b52209f7.json",
+                "sha256": "69af389d6b8f9d261a18489a119295a3488c82004519290a60e5c8511d3080fd",
+                "size_bytes": 2310
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637"
+            },
+            "s18-e0-measurement-producer.bin": {
+              "file_name": "bdfdc3699ef2f0f074aa9889fabb03dcde3589150238a66ada5ad53fc4ca8ec3.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+                "byte_fallback_reason": null,
+                "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+                "encoding": "primary",
+                "phase": "measurement",
+                "row_bytes": 256,
+                "row_count": 42,
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000",
+                "sha256": "3e555f48b8114d228bd0249af39f393bc43d23204e8ca53e5871ef290afda96c",
+                "size_bytes": 10752,
+                "worker": "producer"
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "bdfdc3699ef2f0f074aa9889fabb03dcde3589150238a66ada5ad53fc4ca8ec3",
+                "size_bytes": 2781
+              },
+              "receipt": {
+                "file_name": "bdfdc3699ef2f0f074aa9889fabb03dcde3589150238a66ada5ad53fc4ca8ec3.json",
+                "sha256": "e94e7acada698f19379208e4f604afb5d4f4e8b700f272f9a6ff86e09a8a5af9",
+                "size_bytes": 2311
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637"
+            },
+            "s18-e0-node-order.bin": {
+              "file_name": "f817a2bd5db05e3e87a8893d8242a54868dac27faaff599a1ec3bd53024c9af9.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+                "byte_fallback_reason": null,
+                "canonical_format": "NODEORDER-U64LE-v1",
+                "encoding": "bytes",
+                "phase": null,
+                "row_bytes": null,
+                "row_count": null,
+                "run_id": null,
+                "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+                "size_bytes": 32776,
+                "worker": null
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "f817a2bd5db05e3e87a8893d8242a54868dac27faaff599a1ec3bd53024c9af9",
+                "size_bytes": 11213
+              },
+              "receipt": {
+                "file_name": "f817a2bd5db05e3e87a8893d8242a54868dac27faaff599a1ec3bd53024c9af9.json",
+                "sha256": "8a4b84a1faf5495cea14d48316cfbea3ac4003102cbe7cdab333e511afd8d4ca",
+                "size_bytes": 2158
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637"
+            },
+            "s18-e0-warmup-consumer.bin": {
+              "file_name": "fad3f105ea41577b3ad21a830445e7b34a6afe956f6cdbc3826cdd933df0b4ab.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+                "byte_fallback_reason": null,
+                "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+                "encoding": "primary",
+                "phase": "warmup",
+                "row_bytes": 224,
+                "row_count": 26,
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP",
+                "sha256": "ddc29397c29f1bd85974fcdaaf2910af97ec27f6287b8a01772da1e3e9eb4a2b",
+                "size_bytes": 5824,
+                "worker": "consumer"
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "fad3f105ea41577b3ad21a830445e7b34a6afe956f6cdbc3826cdd933df0b4ab",
+                "size_bytes": 2442
+              },
+              "receipt": {
+                "file_name": "fad3f105ea41577b3ad21a830445e7b34a6afe956f6cdbc3826cdd933df0b4ab.json",
+                "sha256": "48d47809e09bb59837a47b6d9d7c8a4593822892da6e07d409df9057717c797f",
+                "size_bytes": 2307
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637"
+            },
+            "s18-e0-warmup-producer.bin": {
+              "file_name": "ab460b6bbbd4962aaf91808d44bed247ee5fbf6b4f21993775001ee6285ffd10.cp18",
+              "identity": {
+                "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+                "byte_fallback_reason": null,
+                "canonical_format": "RAW-OBS-U64LE-LP-RUNID-v1",
+                "encoding": "primary",
+                "phase": "warmup",
+                "row_bytes": 264,
+                "row_count": 26,
+                "run_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000:WARMUP",
+                "sha256": "0f5bd96e089731f4ce6e4b7656eec550530af1764129213280d33a4d6975c479",
+                "size_bytes": 6864,
+                "worker": "producer"
+              },
+              "kind": "objects",
+              "physical": {
+                "sha256": "ab460b6bbbd4962aaf91808d44bed247ee5fbf6b4f21993775001ee6285ffd10",
+                "size_bytes": 2600
+              },
+              "receipt": {
+                "file_name": "ab460b6bbbd4962aaf91808d44bed247ee5fbf6b4f21993775001ee6285ffd10.json",
+                "sha256": "22400a4f91ea30a0636a6883bae3b9b39fbb4251e0732b0bbb24fb8a368d57de",
+                "size_bytes": 2307
+              },
+              "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+              "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637"
+            }
+          },
+          "owned_worker_completion_and_successful_exit_required": true,
+          "phase18_authority": false,
+          "physical_cleanup_verified": false,
+          "reopened_readbacks": [
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+              "backend": "native",
+              "sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+              "size_bytes": 16944
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+              "backend": "reference",
+              "sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+              "size_bytes": 16944
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+              "backend": "python-reference",
+              "sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+              "size_bytes": 16944
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+              "backend": "native",
+              "sha256": "0f5bd96e089731f4ce6e4b7656eec550530af1764129213280d33a4d6975c479",
+              "size_bytes": 6864
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+              "backend": "reference",
+              "sha256": "0f5bd96e089731f4ce6e4b7656eec550530af1764129213280d33a4d6975c479",
+              "size_bytes": 6864
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+              "backend": "python-reference",
+              "sha256": "0f5bd96e089731f4ce6e4b7656eec550530af1764129213280d33a4d6975c479",
+              "size_bytes": 6864
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+              "backend": "native",
+              "sha256": "ddc29397c29f1bd85974fcdaaf2910af97ec27f6287b8a01772da1e3e9eb4a2b",
+              "size_bytes": 5824
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+              "backend": "reference",
+              "sha256": "ddc29397c29f1bd85974fcdaaf2910af97ec27f6287b8a01772da1e3e9eb4a2b",
+              "size_bytes": 5824
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+              "backend": "python-reference",
+              "sha256": "ddc29397c29f1bd85974fcdaaf2910af97ec27f6287b8a01772da1e3e9eb4a2b",
+              "size_bytes": 5824
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+              "backend": "native",
+              "sha256": "3e555f48b8114d228bd0249af39f393bc43d23204e8ca53e5871ef290afda96c",
+              "size_bytes": 10752
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+              "backend": "reference",
+              "sha256": "3e555f48b8114d228bd0249af39f393bc43d23204e8ca53e5871ef290afda96c",
+              "size_bytes": 10752
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+              "backend": "python-reference",
+              "sha256": "3e555f48b8114d228bd0249af39f393bc43d23204e8ca53e5871ef290afda96c",
+              "size_bytes": 10752
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+              "backend": "native",
+              "sha256": "5447e21d01b3c344f80696d2065a200c6500c26142553ab5b56047fa84abe1e5",
+              "size_bytes": 9072
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+              "backend": "reference",
+              "sha256": "5447e21d01b3c344f80696d2065a200c6500c26142553ab5b56047fa84abe1e5",
+              "size_bytes": 9072
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+              "backend": "python-reference",
+              "sha256": "5447e21d01b3c344f80696d2065a200c6500c26142553ab5b56047fa84abe1e5",
+              "size_bytes": 9072
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+              "backend": "native",
+              "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+              "size_bytes": 32776
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+              "backend": "reference",
+              "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+              "size_bytes": 32776
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+              "backend": "python-reference",
+              "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+              "size_bytes": 32776
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+              "backend": "native",
+              "sha256": "88f503214ab78ada2f4c0d7981cfccdac58bf8469133f73550a4554e2caa1e5a",
+              "size_bytes": 130495
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+              "backend": "reference",
+              "sha256": "88f503214ab78ada2f4c0d7981cfccdac58bf8469133f73550a4554e2caa1e5a",
+              "size_bytes": 130495
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+              "backend": "python-reference",
+              "sha256": "88f503214ab78ada2f4c0d7981cfccdac58bf8469133f73550a4554e2caa1e5a",
+              "size_bytes": 130495
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+              "backend": "native",
+              "sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+              "size_bytes": 31490
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+              "backend": "reference",
+              "sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+              "size_bytes": 31490
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+              "backend": "python-reference",
+              "sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+              "size_bytes": 31490
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+              "backend": "native",
+              "sha256": "ee0d1e01d3e2ccf386bf935cb44d40d13cdb5550302522acb4300e5722942a33",
+              "size_bytes": 8736
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+              "backend": "reference",
+              "sha256": "ee0d1e01d3e2ccf386bf935cb44d40d13cdb5550302522acb4300e5722942a33",
+              "size_bytes": 8736
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+              "backend": "python-reference",
+              "sha256": "ee0d1e01d3e2ccf386bf935cb44d40d13cdb5550302522acb4300e5722942a33",
+              "size_bytes": 8736
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+              "backend": "native",
+              "sha256": "f6a5db8a81a54a57fdea6b71d080b2db45d0c705ad44501f4eae54fb0b1760b5",
+              "size_bytes": 13776
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+              "backend": "reference",
+              "sha256": "f6a5db8a81a54a57fdea6b71d080b2db45d0c705ad44501f4eae54fb0b1760b5",
+              "size_bytes": 13776
+            },
+            {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+              "backend": "python-reference",
+              "sha256": "f6a5db8a81a54a57fdea6b71d080b2db45d0c705ad44501f4eae54fb0b1760b5",
+              "size_bytes": 13776
+            }
+          ],
+          "retry_authorized": false,
+          "schema_version": "cpu-prefetch-stage18-pilot-checkpoint-custody/1",
+          "scientific_family_qualified": false,
+          "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637",
+          "source_bank_republished": false,
+          "status": "VERIFIED_BYTES_AND_RECORDED_CONSISTENCY",
+          "storage_release_authorized": false,
+          "store_allocated_charge_bytes": 233472,
+          "store_entry_count": 49,
+          "validation": {
+            "file_name": "610d19c1253ae74ea8e931d5c4f5477c8fa21cd8340a4095e1a2a69de4595c7d.cp18",
+            "identity": {
+              "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+              "byte_fallback_reason": null,
+              "canonical_format": "cpu-prefetch-stage18-pilot-checkpoint-validation/1",
+              "encoding": "bytes",
+              "phase": null,
+              "row_bytes": null,
+              "row_count": null,
+              "run_id": null,
+              "sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+              "size_bytes": 31490,
+              "worker": null
+            },
+            "kind": "objects",
+            "physical": {
+              "sha256": "610d19c1253ae74ea8e931d5c4f5477c8fa21cd8340a4095e1a2a69de4595c7d",
+              "size_bytes": 8267
+            },
+            "receipt": {
+              "file_name": "610d19c1253ae74ea8e931d5c4f5477c8fa21cd8340a4095e1a2a69de4595c7d.json",
+              "sha256": "954f1cecb4e11cfe32a7f2e80bb4257e266e11cbc57d3282be9168d6ca2031c1",
+              "size_bytes": 2179
+            },
+            "schema_version": "cpu-prefetch-stage18-custody-reference/1",
+            "scope_sha256": "4e5281e73b8ae4b5da8d5e4afccffcc4b7adf4dc4455a5c409174d5a0baa7637"
+          },
+          "validation_archives": 1,
+          "whole_process_memory_qualified": false
+        },
+        "custody_report_sha256": "2b5ae4178019e80536f50eb6ad1510354852eb5b736054a18ba8cfd1ed84cac9",
+        "execution_authority": false,
+        "native_capture_worker_exit_verified": false,
+        "native_layout_binding_verified": false,
+        "native_publisher_qualified": false,
+        "nonce": "a4307897cf7bb0b4553a0ed11d44ed64",
+        "operational_exit_verified": false,
+        "phase18_authority": false,
+        "physical_cleanup_verified": false,
+        "readbacks": [
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+            "backend": "native",
+            "sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+            "size_bytes": 31490
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/checkpoint-validation",
+            "backend": "reference",
+            "sha256": "5153009b81f4e8da52d0b560699caedea0ee30481b13923e689fe4677663da06",
+            "size_bytes": 31490
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+            "backend": "native",
+            "sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+            "size_bytes": 16944
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-checkpoint.json",
+            "backend": "reference",
+            "sha256": "3fd777d7e985faf81b8cba9d9c0688a3a8a957bfe48cc0fd72c8d250ebd3e5dc",
+            "size_bytes": 16944
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+            "backend": "native",
+            "sha256": "0f5bd96e089731f4ce6e4b7656eec550530af1764129213280d33a4d6975c479",
+            "size_bytes": 6864
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-producer.bin",
+            "backend": "reference",
+            "sha256": "0f5bd96e089731f4ce6e4b7656eec550530af1764129213280d33a4d6975c479",
+            "size_bytes": 6864
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+            "backend": "native",
+            "sha256": "ddc29397c29f1bd85974fcdaaf2910af97ec27f6287b8a01772da1e3e9eb4a2b",
+            "size_bytes": 5824
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-warmup-consumer.bin",
+            "backend": "reference",
+            "sha256": "ddc29397c29f1bd85974fcdaaf2910af97ec27f6287b8a01772da1e3e9eb4a2b",
+            "size_bytes": 5824
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+            "backend": "native",
+            "sha256": "3e555f48b8114d228bd0249af39f393bc43d23204e8ca53e5871ef290afda96c",
+            "size_bytes": 10752
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-producer.bin",
+            "backend": "reference",
+            "sha256": "3e555f48b8114d228bd0249af39f393bc43d23204e8ca53e5871ef290afda96c",
+            "size_bytes": 10752
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+            "backend": "native",
+            "sha256": "5447e21d01b3c344f80696d2065a200c6500c26142553ab5b56047fa84abe1e5",
+            "size_bytes": 9072
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-measurement-consumer.bin",
+            "backend": "reference",
+            "sha256": "5447e21d01b3c344f80696d2065a200c6500c26142553ab5b56047fa84abe1e5",
+            "size_bytes": 9072
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+            "backend": "native",
+            "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+            "size_bytes": 32776
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-node-order.bin",
+            "backend": "reference",
+            "sha256": "ce181511e6c5edeaf33de105b9e1b80f57ceddfee70124ee13df62efad32fd96",
+            "size_bytes": 32776
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+            "backend": "native",
+            "sha256": "88f503214ab78ada2f4c0d7981cfccdac58bf8469133f73550a4554e2caa1e5a",
+            "size_bytes": 130495
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/original/s18-e0-control.json",
+            "backend": "reference",
+            "sha256": "88f503214ab78ada2f4c0d7981cfccdac58bf8469133f73550a4554e2caa1e5a",
+            "size_bytes": 130495
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+            "backend": "native",
+            "sha256": "ee0d1e01d3e2ccf386bf935cb44d40d13cdb5550302522acb4300e5722942a33",
+            "size_bytes": 8736
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/warmup",
+            "backend": "reference",
+            "sha256": "ee0d1e01d3e2ccf386bf935cb44d40d13cdb5550302522acb4300e5722942a33",
+            "size_bytes": 8736
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+            "backend": "native",
+            "sha256": "f6a5db8a81a54a57fdea6b71d080b2db45d0c705ad44501f4eae54fb0b1760b5",
+            "size_bytes": 13776
+          },
+          {
+            "artifact_id": "2.0.0-pre.3/STAGE18/PILOT/SOFTWARE-PLATFORM/SOFTWARE-BUILD/SOFTWARE-D419/S18-D402-PILOT-001/H0/R0/NEAR/L2_RESIDENT/L025/RUN000/joined/measurement",
+            "backend": "reference",
+            "sha256": "f6a5db8a81a54a57fdea6b71d080b2db45d0c705ad44501f4eae54fb0b1760b5",
+            "size_bytes": 13776
+          }
+        ],
+        "ready": {
+          "kind": "READY",
+          "parent_death_signal": 9,
+          "parent_pid": 5,
+          "pid": 18,
+          "process_group": 18,
+          "requested_address_space_bytes": 2147483648,
+          "requested_cpu": 0,
+          "requested_cpu_seconds": 30,
+          "session": 18,
+          "verified_address_space_bytes": [
+            2147483648,
+            2147483648
+          ],
+          "verified_cpu_seconds": [
+            30,
+            30
+          ],
+          "verified_cpus": [
+            0
+          ]
+        },
+        "release_authority": false,
+        "retry_authorized": false,
+        "schema_version": "cpu-prefetch-stage18-custody-worker-completion/1",
+        "scientific_family_qualified": false,
+        "scope_sha256": "845ef117723a492192e704d4369447e61bf51b6dc5f69bcb32c1aff2c9882a6d",
+        "storage_release_authorized": false,
+        "submitted_custody_metadata_durably_recorded": true,
+        "whole_process_memory_qualified": false,
+        "worker_exit_verified": false
+      }
+    }
+  },
+  "research_measurements": 0,
+  "source_generation_in_custody_workers": false,
+  "stand_commands": 0
+}

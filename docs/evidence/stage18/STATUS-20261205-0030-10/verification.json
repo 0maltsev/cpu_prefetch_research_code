@@ -1,0 +1,19 @@
+{
+  "acknowledged_captures": 0,
+  "artifacts": {
+    "REPORT.md": "e493a63a85a2fe4f773481b21d15d0e62faaf2b4217019163c4000ecaa135e05",
+    "observed-status.json": "b59c69443dbf912a09a4934216d562c7309ae4eba1dc21b36309d1d5931025a0",
+    "read_status.py": "2f47390f773aaa6b80f6c2486d377c2d3f86a7d516e9cdd327b99cf850a65c42",
+    "verify_status.py": "5487232650af2925e954f972ff8eccdc33893650c4860c6e8cdc3045a4059981"
+  },
+  "invocation": "38b55c5737ea42e989a9a5caee40daec",
+  "live_authority": false,
+  "native_capture_completed": true,
+  "observed_utc": "2026-12-04T21:30:43.487582+00:00",
+  "published_original_artifacts": 6,
+  "q15_passed": true,
+  "repair_performed": false,
+  "restart_performed": false,
+  "restoration_verified": true,
+  "status": "STOPPED_CHECKPOINT_RETENTION_LIMIT_VERIFIED"
+}

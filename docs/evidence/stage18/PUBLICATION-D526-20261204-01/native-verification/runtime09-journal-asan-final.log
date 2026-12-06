@@ -1,0 +1,20 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = NativeBackendSoftware.EncodedPrefixUsesDurableClosedNativeOutputs:NativeDirectoryEncodedSoftware.ControllerThreadPublishesSixOriginalsThenCheckpointAndLedger:NativeDirectoryEncodedSoftware.StrictFactoryRetainsForeignThreadFailureAndUnderlyingDiagnostic
+[==========] Running 3 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from NativeBackendSoftware
+[ RUN      ] NativeBackendSoftware.EncodedPrefixUsesDurableClosedNativeOutputs
+[       OK ] NativeBackendSoftware.EncodedPrefixUsesDurableClosedNativeOutputs (46467 ms)
+[----------] 1 test from NativeBackendSoftware (46467 ms total)
+
+[----------] 2 tests from NativeDirectoryEncodedSoftware
+[ RUN      ] NativeDirectoryEncodedSoftware.ControllerThreadPublishesSixOriginalsThenCheckpointAndLedger
+[       OK ] NativeDirectoryEncodedSoftware.ControllerThreadPublishesSixOriginalsThenCheckpointAndLedger (10860 ms)
+[ RUN      ] NativeDirectoryEncodedSoftware.StrictFactoryRetainsForeignThreadFailureAndUnderlyingDiagnostic
+[       OK ] NativeDirectoryEncodedSoftware.StrictFactoryRetainsForeignThreadFailureAndUnderlyingDiagnostic (11048 ms)
+[----------] 2 tests from NativeDirectoryEncodedSoftware (21909 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 2 test suites ran. (68376 ms total)
+[  PASSED  ] 3 tests.
+{"actual_directory_sink": true, "actual_encoded_journal": true, "checkpoint_and_ledger_on_owner": true, "data_kind": "SOFTWARE_COLD_PUBLICATION_THREAD_COMPOSITION_ONLY", "durable_closed_original_bytes_checked": true, "exact_cases": ["NativeBackendSoftware.EncodedPrefixUsesDurableClosedNativeOutputs", "NativeDirectoryEncodedSoftware.ControllerThreadPublishesSixOriginalsThenCheckpointAndLedger", "NativeDirectoryEncodedSoftware.StrictFactoryRetainsForeignThreadFailureAndUnderlyingDiagnostic"], "execution_authority": false, "fixture_sha256": "ca7988f0086f82eae985cc0f6000489b94e8c0f10af9304746f5f03b3a432a00", "hardware_access_performed": false, "native_capture_executed": false, "native_cases": 3, "native_image_sha256": "b0d08d83079215d3e60f11260b69893adda6cbe9fba6c6fd7958db1575a9ffe0", "operational_window_started": false, "phase18_authority": false, "scientific_measurements": 0, "serialized_controller_publication_checked": true, "six_constructed_original_payloads": true, "strict_default_foreign_thread_rejected": true, "verification_profile": "publication-thread", "worker_returns_scripted": true}

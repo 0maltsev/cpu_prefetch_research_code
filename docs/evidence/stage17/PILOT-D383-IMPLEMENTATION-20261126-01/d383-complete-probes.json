@@ -1,0 +1,7 @@
+{
+  "failed_phase": "old",
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/tmp/cpu-prefetch-d383-software-1/d383-chain-probe.py\", line 40, in <module>\n    final=owner.check(plan_sha256=family)\n  File \"/tmp/cpu-prefetch-d383-software-1/tools/stage17_s180_admission_custody_v1.py\", line 120, in check\n    store=self._check()\n  File \"/tmp/cpu-prefetch-d383-software-1/tools/stage17_s180_admission_custody_v1.py\", line 101, in _check\n    require(not self.closed and not self.failed and os.getpid()==self.pid,'programme owner closed, failed or belongs to another process')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/cpu-prefetch-d383-software-1/tools/stage17_s180_admission_custody_v1.py\", line 32, in require\n    if not value:raise ProgrammeError('S180 admission programme: '+message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstage17_s180_admission_custody_v1.ProgrammeError: S180 admission programme: programme owner closed, failed or belongs to another process\n",
+  "report": null
+}

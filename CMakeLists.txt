@@ -270,6 +270,77 @@ add_library(cpu_prefetch_stage17_archive_inverse SHARED
   tools/stage17_archive_inverse_native_v1.cpp)
 target_link_libraries(cpu_prefetch_stage17_archive_inverse PRIVATE cpu_prefetch_project_options)
 
+# Stage18 cold-only prototype; never linked into the qualified measurement worker.
+add_library(cpu_prefetch_stage18_predictor_native SHARED
+  tools/stage18_archive_predictor_native_v1.cpp
+  tools/stage17_archive_inverse_native_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_predictor_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_predictor_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_predictor_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_predictor_native PRIVATE c)
+endif()
+
+# D403 byte-plane prototype; isolated from the unchanged predictor/worker.
+add_library(cpu_prefetch_stage18_byteplane_native SHARED
+  tools/stage18_byteplanes_native_v1.cpp
+  tools/stage17_archive_inverse_native_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_byteplane_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_byteplane_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_byteplane_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_byteplane_native PRIVATE c)
+endif()
+
+# D404 zigzag prototype; isolated from existing predictors and measured worker.
+add_library(cpu_prefetch_stage18_zigzag_native SHARED
+  tools/stage18_zigzag_byteplanes_native_v1.cpp
+  tools/stage17_archive_inverse_native_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_zigzag_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_zigzag_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_zigzag_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_zigzag_native PRIVATE c)
+endif()
+
+# D407 independent inverse: only its own source, never linked into the worker.
+add_library(cpu_prefetch_stage18_reference_native SHARED
+  tools/stage18_reference_decoder_native_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_reference_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_reference_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_reference_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_reference_native PRIVATE c)
+endif()
+
+# D408 bounded cold joined reconstruction; no measurement-worker dependency.
+add_library(cpu_prefetch_stage18_join_native SHARED tools/stage18_join_native_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_join_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_join_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_join_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_join_native PRIVATE c)
+endif()
+
+# D455 cold complete source/clock/checksum reconciliation; no measured-worker link.
+add_library(cpu_prefetch_stage18_reconcile_native SHARED
+  tools/stage18_reconcile_native_v1.cpp tools/stage18_join_native_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_reconcile_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_reconcile_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_reconcile_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_reconcile_native PRIVATE c)
+endif()
+
+# D443 independent joined-byte oracle; separate image, cold custody only.
+add_library(cpu_prefetch_stage18_reference_join_native SHARED tools/stage18_reference_join_v1.cpp)
+target_link_libraries(cpu_prefetch_stage18_reference_join_native PRIVATE cpu_prefetch_project_options)
+target_compile_options(cpu_prefetch_stage18_reference_join_native PRIVATE -O3 -fno-exceptions -fno-rtti)
+if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+  target_link_options(cpu_prefetch_stage18_reference_join_native PRIVATE -nodefaultlibs)
+  target_link_libraries(cpu_prefetch_stage18_reference_join_native PRIVATE c)
+endif()
+
 # D253 cold-only complete fresh inventory; never linked into the measured worker.
 add_library(cpu_prefetch_stage17_archive_inventory SHARED
   tools/stage17_archive_inventory_native_v1.cpp)
@@ -333,6 +404,72 @@ target_include_directories(
     "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>"
     "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
 
+# D412 cold metadata calculator. It cannot dispatch the measurement runner.
+add_library(cpu_prefetch_stage18_pilot_layout STATIC src/runner/stage18_pilot_layout.cpp
+  src/runner/stage18_pilot_capture.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_layout PUBLIC cpu_prefetch::calibration
+  PRIVATE cpu_prefetch_project_options)
+add_executable(cpu_prefetch_stage18_pilot_layout_tool tools/stage18_pilot_layout_main.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_layout_tool PRIVATE
+  cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
+
+# D414 cold source bridge; independent of the measurement-runner dispatcher.
+add_library(cpu_prefetch_stage18_pilot_sources STATIC
+  src/runner/stage18_pilot_sources.cpp src/runner/stage17_schedule_source.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_sources PUBLIC cpu_prefetch::protocol
+  PRIVATE cpu_prefetch_project_options OpenSSL::Crypto)
+add_executable(cpu_prefetch_stage18_pilot_sources_tool tools/stage18_pilot_sources_main.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_sources_tool PRIVATE
+  cpu_prefetch_stage18_pilot_sources cpu_prefetch::workload cpu_prefetch_project_options)
+target_link_libraries(cpu_prefetch_stage18_pilot_layout PUBLIC cpu_prefetch_stage18_pilot_sources)
+
+# D426 cold publication only; no Stage18 dispatch/measurement entry.
+add_library(cpu_prefetch_stage18_pilot_publication STATIC src/runner/stage18_pilot_publication.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_publication PUBLIC
+  cpu_prefetch_stage18_pilot_layout cpu_prefetch::runner PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_pilot_session STATIC src/runner/stage18_pilot_session.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_session PUBLIC
+  cpu_prefetch_stage18_pilot_layout PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_checkpoint_channel STATIC src/runner/stage18_checkpoint_channel.cpp)
+target_link_libraries(cpu_prefetch_stage18_checkpoint_channel PUBLIC
+  cpu_prefetch_stage18_pilot_session cpu_prefetch::runner PRIVATE cpu_prefetch_project_options)
+# D438 separate sealed-source handoff; no native session/dispatcher authority.
+add_library(cpu_prefetch_stage18_source_channel STATIC src/runner/stage18_source_channel.cpp)
+target_link_libraries(cpu_prefetch_stage18_source_channel PUBLIC
+  cpu_prefetch_stage18_pilot_session cpu_prefetch::workload PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_pilot_worker STATIC src/runner/stage18_pilot_worker.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_worker PUBLIC
+  cpu_prefetch_stage18_pilot_publication PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_pilot_contexts STATIC src/runner/stage18_pilot_contexts.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_contexts PUBLIC
+  cpu_prefetch_stage18_pilot_worker PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_pilot_hardware STATIC src/runner/stage18_pilot_hardware.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_hardware PUBLIC
+  cpu_prefetch_stage18_pilot_layout cpu_prefetch::platform PRIVATE cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_pilot_recovery STATIC src/runner/stage18_pilot_recovery.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_recovery PUBLIC
+  cpu_prefetch_stage18_pilot_hardware cpu_prefetch_stage18_pilot_session
+  cpu_prefetch::timing PRIVATE cpu_prefetch_project_options)
+# D439 fixed native composition; exact release/admission and dispatcher remain separate.
+add_library(cpu_prefetch_stage18_directory_sink STATIC src/runner/stage18_directory_sink.cpp)
+target_link_libraries(cpu_prefetch_stage18_directory_sink PUBLIC cpu_prefetch::runner
+  PRIVATE cpu_prefetch::workload cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_native_session STATIC src/runner/stage18_native_session.cpp)
+target_link_libraries(cpu_prefetch_stage18_native_session PUBLIC
+  cpu_prefetch_stage18_pilot_contexts cpu_prefetch_stage18_pilot_recovery
+  cpu_prefetch_stage18_source_channel cpu_prefetch_stage18_checkpoint_channel
+  PRIVATE cpu_prefetch_project_options)
+add_executable(cpu_prefetch_stage18_pilot_exact_tool tools/stage18_pilot_exact_main.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_exact_tool PRIVATE
+  cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
+add_library(cpu_prefetch_stage18_native_worker STATIC src/runner/stage18_native_worker.cpp)
+target_link_libraries(cpu_prefetch_stage18_native_worker PUBLIC
+  cpu_prefetch_stage18_native_session cpu_prefetch_stage18_directory_sink
+  PRIVATE cpu_prefetch_project_options)
+add_executable(cpu_prefetch_stage18_worker tools/stage18_native_worker_main.cpp)
+target_link_libraries(cpu_prefetch_stage18_worker PRIVATE
+  cpu_prefetch_stage18_native_worker cpu_prefetch_project_options)
+
 # The Stage 17 fixed worker is compiled into the production runner and calls
 # the accepted Q15/platform and calibration/data-plane implementations.  The
 # dependencies are declared after all participating targets exist to avoid a
@@ -371,6 +508,14 @@ target_include_directories(
   PUBLIC
     "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>"
     "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+
+# D418 cold pilot-sizing calculator; no measurement dispatcher or H3 selection.
+add_library(cpu_prefetch_stage18_pilot_sizing STATIC src/analysis/stage18_pilot_sizing.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_sizing PUBLIC cpu_prefetch::analysis
+  PRIVATE cpu_prefetch_project_options)
+add_executable(cpu_prefetch_stage18_pilot_sizing_tool tools/stage18_pilot_sizing_main.cpp)
+target_link_libraries(cpu_prefetch_stage18_pilot_sizing_tool PRIVATE
+  cpu_prefetch_stage18_pilot_sizing cpu_prefetch_project_options)
 
 add_executable(cpu_prefetch_smoke tools/smoke_main.cpp)
 target_link_libraries(
@@ -1610,6 +1755,462 @@ if(BUILD_TESTING)
     LABELS "runner;archive;synthetic;python" TIMEOUT 180)
   add_executable(cpu_prefetch_stage17_archive_inverse_tests
     tests/stage17_archive_inverse_native_tests.cpp)
+  add_executable(cpu_prefetch_stage18_predictor_native_tests
+    tests/stage18_archive_predictor_native_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_predictor_native_tests PRIVATE
+    cpu_prefetch_stage18_predictor_native cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_predictor_native
+    COMMAND cpu_prefetch_stage18_predictor_native_tests)
+  set_tests_properties(analysis.stage18_predictor_native PROPERTIES
+    LABELS "analysis;archive;synthetic" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_byteplane_native_tests
+    tests/stage18_byteplanes_native_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_byteplane_native_tests PRIVATE
+    cpu_prefetch_stage18_byteplane_native cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_byteplanes_native
+    COMMAND cpu_prefetch_stage18_byteplane_native_tests)
+  set_tests_properties(analysis.stage18_byteplanes_native PROPERTIES
+    LABELS "analysis;archive;synthetic" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_zigzag_native_tests
+    tests/stage18_zigzag_byteplanes_native_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_zigzag_native_tests PRIVATE
+    cpu_prefetch_stage18_zigzag_native cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_zigzag_native
+    COMMAND cpu_prefetch_stage18_zigzag_native_tests)
+  set_tests_properties(analysis.stage18_zigzag_native PROPERTIES
+    LABELS "analysis;archive;synthetic" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_reference_native_tests
+    tests/stage18_reference_decoder_native_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_reference_native_tests PRIVATE
+    cpu_prefetch_stage18_reference_native cpu_prefetch_stage18_predictor_native
+    cpu_prefetch_stage18_zigzag_native cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_reference_native
+    COMMAND cpu_prefetch_stage18_reference_native_tests)
+  set_tests_properties(analysis.stage18_reference_native PROPERTIES
+    LABELS "analysis;archive;synthetic" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_join_native_tests tests/stage18_join_native_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_join_native_tests PRIVATE
+    cpu_prefetch_stage18_join_native cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_join_native COMMAND cpu_prefetch_stage18_join_native_tests)
+  set_tests_properties(analysis.stage18_join_native PROPERTIES
+    LABELS "analysis;archive;synthetic" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_reference_join_tests tests/stage18_reference_join_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_reference_join_tests PRIVATE
+    cpu_prefetch_stage18_reference_join_native cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_reference_join_native COMMAND cpu_prefetch_stage18_reference_join_tests)
+  set_tests_properties(analysis.stage18_reference_join_native PROPERTIES
+    LABELS "analysis;archive;synthetic" TIMEOUT 120)
+  if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+    add_test(NAME analysis.stage18_reference_join_python
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_reference_join_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --native-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>")
+    set_tests_properties(analysis.stage18_reference_join_python PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_demo_capture_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_capture_v1.py"
+        --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_demo_checkpoint_peer>"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_demo_capture_v1 PROPERTIES
+      LABELS "analysis;archive;demo;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_demo_joined_workspace_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_joined_workspace_v1.py"
+        --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_demo_checkpoint_peer>"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_demo_joined_workspace_v1 PROPERTIES
+      LABELS "analysis;archive;demo;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_demo_guarded_channels_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_guarded_channels_v1.py"
+        --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_demo_checkpoint_peer>"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_demo_guarded_channels_v1 PROPERTIES
+      LABELS "analysis;archive;demo;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_demo_checkpoint_cycle_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_checkpoint_cycle_v1.py"
+        --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_demo_checkpoint_peer>"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_demo_checkpoint_cycle_v1 PROPERTIES
+      LABELS "analysis;archive;demo;synthetic;python" TIMEOUT 600)
+    add_test(NAME runner.stage18_demo_execution_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_execution_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --raw-library "$<TARGET_FILE:cpu_prefetch_stage18_reconcile_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(runner.stage18_demo_execution_v1 PROPERTIES
+      LABELS "runner;archive;demo;synthetic;python;artifact-integration" TIMEOUT 600)
+    add_test(NAME runner.stage18_demo_service_plan_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_service_plan_v1.py")
+    set_tests_properties(runner.stage18_demo_service_plan_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python;admission" TIMEOUT 120)
+    add_test(NAME runner.stage18_demo_clock_policy_v3
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_clock_policy_v3.py")
+    set_tests_properties(runner.stage18_demo_clock_policy_v3 PROPERTIES
+      LABELS "runner;timing;demo;synthetic;python;admission" TIMEOUT 120)
+    add_test(NAME runner.stage18_demo_retained_sources_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_retained_sources_v1.py")
+    set_tests_properties(runner.stage18_demo_retained_sources_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python;admission" TIMEOUT 120)
+    add_test(NAME runner.stage18_demo_service_admission_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_service_admission_v1.py")
+    set_tests_properties(runner.stage18_demo_service_admission_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python;admission" TIMEOUT 120)
+    add_test(NAME runner.stage18_demo_service_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_service_v1.py")
+    set_tests_properties(runner.stage18_demo_service_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python;admission" TIMEOUT 120)
+    add_test(NAME runner.stage18_demo_finalization_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_finalization_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(runner.stage18_demo_finalization_v1 PROPERTIES
+      LABELS "runner;archive;demo;synthetic;python;artifact-integration" TIMEOUT 600)
+    add_test(NAME runner.stage18_demo_exit_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_exit_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(runner.stage18_demo_exit_v1 PROPERTIES
+      LABELS "runner;archive;demo;synthetic;python;artifact-integration" TIMEOUT 600)
+    add_test(NAME runner.stage18_demo_campaign_budget_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_campaign_budget_v1.py")
+    set_tests_properties(runner.stage18_demo_campaign_budget_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python" TIMEOUT 120)
+    add_test(NAME runner.stage18_demo_operator_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_operator_v1.py")
+    set_tests_properties(runner.stage18_demo_operator_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python;artifact-integration" TIMEOUT 600)
+    foreach(_demo_prestart_test IN ITEMS requests namespace)
+      add_test(NAME runner.stage18_demo_${_demo_prestart_test}_v1
+        COMMAND "${Python3_EXECUTABLE}" -B
+          "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_${_demo_prestart_test}_v1.py")
+      set_tests_properties(runner.stage18_demo_${_demo_prestart_test}_v1 PROPERTIES
+        LABELS "runner;demo;synthetic;python" TIMEOUT 180)
+    endforeach()
+    add_test(NAME analysis.stage18_demo_child_supervision_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_child_supervision_v1.py")
+    set_tests_properties(analysis.stage18_demo_child_supervision_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python" TIMEOUT 120)
+    add_test(NAME analysis.stage18_demo_isolation_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_isolation_v1.py" EnvironmentTests)
+    set_tests_properties(analysis.stage18_demo_isolation_v1 PROPERTIES
+      LABELS "analysis;demo;synthetic;python" TIMEOUT 120)
+    add_test(NAME analysis.stage18_demo_platform_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_platform_v1.py")
+    set_tests_properties(analysis.stage18_demo_platform_v1 PROPERTIES
+      LABELS "analysis;archive;demo;synthetic;python" TIMEOUT 120)
+    add_test(NAME runner.stage18_demo_clocks_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_clocks_v1.py"
+        --endpoint "$<TARGET_FILE:cpu_prefetch_s180_clock_fixture>")
+    set_tests_properties(runner.stage18_demo_clocks_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python" TIMEOUT 240)
+    add_test(NAME runner.stage18_demo_q15_session_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_q15_session_v1.py"
+        --endpoint "$<TARGET_FILE:cpu_prefetch_s180_q15_fixture>"
+        --clock-endpoint "$<TARGET_FILE:cpu_prefetch_s180_clock_fixture>")
+    set_tests_properties(runner.stage18_demo_q15_session_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python" TIMEOUT 300)
+    add_test(NAME runner.stage18_demo_q15_authority_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_q15_authority_v1.py")
+    set_tests_properties(runner.stage18_demo_q15_authority_v1 PROPERTIES
+      LABELS "runner;demo;synthetic;python" TIMEOUT 120)
+    set(CPU_PREFETCH_STAGE18_PRESTART_IMAGE "" CACHE FILEPATH "Explicit clean production worker for no-grant process integration")
+    set(CPU_PREFETCH_STAGE18_PRESTART_REVISION "" CACHE STRING "Exact source revision of the explicit prestart worker")
+    if(CPU_PREFETCH_STAGE18_PRESTART_IMAGE OR CPU_PREFETCH_STAGE18_PRESTART_REVISION)
+      string(LENGTH "${CPU_PREFETCH_STAGE18_PRESTART_REVISION}" stage18_prestart_revision_length)
+      if(NOT EXISTS "${CPU_PREFETCH_STAGE18_PRESTART_IMAGE}" OR NOT stage18_prestart_revision_length EQUAL 40
+          OR NOT CPU_PREFETCH_STAGE18_PRESTART_REVISION MATCHES "^[0-9a-f]+$")
+        message(FATAL_ERROR "Prestart integration requires an existing explicit production image and exact 40-character revision")
+      endif()
+      add_test(NAME analysis.stage18_demo_native_process_v1
+        COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_native_process_v1.py"
+          --native "${CPU_PREFETCH_STAGE18_PRESTART_IMAGE}" --revision "${CPU_PREFETCH_STAGE18_PRESTART_REVISION}"
+          --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+          --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+          --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+          --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+          --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+          --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+      set_tests_properties(analysis.stage18_demo_native_process_v1 PROPERTIES
+        LABELS "analysis;archive;demo;synthetic;python;artifact-integration" TIMEOUT 600)
+      add_test(NAME analysis.stage18_demo_isolation_process_v1
+        COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_isolation_v1.py"
+          --native "${CPU_PREFETCH_STAGE18_PRESTART_IMAGE}" --revision "${CPU_PREFETCH_STAGE18_PRESTART_REVISION}"
+          --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+          --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+          --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+          --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+          --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+          --zstd "$<TARGET_FILE:zstd::libzstd_shared>" NativePlacementTests)
+      set_tests_properties(analysis.stage18_demo_isolation_process_v1 PROPERTIES
+        LABELS "analysis;demo;synthetic;python;artifact-integration" TIMEOUT 600)
+    endif()
+    add_test(NAME analysis.stage18_demo_checkpoint_controller_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_channels_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_demo_checkpoint_controller_v1 PROPERTIES
+      LABELS "analysis;archive;demo;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_demo_store_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_store_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_demo_store_v1 PROPERTIES
+      LABELS "analysis;archive;demo;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_pilot_store_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_store_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_pilot_store_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_encoded_retention_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_encoded_retention_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_encoded_retention_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;control;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_original_retirement_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_original_retirement_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_original_retirement_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;control;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_pilot_release_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_release_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_pilot_release_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;control;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_archive_final_capture_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_archive_final_capture_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_archive_final_capture_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;control;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_store_deadlines_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_store_deadlines_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_store_deadlines_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;control;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_candidate_proofs_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_candidate_proofs_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_reconcile_native>")
+    set_tests_properties(analysis.stage18_candidate_proofs_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;synthetic;python" TIMEOUT 120)
+    add_test(NAME analysis.stage18_native_retention_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_retention_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --raw-library "$<TARGET_FILE:cpu_prefetch_stage18_reconcile_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_native_retention_v1 PROPERTIES
+      LABELS "analysis;archive;pilot;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_checkpoint_channel_v2
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_checkpoint_channel_v2.py"
+        --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_encoded_checkpoint_peer>"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --reference-join-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_checkpoint_channel_v2 PROPERTIES
+      LABELS "analysis;archive;pilot;control;synthetic;python" TIMEOUT 600)
+    add_test(NAME analysis.stage18_join_native_python
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_join_native_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --other-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>")
+    set_tests_properties(analysis.stage18_join_native_python PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
+    add_test(NAME analysis.stage18_reference_python
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_reference_decoder_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --other-library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>")
+    set_tests_properties(analysis.stage18_reference_python PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
+    add_test(NAME analysis.stage18_zigzag_python
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_zigzag_byteplanes_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>")
+    set_tests_properties(analysis.stage18_zigzag_python PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
+    add_test(NAME analysis.stage18_byteplanes_python
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_byteplanes_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_byteplane_native>")
+    set_tests_properties(analysis.stage18_byteplanes_python PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
+    add_test(NAME analysis.stage18_predictor_native_python
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_archive_predictor_native_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>")
+    set_tests_properties(analysis.stage18_predictor_native_python PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
+    add_test(NAME analysis.stage18_cold_store_v1
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_cold_store_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_cold_store_v1 PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_cold_store_v2
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_cold_store_v2.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_cold_store_v2 PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_cold_store_v3
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage18_cold_store_v3.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_cold_store_v3 PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_cold_store_v4
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_cold_store_v4.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_cold_store_v4 PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_capture_cold_lifecycle
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_capture_cold_lifecycle_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_capture_cold_lifecycle PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME analysis.stage18_pilot_checkpoint_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_checkpoint_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_pilot_checkpoint_v1 PROPERTIES
+      LABELS "analysis;pilot;archive;control;synthetic;python" TIMEOUT 900)
+    add_test(NAME analysis.stage18_custody_handoff_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_custody_handoff_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_custody_handoff_v1 PROPERTIES
+      LABELS "analysis;pilot;archive;control;synthetic;python" TIMEOUT 900)
+    add_test(NAME analysis.stage18_session_archive_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_session_archive_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_session_archive_v1 PROPERTIES
+      LABELS "analysis;pilot;archive;control;synthetic;python" TIMEOUT 900)
+    add_test(NAME analysis.stage18_live_retention_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_live_retention_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_live_retention_v1 PROPERTIES
+      LABELS "analysis;pilot;archive;control;synthetic;python" TIMEOUT 900)
+    add_test(NAME analysis.stage18_checkpoint_channel_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_checkpoint_channel_v1.py"
+        --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_checkpoint_peer>"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_checkpoint_channel_v1 PROPERTIES
+      LABELS "analysis;pilot;archive;control;synthetic;python" TIMEOUT 900)
+    add_test(NAME analysis.stage18_cold_qualification_pool
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_cold_qualification_pool_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_predictor_native>"
+        --zigzag-library "$<TARGET_FILE:cpu_prefetch_stage18_zigzag_native>"
+        --reference-library "$<TARGET_FILE:cpu_prefetch_stage18_reference_native>"
+        --join-library "$<TARGET_FILE:cpu_prefetch_stage18_join_native>"
+        --zstd "$<TARGET_FILE:zstd::libzstd_shared>")
+    set_tests_properties(analysis.stage18_cold_qualification_pool PROPERTIES
+      LABELS "analysis;archive;synthetic;python" TIMEOUT 180)
+  endif()
   target_link_libraries(cpu_prefetch_stage17_archive_inverse_tests PRIVATE
     cpu_prefetch_stage17_archive_inverse cpu_prefetch_project_options)
   add_test(NAME runner.archive_inverse_native
@@ -1774,6 +2375,18 @@ if(BUILD_TESTING)
     set_tests_properties(runner.s180_archive_broker_v1 PROPERTIES
       LABELS "runner;pilot;archive;synthetic;python" TIMEOUT 180
       ENVIRONMENT "TMPDIR=${PROJECT_BINARY_DIR}/stage17-archive-jobs-tmp")
+    add_test(NAME runner.s180_archive_bundle_profile_v2
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_archive_bundle_profile_v2.py"
+        --encoder "$<TARGET_FILE:cpu_prefetch_stage17_archive_encoder>")
+    set_tests_properties(runner.s180_archive_bundle_profile_v2 PROPERTIES
+      LABELS "runner;pilot;archive;synthetic;python" TIMEOUT 180)
+    add_test(NAME runner.s180_failed_archive_recovery_v1
+      COMMAND "${Python3_EXECUTABLE}" -B
+        "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_failed_archive_recovery_v1.py"
+        --encoder "$<TARGET_FILE:cpu_prefetch_stage17_archive_encoder>")
+    set_tests_properties(runner.s180_failed_archive_recovery_v1 PROPERTIES
+      LABELS "runner;pilot;archive;synthetic;python" TIMEOUT 180)
     add_test(NAME runner.s180_parent_v1
       COMMAND "${Python3_EXECUTABLE}" -B
         "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_parent_v1.py"
@@ -1915,6 +2528,406 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_source_author_v1.py")
   set_tests_properties(runner.s180_source_author_v1 PROPERTIES
     LABELS "runner;pilot;synthetic;python" TIMEOUT 180)
+  add_test(NAME runner.s180_retained_bank_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_retained_bank_v1.py")
+  set_tests_properties(runner.s180_retained_bank_v1 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 180)
+  add_test(NAME runner.s180_same_window_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_same_window_v1.py")
+  set_tests_properties(runner.s180_same_window_v1 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_q15_restart_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_q15_restart_v1.py")
+  set_tests_properties(runner.s180_q15_restart_v1 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_archive_custody_v2
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_archive_custody_v2.py")
+  set_tests_properties(runner.s180_archive_custody_v2 PROPERTIES
+    LABELS "runner;pilot;archive;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_runtime_restart_v2
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_runtime_restart_v2.py")
+  set_tests_properties(runner.s180_runtime_restart_v2 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_runtime_restart_v3
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_runtime_restart_v3.py")
+  set_tests_properties(runner.s180_runtime_restart_v3 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_runtime_restart_v4
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_runtime_restart_v4.py")
+  set_tests_properties(runner.s180_runtime_restart_v4 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_pilot_layout_tests tests/stage18_pilot_layout_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_layout_tests PRIVATE
+    cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_pilot_layout_bounds COMMAND cpu_prefetch_stage18_pilot_layout_tests)
+  set_tests_properties(analysis.stage18_pilot_layout_bounds PROPERTIES
+    LABELS "analysis;pilot;planning;synthetic" TIMEOUT 60)
+  add_test(NAME analysis.stage18_pilot_layout_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_layout_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_layout_tool>")
+  set_tests_properties(analysis.stage18_pilot_layout_v1 PROPERTIES
+    LABELS "analysis;pilot;planning;synthetic;python" TIMEOUT 600)
+  add_executable(cpu_prefetch_stage18_demo_session_tests tests/stage18_demo_session_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_demo_session_tests PRIVATE
+    cpu_prefetch_stage18_pilot_session cpu_prefetch_project_options GTest::gtest_main)
+  add_test(NAME analysis.stage18_demo_layout_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_layout_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_layout_tool>"
+      --exact "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>"
+      --session "$<TARGET_FILE:cpu_prefetch_stage18_demo_session_tests>")
+  set_tests_properties(analysis.stage18_demo_layout_v1 PROPERTIES
+    LABELS "analysis;demo;control;synthetic;python" TIMEOUT 360)
+  add_executable(cpu_prefetch_stage18_pilot_capture_tests tests/stage18_pilot_capture_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_capture_tests PRIVATE
+    cpu_prefetch_stage18_pilot_layout cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_pilot_capture_tests TEST_PREFIX "analysis.stage18_capture."
+    PROPERTIES LABELS "analysis\\;pilot\\;synthetic" TIMEOUT 60)
+  add_executable(cpu_prefetch_stage18_pilot_publication_tests tests/stage18_pilot_publication_test.cpp)
+  target_compile_definitions(cpu_prefetch_stage18_pilot_publication_tests PRIVATE CPU_PREFETCH_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+  target_link_libraries(cpu_prefetch_stage18_pilot_publication_tests PRIVATE
+    cpu_prefetch_stage18_pilot_publication cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_pilot_publication_tests TEST_PREFIX "analysis.stage18_publication."
+    PROPERTIES LABELS "analysis\\;pilot\\;publication\\;synthetic" TIMEOUT 60)
+  add_test(NAME analysis.stage18_native_publication_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_publication_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_publication_tests>")
+  set_tests_properties(analysis.stage18_native_publication_v1 PROPERTIES
+    LABELS "analysis;pilot;publication;synthetic;python" TIMEOUT 120)
+  add_executable(cpu_prefetch_stage18_pilot_contexts_tests tests/stage18_pilot_contexts_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_contexts_tests PRIVATE
+    cpu_prefetch_stage18_pilot_contexts cpu_prefetch_project_options GTest::gtest_main)
+  target_link_options(cpu_prefetch_stage18_pilot_contexts_tests PRIVATE
+    "-Wl,--wrap=clock_gettime"
+    "-Wl,--wrap=_ZN12cpu_prefetch6runner7stage1823run_native_pilot_workerERNS0_7stage1712ArtifactSinkERKNS1_17BoundPilotCaptureERKNS1_23PilotPublicationBindingENS1_17PilotWorkerLimitsE"
+    "-Wl,--wrap=_ZN12cpu_prefetch11calibration24run_native_pilot_captureERKNS0_22NativePilotCapturePlanENS0_22NativePilotPublicationE")
+  add_test(NAME analysis.stage18_native_contexts_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_contexts_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_contexts_tests>")
+  set_tests_properties(analysis.stage18_native_contexts_v1 PROPERTIES
+    LABELS "analysis;pilot;memory;control;synthetic;python" TIMEOUT 360)
+  add_executable(cpu_prefetch_stage18_pilot_hardware_tests tests/stage18_pilot_hardware_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_hardware_tests PRIVATE
+    cpu_prefetch_stage18_pilot_recovery cpu_prefetch_project_options GTest::gtest_main)
+  target_link_options(cpu_prefetch_stage18_pilot_hardware_tests PRIVATE
+    "-Wl,--wrap=open" "-Wl,--wrap=pread" "-Wl,--wrap=pwrite" "-Wl,--wrap=close"
+    "-Wl,--wrap=clock_gettime" "-Wl,--wrap=clock_nanosleep"
+    "-Wl,--wrap=_ZN12cpu_prefetch8platform21read_x86_family_modelEv")
+  add_test(NAME analysis.stage18_native_hardware_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_hardware_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_hardware_tests>")
+  set_tests_properties(analysis.stage18_native_hardware_v1 PROPERTIES
+    LABELS "analysis;pilot;hardware;control;synthetic;python" TIMEOUT 300)
+  add_test(NAME analysis.stage18_demo_contexts_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_contexts_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_contexts_tests>" --demo)
+  set_tests_properties(analysis.stage18_demo_contexts_v1 PROPERTIES
+    LABELS "analysis;demo;memory;control;synthetic;python" TIMEOUT 360)
+  add_test(NAME analysis.stage18_demo_hardware_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_hardware_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_hardware_tests>" --demo)
+  set_tests_properties(analysis.stage18_demo_hardware_v1 PROPERTIES
+    LABELS "analysis;demo;hardware;control;synthetic;python" TIMEOUT 300)
+  add_executable(cpu_prefetch_stage18_pilot_session_tests tests/stage18_pilot_session_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_session_tests PRIVATE
+    cpu_prefetch_stage18_pilot_session cpu_prefetch_project_options GTest::gtest_main)
+  add_test(NAME analysis.stage18_native_session_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_session_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_session_tests>")
+  set_tests_properties(analysis.stage18_native_session_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 180)
+  add_executable(cpu_prefetch_stage18_checkpoint_channel_tests tests/stage18_checkpoint_channel_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_checkpoint_channel_tests PRIVATE
+    cpu_prefetch_stage18_checkpoint_channel cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_checkpoint_channel_tests TEST_PREFIX "analysis.stage18_channel."
+    PROPERTIES LABELS "analysis\\;pilot\\;control\\;synthetic" TIMEOUT 30)
+  add_executable(cpu_prefetch_stage18_checkpoint_peer tests/stage18_checkpoint_peer.cpp)
+  target_link_libraries(cpu_prefetch_stage18_checkpoint_peer PRIVATE
+    cpu_prefetch_stage18_checkpoint_channel cpu_prefetch_project_options)
+  add_executable(cpu_prefetch_stage18_encoded_checkpoint_peer tests/stage18_checkpoint_peer.cpp)
+  target_compile_definitions(cpu_prefetch_stage18_encoded_checkpoint_peer PRIVATE
+    CPU_PREFETCH_TEST_ENCODED_CHECKPOINT=1)
+  target_link_libraries(cpu_prefetch_stage18_encoded_checkpoint_peer PRIVATE
+    cpu_prefetch_stage18_checkpoint_channel cpu_prefetch_project_options)
+  add_executable(cpu_prefetch_stage18_source_channel_tests tests/stage18_source_channel_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_source_channel_tests PRIVATE
+    cpu_prefetch_stage18_source_channel cpu_prefetch_project_options GTest::gtest_main)
+  add_executable(cpu_prefetch_stage18_demo_source_peer tests/stage18_source_peer.cpp)
+  target_compile_definitions(cpu_prefetch_stage18_demo_source_peer PRIVATE CPU_PREFETCH_TEST_DEMO_SOURCE=1)
+  target_link_libraries(cpu_prefetch_stage18_demo_source_peer PRIVATE
+    cpu_prefetch_stage18_source_channel cpu_prefetch_project_options)
+  add_executable(cpu_prefetch_stage18_demo_checkpoint_peer tests/stage18_checkpoint_peer.cpp)
+  target_compile_definitions(cpu_prefetch_stage18_demo_checkpoint_peer PRIVATE
+    CPU_PREFETCH_TEST_ENCODED_CHECKPOINT=1 CPU_PREFETCH_TEST_DEMO_CHECKPOINT=1)
+  target_link_libraries(cpu_prefetch_stage18_demo_checkpoint_peer PRIVATE
+    cpu_prefetch_stage18_checkpoint_channel cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_demo_source_channel_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_source_channel_v1.py"
+      --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_demo_source_peer>" --demo)
+  set_tests_properties(analysis.stage18_demo_source_channel_v1 PROPERTIES
+    LABELS "analysis;demo;control;schedule;synthetic;python" TIMEOUT 360)
+  add_test(NAME analysis.stage18_demo_native_source_channel_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_source_channel_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_source_channel_tests>" --demo)
+  set_tests_properties(analysis.stage18_demo_native_source_channel_v1 PROPERTIES
+    LABELS "analysis;demo;control;schedule;synthetic;python" TIMEOUT 300)
+  add_executable(cpu_prefetch_stage18_source_peer tests/stage18_source_peer.cpp)
+  target_link_libraries(cpu_prefetch_stage18_source_peer PRIVATE
+    cpu_prefetch_stage18_source_channel cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_native_source_channel_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_source_channel_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_source_channel_tests>")
+  set_tests_properties(analysis.stage18_native_source_channel_v1 PROPERTIES
+    LABELS "analysis;pilot;control;schedule;synthetic;python" TIMEOUT 300)
+  add_test(NAME analysis.stage18_source_channel_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_source_channel_v1.py"
+      --native-peer "$<TARGET_FILE:cpu_prefetch_stage18_source_peer>")
+  set_tests_properties(analysis.stage18_source_channel_v1 PROPERTIES
+    LABELS "analysis;pilot;control;schedule;synthetic;python" TIMEOUT 600)
+  add_executable(cpu_prefetch_stage18_directory_sink_tests tests/stage18_directory_sink_test.cpp)
+  add_executable(cpu_prefetch_stage18_reconcile_tests tests/stage18_reconcile_native_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_reconcile_tests PRIVATE
+    cpu_prefetch_stage18_reconcile_native cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_reconcile_tests TEST_PREFIX "analysis.stage18_reconcile."
+    PROPERTIES LABELS "analysis;pilot;archive;synthetic" TIMEOUT 60)
+  if(CPU_PREFETCH_SANITIZER STREQUAL "NONE")
+    add_test(NAME analysis.stage18_reconcile_native_v1
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_reconcile_native_v1.py"
+        --library "$<TARGET_FILE:cpu_prefetch_stage18_reconcile_native>")
+    set_tests_properties(analysis.stage18_reconcile_native_v1 PROPERTIES
+      LABELS "analysis;pilot;archive;synthetic;python" TIMEOUT 120)
+  endif()
+  target_link_libraries(cpu_prefetch_stage18_directory_sink_tests PRIVATE
+    cpu_prefetch_stage18_directory_sink cpu_prefetch_project_options GTest::gtest_main)
+  target_link_options(cpu_prefetch_stage18_directory_sink_tests PRIVATE
+    "-Wl,--wrap=write,--wrap=fsync,--wrap=close,--wrap=clock_gettime")
+  gtest_discover_tests(cpu_prefetch_stage18_directory_sink_tests TEST_PREFIX "analysis.stage18_sink."
+    PROPERTIES LABELS "analysis;pilot;archive;control;synthetic" TIMEOUT 60)
+  add_executable(cpu_prefetch_stage18_native_session_tests tests/stage18_native_session_test.cpp)
+  add_executable(cpu_prefetch_stage18_worker_peer tests/stage18_native_worker_peer.cpp)
+  target_link_libraries(cpu_prefetch_stage18_worker_peer PRIVATE
+    cpu_prefetch_stage18_native_worker cpu_prefetch_project_options)
+  add_test(NAME analysis.stage18_native_entry_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_entry_v1.py"
+      --peer "$<TARGET_FILE:cpu_prefetch_stage18_worker_peer>"
+      --production "$<TARGET_FILE:cpu_prefetch_stage18_worker>")
+  set_tests_properties(analysis.stage18_native_entry_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
+  target_link_libraries(cpu_prefetch_stage18_native_session_tests PRIVATE
+    cpu_prefetch_stage18_native_session cpu_prefetch_stage18_directory_sink cpu_prefetch_project_options GTest::gtest_main)
+  target_link_options(cpu_prefetch_stage18_native_session_tests PRIVATE
+    "-Wl,--wrap=clock_gettime"
+    "-Wl,--wrap=_ZN12cpu_prefetch6runner7stage1823run_native_pilot_workerERNS0_7stage1712ArtifactSinkERKNS1_17BoundPilotCaptureERKNS1_23PilotPublicationBindingENS1_17PilotWorkerLimitsE"
+    "-Wl,--wrap=_ZN12cpu_prefetch11calibration24run_native_pilot_captureERKNS0_22NativePilotCapturePlanENS0_22NativePilotPublicationE")
+  set(stage18_native_verification_profile full)
+  if(CPU_PREFETCH_SANITIZER STREQUAL "ADDRESS_UNDEFINED")
+    set(stage18_native_verification_profile encoded-sanitizer)
+  endif()
+  add_test(NAME analysis.stage18_native_backend_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_backend_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_native_session_tests>"
+      --profile "${stage18_native_verification_profile}")
+  set_tests_properties(analysis.stage18_native_backend_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_demo_native_backend_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_backend_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_native_session_tests>" --demo)
+  add_test(NAME analysis.stage18_demo_entry_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_entry_v1.py"
+      --peer "$<TARGET_FILE:cpu_prefetch_stage18_worker_peer>"
+      --production "$<TARGET_FILE:cpu_prefetch_stage18_worker>")
+  set_tests_properties(analysis.stage18_demo_native_backend_v1 analysis.stage18_demo_entry_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
+  add_executable(cpu_prefetch_stage18_pilot_worker_tests tests/stage18_pilot_worker_test.cpp)
+  target_compile_definitions(cpu_prefetch_stage18_pilot_worker_tests PRIVATE CPU_PREFETCH_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+  target_link_libraries(cpu_prefetch_stage18_pilot_worker_tests PRIVATE
+    cpu_prefetch_stage18_pilot_worker cpu_prefetch_project_options GTest::gtest_main)
+  # Test-only ELF wrap: production library calls the native envelope directly.
+  target_link_options(cpu_prefetch_stage18_pilot_worker_tests PRIVATE
+    "-Wl,--wrap=_ZN12cpu_prefetch11calibration24run_native_pilot_captureERKNS0_22NativePilotCapturePlanENS0_22NativePilotPublicationE,--wrap=clock_gettime")
+  gtest_discover_tests(cpu_prefetch_stage18_pilot_worker_tests TEST_PREFIX "analysis.stage18_worker."
+    PROPERTIES LABELS "analysis\\;pilot\\;worker\\;synthetic" TIMEOUT 90)
+  add_test(NAME analysis.stage18_native_worker_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_worker_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_worker_tests>")
+  set_tests_properties(analysis.stage18_native_worker_v1 PROPERTIES
+    LABELS "analysis;pilot;worker;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_pilot_exact_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_exact_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>")
+  set_tests_properties(analysis.stage18_pilot_exact_v1 PROPERTIES
+    LABELS "analysis;pilot;synthetic;python" TIMEOUT 900)
+  add_executable(cpu_prefetch_stage18_pilot_sources_tests tests/stage18_pilot_sources_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_sources_tests PRIVATE
+    cpu_prefetch_stage18_pilot_sources cpu_prefetch::workload cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_pilot_sources_tests TEST_PREFIX "analysis.stage18_owned_sources."
+    PROPERTIES LABELS "analysis\\;pilot\\;schedule\\;synthetic" TIMEOUT 60)
+  add_test(NAME analysis.stage18_pilot_owned_sources_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_owned_sources_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_sources_tool>")
+  set_tests_properties(analysis.stage18_pilot_owned_sources_v1 PROPERTIES
+    LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 300)
+  add_test(NAME analysis.stage18_pilot_sources_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_sources_v1.py")
+  set_tests_properties(analysis.stage18_pilot_sources_v1 PROPERTIES
+    LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 300)
+  add_test(NAME analysis.stage18_demo_sources_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_sources_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_sources_tool>"
+      --exact "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>")
+  set_tests_properties(analysis.stage18_demo_sources_v1 PROPERTIES
+    LABELS "analysis;demo;schedule;synthetic;python" TIMEOUT 360)
+  add_test(NAME analysis.stage18_pilot_sources_v2
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_sources_v2.py")
+  set_tests_properties(analysis.stage18_pilot_sources_v2 PROPERTIES
+    LABELS "analysis;pilot;schedule;stand;python" TIMEOUT 240)
+  add_test(NAME analysis.stage18_source_pool_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_source_pool_v1.py")
+  set_tests_properties(analysis.stage18_source_pool_v1 PROPERTIES
+    LABELS "analysis;pilot;schedule;stand;python" TIMEOUT 240)
+  add_test(NAME analysis.stage18_schedule_stream_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_schedule_stream_v1.py")
+  set_tests_properties(analysis.stage18_schedule_stream_v1 PROPERTIES
+    LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_demo_input_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_input_v1.py")
+  set_tests_properties(analysis.stage18_demo_input_v1 PROPERTIES
+    LABELS "analysis;demo;planning;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_pilot_input_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_input_v1.py")
+  add_test(NAME analysis.stage18_pilot_input_v2
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_input_v2.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_exact_tool>"
+      --peer "$<TARGET_FILE:cpu_prefetch_stage18_worker_peer>"
+      --production "$<TARGET_FILE:cpu_prefetch_stage18_worker>")
+  set_tests_properties(analysis.stage18_pilot_input_v2 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
+  set_tests_properties(analysis.stage18_pilot_input_v1 PROPERTIES
+    LABELS "analysis;pilot;planning;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_pilot_stability_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_stability_v1.py")
+  set_tests_properties(analysis.stage18_pilot_stability_v1 PROPERTIES
+    LABELS "analysis;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_pilot_tail_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_tail_v1.py")
+  set_tests_properties(analysis.stage18_pilot_tail_v1 PROPERTIES
+    LABELS "analysis;pilot;synthetic;python" TIMEOUT 300)
+  add_test(NAME analysis.stage18_pilot_warmup_order_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_warmup_order_v1.py")
+  set_tests_properties(analysis.stage18_pilot_warmup_order_v1 PROPERTIES
+    LABELS "analysis;pilot;synthetic;python" TIMEOUT 300)
+  add_executable(cpu_prefetch_stage18_pilot_sizing_tests tests/stage18_pilot_sizing_test.cpp)
+  target_link_libraries(cpu_prefetch_stage18_pilot_sizing_tests PRIVATE
+    cpu_prefetch_stage18_pilot_sizing cpu_prefetch_project_options GTest::gtest_main)
+  gtest_discover_tests(cpu_prefetch_stage18_pilot_sizing_tests TEST_PREFIX "analysis.stage18_sizing."
+    PROPERTIES LABELS "analysis\\;pilot\\;synthetic" TIMEOUT 180)
+  add_test(NAME analysis.stage18_pilot_sizing_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_sizing_v1.py"
+      --native "$<TARGET_FILE:cpu_prefetch_stage18_pilot_sizing_tool>")
+  set_tests_properties(analysis.stage18_pilot_sizing_v1 PROPERTIES
+    LABELS "analysis;pilot;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_pilot_raw_phase_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_raw_phase_v1.py")
+  set_tests_properties(analysis.stage18_pilot_raw_phase_v1 PROPERTIES
+    LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_pilot_lifecycle_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_lifecycle_v1.py")
+  set_tests_properties(analysis.stage18_pilot_lifecycle_v1 PROPERTIES
+    LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_pilot_publication_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_publication_v1.py")
+  set_tests_properties(analysis.stage18_pilot_publication_v1 PROPERTIES
+    LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_pilot_arena_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_arena_v1.py")
+  set_tests_properties(analysis.stage18_pilot_arena_v1 PROPERTIES
+    LABELS "analysis;pilot;schedule;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_pilot_controls_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_controls_v1.py")
+  set_tests_properties(analysis.stage18_pilot_controls_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_pilot_capture_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_capture_v1.py")
+  set_tests_properties(analysis.stage18_pilot_capture_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_pilot_family_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_family_v1.py")
+  set_tests_properties(analysis.stage18_pilot_family_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 900)
+  add_test(NAME analysis.stage18_demo_family_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_demo_family_v1.py")
+  set_tests_properties(analysis.stage18_demo_family_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 600)
+  add_test(NAME analysis.stage18_pilot_metadata_audit_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_pilot_audit_v1.py")
+  add_test(NAME analysis.stage18_native_family_projection_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_family_projection_v1.py")
+  set_tests_properties(analysis.stage18_native_family_projection_v1 PROPERTIES
+    LABELS "analysis;pilot;control;synthetic;python" TIMEOUT 300)
+  set_tests_properties(analysis.stage18_pilot_metadata_audit_v1 PROPERTIES
+    LABELS "analysis;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_archive_predictor_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_archive_predictor_v1.py")
+  set_tests_properties(analysis.stage18_archive_predictor_v1 PROPERTIES
+    LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_join_reconstruction_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_join_reconstruction_v1.py")
+  set_tests_properties(analysis.stage18_join_reconstruction_v1 PROPERTIES
+    LABELS "analysis;archive;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_control_budget_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_control_budget_v1.py")
+  set_tests_properties(analysis.stage18_control_budget_v1 PROPERTIES
+    LABELS "analysis;planning;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_control_reader_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_control_reader_v1.py")
+  set_tests_properties(analysis.stage18_control_reader_v1 PROPERTIES
+    LABELS "analysis;control;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_native_memory_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_native_memory_v1.py")
+  set_tests_properties(analysis.stage18_native_memory_v1 PROPERTIES
+    LABELS "analysis;planning;synthetic;python" TIMEOUT 120)
+  add_test(NAME analysis.stage18_retained_layout_replay_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage18_retained_layout_replay_v1.py"
+      --worker "$<TARGET_FILE:cpu_prefetch_runner>")
+  set_tests_properties(analysis.stage18_retained_layout_replay_v1 PROPERTIES
+    LABELS "analysis;planning;synthetic;python" TIMEOUT 180)
+  add_test(NAME runner.s180_namespace_audit_v2
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_namespace_audit_v2.py")
+  set_tests_properties(runner.s180_namespace_audit_v2 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_namespace_audit_v3
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_namespace_audit_v3.py")
+  set_tests_properties(runner.s180_namespace_audit_v3 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_namespace_audit_v4
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_namespace_audit_v4.py")
+  set_tests_properties(runner.s180_namespace_audit_v4 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_restart_reservation_v2
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_restart_reservation_v2.py"
+      --encoder "$<TARGET_FILE:cpu_prefetch_stage17_archive_encoder>")
+  set_tests_properties(runner.s180_restart_reservation_v2 PROPERTIES
+    LABELS "runner;pilot;archive;synthetic;python" TIMEOUT 180)
+  add_test(NAME runner.s180_restart_reservation_v3
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_restart_reservation_v3.py"
+      --encoder "$<TARGET_FILE:cpu_prefetch_stage17_archive_encoder>")
+  set_tests_properties(runner.s180_restart_reservation_v3 PROPERTIES
+    LABELS "runner;pilot;archive;synthetic;python" TIMEOUT 180)
+  add_test(NAME runner.s180_runtime_restart_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_runtime_restart_v1.py")
+  set_tests_properties(runner.s180_runtime_restart_v1 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_schema_restart_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_schema_restart_v1.py")
+  set_tests_properties(runner.s180_schema_restart_v1 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_history_restart_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_history_restart_v1.py")
+  set_tests_properties(runner.s180_history_restart_v1 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
+  add_test(NAME runner.s180_restart_reservation_v1
+    COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_restart_reservation_v1.py")
+  set_tests_properties(runner.s180_restart_reservation_v1 PROPERTIES
+    LABELS "runner;pilot;synthetic;python" TIMEOUT 120)
   add_test(NAME runner.s180_execution_v1
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tests/test_stage17_s180_execution_v1.py"
       --worker "$<TARGET_FILE:cpu_prefetch_runner>")
@@ -2457,6 +3470,77 @@ cpu_prefetch_enforce_tool_versions()
 
 set(
   CPU_PREFETCH_FORMAT_FILES
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_contexts.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_contexts.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_contexts_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_hardware.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_hardware.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_recovery.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_recovery.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_hardware_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_worker.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_worker.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_publication_test_support.hpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_worker_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_session.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_checkpoint_channel.hpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_source_channel.hpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_native_session.hpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_directory_sink.hpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_native_worker.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_worker.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_native_worker_main.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_native_worker_peer.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reconcile_native_v1.hpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reconcile_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reconcile_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_checkpoint_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_source_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_session.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_directory_sink.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_native_session_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_directory_sink_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_source_channel_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_source_peer.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_channel_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_peer.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_session_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_publication.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication_detail.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_publication_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/analysis/stage18_pilot_sizing.hpp"
+  "${PROJECT_SOURCE_DIR}/src/analysis/stage18_pilot_sizing.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sizing_main.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_sizing_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_capture_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_capture.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_capture.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_exact_main.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_sources_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_sources.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_sources.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sources_main.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_layout_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_demo_session_test.cpp"
+  "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/runner/stage18_pilot_layout.hpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_layout.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_layout_main.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_join_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reference_join_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_join_native_v1.hpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reference_join_v1.hpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_join_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reference_join_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reference_decoder_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reference_decoder_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_zigzag_byteplanes_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_zigzag_byteplanes_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_byteplanes_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_byteplanes_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_archive_predictor_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_archive_predictor_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/analysis/analysis.hpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/orchestration/access.hpp"
   "${PROJECT_SOURCE_DIR}/include/cpu_prefetch/orchestration/block_planning.hpp"
@@ -2784,6 +3868,57 @@ add_custom_target(
 
 set(
   CPU_PREFETCH_ANALYSIS_FILES
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reconcile_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reconcile_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_native_worker_peer.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_worker.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_native_worker_main.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_contexts.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_contexts_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_hardware.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_hardware_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_recovery.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_worker.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_worker_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_session.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_checkpoint_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_source_channel.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_native_session.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_directory_sink.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_native_session_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_directory_sink_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_source_channel_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_source_peer.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_channel_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_checkpoint_peer.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_session_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_publication.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_publication_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/analysis/stage18_pilot_sizing.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sizing_main.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_sizing_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_capture_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_capture.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_exact_main.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_sources_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_sources.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_sources_main.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_pilot_layout_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_demo_session_test.cpp"
+  "${PROJECT_SOURCE_DIR}/src/runner/stage18_pilot_layout.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_pilot_layout_main.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_join_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reference_join_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_join_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reference_join_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_reference_decoder_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_reference_decoder_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_zigzag_byteplanes_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_zigzag_byteplanes_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_byteplanes_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_byteplanes_native_test.cpp"
+  "${PROJECT_SOURCE_DIR}/tools/stage18_archive_predictor_native_v1.cpp"
+  "${PROJECT_SOURCE_DIR}/tests/stage18_archive_predictor_native_test.cpp"
   "${PROJECT_SOURCE_DIR}/src/repository_info.cpp"
   "${PROJECT_SOURCE_DIR}/src/analysis/analysis.cpp"
   "${PROJECT_SOURCE_DIR}/src/orchestration/access.cpp"

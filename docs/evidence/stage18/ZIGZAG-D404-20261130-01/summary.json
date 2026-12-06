@@ -1,0 +1,37 @@
+{
+  "baseline_profiles": [
+    {
+      "component_accounted_container_bytes": 1410670651,
+      "compression_call_ns": 24010185547,
+      "level": 3
+    },
+    {
+      "component_accounted_container_bytes": 1576954878,
+      "compression_call_ns": 95561126663,
+      "level": 7
+    }
+  ],
+  "candidate_profiles": [
+    {
+      "component_accounted_container_bytes": 1214957629,
+      "compression_call_ns": 19338873128,
+      "level": 3
+    }
+  ],
+  "canonical_bytes": 26696930576,
+  "contexts": 18,
+  "durable_container_publication_qualified": false,
+  "elapsed_ns": 410474091724,
+  "execution_authority": false,
+  "full_physical_and_canonical_hashes_verified": true,
+  "independent_zigzag_forward_and_inverse_each_block": true,
+  "new_research_measurements": 0,
+  "sample_baseline_payload_bytes": 12071209,
+  "sample_blocks": 216,
+  "sample_zigzag_payload_bytes": 10465394,
+  "source_archives": 72,
+  "source_bindings_sha256": "0542e4f843963ad44b4e0a2dbda6172184297c9eb94da8671c098685511b39dd",
+  "source_comparison_sha256": "fdebb52bf2dadad9ba36e164986a42262f4a39b922a3b9229ac6565f72ce19c9",
+  "status": "PASSED",
+  "whole_campaign_budget_qualified": false
+}

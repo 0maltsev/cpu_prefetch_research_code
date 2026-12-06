@@ -1,0 +1,558 @@
+{
+  "scope": "32 fresh SOFTWARE processes; exactly one actual regular/pointer pair per process; fake PMU/placement; no research power or physical attribution",
+  "binary_sha256": "489e1c9c4ed130048a2dd1b234bc239a296549f3282bf15234777d851794f18b",
+  "results": [
+    {
+      "fresh_process": 1,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-01.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 2,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-02.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 3,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-03.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 4,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-04.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 5,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-05.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 6,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-06.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 7,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-07.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 8,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-08.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 9,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-09.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 10,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-10.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 11,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-11.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 12,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-12.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 13,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-13.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 14,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-14.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 15,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-15.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 16,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-16.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 17,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-17.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 18,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-18.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 19,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-19.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 20,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-20.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 21,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-21.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 22,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-22.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 23,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-23.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 24,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-24.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 25,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-25.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 26,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-26.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 27,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-27.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 28,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-28.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 29,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-29.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 30,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-30.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 31,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-31.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    },
+    {
+      "fresh_process": 32,
+      "returncode": 0,
+      "log": "/tmp/runtime12-q15-fault-fresh-32.log",
+      "observations": [
+        {
+          "pass": 0,
+          "minor": 2,
+          "major": 0
+        },
+        {
+          "pass": 1,
+          "minor": 0,
+          "major": 0
+        }
+      ]
+    }
+  ],
+  "all_exit_zero": true,
+  "all_two_observations": true,
+  "regular_fault_histogram": {
+    "minor=2,major=0": 32
+  },
+  "pointer_fault_histogram": {
+    "minor=0,major=0": 32
+  }
+}

@@ -1,0 +1,1151 @@
+{
+  "$defs": {
+    "candidate_block": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "enum": [
+            "S18-DEMO-001",
+            "S18-DEMO-002"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "seed_hex": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block_id",
+        "seed_hex"
+      ],
+      "type": "object"
+    },
+    "native_phase_window": {
+      "additionalProperties": false,
+      "properties": {
+        "count_ceiling": {
+          "maximum": 576460752303423487,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "duration_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offered_count": {
+          "type": "null"
+        },
+        "phase": {
+          "enum": [
+            "warmup",
+            "measurement"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "producer_attempt_limit": {
+          "type": "null"
+        },
+        "raw_capacity_rows": {
+          "type": "null"
+        },
+        "source_artifact": {
+          "type": "null"
+        },
+        "source_horizon_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_ordinal": {
+          "maximum": 71,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_origin_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "phase",
+        "source_ordinal",
+        "duration_ticks",
+        "source_origin_ticks",
+        "source_horizon_ticks",
+        "count_ceiling",
+        "offered_count",
+        "source_artifact",
+        "producer_attempt_limit",
+        "raw_capacity_rows"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:cpu-prefetch:stage18:demo-capture-checkpoint:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "native_complete": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "callback_invocations": {
+            "const": 1
+          },
+          "callback_succeeded": {
+            "const": true
+          },
+          "native_exception": {
+            "const": false
+          },
+          "native_result_after_private_cleanup": {
+            "properties": {
+              "publication_attempted": {
+                "const": true
+              },
+              "publication_succeeded": {
+                "const": true
+              },
+              "stop": {
+                "const": 14
+              }
+            },
+            "type": "object"
+          },
+          "native_returned": {
+            "const": true
+          },
+          "publication_write_attempts": {
+            "const": 6
+          },
+          "unconfirmed_capture_write_may_exist": {
+            "const": false
+          },
+          "verified_capture_artifacts": {
+            "minItems": 6
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "native_returned": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "native_exception": {
+            "const": true
+          },
+          "native_result_after_private_cleanup": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "description": "Demo interpretation of the unchanged Stage18 native checkpoint record format; exact accepted two-block/one-second prospective row; no admission.",
+  "properties": {
+    "archive_custody_verified": {
+      "const": false
+    },
+    "callback_invocations": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "callback_succeeded": {
+      "type": "boolean"
+    },
+    "declaration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "execution_authority": {
+      "const": false
+    },
+    "execution_ordinal": {
+      "maximum": 359,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "inferential_validity_established": {
+      "const": false
+    },
+    "method_id": {
+      "const": "D402-QHCB8-RETAINED-CONTROLS-v1"
+    },
+    "native_complete": {
+      "type": "boolean"
+    },
+    "native_exception": {
+      "type": "boolean"
+    },
+    "native_result_after_private_cleanup": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "cleanup_scope": {
+              "const": "PRIVATE_CAPTURE_ONLY_SHARED_DATA_REMAINS_FAMILY_OWNED"
+            },
+            "clock_origin": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "controller_stack": {
+              "type": "object"
+            },
+            "core_mapping": {
+              "type": "object"
+            },
+            "monitor_mapping": {
+              "type": "object"
+            },
+            "publication_attempted": {
+              "type": "boolean"
+            },
+            "publication_succeeded": {
+              "type": "boolean"
+            },
+            "session": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "stop": {
+              "maximum": 14,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "worker_mappings": {
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "worker_stacks": {
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "stop",
+            "session",
+            "clock_origin",
+            "core_mapping",
+            "monitor_mapping",
+            "controller_stack",
+            "worker_mappings",
+            "worker_stacks",
+            "cleanup_scope",
+            "publication_attempted",
+            "publication_succeeded"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "native_returned": {
+      "type": "boolean"
+    },
+    "observation_scope": {
+      "const": "AFTER_NATIVE_RETURN_OR_EXCEPTION_NO_FAMILY_CLEANUP_CLAIM"
+    },
+    "phase18_authority": {
+      "const": false
+    },
+    "primary_effective_gate": {
+      "type": "null"
+    },
+    "prospective_capture": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "NEAR_L2_L025"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L025"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "NEAR"
+              },
+              "working_set_class": {
+                "const": "L2_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "NEAR_L2_L050"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L050"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "NEAR"
+              },
+              "working_set_class": {
+                "const": "L2_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "NEAR_L2_L075"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L075"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "NEAR"
+              },
+              "working_set_class": {
+                "const": "L2_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "NEAR_LLC_L025"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L025"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "NEAR"
+              },
+              "working_set_class": {
+                "const": "LLC_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "NEAR_LLC_L050"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L050"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "NEAR"
+              },
+              "working_set_class": {
+                "const": "LLC_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "NEAR_LLC_L075"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L075"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "NEAR"
+              },
+              "working_set_class": {
+                "const": "LLC_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "NEAR_BEYOND_LLC_L025"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L025"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "NEAR"
+              },
+              "working_set_class": {
+                "const": "BEYOND_LLC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "NEAR_BEYOND_LLC_L050"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L050"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "NEAR"
+              },
+              "working_set_class": {
+                "const": "BEYOND_LLC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "NEAR_BEYOND_LLC_L075"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L075"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "NEAR"
+              },
+              "working_set_class": {
+                "const": "BEYOND_LLC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "FAR_L2_L025"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L025"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "FAR"
+              },
+              "working_set_class": {
+                "const": "L2_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "FAR_L2_L050"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L050"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "FAR"
+              },
+              "working_set_class": {
+                "const": "L2_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "FAR_L2_L075"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L075"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "FAR"
+              },
+              "working_set_class": {
+                "const": "L2_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "FAR_LLC_L025"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L025"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "FAR"
+              },
+              "working_set_class": {
+                "const": "LLC_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "FAR_LLC_L050"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L050"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "FAR"
+              },
+              "working_set_class": {
+                "const": "LLC_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "FAR_LLC_L075"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L075"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "FAR"
+              },
+              "working_set_class": {
+                "const": "LLC_RESIDENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "FAR_BEYOND_LLC_L025"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L025"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "FAR"
+              },
+              "working_set_class": {
+                "const": "BEYOND_LLC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "FAR_BEYOND_LLC_L050"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L050"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "FAR"
+              },
+              "working_set_class": {
+                "const": "BEYOND_LLC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_id": {
+                "const": "FAR_BEYOND_LLC_L075"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "load_level": {
+                "const": "L075"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "placement": {
+                "const": "FAR"
+              },
+              "working_set_class": {
+                "const": "BEYOND_LLC"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "arena_namespace": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "block_id": {
+          "enum": [
+            "S18-DEMO-001",
+            "S18-DEMO-002"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "cell_ordinal": {
+          "maximum": 179,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "context_id": {
+          "enum": [
+            "NEAR_L2_L025",
+            "NEAR_L2_L050",
+            "NEAR_L2_L075",
+            "NEAR_LLC_L025",
+            "NEAR_LLC_L050",
+            "NEAR_LLC_L075",
+            "NEAR_BEYOND_LLC_L025",
+            "NEAR_BEYOND_LLC_L050",
+            "NEAR_BEYOND_LLC_L075",
+            "FAR_L2_L025",
+            "FAR_L2_L050",
+            "FAR_L2_L075",
+            "FAR_LLC_L025",
+            "FAR_LLC_L050",
+            "FAR_LLC_L075",
+            "FAR_BEYOND_LLC_L025",
+            "FAR_BEYOND_LLC_L050",
+            "FAR_BEYOND_LLC_L075"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "execution_ordinal": {
+          "maximum": 359,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "load_level": {
+          "enum": [
+            "L025",
+            "L050",
+            "L075"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "measurement_ns": {
+          "const": 1000000000
+        },
+        "native_layout": {
+          "type": "null"
+        },
+        "native_phase_windows": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/native_phase_window"
+                },
+                {
+                  "properties": {
+                    "phase": {
+                      "const": "warmup"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/native_phase_window"
+                },
+                {
+                  "properties": {
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "type": "array"
+        },
+        "node_order_namespace": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "package": {
+          "enum": [
+            "R0",
+            "R1",
+            "R2",
+            "L0",
+            "L1"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "placement": {
+          "enum": [
+            "NEAR",
+            "FAR"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "repetition_ordinal": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "requested_geometry": {
+          "type": "null"
+        },
+        "requested_hardware_state": {
+          "enum": [
+            "H0",
+            "H1"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 44,
+          "minLength": 44,
+          "pattern": "^R[A-Za-z0-9_-]{43}$",
+          "type": "string"
+        },
+        "run_identity": {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "enum": [
+                "S18-DEMO-001",
+                "S18-DEMO-002"
+              ],
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "block_role": {
+              "const": "EXPLORATORY_DEMO"
+            },
+            "build_id": {
+              "maxLength": 48,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,47}$",
+              "type": "string"
+            },
+            "hardware_whole_plot": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "load_level": {
+              "enum": [
+                "L025",
+                "L050",
+                "L075"
+              ],
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "package": {
+              "enum": [
+                "R0",
+                "R1",
+                "R2",
+                "L0",
+                "L1"
+              ],
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "placement": {
+              "enum": [
+                "NEAR",
+                "FAR"
+              ],
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "platform_id": {
+              "maxLength": 48,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,47}$",
+              "type": "string"
+            },
+            "protocol_version": {
+              "const": "2.0.0-pre.3"
+            },
+            "stage": {
+              "const": "STAGE18_EXPLORATORY_DEMO"
+            },
+            "within_cell_run_ordinal": {
+              "const": 0
+            },
+            "working_set_class": {
+              "enum": [
+                "L2_RESIDENT",
+                "LLC_RESIDENT",
+                "BEYOND_LLC"
+              ],
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "protocol_version",
+            "stage",
+            "platform_id",
+            "build_id",
+            "block_id",
+            "block_role",
+            "hardware_whole_plot",
+            "package",
+            "placement",
+            "working_set_class",
+            "load_level",
+            "within_cell_run_ordinal"
+          ],
+          "type": "object"
+        },
+        "shared_context_ordinal": {
+          "maximum": 11,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "temporal_block_ordinal": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "verified_geometry": {
+          "type": "null"
+        },
+        "verified_hardware_state": {
+          "type": "null"
+        },
+        "warmup_ns": {
+          "const": 5000000000
+        },
+        "warmup_regime": {
+          "const": "EXPLORATORY_FIXED_5S"
+        },
+        "warmup_run_id": {
+          "maxLength": 44,
+          "minLength": 44,
+          "pattern": "^R[A-Za-z0-9_-]{43}$",
+          "type": "string"
+        },
+        "whole_plot_ordinal": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "working_set_class": {
+          "enum": [
+            "L2_RESIDENT",
+            "LLC_RESIDENT",
+            "BEYOND_LLC"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "execution_ordinal",
+        "cell_ordinal",
+        "temporal_block_ordinal",
+        "block_id",
+        "repetition_ordinal",
+        "whole_plot_ordinal",
+        "requested_hardware_state",
+        "verified_hardware_state",
+        "package",
+        "placement",
+        "working_set_class",
+        "load_level",
+        "context_id",
+        "run_id",
+        "warmup_run_id",
+        "run_identity",
+        "shared_context_ordinal",
+        "arena_namespace",
+        "node_order_namespace",
+        "warmup_ns",
+        "measurement_ns",
+        "warmup_regime",
+        "native_phase_windows",
+        "requested_geometry",
+        "verified_geometry",
+        "native_layout"
+      ],
+      "type": "object"
+    },
+    "publication_write_attempts": {
+      "maximum": 6,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-pilot-capture-checkpoint/1"
+    },
+    "unconfirmed_capture_write_may_exist": {
+      "type": "boolean"
+    },
+    "verified_capture_artifacts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "file_name": {
+            "maxLength": 128,
+            "pattern": "^s18-e[0-9]+-[A-Za-z0-9_.-]+$",
+            "type": "string"
+          },
+          "media_type": {
+            "enum": [
+              "application/octet-stream",
+              "application/json"
+            ]
+          },
+          "role": {
+            "enum": [
+              "STAGE18_PRIMARY_RAW",
+              "STAGE18_NODE_ORDER",
+              "STAGE18_CAPTURE_CONTROL"
+            ]
+          },
+          "schema_identity": {
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "size_bytes": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "role",
+          "schema_identity",
+          "media_type",
+          "file_name",
+          "size_bytes",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "maxItems": 6,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "method_id",
+    "declaration_sha256",
+    "execution_ordinal",
+    "prospective_capture",
+    "native_result_after_private_cleanup",
+    "native_returned",
+    "native_exception",
+    "native_complete",
+    "callback_invocations",
+    "callback_succeeded",
+    "publication_write_attempts",
+    "unconfirmed_capture_write_may_exist",
+    "verified_capture_artifacts",
+    "observation_scope",
+    "primary_effective_gate",
+    "inferential_validity_established",
+    "archive_custody_verified",
+    "execution_authority",
+    "phase18_authority"
+  ],
+  "title": "Stage18 original post-native checkpoint envelope; no custody/physical qualification",
+  "type": "object"
+}

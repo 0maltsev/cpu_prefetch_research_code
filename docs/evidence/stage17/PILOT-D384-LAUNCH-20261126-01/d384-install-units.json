@@ -1,0 +1,79 @@
+{
+  "status": "D384_FIXED_UNITS_INSTALLED_NOT_STARTED",
+  "source_revision": "04dff934913a09b029a5f68d834e598d316a8edb",
+  "profile_sha256": "d7808d8f846a09fe925adb02adaf9ab394d2ad58c0b48f3ff6c0f73b8c6c3ee8",
+  "units": [
+    {
+      "path": "/run/systemd/system/cpu-prefetch-s180-operator-10.service",
+      "size_bytes": 982,
+      "sha256": "2c6dad60a56096dd3b3a68ad707d8464620d0bbca4ae369739a5316399f449e6",
+      "text": "[Unit]\nDescription=Approved once-only descriptive S180 pilot\nOnSuccess=cpu-prefetch-s180-exit-10.service\n[Service]\nType=exec\nUser=root\nGroup=root\nSlice=-.slice\nKillMode=control-group\nSendSIGKILL=yes\nRestart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\nLimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStartSec=120\nTimeoutStopSec=120\nRuntimeDirectory=cpu-prefetch-s180-operator-10\nRuntimeDirectoryMode=0700\nRuntimeDirectoryPreserve=yes\nRuntimeMaxSec=86100\nExecStartPre=/usr/bin/python3.14 -B /opt/cpu-prefetch-s180-service-10-sizing-1/stage17_s180_service_v1.py prepare-runtime --profile-sha256 d7808d8f846a09fe925adb02adaf9ab394d2ad58c0b48f3ff6c0f73b8c6c3ee8\nExecStart=/usr/bin/python3.14 -B /opt/cpu-prefetch-s180-service-10-sizing-1/stage17_s180_service_v1.py run --profile-sha256 d7808d8f846a09fe925adb02adaf9ab394d2ad58c0b48f3ff6c0f73b8c6c3ee8\nExecStopPost=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-10/stop_post.py\n"
+    },
+    {
+      "path": "/run/systemd/system/cpu-prefetch-s180-exit-10.service",
+      "size_bytes": 553,
+      "sha256": "9258f48b6505471c354318692a044206df30c28a59f2bbafd50cf5b52e7eff09",
+      "text": "[Unit]\nDescription=Independent S180 operational exit verification\n[Service]\nType=exec\nUser=root\nGroup=root\nSlice=-.slice\nKillMode=control-group\nSendSIGKILL=yes\nRestart=no\nLimitAS=4294967296:68719476736\nLimitMEMLOCK=68719476736\nLimitNOFILE=1024\nLimitCORE=0\nUMask=0077\nEnvironment=PYTHONDONTWRITEBYTECODE=1\nTimeoutStartSec=120\nTimeoutStopSec=120\nRuntimeMaxSec=1800\nExecStart=/usr/bin/python3.14 -B /opt/cpu-prefetch-s180-service-10-sizing-1/stage17_s180_service_v1.py exit --profile-sha256 d7808d8f846a09fe925adb02adaf9ab394d2ad58c0b48f3ff6c0f73b8c6c3ee8\n"
+    }
+  ],
+  "observed": {
+    "cpu-prefetch-s180-operator-10.service": {
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "DropInPaths": "",
+      "NeedDaemonReload": "no",
+      "InvocationID": "",
+      "Restart": "no",
+      "TimeoutStartUSec": "2min",
+      "TimeoutStopUSec": "2min",
+      "RuntimeMaxUSec": "23h 55min",
+      "MainPID": "0",
+      "ControlPID": "0",
+      "NRestarts": "0",
+      "KillMode": "control-group"
+    },
+    "cpu-prefetch-s180-exit-10.service": {
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "DropInPaths": "",
+      "NeedDaemonReload": "no",
+      "InvocationID": "",
+      "Restart": "no",
+      "TimeoutStartUSec": "2min",
+      "TimeoutStopUSec": "2min",
+      "RuntimeMaxUSec": "30min",
+      "MainPID": "0",
+      "ControlPID": "0",
+      "NRestarts": "0",
+      "KillMode": "control-group"
+    }
+  },
+  "old_failed_eligibility": {
+    "status": "ELIGIBLE_D384_RESTART",
+    "approval_sha256": "57915d3362ec16c01a2715014e74b9e53b0f5a83a5d4c928ecc251ef86fa054e",
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "previous_window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "start_monotonic_ns": 2139838201261109,
+      "end_monotonic_ns": 2226238201261109
+    },
+    "failed_metadata_charge_ns": 0,
+    "remaining_metadata_ns": 600000000000,
+    "remaining_declared_caps_ns": 71281000000000,
+    "old_failure_preserved": true,
+    "old_live_owners_reconstructed": false,
+    "old_restoration_verified": true,
+    "operational_window_started": false,
+    "fresh_source_verification_required": true,
+    "stop_post_status_cleared_by_reload": true,
+    "execution_authority": false,
+    "phase18_authority": false,
+    "original_bank_metadata_verified": true,
+    "source_payload_bytes_read": 0,
+    "source_provenance_verified": false
+  },
+  "operator_runtime_seconds": 86100,
+  "operational_window_started": false
+}

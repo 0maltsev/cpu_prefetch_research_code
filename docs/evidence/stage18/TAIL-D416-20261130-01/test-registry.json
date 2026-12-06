@@ -1,0 +1,10 @@
+{
+  "name": "analysis.stage18_pilot_tail_v1",
+  "labels": [
+    "analysis",
+    "pilot",
+    "python",
+    "synthetic"
+  ],
+  "timeout_seconds": 300.0
+}

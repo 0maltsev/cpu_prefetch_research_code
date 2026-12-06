@@ -1,0 +1,25 @@
+{
+  "diagnostic_sources_traces_and_manifests_retained": true,
+  "qualified_production_images_removed": false,
+  "reclaimed_bytes": 1643736,
+  "removed": [
+    {
+      "path": "/tmp/runtime12-q15-fault-diagnostic",
+      "sha256": "489e1c9c4ed130048a2dd1b234bc239a296549f3282bf15234777d851794f18b",
+      "size_bytes": 813704
+    },
+    {
+      "path": "/tmp/runtime12-q15-fault-diagnostic-after",
+      "sha256": "42c2ac1e68f24fa519907124d90488207d47e09ba46772fbe47ed866c0a860e0",
+      "size_bytes": 813816
+    },
+    {
+      "path": "/tmp/d529-raw-clock-diagnostic",
+      "sha256": "5e5846e12f82a4866a568ec38f3747d94eb769dec2bf62d28a9874f561c053a9",
+      "size_bytes": 16216
+    }
+  ],
+  "removed_realtime_ns": 1796462010942854302,
+  "scientific_raw_deleted": false,
+  "stand_diagnostic_binaries_retained": true
+}

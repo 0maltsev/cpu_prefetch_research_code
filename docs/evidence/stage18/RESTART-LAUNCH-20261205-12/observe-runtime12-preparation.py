@@ -1,0 +1,4 @@
+import json,subprocess,datetime
+from pathlib import Path
+r=Path('/var/lib/cpu-prefetch-stage18/stage18-demo-12');u='cpu-prefetch-stage18-demo-operator-12.service';s=subprocess.check_output(['systemctl','show',u,'--property=ActiveState,SubState,MainPID,InvocationID,ExecMainStatus'],text=True,timeout=15);fields=dict(x.split('=',1) for x in s.splitlines());assert fields['InvocationID']=='1bf088adddde4a46b369cc3661d576fe'
+print(json.dumps(dict(observed_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),unit=fields,window_open=(r/'start.json').exists(),author_complete=(r/'sources/author-complete.json').exists(),bank_files=sum(1 for p in (r/'sources/bank').iterdir()) if (r/'sources/bank').is_dir() else None,failure=(r/'sources/failure.json').exists(),capture_count=sum(1 for p in (r/'controller').glob('capture-*.json')) if (r/'controller').is_dir() else 0),indent=2))

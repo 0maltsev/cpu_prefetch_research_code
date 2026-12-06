@@ -1,0 +1,28 @@
+{
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "cpu_first_logical_processor": {
+    "cpu family": "6",
+    "microcode": "0x42e",
+    "model": "62",
+    "model name": "Intel(R) Xeon(R) CPU E5-2667 v2 @ 3.30GHz",
+    "stepping": "4",
+    "vendor_id": "GenuineIntel"
+  },
+  "effective_uid": 0,
+  "experiment_started": false,
+  "hardware_modified": false,
+  "host": "cpu-prefetch-v5",
+  "isolated_cpus": "",
+  "live_research_services": [],
+  "memory": {
+    "MemAvailable_bytes": 260954583040,
+    "MemTotal_bytes": 265852129280,
+    "SwapFree_bytes": 2921766912,
+    "SwapTotal_bytes": 4993314816
+  },
+  "observation_only": true,
+  "online_cpus": "0-31",
+  "recorded_at_utc": "2026-12-01T10:04:37.895043+00:00",
+  "root_disk_free_bytes": 5968360968192,
+  "service_query_exit": 0
+}

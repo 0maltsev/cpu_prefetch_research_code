@@ -1,0 +1,49 @@
+Clock capture software verification, 2026-12-03
+Working directory: /home/omaltsev/research/cpu_prefetch_research_code
+Compiler used for dev-gcc and isolated sanitizers: g++ (GCC) 16.1.1 20260430
+
+Changed source SHA256:
+7765d8bc8c2becd00959ad30717b3ad287ed4c647af327631e62c4da794880e6  src/qualification/q15_clock_pair_qualification.cpp
+6f44be3766df461d24ab57db184ae2e95cf0983126ce0b0dd6e97e6f65b98b9e  include/cpu_prefetch/qualification/q15_clock_pair_qualification.hpp
+5d1854dc29924b10a76d48b7a7bddab63b473d113f02715289f41e4bc7e98456  tests/q15_clock_pair_qualification_test.cpp
+
+Build, exit 0:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib:$PWD/build/ext007-runtime-20261101/root/usr/lib" cmake --build --preset dev-gcc --target cpu_prefetch_q15_clock_pair_qualification_tests -j 2 > /tmp/clock-capture-dev-build.log 2>&1
+
+Dev test command, exit 0, 16/16 passed:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib:$PWD/build/ext007-runtime-20261101/root/usr/lib" timeout 45s build/dev-gcc/cpu_prefetch_q15_clock_pair_qualification_tests > /tmp/clock-capture-dev-tests.log 2>&1
+
+ASan+UBSan compile, exit 0:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib" build/ext007-toolchain-20261101/root/usr/bin/g++ -std=c++20 -g -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude -isystem build/ext007-toolchain-20261101/root/usr/include src/qualification/q15_clock_pair_qualification.cpp src/timing/clock.cpp src/timing/qualification.cpp src/platform/owner_mapping.cpp tests/q15_clock_pair_qualification_test.cpp -Lbuild/ext007-toolchain-20261101/root/usr/lib -Wl,-rpath,"$PWD/build/ext007-toolchain-20261101/root/usr/lib" -lgtest_main -lgtest -pthread -ldl -o /tmp/clock-capture-asan-tests > /tmp/clock-capture-asan-direct-build.log 2>&1
+
+ASan+UBSan tests, exit 0, 16/16 passed, no sanitizer findings:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib" ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 timeout 45s /tmp/clock-capture-asan-tests > /tmp/clock-capture-asan-tests.log 2>&1
+
+TSan compile, exit 0:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib" build/ext007-toolchain-20261101/root/usr/bin/g++ -std=c++20 -g -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wundef -Werror -fsanitize=thread -fno-omit-frame-pointer -Iinclude -isystem build/ext007-toolchain-20261101/root/usr/include src/qualification/q15_clock_pair_qualification.cpp src/timing/clock.cpp src/timing/qualification.cpp src/platform/owner_mapping.cpp tests/q15_clock_pair_qualification_test.cpp -Lbuild/ext007-toolchain-20261101/root/usr/lib -Wl,-rpath,"$PWD/build/ext007-toolchain-20261101/root/usr/lib" -lgtest_main -lgtest -pthread -ldl -o /tmp/clock-capture-tsan-tests > /tmp/clock-capture-tsan-direct-build.log 2>&1
+
+TSan tests, exit 0, 16/16 passed, no sanitizer findings:
+env LD_LIBRARY_PATH="$PWD/build/ext007-toolchain-20261101/root/usr/lib" TSAN_OPTIONS=halt_on_error=1 timeout 45s /tmp/clock-capture-tsan-tests > /tmp/clock-capture-tsan-tests.log 2>&1
+
+Whitespace check, exit 0:
+git diff --check
+
+Formatting check honoring the explicit no-new-comments instruction, exit 0:
+clang-format --style='{BasedOnStyle: InheritParentConfig, FixNamespaceComments: false}' --dry-run --Werror include/cpu_prefetch/qualification/q15_clock_pair_qualification.hpp src/qualification/q15_clock_pair_qualification.cpp tests/q15_clock_pair_qualification_test.cpp
+
+Default clang-format --dry-run --Werror exits 1 solely because it requests two new closing namespace comments (header line 83, source line 97). No new inline comments or single-letter variable declarations were added.
+
+Environment failures retained:
+Initial dev build without LD_LIBRARY_PATH failed before compilation because provisioned CMake could not load libjsoncpp.so.26. The explicit provisioned library environment above resolved it.
+cmake --build --preset asan-ubsan-gcc --target cpu_prefetch_q15_clock_pair_qualification_tests -j 2 failed during regeneration: its cached /usr/bin/g++ now reports 16.2.1, rejected by the repository's GCC 16.1.x policy. Log: /tmp/clock-capture-asan-build.log. No compiler policy was bypassed; isolated GCC 16.1.1 sanitizer builds were used instead. The tsan-gcc cache also points to /usr/bin/g++, so it was not invoked.
+
+Coverage:
+13 new focused tests plus 3 existing reduced local-clock tests, all software verification only. Synthetic tests cover common-origin conversion near UINT64_MAX uptime, every field's pre-origin and scaling-overflow rejection, representable scaling boundary, published picosecond interval evaluation, excessive offset rejection, sticky initiator invalidity, either responder failure, immediate lower-level initiator/responder timeouts, preparation/sampling separation, early guard dropout, and dropout after preparation. Public integration tests cover invalid producer, invalid consumer, both invalid, and reduced near/far capture paths.
+Actual clock_gettime origin failure was not injected; early-origin return safety is checked through the same RAII phase-participant seam and source inspection.
+Evaluator and lower-level exchange implementation were not edited. Counts, thresholds, nanosecond window scheduling and timeout policy are unchanged. Any missing exchange invalidates the whole cross-core capture; no filtered evidence is evaluated, and no replacement attempt is added.
+No stand capture, accepted-scale qualification, experiment, deployment, ADR, documentation update, or new run was performed. Other concurrently changed repository files were not edited by this task.
+
+Fail-fast refinement, same 2026-12-03 handoff:
+Only src/qualification/q15_clock_pair_qualification.cpp changed in this refinement. The header and test hashes above remain unchanged. The initiator returns invalid immediately on a failed scheduling clock read, failed exchange conversion, missing exchange, or invalid exchange clock status. The responder returns false on its first failed exchange or invalid clock status. Producer closure skips its reverse responder leg after invalid forward capture; consumer closure skips its reverse initiator leg after forward responder failure. Valid-run counts and thresholds remain unchanged; incomplete capture has no cross-core evidence and cannot qualify. Existing lower-level waiting behavior is unchanged; no shared cancellation API was introduced.
+Fail-fast loop/closure wiring was inspected directly. Existing deterministic timeout/invalidity seam tests and reduced-clock integration tests are rerun unchanged; full helper timeout or actual clock_gettime failure was not injected.
+Fresh rerun after the refinement: dev-gcc build and suite exit 0 (16/16, 908 ms); isolated GCC 16.1.1 ASan+UBSan compile and suite exit 0 (16/16, 925 ms); isolated GCC 16.1.1 TSan compile and suite exit 0 (16/16, 917 ms). All build/test log paths above were refreshed for the current CPP hash. No test process reached its 45-second bound; no sanitizer findings. LeakSanitizer remains disabled as prescribed, and UBSan/TSan halt on first finding. Whitespace and the no-new-namespace-comments formatting check also pass. All builds and test processes are finished.

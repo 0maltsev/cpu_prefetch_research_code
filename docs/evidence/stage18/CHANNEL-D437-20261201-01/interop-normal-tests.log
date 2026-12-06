@@ -1,0 +1,36 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 725
+    Start 725: analysis.stage18_checkpoint_channel_v1
+
+725: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_checkpoint_channel_v1.py" "--native-peer" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_peer" "--library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so" "--zigzag-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so" "--reference-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so" "--join-library" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so" "--zstd" "/usr/lib/libzstd.so.1.5.7"
+725: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+725: Test timeout computed to be: 900
+725: ........
+725: ----------------------------------------------------------------------
+725: Ran 8 tests in 86.979s
+725: 
+725: OK
+1/1 Test #725: analysis.stage18_checkpoint_channel_v1 ...   Passed   87.60 sec
+
+The following tests passed:
+	analysis.stage18_checkpoint_channel_v1
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+analysis     =  87.60 sec*proc (1 test)
+archive      =  87.60 sec*proc (1 test)
+control      =  87.60 sec*proc (1 test)
+pilot        =  87.60 sec*proc (1 test)
+python       =  87.60 sec*proc (1 test)
+synthetic    =  87.60 sec*proc (1 test)
+
+Total Test time (real) =  87.62 sec

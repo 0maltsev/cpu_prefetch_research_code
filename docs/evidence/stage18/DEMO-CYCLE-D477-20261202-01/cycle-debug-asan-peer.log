@@ -1,0 +1,13 @@
+test_admission_for_another_run_cannot_consume_pending_checkpoint (__main__.CycleTests.test_admission_for_another_run_cannot_consume_pending_checkpoint) ... ok
+test_caller_active_pair_cannot_be_reused_as_cycle_ownership (__main__.CycleTests.test_caller_active_pair_cannot_be_reused_as_cycle_ownership) ... ok
+test_completion_changed_at_last_send_guard_prevents_ack (__main__.CycleTests.test_completion_changed_at_last_send_guard_prevents_ack) ... ok
+test_genuine_low_effective_fail_remains_fail_and_continues (__main__.CycleTests.test_genuine_low_effective_fail_remains_fail_and_continues) ... ok
+test_measurement_full_is_archived_cleaned_and_stops (__main__.CycleTests.test_measurement_full_is_archived_cleaned_and_stops) ... ok
+test_real_complete_cycle_retires_pair_and_operation_before_ack (__main__.CycleTests.test_real_complete_cycle_retires_pair_and_operation_before_ack) ... ok
+test_saved_admission_and_controlled_argument_override_fail_before_analysis (__main__.CycleTests.test_saved_admission_and_controlled_argument_override_fail_before_analysis) ... ok
+test_scratch_failure_never_releases_originals_or_acknowledges (__main__.CycleTests.test_scratch_failure_never_releases_originals_or_acknowledges) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 69.079s
+
+OK

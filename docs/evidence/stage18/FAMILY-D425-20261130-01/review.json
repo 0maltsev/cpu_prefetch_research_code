@@ -1,0 +1,16 @@
+{
+  "execution_authority": false,
+  "findings": [
+    {
+      "before_source_sha256": "6d346529094c092c12344003c3793777ff43cfd420b3ee8307548244af1da7ce",
+      "id": "reused-context-replay-digest",
+      "problem": "A context-bound replay receipt digest could be reused by another context despite distinct original binding inputs.",
+      "regression": "test_distinct_contexts_cannot_reuse_a_context_bound_replay_digest",
+      "repair": "Bound each replay digest to exactly one shared-context ordinal; retain identical pairing within that context."
+    }
+  ],
+  "independent_agent_review_performed": false,
+  "research_measurements": 0,
+  "review_kind": "COORDINATOR_CONTRACT_REVIEW_AND_TARGETED_REGRESSION",
+  "unresolved_findings": []
+}

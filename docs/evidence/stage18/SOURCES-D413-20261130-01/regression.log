@@ -1,0 +1,78 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 731: analysis.stage18_pilot_layout_v1
+      Start 733: analysis.stage18_pilot_input_v1
+ 1/31 Test #733: analysis.stage18_pilot_input_v1 ..............   Passed   23.04 sec
+      Start 741: analysis.stage18_retained_layout_replay_v1
+ 2/31 Test #741: analysis.stage18_retained_layout_replay_v1 ...   Passed   40.88 sec
+      Start 710: runner.s180_verified_sources_v1
+ 3/31 Test #710: runner.s180_verified_sources_v1 ..............   Passed    9.43 sec
+      Start 734: analysis.stage18_pilot_stability_v1
+ 4/31 Test #734: analysis.stage18_pilot_stability_v1 ..........   Passed    2.61 sec
+      Start 596: analysis.stage18_zigzag_python
+ 5/31 Test #596: analysis.stage18_zigzag_python ...............   Passed    9.04 sec
+      Start 709: runner.s180_source_provenance_v1
+ 6/31 Test #709: runner.s180_source_provenance_v1 .............   Passed    6.05 sec
+      Start 597: analysis.stage18_byteplanes_python
+ 7/31 Test #597: analysis.stage18_byteplanes_python ...........   Passed    6.26 sec
+      Start 604: analysis.stage18_cold_qualification_pool
+ 8/31 Test #604: analysis.stage18_cold_qualification_pool .....   Passed    4.37 sec
+      Start 602: analysis.stage18_cold_store_v4
+ 9/31 Test #602: analysis.stage18_cold_store_v4 ...............   Passed    2.09 sec
+      Start 603: analysis.stage18_capture_cold_lifecycle
+10/31 Test #603: analysis.stage18_capture_cold_lifecycle ......   Passed    2.49 sec
+      Start 705: runner.s180_plan_prepare_v1
+11/31 Test #705: runner.s180_plan_prepare_v1 ..................   Passed    3.78 sec
+      Start 601: analysis.stage18_cold_store_v3
+12/31 Test #601: analysis.stage18_cold_store_v3 ...............   Passed    1.84 sec
+      Start 600: analysis.stage18_cold_store_v2
+13/31 Test #600: analysis.stage18_cold_store_v2 ...............   Passed    1.96 sec
+      Start 595: analysis.stage18_reference_python
+14/31 Test #731: analysis.stage18_pilot_layout_v1 .............   Passed  114.48 sec
+      Start 730: analysis.stage18_pilot_layout_bounds
+15/31 Test #730: analysis.stage18_pilot_layout_bounds .........   Passed    0.15 sec
+      Start 599: analysis.stage18_cold_store_v1
+16/31 Test #595: analysis.stage18_reference_python ............   Passed    0.81 sec
+      Start 594: analysis.stage18_join_native_python
+17/31 Test #594: analysis.stage18_join_native_python ..........   Passed    0.40 sec
+      Start 735: analysis.stage18_pilot_metadata_audit_v1
+18/31 Test #735: analysis.stage18_pilot_metadata_audit_v1 .....   Passed    0.67 sec
+      Start 592: analysis.stage18_reference_native
+19/31 Test #592: analysis.stage18_reference_native ............   Passed    0.20 sec
+      Start 739: analysis.stage18_control_reader_v1
+20/31 Test #599: analysis.stage18_cold_store_v1 ...............   Passed    1.33 sec
+      Start 591: analysis.stage18_zigzag_native
+21/31 Test #591: analysis.stage18_zigzag_native ...............   Passed    0.13 sec
+      Start 598: analysis.stage18_predictor_native_python
+22/31 Test #739: analysis.stage18_control_reader_v1 ...........   Passed    0.29 sec
+      Start 590: analysis.stage18_byteplanes_native
+23/31 Test #590: analysis.stage18_byteplanes_native ...........   Passed    0.13 sec
+      Start 593: analysis.stage18_join_native
+24/31 Test #598: analysis.stage18_predictor_native_python .....   Passed    0.29 sec
+      Start 589: analysis.stage18_predictor_native
+25/31 Test #593: analysis.stage18_join_native .................   Passed    0.07 sec
+      Start 740: analysis.stage18_native_memory_v1
+26/31 Test #740: analysis.stage18_native_memory_v1 ............   Passed    0.07 sec
+      Start 738: analysis.stage18_control_budget_v1
+27/31 Test #738: analysis.stage18_control_budget_v1 ...........   Passed    0.07 sec
+      Start 737: analysis.stage18_join_reconstruction_v1
+28/31 Test #589: analysis.stage18_predictor_native ............   Passed    0.19 sec
+      Start 736: analysis.stage18_archive_predictor_v1
+29/31 Test #737: analysis.stage18_join_reconstruction_v1 ......   Passed    0.09 sec
+      Start 732: analysis.stage18_pilot_sources_v1
+30/31 Test #736: analysis.stage18_archive_predictor_v1 ........   Passed    0.10 sec
+31/31 Test #732: analysis.stage18_pilot_sources_v1 ............   Passed   38.41 sec
+
+100% tests passed, 0 tests failed out of 31
+
+Label Time Summary:
+analysis     = 252.43 sec*proc (28 tests)
+archive      =  31.77 sec*proc (18 tests)
+control      =   0.29 sec*proc (1 test)
+pilot        = 198.62 sec*proc (9 tests)
+planning     = 178.69 sec*proc (6 tests)
+python       = 270.84 sec*proc (25 tests)
+runner       =  19.26 sec*proc (3 tests)
+schedule     =  38.41 sec*proc (1 test)
+synthetic    = 271.70 sec*proc (31 tests)
+
+Total Test time (real) = 155.09 sec

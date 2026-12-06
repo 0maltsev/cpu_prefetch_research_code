@@ -1,0 +1,139 @@
+{
+  "acceptance": [
+    {
+      "criterion": "Owned custody-readback child and durable matching receipt after actual successful child exit",
+      "evidence": "Positive normal/debug proofs:20 EOF/hash checks, actual waitpid and pinned three-file chain",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Failure containment without cleanup escape or retry; retain FULL and unresolved outcomes",
+      "evidence": "19 focused cases per allocator include entry exception with all ten commits intact, mutations, malformed frames, nonzero exit, timeout and active reserve faults",
+      "status": "Confirmed"
+    },
+    {
+      "criterion": "Native capture/controller exit, physical backend, access and full campaign readiness",
+      "evidence": "Constructed native observations; fixed read-only custody child only; no native capture, stand command, research sources or operational window",
+      "status": "Unverified"
+    }
+  ],
+  "base_revision": "9f8791f",
+  "compatibility_case_counts": [
+    13,
+    12
+  ],
+  "compatibility_registered_suites": 2,
+  "environment": {
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools"
+  },
+  "execution_authority": false,
+  "final_checks": [
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_custody_handoff_v1.py",
+        "--library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so",
+        "--zstd",
+        "/usr/lib/libzstd.so.1.5.7",
+        "--proof",
+        "/home/omaltsev/research/cpu_prefetch_research_code/docs/evidence/stage18/HANDOFF-D430-20261130-01/final-normal-proof.json"
+      ],
+      "elapsed_seconds": 43.539087507999284,
+      "execution_authority": false,
+      "exit_code": 0,
+      "name": "final-normal",
+      "python_debug_allocator": false,
+      "research_measurements": 0,
+      "stand_commands": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_custody_handoff_v1.py",
+        "--library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_predictor_native.so",
+        "--zigzag-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_zigzag_native.so",
+        "--reference-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_native.so",
+        "--join-library",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_join_native.so",
+        "--zstd",
+        "/usr/lib/libzstd.so.1.5.7",
+        "--proof",
+        "/home/omaltsev/research/cpu_prefetch_research_code/docs/evidence/stage18/HANDOFF-D430-20261130-01/final-python-debug-proof.json"
+      ],
+      "elapsed_seconds": 50.31247050899947,
+      "execution_authority": false,
+      "exit_code": 0,
+      "name": "final-python-debug",
+      "python_debug_allocator": true,
+      "research_measurements": 0,
+      "stand_commands": 0
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "build/stage17-s180-native/dev-gcc16",
+        "-V",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_(pilot_checkpoint_v1|cold_qualification_pool)$"
+      ],
+      "elapsed_seconds": 102.53037471099924,
+      "execution_authority": false,
+      "exit_code": 0,
+      "name": "compatibility",
+      "research_measurements": 0,
+      "stand_commands": 0
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+        "--build",
+        "build/stage17-s180-native/dev-gcc16",
+        "--target",
+        "format-check",
+        "protocol-check",
+        "schema-fixture-check",
+        "canonical-check"
+      ],
+      "elapsed_seconds": 9.164205844999742,
+      "exit_code": 0,
+      "name": "final-repository-checks"
+    }
+  ],
+  "independent_agent_review_performed": false,
+  "new_cases_per_allocator": 19,
+  "new_native_sanitizer_claim": false,
+  "new_native_source_changed": false,
+  "operational_window_started": false,
+  "output_schema_mutants_rejected": 5,
+  "python_debug_environment": {
+    "PYTHONDEVMODE": "1",
+    "PYTHONMALLOC": "debug"
+  },
+  "research_measurements": 0,
+  "review": {
+    "findings": [
+      "Child exceptions at fork must unconditionally exit without inherited parent cleanup",
+      "Mutation tests must deliberately change read-only fixture bytes",
+      "Parent independently checks READY resources and guards reopened references through acknowledgment",
+      "Complete original native/callback facts required separately from retained-partial schema acceptance",
+      "Offline record inspection cannot attest live child, native worker or parent exit"
+    ],
+    "reviewer": "Coordinator source/diff and integrated evidence review",
+    "unresolved_implementation_findings": []
+  },
+  "stand_commands": 0
+}

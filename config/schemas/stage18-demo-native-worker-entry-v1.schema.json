@@ -1,0 +1,4402 @@
+{
+  "$defs": {
+    "budgets": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "capture_record_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "checkpoint_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "checkpoint_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "feedback_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "feedback_receipt_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "finalization_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ledger_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximum_input_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximum_input_nodes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximum_shared_mapping_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximum_vector_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        },
+        "setup_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "source_loading_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "total_output_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "worker_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "worker_output_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "maximum_input_bytes",
+        "maximum_input_nodes",
+        "maximum_shared_mapping_bytes",
+        "maximum_vector_bytes",
+        "total_output_bytes",
+        "attempt_bytes",
+        "capture_record_bytes",
+        "ledger_bytes",
+        "worker_output_bytes",
+        "checkpoint_bytes",
+        "feedback_receipt_bytes",
+        "setup_ns",
+        "source_loading_ns",
+        "worker_ns",
+        "checkpoint_ns",
+        "feedback_ns",
+        "finalization_ns",
+        "publication"
+      ],
+      "type": "object"
+    },
+    "context": {
+      "additionalProperties": false,
+      "properties": {
+        "boot_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "channels": {
+          "additionalProperties": false,
+          "properties": {
+            "checkpoint_descriptor": {
+              "maximum": 2147483647,
+              "minimum": 3,
+              "type": "integer"
+            },
+            "controller_pid": {
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "source_descriptor": {
+              "maximum": 2147483647,
+              "minimum": 3,
+              "type": "integer"
+            },
+            "start_descriptor": {
+              "maximum": 2147483647,
+              "minimum": 3,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "source_descriptor",
+            "checkpoint_descriptor",
+            "start_descriptor",
+            "controller_pid"
+          ],
+          "type": "object"
+        },
+        "execution_admission_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "expires_at_epoch_seconds": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "issued_at_epoch_seconds": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "output_directory": {
+          "$ref": "#/$defs/output"
+        },
+        "program_scope": {
+          "$ref": "#/$defs/program"
+        },
+        "readiness_scope": {
+          "const": "D463-DEMO360-SCOPED-READY-v1"
+        },
+        "request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-native-worker-context/1"
+        },
+        "startup_deadline_monotonic_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "synthetic_test_only": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_sha256",
+        "execution_admission_sha256",
+        "readiness_scope",
+        "issued_at_epoch_seconds",
+        "expires_at_epoch_seconds",
+        "boot_id",
+        "output_directory",
+        "channels",
+        "program_scope",
+        "startup_deadline_monotonic_ns",
+        "synthetic_test_only"
+      ],
+      "type": "object"
+    },
+    "custody": {
+      "additionalProperties": false,
+      "properties": {
+        "governance_sha256": {
+          "const": "e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef0956659212e7"
+        },
+        "storage_policy_sha256": {
+          "const": "7e221cd4b3c588eac0bbfbef3040ca30b4ae1f38b3c313b3a7156b4c5dae0f4f"
+        },
+        "store_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "store_scope_sha256",
+        "storage_policy_sha256",
+        "governance_sha256"
+      ],
+      "type": "object"
+    },
+    "declaration": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_generation_verified": {
+          "const": false,
+          "type": "boolean"
+        },
+        "approved_method_contract_sha256": {
+          "const": "0838ca465808c909f6640b55731655754168d655ca1f23b53f37ce3a39ce276b"
+        },
+        "approved_selector_sha256": {
+          "const": "e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef0956659212e7"
+        },
+        "block_inputs": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/declaration_candidate_block"
+                },
+                {
+                  "properties": {
+                    "block_id": {
+                      "const": "S18-DEMO-001"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/declaration_candidate_block"
+                },
+                {
+                  "properties": {
+                    "block_id": {
+                      "const": "S18-DEMO-002"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "type": "array"
+        },
+        "block_role": {
+          "const": "EXPLORATORY_DEMO"
+        },
+        "build_id": {
+          "maxLength": 48,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,47}$",
+          "type": "string"
+        },
+        "campaign_plan_selected": {
+          "const": false,
+          "type": "boolean"
+        },
+        "captures": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_L2_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_L2_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_L2_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_LLC_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_LLC_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_LLC_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_BEYOND_LLC_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_BEYOND_LLC_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_BEYOND_LLC_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_L2_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_L2_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_L2_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_LLC_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_LLC_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_LLC_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_BEYOND_LLC_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_BEYOND_LLC_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_BEYOND_LLC_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "measurement_ns": {
+                      "const": 1000000000
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              }
+            ],
+            "properties": {
+              "arena_namespace": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "block_id": {
+                "enum": [
+                  "S18-DEMO-001",
+                  "S18-DEMO-002"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "cell_ordinal": {
+                "maximum": 179,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "context_id": {
+                "enum": [
+                  "NEAR_L2_L025",
+                  "NEAR_L2_L050",
+                  "NEAR_L2_L075",
+                  "NEAR_LLC_L025",
+                  "NEAR_LLC_L050",
+                  "NEAR_LLC_L075",
+                  "NEAR_BEYOND_LLC_L025",
+                  "NEAR_BEYOND_LLC_L050",
+                  "NEAR_BEYOND_LLC_L075",
+                  "FAR_L2_L025",
+                  "FAR_L2_L050",
+                  "FAR_L2_L075",
+                  "FAR_LLC_L025",
+                  "FAR_LLC_L050",
+                  "FAR_LLC_L075",
+                  "FAR_BEYOND_LLC_L025",
+                  "FAR_BEYOND_LLC_L050",
+                  "FAR_BEYOND_LLC_L075"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "execution_ordinal": {
+                "maximum": 359,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "load_level": {
+                "enum": [
+                  "L025",
+                  "L050",
+                  "L075"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "measurement_ns": {
+                "const": 1000000000
+              },
+              "native_layout": {
+                "type": "null"
+              },
+              "native_phase_windows": {
+                "items": false,
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/declaration_native_phase_window"
+                      },
+                      {
+                        "properties": {
+                          "phase": {
+                            "const": "warmup"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/declaration_native_phase_window"
+                      },
+                      {
+                        "properties": {
+                          "phase": {
+                            "const": "measurement"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "type": "array"
+              },
+              "node_order_namespace": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "package": {
+                "enum": [
+                  "R0",
+                  "R1",
+                  "R2",
+                  "L0",
+                  "L1"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "placement": {
+                "enum": [
+                  "NEAR",
+                  "FAR"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "repetition_ordinal": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "requested_geometry": {
+                "type": "null"
+              },
+              "requested_hardware_state": {
+                "enum": [
+                  "H0",
+                  "H1"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "run_id": {
+                "maxLength": 44,
+                "minLength": 44,
+                "pattern": "^R[A-Za-z0-9_-]{43}$",
+                "type": "string"
+              },
+              "run_identity": {
+                "additionalProperties": false,
+                "properties": {
+                  "block_id": {
+                    "enum": [
+                      "S18-DEMO-001",
+                      "S18-DEMO-002"
+                    ],
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "block_role": {
+                    "const": "EXPLORATORY_DEMO"
+                  },
+                  "build_id": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,47}$",
+                    "type": "string"
+                  },
+                  "hardware_whole_plot": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "load_level": {
+                    "enum": [
+                      "L025",
+                      "L050",
+                      "L075"
+                    ],
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "package": {
+                    "enum": [
+                      "R0",
+                      "R1",
+                      "R2",
+                      "L0",
+                      "L1"
+                    ],
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "placement": {
+                    "enum": [
+                      "NEAR",
+                      "FAR"
+                    ],
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "platform_id": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,47}$",
+                    "type": "string"
+                  },
+                  "protocol_version": {
+                    "const": "2.0.0-pre.3"
+                  },
+                  "stage": {
+                    "const": "STAGE18_EXPLORATORY_DEMO"
+                  },
+                  "within_cell_run_ordinal": {
+                    "const": 0
+                  },
+                  "working_set_class": {
+                    "enum": [
+                      "L2_RESIDENT",
+                      "LLC_RESIDENT",
+                      "BEYOND_LLC"
+                    ],
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "protocol_version",
+                  "stage",
+                  "platform_id",
+                  "build_id",
+                  "block_id",
+                  "block_role",
+                  "hardware_whole_plot",
+                  "package",
+                  "placement",
+                  "working_set_class",
+                  "load_level",
+                  "within_cell_run_ordinal"
+                ],
+                "type": "object"
+              },
+              "shared_context_ordinal": {
+                "maximum": 11,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "temporal_block_ordinal": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "verified_geometry": {
+                "type": "null"
+              },
+              "verified_hardware_state": {
+                "type": "null"
+              },
+              "warmup_ns": {
+                "const": 5000000000
+              },
+              "warmup_regime": {
+                "const": "EXPLORATORY_FIXED_5S"
+              },
+              "warmup_run_id": {
+                "maxLength": 44,
+                "minLength": 44,
+                "pattern": "^R[A-Za-z0-9_-]{43}$",
+                "type": "string"
+              },
+              "whole_plot_ordinal": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "working_set_class": {
+                "enum": [
+                  "L2_RESIDENT",
+                  "LLC_RESIDENT",
+                  "BEYOND_LLC"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "execution_ordinal",
+              "cell_ordinal",
+              "temporal_block_ordinal",
+              "block_id",
+              "repetition_ordinal",
+              "whole_plot_ordinal",
+              "requested_hardware_state",
+              "verified_hardware_state",
+              "package",
+              "placement",
+              "working_set_class",
+              "load_level",
+              "context_id",
+              "run_id",
+              "warmup_run_id",
+              "run_identity",
+              "shared_context_ordinal",
+              "arena_namespace",
+              "node_order_namespace",
+              "warmup_ns",
+              "measurement_ns",
+              "warmup_regime",
+              "native_phase_windows",
+              "requested_geometry",
+              "verified_geometry",
+              "native_layout"
+            ],
+            "type": "object"
+          },
+          "maxItems": 360,
+          "minItems": 360,
+          "type": "array"
+        },
+        "declaration_id": {
+          "maxLength": 48,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,47}$",
+          "type": "string"
+        },
+        "demo_interpretation": {
+          "additionalProperties": false,
+          "properties": {
+            "confirmatory_or_training_validation_credit": {
+              "const": false
+            },
+            "formal_d402_qualification_permitted": {
+              "const": false
+            },
+            "labelled_summaries_only_after_integrity_and_custody": {
+              "const": true
+            },
+            "low_or_undefined_neff_is_informational": {
+              "const": true
+            }
+          },
+          "required": [
+            "low_or_undefined_neff_is_informational",
+            "formal_d402_qualification_permitted",
+            "confirmatory_or_training_validation_credit",
+            "labelled_summaries_only_after_integrity_and_custody"
+          ],
+          "type": "object"
+        },
+        "execution_authority": {
+          "const": false,
+          "type": "boolean"
+        },
+        "hardware_state_verified": {
+          "const": false,
+          "type": "boolean"
+        },
+        "independent_review_verified": {
+          "const": false,
+          "type": "boolean"
+        },
+        "launch_ready": {
+          "const": false,
+          "type": "boolean"
+        },
+        "measurement_authority": {
+          "const": false,
+          "type": "boolean"
+        },
+        "measurement_cohort": {
+          "const": "Preserve all accepted arrivals scheduled in the fixed measurement phase, including normally drained completions; no Q16b completion-interval counting filter is applied to latency observations."
+        },
+        "method_id": {
+          "const": "D463-D464-EXPLORATORY-DEMO-PROSPECTIVE-INPUT-v1"
+        },
+        "minimum_windows_and_recovery_ns": {
+          "const": 2400000000000
+        },
+        "namespace_consumed": {
+          "const": false,
+          "type": "boolean"
+        },
+        "namespace_reservation_verified": {
+          "const": false,
+          "type": "boolean"
+        },
+        "native_input_adapter_implemented": {
+          "const": false,
+          "type": "boolean"
+        },
+        "native_layouts_verified": {
+          "const": false,
+          "type": "boolean"
+        },
+        "operational_cap_ns": {
+          "const": 345600000000000
+        },
+        "operational_window_started": {
+          "const": false,
+          "type": "boolean"
+        },
+        "phase18_authority": {
+          "const": false,
+          "type": "boolean"
+        },
+        "physical_sources_generated": {
+          "const": false,
+          "type": "boolean"
+        },
+        "platform_id": {
+          "maxLength": 48,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,47}$",
+          "type": "string"
+        },
+        "randomization": {
+          "additionalProperties": false,
+          "properties": {
+            "algorithm": {
+              "const": "PHILOX-U64-REJECTION-FISHER-YATES-AND-FIRST-ORDER-BIT-v1"
+            },
+            "cell_orders_by_block": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "block_id": {
+                    "enum": [
+                      "S18-DEMO-001",
+                      "S18-DEMO-002"
+                    ]
+                  },
+                  "cell_orders": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "H0": {
+                        "items": {
+                          "enum": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            36,
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44,
+                            45,
+                            46,
+                            47,
+                            48,
+                            49,
+                            50,
+                            51,
+                            52,
+                            53,
+                            72,
+                            73,
+                            74,
+                            75,
+                            76,
+                            77,
+                            78,
+                            79,
+                            80,
+                            81,
+                            82,
+                            83,
+                            84,
+                            85,
+                            86,
+                            87,
+                            88,
+                            89,
+                            108,
+                            109,
+                            110,
+                            111,
+                            112,
+                            113,
+                            114,
+                            115,
+                            116,
+                            117,
+                            118,
+                            119,
+                            120,
+                            121,
+                            122,
+                            123,
+                            124,
+                            125,
+                            144,
+                            145,
+                            146,
+                            147,
+                            148,
+                            149,
+                            150,
+                            151,
+                            152,
+                            153,
+                            154,
+                            155,
+                            156,
+                            157,
+                            158,
+                            159,
+                            160,
+                            161
+                          ],
+                          "type": "integer"
+                        },
+                        "maxItems": 90,
+                        "minItems": 90,
+                        "type": "array",
+                        "uniqueItems": true
+                      },
+                      "H1": {
+                        "items": {
+                          "enum": [
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            24,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            54,
+                            55,
+                            56,
+                            57,
+                            58,
+                            59,
+                            60,
+                            61,
+                            62,
+                            63,
+                            64,
+                            65,
+                            66,
+                            67,
+                            68,
+                            69,
+                            70,
+                            71,
+                            90,
+                            91,
+                            92,
+                            93,
+                            94,
+                            95,
+                            96,
+                            97,
+                            98,
+                            99,
+                            100,
+                            101,
+                            102,
+                            103,
+                            104,
+                            105,
+                            106,
+                            107,
+                            126,
+                            127,
+                            128,
+                            129,
+                            130,
+                            131,
+                            132,
+                            133,
+                            134,
+                            135,
+                            136,
+                            137,
+                            138,
+                            139,
+                            140,
+                            141,
+                            142,
+                            143,
+                            162,
+                            163,
+                            164,
+                            165,
+                            166,
+                            167,
+                            168,
+                            169,
+                            170,
+                            171,
+                            172,
+                            173,
+                            174,
+                            175,
+                            176,
+                            177,
+                            178,
+                            179
+                          ],
+                          "type": "integer"
+                        },
+                        "maxItems": 90,
+                        "minItems": 90,
+                        "type": "array",
+                        "uniqueItems": true
+                      }
+                    },
+                    "required": [
+                      "H0",
+                      "H1"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "block_id",
+                  "cell_orders"
+                ],
+                "type": "object"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "first_block_order_bit": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "namespaces": {
+              "items": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 5,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "whole_plot_order_namespace": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "algorithm",
+            "whole_plot_order_namespace",
+            "first_block_order_bit",
+            "namespaces",
+            "cell_orders_by_block"
+          ],
+          "type": "object"
+        },
+        "randomization_provenance_verified": {
+          "const": false,
+          "type": "boolean"
+        },
+        "run_id_encoding": {
+          "additionalProperties": false,
+          "properties": {
+            "aliases": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "execution_ordinal": {
+                    "maximum": 359,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "full_run_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "phase": {
+                    "enum": [
+                      "warmup",
+                      "measurement"
+                    ]
+                  },
+                  "run_id": {
+                    "maxLength": 44,
+                    "minLength": 44,
+                    "pattern": "^R[A-Za-z0-9_-]{43}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "execution_ordinal",
+                  "phase",
+                  "run_id",
+                  "full_run_id"
+                ],
+                "type": "object"
+              },
+              "maxItems": 720,
+              "minItems": 720,
+              "type": "array"
+            },
+            "encoding_id": {
+              "const": "SHA256-FULL-IDENTITY-BASE64URL44-v1"
+            },
+            "full_identity_declaration_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "encoding_id",
+            "full_identity_declaration_sha256",
+            "aliases"
+          ],
+          "type": "object"
+        },
+        "schedules": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_L2_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_L2_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_L2_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_LLC_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_LLC_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_LLC_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_BEYOND_LLC_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_BEYOND_LLC_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_BEYOND_LLC_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "placement": {
+                      "const": "NEAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_L2_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_L2_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_L2_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "L2_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_LLC_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_LLC_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_LLC_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "LLC_RESIDENT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_BEYOND_LLC_L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_BEYOND_LLC_L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_BEYOND_LLC_L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    },
+                    "placement": {
+                      "const": "FAR"
+                    },
+                    "working_set_class": {
+                      "const": "BEYOND_LLC"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "phase": {
+                      "const": "warmup"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 5000000000
+                    },
+                    "duration_ticks": {
+                      "const": 5000000000000
+                    },
+                    "seed_role": {
+                      "const": "WARMUP"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "seed_role": {
+                      "const": "PILOT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_L2_L025"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_L2_L050"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_L2_L075"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_LLC_L025"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_LLC_L050"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_LLC_L075"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_BEYOND_LLC_L025"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_BEYOND_LLC_L050"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "NEAR_BEYOND_LLC_L075"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_L2_L025"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_L2_L050"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_L2_L075"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_LLC_L025"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_LLC_L050"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_LLC_L075"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_BEYOND_LLC_L025"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_BEYOND_LLC_L050"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "context_id": {
+                      "const": "FAR_BEYOND_LLC_L075"
+                    },
+                    "phase": {
+                      "const": "measurement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "duration_ns": {
+                      "const": 1000000000
+                    },
+                    "duration_ticks": {
+                      "const": 1000000000000
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L025"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "nominal_rate_events_per_second": {
+                      "const": {
+                        "denominator": 4,
+                        "numerator": 1670571
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L050"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "nominal_rate_events_per_second": {
+                      "const": {
+                        "denominator": 2,
+                        "numerator": 1670571
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "load_level": {
+                      "const": "L075"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "nominal_rate_events_per_second": {
+                      "const": {
+                        "denominator": 4,
+                        "numerator": 5011713
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "properties": {
+              "artifact_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "block_id": {
+                "enum": [
+                  "S18-DEMO-001",
+                  "S18-DEMO-002"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "canonical_sha256": {
+                "type": "null"
+              },
+              "context_id": {
+                "enum": [
+                  "NEAR_L2_L025",
+                  "NEAR_L2_L050",
+                  "NEAR_L2_L075",
+                  "NEAR_LLC_L025",
+                  "NEAR_LLC_L050",
+                  "NEAR_LLC_L075",
+                  "NEAR_BEYOND_LLC_L025",
+                  "NEAR_BEYOND_LLC_L050",
+                  "NEAR_BEYOND_LLC_L075",
+                  "FAR_L2_L025",
+                  "FAR_L2_L050",
+                  "FAR_L2_L075",
+                  "FAR_LLC_L025",
+                  "FAR_LLC_L050",
+                  "FAR_LLC_L075",
+                  "FAR_BEYOND_LLC_L025",
+                  "FAR_BEYOND_LLC_L050",
+                  "FAR_BEYOND_LLC_L075"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "duration_ns": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "duration_ticks": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "horizon_ticks": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "load_level": {
+                "enum": [
+                  "L025",
+                  "L050",
+                  "L075"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maximum_offered_count": {
+                "maximum": 576460752303423487,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "namespace_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "nominal_rate_events_per_second": {
+                "additionalProperties": false,
+                "properties": {
+                  "denominator": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "numerator": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "denominator",
+                  "numerator"
+                ],
+                "type": "object"
+              },
+              "offered_count": {
+                "type": "null"
+              },
+              "origin_ticks": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "parent_namespace_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "payload_ceiling_bytes": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "phase": {
+                "enum": [
+                  "warmup",
+                  "measurement"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "placement": {
+                "enum": [
+                  "NEAR",
+                  "FAR"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "seed_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "seed_role": {
+                "enum": [
+                  "WARMUP",
+                  "PILOT"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "source_artifact_format": {
+                "const": "SCHEDULE-ABS-U64BE-v1"
+              },
+              "source_ordinal": {
+                "maximum": 71,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "working_set_class": {
+                "enum": [
+                  "L2_RESIDENT",
+                  "LLC_RESIDENT",
+                  "BEYOND_LLC"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "source_ordinal",
+              "block_id",
+              "context_id",
+              "placement",
+              "working_set_class",
+              "load_level",
+              "phase",
+              "namespace_id",
+              "parent_namespace_id",
+              "seed_id",
+              "artifact_id",
+              "source_artifact_format",
+              "seed_role",
+              "nominal_rate_events_per_second",
+              "origin_ticks",
+              "horizon_ticks",
+              "duration_ticks",
+              "duration_ns",
+              "maximum_offered_count",
+              "payload_ceiling_bytes",
+              "offered_count",
+              "canonical_sha256"
+            ],
+            "type": "object"
+          },
+          "maxItems": 72,
+          "minItems": 72,
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-demo-input-declaration/1"
+        },
+        "seed_role_disjointness_verified": {
+          "const": false,
+          "type": "boolean"
+        },
+        "shared_contexts": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "arena_namespace": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "arena_seed_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "block_id": {
+                "enum": [
+                  "S18-DEMO-001",
+                  "S18-DEMO-002"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "node_order_artifact": {
+                "type": "null"
+              },
+              "node_order_namespace": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "node_order_seed_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "placement": {
+                "enum": [
+                  "NEAR",
+                  "FAR"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "requested_geometry": {
+                "type": "null"
+              },
+              "shared_context_ordinal": {
+                "maximum": 11,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "verified_geometry": {
+                "type": "null"
+              },
+              "working_set_class": {
+                "enum": [
+                  "L2_RESIDENT",
+                  "LLC_RESIDENT",
+                  "BEYOND_LLC"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "shared_context_ordinal",
+              "block_id",
+              "placement",
+              "working_set_class",
+              "arena_namespace",
+              "node_order_namespace",
+              "arena_seed_id",
+              "node_order_seed_id",
+              "requested_geometry",
+              "verified_geometry",
+              "node_order_artifact"
+            ],
+            "type": "object"
+          },
+          "maxItems": 12,
+          "minItems": 12,
+          "type": "array"
+        },
+        "source_bytes_verified": {
+          "const": false,
+          "type": "boolean"
+        },
+        "source_ceiling_model": {
+          "additionalProperties": false,
+          "properties": {
+            "all_retained_vector_load_peak_bytes": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "basis": {
+              "const": "ALL_DECLARED_SCHEDULE_VECTORS_RETAINED_WITH_16N_TRANSIENT_LOAD_MODEL"
+            },
+            "fixed_loader_state_and_other_memory_included": {
+              "const": false,
+              "type": "boolean"
+            },
+            "one_pair_vector_load_peak_bytes": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "payload_bytes": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "whole_process_memory_qualified": {
+              "const": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "basis",
+            "payload_bytes",
+            "all_retained_vector_load_peak_bytes",
+            "one_pair_vector_load_peak_bytes",
+            "fixed_loader_state_and_other_memory_included",
+            "whole_process_memory_qualified"
+          ],
+          "type": "object"
+        },
+        "source_count_basis": {
+          "const": "PROSPECTIVE_CEILINGS_ONLY"
+        },
+        "source_generation_authority": {
+          "const": false,
+          "type": "boolean"
+        },
+        "source_limits": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "block_id": {
+                "enum": [
+                  "S18-DEMO-001",
+                  "S18-DEMO-002"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "context_id": {
+                "enum": [
+                  "NEAR_L2_L025",
+                  "NEAR_L2_L050",
+                  "NEAR_L2_L075",
+                  "NEAR_LLC_L025",
+                  "NEAR_LLC_L050",
+                  "NEAR_LLC_L075",
+                  "NEAR_BEYOND_LLC_L025",
+                  "NEAR_BEYOND_LLC_L050",
+                  "NEAR_BEYOND_LLC_L075",
+                  "FAR_L2_L025",
+                  "FAR_L2_L050",
+                  "FAR_L2_L075",
+                  "FAR_LLC_L025",
+                  "FAR_LLC_L050",
+                  "FAR_LLC_L075",
+                  "FAR_BEYOND_LLC_L025",
+                  "FAR_BEYOND_LLC_L050",
+                  "FAR_BEYOND_LLC_L075"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maximum_offered_count": {
+                "maximum": 576460752303423487,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "origin_ticks": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "phase": {
+                "enum": [
+                  "warmup",
+                  "measurement"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "block_id",
+              "context_id",
+              "maximum_offered_count",
+              "origin_ticks",
+              "phase"
+            ],
+            "type": "object"
+          },
+          "maxItems": 72,
+          "minItems": 72,
+          "type": "array"
+        },
+        "source_tick_domain": {
+          "const": "LOGICAL_PICOSECONDS_NOT_HARDWARE_TSC"
+        },
+        "storage_policy_selected": {
+          "const": false,
+          "type": "boolean"
+        },
+        "verified_tsc_hz": {
+          "type": "null"
+        },
+        "whole_operational_eta_qualified": {
+          "const": false,
+          "type": "boolean"
+        },
+        "whole_plots": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "block_id": {
+                "enum": [
+                  "S18-DEMO-001",
+                  "S18-DEMO-002"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "first_execution_ordinal": {
+                "maximum": 359,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "recovery_before_ns": {
+                "const": 60000000000
+              },
+              "requested_hardware_state": {
+                "enum": [
+                  "H0",
+                  "H1"
+                ],
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "verified_hardware_state": {
+                "type": "null"
+              },
+              "whole_plot_ordinal": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "whole_plot_ordinal",
+              "block_id",
+              "requested_hardware_state",
+              "verified_hardware_state",
+              "recovery_before_ns",
+              "first_execution_ordinal"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "whole_resource_profile_qualified": {
+          "const": false,
+          "type": "boolean"
+        },
+        "window_end_monotonic_ns": {
+          "type": "null"
+        },
+        "window_start_monotonic_ns": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "schema_version",
+        "method_id",
+        "approved_selector_sha256",
+        "approved_method_contract_sha256",
+        "declaration_id",
+        "platform_id",
+        "build_id",
+        "block_role",
+        "block_inputs",
+        "source_limits",
+        "captures",
+        "shared_contexts",
+        "schedules",
+        "whole_plots",
+        "source_count_basis",
+        "source_tick_domain",
+        "verified_tsc_hz",
+        "source_ceiling_model",
+        "minimum_windows_and_recovery_ns",
+        "operational_cap_ns",
+        "measurement_cohort",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns",
+        "campaign_plan_selected",
+        "randomization_provenance_verified",
+        "seed_role_disjointness_verified",
+        "namespace_reservation_verified",
+        "namespace_consumed",
+        "physical_sources_generated",
+        "source_bytes_verified",
+        "accepted_generation_verified",
+        "native_input_adapter_implemented",
+        "native_layouts_verified",
+        "hardware_state_verified",
+        "whole_operational_eta_qualified",
+        "whole_resource_profile_qualified",
+        "storage_policy_selected",
+        "independent_review_verified",
+        "operational_window_started",
+        "launch_ready",
+        "source_generation_authority",
+        "measurement_authority",
+        "execution_authority",
+        "phase18_authority",
+        "run_id_encoding",
+        "randomization",
+        "demo_interpretation"
+      ],
+      "title": "Prospective D402 compact opaque row IDs and complete full-identity manifest; no execution authority",
+      "type": "object"
+    },
+    "declaration_candidate_block": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "enum": [
+            "S18-DEMO-001",
+            "S18-DEMO-002"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "seed_hex": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block_id",
+        "seed_hex"
+      ],
+      "type": "object"
+    },
+    "declaration_native_phase_window": {
+      "additionalProperties": false,
+      "properties": {
+        "count_ceiling": {
+          "maximum": 576460752303423487,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "duration_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offered_count": {
+          "type": "null"
+        },
+        "phase": {
+          "enum": [
+            "warmup",
+            "measurement"
+          ],
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "producer_attempt_limit": {
+          "type": "null"
+        },
+        "raw_capacity_rows": {
+          "type": "null"
+        },
+        "source_artifact": {
+          "type": "null"
+        },
+        "source_horizon_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_ordinal": {
+          "maximum": 71,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_origin_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "phase",
+        "source_ordinal",
+        "duration_ticks",
+        "source_origin_ticks",
+        "source_horizon_ticks",
+        "count_ceiling",
+        "offered_count",
+        "source_artifact",
+        "producer_attempt_limit",
+        "raw_capacity_rows"
+      ],
+      "type": "object"
+    },
+    "entry": {
+      "additionalProperties": false,
+      "properties": {
+        "admission_signature_verified_by_worker": {
+          "const": false
+        },
+        "context_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_admission_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "final_custody_verified": {
+          "const": false
+        },
+        "native_process_exit_verified": {
+          "const": false
+        },
+        "observed_boot_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "observed_controller_pid": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "observed_native_pid": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "observed_output_directory": {
+          "$ref": "#/$defs/output"
+        },
+        "observed_worker_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "observed_worker_size_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "profile": {
+          "const": "STAGE18-DEMO360-ENCODED-NATIVE-WORKER-v1"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-native-worker-entry/1"
+        },
+        "source_revision": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "store_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "synthetic_test_only": {
+          "type": "boolean"
+        },
+        "waiting_for_parent_start_grant": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "profile",
+        "request_sha256",
+        "context_sha256",
+        "program_scope_sha256",
+        "execution_admission_sha256",
+        "store_scope_sha256",
+        "source_revision",
+        "observed_worker_sha256",
+        "observed_worker_size_bytes",
+        "observed_boot_id",
+        "observed_native_pid",
+        "observed_controller_pid",
+        "observed_output_directory",
+        "synthetic_test_only",
+        "waiting_for_parent_start_grant",
+        "admission_signature_verified_by_worker",
+        "native_process_exit_verified",
+        "final_custody_verified",
+        "execution_authority"
+      ],
+      "type": "object"
+    },
+    "family": {
+      "additionalProperties": false,
+      "description": "Exploratory demo cold exact metadata; no worker, hardware or experiment authority.",
+      "properties": {
+        "capacity_policy": {
+          "enum": [
+            "PRESERVE_REQUESTED_BOUNDS",
+            "TIGHT_EXACT_COUNTS_V1"
+          ]
+        },
+        "ceiling_request": {
+          "$ref": "#/$defs/family_ceiling_request"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-exact-demo-family-input/1"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "source_bindings": {
+          "items": {
+            "$ref": "#/$defs/family_exact_source"
+          },
+          "maxItems": 72,
+          "minItems": 72,
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "capacity_policy",
+        "ceiling_request",
+        "source_bank_report_sha256",
+        "source_bindings"
+      ],
+      "type": "object"
+    },
+    "family_capture": {
+      "additionalProperties": false,
+      "properties": {
+        "barrier_poll_limit": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "block_ordinal": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cell_ordinal": {
+          "maximum": 179,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "execution_ordinal": {
+          "maximum": 359,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hardware": {
+          "$ref": "#/$defs/family_hardware"
+        },
+        "measurement_ns": {
+          "const": 1000000000
+        },
+        "monitoring": {
+          "$ref": "#/$defs/family_monitoring"
+        },
+        "package": {
+          "enum": [
+            "R0",
+            "R1",
+            "R2",
+            "L0",
+            "L1"
+          ]
+        },
+        "phases": {
+          "items": {
+            "$ref": "#/$defs/family_phase"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "requested_hardware_state": {
+          "enum": [
+            "H0",
+            "H1"
+          ]
+        },
+        "resources": {
+          "$ref": "#/$defs/family_resources"
+        },
+        "run_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "shared_context_ordinal": {
+          "maximum": 11,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "warmup_ns": {
+          "const": 5000000000
+        },
+        "warmup_run_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "execution_ordinal",
+        "block_ordinal",
+        "cell_ordinal",
+        "shared_context_ordinal",
+        "package",
+        "requested_hardware_state",
+        "run_id",
+        "warmup_run_id",
+        "warmup_ns",
+        "measurement_ns",
+        "resources",
+        "monitoring",
+        "hardware",
+        "phases",
+        "barrier_poll_limit"
+      ],
+      "type": "object"
+    },
+    "family_ceiling_request": {
+      "additionalProperties": false,
+      "properties": {
+        "approved_method_contract_sha256": {
+          "const": "0838ca465808c909f6640b55731655754168d655ca1f23b53f37ce3a39ce276b"
+        },
+        "approved_selector_sha256": {
+          "const": "e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef0956659212e7"
+        },
+        "captures": {
+          "items": {
+            "$ref": "#/$defs/family_capture"
+          },
+          "maxItems": 360,
+          "minItems": 360,
+          "type": "array"
+        },
+        "contexts": {
+          "items": {
+            "$ref": "#/$defs/family_context"
+          },
+          "maxItems": 12,
+          "minItems": 12,
+          "type": "array"
+        },
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "demo_first_hardware_state": {
+          "enum": [
+            "H0",
+            "H1"
+          ]
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-demo-native-layout-request/1"
+        },
+        "source_count_basis": {
+          "const": "PROSPECTIVE_CEILINGS_ONLY"
+        }
+      },
+      "required": [
+        "schema_version",
+        "approved_selector_sha256",
+        "approved_method_contract_sha256",
+        "declaration_sha256",
+        "source_count_basis",
+        "contexts",
+        "captures",
+        "demo_first_hardware_state"
+      ],
+      "type": "object"
+    },
+    "family_context": {
+      "additionalProperties": false,
+      "properties": {
+        "arena_namespace": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "block_ordinal": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "node_order_namespace": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "placement": {
+          "enum": [
+            "NEAR",
+            "FAR"
+          ]
+        },
+        "r2_distance": {
+          "additionalProperties": false,
+          "properties": {
+            "cache_lines": {
+              "maximum": 18446744073709551615,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "calibration_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cache_lines",
+            "calibration_sha256"
+          ],
+          "type": "object"
+        },
+        "requested_geometry": {
+          "$ref": "#/$defs/family_geometry"
+        },
+        "seed_hex": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "shared_context_ordinal": {
+          "maximum": 11,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "working_set_class": {
+          "enum": [
+            "L2_RESIDENT",
+            "LLC_RESIDENT",
+            "BEYOND_LLC"
+          ]
+        }
+      },
+      "required": [
+        "shared_context_ordinal",
+        "block_ordinal",
+        "seed_hex",
+        "placement",
+        "working_set_class",
+        "arena_namespace",
+        "node_order_namespace",
+        "requested_geometry",
+        "r2_distance"
+      ],
+      "type": "object"
+    },
+    "family_exact_source": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "canonical_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "horizon_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "namespace_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "offered_count": {
+          "maximum": 576460752303423487,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "origin_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "size_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_ordinal": {
+          "maximum": 71,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_ordinal",
+        "artifact_id",
+        "namespace_id",
+        "canonical_sha256",
+        "offered_count",
+        "size_bytes",
+        "origin_ticks",
+        "horizon_ticks"
+      ],
+      "type": "object"
+    },
+    "family_geometry": {
+      "additionalProperties": false,
+      "properties": {
+        "base_page_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "cache_line_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "capacity": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "consumer_cpu": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "consumer_node": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "producer_cpu": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "producer_node": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shared_node": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "capacity",
+        "cache_line_bytes",
+        "base_page_bytes",
+        "producer_cpu",
+        "consumer_cpu",
+        "producer_node",
+        "consumer_node",
+        "shared_node"
+      ],
+      "type": "object"
+    },
+    "family_hardware": {
+      "additionalProperties": false,
+      "properties": {
+        "declared_prestate": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "cpu": {
+                "maximum": 4294967295,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "value": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "cpu",
+              "value"
+            ],
+            "type": "object"
+          },
+          "maxItems": 1024,
+          "minItems": 1,
+          "type": "array"
+        },
+        "identity": {
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "model": {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "family",
+            "model"
+          ],
+          "type": "object"
+        },
+        "software_prefetch_mapping_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "identity",
+        "declared_prestate",
+        "software_prefetch_mapping_id"
+      ],
+      "type": "object"
+    },
+    "family_monitoring": {
+      "additionalProperties": false,
+      "properties": {
+        "control_region_index": {
+          "maximum": 8,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "counter_limits": {
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "involuntary_switches": {
+                  "anyOf": [
+                    {
+                      "maximum": 18446744073709551615,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "major_faults": {
+                  "anyOf": [
+                    {
+                      "maximum": 18446744073709551615,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "minor_faults": {
+                  "anyOf": [
+                    {
+                      "maximum": 18446744073709551615,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "voluntary_switches": {
+                  "anyOf": [
+                    {
+                      "maximum": 18446744073709551615,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "minor_faults",
+                "major_faults",
+                "voluntary_switches",
+                "involuntary_switches"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "during_first_page": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        },
+        "during_offset_ticks": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "during_page_count": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        },
+        "environment_sources": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "byte_capacity": {
+                "maximum": 18446744073709551615,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "chunk_bytes": {
+                "maximum": 18446744073709551615,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "max_data_reads": {
+                "maximum": 18446744073709551615,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "path": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "requested": {
+                "items": {
+                  "type": "boolean"
+                },
+                "maxItems": 6,
+                "minItems": 6,
+                "type": "array"
+              }
+            },
+            "required": [
+              "path",
+              "byte_capacity",
+              "chunk_bytes",
+              "max_data_reads",
+              "requested"
+            ],
+            "type": "object"
+          },
+          "maxItems": 1024,
+          "type": "array"
+        },
+        "observer_wait_poll_limit": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "during_first_page",
+        "during_page_count",
+        "during_offset_ticks",
+        "observer_wait_poll_limit",
+        "control_region_index",
+        "counter_limits",
+        "environment_sources"
+      ],
+      "type": "object"
+    },
+    "family_phase": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_poll_limit": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "count_ceiling": {
+          "maximum": 576460752303423487,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "drain_duration_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "namespace_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "producer_attempt_limit": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "schedule_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_horizon_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "source_ordinal": {
+          "maximum": 71,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_origin_ticks": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_ordinal",
+        "schedule_id",
+        "namespace_id",
+        "source_origin_ticks",
+        "source_horizon_ticks",
+        "count_ceiling",
+        "producer_attempt_limit",
+        "consumer_poll_limit",
+        "drain_duration_ticks"
+      ],
+      "type": "object"
+    },
+    "family_resources": {
+      "additionalProperties": false,
+      "properties": {
+        "controller_stack": {
+          "$ref": "#/$defs/family_stack"
+        },
+        "initial_consumer_state": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "phase_capacity": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "consumer_primary_rows": {
+                "maximum": 18446744073709551615,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "producer_primary_rows": {
+                "maximum": 18446744073709551615,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "producer_primary_rows",
+              "consumer_primary_rows"
+            ],
+            "type": "object"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "thread_affinity_words": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "thread_stat_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "thread_status_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "tls_module_capacity": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "workers": {
+          "additionalProperties": false,
+          "properties": {
+            "consumer_stack": {
+              "$ref": "#/$defs/family_stack"
+            },
+            "producer_stack": {
+              "$ref": "#/$defs/family_stack"
+            }
+          },
+          "required": [
+            "producer_stack",
+            "consumer_stack"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "workers",
+        "controller_stack",
+        "tls_module_capacity",
+        "thread_stat_bytes",
+        "thread_status_bytes",
+        "thread_affinity_words",
+        "initial_consumer_state",
+        "phase_capacity"
+      ],
+      "type": "object"
+    },
+    "family_stack": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "owner_cpu": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "requested_base_page_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "requested_node": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bytes",
+        "requested_base_page_bytes",
+        "owner_cpu",
+        "requested_node"
+      ],
+      "type": "object"
+    },
+    "grant": {
+      "additionalProperties": false,
+      "properties": {
+        "deadline_monotonic_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "execution_admitted": {
+          "const": true
+        },
+        "native_pid": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-native-start-grant/1"
+        }
+      },
+      "required": [
+        "schema_version",
+        "program_scope_sha256",
+        "native_pid",
+        "deadline_monotonic_ns",
+        "execution_admitted"
+      ],
+      "type": "object"
+    },
+    "output": {
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "inode": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "device",
+        "inode"
+      ],
+      "type": "object"
+    },
+    "program": {
+      "additionalProperties": false,
+      "properties": {
+        "budgets_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "family_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "governance_sha256": {
+          "const": "e207aeea5826bab47edacd5168edd5195a7a5c3fe858d28445ef0956659212e7"
+        },
+        "namespace_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "output_directory": {
+          "$ref": "#/$defs/output"
+        },
+        "requested_boot_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-native-program-scope/1"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sink_limits_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "source_revision": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "storage_policy_sha256": {
+          "const": "7e221cd4b3c588eac0bbfbef3040ca30b4ae1f38b3c313b3a7156b4c5dae0f4f"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "worker_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "source_bank_report_sha256",
+        "source_revision",
+        "worker_sha256",
+        "storage_policy_sha256",
+        "governance_sha256",
+        "namespace_id",
+        "family_id",
+        "requested_boot_id",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns",
+        "output_directory",
+        "budgets_sha256",
+        "sink_limits_sha256"
+      ],
+      "type": "object"
+    },
+    "publication": {
+      "additionalProperties": false,
+      "properties": {
+        "encoded_control_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "input_items": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "input_text_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "total_output_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_output_bytes",
+        "encoded_control_bytes",
+        "input_items",
+        "input_text_bytes"
+      ],
+      "type": "object"
+    },
+    "request": {
+      "additionalProperties": false,
+      "properties": {
+        "custody": {
+          "$ref": "#/$defs/custody"
+        },
+        "profile": {
+          "const": "STAGE18-DEMO360-ENCODED-NATIVE-WORKER-v1"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-native-worker-request/1"
+        },
+        "session": {
+          "$ref": "#/$defs/session"
+        },
+        "sink_limits": {
+          "$ref": "#/$defs/sink_limits"
+        },
+        "source_revision": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "synthetic_test_only": {
+          "type": "boolean"
+        },
+        "worker_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "worker_size_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "profile",
+        "source_revision",
+        "worker_sha256",
+        "worker_size_bytes",
+        "synthetic_test_only",
+        "session",
+        "custody",
+        "sink_limits"
+      ],
+      "type": "object"
+    },
+    "return": {
+      "additionalProperties": false,
+      "properties": {
+        "analyzed": {
+          "maximum": 360,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "attempted": {
+          "maximum": 360,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cleanup_verified": {
+          "type": "boolean"
+        },
+        "completed": {
+          "maximum": 360,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "final_custody_verified": {
+          "const": false
+        },
+        "final_publication_succeeded": {
+          "type": "boolean"
+        },
+        "native_process_exit_verified": {
+          "const": false
+        },
+        "restoration_verified": {
+          "type": "boolean"
+        },
+        "retained": {
+          "maximum": 360,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "cpu-prefetch-stage18-native-worker-return/1"
+        },
+        "stop": {
+          "maximum": 14,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "synthetic_test_only": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "stop",
+        "attempted",
+        "completed",
+        "retained",
+        "analyzed",
+        "restoration_verified",
+        "cleanup_verified",
+        "final_publication_succeeded",
+        "synthetic_test_only",
+        "native_process_exit_verified",
+        "final_custody_verified",
+        "execution_authority"
+      ],
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "program_scope_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_bank_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "window_end_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window_start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "program_scope_sha256",
+        "source_bank_report_sha256",
+        "window_start_monotonic_ns",
+        "window_end_monotonic_ns"
+      ],
+      "type": "object"
+    },
+    "session": {
+      "additionalProperties": false,
+      "properties": {
+        "budgets": {
+          "$ref": "#/$defs/budgets"
+        },
+        "declaration": {
+          "$ref": "#/$defs/declaration"
+        },
+        "family_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "family_input": {
+          "$ref": "#/$defs/family"
+        },
+        "requested_boot_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "window": {
+          "$ref": "#/$defs/window"
+        }
+      },
+      "required": [
+        "family_input",
+        "declaration",
+        "scope",
+        "window",
+        "family_id",
+        "requested_boot_id",
+        "budgets"
+      ],
+      "type": "object"
+    },
+    "sink_limits": {
+      "additionalProperties": false,
+      "properties": {
+        "deadline_monotonic_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximum_artifact_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximum_files": {
+          "maximum": 9223372036854775807,
+          "minimum": 3242,
+          "type": "integer"
+        },
+        "reserve_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "maximum_artifact_bytes",
+        "total_bytes",
+        "maximum_files",
+        "reserve_bytes",
+        "deadline_monotonic_ns"
+      ],
+      "type": "object"
+    },
+    "window": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "end_monotonic_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "exact_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "prospective_runtime_ns": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "session_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "start_monotonic_ns": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "declaration_sha256",
+        "exact_request_sha256",
+        "start_monotonic_ns",
+        "end_monotonic_ns",
+        "prospective_runtime_ns"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:cpu-prefetch:stage18-demo-native-worker-entry:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/context"
+    },
+    {
+      "$ref": "#/$defs/program"
+    },
+    {
+      "$ref": "#/$defs/entry"
+    },
+    {
+      "$ref": "#/$defs/grant"
+    },
+    {
+      "$ref": "#/$defs/return"
+    }
+  ]
+}

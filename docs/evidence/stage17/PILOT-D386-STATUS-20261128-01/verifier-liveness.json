@@ -1,0 +1,32 @@
+{
+  "clock_ticks_per_second": 100,
+  "cpu_ticks_advanced": 50,
+  "first": {
+    "observed_monotonic_ns": 2304725901859943,
+    "resident_pages": 111272,
+    "start_ticks": 229471885,
+    "state": "R",
+    "system_ticks": 4345,
+    "user_ticks": 991995,
+    "virtual_bytes": 472678400
+  },
+  "observed_at_utc": "2026-11-28T12:16:32.105487+00:00",
+  "open_source_files": [
+    {
+      "fd": "8",
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-27.u64be"
+    }
+  ],
+  "page_bytes": 4096,
+  "pid": 486508,
+  "read_only": true,
+  "second": {
+    "observed_monotonic_ns": 2304726402112391,
+    "resident_pages": 111272,
+    "start_ticks": 229471885,
+    "state": "R",
+    "system_ticks": 4345,
+    "user_ticks": 992045,
+    "virtual_bytes": 472678400
+  }
+}

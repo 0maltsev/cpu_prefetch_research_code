@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_distinct_contexts_cannot_reuse_a_context_bound_replay_digest (__main__.FamilyTests.test_distinct_contexts_cannot_reuse_a_context_bound_replay_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_family_v1.py", line 240, in test_distinct_contexts_cannot_reuse_a_context_bound_replay_digest
+    with self.assertRaises(family.Error):self.run_case(frames(),native_result=meta)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 35.572s
+
+FAILED (failures=1)

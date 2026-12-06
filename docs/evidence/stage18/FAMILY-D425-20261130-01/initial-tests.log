@@ -1,0 +1,27 @@
+E
+======================================================================
+ERROR: setUpClass (__main__.FamilyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_family_v1.py", line 86, in setUpClass
+    with case.owner.pair_for_capture(0,deadline_ns=deadline()) as pair:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 230, in pair_for_capture
+    with self.pair(phases[0],deadline_ns=deadline_ns) as pair:yield pair
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 205, in pair
+    need(now<deadline<=self._until and deadline-now<=self._loading,'pair deadline exceeds lifetime/loading budget')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_owned_sources_v1.py", line 34, in need
+    if not ok:raise Error('Stage18 owned sources: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_owned_sources_v1.Error: Stage18 owned sources: pair deadline exceeds lifetime/loading budget
+
+----------------------------------------------------------------------
+Ran 0 tests in 15.932s
+
+FAILED (errors=1)

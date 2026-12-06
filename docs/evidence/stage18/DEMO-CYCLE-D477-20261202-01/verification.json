@@ -1,0 +1,73 @@
+{
+  "compatibility_ctest_entries": 2,
+  "cycle_cases_per_mode": 8,
+  "distinct_cases_per_mode": 9,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "4e85114e3c04d9fc36c13e1e71202eac9a3807d0c4b019d0d0be51b735e3a357",
+      "size_bytes": 277510
+    },
+    {
+      "path": "tools/stage18_demo_checkpoint_cycle_v1.py",
+      "sha256": "69b51053630d26a60471e8e939b458ce7bb0044deca1d4536f2ae5b80a48e2c4",
+      "size_bytes": 5214
+    },
+    {
+      "path": "tools/stage18_demo_channels_v1.py",
+      "sha256": "e078783d97b6535a987d776e80a8fd2c3f1ce88cf5d283a7a236576476292edf",
+      "size_bytes": 2049
+    },
+    {
+      "path": "tests/test_stage18_demo_checkpoint_cycle_v1.py",
+      "sha256": "18944ff367608f608c5cab62cc5b66690e8cf5cbd4c5c56ffcdeedbee310e8b0",
+      "size_bytes": 8506
+    },
+    {
+      "path": "docs/decisions/0477-demo-owned-checkpoint-cycle-and-final-ack-guards.md",
+      "sha256": "ae3052740d4e42a98827e35cbf88f6bd714bfb366684b568a08dfc71b9038096",
+      "size_bytes": 4939
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CYCLE-D477-20261202-01/REPORT.md",
+      "sha256": "ae3052740d4e42a98827e35cbf88f6bd714bfb366684b568a08dfc71b9038096",
+      "size_bytes": 4939
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CYCLE-D477-20261202-01/compatibility.log",
+      "sha256": "4e43b977277145982dd70e481a2279be2fff1578cd8a65f07ed8e691fe10c520",
+      "size_bytes": 691
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CYCLE-D477-20261202-01/cycle-debug-asan-peer.log",
+      "sha256": "1cd79c1af42c409afb3df7b9d3eeb35f73822ba7ec303c2cea0b26701c8cc319",
+      "size_bytes": 1315
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CYCLE-D477-20261202-01/cycle-normal.log",
+      "sha256": "67af8aa826c5baa1c1f899b10178da50c6fe887aa1b1d20fe0ca1fad7ef5c2b4",
+      "size_bytes": 1315
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CYCLE-D477-20261202-01/repository.log",
+      "sha256": "8e1ebc54468ec3477a8af1b30ba474dcc273884c217e649b8e5abc898cafcbe1",
+      "size_bytes": 665
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CYCLE-D477-20261202-01/saved-owner-debug-asan-peer.log",
+      "sha256": "dbeb15e1595a2b9a024c5c9d824154006e99e5ef082867a4028a0e9b7204c16d",
+      "size_bytes": 256
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-CYCLE-D477-20261202-01/saved-owner-normal.log",
+      "sha256": "b5e1ab1a742f02cd65b1f5ed7ae12116aa4634e7b9840a50ec24a9f868370291",
+      "size_bytes": 256
+    }
+  ],
+  "production_release_issuer_implemented": false,
+  "readiness_state": "BLOCKED_DEMO_OUTER_SUPERVISION_AND_EXACT_ADMISSION",
+  "saved_owner_cases_per_mode": 1,
+  "scientific_measurements": 0,
+  "source_generation_authority": false
+}

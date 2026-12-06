@@ -1,0 +1,92 @@
+{
+  "accepted_checks": [
+    {
+      "exit_code": 0,
+      "log": "normal-native-tests.log",
+      "name": "62 normal native cases"
+    },
+    {
+      "exit_code": 0,
+      "log": "sanitizer-native-tests.log",
+      "name": "62 ASan/UBSan native cases"
+    },
+    {
+      "exit_code": 0,
+      "log": "live-tests.log",
+      "name": "15 original-file live analysis cases"
+    },
+    {
+      "exit_code": 0,
+      "log": "live-debug-tests.log",
+      "name": "15 Python development/debug-allocation cases"
+    },
+    {
+      "exit_code": 0,
+      "log": "static-analysis.log",
+      "name": "changed translation-unit clang-tidy"
+    },
+    {
+      "exit_code": 0,
+      "log": "repository-checks.log",
+      "name": "format/protocol/schema/canonical"
+    }
+  ],
+  "base_revision": "3c05125ff4195b2f5c9faa20f7e43e9d3504b740",
+  "controller_cases_per_mode": 24,
+  "execution_authority": false,
+  "final_cleanup_and_custody_still_required": true,
+  "full_native_parent_bridge_complete": false,
+  "hardware_recovery_cases_per_mode": 38,
+  "live_adapter_establishes_durability": false,
+  "live_cases_per_mode": 15,
+  "native_images": {
+    "normal": {
+      "hardware": {
+        "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_hardware_tests",
+        "sha256": "2b98fd12db77de9ccc934a81638f419f379f7f5110d14a178bbb61f208f9cc9d",
+        "size_bytes": 20441048
+      },
+      "session": {
+        "path": "build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_pilot_session_tests",
+        "sha256": "538be22ae193c77bedc134dfd825e3f89e81338dbacf829f258f63781fbc2ea1",
+        "size_bytes": 19194792
+      }
+    },
+    "sanitizer": {
+      "hardware": {
+        "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_hardware_tests",
+        "sha256": "9c13325cf68f5063f8db1c2838fbf9ad9e3c5a2ae7f50f63777154ae081371de",
+        "size_bytes": 67858344
+      },
+      "session": {
+        "path": "build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_session_tests",
+        "sha256": "d279400bccdb76f2f505c6b5dc5df8de20faba54665ce4becd9c872062548222",
+        "size_bytes": 63794448
+      }
+    }
+  },
+  "operational_window_started": false,
+  "python_debug_environment": {
+    "PYTHONDEVMODE": "1",
+    "PYTHONMALLOC": "debug"
+  },
+  "raw_release_authority": false,
+  "read_only_stand_observations": 1,
+  "readiness_state": "BLOCKED",
+  "recorded_at_utc": "2026-12-01T08:18:15.029766+00:00",
+  "red_regression_exit_code": 8,
+  "red_regression_observed": true,
+  "research_measurements": 0,
+  "review": {
+    "independent_coding_source_review": true,
+    "scientific_treatment_blind_review": false,
+    "unresolved_actionable_findings": []
+  },
+  "review_completed": false,
+  "reviewer_assignment_approved": true,
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "scientific_stand_commands": 0
+}

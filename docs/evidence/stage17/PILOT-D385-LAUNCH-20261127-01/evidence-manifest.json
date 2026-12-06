@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "e03f001467c6841b19670b21c100b816d8da06e2f696a5e264d2e4c526e5b809",
+      "size_bytes": 4127
+    },
+    {
+      "path": "assemble-d385-service.py",
+      "sha256": "fdfbd29d7886a73f77d8f92e5e8d08365ad5fdd5ae1c8cfb244d1d01168d0ebb",
+      "size_bytes": 1996
+    },
+    {
+      "path": "d385-handoff-poll.json",
+      "sha256": "e507f970703ea95129bb46be011b9701b8cdb3f11069854eeec40370ae1bc55d",
+      "size_bytes": 14189
+    },
+    {
+      "path": "d385-initial-poll.json",
+      "sha256": "734e8673b5351670f5cdc738e6b1982919ba1efe5f810aeee51e9af244e200a9",
+      "size_bytes": 7018
+    },
+    {
+      "path": "d385-install-service.json",
+      "sha256": "38a2a6c0d3ebb5da57275a2bdcca78f7baa510390bfd8f7132bc68a250aa412b",
+      "size_bytes": 1441
+    },
+    {
+      "path": "d385-install-service.py",
+      "sha256": "4f89a09e398cd8bd10cde08254fc5866898a5466157ea4bccfaa04fa55982f28",
+      "size_bytes": 3363
+    },
+    {
+      "path": "d385-install-units.json",
+      "sha256": "a944bf5d07f00e491b4b4744823cf8af7f5dde651adc8036218f1e0e0c7f4210",
+      "size_bytes": 4183
+    },
+    {
+      "path": "d385-install-units.py",
+      "sha256": "0c7f028f4302c5db68f9b7c8cac222670e3b6d03d5a272b01d07db716d7fe564",
+      "size_bytes": 3174
+    },
+    {
+      "path": "d385-poll.py",
+      "sha256": "25a4676f630a581d513e2292a4558e9a623597ddbac21aa1483f101d692a63e8",
+      "size_bytes": 3444
+    },
+    {
+      "path": "d385-service-package.json",
+      "sha256": "2f8ad17b075e3039b0954cd0e59783b614dc700c28f9759b149db08339ae83d0",
+      "size_bytes": 432
+    },
+    {
+      "path": "d385-service-profile.json",
+      "sha256": "5f2b04f3d6d0568721cc802e69db3e907d1ceb7a8df1b3f549dbcec4346394da",
+      "size_bytes": 15357
+    },
+    {
+      "path": "d385-service-transport-cleanup.json",
+      "sha256": "a238e79d78d395710fca4227aebd5aa9eb240691b978e56e701d389eadbafab4",
+      "size_bytes": 269
+    },
+    {
+      "path": "d385-stand-preflight.json",
+      "sha256": "ee30ca50290e276b9276f1a6ce2831502f18b32b0fe1d39581c0d0821cdf88ee",
+      "size_bytes": 48151
+    },
+    {
+      "path": "d385-stand-preflight.py",
+      "sha256": "92f17c79cbd27d4fcf96a6339ab9f8cd6c0155c31b8552ad1187f44bc4e326f0",
+      "size_bytes": 2868
+    },
+    {
+      "path": "d385-start-once.json",
+      "sha256": "9115f1c009ca2e5644536bf555ed54c1ea7e634f0630bcd119d706373bd9c3fa",
+      "size_bytes": 1744
+    },
+    {
+      "path": "d385-start-once.py",
+      "sha256": "8b12543383c2d045acd293d6c8c63cb472e8b4dbb76dc3241b28166ed2e620e3",
+      "size_bytes": 2438
+    },
+    {
+      "path": "d385-startup-poll-1.json",
+      "sha256": "4d01167913407a2ecd946699877def0154d1a132a1c7e4e30dce508b5dcbc1eb",
+      "size_bytes": 7018
+    },
+    {
+      "path": "d385-startup-poll-2.json",
+      "sha256": "a9f2461a852a2a23758e406935e641c8d4a4b38e9b322aba029d676f43c7977e",
+      "size_bytes": 7018
+    },
+    {
+      "path": "d385-startup-poll-3.json",
+      "sha256": "402d8fc38191b3da8da9a8d1592421f8c9003830e719835ceaf35913f68bba2a",
+      "size_bytes": 8746
+    },
+    {
+      "path": "launch-summary.json",
+      "sha256": "93c913232e4bfd78a5bdd1dc5dbe6fde68f216db2117e5a41ea432b8b13d835c",
+      "size_bytes": 1506
+    }
+  ]
+}

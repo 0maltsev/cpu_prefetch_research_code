@@ -1,0 +1,28 @@
+{
+  "additional_confirmation_required": false,
+  "additional_invocations": 1,
+  "admission_transaction_cap_seconds": 360,
+  "amendment": "AMEND-2.0.0-pre.3-S180-COMPLETE-ADMISSION-BUDGET-v1",
+  "approved": true,
+  "authorization_source": "EXPLICIT_OWNER_REPAIR_AND_NEW_RUN_INSTRUCTION",
+  "automatic_retry": false,
+  "cumulative_public_metadata_cap_seconds": 600,
+  "deadline_renewal_authorized": false,
+  "decision": "D383",
+  "decision_record": {
+    "path": "docs/decisions/0383-s180-complete-admission-budget-and-authorized-restart.md",
+    "sha256": "9da1a671e3cb29a08712438671e9be096553313b7fbf337ab71bdaaf7a6fddee",
+    "size_bytes": 6602
+  },
+  "exact_document_review_claim": false,
+  "execution_authority": false,
+  "fresh_verification_and_qualification_authorized": true,
+  "measurement_captures": 180,
+  "new_window_authorized": true,
+  "operational_cap_seconds": 86400,
+  "owner_answer": "fix it and start new run, no approve need",
+  "phase18_authority": false,
+  "recorded_at_utc": "2026-11-26T13:22:30.911661+00:00",
+  "source_generation_authorized": false,
+  "verification_and_sealing_cap_seconds": 14400
+}

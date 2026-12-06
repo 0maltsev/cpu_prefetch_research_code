@@ -1,0 +1,79 @@
+[
+  {
+    "part": "clock_policy_v2",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_clock_policy_v2.py"
+    ],
+    "mode": "normal",
+    "returncode": 0,
+    "elapsed_ns": 236855593
+  },
+  {
+    "part": "clock_policy_v3",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_clock_policy_v3.py"
+    ],
+    "mode": "normal",
+    "returncode": 0,
+    "elapsed_ns": 283921551
+  },
+  {
+    "part": "service_v1",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_service_v1.py"
+    ],
+    "mode": "normal",
+    "returncode": 0,
+    "elapsed_ns": 4595196445
+  },
+  {
+    "part": "service_admission_v1",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_service_admission_v1.py"
+    ],
+    "mode": "normal",
+    "returncode": 0,
+    "elapsed_ns": 699456703
+  },
+  {
+    "part": "namespace_v1",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_namespace_v1.py"
+    ],
+    "mode": "normal",
+    "returncode": 0,
+    "elapsed_ns": 700200713
+  },
+  {
+    "part": "service_plan_v1",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_service_plan_v1.py"
+    ],
+    "mode": "normal",
+    "returncode": 0,
+    "elapsed_ns": 350746486
+  },
+  {
+    "part": "q15_authority_v1",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tests/test_stage18_demo_q15_authority_v1.py"
+    ],
+    "mode": "normal",
+    "returncode": 0,
+    "elapsed_ns": 865906294
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "review_kind": "INDEPENDENT_READ_ONLY_REVIEW_AND_COORDINATOR_REGRESSIONS",
+  "reviewer": "Huygens",
+  "findings": [
+    {
+      "id": "affinity-cpu-bounds",
+      "severity": "P2",
+      "problem": "Unbounded CPU indices could reach inherited1<<cpu allocation despite small scratch.",
+      "repair": "Native uint32 and affinity-word bounds before legacy validation.",
+      "regression": "test_cpu_indices_fit_native_u32_and_declared_affinity_storage_before_legacy"
+    },
+    {
+      "id": "native-placement",
+      "severity": "P2",
+      "problem": "Self-consistent placement/controller metadata could contradict native geometry.",
+      "repair": "Bind NEAR/FAR/shared-node and distinct controller CPU/node/stack constraints.",
+      "regression": "test_native_placement_and_controller_constraints_are_not_just_self_consistency"
+    },
+    {
+      "id": "scheduled-causality",
+      "severity": "P2",
+      "problem": "Metadata-only source completion could precede final authenticated due arrival.",
+      "repair": "Both terminal owner clocks follow exact last mapped arrival without ordering consumer after later producer sample.",
+      "regression": "test_last_producer_completion_cannot_precede_last_original_due_arrival"
+    },
+    {
+      "id": "final-scratch-lifetime",
+      "severity": "P2",
+      "problem": "Scratch mutation during final original namespace checks could escape earlier store guard.",
+      "repair": "Final scratch and original/root/directory/offset/deadline checks after all substantive work.",
+      "regression": "test_scratch_integrity_guard_survives_final_original_namespace_work"
+    }
+  ],
+  "unresolved_findings": [],
+  "review_execution_performed": false,
+  "execution_authority": false
+}

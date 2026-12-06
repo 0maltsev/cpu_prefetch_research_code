@@ -1,0 +1,41 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 16 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 16 tests from Q15ClockPairQualification
+[ RUN      ] Q15ClockPairQualification.ExchangeConversionUsesSharedOriginAndPicoseconds
+[       OK ] Q15ClockPairQualification.ExchangeConversionUsesSharedOriginAndPicoseconds (0 ms)
+[ RUN      ] Q15ClockPairQualification.ExchangeConversionChecksEveryTimestamp
+[       OK ] Q15ClockPairQualification.ExchangeConversionChecksEveryTimestamp (0 ms)
+[ RUN      ] Q15ClockPairQualification.ConvertedIntervalsRetainPublishedPicosecondSemantics
+[       OK ] Q15ClockPairQualification.ConvertedIntervalsRetainPublishedPicosecondSemantics (0 ms)
+[ RUN      ] Q15ClockPairQualification.ConvertedIntervalsRejectExcessiveOffset
+[       OK ] Q15ClockPairQualification.ConvertedIntervalsRejectExcessiveOffset (0 ms)
+[ RUN      ] Q15ClockPairQualification.MissingInitiatorExchangeInvalidatesWholeCapture
+[       OK ] Q15ClockPairQualification.MissingInitiatorExchangeInvalidatesWholeCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.OverflowInvalidatesWholeCapture
+[       OK ] Q15ClockPairQualification.OverflowInvalidatesWholeCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.BothResponderFailuresInvalidateWholeCapture
+[       OK ] Q15ClockPairQualification.BothResponderFailuresInvalidateWholeCapture (0 ms)
+[ RUN      ] Q15ClockPairQualification.TimeoutCannotBecomeAPassingZeroExchange
+[       OK ] Q15ClockPairQualification.TimeoutCannotBecomeAPassingZeroExchange (0 ms)
+[ RUN      ] Q15ClockPairQualification.PreparationAndSamplingAreIsolatedFromPeerAnalysis
+[       OK ] Q15ClockPairQualification.PreparationAndSamplingAreIsolatedFromPeerAnalysis (62 ms)
+[ RUN      ] Q15ClockPairQualification.EarlyPreparationFailureDropsBothBarriers
+[       OK ] Q15ClockPairQualification.EarlyPreparationFailureDropsBothBarriers (0 ms)
+[ RUN      ] Q15ClockPairQualification.FailureAfterPreparationDropsSamplingBarrier
+[       OK ] Q15ClockPairQualification.FailureAfterPreparationDropsSamplingBarrier (0 ms)
+[ RUN      ] Q15ClockPairQualification.RealTwoThreadRunOnNearPairCompletesWithNoFailuresOrRegressions
+[       OK ] Q15ClockPairQualification.RealTwoThreadRunOnNearPairCompletesWithNoFailuresOrRegressions (420 ms)
+[ RUN      ] Q15ClockPairQualification.PinningFailsClosedForACpuOutsideTheAffinityRange
+[       OK ] Q15ClockPairQualification.PinningFailsClosedForACpuOutsideTheAffinityRange (10 ms)
+[ RUN      ] Q15ClockPairQualification.InvalidProducerDropsBothBarriers
+[       OK ] Q15ClockPairQualification.InvalidProducerDropsBothBarriers (10 ms)
+[ RUN      ] Q15ClockPairQualification.BothInvalidCpusDropBothBarriers
+[       OK ] Q15ClockPairQualification.BothInvalidCpusDropBothBarriers (1 ms)
+[ RUN      ] Q15ClockPairQualification.RegisteredV5PairCompletesBothCapturePhases
+[       OK ] Q15ClockPairQualification.RegisteredV5PairCompletesBothCapturePhases (418 ms)
+[----------] 16 tests from Q15ClockPairQualification (925 ms total)
+
+[----------] Global test environment tear-down
+[==========] 16 tests from 1 test suite ran. (925 ms total)
+[  PASSED  ] 16 tests.

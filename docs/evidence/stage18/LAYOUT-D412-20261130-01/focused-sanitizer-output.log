@@ -1,0 +1,31 @@
+
+470/530 Testing: analysis.stage18_pilot_layout_bounds
+470/530 Test: analysis.stage18_pilot_layout_bounds
+Command: "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_layout_tests"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+"analysis.stage18_pilot_layout_bounds" start time: Nov 30 13:08 MSK
+Output:
+
+----------------------------------------------------------
+
+PASS: aggregate bytes, escaped bytes and API nesting reject before canonicalization
+<end of output>
+Test time =   0.25 sec
+
+----------------------------------------------------------
+
+
+471/530 Testing: analysis.stage18_pilot_layout_v1
+471/530 Test: analysis.stage18_pilot_layout_v1
+Command: "/usr/bin/python3.14" "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_layout_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_layout_tool"
+Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+"analysis.stage18_pilot_layout_v1" start time: Nov 30 13:08 MSK
+Output:
+
+----------------------------------------------------------
+------------
+Ran 14 tests in 444.265s
+
+OK
+<end of output>
+Test time = 444.58 sec

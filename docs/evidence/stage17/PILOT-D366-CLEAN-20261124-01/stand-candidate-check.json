@@ -1,0 +1,36 @@
+{
+  "candidate_root": "/opt/cpu-prefetch-s180-native-55f4065-1",
+  "capture_layouts": 180,
+  "execution_authority": false,
+  "hardware_writes": 0,
+  "identity": {
+    "execution_authority": false,
+    "phase18_authority": false,
+    "profile": "STAGE17-S180-NATIVE-WORKER-v1",
+    "role": "STAGE17_S180_NATIVE_WORKER",
+    "schema_version": "cpu-prefetch-stage17-s180-runtime-identity/1",
+    "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+    "size_bytes": 6152256,
+    "source_dirty": false,
+    "source_revision": "55f40650521ebe4e11378781437fccfcb3a29251",
+    "synthetic_test_only": false
+  },
+  "metadata_and_extents_validated": true,
+  "original_operator": {
+    "ActiveState": "failed",
+    "MainPID": "0",
+    "NRestarts": "0"
+  },
+  "phase18_authority": false,
+  "pilot_captures_collected": 0,
+  "qualification_performed": false,
+  "retained_bank_epochs_unchanged": true,
+  "retained_bank_files": 108,
+  "retained_bank_sha256": "ac2e67a71a68c58522875ba8d8b6ec2e69c10f0946f72e1c3256e095cd145859",
+  "source_generation_repeated": false,
+  "source_jobs": 36,
+  "source_payload_bytes_read": 0,
+  "source_provenance_verified": false,
+  "status": "ACTUAL_STAND_RETAINED_BANK_LAYOUT_REPAIR_PASSED",
+  "utc": "2026-11-24T12:31:33.415319+00:00"
+}

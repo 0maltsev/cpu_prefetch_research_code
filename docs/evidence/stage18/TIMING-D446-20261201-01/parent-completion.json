@@ -1,0 +1,435 @@
+{
+  "completion": {
+    "file_name": "complete.json",
+    "sha256": "b1d717e9a7cb18f9766b01c4baf35cae1d1f196f508d8bcf8ed24fd3b3815c19",
+    "size_bytes": 6295
+  },
+  "elapsed_ns": 33306672505,
+  "execution_authority": false,
+  "observed_wait_returncode": 0,
+  "post_units": {
+    "cpu-prefetch-d260-prefix-qualification-export-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d260-v27-input-check-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d260-v27-qualification-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d282-software-sizing-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d282-software-sizing-2.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d287-owner-death-check-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d288-v30-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d292-v31-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d295-v32-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d297-preparation-check-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d298-v32-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d301-v32-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d307-admit-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d308-admit-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-daycap-v26-resume-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-daycap-v26-resume-2.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-daycap-v26-study-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16b-prefix-analysis-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16b-prefix-analysis-2.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-d277-after-qualification-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-d279-continuation-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-d282-after-qualification-v29-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-d285-continuation-v29-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-d286-control-diagnosis-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-prerequisites-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-qualification-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-resources-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-resources-v28-2.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-source-reuse-software-check-v29-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-study-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-1.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-10.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-11.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-2.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-3.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-4.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-5.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-6.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-7.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-8.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-9.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-10.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-11.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-2.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-3.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-4.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-5.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-6.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-7.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-8.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-9.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ]
+  },
+  "pre_units": {
+    "cpu-prefetch-d260-prefix-qualification-export-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d260-v27-input-check-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d260-v27-qualification-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d282-software-sizing-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d282-software-sizing-2.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d287-owner-death-check-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d288-v30-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d292-v31-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d295-v32-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d297-preparation-check-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d298-v32-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d301-v32-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d307-admit-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-d308-admit-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-daycap-v26-resume-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-daycap-v26-resume-2.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-daycap-v26-study-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16b-prefix-analysis-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16b-prefix-analysis-2.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-d277-after-qualification-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-d279-continuation-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-d282-after-qualification-v29-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-d285-continuation-v29-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-d286-control-diagnosis-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-prerequisites-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-qualification-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-resources-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-resources-v28-2.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-source-reuse-software-check-v29-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-q16c-study-v28-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-1.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-10.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-11.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-2.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-3.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-4.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-5.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-6.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-7.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-8.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-exit-9.service": [
+      "ActiveState=inactive",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-1.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-10.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-11.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-2.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-3.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-4.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-5.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-6.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-7.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-8.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ],
+    "cpu-prefetch-s180-operator-9.service": [
+      "ActiveState=failed",
+      "MainPID=0"
+    ]
+  },
+  "status": "PASSED_RETAINED_BYTE_TIMING_ONLY",
+  "timed_out": false,
+  "whole_campaign_eta_qualified": false,
+  "worker_pid": 517087,
+  "worker_reaped": true
+}

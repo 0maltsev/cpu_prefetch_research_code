@@ -43,6 +43,7 @@ CLEANUP_NS=120*10**9
 WRITE_NS=180*10**9
 SCHEMA='cpu-prefetch-stage17-s180-q15-session/1'
 MAPPING='INTEL-06_3EH-MSR-1A4-DISABLE-0_3-v1'
+FIXED_ACTION_PATH='config/stage17/stage17-fixed-phase-actions-v5.json'
 _TOKEN=object()
 ARTIFACTS={
     'Q15-R':(
@@ -96,6 +97,25 @@ def _schemas():
         Draft202012Validator.check_schema(value)
         result[name]=(value,Draft202012Validator(value,format_checker=FormatChecker()))
     return result
+
+
+def _fixed_action_definition():
+    path=Path(__file__).resolve().parents[1]/FIXED_ACTION_PATH
+    raw=compaction._read(path,FILE_BYTES)
+    return dict(path=str(path),size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+
+
+def software_dependencies():
+    """Load actual relocated consumers without qualification or hardware work."""
+    validators=_schemas();root=Path(__file__).resolve().parents[1]/'config/schemas'
+    bindings=[]
+    for name in sorted(validators):
+        path=root/name;raw=compaction._read(path,FILE_BYTES)
+        require(json.loads(raw)==validators[name][0],'Q15 schema changed during cold validation')
+        bindings.append(dict(path=str(path),size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+    bindings.append(_fixed_action_definition())
+    return dict(status='Q15_SOFTWARE_DEPENDENCIES_LOADED',bindings=bindings,
+        qualification_performed=False,hardware_writes=0,execution_authority=False,phase18_authority=False)
 
 
 def _result(verified,validators):
@@ -171,7 +191,9 @@ def _write_gate(value,context,authorization_sha):
         require(value[key]==inputs[key],'Q15-W exact R/session lineage differs')
     require(value['authorization_sha256']==authorization_sha,'Q15-W authorization differs')
     expected=inputs['prestate']
-    require(value['restore_readback']==expected and value['apply_readback']==[
+    # HardwarePrefetchWholePlotControl unwinds successful writes in reverse.
+    # Keep CPU identities, complete values, extent and native order exact.
+    require(value['restore_readback']==expected[::-1] and value['apply_readback']==[
         dict(cpu=row['cpu'],complete_value_hex=f"{int(row['complete_value_hex'],16)|15:016x}") for row in expected],
         'Q15-W exact apply/restore readbacks differ')
     # Existing native ADR0150 tolerance, not a new zero-counter requirement.
@@ -377,8 +399,7 @@ def _signed(prepared,context,signer):
     verified=authority.verify_authorization(authorization_bytes=raw,signature_path=signature,
         qualification_context=context,base_validation=prepared.base)
     _save_bytes(ROOT/f'q15-{phase}-request.json',verified.request_bytes)
-    definition=Path(__file__).resolve().parents[1]/'config/stage17/stage17-fixed-phase-actions-v5.json'
-    digest=hashlib.sha256(compaction._read(definition,FILE_BYTES)).hexdigest()
+    digest=_fixed_action_definition()['sha256']
     native=verified.native_context(fixed_action_definition_sha256=digest)
     _save_bytes(ROOT/f'q15-{phase}-context.json',authority.carrier.canonical(native))
     attempt=_save(ROOT/f'q15-{phase}-attempt.json',dict(schema_version=SCHEMA,action_id=context['action_id'],

@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "invalid_cases": [
+    {
+      "arguments": [
+        "--qualify-pair",
+        "near",
+        "--clock-policy",
+        "CLOCK-QUAL-LMRV3-DEMO-ONLY"
+      ],
+      "returncode": 2
+    },
+    {
+      "arguments": [
+        "--qualify-pair",
+        "near",
+        "--clock-policy",
+        "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+        "--output",
+        "/tmp/unused-d522-raw.json"
+      ],
+      "returncode": 2
+    },
+    {
+      "arguments": [
+        "--qualify-pair",
+        "near",
+        "--delta-count",
+        "5000",
+        "--clock-policy",
+        "CLOCK-QUAL-LMRV3-DEMO-ONLY"
+      ],
+      "returncode": 2
+    },
+    {
+      "arguments": [
+        "--qualify-pair",
+        "near",
+        "--prime-read-count",
+        "1000",
+        "--clock-policy",
+        "CLOCK-QUAL-LMRV3-DEMO-ONLY"
+      ],
+      "returncode": 2
+    },
+    {
+      "arguments": [
+        "--qualify-pair",
+        "near",
+        "--output",
+        "/tmp/unused-d522-raw.json",
+        "--clock-policy",
+        "CLOCK-QUAL-LMRV3"
+      ],
+      "returncode": 2
+    },
+    {
+      "arguments": [
+        "--qualify-pair",
+        "near",
+        "--output",
+        "/tmp/unused-d522-raw.json",
+        "--clock-policy",
+        "unknown"
+      ],
+      "returncode": 2
+    },
+    {
+      "arguments": [
+        "--qualify-pair",
+        "near",
+        "--output",
+        "/tmp/unused-d522-raw.json",
+        "--clock-policy",
+        "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+        "--delta-count",
+        "1"
+      ],
+      "returncode": 2
+    }
+  ],
+  "self_test": "q15-clock-tool-self-test: PASS device=NOT_OPENED clock=NOT_READ threads=NOT_PINNED authority=NONE\n"
+}

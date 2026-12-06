@@ -1,0 +1,133 @@
+{
+  "approved_replay": true,
+  "immutable_reference_and_legacy_bindings": [
+    {
+      "path": "config/stage17/d310-s180-blueprint-v1.json",
+      "size_bytes": 228428,
+      "sha256": "e95183365023a06b9da0d6cdff042bce556b9eb60c701dfb0f9e6df6ca22685c",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "config/stage18/approved-method-d402-v1.json",
+      "size_bytes": 3076,
+      "sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+      "size_bytes": 18224,
+      "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+      "size_bytes": 8722,
+      "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "docs/decisions/0402-stage18-eight-block-pilot-design-proposal.md",
+      "size_bytes": 11699,
+      "sha256": "88e151b6069ed509f2daf5338784550497ab68ff3f1948b132f0c09bfa411d59",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D406-20261130-01/owner-acceptance.json",
+      "size_bytes": 2192,
+      "sha256": "1329ed488311734facb6416636549589ad50ba12cc7ea167bea346b6c8c2bfe7",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-QHCB8-IMPLEMENTATION-v1.md",
+      "size_bytes": 4413,
+      "sha256": "d616e789bb1e6079a17d782a09048e5cb72a18aee041c956a28aa69897bda094",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-QHCB8-v1.md",
+      "size_bytes": 1851,
+      "sha256": "6bf5d106bd1c339c8414bd2811121b2d739d57fce6571431a2d135012304e7f0",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage17_s180_channel_sink.hpp",
+      "size_bytes": 1463,
+      "sha256": "c80aa5c362feed6cb2c7e964c49fe3344d90c4181364bde6958066d1d04d23da",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage17_s180_input.hpp",
+      "size_bytes": 2032,
+      "sha256": "fde223280cc4c07c8bf95751fa13073e5ca9f25e7a4406813ca634d6e8475b2a",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage17_s180_publication.hpp",
+      "size_bytes": 1387,
+      "sha256": "5caac9e9b8856328282103c19cf3b5207c1c2d8e3c13b8732abcfe4a01582c4d",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage17_s180_session.hpp",
+      "size_bytes": 4790,
+      "sha256": "e6bb6d65037a4f33f70a5837943b35857929f81a72f5a5efc0f4db9fc23187f3",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage17_s180_sources.hpp",
+      "size_bytes": 1720,
+      "sha256": "c34471d97ee699545f0a3c4733615cdff58341893d55c4e60e14503a413a67fb",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage17_s180_worker.hpp",
+      "size_bytes": 2100,
+      "sha256": "ff400f9b0e5a6695ba555a5e8330d7c54d49a6357f86c662fd94a10df89b9921",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "src/runner/stage17_s180_channel_sink.cpp",
+      "size_bytes": 2472,
+      "sha256": "a3bfaf25ae846cd6342be12858cefcb866f7ea164be5af2f3e9757acef362fc1",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "src/runner/stage17_s180_input.cpp",
+      "size_bytes": 25679,
+      "sha256": "e70468c64a231b25242050a3aa7c6262f623cc69ba200be8f81ed9358bf5b8fe",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "src/runner/stage17_s180_native_session.cpp",
+      "size_bytes": 20471,
+      "sha256": "1d68854bd4a694aad7f703a25827cb50ebe751b4379fd2edc728eed77acc27ad",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "src/runner/stage17_s180_session.cpp",
+      "size_bytes": 25711,
+      "sha256": "e21d2bd2a02e7716d7319125b22f60b38126131ab88119f6baf935752f12c1c7",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "src/runner/stage17_s180_sources.cpp",
+      "size_bytes": 5496,
+      "sha256": "93809d290f1066e1fa62696e75a9ae8304310bfcfdd0c49a5ad0f24efd09f0df",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "src/runner/stage17_s180_worker.cpp",
+      "size_bytes": 23788,
+      "sha256": "bdfb20eb443c03db24389fd8df71738a83bc398c4d86683b58612a7f21f9fdf4",
+      "unchanged_from_checkpoint": "2aa2171"
+    },
+    {
+      "path": "tools/stage17_s180_plan_prepare_v1.py",
+      "size_bytes": 13336,
+      "sha256": "c66cb5fb22ea32bd082262d86ca372c0f0c3f14c4ab65a7a882e92fc0ddb5968",
+      "unchanged_from_checkpoint": "2aa2171"
+    }
+  ],
+  "new_research_measurements": 0,
+  "execution_authority": false
+}

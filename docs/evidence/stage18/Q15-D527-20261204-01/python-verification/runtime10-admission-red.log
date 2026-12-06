@@ -1,0 +1,30 @@
+test_runtime09_q15_failure_adds_ten_cold_epochs_without_editing_history (__main__.AdmissionTests.test_runtime09_q15_failure_adds_ten_cold_epochs_without_editing_history) ... ERROR
+test_only_exact_clean_clock_worker_and_runner_successors_replace_legacy_images (__main__.AdmissionTests.test_only_exact_clean_clock_worker_and_runner_successors_replace_legacy_images) ... ERROR
+
+======================================================================
+ERROR: test_runtime09_q15_failure_adds_ten_cold_epochs_without_editing_history (__main__.AdmissionTests.test_runtime09_q15_failure_adds_ten_cold_epochs_without_editing_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_admission_v1.py", line 578, in test_runtime09_q15_failure_adds_ten_cold_epochs_without_editing_history
+    with self.q15_stopped_attempt() as (owner,prior,manager):
+         ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_admission_v1.py", line 558, in q15_stopped_attempt
+    for name in admission.Q15_STOPPED_FILES:
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage18_demo_service_admission_v1' has no attribute 'Q15_STOPPED_FILES'. Did you mean: 'LAST_STOPPED_FILES'?
+
+======================================================================
+ERROR: test_only_exact_clean_clock_worker_and_runner_successors_replace_legacy_images (__main__.AdmissionTests.test_only_exact_clean_clock_worker_and_runner_successors_replace_legacy_images)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_service_admission_v1.py", line 44, in test_only_exact_clean_clock_worker_and_runner_successors_replace_legacy_images
+    admission.WORKER_IMAGE:admission.WORKER_REVISION,admission.RUNNER_IMAGE:'1'*40}
+                                                     ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stage18_demo_service_admission_v1' has no attribute 'RUNNER_IMAGE'. Did you mean: 'WORKER_IMAGE'?
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (errors=2)

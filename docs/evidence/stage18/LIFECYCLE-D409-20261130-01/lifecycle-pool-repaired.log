@@ -1,0 +1,15 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+    Start 603: analysis.stage18_capture_cold_lifecycle
+1/2 Test #603: analysis.stage18_capture_cold_lifecycle ....   Passed    2.85 sec
+    Start 604: analysis.stage18_cold_qualification_pool
+2/2 Test #604: analysis.stage18_cold_qualification_pool ...   Passed    4.65 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+analysis     =   7.50 sec*proc (2 tests)
+archive      =   7.50 sec*proc (2 tests)
+python       =   7.50 sec*proc (2 tests)
+synthetic    =   7.50 sec*proc (2 tests)
+
+Total Test time (real) =   7.52 sec

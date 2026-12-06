@@ -1,0 +1,7 @@
+{
+  "path": "/opt/cpu-prefetch-s180-d384-custody-recovery-1.py",
+  "sha256": "cf14453cc05b78d29c2ecfb4865645a21f55d88c548adad3ed3cc87aacbe436c",
+  "check_returncode": 0,
+  "stdout": "{\"status\": \"D384_COLD_RECOVERY_PRECHECK_PASSED\", \"source_revision\": \"376c37094ef3e084097fd6c67427a238617950ba\", \"hardware_writes\": 0, \"native_measurements\": 0}\n",
+  "stderr": ""
+}

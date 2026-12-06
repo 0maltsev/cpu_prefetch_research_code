@@ -1,0 +1,5 @@
+Installer exit status: 1
+Qualified operator: cc80c8c8afe0b22b32e1239feb4e17c8b08a5646
+At install_stage18_operator_d523.py:257, helper._last_stopped_attempt failed in protected(path) while reading pinned diagnostics-d521 restoration records:
+stage18_demo_service_admission_v1.Error: Stage18 fixed admission: unprotected file owner/mode
+No runtime07 unit, recovery directory, source reservation, campaign or Window was created. The two isolation restoration records were UID/GID1000 with0400 mode; root-private parents and original hashes were retained.

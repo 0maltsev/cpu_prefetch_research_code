@@ -1,0 +1,46 @@
+D528 / runtime11 retention tests FINAL HANDOFF — BOTH OWNED FILES FROZEN.
+Only tests/test_stage18_demo_service_v1.py and tests/test_stage18_demo_retention_budget_v1.py were edited by this test owner. Main owns production one-line source-loading composition repair, PACKAGE11, ADR/config/admission, seal, deployment and execution authority. No C++/native changes or rebuilds by this owner.
+
+RED: independent service composition case captured maximum_retention_ns520000000000 and failed literal540000000000 for actual20/100/400/20 seconds. Original FakeParent three-term assertion remained intact until this red was captured. After Main fix it was updated to the four-term contract; independent literal540 test remains. Evidence /tmp/runtime11-retention-service-red-fixed.log and original service copy /tmp/runtime11-retention-original-service.py. Earlier red setup allowance error is retained in /tmp/runtime11-retention-service-red.log; the final red failed for exactly520!=540.
+
+GREEN final:
+Service full suite22/22 normal and22/22 PYTHONMALLOC=debug PYTHONDEVMODE=1.
+Actual wire suite4/4 normal and4/4 debug using Main clean9fc Release unchanged SOFTWARE peer build/stage18-native-release-build-d527/cpu_prefetch_stage18_demo_checkpoint_peer,size248208,SHA25641a0d6cd416808b86231dc2b06fb0270a19305bf8d6167031fdaedf2e841837a.
+Total52 passing test executions. No sessions remain and no further edits/checks planned.
+
+The service case changes only SOFTWARE fixture prospective allowances/source limits enough to admit actual20/100/400/20 budgets: collection200000s and source pair540s, with a matching newly prepared SOFTWARE Budget. Prospective production config is not touched. It captures the actual service constructor arguments independently of the generic FakeParent assertion.
+
+Wire fixture reuses existing tiny constructed demo declaration/raw/control/source/Store/codec/archive/release/cycle components and real OS credential seqpacket plus existing native checkpoint peer. Durations30/10/10/10 seconds(total60), with a30s gap omitted by the old bound, fit the existing90s source-pair fixture limit. No duration is slept or measured; the positive asserts receive still precedes source end, remaining request duration>old30s and<=finite60s. This is SOFTWARE scope only, not a production source bank or operational Window.
+
+The accepted original absolute request end is bound into native peer request, parent pending, reader/workspace/release operation and actual ACK unchanged. Positive finishes real archive, joined workspace retirement, original working-copy release and ACK; native peer exits0 after validating it. Source pair and Store operation are closed before ACK;8 archive objects remain. Negative request120s exceeds composed60s; negative caller wait end is original request end minus1ns; negative mocked clock exceeds original scope end before receive. Each rejects at the actual bound/window guard, parent stops at ordinal0, raw7 files remain byte-for-byte unchanged, no archive objects or ACK, native peer exits nonzero.
+
+Final Lorentz wire module count4 and exact cases:
+RetentionBudgetTests.test_early_checkpoint_archives_releases_and_acks_same_original_deadline
+RetentionBudgetTests.test_request_beyond_finite_composed_bound_rejects_without_ack
+RetentionBudgetTests.test_request_beyond_caller_deadline_rejects_without_ack
+RetentionBudgetTests.test_expired_scope_rejects_without_ack_or_original_release
+
+Service exact regression:
+ServiceTests.test_checkpoint_retention_composes_source_worker_checkpoint_feedback_540_seconds
+
+Commands:
+python3 -B tests/test_stage18_demo_service_v1.py -v
+PYTHONMALLOC=debug PYTHONDEVMODE=1 python3 -B tests/test_stage18_demo_service_v1.py -v
+python3 -B tests/test_stage18_demo_retention_budget_v1.py --native-peer <qualified-demo-checkpoint-peer> --library <predictor.so> --zigzag-library <zigzag.so> --reference-library <reference.so> --join-library <join.so> --reference-join-library <reference_join.so> --zstd <libzstd.so> -v
+Repeat wire command with PYTHONMALLOC=debug PYTHONDEVMODE=1. Codec arguments match existing demo checkpoint-cycle qualifier. Main can use dedicated normal/debug retention_budget labels (43 total as planned) without native production rebuild or codegen/sanitizer reruns. This owner did not change CMake/qualifier files.
+
+Artifacts:
+/tmp/runtime11-retention-final-results.json
+/tmp/runtime11-retention-final-source-sha256.txt
+/tmp/runtime11-retention-service-{normal,debug}.log
+/tmp/runtime11-retention-wire-qualified-{normal,debug}.log
+/tmp/runtime11-retention-wire-qualified-command.json
+/tmp/runtime11-retention-wire-qualified-results.json
+
+Preserved intermediate evidence: old development peer positive and initial tests in /tmp/runtime11-retention-wire-normal.log; two original negatives incorrectly tried saved JSON as release completion and correctly hit the earlier ownership guard. They were replaced by actual receive/caller-bound/expiry negatives. Intermediate later-workspace-deadline guard version passed normal/debug (/tmp/runtime11-retention-wire-{normal,debug}-final.log), then Main requested the simpler final caller-bound receive test. Final names/hash and qualified-peer results above supersede those intermediate tests.
+
+No production edits, git, SSH, stand experiments, native/hardware measurements, actual campaign start, new native build, or ASan/TSan reruns by this owner. Only local SOFTWARE tests, outside the sandbox where required for credential sockets, were executed. All14 production image bytes remain Main-owned and unchanged by this task.
+
+Final SHA256:
+68a635ffa8aeb037c7bbb16a2b99d44a17fa69ba8c4785c36a0f18a80c718cbf  tests/test_stage18_demo_service_v1.py
+5b7935b98ac038b959b35721ce436cfc25446bfc8249e461574bcf9f9176fec7  tests/test_stage18_demo_retention_budget_v1.py

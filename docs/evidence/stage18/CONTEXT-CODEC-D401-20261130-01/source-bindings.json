@@ -1,0 +1,18 @@
+{
+  "implementation_sha256": "71382071b8bef9ca335a607f3241ccb1ef7ac7d59469393018f219bc36b2ee06",
+  "input_bindings": {
+    "docs/evidence/stage18/CONTROL-D397-20261130-01/source-selection.json": "0fc87fee3a712e29b2c3e8731a2f633dd1ee9526cb4b977092704b82b03478fc",
+    "docs/evidence/stage18/MEMORY-D399-20261130-01/stand-inputs.json": "d0b4b0be59ed75f85e3032f099c71772614d1888663245fcc86286abf2b02f1f"
+  },
+  "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+  "native_image_size_bytes": 43544,
+  "sources": {
+    "check_canonical": "68a914c321d6a5f03e5e1aca687eb9bf09c4245dc074adb5fe116341b0b8b044",
+    "stage17_archive_inverse_native_v1": "5a5e42072355d3db5261258a27e4c654b50bc4497b89ca5652b2aecc6a7b49e0",
+    "stage17_formal_archive_v1": "31cd041dba72d185e63d73fa6b28af0816d944328745e57217f4e14d5568457a",
+    "stage17_raw_stream_decoder_v1": "6a393bbd7c6721f715cd7b23c5a5c59368365ad3e77d950f2337d52089bfcab3",
+    "stage18_archive_predictor_native_v1": "80fb7a1294a422a6fb6d89776e20246ae1b59779f256eb7c74902adeb2b96522",
+    "stage18_archive_predictor_v1": "0622f6b93e1217a857f026274007596709a2278716ea1e7f189580cde543d7eb",
+    "stage18_cold_archive_v1": "9d9ea8fac850a9319a6dfd8b361f556f8ed6fe4f96765c834bf1b70d1f9700f5"
+  }
+}

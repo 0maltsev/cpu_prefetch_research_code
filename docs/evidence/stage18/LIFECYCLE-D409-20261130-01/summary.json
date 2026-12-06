@@ -1,0 +1,89 @@
+{
+  "captures": [
+    {
+      "after_stage_clock_and_manifest_overhead_ns": 6450407,
+      "canonical_joined_bytes": 1800115920,
+      "canonical_original_bytes": 2365097381,
+      "execution_ordinal": 0,
+      "maximum_resident_kib": 68820,
+      "stage_wall_ns": {
+        "publish": 103399321202,
+        "python": 134984096784,
+        "reopen": 91152569986,
+        "setup": 8838186
+      },
+      "store_allocated_charge_bytes": 102780928,
+      "store_entries": 61,
+      "trial": "serial",
+      "worker_elapsed_ns": 329551276565
+    },
+    {
+      "after_stage_clock_and_manifest_overhead_ns": 6193993,
+      "canonical_joined_bytes": 1800115920,
+      "canonical_original_bytes": 2365097381,
+      "execution_ordinal": 0,
+      "maximum_resident_kib": 68224,
+      "stage_wall_ns": {
+        "publish": 108804264688,
+        "python": 135273977275,
+        "reopen": 91127938915,
+        "setup": 8395945
+      },
+      "store_allocated_charge_bytes": 102780928,
+      "store_entries": 61,
+      "trial": "parallel",
+      "worker_elapsed_ns": 335220770816
+    },
+    {
+      "after_stage_clock_and_manifest_overhead_ns": 6097745,
+      "canonical_joined_bytes": 600710880,
+      "canonical_original_bytes": 790649218,
+      "execution_ordinal": 1,
+      "maximum_resident_kib": 68464,
+      "stage_wall_ns": {
+        "publish": 36656652155,
+        "python": 47409754938,
+        "reopen": 32063064252,
+        "setup": 8391643
+      },
+      "store_allocated_charge_bytes": 35565568,
+      "store_entries": 61,
+      "trial": "parallel",
+      "worker_elapsed_ns": 116143960733
+    }
+  ],
+  "completed_store_allocated_charge_bytes": 241127424,
+  "d402_diagnostics_performed": false,
+  "elapsed_ns": 665394631014,
+  "execution_authority": false,
+  "extra_python_paths": 18,
+  "joined_readbacks_after_reopening": 12,
+  "limitations": [
+    "two different historical capture sizes; only capture0 has both serial and concurrent observations",
+    "cold archive lifecycle only, excluding scientific validation, source generation, native collection and D402 analysis",
+    "preflight quota arithmetic is not kernel filesystem or cgroup reservation",
+    "no prospective long-window throughput bound, global custody/access admission or campaign ETA"
+  ],
+  "maximum_parent_plus_worker_as_caps_bytes": 3221225472,
+  "new_research_measurements": 0,
+  "original_artifact_inputs_verified": 24,
+  "original_artifact_readbacks_after_reopening": 48,
+  "parallel_capture0_worker_elapsed_ns": 335220770816,
+  "parallel_capture1_worker_elapsed_ns": 116143960733,
+  "parallel_trial_elapsed_ns": 335269266904,
+  "phase18_authority": false,
+  "production_pool_admitted": false,
+  "python_complete_joined_streams": 6,
+  "release_authority": false,
+  "retained_allocated_bytes": 241225728,
+  "retained_completed_stores": 3,
+  "scientific_validation_performed": false,
+  "serial_capture0_worker_elapsed_ns": 329551276565,
+  "serial_parallel_capture0_targets_equal": true,
+  "serial_trial_elapsed_ns": 329585608174,
+  "seven_day_pilot_cap_feasibility_qualified": false,
+  "source_bindings_sha256": "edc686d2ca7ae5b1f477cd7cbf41964f28cb209d8311b55df6b1c108e68c10ef",
+  "stand_proof_sha256": "d84c7553d5942b132e97f562986b5b30bf8376ef5b949a41a3d17d5f33e5391e",
+  "status": "PASSED",
+  "whole_campaign_eta_qualified": false
+}

@@ -30,8 +30,8 @@ archive=namespaces.archive
 planning=namespaces.environment.planning
 generator=namespaces.sources.provenance.generator
 ROOT=namespaces.ROOT.parent/'source-author'
-SIZING_PATH='config/stage17/d362-s180-stand-sizing-v1.json'
-SIZING_SHA='ece6975ba86ea0b18547915df4817b11661c9e3cc6603f95d24d4b230f1f97f5'
+SIZING_PATH='config/stage17/d386-s180-retained-sizing-v1.json'
+SIZING_SHA='d31e18b66a111e6b36677bea5bd9f7fbd3c287a9c86872d97b3f838b844b1777'
 SCHEMA='cpu-prefetch-stage17-s180-source-author/1'
 SOURCE_CPU=3
 CHILD_AS=8*1024**3
@@ -291,7 +291,7 @@ def _run_child(budget,master_seed,source_directory,deadline):
     _before(deadline);return result
 
 
-def _realize(sizing,budget,bank):
+def _realize(sizing,budget,bank,*,source_directory=None):
     require(bank['schema_version']==SCHEMA and bank['source_count']==36 and len(bank['sources'])==36
         and bank['independent_verification_performed'] is False,'complete unverified original bank required')
     out=copy.deepcopy(sizing);out['source_count_basis']='EXACT_DECLARED_COUNTS';records=[];lookup={};paths=set()
@@ -310,14 +310,15 @@ def _realize(sizing,budget,bank):
             ('envelope',d['envelope_artifact_id'],f'source-{i:02d}-schedule.json',1024**2),
             ('derivation',d['derivation_artifact_id'],f'source-{i:02d}-derivation.json',1024**2)):
             ref=r[kind];provenance._fields(ref,provenance.FILE_FIELDS,'generated source artifact')
-            path=namespaces.ROOT/'sources'/name;st=path.stat(follow_symlinks=False)
+            path=(namespaces.ROOT/'sources' if source_directory is None else source_directory)/name;st=path.stat(follow_symlinks=False)
             require(ref['artifact_id']==identity and ref['path']==str(path) and path.resolve(strict=True)==path
                 and stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_nlink==1 and not st.st_mode&0o022
                 and type(ref['size_bytes']) is int and 0<=ref['size_bytes']==st.st_size<=maximum,
                 'generated source artifact locator/identity/extent differs')
             archive.sha(ref['sha256'],'generated source artifact');paths.add(path)
         lookup[key]=dict(count=count,binding={k:r['binary'][k] for k in ('artifact_id','sha256')});records.append(r)
-    require(len(paths)==108 and set((namespaces.ROOT/'sources').iterdir())==paths,'generated source inventory differs')
+    directory=namespaces.ROOT/'sources' if source_directory is None else source_directory
+    require(len(paths)==108 and set(directory.iterdir())==paths,'generated source inventory differs')
     for bp,entry in zip(sorted(out['blueprint']['captures'],key=lambda r:r['execution_ordinal']),out['captures'],strict=True):
         for i,phase in enumerate(('warmup','measurement')):
             item=lookup[tuple(bp[k] for k in ('placement','working_set_class','load_level'))+(phase,)]
@@ -370,6 +371,7 @@ def prepare_sources(*,namespace_owner,sizing,native_image,deadline_ns,protected_
         deadline_ns=min(deadline_ns,time.monotonic_ns()+60*10**9))
         ==archive.PhysicalBinding(native_image.size_bytes,native_image.sha256),
         'actual frozen native bytes differ before source consumption')
+    planning.verify_source_identity_compatibility(sizing,worker=native_image,deadline_ns=deadline_ns)
     ROOT.mkdir(mode=0o700);namespaces._sync_directory(ROOT.parent);permit=None;authored=None
     st=ROOT.stat(follow_symlinks=False);directory_identity=(st.st_dev,st.st_ino)
     try:
@@ -409,6 +411,69 @@ def prepare_sources(*,namespace_owner,sizing,native_image,deadline_ns,protected_
             if (st.st_dev,st.st_ino)==directory_identity:
                 _save(ROOT/'failure.json',dict(schema_version=SCHEMA,
                     failure=f'{type(error).__name__}: {str(error)[:4096]}',source_generation_consumed=permit is not None,
+                    partial_outputs_retained=True,automatic_retry=False,execution_authority=False),8192)
+        raise
+    finally:
+        if authored is not None:authored.closed=True
+
+
+@contextlib.contextmanager
+def prepare_retained_sources(*,namespace_owner,sizing,native_image,deadline_ns,protected_remaining_ns):
+    """D380: one fresh independent verification, no original generation call."""
+    import stage17_s180_retained_bank_v1 as retained
+    retained.approval()
+    require(os.getresuid()==(0,0,0) and type(namespace_owner) is namespaces._NamespaceOwner
+        and type(namespace_owner.retained_bank) is retained._RetainedBank,'actual retained continuation namespace required')
+    require(native_image.sha256==resources.NATIVE_SHA and native_image.size_bytes==resources.NATIVE_SIZE,
+        'exact repaired native image required')
+    now=time.monotonic_ns()
+    require(now<deadline_ns<=namespace_owner.retained_bank.verification_deadline_ns,
+        'retained verification exceeds approved four hours including ownership')
+    budget=requirements(sizing);admission=_admit(sizing,budget,namespace_owner,deadline_ns,protected_remaining_ns)
+    require(archive.hash_file(native_image.path,max_bytes=native_image.size_bytes,
+        deadline_ns=min(deadline_ns,time.monotonic_ns()+60*10**9))
+        ==archive.PhysicalBinding(native_image.size_bytes,native_image.sha256),'actual repaired native bytes differ')
+    planning.verify_source_identity_compatibility(sizing,worker=native_image,deadline_ns=deadline_ns)
+    namespace_owner.retained_bank.check()
+    exact,records=_realize(sizing,budget,namespace_owner.retained_bank.bank,source_directory=namespace_owner.source_directory)
+    ROOT.mkdir(mode=0o700);namespaces._sync_directory(ROOT.parent)
+    identity=ROOT.stat(follow_symlinks=False);directory_identity=(identity.st_dev,identity.st_ino)
+    authored=None;permit=None
+    try:
+        _save(ROOT/'intent.json',dict(schema_version=SCHEMA,sizing_sha256=SIZING_SHA,
+            window_binding=namespace_owner.proof()['window_binding'],source_deadline_ns=deadline_ns,
+            partial_source_admission=admission,retained_bank=namespace_owner.retained_bank.proof(),
+            original_generation_repeated=False,automatic_retry=False,execution_authority=False))
+        permit=namespace_owner.consume_reuse(deadline_ns=deadline_ns,protected_remaining_ns=protected_remaining_ns)
+        plan,preparation=planning.prepare(exact,worker=native_image,deadline_ns=deadline_ns)
+        _save(ROOT/'plan.json',plan,16*1024**2);_save(ROOT/'plan-preparation.json',preparation)
+        with namespaces.sources.verified_sources(plan=plan,seed_id=budget['jobs'][0]['declaration']['seed_id'],records=records,
+                maximum_source_bytes=budget['maximum_source_bytes'],maximum_vector_bytes=budget['maximum_vector_bytes'],
+                verification_deadline_ns=deadline_ns,valid_until_ns=namespace_owner.proof()['window_binding']['end_monotonic_ns']) as source_owner:
+            namespace_owner.retained_bank.check()
+            binding=namespace_owner.bind_sources(permit=permit,source_owner=source_owner,plan=plan)
+            completion=_save(ROOT/'completion.json',dict(schema_version=SCHEMA,plan_sha256=planning.sha(plan),
+                completed_monotonic_ns=time.monotonic_ns(),source_verification_deadline_ns=deadline_ns,
+                original_generation_passes=1,original_generation_repeated=False,independent_generation_verification_passes=1,
+                original_generation_receipt_sha256=retained.ORIGINALS['source-author/generation-result.json'][1],
+                namespace_source_binding=binding['source_bank_binding'],full_ext008_admission=False,execution_authority=False))
+            _before(deadline_ns);metadata=[]
+            for path in sorted(ROOT.iterdir()):
+                raw=namespaces._protected(path,16*1024**2)
+                metadata.append(dict(path=str(path),size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+            require(sum(r['size_bytes'] for r in metadata)<=METADATA_BYTES and len(metadata)<=METADATA_INODES,
+                'source-author metadata reservation exceeded')
+            authored=_AuthoredSources(token=_TOKEN,namespace_owner=namespace_owner,source_owner=source_owner,
+                plan=plan,records=records,completion=completion,metadata=metadata)
+            authored.proof();yield authored
+    except BaseException as error:
+        namespace_owner._failure(error)
+        if authored is not None:authored.failed=True
+        with contextlib.suppress(BaseException):
+            st=ROOT.stat(follow_symlinks=False)
+            if (st.st_dev,st.st_ino)==directory_identity:
+                _save(ROOT/'failure.json',dict(schema_version=SCHEMA,failure=str(error)[:4096],
+                    source_reuse_consumed=permit is not None,original_generation_repeated=False,
                     partial_outputs_retained=True,automatic_retry=False,execution_authority=False),8192)
         raise
     finally:

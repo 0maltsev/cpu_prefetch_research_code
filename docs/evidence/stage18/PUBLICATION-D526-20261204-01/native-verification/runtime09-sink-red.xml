@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="1" disabled="0" errors="0" time="0." timestamp="2026-12-04T21:01:07.504" name="AllTests">
+  <testsuite name="DirectorySinkSoftware" tests="1" failures="1" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-04T21:01:07.504">
+    <testcase name="ControllerThreadPrimaryPublicationReproducesRuntime08" file="/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_directory_sink_test.cpp" line="198" status="run" result="completed" time="0." timestamp="2026-12-04T21:01:07.504" classname="DirectorySinkSoftware">
+      <failure message="/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_directory_sink_test.cpp:214&#x0A;Value of: result&#x0A;  Actual: false&#x0A;Expected: true&#x0A;publication owner PID/thread differs&#x0A;" type=""><![CDATA[/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_directory_sink_test.cpp:214
+Value of: result
+  Actual: false
+Expected: true
+publication owner PID/thread differs
+]]></failure>
+    </testcase>
+  </testsuite>
+</testsuites>

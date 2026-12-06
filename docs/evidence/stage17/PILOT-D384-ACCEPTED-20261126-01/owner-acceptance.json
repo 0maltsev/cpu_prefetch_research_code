@@ -1,0 +1,20 @@
+{
+  "additional_invocations": 1,
+  "approved": true,
+  "authorization_basis": "Explicit current owner instruction; no claim of prior review of unseen implementation",
+  "automatic_retry": false,
+  "cold_failed_capture_custody_recovery_authorized": true,
+  "decision": "D384",
+  "fresh_verification_and_qualification_authorized": true,
+  "measurement_captures": 180,
+  "new_window_authorized": true,
+  "operational_cap_seconds": 86400,
+  "owner_instruction": "fix it and start new run",
+  "recovery_maximum_seconds": 1800,
+  "recovery_measurement_authority": false,
+  "schema_version": "cpu-prefetch-stage17-owner-instruction-acceptance/1",
+  "scientific_settings_changed": false,
+  "source_generation_authorized": false,
+  "stage18_authority": false,
+  "stand_only_lossless_custody_preserved": true
+}

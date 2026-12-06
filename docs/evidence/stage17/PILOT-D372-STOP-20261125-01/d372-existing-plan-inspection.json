@@ -1,0 +1,13 @@
+{
+  "plan_binding": {
+    "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/plan.json",
+    "size_bytes": 3285609,
+    "sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122"
+  },
+  "schema_version": "cpu-prefetch-stage17-s180-session-plan/1",
+  "action_id": null,
+  "capture_count": 180,
+  "included_by_original_public_root_selection": false,
+  "recognized_by_current_formal_plan_predicate": false,
+  "source_or_plan_modified": false
+}

@@ -1,0 +1,120 @@
+{
+  "base_revision": "5d76a18",
+  "environment": {
+    "LD_LIBRARY_PATH": "$PWD/build/ext007-toolchain-20261101/root/usr/lib",
+    "PYTHONPATH": "$PWD/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages:$PWD/tools"
+  },
+  "execution_authority": false,
+  "final_checks": [
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(analysis.stage18_pilot_(capture|controls|arena)_v1|analysis.stage18_control_reader_v1|runner.s180_capture_(controls|validation)_v1)$"
+      ],
+      "exit_code": 0,
+      "log": "normal-final.log",
+      "name": "six resumed compatibility suites",
+      "seconds": 297.54
+    },
+    {
+      "command": [
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+        "--test-dir",
+        "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^analysis.stage18_pilot_capture_v1$"
+      ],
+      "exit_code": 0,
+      "log": "python-debug-final.log",
+      "name": "one resumed debug/development suite",
+      "seconds": 152.93
+    },
+    {
+      "command": "build/ext007-toolchain-20261101/root/usr/bin/cmake --build build/stage17-s180-native/dev-gcc16 --target format-check protocol-check schema-fixture-check canonical-check",
+      "exit_code": 0,
+      "log": "repository-checks.log",
+      "name": "format/protocol/schema/canonical checks"
+    },
+    {
+      "command": "python3 -B docs/evidence/stage18/CAPTURE-D424-20261130-01/reproduce_capture.py",
+      "evidence": "capture-proof.json",
+      "exit_code": 0,
+      "name": "four final original-file software reports"
+    },
+    {
+      "evidence": "schema-check.json",
+      "exit_code": 0,
+      "name": "four success/one failure receipt and122 mutants"
+    },
+    {
+      "evidence": "test-registry.json",
+      "exit_code": 0,
+      "name": "CTest registration"
+    }
+  ],
+  "interrupted_batches": {
+    "normal_log": "normal-interrupted.log",
+    "normal_log_trailing_nul_bytes": 128,
+    "python_debug_log": "python-debug-interrupted.log",
+    "reason": "Chat/tool interruption ended unfinished test processes; aggregate batch exit unavailable. Completed individual pass results retained."
+  },
+  "new_native_sanitizer_claim": false,
+  "nonfinal_results": [
+    {
+      "classification": "absent implementation",
+      "exit_code": 1,
+      "log": "before-tests.log"
+    },
+    {
+      "classification": "fixture reset mismatch",
+      "exit_code": 1,
+      "log": "initial-tests.log"
+    },
+    {
+      "classification": "fixture absolute clock origin mismatch",
+      "exit_code": 1,
+      "log": "initial-repaired.log"
+    },
+    {
+      "classification": "12pass/1 incorrect test expectation for genuine UNRESOLVED",
+      "exit_code": 1,
+      "log": "expanded-tests.log"
+    },
+    {
+      "classification": "reproduced combined receipt flag defect",
+      "exit_code": 1,
+      "log": "review-before.log"
+    },
+    {
+      "classification": "repaired flag regression",
+      "exit_code": 0,
+      "log": "review-after.log"
+    }
+  ],
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "python_debug_environment": {
+    "PYTHONDEVMODE": "1",
+    "PYTHONMALLOC": "debug"
+  },
+  "research_measurements": 0,
+  "retained_completed_tests": {
+    "normal": [
+      "analysis.stage18_pilot_lifecycle_v1",
+      "analysis.stage18_pilot_publication_v1"
+    ],
+    "python_debug": [
+      "analysis.stage18_pilot_arena_v1",
+      "analysis.stage18_pilot_controls_v1"
+    ]
+  },
+  "stand_commands": 0,
+  "status": "PASS_WITH_UNCHANGED_HISTORICAL_DOCUMENT_BASELINE"
+}

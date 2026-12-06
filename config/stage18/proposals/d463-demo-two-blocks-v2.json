@@ -1,0 +1,93 @@
+{
+  "analysis": {
+    "confirmatory_count_selection": false,
+    "formal_d402_horizon_or_covariance_qualification": false,
+    "h3_candidate_selection": false,
+    "inferential_precision_or_stationarity_claim": false,
+    "labelled_exploratory_outputs_releasable_only_after_integrity_and_custody_validation": true,
+    "low_or_undefined_neff_is_informational_not_a_continuation_failure": true,
+    "observed_neff_status_retained": true,
+    "scope": "EXPLORATORY_DESCRIPTIVE_FIRST_ARTICLE_ONLY",
+    "statistics": [
+      "p50",
+      "p99",
+      "p99.9",
+      "loss counts",
+      "individual block values and paired descriptive ratios"
+    ],
+    "training_or_validation_credit": false
+  },
+  "automatic_retry": false,
+  "block_order": "One freshly randomized H0/H1 order; the other block uses the reverse order. Freeze all within-plot orders and namespaces before generation.",
+  "complete_blocks": 2,
+  "execution_authority": false,
+  "extension_or_topup": false,
+  "fixed_loads": {
+    "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+    "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+    "size_bytes": 8722
+  },
+  "implementation_authority": false,
+  "matrix": {
+    "hardware_states": [
+      "H0",
+      "H1"
+    ],
+    "loads": [
+      "L025",
+      "L050",
+      "L075"
+    ],
+    "packages": [
+      "R0",
+      "R1",
+      "R2",
+      "L0",
+      "L1"
+    ],
+    "placements": [
+      "NEAR",
+      "FAR"
+    ],
+    "working_sets": [
+      "L2_RESIDENT",
+      "LLC_RESIDENT",
+      "BEYOND_LLC"
+    ]
+  },
+  "maximum_captures": 360,
+  "measurement_authority": false,
+  "measurement_seconds": 1,
+  "metadata_correction": {
+    "kind": "PACKAGE_LABEL_TRANSCRIPTION_ONLY",
+    "owner_intent": "all180 existing repository settings",
+    "predecessor": {
+      "path": "config/stage18/proposals/d463-demo-two-blocks-v1.json",
+      "sha256": "f2250c4e0b39bfa1cafae0f95a93c5006187872a8cd1b60783849b36f91b23b1",
+      "size_bytes": 2621
+    },
+    "scientific_matrix_changed": false
+  },
+  "operational_cap_seconds": 345600,
+  "operational_window_start_authority": false,
+  "owner_scope": {
+    "path": "config/stage18/owner-demo-scope-d462-v1.json",
+    "sha256": "6954ecf71c08bff0b74fd5a7d46964d5201b6122cf6385e50784fe331deefbba",
+    "size_bytes": 918
+  },
+  "proposal_id": "D463-DEMO-TWO-BLOCKS-1SECOND-v2",
+  "recovery_profile": "BASELINE_H0_THEN_APPLY",
+  "recovery_seconds": 60,
+  "schema_version": "cpu-prefetch-stage18-exploratory-demo-proposal/1",
+  "settings_per_block": 180,
+  "shared_context_count": 12,
+  "source_count": 72,
+  "source_generation_authority": false,
+  "state": "PROPOSED_REQUIRES_OWNER_DESIGN_ACCEPTANCE",
+  "stop_on_correctness_clock_control_or_retention_failure": true,
+  "stop_on_known_measurement_full": true,
+  "storage_policy": "Preserve accepted stand-only lossless custody and its quotas/reserves; no new PC raw transfer.",
+  "total_runtime_estimate_qualified": false,
+  "warmup_seconds": 5,
+  "whole_plots": 4
+}

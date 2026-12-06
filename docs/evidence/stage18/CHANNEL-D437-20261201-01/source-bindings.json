@@ -1,0 +1,148 @@
+{
+  "base_revision": "722c9fd38b2a00c2b71f2b169f13b4ab8940b27b",
+  "changed_files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "cabdf4e7b1e59cf7fe71034a50ba4ad8d00d95b0b31b4badf359e4e2bd8978d4",
+      "size_bytes": 249476
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_checkpoint_channel.hpp",
+      "sha256": "7535c2fdcbd3d3079477e9e39d4a8e877aaffb605fd0369c66eb9bc5e418eb6d",
+      "size_bytes": 2427
+    },
+    {
+      "path": "src/runner/stage18_checkpoint_channel.cpp",
+      "sha256": "0979acaf29533d02c77c1960d77cc84a6aed1a40735522eb35f3cedb4858c663",
+      "size_bytes": 14736
+    },
+    {
+      "path": "tools/stage18_checkpoint_channel_v1.py",
+      "sha256": "bdd9f7d7d8d227ed997b78fc80d85d1ea47bba5fa39b3e8289ac6391c6c94f0d",
+      "size_bytes": 14352
+    },
+    {
+      "path": "tools/stage18_live_retention_v1.py",
+      "sha256": "af9f40f250d0eef5a5d4efa18aedd02ec666dc576302f42d6eb45d3f918691ce",
+      "size_bytes": 18562
+    },
+    {
+      "path": "tests/stage18_checkpoint_channel_test.cpp",
+      "sha256": "a2414798d37a76da3d4613dc8e4f793660a8a99763b2e6c4b1ae0104a04f0c2c",
+      "size_bytes": 28360
+    },
+    {
+      "path": "tests/stage18_checkpoint_peer.cpp",
+      "sha256": "ba4019beb6a3ec7855ac29952b29d7ca29e63333815c0de40ca10415d06a84b7",
+      "size_bytes": 8903
+    },
+    {
+      "path": "tests/test_stage18_checkpoint_channel_v1.py",
+      "sha256": "1b2dcecd354b61f3b2ad8c210eb90aed731662498d4c505e53389ec94f118ee7",
+      "size_bytes": 12592
+    },
+    {
+      "path": "tests/test_stage18_live_retention_v1.py",
+      "sha256": "f7a11d03c558a52d87c356a1d9134f2060f3d5acdc6605c0c0c7f2bef736d6b4",
+      "size_bytes": 23703
+    },
+    {
+      "path": "config/schemas/stage18-checkpoint-channel-v1.schema.json",
+      "sha256": "5ed200c8191cad499beffc6da9ed9c88bc777dbaa63ae385681d1fbd64340b6e",
+      "size_bytes": 8096
+    },
+    {
+      "path": "docs/decisions/0437-stage18-owned-live-retention-checkpoint-channel.md",
+      "sha256": "64f1567a52326d06c350e8b1e2d8450ff5de376689c5f0753c0697817bd2f915",
+      "size_bytes": 2687
+    },
+    {
+      "path": "README.md",
+      "sha256": "a2a57c9864840b55696da6e7c55b786c395760fbc97a017300c3e91e02ebdefe",
+      "size_bytes": 208350
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "8bc0144f054b308b42f5c868b78abfd8bf82031e69fb5866fc5a11e18df5a374",
+      "size_bytes": 227267
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "d2e638762d4c31dbaf62296d2b962c2beff6131473c28afa4103058237109c60",
+      "size_bytes": 201438
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "c5138791fbb8b5a5d1840540d1d9eea42b3897a12dc267c768ed4a532221272f",
+      "size_bytes": 31841
+    }
+  ],
+  "immutable_protocol_and_stage17_evidence_unchanged": true,
+  "preserved_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d68993fe8c87e173b181114518c6a402b138bebc30e5796f3af3a6396251000",
+      "size_bytes": 4287
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/main.pdf",
+      "sha256": "f7dccf3db2a4809c8d703d294f1407f91322cbc918cb2083b689c1c755b8d60e",
+      "size_bytes": 511984
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md",
+      "sha256": "a32a518d146d76ce81165db049c72d4bf7367841b1b6d59e1ad031888a816cb7",
+      "size_bytes": 78625
+    },
+    {
+      "path": "config/stage18/approved-method-d402-d433-a-v1.json",
+      "sha256": "54fa1ffdc816c291fcd63d50a2d9a800fd713407d1ab20cc45ba855eef0c537c",
+      "size_bytes": 1997
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage18_pilot_session.hpp",
+      "sha256": "793e2f7bbccb91215bcee352a0acd0f5642ada6744ead52a4a43ce670fa2f1c1",
+      "size_bytes": 4588
+    },
+    {
+      "path": "src/runner/stage18_pilot_session.cpp",
+      "sha256": "838c4bab2ac1a20c89610fbed4f0339302ce68d4b5702505f15082ab117133a4",
+      "size_bytes": 9549
+    },
+    {
+      "path": "src/runner/stage17_archive_channel.cpp",
+      "sha256": "b9f799a0f68a4fa8c54ed253871733dce44458af3a38b79204ca153db2cdd833",
+      "size_bytes": 13249
+    },
+    {
+      "path": "include/cpu_prefetch/runner/stage17_archive_channel.hpp",
+      "sha256": "349fea046cf5e63b2cc837c3b66ebf18e07f0bf510989eee8f702e7e335937c4",
+      "size_bytes": 2444
+    },
+    {
+      "path": "tools/stage17_archive_channel_v1.py",
+      "sha256": "8a93bc71667f80570775cd02c185239672ede7c18fc85de7b012decd392306ec",
+      "size_bytes": 10028
+    },
+    {
+      "path": "tools/stage17_s180_archive_channel_v1.py",
+      "sha256": "457c59ef849f3fa933f69cd545f697aa85faeba3f2d305c752be65e707fdf19c",
+      "size_bytes": 3838
+    },
+    {
+      "path": "tools/stage18_session_archive_v1.py",
+      "sha256": "eb2d9414b2eb11e3ebec61573b184944f1c9bea7f660a81e608769df9b65a0f0",
+      "size_bytes": 17719
+    },
+    {
+      "path": "tools/stage18_pilot_checkpoint_v1.py",
+      "sha256": "89053460977c84cea4ac7638ecd79b75d3c2e721624008b87b9037f1bfab6940",
+      "size_bytes": 18764
+    },
+    {
+      "path": "tools/stage18_custody_handoff_v1.py",
+      "sha256": "17dbd9c70f1afee57e7801b3125e5d7e2c42b28288df86397d40e7ca4ee13bff",
+      "size_bytes": 29522
+    }
+  ]
+}

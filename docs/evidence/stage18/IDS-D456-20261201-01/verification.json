@@ -1,0 +1,75 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "454c60f0755ca99ab460de430b7e7a5290ab8183f5ff07cca02888141a0513ab",
+      "size_bytes": 266580
+    },
+    {
+      "path": "tools/stage18_pilot_input_v1.py",
+      "sha256": "2cc06e4ea3c3a07bb8763530c6d9679ecc5250732bc1aa2dbaac06167618ee96",
+      "size_bytes": 15005
+    },
+    {
+      "path": "tools/stage18_pilot_input_v2.py",
+      "sha256": "7ef23469d78225896d9fd8fe5f1de7e97bef32b75b8866aadc9cd0d2ffb0df95",
+      "size_bytes": 3589
+    },
+    {
+      "path": "tests/test_stage18_pilot_input_v2.py",
+      "sha256": "de2dea06634005ccf9cb2c15f64ab30ddac83eb2a19e88bbeb92f2949efae74c",
+      "size_bytes": 9101
+    },
+    {
+      "path": "config/schemas/stage18-pilot-input-declaration-v2.schema.json",
+      "sha256": "8750f124b4d9f2a5cb1e854891e9ec50bad001cb4f7c790853a2727968bc0bb5",
+      "size_bytes": 72325
+    },
+    {
+      "path": "config/schemas/stage18-native-worker-entry-v1.schema.json",
+      "sha256": "c15a5c7e1a7b84507c090fa7ecc48c05e83d42ede0cd265f11a85cde56bfc400",
+      "size_bytes": 204134
+    },
+    {
+      "path": "docs/decisions/0456-stage18-compact-row-identities.md",
+      "sha256": "42d10d757b196134050b42d3a061b594ae5791dfe66bd1e24cec441ab73d1c1d",
+      "size_bytes": 2218
+    },
+    {
+      "path": "docs/evidence/stage18/IDS-D456-20261201-01/REPORT.md",
+      "sha256": "8ea9c6dd89ffd465e02973c2a55b459dacf8b8069de544fe965d60a5a455bf17",
+      "size_bytes": 2188
+    },
+    {
+      "path": "docs/evidence/stage18/IDS-D456-20261201-01/debug.log",
+      "sha256": "6278f6511a7dc201fc3d6aa32fcb313338164dd822c85922ce4da7b33323355a",
+      "size_bytes": 107
+    },
+    {
+      "path": "docs/evidence/stage18/IDS-D456-20261201-01/layout-summary.json",
+      "sha256": "4e7e4f155b2b95e5f0e170e1c5bed0e0afa62198754efcf30c54817f7f4cdc8b",
+      "size_bytes": 932
+    },
+    {
+      "path": "docs/evidence/stage18/IDS-D456-20261201-01/legacy.log",
+      "sha256": "2d854ec7db9c566f3deb1f289b38a39d7933bb5f35f361594e63f69bfd122a32",
+      "size_bytes": 118
+    },
+    {
+      "path": "docs/evidence/stage18/IDS-D456-20261201-01/normal.log",
+      "sha256": "98e95c69f7b2311962bcf57171d6f15157c6384fd01fbe3d3c5dfb3678250e68",
+      "size_bytes": 107
+    },
+    {
+      "path": "docs/evidence/stage18/IDS-D456-20261201-01/repository-checks.log",
+      "sha256": "29d0f41b31cf05e6ed5c914d9a1e87ea6c61dc7a4c28f5f9532c942baa787f78",
+      "size_bytes": 665
+    }
+  ],
+  "legacy_cases": 18,
+  "new_cases_per_mode": 8,
+  "readiness_state": "BLOCKED",
+  "scientific_measurements": 0,
+  "source_artifacts_generated": 0
+}

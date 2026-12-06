@@ -1,0 +1,18 @@
+{
+  "docs/decisions/0512-stage18-clock-unit-completeness-and-phase-repair.md": {
+    "sha256": "f59f55544c89a65a3df4e9db97bbf476db869fab17ee0d3ef289253706d0fcc5",
+    "size_bytes": 2514
+  },
+  "include/cpu_prefetch/qualification/q15_clock_pair_qualification.hpp": {
+    "sha256": "6f44be3766df461d24ab57db184ae2e95cf0983126ce0b0dd6e97e6f65b98b9e",
+    "size_bytes": 4261
+  },
+  "src/qualification/q15_clock_pair_qualification.cpp": {
+    "sha256": "7765d8bc8c2becd00959ad30717b3ad287ed4c647af327631e62c4da794880e6",
+    "size_bytes": 15413
+  },
+  "tests/q15_clock_pair_qualification_test.cpp": {
+    "sha256": "5d1854dc29924b10a76d48b7a7bddab63b473d113f02715289f41e4bc7e98456",
+    "size_bytes": 14650
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "acceptance_basis": "OWNER_APPROVED_ALL180_EXISTING_SETTINGS; D466_PACKAGE_LABEL_TRANSCRIPTION_CORRECTION_ONLY",
+  "accepted_amendment": {
+    "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-EXPLORATORY-DEMO-v2.md",
+    "sha256": "5717dcb2167dda4b44b35e4f564cd95ab2ac03371497ef4ecddbea9358937530",
+    "size_bytes": 1472
+  },
+  "accepted_custody": {
+    "path": "config/stage18/approved-demo-custody-d464-v2.json",
+    "sha256": "7e221cd4b3c588eac0bbfbef3040ca30b4ae1f38b3c313b3a7156b4c5dae0f4f",
+    "size_bytes": 3377
+  },
+  "approved_contract": {
+    "path": "config/stage18/proposals/d463-demo-two-blocks-v2.json",
+    "sha256": "0838ca465808c909f6640b55731655754168d655ca1f23b53f37ce3a39ce276b",
+    "size_bytes": 3007
+  },
+  "base_protocol_version": "2.0.0-pre.3",
+  "complete_blocks": 2,
+  "data_ready_target_before": "2026-12-10T00:00:00+03:00",
+  "deferred_full_campaign": {
+    "path": "docs/research-plans/stage18-full-qhcb8-deferred/manifest.json",
+    "sha256": "f02db60852ab6e3798fce9bc92433810c26bd9b8e32f296240c2fdcf9f86a54b",
+    "size_bytes": 1955
+  },
+  "empirical_qualification_authority": false,
+  "execution_authority": false,
+  "formal_d402_qualification_permitted": false,
+  "h3_training_validation_or_confirmatory_authority": false,
+  "implementation_authority": true,
+  "independent_review_required": false,
+  "independent_review_verified": false,
+  "labelled_validated_exploratory_summaries_permitted": true,
+  "low_or_undefined_neff_is_informational": true,
+  "maximum_captures": 360,
+  "measurement_authority": false,
+  "measurement_seconds": 1,
+  "metadata_correction": {
+    "path": "docs/decisions/0466-demo-existing-package-label-correction.md",
+    "sha256": "06e2b0cbb650f35b2023eb049512abc7cbe8f0f5182a1438ce0a61da2533a507",
+    "size_bytes": 1376
+  },
+  "operational_cap_seconds": 345600,
+  "operational_window_reset_authority": false,
+  "operational_window_start_authority": false,
+  "owner_acceptance": {
+    "path": "docs/evidence/stage18/DEMO-D464-ACCEPTED-20261201-01/owner-acceptance.json",
+    "sha256": "dcb234b87a2d248239eef6d7ba87f0d23ead8d8cf9968212cb0081c12aa055e0",
+    "size_bytes": 1143
+  },
+  "previous_demo_selector": {
+    "path": "config/stage18/approved-demo-d463-d464-v1.json",
+    "sha256": "ec5ab70a85e9ec84a1213faceb59e56fdce0b46baeb35e6576c2584037b55b46",
+    "size_bytes": 2490
+  },
+  "readiness_state": "BLOCKED",
+  "recovery_profile": "BASELINE_H0_THEN_APPLY",
+  "recovery_seconds": 60,
+  "schema_version": "cpu-prefetch-stage18-approved-exploratory-demo/1",
+  "selector_id": "STAGE18-D463-D464-DEMO360-IMPLEMENTATION-v2",
+  "settings_per_block": 180,
+  "shared_context_count": 12,
+  "software_qualification_authority": true,
+  "source_count": 72,
+  "source_generation_authority": false,
+  "state": "OWNER_APPROVED_FOR_DEMO_IMPLEMENTATION_ONLY",
+  "storage_release_authority": false,
+  "task_intent": "Gather the demo by the deadline after separate exact qualified admission and ETA reporting.",
+  "warmup_seconds": 5,
+  "whole_plots": 4
+}

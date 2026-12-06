@@ -1,0 +1,18 @@
+{
+  "automatic_restarts": 0,
+  "captures": 0,
+  "clock_qualification_complete": true,
+  "ext008_signed_admission": false,
+  "new_run_started": false,
+  "observed_at_utc": "2026-11-26T07:10:15.452498+00:00",
+  "planned_settings": 180,
+  "previous_finish_estimate_withdrawn": true,
+  "q15_status": "Q15_RW_VERIFIED",
+  "resource_admission_complete": false,
+  "restoration_verified": true,
+  "scoped_plan_semantics_verified": true,
+  "source_verification_complete": true,
+  "stage17_complete": false,
+  "stage18_authority": false,
+  "status": "STOPPED_RESOURCE_ADMISSION_DEADLINE"
+}

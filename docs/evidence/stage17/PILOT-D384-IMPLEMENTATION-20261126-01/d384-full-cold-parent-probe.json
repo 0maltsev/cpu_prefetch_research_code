@@ -1,0 +1,88 @@
+{
+  "hardware_writes": 0,
+  "measurements": 0,
+  "original_programme_changed": false,
+  "results": [
+    {
+      "acknowledged": 1,
+      "archive_cap_seconds": 140,
+      "broker_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": false,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 0,
+        "namespace_snapshot": {
+          "local_pgid": 460457,
+          "local_pid": 460457,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            460457
+          ],
+          "nspid": [
+            460457
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 460457,
+          "visible_pid": 460457
+        },
+        "process_group_gone": true,
+        "returncode": 0,
+        "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "elapsed_seconds": 135.05019159,
+      "fixture_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": false,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 0,
+        "namespace_snapshot": {
+          "local_pgid": 460457,
+          "local_pid": 460457,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            460457
+          ],
+          "nspid": [
+            460457
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 460457,
+          "visible_pid": 460457
+        },
+        "process_group_gone": true,
+        "returncode": 0,
+        "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "fixture_stderr": "",
+      "fixture_stdout": "{\"accepted\":true}\n",
+      "inventory_baseline_files": 98310,
+      "measurements": 0,
+      "mode": "accelerated_parent_and_broker",
+      "outcome": {
+        "capture_ordinal": 0,
+        "continuation_allowed": true,
+        "execution_authority": false,
+        "parent_receipt": {
+          "file_name": "s180-parent-575a6f571729f20c49fa77cadff2939a8f636b297e72fdbd5ba577a7772b8748-e0.json",
+          "sha256": "dab926fcb03418c7400ecd867507db45c967c174b7af6d40bd72b75a07d07aeb",
+          "size_bytes": 1374
+        },
+        "phase18_authority": false,
+        "scientific_validity": "NOT_ASSESSED",
+        "status": "ARCHIVED_AND_RELEASED"
+      },
+      "prefix_records": 79950,
+      "real_programme_writes": 0,
+      "setup_seconds": 21.624860887,
+      "software_only": true,
+      "status": "COMPLETE_ARCHIVE_PARENT_RECEIPT_ACK",
+      "synthetic_admission": true,
+      "synthetic_source_bytes": 2365118524
+    }
+  ],
+  "software_only": true
+}

@@ -1,0 +1,15 @@
+{
+  "execution_authority": false,
+  "original_audit_reproduced": true,
+  "original_audit_sha256": "ecbe7f9e691e35522da18624acceeae66ac4563f3701fd6cc8c22808e42838e0",
+  "scientific_measurements": 0,
+  "timing": {
+    "accepted": 416713,
+    "elapsed_ns": 5257015239,
+    "full": 0,
+    "joined_sha256": "6a819e9075c28532f3bc67b3653bc52d4428a0ca00d95e54a5000d69ce6fa496",
+    "joined_size_bytes": 100011120,
+    "offered": 416713,
+    "phase": "measurement"
+  }
+}

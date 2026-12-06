@@ -1,0 +1,188 @@
+{
+  "experiment_started": false,
+  "files": {
+    "REPORT.md": {
+      "sha256": "95b2181e8d8682ca4f094c5ff6cc8044551a66f6af26322902e5593662db0b2b",
+      "size_bytes": 5153
+    },
+    "deployment/arm_stage18_restart_d528.py": {
+      "sha256": "2d11fed7cc8fbae5d10272aec09ce492b4a5a81af44f6e87fd01b2392afaa0ec",
+      "size_bytes": 19760
+    },
+    "deployment/capture_stage18_restart_d528.py": {
+      "sha256": "2d16e38cd0664c5d4d9a291ce0849ebbe689e73d9c6301c8453d49dec98888dc",
+      "size_bytes": 5613
+    },
+    "deployment/check_stage18_service_d528.py": {
+      "sha256": "bfe689f38da52b7a1c585f784b342e05e079e1a324c7decc08945aa204b490c5",
+      "size_bytes": 830
+    },
+    "deployment/install_stage18_operator_d528.py": {
+      "sha256": "393131ad2acd329a85b78f57665f614592826bca3c6daf536fac767bbf3dfdac",
+      "size_bytes": 49630
+    },
+    "deployment/prepare_stage18_runtime11_scripts.py": {
+      "sha256": "71e1541435370c548c09fb52932cc6b158f3b4a4d0b743be5aef967e072c8517",
+      "size_bytes": 21848
+    },
+    "deployment/qualify_stage18_operator_d528.py": {
+      "sha256": "34336bf0494e000f2114e6ab849559409849fca7696896622b5092ea7193c5d6",
+      "size_bytes": 36291
+    },
+    "deployment/runtime11-checkpoint-retention-contract.json": {
+      "sha256": "5e8c0b7b0d4cf4452f46c955724be47b2d711fb5cd31910bf200f2ed4db8b416",
+      "size_bytes": 751
+    },
+    "deployment/stage18_runtime11_instructions.txt": {
+      "sha256": "ac946426e1ba25286dacdd890577feee3880c8abdf5bfda0fe5cc01e1e1a76ac",
+      "size_bytes": 7699
+    },
+    "deployment/stage18_runtime11_qualification_labels.json": {
+      "sha256": "9da8f816dd65e8c0e0594890243877ee82a373a159783804a7ce4adeac55786f",
+      "size_bytes": 1050
+    },
+    "deployment/stage18_runtime11_review.json": {
+      "sha256": "e6935226659f5fb39873c07be4f370c8421ff339e86a6b928b9d1a82bf6ac2ac",
+      "size_bytes": 14179
+    },
+    "deployment/start_stage18_service_d528.py": {
+      "sha256": "751420ac433362cd796964ca2a4644912b173cb9b5016c5a0dea02a9308c060b",
+      "size_bytes": 13571
+    },
+    "final-exit-inventory.json": {
+      "sha256": "914ae787b2357efc0b2a7597c34f2e0fa1b1887e535ebacb3599595b7f2837e5",
+      "size_bytes": 2961
+    },
+    "owner-instruction.json": {
+      "sha256": "011e509d023f576ac2c74c7e1d9156c0bd4a55304d6f597fa956a3594dda8ed8",
+      "size_bytes": 379
+    },
+    "predecessor-pins.json": {
+      "sha256": "62b0176855ae6cd3a7ff18282ecee268d826c1af43563e85c45fd170693e3212",
+      "size_bytes": 3808
+    },
+    "python-verification/protocol.log": {
+      "sha256": "c86e82403e5c3e9e8d26a9833f1a73a4fa381862a11add9467a30a4b74133eae",
+      "size_bytes": 132
+    },
+    "python-verification/runtime11-admission-debug.log": {
+      "sha256": "053498e94b4f04a4f85d4f37af91f33c2d589a7e1d1ff557e0dcb4dbe15973b4",
+      "size_bytes": 10640
+    },
+    "python-verification/runtime11-admission-handoff.txt": {
+      "sha256": "7da7d9e68d8d2de31bcc797795b12f1df4f761fed2ccc05f4a86f5f8abc9e182",
+      "size_bytes": 3306
+    },
+    "python-verification/runtime11-admission-normal.log": {
+      "sha256": "c5f7bc9dc89c6fd983d8f3b903e64e2f7cbad6cc1186baba0110d09f61510320",
+      "size_bytes": 10640
+    },
+    "python-verification/runtime11-retention-final-handoff.txt": {
+      "sha256": "da95eb984d97a85f8aaafcb67f5dd271b0fe418c9ebea1ab456b326abfd21441",
+      "size_bytes": 5788
+    },
+    "python-verification/runtime11-retention-final-results.json": {
+      "sha256": "dcaa462c28c65fc4d7076b192c07707eff67cef37aa112b7b5a674817de9053c",
+      "size_bytes": 3400
+    },
+    "python-verification/runtime11-retention-final-source-sha256.txt": {
+      "sha256": "ea032ea0fbfd2dc2cb29003041d8a42ce21cc8a594ccb3bd9aa445cd4d5f227b",
+      "size_bytes": 217
+    },
+    "python-verification/runtime11-retention-original-service.py": {
+      "sha256": "ac635b8f9e0b5ed8add225764d05b2ec7c611233962324c688207a3530a0dea6",
+      "size_bytes": 25998
+    },
+    "python-verification/runtime11-retention-service-debug.log": {
+      "sha256": "81f2efb4bcf15f0dc76c776d204c5d099ed200ec456162f19291df117104cf26",
+      "size_bytes": 4041
+    },
+    "python-verification/runtime11-retention-service-normal.log": {
+      "sha256": "334a05345c05e0c22d2daa53e715f20bc902e17b16c239f8640e697ae802df20",
+      "size_bytes": 4041
+    },
+    "python-verification/runtime11-retention-service-red-fixed.log": {
+      "sha256": "d7952ab956660211601a131ed1c79ec8e6f3a29105c34bbef1fefe2bb8fd2842",
+      "size_bytes": 1053
+    },
+    "python-verification/runtime11-retention-service-red.log": {
+      "sha256": "53b5d2776d7eff541e6b82ce4fedb1f0ac43403d500cba34b4f7574ad4623b96",
+      "size_bytes": 2188
+    },
+    "python-verification/runtime11-retention-wire-command.json": {
+      "sha256": "5640a717ef4042ef7fe12bc4357ac760ab2bb63caf5326a886f51e12fc4c5919",
+      "size_bytes": 1400
+    },
+    "python-verification/runtime11-retention-wire-debug-final.log": {
+      "sha256": "63fccdc8696742f399263a32f14aa111186423f46bf2b10d78a512bba126ad8a",
+      "size_bytes": 751
+    },
+    "python-verification/runtime11-retention-wire-normal-final.log": {
+      "sha256": "c7363de5b302f6c879bb2fe32ebfa4812b58d9267e68b4f89636b35b4aff9fa5",
+      "size_bytes": 751
+    },
+    "python-verification/runtime11-retention-wire-normal.log": {
+      "sha256": "eceeaad8905a118fc89a9a78d73706212d33321867c12027ae2270e8096f12d3",
+      "size_bytes": 2777
+    },
+    "python-verification/runtime11-retention-wire-qualified-command.json": {
+      "sha256": "8dac2b6b3cdd4113a00cb1603d0dc6fa95e31fb7aac934b868d5d1f79dbc4ae6",
+      "size_bytes": 1404
+    },
+    "python-verification/runtime11-retention-wire-qualified-debug.log": {
+      "sha256": "a34e406f2d8ae65e6d606c2680065169b8b6fcf55eb854e1ca3b272346280685",
+      "size_bytes": 753
+    },
+    "python-verification/runtime11-retention-wire-qualified-normal.log": {
+      "sha256": "3a2f1b4c1ae3493729be42de2007b8a4789b56302448ec930571caaed90506ec",
+      "size_bytes": 753
+    },
+    "python-verification/runtime11-retention-wire-qualified-results.json": {
+      "sha256": "d8f0735628d32c8508b12f553c3cf186260fd0ae0c9fb51967a8fd9a1f4f763a",
+      "size_bytes": 3182
+    },
+    "python-verification/stage18-runtime11-owned-debug.log": {
+      "sha256": "cea4a2d227a7872fda48394e58829a541885964d7add331edaeaa9a3e816573f",
+      "size_bytes": 146
+    },
+    "python-verification/stage18-runtime11-owned-normal.log": {
+      "sha256": "8d266368c2822f28bcc1c3b48597048119ecd70ba1fff1ba8a1af9c87cb561bd",
+      "size_bytes": 146
+    },
+    "python-verification/stage18-runtime11-owned-results.json": {
+      "sha256": "45b9bc58826ff0e52b3fea28a4a4d3155237ea7ec1b64ef988ccdbcdbfc041e2",
+      "size_bytes": 2317
+    },
+    "python-verification/stage18-runtime11-owned-sha256.json": {
+      "sha256": "985831bb2d419fa866b6f2aa23879eab67a6aa33c369beec84f47020044a1dbd",
+      "size_bytes": 1804
+    },
+    "reused-native-and-software-images.json": {
+      "sha256": "819e8983530a08234f262ddc0c5b89220be844ba346848e75a71aef9dc8b06ea",
+      "size_bytes": 4371
+    },
+    "software-peer-build.log": {
+      "sha256": "2f6dc91be1fdc222d533779b715bed7baca57c2dfb80732c47c883f7129c4ceb",
+      "size_bytes": 1200
+    },
+    "software-peer-command.json": {
+      "sha256": "68827c77be93cebcaadfc65a76a653f1f8191d3e0eb9a0439f24384603512ab9",
+      "size_bytes": 631
+    },
+    "software-peers.json": {
+      "sha256": "54484dcfb079586cdecb393e42d67cca80142b6ad2152c180b956ed79f6cfd0d",
+      "size_bytes": 442
+    },
+    "stopped-runtime10-metadata.json": {
+      "sha256": "5671132e1af192f0e79904769e193bf77ab9d65e0742c77364ff01b9c87d358f",
+      "size_bytes": 671658
+    }
+  },
+  "focused_python_executions": 272,
+  "history_epochs_expected": 96,
+  "implementation_schemas": 527,
+  "production_native_images_changed": false,
+  "raw_failed_original_bytes_to_hash_on_stand": 758324765,
+  "stand_software_pending": 43,
+  "status": "LOCAL_SOFTWARE_VERIFIED_STAND_PENDING"
+}

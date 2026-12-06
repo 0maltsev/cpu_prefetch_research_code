@@ -1,0 +1,231 @@
+{
+  "actual_calibration_software_edge_verified": true,
+  "actual_retained_bank_cold_layouts": 180,
+  "actual_source_payload_bytes_read": 0,
+  "capacity_snapshot": {
+    "free_bytes": 6274992545792,
+    "free_inodes": 233481089,
+    "in_flight_reserved_bytes": 0,
+    "retained_bytes": 579599839232,
+    "unrelated_reserved_bytes": 8589934592,
+    "unrelated_reserved_inodes": 131072
+  },
+  "census": {
+    "charged_extent_upper_bytes": 86851964928,
+    "objects_scanned": 296845,
+    "payload_bytes_read": 0,
+    "requested_commitment_bytes": 94489280512
+  },
+  "declared_caps": {
+    "execution_authority": false,
+    "expected_elapsed_time_verified": false,
+    "external_stage_caps_ns": {
+      "independent_validation_ns": 5400000000000,
+      "public_preflight_ns": 600000000000,
+      "qualification_ns": 1800000000000,
+      "restoration_and_exit_ns": 1800000000000,
+      "source_generation_and_verification_ns": 14400000000000
+    },
+    "native_family_watchdog_ns": 47281000000000,
+    "phase18_authority": false,
+    "remaining_window_margin_ns": 15119000000000,
+    "requested_operational_cap_ns": 86400000000000,
+    "resource_admission_performed": false,
+    "source_preparation_started": false,
+    "total_declared_stage_caps_ns": 71281000000000
+  },
+  "elapsed_ns": 361936554771,
+  "execution_authority": false,
+  "hardware_writes": 0,
+  "history_repair_restart": {
+    "approval_sha256": "26c0b2c7c655769bc48730bb8acc95ae54966913052a5888d6477a21dc1b561d",
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "execution_authority": false,
+    "failed_metadata_charge_ns": 0,
+    "fresh_source_verification_required": true,
+    "old_failure_preserved": true,
+    "old_live_owners_reconstructed": false,
+    "old_restoration_verified": true,
+    "operational_window_started": false,
+    "original_bank_metadata_verified": true,
+    "phase18_authority": false,
+    "previous_window_binding": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "end_monotonic_ns": 2132681341298989,
+      "start_monotonic_ns": 2046281341298989
+    },
+    "remaining_declared_caps_ns": 71281000000000,
+    "remaining_metadata_ns": 600000000000,
+    "source_payload_bytes_read": 0,
+    "source_provenance_verified": false,
+    "status": "ELIGIBLE_D378_RESTART",
+    "stop_post_status_cleared_by_reload": false
+  },
+  "operational_window_started": false,
+  "phase18_authority": false,
+  "pilot_captures_collected": 0,
+  "profile_sha256": "7b8b09806434a75cd1fa2a11a72f10dc21ad0794fb2d336e74d01e0ab5b1ad17",
+  "q15_software_dependencies": {
+    "bindings": [
+      {
+        "path": "/opt/cpu-prefetch-s180-service-6/config/schemas/stage17-phase-action-result-v4.schema.json",
+        "sha256": "f427b3ad11cb78be664799c46a2f2cccd630301fc9dcc328b32ff93bfa763e56",
+        "size_bytes": 2389
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-6/config/schemas/stage17-q15-r-address-residency-raw-v1.schema.json",
+        "sha256": "b21faa4036d3492115d3a459f450f988d7dc8ed7169cb157cbc00cf1beec06ed",
+        "size_bytes": 1675
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-6/config/schemas/stage17-q15-r-atomic-layout-raw-v1.schema.json",
+        "sha256": "62d6bec977f749270f48a4bf26a67663b8c68dd2550317e98b1f017e5369157f",
+        "size_bytes": 1558
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-6/config/schemas/stage17-q15-r-cpu-migration-raw-v1.schema.json",
+        "sha256": "8281f90294500ab25bb96ef79b191045bff557c4eb9b91efcf29411c0c9b5561",
+        "size_bytes": 1411
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-6/config/schemas/stage17-q15-r-output-v3.schema.json",
+        "sha256": "800deb616701f6927ab9d169ac101b455acc5a867037941834541c2a2f5cd14e",
+        "size_bytes": 2168
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-6/config/schemas/stage17-q15-r-software-prefetch-raw-v2.schema.json",
+        "sha256": "f55c891b2429d10911fd89ad4238a81e5f4f732d3e634f0b2c118edc9be558d6",
+        "size_bytes": 1410
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-6/config/schemas/stage17-q15-w-output-v3.schema.json",
+        "sha256": "860deeeb079fee5f4a34bcf814445e7b066127a155891d9b6746616e58c2f9f3",
+        "size_bytes": 1891
+      },
+      {
+        "path": "/opt/cpu-prefetch-s180-service-6/config/stage17/stage17-fixed-phase-actions-v5.json",
+        "sha256": "87f126ad630cdbd0c1a5164afc8829452bfe63a4a65b624277081e3060cd2904",
+        "size_bytes": 15134
+      }
+    ],
+    "execution_authority": false,
+    "hardware_writes": 0,
+    "phase18_authority": false,
+    "qualification_performed": false,
+    "status": "Q15_SOFTWARE_DEPENDENCIES_LOADED"
+  },
+  "qualification_performed": false,
+  "restart_started": false,
+  "retained_failed_reservation": {
+    "execution_authority": false,
+    "old_admission_absent": true,
+    "old_directory_empty": true,
+    "old_family_adopted": false,
+    "old_family_id": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+    "old_family_ids": [
+      "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+      "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48"
+    ],
+    "original_reservation_preserved": true
+  },
+  "source_preparation_performed": false,
+  "source_provenance_verified": false,
+  "source_revision": "114726525b5c55ee729c15a86fbcec50e94d8ccf",
+  "stand_history_preflight": {
+    "checked_files": 91731,
+    "execution_authority": false,
+    "namespace_registration_performed": false,
+    "operational_window_started": false,
+    "report_binding": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-history-preflight-0398ueke/stand-history.json",
+      "sha256": "7424c58f745c0bac644eeddd58d6587f171e2151b5ed0ce9a9a8a303f715c5a7",
+      "size_bytes": 21783409
+    },
+    "retained_s180_history_review": {
+      "approval_binding": {
+        "path": "/opt/cpu-prefetch-s180-service-6/docs/evidence/stage17/PILOT-D372-ACCEPTED-20261125-01/owner-acceptance.json",
+        "sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367",
+        "size_bytes": 768
+      },
+      "execution_authority": false,
+      "global_unused_claim": false,
+      "historical_plan_accepted": true,
+      "old_admission_absent": true,
+      "old_directory_empty": true,
+      "original_identity_matches": [
+        "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+        "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+      ],
+      "phase18_authority": false,
+      "plan_binding": {
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/plan.json",
+        "sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+        "size_bytes": 3285609
+      }
+    },
+    "retained_s180_history_reviews": [
+      {
+        "approval_binding": {
+          "path": "/opt/cpu-prefetch-s180-service-6/docs/evidence/stage17/PILOT-D372-ACCEPTED-20261125-01/owner-acceptance.json",
+          "sha256": "ee5dd1db6088583ca539c355049594a37a9c4257242266b1ab9bbeb9e1561367",
+          "size_bytes": 768
+        },
+        "execution_authority": false,
+        "global_unused_claim": false,
+        "historical_plan_accepted": true,
+        "old_admission_absent": true,
+        "old_directory_empty": true,
+        "original_identity_matches": [
+          "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+          "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+        ],
+        "phase18_authority": false,
+        "plan_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/plan.json",
+          "sha256": "217fcb12e771dbe44b9028c1158c99d993a6e7f2c868076b940f1bae45dd8122",
+          "size_bytes": 3285609
+        }
+      },
+      {
+        "approval_binding": {
+          "path": "/opt/cpu-prefetch-s180-service-6/docs/evidence/stage17/PILOT-D375-ACCEPTED-20261125-01/owner-acceptance.json",
+          "sha256": "f5ece6d42bbee8e38e9a1e872ec645ceeeea6fb2c48eef737633ebe8828a0259",
+          "size_bytes": 776
+        },
+        "execution_authority": false,
+        "global_unused_claim": false,
+        "historical_plan_accepted": true,
+        "old_admission_absent": true,
+        "old_directory_empty": true,
+        "original_identity_matches": [
+          "identity_family:CPU-PREFETCH-V5-D310-S180-1",
+          "numeric_seed:cae50313ac7c8ff05a1f2d05609837522230ecf3d377486cc8e27f87480c814d"
+        ],
+        "phase18_authority": false,
+        "plan_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d375-1/source-author/plan.json",
+          "sha256": "8b6249918f9f7aed11463e40257f6e458a21b3f1eb50912e1c21f50067ecca48",
+          "size_bytes": 3285609
+        }
+      }
+    ],
+    "status": "PASS_SCOPED_HISTORY_AUDIT"
+  },
+  "status": "D378_LITERAL_FIXED_PATH_PREFLIGHT_PASSED",
+  "whole_run_budget": {
+    "analysis_cap_ns": 5400000000000,
+    "context_projection_ns": 19529296447,
+    "estimate_is_guarantee": false,
+    "estimated_analysis_margin_ns": 51065484905,
+    "estimated_analysis_ns": 5348934515095,
+    "estimated_whole_run_ns": 44888000000000,
+    "execution_authority": false,
+    "final_environment_allowance_ns": 120000000000,
+    "measured_metadata_ns": 15823346197,
+    "metadata_allowance_ns": 60000000000,
+    "operational_cap_ns": 86400000000000,
+    "page_projection_ns": 440992782339,
+    "primary_projection_ns": 4673412436309,
+    "prospective_ledger_allowance_ns": 35000000000
+  }
+}

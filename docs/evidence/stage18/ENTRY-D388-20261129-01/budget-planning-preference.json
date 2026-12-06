@@ -1,0 +1,12 @@
+{
+  "earlier_24_hour_stage17_limit_applied_to_stage18": false,
+  "exact_operational_budget_frozen": false,
+  "existing_storage_constraint_retained": true,
+  "measured_total_estimate_required_before_launch": true,
+  "measurement_authority": false,
+  "owner_answer": "Prepare the shortest feasible multi-day campaign",
+  "phase18_authority": false,
+  "planning_target": "SHORTEST_FEASIBLE_MULTI_DAY_WITH_EXISTING_STORAGE",
+  "recorded_at_utc": "2026-11-28T22:16:30.332000+00:00",
+  "schema_version": "cpu-prefetch-stage18-planning-preference/1"
+}

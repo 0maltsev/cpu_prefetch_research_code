@@ -1,0 +1,8 @@
+{
+  "independent_review": "read-only source inspection",
+  "finding": "P2: failed identity capture after pinning could leak an unpublished source descriptor",
+  "repair": "Exception-safe pin-to-registration transfer closes the unpublished FD; registered cleanup retains replacement guards",
+  "regression": "test_identity_capture_failure_after_either_pin_closes_every_new_descriptor",
+  "final_review": "Resolved; no further material findings in pairing, budgets, shared-pointer ownership or cleanup",
+  "initial_test_harness_fix": "Reuse the frozen pair deadline; do not request a later child deadline"
+}

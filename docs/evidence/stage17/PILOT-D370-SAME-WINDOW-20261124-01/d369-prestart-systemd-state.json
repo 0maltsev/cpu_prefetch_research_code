@@ -1,0 +1,29 @@
+{
+  "abort_sha256": "97832098810d7ef7cc8168f2d30dbfbca40ed27f993dc00b0a52933781b5654b",
+  "cpu-prefetch-s180-operator-2.service": {
+    "ActiveState": "failed",
+    "ControlPID": "0",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "1",
+    "ExecStopPost": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-2/stop_post.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+    "InvocationID": "6dafa31c04b8435493d91e73041e5b95",
+    "MainPID": "0",
+    "NRestarts": "0",
+    "Result": "exit-code",
+    "SubState": "failed"
+  },
+  "cpu-prefetch-s180-operator-3.service": {
+    "ActiveState": "inactive",
+    "ControlPID": "0",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ExecStopPost": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-3/stop_post.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+    "InvocationID": "",
+    "MainPID": "0",
+    "NRestarts": "0",
+    "Result": "success",
+    "SubState": "dead"
+  },
+  "new_root_exists": false,
+  "new_runtime_exists": false
+}

@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "path": "local-tests/exit-debug.log",
+      "returncode": 0,
+      "sha256": "c09a6a98b2ad097f29a8bf5ce482854760f33a0ef670e2953c13d6f43e40ba4d"
+    },
+    {
+      "path": "local-tests/exit-normal.log",
+      "returncode": 0,
+      "sha256": "28659202789eb003ebaadc5374aaad78d604d64f0d24678a9273d384bf689533"
+    },
+    {
+      "path": "local-tests/isolation-debug.log",
+      "returncode": 0,
+      "sha256": "a47fb6956d9fc9049a0fe7fda9e28510d66f5276843da28d5cae920396a0720f"
+    },
+    {
+      "path": "local-tests/isolation-normal.log",
+      "returncode": 0,
+      "sha256": "de995488caf1626a319d6c7e8d61180264041487d90c7678eb36a6707b023df8"
+    },
+    {
+      "path": "local-tests/loader-clocks-debug.log",
+      "returncode": 0,
+      "sha256": "8381d6acbdb0fa46863638390dc269e5aec8edb193d9077ac67bcf6e593c9f2a"
+    },
+    {
+      "path": "local-tests/loader-clocks-normal.log",
+      "returncode": 0,
+      "sha256": "69def573c562152734c67aefeee13fb5da4f7fe90368c273603016869c7a0461"
+    },
+    {
+      "path": "local-tests/loader-q15_session-debug.log",
+      "returncode": 0,
+      "sha256": "05d0bd93cf12f2b367d92028a79629a3a68481ddb10ebaedab27d7aa4e009ffa"
+    },
+    {
+      "path": "local-tests/loader-q15_session-normal.log",
+      "returncode": 0,
+      "sha256": "a86bb2cc6b098d15068a5fcd29aa285399dee8ffe71e248c1673e5ed6dd6d551"
+    },
+    {
+      "path": "local-tests/namespace-debug.log",
+      "returncode": 0,
+      "sha256": "b75b53d16636d5beadf0ee33f1cb896b32162fb6f422062cb97e66c008128054"
+    },
+    {
+      "path": "local-tests/namespace-normal.log",
+      "returncode": 0,
+      "sha256": "e69817ca6e1f8c47c9422c09a63b7db4ca17ddc439c6ebe816fcabf2717339ac"
+    },
+    {
+      "path": "local-tests/platform-debug.log",
+      "returncode": 0,
+      "sha256": "1bfe2c886ca0d836eff891d74ef2264250dc178c84cdde35567d2bdf42e253b1"
+    },
+    {
+      "path": "local-tests/platform-normal.log",
+      "returncode": 0,
+      "sha256": "3d9b809c1c5e982ba38311416ddb2d3cf16601b75a984f517665e41902f5d6c7"
+    },
+    {
+      "path": "local-tests/protocol.log",
+      "returncode": 0,
+      "sha256": "76360099910d3ff357c030615f27d8b78f66b29664042df2e74c29f8e9869f34"
+    },
+    {
+      "path": "local-tests/q15_authority-debug.log",
+      "returncode": 0,
+      "sha256": "58a8390b2999f129c706a8ba02cf49bd6cf2baf0cd285a7e470f1c74b51836c4"
+    },
+    {
+      "path": "local-tests/q15_authority-normal.log",
+      "returncode": 0,
+      "sha256": "d1a9b3def725e95532c96de7c1f6252f5721f0f5bd1cef9ea0fe471666d3b8ea"
+    },
+    {
+      "path": "local-tests/retained_sources-debug.log",
+      "returncode": 0,
+      "sha256": "ce70cc86266abed8ba74bdfe3e15d3609273b3aca8eae28af5e749f4f4cff249"
+    },
+    {
+      "path": "local-tests/retained_sources-normal.log",
+      "returncode": 0,
+      "sha256": "c854998cbbc84d0f9ade30a73a26b924c700056bd4db4d19d9b85c93c8058acb"
+    },
+    {
+      "path": "local-tests/service-debug.log",
+      "returncode": 0,
+      "sha256": "7066b2e717263572893c3f45294dab010fb3707f0d7dd3281c754ea7a2769acd"
+    },
+    {
+      "path": "local-tests/service-normal.log",
+      "returncode": 0,
+      "sha256": "b705a36bbe9f53e347edff39cbb9ae0c7fdf4f8cd0e737e67c59b49317605744"
+    },
+    {
+      "path": "local-tests/service_admission-debug.log",
+      "returncode": 0,
+      "sha256": "3ffcbe61bde1c8ee26ba328ff807c83e348906c838bc27d0f1e3ad90cd63c436"
+    },
+    {
+      "path": "local-tests/service_admission-normal.log",
+      "returncode": 0,
+      "sha256": "c74a782a8b47d495e61a903b515b8329ea850a5cd26921f8d1d1815810d6a6f6"
+    },
+    {
+      "path": "local-tests/service_plan-debug.log",
+      "returncode": 0,
+      "sha256": "5565a705b6eafd6079598d6feaccf1f6fb0d3353e366c6adcbd3b5c5c6b54171"
+    },
+    {
+      "path": "local-tests/service_plan-normal.log",
+      "returncode": 0,
+      "sha256": "eb96b86a65b88acdf195ef1626ff13de59ff6aaf8a4461ef7898f50cd52f7837"
+    }
+  ],
+  "physical_qualification": false,
+  "status": "PASS",
+  "window_started": false
+}

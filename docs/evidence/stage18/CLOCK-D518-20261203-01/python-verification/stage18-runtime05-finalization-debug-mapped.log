@@ -1,0 +1,6 @@
+{"software_verification_only": true, "stand_execution": false, "interpreter_identity_fixture_mapping": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/python3.14", "procfs_discovery_fixture_mapping": {"/proc/1/ns/pid": "/proc/self/ns/pid"}, "foreign_process_discovery_fixture": "unrelated foreign UID or inaccessible namespace entries excluded", "actual_child_identity_checks": true, "debug": true}
+............
+----------------------------------------------------------------------
+Ran 12 tests in 287.509s
+
+OK

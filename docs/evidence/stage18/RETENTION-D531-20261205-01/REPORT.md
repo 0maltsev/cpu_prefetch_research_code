@@ -1,0 +1,13 @@
+# Stage 18 checkpoint repair
+
+Runtime12 published its first checkpoint and six original artifacts. Its parent rejected the configured checkpoint ceiling before reading the checkpoint. The repair aligns the producer, channel and analysis checkpoint ceilings at 8 MiB. Plan validation now catches incompatible limits before the campaign window opens.
+
+The stand read the original 16,937-byte checkpoint and verified its schema. The separate 16,799,329-byte control passed its streaming hash, 108 page arrays, selected metadata projection, six compaction observations, shared mappings, deterministic arena metadata, phase publication and native lifecycle checks. Scratch used 11,999,840 payload bytes. These retrospective engineering checks do not count as a capture. See [retained-projection.json](retained-projection.json).
+
+A second check used the installed native reconciler against the four full producer and consumer streams and the original source pair. It verified all 2,087,283 warmup arrivals and 417,856 measurement arrivals, including checksums and candidate readback. Neither phase had a FULL event. Numerical tail analysis, final family controls and archive custody require their own gates. See [native replay](d531-offline-native-result.json).
+
+The focused plan and namespace tests passed 52 cases in each Python mode. Admission passed 80 in each mode using the recorded runtime12 metadata. The live analysis suite ran with the codec libraries supplied and passed all 15 cases in each mode. Earlier test discovery skipped that suite when its library arguments were missing. The native runner, worker and clock helper use their previously qualified bytes.
+
+Runtime13 admission verifies 19 metadata records, the reservation and six raw originals from runtime12 in addition to the prior 106 bindings. The six original files total 758,324,577 bytes. Each attempt keeps its own identity and evidence. The scientific matrix, two blocks, warmup, measurement, clock policy and original deadlines retain the approved values.
+
+Full final control validation used the live metadata limit by mistake. The stand reproduced the failure on the original control with its environment samples included. Routing the final validation to the existing 64 MiB and 2,000,000-node finalization limits allowed the complete original observation snapshot with all 108 page arrays. This checks ordinal zero. The finite limits can still reject a larger observation later. The local end-to-end finalizer fixture requires the protected interpreter to be owned by the test user. The root stand qualification exercises this path.

@@ -1,0 +1,45 @@
+{
+  "asan_ubsan_native_cases": 5,
+  "automatic_experiment_retry": false,
+  "hardware_qualification": false,
+  "image": {
+    "embedded_revision_literal_observed": false,
+    "qualification_source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+    "scope": "COLD_RECONCILIATION_ONLY_NO_MEASUREMENT_LOOP_LINK",
+    "sha256": "af92d5bf56b2addbe8c8c65f30aaf0900a9f7c51d029d758ee48dc94060f1bed",
+    "size_bytes": 19952,
+    "source_clean": true
+  },
+  "native_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+  "native_source_clean": true,
+  "native_sources": {
+    "tools/stage18_join_native_v1.cpp": {
+      "sha256": "36ef04f8408f8c2095d49b06b81697e8e4444403ba51b18ee4a3f910d67f9dd0",
+      "size_bytes": 8681
+    },
+    "tools/stage18_join_native_v1.hpp": {
+      "sha256": "192e172515ccc3ff2607832627a3f724bc04d5b2fb352d6259d79648564d9f5f",
+      "size_bytes": 737
+    },
+    "tools/stage18_reconcile_native_v1.cpp": {
+      "sha256": "dd216d5049dab3c9431c43a8652f0992518d79393dfef2b6bb4157a9f400cc5a",
+      "size_bytes": 8872
+    },
+    "tools/stage18_reconcile_native_v1.hpp": {
+      "sha256": "859294ff5ec5095c5ba893ec8e76b7b0ff6b5d80f1b6f287b2b1fc6a4242d2cd",
+      "size_bytes": 911
+    }
+  },
+  "production_start_grant": false,
+  "release_ctest_cases": 6,
+  "release_native_cases": 5,
+  "release_python_cases": 8,
+  "schema_version": "cpu-prefetch-stage18-native-backend-qualification/1",
+  "scientific_measurements": 0,
+  "stand_controller_cases_per_mode": 18,
+  "stand_modes": [
+    "normal",
+    "debug"
+  ],
+  "status": "SOFTWARE_PASSED_NO_PHYSICAL_QUALIFICATION_OR_CAPTURE"
+}

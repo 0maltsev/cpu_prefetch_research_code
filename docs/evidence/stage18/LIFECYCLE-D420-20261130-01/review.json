@@ -1,0 +1,34 @@
+{
+  "review_kind": "INDEPENDENT_READ_ONLY_SOURCE_REVIEW",
+  "reviewer": "Huygens",
+  "findings": [
+    {
+      "id": "receipt-lifetime",
+      "severity": "P2",
+      "problem": "Candidate and primary epochs were checked before receipt/schema work, then descriptors closed.",
+      "repair": "Keep original descriptors live through receipt/schema validation and repeat file and namespace guards afterward.",
+      "regression": "test_file_guards_remain_live_through_receipt_schema_validation"
+    },
+    {
+      "id": "empty-native-measurement",
+      "severity": "P2",
+      "problem": "Empty original measurement could falsely claim native lifecycle success despite unchanged native plan incompatibility.",
+      "repair": "Reject zero actual measurement source count before either candidate write; preserve D419 empty-raw behavior.",
+      "regression": "test_empty_original_measurement_cannot_claim_successful_native_lifecycle"
+    },
+    {
+      "id": "actual-primary-identity",
+      "severity": "P2",
+      "problem": "Pinned preflight files could differ from files reopened through replaced raw paths.",
+      "repair": "Use verified owned D419 primary-root FD for actual kernel reads; guard root/intermediate directory epochs and original path/descriptor identity through final receipt work.",
+      "regressions": [
+        "test_same_byte_phase_directory_replacement_cannot_change_pinned_primary_identity",
+        "test_d419_pinned_root_reader_ignores_replaced_absolute_parent_path",
+        "test_d419_pinned_root_rejects_wrong_descriptor_without_writes"
+      ]
+    }
+  ],
+  "unresolved_findings": [],
+  "review_execution_performed": false,
+  "execution_authority": false
+}

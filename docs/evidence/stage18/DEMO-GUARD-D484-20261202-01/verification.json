@@ -1,0 +1,86 @@
+{
+  "ctest_entries": 2,
+  "execution_authority": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "089a61db2e85047b94b11e2fdf25fc37f910a01f21359d9f72adf6f7948126ec",
+      "size_bytes": 280745
+    },
+    {
+      "path": "tools/stage18_demo_platform_v1.py",
+      "sha256": "8c51e749f46549c521c1f50ba95ed6b5a766d5d2c9d4268e7ee31d37dd2ed94c",
+      "size_bytes": 38508
+    },
+    {
+      "path": "tests/test_stage18_demo_platform_v1.py",
+      "sha256": "6863f15d27eda777113f248700c12afd0470df8dab17c10203771c84e5e0167f",
+      "size_bytes": 28502
+    },
+    {
+      "path": "config/schemas/stage18-demo-platform-v1.schema.json",
+      "sha256": "9199de1af5ae10c07c3093529930b3ea1d1b61c6f47f93e7e0409081b92080c5",
+      "size_bytes": 20512
+    },
+    {
+      "path": "docs/decisions/0484-demo-platform-guard-and-supervised-recovery.md",
+      "sha256": "c54bd9fafbd0b91ffe988ab2978c05698ee607087592605cbed20d69ed941900",
+      "size_bytes": 6603
+    },
+    {
+      "path": "config/stage18/approved-demo-platform-d482-v1.json",
+      "sha256": "76084ef6830fefb3725b6de55ae26824d18056d7bd65beffe2f0defd6f48692f",
+      "size_bytes": 2188
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-GUARD-D484-20261202-01/REPORT.md",
+      "sha256": "c1567ecf16a0732ec3d90bf3b6bb7ff674ddd15f456ca7ae374746d9b7d2c0b3",
+      "size_bytes": 3151
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-GUARD-D484-20261202-01/configure.log",
+      "sha256": "3a1cb68dded010d50c6d86540bde1c8a1b1e9c40bc82885aa4a80be0a77e0c0c",
+      "size_bytes": 177
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-GUARD-D484-20261202-01/debug.log",
+      "sha256": "ebaaa8390491527ee29957c39e1dd75a5b70a08ea9c50f72fccc491948bbe1eb",
+      "size_bytes": 5669
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-GUARD-D484-20261202-01/guard-compatibility.log",
+      "sha256": "2ab04b3742c319b647c0fb2b0607391333c62f6b6df4e084a502e79f70726cfc",
+      "size_bytes": 2107
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-GUARD-D484-20261202-01/normal-ctest.log",
+      "sha256": "d5d24f010c4b10916453a2af1e2034d94b0e621cdeefe2d514ee122f383ad50a",
+      "size_bytes": 655
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-GUARD-D484-20261202-01/repository.log",
+      "sha256": "c62b8d9e743281934a91beca4a0a1197e5507b8a5ed39fcb2cbbeb02b2b4cdf8",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-GUARD-D484-20261202-01/review-corrections.json",
+      "sha256": "c9d2debb152b43c538627c4d9fbe8b696bb3657dc7c68851a58a5a8534ed75dc",
+      "size_bytes": 1884
+    },
+    {
+      "path": "docs/evidence/stage18/DEMO-GUARD-D484-20261202-01/stand-read-only.json",
+      "sha256": "842fefd8cf4b6434b63e078f5eb118a14bed9339a3a771b77074b656e0973735",
+      "size_bytes": 374
+    }
+  ],
+  "implementation_schemas": 510,
+  "isolation_compatibility_cases": 14,
+  "native_start_grants_sent": 0,
+  "original_guard_compatibility_cases": 14,
+  "physical_qualification_verified": false,
+  "platform_cases_per_mode": 34,
+  "scientific_measurements": 0,
+  "source_generation_authority": false,
+  "stand_control_changes": 0,
+  "status": "PASSED_SOFTWARE_ONLY"
+}

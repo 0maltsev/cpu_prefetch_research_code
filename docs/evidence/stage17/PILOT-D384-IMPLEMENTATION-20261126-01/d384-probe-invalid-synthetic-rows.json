@@ -1,0 +1,150 @@
+{
+  "hardware_writes": 0,
+  "measurements": 0,
+  "original_programme_changed": false,
+  "results": [
+    {
+      "acknowledged": 0,
+      "archive_cap_seconds": 140,
+      "broker_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": false,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 0,
+        "namespace_snapshot": {
+          "local_pgid": 459758,
+          "local_pid": 459758,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            459758
+          ],
+          "nspid": [
+            459758
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 459758,
+          "visible_pid": 459758
+        },
+        "process_group_gone": true,
+        "returncode": 1,
+        "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "cause": "None",
+      "elapsed_seconds": 55.666463356,
+      "error_type": "BrokerError",
+      "failure": "broker exited unsuccessfully: 1: Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\n    broker._broker_child(requestfd,resultfd,inputlimit,resultlimit)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1/tools/stage17_s180_archive_broker_v1.py\", line 134, in _broker_child\n    value = asdict(engine.archive_capture(checkpoint, sources, jobs, verify_checkpoint=verify))\n                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1/tools/stage17_formal_archive_runtime_v1.py\", line 567, in archive_capture\n    physical,result,transport=self.encode(job,stage)\n                              ~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1/tools/stage17_formal_archive_runtime_v1.py\", line 459, in encode\n    outcome=self._run_fixed(\"encode\",argv,fds,monitored_outputs=((target_fd,limits[\"maximum_archive_bytes\"]),\n        (result_fd,self.limits.max_result_bytes)),file_size_limit=max(limits[\"maximum_archive_bytes\"],self.limits.max_result_bytes))\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1/tools/stage17_formal_archive_runtime_v1.py\", line 418, in _run_fixed\n    if cleanup.returncode!=0:raise RuntimeError(\"codec exited unsuccessfully: \"+str(cleanup.returncode)+\": \"+bytes(console).decode(\"utf-8\",errors=\"replace\"))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstage17_formal_archive_runtime_v1.RuntimeError: codec exited unsuccessfully: 1: \n",
+      "fixture_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": false,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 0,
+        "namespace_snapshot": {
+          "local_pgid": 459758,
+          "local_pid": 459758,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            459758
+          ],
+          "nspid": [
+            459758
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 459758,
+          "visible_pid": 459758
+        },
+        "process_group_gone": true,
+        "returncode": -15,
+        "terminal_cleanup_outcome": "SIGTERM_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "fixture_stderr": "",
+      "fixture_stdout": "",
+      "inventory_baseline_files": 98310,
+      "measurements": 0,
+      "mode": "original",
+      "prefix_records": 79950,
+      "real_programme_writes": 0,
+      "setup_seconds": 21.498181661,
+      "software_only": true,
+      "status": "STOPPED",
+      "synthetic_admission": true,
+      "synthetic_source_bytes": 2365118524,
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 82, in <module>\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_s180_parent_v1.py\", line 224, in checkpoint\n    outcome=client.archive_capture(program_root=self.program_root,scope_sha256=storage['program_scope_sha256'],\n        family_id=family,custody_limits=custody_limits,request_document=self.request,\n        capture_ordinal=pending.ordinal,checkpoint=custody.BoundFile(**pending.binding))\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_s180_archive_broker_v1.py\", line 73, in archive_capture\n    value, cleanup = self._invoke(\"archive_s180_capture\", parameters)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_archive_broker_v1.py\", line 244, in _invoke\n    cleanup=_supervise_broker(argv,(executable,request_fd,result_fd,map_fd,*source_fds,*native_fds),\n        profile=self.profile,limits=self.limits,result_fd=result_fd,\n        identity_model=self.identity_model,native_worker=self.native_worker)\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_archive_broker_v1.py\", line 179, in _supervise_broker\n    raise exception from failure\nstage17_formal_archive_broker_v1.BrokerError: broker exited unsuccessfully: 1: Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\n    broker._broker_child(requestfd,resultfd,inputlimit,resultlimit)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1/tools/stage17_s180_archive_broker_v1.py\", line 134, in _broker_child\n    value = asdict(engine.archive_capture(checkpoint, sources, jobs, verify_checkpoint=verify))\n                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1/tools/stage17_formal_archive_runtime_v1.py\", line 567, in archive_capture\n    physical,result,transport=self.encode(job,stage)\n                              ~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1/tools/stage17_formal_archive_runtime_v1.py\", line 459, in encode\n    outcome=self._run_fixed(\"encode\",argv,fds,monitored_outputs=((target_fd,limits[\"maximum_archive_bytes\"]),\n        (result_fd,self.limits.max_result_bytes)),file_size_limit=max(limits[\"maximum_archive_bytes\"],self.limits.max_result_bytes))\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-877271c-stand-1/tools/stage17_formal_archive_runtime_v1.py\", line 418, in _run_fixed\n    if cleanup.returncode!=0:raise RuntimeError(\"codec exited unsuccessfully: \"+str(cleanup.returncode)+\": \"+bytes(console).decode(\"utf-8\",errors=\"replace\"))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstage17_formal_archive_runtime_v1.RuntimeError: codec exited unsuccessfully: 1: \n\n"
+    },
+    {
+      "acknowledged": 0,
+      "archive_cap_seconds": 140,
+      "broker_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": false,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 0,
+        "namespace_snapshot": {
+          "local_pgid": 459758,
+          "local_pid": 459758,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            459758
+          ],
+          "nspid": [
+            459758
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 459758,
+          "visible_pid": 459758
+        },
+        "process_group_gone": true,
+        "returncode": 1,
+        "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "cause": "None",
+      "elapsed_seconds": 29.378671037,
+      "error_type": "BrokerError",
+      "failure": "broker exited unsuccessfully: 1: Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\n    broker._broker_child(requestfd,resultfd,inputlimit,resultlimit)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1/tools/stage17_s180_archive_broker_v1.py\", line 134, in _broker_child\n    value = asdict(engine.archive_capture(checkpoint, sources, jobs, verify_checkpoint=verify))\n                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1/tools/stage17_formal_archive_runtime_v1.py\", line 567, in archive_capture\n    physical,result,transport=self.encode(job,stage)\n                              ~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1/tools/stage17_formal_archive_runtime_v1.py\", line 459, in encode\n    outcome=self._run_fixed(\"encode\",argv,fds,monitored_outputs=((target_fd,limits[\"maximum_archive_bytes\"]),\n        (result_fd,self.limits.max_result_bytes)),file_size_limit=max(limits[\"maximum_archive_bytes\"],self.limits.max_result_bytes))\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1/tools/stage17_formal_archive_runtime_v1.py\", line 418, in _run_fixed\n    if cleanup.returncode!=0:raise RuntimeError(\"codec exited unsuccessfully: \"+str(cleanup.returncode)+\": \"+bytes(console).decode(\"utf-8\",errors=\"replace\"))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstage17_formal_archive_runtime_v1.RuntimeError: codec exited unsuccessfully: 1: \n",
+      "fixture_cleanup": {
+        "cleanup_deadline_overrun": false,
+        "cleanup_diagnostics": [],
+        "descendants_detected_after_leader_exit": false,
+        "leader_reaped": true,
+        "leader_wait_timed_out": false,
+        "maximum_descendant_count": 0,
+        "namespace_snapshot": {
+          "local_pgid": 459758,
+          "local_pid": 459758,
+          "namespace_inode": "4026531836",
+          "nspgid": [
+            459758
+          ],
+          "nspid": [
+            459758
+          ],
+          "procfs_namespace_inode": "4026531836",
+          "visible_pgid": 459758,
+          "visible_pid": 459758
+        },
+        "process_group_gone": true,
+        "returncode": -15,
+        "terminal_cleanup_outcome": "SIGTERM_LEADER_REAPED_GROUP_QUIESCENT"
+      },
+      "fixture_stderr": "",
+      "fixture_stdout": "",
+      "inventory_baseline_files": 98310,
+      "measurements": 0,
+      "mode": "accelerated",
+      "prefix_records": 79950,
+      "real_programme_writes": 0,
+      "setup_seconds": 21.87683402,
+      "software_only": true,
+      "status": "STOPPED",
+      "synthetic_admission": true,
+      "synthetic_source_bytes": 2365118524,
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 82, in <module>\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_s180_parent_v1.py\", line 224, in checkpoint\n    outcome=client.archive_capture(program_root=self.program_root,scope_sha256=storage['program_scope_sha256'],\n        family_id=family,custody_limits=custody_limits,request_document=self.request,\n        capture_ordinal=pending.ordinal,checkpoint=custody.BoundFile(**pending.binding))\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_s180_archive_broker_v1.py\", line 73, in archive_capture\n    value, cleanup = self._invoke(\"archive_s180_capture\", parameters)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_archive_broker_v1.py\", line 244, in _invoke\n    cleanup=_supervise_broker(argv,(executable,request_fd,result_fd,map_fd,*source_fds,*native_fds),\n        profile=self.profile,limits=self.limits,result_fd=result_fd,\n        identity_model=self.identity_model,native_worker=self.native_worker)\n  File \"/tmp/cpu-prefetch-d384-software-1/tools/stage17_formal_archive_broker_v1.py\", line 179, in _supervise_broker\n    raise exception from failure\nstage17_formal_archive_broker_v1.BrokerError: broker exited unsuccessfully: 1: Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\n    broker._broker_child(requestfd,resultfd,inputlimit,resultlimit)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1/tools/stage17_s180_archive_broker_v1.py\", line 134, in _broker_child\n    value = asdict(engine.archive_capture(checkpoint, sources, jobs, verify_checkpoint=verify))\n                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1/tools/stage17_formal_archive_runtime_v1.py\", line 567, in archive_capture\n    physical,result,transport=self.encode(job,stage)\n                              ~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1/tools/stage17_formal_archive_runtime_v1.py\", line 459, in encode\n    outcome=self._run_fixed(\"encode\",argv,fds,monitored_outputs=((target_fd,limits[\"maximum_archive_bytes\"]),\n        (result_fd,self.limits.max_result_bytes)),file_size_limit=max(limits[\"maximum_archive_bytes\"],self.limits.max_result_bytes))\n  File \"/home/omaltsev/stage17-owner-evidence/s180-archive-component-d384-native-1/tools/stage17_formal_archive_runtime_v1.py\", line 418, in _run_fixed\n    if cleanup.returncode!=0:raise RuntimeError(\"codec exited unsuccessfully: \"+str(cleanup.returncode)+\": \"+bytes(console).decode(\"utf-8\",errors=\"replace\"))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstage17_formal_archive_runtime_v1.RuntimeError: codec exited unsuccessfully: 1: \n\n"
+    }
+  ],
+  "software_only": true
+}

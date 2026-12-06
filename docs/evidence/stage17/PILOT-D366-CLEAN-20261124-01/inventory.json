@@ -1,0 +1,125 @@
+{
+  "schema_version": "stage17-evidence-inventory/1",
+  "files": [
+    {
+      "path": "REPORT.md",
+      "size_bytes": 2664,
+      "sha256": "be8ea62db94a1f8c019c335a6e53fcebd77ba6040ee7273c7fb0c85c6536e388"
+    },
+    {
+      "path": "clean-runtime-identity.json",
+      "size_bytes": 405,
+      "sha256": "43e0274a2e13faf6a16f70f0bfab1ab34da5c5fa42ab93545c4cc474b43b3d9b"
+    },
+    {
+      "path": "discovery_codegen_report.json",
+      "size_bytes": 130563,
+      "sha256": "59485a3d90c7ee9759961abc56df18635192d7ab270d3350f64ab8979ea7e382"
+    },
+    {
+      "path": "native-candidate-package.json",
+      "size_bytes": 283,
+      "sha256": "90b496bd491ac016b685b3f9b31ee7cdb0944a2c001a8ac5c4512798d94ab352"
+    },
+    {
+      "path": "native-source-diff.patch",
+      "size_bytes": 2771,
+      "sha256": "e57174a12df9f7d522186d5916ea587708ba447aa0812582f902aa9e4f692691"
+    },
+    {
+      "path": "q15_runtime_codegen_report.json",
+      "size_bytes": 4158,
+      "sha256": "1ba3af3d28e69b09ba61528fbf92681df3919ae73c7f239b22be2a301fad5638"
+    },
+    {
+      "path": "queue_codegen_report.json",
+      "size_bytes": 4151,
+      "sha256": "1f07dc4c6cf06e4cbcba27d49699fcdb7d0b3b22ad553fa6b9ec3cbacee205a4"
+    },
+    {
+      "path": "release-codegen.log",
+      "size_bytes": 11823,
+      "sha256": "8ff49fbca77bdb5c22d74bd71452ccad36b6c451c545c5898565472ab831a6e0"
+    },
+    {
+      "path": "release-configure.log",
+      "size_bytes": 1388,
+      "sha256": "abe4049bd712ce953519a00e8b35771f41665d7f936e47aa759ed51db49959e2"
+    },
+    {
+      "path": "retained-bank-release-contract.json",
+      "size_bytes": 1047,
+      "sha256": "bffb764738deb835b5e867c6ee71ecf3d4f3de623aa118c45f4e25b3003c5c81"
+    },
+    {
+      "path": "retained-bank-release-contract.py",
+      "size_bytes": 2721,
+      "sha256": "0874827fe5568da0800d5ae3cf16578b4d0e358562220070d303faedd67e5772"
+    },
+    {
+      "path": "retained-bank-release-contract.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runner_combined_codegen_report.json",
+      "size_bytes": 38571,
+      "sha256": "10a42a1178ec3a901b8a74129fb619f69633677d67944e30e0bb54ed44b034c4"
+    },
+    {
+      "path": "runner_relax_codegen_report.json",
+      "size_bytes": 2156,
+      "sha256": "a30b1f1985771000b0a338b7b843854787bc73fec6b7e779cc9d13888b411b29"
+    },
+    {
+      "path": "s180_codegen_report.json",
+      "size_bytes": 4010028,
+      "sha256": "448d0c3889a274d9faf04c3d8bc9e697007c30ec93d184e71adbec767c563957"
+    },
+    {
+      "path": "stand-candidate-check.json",
+      "size_bytes": 1279,
+      "sha256": "45fb69bbf17f5cbfe77c304e6495805f7d8d1e1cbc0ce98141fecfa0a6095f9c"
+    },
+    {
+      "path": "stand-candidate-check.py",
+      "size_bytes": 3953,
+      "sha256": "85968ca9de33dd3c72c4d1f89b30d66471404cd350ced31746c393cf4acbe51b"
+    },
+    {
+      "path": "stand-candidate-check.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "storage_codegen_report.json",
+      "size_bytes": 4120,
+      "sha256": "1837a9948f766a3626a6f3a4b23ea74fa71a82128086dc8768751240b26a10b1"
+    },
+    {
+      "path": "timing_codegen_report.json",
+      "size_bytes": 11730,
+      "sha256": "ab7ece62a96bfe0d5fe747c1b44c162a18b581afcdec275094a358fd971c3341"
+    },
+    {
+      "path": "verification-summary.json",
+      "size_bytes": 1227,
+      "sha256": "fc4bb7febef198fa73c4393b25674bdbc080981efa6421f0cd23089bf132c48f"
+    },
+    {
+      "path": "verified-pc-cleanup.json",
+      "size_bytes": 323,
+      "sha256": "1d8294c55e9b030f107b87069ac325aecec8eb6724a15da219e4682bb5594442"
+    },
+    {
+      "path": "version_metadata.json",
+      "size_bytes": 401,
+      "sha256": "ff39d7583d0f1885ef683132d3825a95d69cc488cfd25cc4e7fc6e79f89b18ee"
+    },
+    {
+      "path": "workload_codegen_report.json",
+      "size_bytes": 4723,
+      "sha256": "0a26cfdd9ab9ac73526a09500c826cbb97b0cb0c4ed6744a6502c3b9ab6c25ac"
+    }
+  ]
+}

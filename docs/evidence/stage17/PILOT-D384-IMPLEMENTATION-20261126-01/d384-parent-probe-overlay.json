@@ -1,0 +1,31 @@
+{
+  "software_only": true,
+  "base_snapshot_revision": "f418e006f36580fc5d7c6650bed94ba8a8fb2298",
+  "probe_overlay": [
+    {
+      "path": "tools/stage17_s180_archive_custody_v2.py",
+      "size_bytes": 640,
+      "sha256": "32c210ed081546a508074f5cda359e3123c51e7a4d910c0c0a387e60dda0f44b",
+      "previous_sha256": null
+    },
+    {
+      "path": "tools/stage17_archive_inventory_image_v1.py",
+      "size_bytes": 34090,
+      "sha256": "96fea0d3d6d04c220c4ff1768d08c5363f14f5d15e43d92bb6267f8301ca0485",
+      "previous_sha256": "96fea0d3d6d04c220c4ff1768d08c5363f14f5d15e43d92bb6267f8301ca0485"
+    },
+    {
+      "path": "tools/stage17_s180_parent_v1.py",
+      "size_bytes": 16749,
+      "sha256": "736ce2f6472c26ddc0b41e686fa76b646a7f8825139032295677fb3d98729450",
+      "previous_sha256": "d1e42fe3cc7ce7e458f759fd2281546b9ecf3106b40e6f54612b8d0d8edc321e"
+    },
+    {
+      "path": "tests/test_stage17_s180_archive_broker_v1.py",
+      "size_bytes": 21560,
+      "sha256": "8200e5d66133636bbef47dcb35f73de80807dba26b55332013d1149abb7f970e",
+      "previous_sha256": "b27f89c3f2df76f0ed1871e17abe98f1fd52b11d0ca16091f7498b3fe0c60eb4"
+    }
+  ],
+  "measurement_authority": false
+}

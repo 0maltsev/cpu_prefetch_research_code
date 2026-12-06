@@ -1,0 +1,6 @@
+software_probe_root=/home/omaltsev/stage18-d454-complete-Wdem4WA3
+software_probe_exit=0
+{"elapsed_ns": 35626893652, "peak_rss_kib": 87028, "status": "PASSED_RETAINED_PROCESSING_TIMING_ONLY"}
+offline warmup primary reconciliation
+offline measurement primary reconciliation
+offline fixed D402 numerical processing

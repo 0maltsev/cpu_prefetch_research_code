@@ -1,0 +1,6 @@
+assert_parent_sink_file_count_rejected (__main__.ProcessTests.assert_parent_sink_file_count_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.266s
+
+OK

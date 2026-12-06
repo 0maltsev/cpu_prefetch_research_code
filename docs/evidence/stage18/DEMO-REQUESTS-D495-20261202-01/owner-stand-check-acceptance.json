@@ -1,0 +1,6 @@
+{
+  "experiment_started": false,
+  "reply": "Allow these stand software checks and private-directory setup",
+  "scope": "Prepared root software checks and /var/lib/cpu-prefetch-stage18 mode0700 only",
+  "source": "EXPLICIT_USER_REPLY_IN_THIS_CONVERSATION"
+}

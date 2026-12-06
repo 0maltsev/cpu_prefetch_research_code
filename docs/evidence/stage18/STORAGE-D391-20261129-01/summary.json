@@ -1,0 +1,20 @@
+{
+  "all_source_hashes_match": true,
+  "archive_format_admitted": false,
+  "asan_ubsan_passed": true,
+  "blocks_verified": 1834,
+  "both_joined_hashes_match": true,
+  "candidate_payload_plus_origin_bytes": 126473909,
+  "canonical_joined_bytes": 1800115920,
+  "canonical_primary_bytes": 2222380392,
+  "elapsed_ns": 49133798907,
+  "native_boundary_checks": 593,
+  "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+  "new_research_measurements": 0,
+  "old_compressed_payload_bytes": 287424600,
+  "phase18_authority": false,
+  "retention_release_authorized": false,
+  "source_archives_verified": 4,
+  "source_capture_ordinal": 0,
+  "status": "COMPLETE_BYTE_RECONSTRUCTION_PROOF"
+}

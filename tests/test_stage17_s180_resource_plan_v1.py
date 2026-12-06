@@ -14,6 +14,7 @@ import sys
 import subprocess
 import time
 import unittest
+from unittest import mock
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import stage17_s180_resource_plan_v1 as resource_plan
@@ -70,6 +71,44 @@ class ResourceTests(unittest.TestCase):
         self.assertFalse(self.final_report['session_admission_performed'])
         with self.assertRaises(resource_plan.planning.PlanError):
             resource_plan.planning.prepare(self.bounded,worker=self.image,deadline_ns=time.monotonic_ns()+10**9)
+
+    def test_cold_archive_margin_fits_original_capture_watchdog_and_windows(self):
+        for entry in self.packet['captures']:
+            self.assertEqual(entry['execution_budget']['archive_ns'],180*10**9)
+            self.assertEqual(entry['execution_budget']['watchdog_ns'],260*10**9)
+            self.assertEqual(entry['phases'][0]['source_horizon_ticks'],5*10**12)
+            self.assertEqual(entry['phases'][1]['source_horizon_ticks'],10**12)
+            drains=sum((phase['drain_duration_ticks']+999)//1000 for phase in entry['phases'])
+            self.assertLess(6*10**9+drains+entry['execution_budget']['archive_ns'],
+                entry['execution_budget']['watchdog_ns'])
+
+    def test_shared_geometry_bounds_match_independent_uncached_evaluation_for_every_capture(self):
+        original=resource_plan.metadata_envelope
+        with mock.patch.object(resource_plan,'metadata_envelope',wraps=original) as calls:
+            bounded,envelope=resource_plan.bound_packet(self.packet,self.report,compress_bound=lambda n:2*n+4096)
+        self.assertLess(calls.call_count,180)
+        self.assertEqual(bounded,self.bounded);self.assertEqual(envelope,self.envelope)
+        for capture,entry,bound in zip(self.report['captures'],self.packet['captures'],envelope['capture_bounds'],strict=True):
+            self.assertEqual(bound['metadata'],original(capture['expected_layout'],entry['monitoring'],entry['resources']))
+        # Equal settings in a different call must never reuse stale results.
+        with mock.patch.object(resource_plan,'metadata_envelope',side_effect=RuntimeError('fresh calculation required')):
+            with self.assertRaisesRegex(RuntimeError,'fresh calculation required'):
+                resource_plan.bound_packet(self.packet,self.report,compress_bound=lambda n:2*n+4096)
+
+    def test_cached_metadata_does_not_hide_later_changed_monitor_or_resource_inputs(self):
+        for name in ('thread_stat_bytes','thread_status_bytes','thread_affinity_words','tls_module_capacity'):
+            packet=copy.deepcopy(self.packet);packet['captures'][-1]['resources'][name]+=1
+            report=copy.deepcopy(self.report);report['sizing_plan_sha256']=resource_plan.planning.sha(packet)
+            with self.subTest(name=name),self.assertRaises(ValueError):
+                resource_plan.bound_packet(packet,report,compress_bound=lambda n:2*n+4096)
+        packet=copy.deepcopy(self.packet)
+        packet['captures'][-1]['monitoring']['environment_sources'][0]['byte_capacity']+=4096
+        report=copy.deepcopy(self.report);report['sizing_plan_sha256']=resource_plan.planning.sha(packet)
+        _,envelope=resource_plan.bound_packet(packet,report,compress_bound=lambda n:2*n+4096)
+        last=resource_plan.metadata_envelope(report['captures'][-1]['expected_layout'],
+            packet['captures'][-1]['monitoring'],packet['captures'][-1]['resources'])
+        self.assertEqual(envelope['capture_bounds'][-1]['metadata'],last)
+        self.assertNotEqual(last,self.envelope['capture_bounds'][-1]['metadata'])
 
     def test_original_controls_identity_and_observation_drift_reject(self):
         for field,value in (('historical_plan_bytes',self.control+b' '),('prospective_identities',{})):
@@ -128,8 +167,8 @@ class ResourceTests(unittest.TestCase):
 
     def test_budget_caps_fit_one_day_but_do_not_assert_measured_eta(self):
         result=resource_plan.time_envelope(self.bounded,self.final_report)
-        self.assertEqual(result['total_declared_stage_caps_ns'],85681*10**9)
-        self.assertEqual(result['remaining_window_margin_ns'],719*10**9)
+        self.assertEqual(result['total_declared_stage_caps_ns'],71281*10**9)
+        self.assertEqual(result['remaining_window_margin_ns'],15119*10**9)
         self.assertFalse(result['expected_elapsed_time_verified'])
         self.assertFalse(result['execution_authority'])
         bad=copy.deepcopy(self.bounded)

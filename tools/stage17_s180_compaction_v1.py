@@ -26,11 +26,12 @@ import stage17_s180_environment_v1 as environment
 APPROVAL_PATH='docs/evidence/stage17/PILOT-D333-ACCEPTED-20261123-01/owner-acceptance.json'
 APPROVAL_SHA='5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019'
 ROOT=environment.EVIDENCE.parent/'compaction'
-UNIT='cpu-prefetch-s180-operator-1.service'
-RECOVERY_SCRIPT=Path('/run/cpu-prefetch-s180-operator-1/stop_post.py')
+UNIT='cpu-prefetch-s180-operator-12.service'
+RECOVERY_SCRIPT=Path('/run/cpu-prefetch-s180-operator-12/stop_post.py')
+OPERATOR_CGROUP=Path('/sys/fs/cgroup')/UNIT
 PYTHON=Path('/usr/bin/python3.14')
-NATIVE_SHA='7460102040fb9685af75131e6810494960b149fcf82d95d776347e4379d8f0fc'
-NATIVE_SIZE=6151832
+NATIVE_SHA='e7caeb22079ad82e686953ea7cccd52e192be94bdc4b6f32b3b0b2e5dfacd7eb'
+NATIVE_SIZE=6148496
 CLOCK_SHA='cb6422db0be2c3ff3b20897bc58ff4b892ba04e34e9f16f93a8b6d5a04caad69'
 CLOCK_SIZE=478632
 OWNER_LIMIT=16*1024**2
@@ -164,6 +165,95 @@ def stop_post_script():
         b'if __name__ == "__main__":\n    recover()\n')
 
 
+def _pre_hardware_observation(prestate,deadline):
+    """Current original controls and absent preparation; never repair anything."""
+    require([r['cpu'] for r in prestate]==list(environment.CPUS),'complete original prestate required')
+    require(not os.path.lexists(ROOT) and not os.path.lexists(environment.EVIDENCE)
+        and not os.path.lexists(environment.CG.parent)
+        and not os.path.lexists(Path('/run/systemd/system')/environment.UNIT),
+        'hardware preparation evidence or recovery unit exists')
+    core=environment._load_core();maintenance={}
+    for name in sorted(set(core.TIMER_SERVICES)|set(core.TIMER_SERVICES.values())):
+        raw=_systemctl('show',name,'--property=UnitFileState,ActiveState',deadline=deadline)
+        fields=dict(row.split('=',1) for row in raw.splitlines())
+        require(set(fields)=={'UnitFileState','ActiveState'},'incomplete original maintenance observation')
+        maintenance[name]={'UnitFileState':fields['UnitFileState']}
+        if name in core.TIMER_SERVICES:maintenance[name]['ActiveState']=fields['ActiveState']
+    hardware=[]
+    for expected in prestate:
+        fd,identity=environment._open_msr(expected['cpu'])
+        try:
+            value=environment._read_msr(fd)
+            require(value==expected['value'],'original pre-hardware MSR changed')
+            hardware.append(dict(cpu=expected['cpu'],observed_value=value,device=list(identity)))
+        finally:os.close(fd)
+    identity=None
+    if os.path.lexists(original.LEASE):
+        fd=os.open(original.LEASE,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+        try:
+            fcntl.flock(fd,fcntl.LOCK_SH|fcntl.LOCK_NB);s=os.fstat(fd)
+            require(stat.S_ISREG(s.st_mode) and s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022
+                and s.st_size==0 and os.pread(fd,1,0)==b'','pre-hardware lease is occupied or unsafe')
+            identity=[s.st_dev,s.st_ino]
+            require(identity==_identity(original.LEASE)
+                and archive.file_stamp(s)==archive.file_stamp(os.fstat(fd)),'pre-hardware lease changed')
+        finally:os.close(fd)
+    require(time.monotonic_ns()<deadline,'pre-hardware observation deadline expired')
+    return dict(root=core.root_state(),maintenance=maintenance,hardware=hardware,
+        compaction_value=original.LinuxControl().read(),lease_identity=identity)
+
+
+def record_pre_hardware(*,window_binding,hardware_prestate):
+    """Durable original-state witness before sources and any hardware call."""
+    require(os.getresuid()==(0,0,0) and _membership(os.getpid())=='/'+UNIT,
+        'actual fixed root operator required for pre-hardware witness')
+    environment._window(window_binding)
+    observed=_pre_hardware_observation(hardware_prestate,min(window_binding['end_monotonic_ns'],time.monotonic_ns()+120*10**9))
+    _save(ROOT.parent/'pre-hardware-state.json',dict(schema_version='cpu-prefetch-stage17-s180-pre-hardware-state/1',
+        owner_pid=os.getpid(),owner_start_ticks=_ticks(os.getpid()),window_binding=window_binding,
+        hardware_prestate=hardware_prestate,observation=observed,execution_authority=False,phase18_authority=False))
+
+
+def begin_hardware_preparation(*,window_binding,plan_sha256):
+    """Publish before entering environment preparation, including partial entry."""
+    environment._window(window_binding);archive.sha(plan_sha256,'preparation plan')
+    raw=_root_file(ROOT.parent/'pre-hardware-state.json',OWNER_LIMIT);before=archive.parse_json(raw)
+    require(before['owner_pid']==os.getpid() and before['owner_start_ticks']==_ticks(os.getpid())
+        and before['window_binding']==window_binding,'original pre-hardware owner/window differs')
+    _save(ROOT.parent/'hardware-preparation-intent.json',dict(plan_sha256=plan_sha256,
+        original_pre_hardware_sha256=hashlib.sha256(raw).hexdigest(),window_binding=window_binding,
+        hardware_preparation_may_have_started=True,execution_authority=False,phase18_authority=False))
+
+
+def _recover_pre_hardware(deadline):
+    """Verified no-op for a proven early abort; absence of owner alone proves nothing."""
+    require(not os.path.lexists(ROOT.parent/'hardware-preparation-intent.json'),
+        'hardware preparation may have begun; missing ownership remains quarantined')
+    raw=_root_file(ROOT.parent/'pre-hardware-state.json',OWNER_LIMIT);before=archive.parse_json(raw)
+    require(before['schema_version']=='cpu-prefetch-stage17-s180-pre-hardware-state/1',
+        'original pre-hardware witness required; unknown ownership remains quarantined')
+    environment._window(before['window_binding'],cleanup=True)
+    try:live=_ticks(before['owner_pid'])==before['owner_start_ticks']
+    except (OSError,CompactionError):live=False
+    require(not live,'original pre-hardware owner remains live')
+    def quiescent():
+        require(_read(OPERATOR_CGROUP/'cgroup.procs',65536).decode().split()==[str(os.getpid())],
+            'unknown tasks remain in operator cgroup')
+        require(not supervisor.ProcfsIdentityModel().direct_children(),'stop-post has live children')
+    quiescent();observed=_pre_hardware_observation(before['hardware_prestate'],deadline)
+    require(archive.canonical(observed)==archive.canonical(before['observation']),
+        'original pre-hardware controls changed; no repair permitted')
+    require(_root_file(ROOT.parent/'pre-hardware-state.json',OWNER_LIMIT)==raw
+        and not os.path.lexists(ROOT.parent/'hardware-preparation-intent.json'),
+        'original pre-hardware witness or preparation boundary changed')
+    quiescent()
+    result=dict(schema_version='cpu-prefetch-stage17-s180-pre-hardware-abort/1',
+        status='PRE_HARDWARE_ABORT_VERIFIED',original_pre_hardware_sha256=hashlib.sha256(raw).hexdigest(),
+        unchanged_original_state=observed,hardware_writes=0,original_owner_gone=True,
+        stage17_complete=False,execution_authority=False,phase18_authority=False)
+    _save(ROOT.parent/'pre-hardware-abort.json',result);return result
+
+
 class _Lease(original.Guard):
     def __init__(self,root,*,deadline,owner_sha256):
         super().__init__(root,deadline_ns=deadline,control=original.LinuxControl(),lease=original.LEASE)
@@ -171,6 +261,25 @@ class _Lease(original.Guard):
 
     def expected_lease(self):
         return dict(super().expected_lease(),scope='D333-S180-v1',owner_sha256=self.owner_sha256)
+
+
+def _owner_bytes(value):
+    """Encode the fixed owner for equality with its already accepted JCS bytes.
+
+    Fail closed if the fast encoder cannot reproduce those exact bytes. Check
+    JSON types explicitly: stdlib JSON alone also accepts tuples and integer
+    dictionary keys, which must never alias a different original JSON value.
+    """
+    pending=[value]
+    while pending:
+        item=pending.pop();kind=type(item)
+        require(kind in (dict,list,str,int,float,bool,type(None)),'guard owner contains a non-JSON value')
+        if kind is dict:
+            require(all(type(k) is str for k in item),'guard owner contains a non-string JSON key')
+            pending.extend(item.values())
+        elif kind is list:pending.extend(item)
+    return json.dumps(value,ensure_ascii=False,allow_nan=False,sort_keys=True,
+        separators=(',',':')).encode('utf-8')
 
 
 class _OwnedCompaction:
@@ -183,7 +292,7 @@ class _OwnedCompaction:
         require(not self.closed and self.pid==os.getpid(),'guard is closed or belongs to another process')
         require(_identity(original.LEASE)==self.lease_identity==list((os.fstat(self.guard.fd).st_dev,os.fstat(self.guard.fd).st_ino))
             and _root_file(ROOT/'owner.json',OWNER_LIMIT)==self.owner_raw
-            and archive.canonical(self.owner)==self.owner_raw,'guard ownership/record changed')
+            and _owner_bytes(self.owner)==self.owner_raw,'guard ownership/record changed')
         self.supervision.check()
 
     def check(self,*,boundary,ordinal=None):
@@ -401,9 +510,11 @@ def recover():
     require(props.get('ControlPID')==str(os.getpid()) and props.get('MainPID')=='0'
         and props.get('KillMode')=='control-group','actual stop-post ownership differs')
     try:
+        if not os.path.lexists(ROOT):return _recover_pre_hardware(deadline)
         raw=_root_file(ROOT/'owner.json',OWNER_LIMIT);owner=archive.parse_json(raw)
         return _recover(owner,raw,deadline=deadline)
     except BaseException as error:
-        try:_save(ROOT/'recovery-failure.json',dict(error=str(error),quarantined=True,execution_authority=False))
+        try:_save((ROOT/'recovery-failure.json') if os.path.lexists(ROOT) else ROOT.parent/'stop-post-failure.json',
+            dict(error=str(error),quarantined=True,execution_authority=False))
         except BaseException:pass
         raise

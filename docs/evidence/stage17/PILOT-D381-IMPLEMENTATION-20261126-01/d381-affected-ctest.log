@@ -1,0 +1,269 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 683: runner.s180_qualification_evidence_v1
+      Start 682: runner.s180_q15_session_v1
+ 1/24 Test #683: runner.s180_qualification_evidence_v1 ...   Passed   28.64 sec
+      Start 677: runner.s180_final_environment_v1
+ 2/24 Test #682: runner.s180_q15_session_v1 ..............   Passed   30.67 sec
+      Start 685: runner.s180_platform_v1
+ 3/24 Test #677: runner.s180_final_environment_v1 ........   Passed   15.13 sec
+      Start 680: runner.s180_clock_qualification_v1
+ 4/24 Test #685: runner.s180_platform_v1 .................   Passed   15.02 sec
+      Start 699: runner.s180_plan_admission_v1
+ 5/24 Test #680: runner.s180_clock_qualification_v1 ......   Passed   20.34 sec
+      Start 696: runner.s180_exit_v1
+ 6/24 Test #696: runner.s180_exit_v1 .....................   Passed   30.60 sec
+      Start 688: runner.s180_retained_bank_v1
+ 7/24 Test #688: runner.s180_retained_bank_v1 ............   Passed   15.91 sec
+      Start 712: runner.s180_resource_admission_v1
+ 8/24 Test #699: runner.s180_plan_admission_v1 ...........   Passed   70.39 sec
+      Start 659: runner.s180_launcher_v1
+ 9/24 Test #712: runner.s180_resource_admission_v1 .......   Passed   32.74 sec
+      Start 679: runner.s180_compaction_v1
+10/24 Test #659: runner.s180_launcher_v1 .................***Failed   28.55 sec
+EEEEE...E.EE.E.E..
+======================================================================
+ERROR: test_attempt_cannot_dispatch_twice (__main__.LauncherTests.test_attempt_cannot_dispatch_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 223, in test_attempt_cannot_dispatch_twice
+    self.run_case('exit')
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 196, in _execute_verified
+    endpoint,child=channels.create_channel();stack.callback(endpoint.close);stack.callback(child.close)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_archive_channel_v1.py", line 29, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_bad_independent_restoration_never_promotes_success (__main__.LauncherTests.test_bad_independent_restoration_never_promotes_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 244, in test_bad_independent_restoration_never_promotes_success
+    result=self.run_case('exit',restore_environment=bad)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 196, in _execute_verified
+    endpoint,child=channels.create_channel();stack.callback(endpoint.close);stack.callback(child.close)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_archive_channel_v1.py", line 29, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_escaped_descendant_is_reaped_before_environment_restoration (__main__.LauncherTests.test_escaped_descendant_is_reaped_before_environment_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 206, in test_escaped_descendant_is_reaped_before_environment_restoration
+    result=self.run_case('descendant')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 196, in _execute_verified
+    endpoint,child=channels.create_channel();stack.callback(endpoint.close);stack.callback(child.close)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_archive_channel_v1.py", line 29, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_failed_capture_uses_real_broker_stop_ack_then_allows_native_finalization (__main__.LauncherTests.test_failed_capture_uses_real_broker_stop_ack_then_allows_native_finalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 189, in test_failed_capture_uses_real_broker_stop_ack_then_allows_native_finalization
+    result=self.run_case('stop')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 196, in _execute_verified
+    endpoint,child=channels.create_channel();stack.callback(endpoint.close);stack.callback(child.close)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_archive_channel_v1.py", line 29, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_failure_after_marker_publication_restores_without_dispatch_or_retry (__main__.LauncherTests.test_failure_after_marker_publication_restores_without_dispatch_or_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 232, in test_failure_after_marker_publication_restores_without_dispatch_or_retry
+    result=launch._execute_verified(**self.arguments())
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 196, in _execute_verified
+    endpoint,child=channels.create_channel();stack.callback(endpoint.close);stack.callback(child.close)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_archive_channel_v1.py", line 29, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_native_console_exhaustion_stops_and_reaps_owned_group (__main__.LauncherTests.test_native_console_exhaustion_stops_and_reaps_owned_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 197, in test_native_console_exhaustion_stops_and_reaps_owned_group
+    result=self.run_case('spam')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 196, in _execute_verified
+    endpoint,child=channels.create_channel();stack.callback(endpoint.close);stack.callback(child.close)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_archive_channel_v1.py", line 29, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_preexec_membership_mismatch_never_executes_native_endpoint (__main__.LauncherTests.test_preexec_membership_mismatch_never_executes_native_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 174, in test_preexec_membership_mismatch_never_executes_native_endpoint
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 196, in _execute_verified
+    endpoint,child=channels.create_channel();stack.callback(endpoint.close);stack.callback(child.close)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_archive_channel_v1.py", line 29, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_preexec_placement_writes_only_child_pid_verifies_membership_and_affinity (__main__.LauncherTests.test_preexec_placement_writes_only_child_pid_verifies_membership_and_affinity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 160, in test_preexec_placement_writes_only_child_pid_verifies_membership_and_affinity
+    result=self.run_case('exit',native_partition=dict(descriptor=fd,relative_path=membership,
+        controller_cpu=min(os.sched_getaffinity(0))))
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 196, in _execute_verified
+    endpoint,child=channels.create_channel();stack.callback(endpoint.close);stack.callback(child.close)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_archive_channel_v1.py", line 29, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_real_fixed_dispatch_reads_all36_sources_and_retains_nonzero_exit (__main__.LauncherTests.test_real_fixed_dispatch_reads_all36_sources_and_retains_nonzero_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 134, in test_real_fixed_dispatch_reads_all36_sources_and_retains_nonzero_exit
+    result=self.run_case('exit')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 196, in _execute_verified
+    endpoint,child=channels.create_channel();stack.callback(endpoint.close);stack.callback(child.close)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_archive_channel_v1.py", line 29, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_sigterm_runs_cleanup_and_restoration_then_restores_handlers (__main__.LauncherTests.test_sigterm_runs_cleanup_and_restoration_then_restores_handlers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 202, in test_sigterm_runs_cleanup_and_restoration_then_restores_handlers
+    result=self.run_case('interrupt')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_launcher_v1.py", line 118, in run_case
+    result=launch._execute_verified(**args)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_s180_launcher_v1.py", line 196, in _execute_verified
+    endpoint,child=channels.create_channel();stack.callback(endpoint.close);stack.callback(child.close)
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_archive_channel_v1.py", line 29, in create_channel
+    parent.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 18 tests in 28.128s
+
+FAILED (errors=10)
+
+      Start 695: runner.s180_execution_v1
+11/24 Test #695: runner.s180_execution_v1 ................   Passed   16.64 sec
+      Start 687: runner.s180_source_author_v1
+12/24 Test #679: runner.s180_compaction_v1 ...............   Passed   18.10 sec
+      Start 686: runner.s180_namespace_admission_v1
+13/24 Test #686: runner.s180_namespace_admission_v1 ......   Passed    8.08 sec
+      Start 673: runner.s180_journal_v1
+14/24 Test #673: runner.s180_journal_v1 ..................   Passed   13.15 sec
+      Start 671: runner.s180_authority_v1
+15/24 Test #671: runner.s180_authority_v1 ................   Passed    9.68 sec
+      Start 713: runner.s180_namespace_audit_v1
+16/24 Test #713: runner.s180_namespace_audit_v1 ..........   Passed    7.03 sec
+      Start 676: runner.s180_environment_v1
+17/24 Test #676: runner.s180_environment_v1 ..............   Passed    3.55 sec
+      Start 697: runner.s180_service_v1
+18/24 Test #697: runner.s180_service_v1 ..................   Passed    2.52 sec
+      Start 694: runner.s180_restart_reservation_v1
+19/24 Test #694: runner.s180_restart_reservation_v1 ......   Passed    1.66 sec
+      Start 691: runner.s180_runtime_restart_v1
+20/24 Test #691: runner.s180_runtime_restart_v1 ..........   Passed    0.57 sec
+      Start 692: runner.s180_schema_restart_v1
+21/24 Test #692: runner.s180_schema_restart_v1 ...........   Passed    0.43 sec
+      Start 693: runner.s180_history_restart_v1
+22/24 Test #693: runner.s180_history_restart_v1 ..........   Passed    0.40 sec
+      Start 681: runner.s180_q15_authority_v1
+23/24 Test #681: runner.s180_q15_authority_v1 ............***Failed    0.96 sec
+............E...
+======================================================================
+ERROR: test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority (__main__.AuthorityTests.test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_q15_authority_v1.py", line 130, in test_versioned_signed_schema_accepts_both_actions_and_rejects_extra_authority
+    doc=self.document(context);validator.validate(doc)
+                               ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/site-packages/jsonschema/validators.py", line 450, in validate
+    raise error
+jsonschema.exceptions.ValidationError: '/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d380-1/q15-qualification' was expected
+
+Failed validating 'const' in schema['properties']['evidence_root_binding']['properties']['absolute_path']:
+    {'const': '/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d380-1/q15-qualification'}
+
+On instance['evidence_root_binding']['absolute_path']:
+    '/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d381-1/q15-qualification'
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.665s
+
+FAILED (errors=1)
+
+24/24 Test #687: runner.s180_source_author_v1 ............***Failed   86.68 sec
+...............F
+======================================================================
+FAIL: test_retained_packet_changes_only_repaired_native_and_fresh_monitoring_locator (__main__.RequirementTests.test_retained_packet_changes_only_repaired_native_and_fresh_monitoring_locator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage17_s180_source_author_v1.py", line 41, in test_retained_packet_changes_only_repaired_native_and_fresh_monitoring_locator
+    self.assertEqual(self.sizing,old)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: {'blu[257658 chars]s180-8.service/reserved/cpuset.cpus', 'request[3118895 chars]c2'}} != {'blu[257658 chars]s180-7.service/reserved/cpuset.cpus', 'request[3118895 chars]c2'}}
+Diff is 14449684 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 16 tests in 86.299s
+
+FAILED (failures=1)
+
+
+88% tests passed, 3 tests failed out of 24
+
+Label Time Summary:
+archive      =  28.55 sec*proc (1 test)
+pilot        = 457.44 sec*proc (24 tests)
+python       = 457.44 sec*proc (24 tests)
+runner       = 457.44 sec*proc (24 tests)
+synthetic    = 457.44 sec*proc (24 tests)
+
+Total Test time (real) = 247.97 sec
+
+The following tests FAILED:
+	659 - runner.s180_launcher_v1 (Failed)                  archive pilot python runner synthetic
+	681 - runner.s180_q15_authority_v1 (Failed)             pilot python runner synthetic
+	687 - runner.s180_source_author_v1 (Failed)             pilot python runner synthetic
+Errors while running CTest

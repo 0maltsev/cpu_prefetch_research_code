@@ -1,0 +1,271 @@
+{
+  "$defs": {
+    "layout": {
+      "additionalProperties": false,
+      "properties": {
+        "core_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "monitor_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "region_bytes": {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        },
+        "total_mapping_bytes": {
+          "maximum": 18446744073709551615,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "workers": {
+          "additionalProperties": false,
+          "properties": {
+            "consumer_bytes": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "emitter_object": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "package_object": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "phases": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "consumer_object": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "consumer_raw": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "producer_object": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "producer_raw": {
+                    "maximum": 18446744073709551615,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "raw": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "consumer_bytes": {
+                        "maximum": 18446744073709551615,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "producer_bytes": {
+                        "maximum": 18446744073709551615,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "producer_bytes",
+                      "consumer_bytes"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "producer_object",
+                  "producer_raw",
+                  "consumer_object",
+                  "consumer_raw",
+                  "raw"
+                ],
+                "type": "object"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "producer_bytes": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "records_bytes": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "schedule_offsets": {
+              "items": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "records_bytes",
+            "producer_bytes",
+            "consumer_bytes",
+            "schedule_offsets",
+            "emitter_object",
+            "package_object",
+            "phases"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "core_bytes",
+        "monitor_bytes",
+        "total_mapping_bytes",
+        "region_bytes",
+        "workers"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://cpu-prefetch.invalid/schemas/stage18-source-bound-capture-templates-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "D415 cold exact metadata/source-bound templates; no worker, hardware or experiment authority.",
+  "properties": {
+    "accepted_generation_verified": {
+      "const": false
+    },
+    "capacity_policy": {
+      "enum": [
+        "PRESERVE_REQUESTED_BOUNDS",
+        "TIGHT_EXACT_COUNTS_V1"
+      ]
+    },
+    "captures": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cell_ordinal": {
+            "maximum": 179,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "empty_shared_view_rejected": {
+            "const": true
+          },
+          "execution_ordinal": {
+            "maximum": 1439,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "expected_layout": {
+            "$ref": "#/$defs/layout"
+          },
+          "offered_counts": {
+            "items": {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "shared_arena_bound": {
+            "const": false
+          },
+          "source_bound_template_prepared": {
+            "const": true
+          }
+        },
+        "required": [
+          "execution_ordinal",
+          "cell_ordinal",
+          "offered_counts",
+          "expected_layout",
+          "source_bound_template_prepared",
+          "shared_arena_bound",
+          "empty_shared_view_rejected"
+        ],
+        "type": "object"
+      },
+      "maxItems": 10,
+      "minItems": 10,
+      "type": "array"
+    },
+    "declaration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "exact_family_request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "execution_authority": {
+      "const": false
+    },
+    "hardware_state_verified": {
+      "const": false
+    },
+    "native_capture_ready": {
+      "const": false
+    },
+    "native_request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "phase18_authority": {
+      "const": false
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-source-bound-capture-templates/1"
+    },
+    "session_admission_performed": {
+      "const": false
+    },
+    "source_bank_report_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "whole_process_memory_qualified": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "native_request_sha256",
+    "exact_family_request_sha256",
+    "declaration_sha256",
+    "source_bank_report_sha256",
+    "capacity_policy",
+    "captures",
+    "accepted_generation_verified",
+    "hardware_state_verified",
+    "native_capture_ready",
+    "session_admission_performed",
+    "whole_process_memory_qualified",
+    "execution_authority",
+    "phase18_authority"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,27 @@
+{
+  "status": "STOPPED_HISTORY_AUDIT_MISSING_RECOGNIZED_PRIOR_S180_PLAN",
+  "checked_at_utc": "2026-11-25T07:15:23.640404+00:00",
+  "failure_at_moscow": "2026-11-25T07:51:45+03:00",
+  "stopped_at_moscow": "2026-11-25T07:51:46+03:00",
+  "unit": {
+    "ActiveState": "failed",
+    "ControlPID": "0",
+    "ExecMainStatus": "1",
+    "InvocationID": "c886cbaa7e32478f85179ca41c2a5d74",
+    "MainPID": "0",
+    "NRestarts": "0",
+    "Result": "exit-code",
+    "SubState": "failed"
+  },
+  "scientific_captures": 0,
+  "planned_captures": 180,
+  "fresh_source_verification_started": false,
+  "hardware_writes": 0,
+  "verified_abort": "PRE_HARDWARE_ABORT_VERIFIED",
+  "diagnostic_error_count": 1,
+  "diagnostic_collision_matches": 0,
+  "old_plan_exists_and_matches_family": true,
+  "new_experiment_or_restart_performed_by_check": false,
+  "stage17_complete": false,
+  "phase18_authority": false
+}

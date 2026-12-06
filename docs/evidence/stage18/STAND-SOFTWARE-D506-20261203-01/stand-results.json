@@ -1,0 +1,116 @@
+{
+  "hardware_qualification": false,
+  "operational_window_started": false,
+  "operator_revision": "20952586fb85648995a32a3d1a6be7a181149e3a",
+  "production_start_grant": false,
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-20952586-20261203-01/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 624854457,
+      "label": "plan-normal",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.506s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-20952586-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 893350701,
+      "label": "admission-normal",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.756s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-20952586-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 5812440096,
+      "label": "service-normal",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 5.055s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-20952586-20261203-01/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 737192508,
+      "label": "plan-debug",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.602s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-20952586-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 956671161,
+      "label": "admission-debug",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.814s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-20952586-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 6856422205,
+      "label": "service-debug",
+      "returncode": 0,
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 5.961s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-20952586-20261203-01/source/tools/check_protocol.py"
+      ],
+      "elapsed_ns": 16887721316,
+      "label": "protocol",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "protocol-check: PASS (3 snapshots, 54 artifacts, 12 authoritative hashes, 21 imported and 513 implementation Draft 2020-12 schemas)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-20952586-20261203-01/source/docs/evidence/stage18/Q15-HANDOFF-D506-20261203-01/verify_packet.py"
+      ],
+      "elapsed_ns": 43780960,
+      "label": "packet",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "D506:16 normal/debug cases and five integrations pass; ASan peer limitation retained; no restart authority\n"
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_archive_sha256": "8e664c09d871a3dea604a8e725aa5e465b2ff9501876ebf0f4e93c4659f0cc9f",
+  "source_bank_generated": false,
+  "system_packages_modified": false
+}

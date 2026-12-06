@@ -1,0 +1,123 @@
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 17 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 17 tests from Stage18Session
+[ RUN      ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders (3424 ms)
+[ RUN      ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor (3374 ms)
+[ RUN      ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks (3359 ms)
+[ RUN      ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork (3362 ms)
+[ RUN      ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce (3371 ms)
+[ RUN      ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry (3359 ms)
+[ RUN      ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp (3357 ms)
+[ RUN      ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop (3359 ms)
+[ RUN      ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore (3370 ms)
+[ RUN      ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture (3369 ms)
+[ RUN      ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration (3364 ms)
+[ RUN      ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit (3346 ms)
+[ RUN      ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork (3355 ms)
+[ RUN      ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline (3365 ms)
+[ RUN      ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix (3381 ms)
+[ RUN      ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure
+unknown file: Failure
+C++ exception with description "Stage18 exact source identity/window differs from ceiling declaration" thrown in the test body.
+
+[  FAILED  ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure (3374 ms)
+[ RUN      ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_pilot_session_test.cpp:427: Failure
+Value of: incompatible
+  Actual: false
+Expected: true
+
+[  FAILED  ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback (3355 ms)
+[----------] 17 tests from Stage18Session (57254 ms total)
+
+[----------] Global test environment tear-down
+[==========] 17 tests from 1 test suite ran. (57254 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 17 tests, listed below:
+[  FAILED  ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders
+[  FAILED  ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor
+[  FAILED  ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks
+[  FAILED  ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork
+[  FAILED  ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce
+[  FAILED  ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry
+[  FAILED  ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp
+[  FAILED  ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop
+[  FAILED  ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore
+[  FAILED  ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture
+[  FAILED  ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration
+[  FAILED  ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit
+[  FAILED  ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork
+[  FAILED  ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline
+[  FAILED  ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix
+[  FAILED  ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure
+[  FAILED  ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback
+
+17 FAILED TESTS
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_session_v1.py", line 60, in <module>
+    main()
+    ~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_session_v1.py", line 45, in main
+    raise RuntimeError('native SOFTWARE controller checks failed')
+RuntimeError: native SOFTWARE controller checks failed

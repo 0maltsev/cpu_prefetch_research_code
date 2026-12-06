@@ -1,0 +1,9 @@
+{
+  "include/cpu_prefetch/runner/stage18_directory_sink.hpp": "0b5a2c1acaa34c10334bd53003d594d5f5f68a9a3a3438d306e174b513cceb28",
+  "src/runner/stage18_directory_sink.cpp": "cc950ae20c3923c75f1066f6952bfe78295c4cd1ce2ffedc3909df1899e38be8",
+  "src/runner/stage18_native_session.cpp": "5e9811290ec5eb7ec6434057bb18ecb894bf451257bdfcae6defb417fad79750",
+  "src/runner/stage18_native_worker.cpp": "47c5d4b920d425f2eef882a19f311d6442c42e4e7129e442a7b2b832768d8095",
+  "tests/stage18_directory_sink_test.cpp": "a20a648710e46fb3829d94a262a9c5835c58c65c10d11d57bb83b6588362cc8e",
+  "tests/stage18_native_session_test.cpp": "6a261bbd7213d9f3be42eb48a52806423cc29a52f6b2ee709dfb20b37f8c9637",
+  "tests/test_stage18_native_backend_v1.py": "f337ec90728386c0efb076499883b2f46bb449b1a8ef557d09abbfcd7c763f91"
+}

@@ -29,7 +29,7 @@ import stage17_s180_journal_v1 as journals
 import stage17_s180_parent_v1 as parent
 import stage17_s180_verified_sources_v1 as sources
 import stage17_s180_plan_prepare_v1 as planning
-import stage17_s180_archive_custody_v1 as stores
+import stage17_s180_archive_custody_v2 as stores
 import stage17_s180_archive_channel_v1 as channels
 
 

@@ -1,0 +1,58 @@
+E
+======================================================================
+ERROR: test_original_control_derives_both_raw_phases_and_node_replay (__main__.CaptureTests.test_original_control_derives_both_raw_phases_and_node_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 251, in _validated_control_file
+    yield SimpleNamespace(report=result,document=document,control=control,parameters=parameters,root_fd=fd)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_capture_v1.py", line 78, in validate_capture
+    _,_,raw_bindings=arena.publication._prepare(prospective,native,selected['phases'],caps,bounds,request['sources'],capacity_policy,initial)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_publication_v1.py", line 82, in _prepare
+    exact(p['initial_checksum'],initial,'published private reset checksum')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_discovery_validation_v3.py", line 77, in exact
+    require(type(value) is type(expected) and value == expected, label + ': differs')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_discovery_validation_v3.py", line 67, in require
+    raise ValidationError(message)
+stage17_discovery_validation_v3.ValidationError: published private reset checksum: differs
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_capture_v1.py", line 61, in validate_capture
+    with controls._validated_control_file(root,declaration=declaration,owner=owner,pair=pair,execution_ordinal=execution_ordinal,
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            control_artifact=artifact,final=final,requested_geometry=requested_geometry,resources=resources,monitoring=monitoring,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+            scratch_parent=scratch_parent,maximum_metadata_bytes=maximum_metadata_bytes,maximum_metadata_nodes=maximum_metadata_nodes,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            maximum_record_count=maximum_record_count,deadline_ns=deadline_ns) as evidence:
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_controls_v1.py", line 262, in _validated_control_file
+    except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_controls_v1.Error: Stage18 controls: published private reset checksum: differs
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_capture_v1.py", line 91, in test_original_control_derives_both_raw_phases_and_node_replay
+    r=self.run_case();capture._validator().validate(r)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_capture_v1.py", line 88, in run_case
+    args.update(changes);return capture.validate_capture(self.root,**args)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_pilot_capture_v1.py", line 112, in validate_capture
+    except (ValueError,TypeError,KeyError,OSError,ArithmeticError,RuntimeError,IndexError) as error:raise Error(str(error)) from error
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_pilot_capture_v1.Error: Stage18 capture: Stage18 controls: published private reset checksum: differs
+
+----------------------------------------------------------------------
+Ran 1 test in 20.826s
+
+FAILED (errors=1)

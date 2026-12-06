@@ -1,0 +1,21 @@
+{
+  "accepted_generation_verified": false,
+  "captures_in_complete_script": 1440,
+  "data_kind": "SCRIPTED_NATIVE_SESSION_CONTROL_FLOW_ONLY",
+  "durable_archive_custody_verified": false,
+  "exact_native_definitions_checked": true,
+  "execution_authority": false,
+  "native_capture_envelope_executed": false,
+  "native_cases": 17,
+  "native_image_sha256": "3753818562825bfdd27779338d8508159a91f59a3f6c9327f5f7ee2ff9867cb1",
+  "operational_window_started": false,
+  "original_source_payloads_loaded": false,
+  "phase18_authority": false,
+  "physical_restoration_verified": false,
+  "plots_in_complete_script": 16,
+  "request_sha256": "cbff81d8633335a6baecbe902656fb304dc9bfa0ebf9024c897c64c39da44d01",
+  "research_measurements": 0,
+  "scripted_clock": true,
+  "stand_commands": 0,
+  "whole_process_memory_qualified": false
+}

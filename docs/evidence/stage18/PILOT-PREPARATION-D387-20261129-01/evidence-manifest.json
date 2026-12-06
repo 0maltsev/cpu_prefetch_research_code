@@ -1,0 +1,86 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/REPORT.md",
+      "sha256": "555b1214d067bf66822f1eaff53d7e1098122c269593a55266d1c8761fe0ea22",
+      "size_bytes": 4175
+    },
+    {
+      "path": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/ctest.log",
+      "sha256": "8c117f23ede45f8d601266e65a81e3e9db6412ef7e6108927d95ef8fc7ba4fe2",
+      "size_bytes": 499
+    },
+    {
+      "path": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/document-baseline-check.log",
+      "sha256": "0cd406340345f68e68c4909b3b943312cb1c50b817c9f6b1f454fff93539f91b",
+      "size_bytes": 227
+    },
+    {
+      "path": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/pc-duplicate-cleanup.json",
+      "sha256": "8cc74c698decc93cd1a329af0912d0094f8b564fa12ac4c2ac4c298336b5e9ef",
+      "size_bytes": 1317
+    },
+    {
+      "path": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/pilot-audit.json",
+      "sha256": "55a551ba56521bedf8c3ee5996bafc7c03cdf58d182c7cbd8fd24e1b3a7cac4c",
+      "size_bytes": 234404
+    },
+    {
+      "path": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/registered-checks.log",
+      "sha256": "7d10f1a766b6718c41281f982c4999a793ccc13826984cf38055945056d11bb2",
+      "size_bytes": 665
+    },
+    {
+      "path": "tools/stage18_pilot_audit_v1.py",
+      "sha256": "3b6cd9a6635eb40553ee0ee5b73859a97426f5589f0b7abd2bf6300c082663ae",
+      "size_bytes": 13288
+    },
+    {
+      "path": "tests/test_stage18_pilot_audit_v1.py",
+      "sha256": "4ea91532be4815badacf9a09c33a31ce176d7f188cb4e7c6ea31411e6a1cb520",
+      "size_bytes": 9383
+    },
+    {
+      "path": "docs/decisions/0387-stage18-read-only-pilot-planning-audit.md",
+      "sha256": "7647d7d6c9b52b59244203a3e05552ed5b9e47307e62aa9dd43ca6833cbfbfa2",
+      "size_bytes": 3729
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "b987721bc2a6782fd6f094ce65a9c9997bcb88bc4c6e22aba5a4c84f326f0d4c",
+      "size_bytes": 4589
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/main.pdf",
+      "sha256": "f7dccf3db2a4809c8d703d294f1407f91322cbc918cb2083b689c1c755b8d60e",
+      "size_bytes": 511984
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "0d4ab787601784d10550ea7a541e11211107cdba1a15d0a5d66482e9dbf029fd",
+      "size_bytes": 211461
+    },
+    {
+      "path": "README.md",
+      "sha256": "aa2e2588512cabddc75d8e85e4fd19ff821b9fdb1b4ebb186792b4840218fd7c",
+      "size_bytes": 166722
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "38ce366aa2338c6238eefb27f81eb642d7ff6ae722d49f70dd7a298b80c9a5b9",
+      "size_bytes": 185639
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "c9999b8a45c80c3011d2704461f1607e73860be14189c7e6949858b6cb28ab39",
+      "size_bytes": 159622
+    }
+  ],
+  "purpose": "READ_ONLY_PLANNING_NO_EXECUTION_AUTHORITY",
+  "schema_version": "cpu-prefetch-stage18-planning-evidence/1"
+}

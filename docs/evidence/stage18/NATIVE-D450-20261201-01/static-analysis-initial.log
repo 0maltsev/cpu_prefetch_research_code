@@ -1,0 +1,33 @@
+[1/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_directory_sink.cpp.
+45 warnings generated.
+[2/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_directory_sink_test.cpp.
+126 warnings generated.
+[3/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/src/runner/stage18_native_session.cpp.
+171 warnings generated.
+[4/4] Processing file /home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_native_session_test.cpp.
+260 warnings generated.
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_native_session_test.cpp:996:25: error: performing an implicit widening conversion to type 'std::uint64_t' (aka 'unsigned long') of a multiplication performed in type 'unsigned int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  996 |       directory.get(), {8U * 1024U * 1024U, 64U * 1024U * 1024U, 32U, 0U,
+      |                         ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_native_session_test.cpp:996:25: note: make conversion explicit to silence this warning
+    8 |       directory.get(), {8U * 1024U * 1024U, 64U * 1024U * 1024U, 32U, 0U,
+      |                         ^~~~~~~~~~~~~~~~~~
+      |                         static_cast<std::uint64_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_native_session_test.cpp:996:25: note: perform multiplication in a wider type
+  996 |       directory.get(), {8U * 1024U * 1024U, 64U * 1024U * 1024U, 32U, 0U,
+      |                         ^~~~~~~~~~
+      |                         static_cast<std::uint64_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_native_session_test.cpp:996:45: error: performing an implicit widening conversion to type 'std::uint64_t' (aka 'unsigned long') of a multiplication performed in type 'unsigned int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  996 |       directory.get(), {8U * 1024U * 1024U, 64U * 1024U * 1024U, 32U, 0U,
+      |                                             ^
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_native_session_test.cpp:996:45: note: make conversion explicit to silence this warning
+  996 |       directory.get(), {8U * 1024U * 1024U, 64U * 1024U * 1024U, 32U, 0U,
+      |                                             ^~~~~~~~~~~~~~~~~~~
+      |                                             static_cast<std::uint64_t>( )
+/home/omaltsev/research/cpu_prefetch_research_code/tests/stage18_native_session_test.cpp:996:45: note: perform multiplication in a wider type
+  996 |       directory.get(), {8U * 1024U * 1024U, 64U * 1024U * 1024U, 32U, 0U,
+      |                                             ^~~~~~~~~~~
+      |                                             static_cast<std::uint64_t>( )
+Suppressed 258 warnings (258 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+2 warnings treated as errors

@@ -1,0 +1,16 @@
+{
+  "automatic_retry": false,
+  "diagnostic_only": true,
+  "manifest_sha256": "fc5ee3267374921b380cde877258a25cbf716f65b2a8cc5f537550609c5d7589",
+  "process_cpu_seconds": 15,
+  "process_wall_seconds": 15,
+  "qualification_authority": false,
+  "scientific_execution_authority": false,
+  "sequence": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "started_realtime_ns": 1796318657648412383
+}

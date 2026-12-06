@@ -1,0 +1,8 @@
+[1/8] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_layout.dir/src/runner/stage18_pilot_capture.cpp.o
+[2/8] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_layout_tests.dir/tests/stage18_pilot_layout_test.cpp.o
+[3/8] Linking CXX static library libcpu_prefetch_stage18_pilot_layout.a
+[4/8] Linking CXX executable cpu_prefetch_stage18_pilot_layout_tool
+[5/8] Linking CXX executable cpu_prefetch_stage18_pilot_layout_tests
+[6/8] Linking CXX executable cpu_prefetch_stage18_pilot_exact_tool
+[7/8] Building CXX object CMakeFiles/cpu_prefetch_stage18_pilot_capture_tests.dir/tests/stage18_pilot_capture_test.cpp.o
+[8/8] Linking CXX executable cpu_prefetch_stage18_pilot_capture_tests

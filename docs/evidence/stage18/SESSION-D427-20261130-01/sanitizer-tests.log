@@ -1,0 +1,712 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 161
+      Start 161: runner.s180.S180Publication.OriginalSealedSourcesFlowThroughMappedCaptureAndPublication
+
+161: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Publication.OriginalSealedSourcesFlowThroughMappedCaptureAndPublication" "--gtest_also_run_disabled_tests"
+161: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+161: Test timeout computed to be: 1500
+161: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+161: Note: Google Test filter = S180Publication.OriginalSealedSourcesFlowThroughMappedCaptureAndPublication
+161: [==========] Running 1 test from 1 test suite.
+161: [----------] Global test environment set-up.
+161: [----------] 1 test from S180Publication
+161: [ RUN      ] S180Publication.OriginalSealedSourcesFlowThroughMappedCaptureAndPublication
+161: [       OK ] S180Publication.OriginalSealedSourcesFlowThroughMappedCaptureAndPublication (178 ms)
+161: [----------] 1 test from S180Publication (178 ms total)
+161: 
+161: [----------] Global test environment tear-down
+161: [==========] 1 test from 1 test suite ran. (178 ms total)
+161: [  PASSED  ] 1 test.
+ 1/30 Test #161: runner.s180.S180Publication.OriginalSealedSourcesFlowThroughMappedCaptureAndPublication ..........................   Passed    0.26 sec
+test 162
+      Start 162: runner.s180.S180Publication.CompletedWarmupSurvivesMeasurementFailureAndSinkFailureStops
+
+162: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Publication.CompletedWarmupSurvivesMeasurementFailureAndSinkFailureStops" "--gtest_also_run_disabled_tests"
+162: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+162: Test timeout computed to be: 1500
+162: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+162: Note: Google Test filter = S180Publication.CompletedWarmupSurvivesMeasurementFailureAndSinkFailureStops
+162: [==========] Running 1 test from 1 test suite.
+162: [----------] Global test environment set-up.
+162: [----------] 1 test from S180Publication
+162: [ RUN      ] S180Publication.CompletedWarmupSurvivesMeasurementFailureAndSinkFailureStops
+162: [       OK ] S180Publication.CompletedWarmupSurvivesMeasurementFailureAndSinkFailureStops (164 ms)
+162: [----------] 1 test from S180Publication (164 ms total)
+162: 
+162: [----------] Global test environment tear-down
+162: [==========] 1 test from 1 test suite ran. (165 ms total)
+162: [  PASSED  ] 1 test.
+ 2/30 Test #162: runner.s180.S180Publication.CompletedWarmupSurvivesMeasurementFailureAndSinkFailureStops .........................   Passed    0.25 sec
+test 163
+      Start 163: runner.s180.S180Publication.UnobservedPreparationIsNeverInvented
+
+163: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Publication.UnobservedPreparationIsNeverInvented" "--gtest_also_run_disabled_tests"
+163: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+163: Test timeout computed to be: 1500
+163: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+163: Note: Google Test filter = S180Publication.UnobservedPreparationIsNeverInvented
+163: [==========] Running 1 test from 1 test suite.
+163: [----------] Global test environment set-up.
+163: [----------] 1 test from S180Publication
+163: [ RUN      ] S180Publication.UnobservedPreparationIsNeverInvented
+163: [       OK ] S180Publication.UnobservedPreparationIsNeverInvented (77 ms)
+163: [----------] 1 test from S180Publication (77 ms total)
+163: 
+163: [----------] Global test environment tear-down
+163: [==========] 1 test from 1 test suite ran. (78 ms total)
+163: [  PASSED  ] 1 test.
+ 3/30 Test #163: runner.s180.S180Publication.UnobservedPreparationIsNeverInvented .................................................   Passed    0.16 sec
+test 164
+      Start 164: runner.s180.S180Publication.FamilyCleanupRetainsActualReleaseCallsAndUnknownContexts
+
+164: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Publication.FamilyCleanupRetainsActualReleaseCallsAndUnknownContexts" "--gtest_also_run_disabled_tests"
+164: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+164: Test timeout computed to be: 1500
+164: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+164: Note: Google Test filter = S180Publication.FamilyCleanupRetainsActualReleaseCallsAndUnknownContexts
+164: [==========] Running 1 test from 1 test suite.
+164: [----------] Global test environment set-up.
+164: [----------] 1 test from S180Publication
+164: [ RUN      ] S180Publication.FamilyCleanupRetainsActualReleaseCallsAndUnknownContexts
+164: [       OK ] S180Publication.FamilyCleanupRetainsActualReleaseCallsAndUnknownContexts (53 ms)
+164: [----------] 1 test from S180Publication (53 ms total)
+164: 
+164: [----------] Global test environment tear-down
+164: [==========] 1 test from 1 test suite ran. (54 ms total)
+164: [  PASSED  ] 1 test.
+ 4/30 Test #164: runner.s180.S180Publication.FamilyCleanupRetainsActualReleaseCallsAndUnknownContexts .............................   Passed    0.13 sec
+test 168
+      Start 168: runner.s180.S180Session.FrozenFullMatrixCommonSourcesAndResourceEnvelopeValidate
+
+168: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.FrozenFullMatrixCommonSourcesAndResourceEnvelopeValidate" "--gtest_also_run_disabled_tests"
+168: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+168: Test timeout computed to be: 1500
+168: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+168: Note: Google Test filter = S180Session.FrozenFullMatrixCommonSourcesAndResourceEnvelopeValidate
+168: [==========] Running 1 test from 1 test suite.
+168: [----------] Global test environment set-up.
+168: [----------] 1 test from S180Session
+168: [ RUN      ] S180Session.FrozenFullMatrixCommonSourcesAndResourceEnvelopeValidate
+168: [       OK ] S180Session.FrozenFullMatrixCommonSourcesAndResourceEnvelopeValidate (875 ms)
+168: [----------] 1 test from S180Session (875 ms total)
+168: 
+168: [----------] Global test environment tear-down
+168: [==========] 1 test from 1 test suite ran. (875 ms total)
+168: [  PASSED  ] 1 test.
+ 5/30 Test #168: runner.s180.S180Session.FrozenFullMatrixCommonSourcesAndResourceEnvelopeValidate .................................   Passed    0.96 sec
+test 169
+      Start 169: runner.s180.S180Session.ScientificOrderIdentitySharingAndFiniteResourceDriftRejectCold
+
+169: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.ScientificOrderIdentitySharingAndFiniteResourceDriftRejectCold" "--gtest_also_run_disabled_tests"
+169: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+169: Test timeout computed to be: 1500
+169: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+169: Note: Google Test filter = S180Session.ScientificOrderIdentitySharingAndFiniteResourceDriftRejectCold
+169: [==========] Running 1 test from 1 test suite.
+169: [----------] Global test environment set-up.
+169: [----------] 1 test from S180Session
+169: [ RUN      ] S180Session.ScientificOrderIdentitySharingAndFiniteResourceDriftRejectCold
+169: [       OK ] S180Session.ScientificOrderIdentitySharingAndFiniteResourceDriftRejectCold (5433 ms)
+169: [----------] 1 test from S180Session (5433 ms total)
+169: 
+169: [----------] Global test environment tear-down
+169: [==========] 1 test from 1 test suite ran. (5433 ms total)
+169: [  PASSED  ] 1 test.
+ 6/30 Test #169: runner.s180.S180Session.ScientificOrderIdentitySharingAndFiniteResourceDriftRejectCold ...........................   Passed    5.55 sec
+test 170
+      Start 170: runner.s180.S180Session.RunsExactlyOnceInFrozenWholePlotsAndReleasesOnlyAtFamilyEnd
+
+170: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.RunsExactlyOnceInFrozenWholePlotsAndReleasesOnlyAtFamilyEnd" "--gtest_also_run_disabled_tests"
+170: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+170: Test timeout computed to be: 1500
+170: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+170: Note: Google Test filter = S180Session.RunsExactlyOnceInFrozenWholePlotsAndReleasesOnlyAtFamilyEnd
+170: [==========] Running 1 test from 1 test suite.
+170: [----------] Global test environment set-up.
+170: [----------] 1 test from S180Session
+170: [ RUN      ] S180Session.RunsExactlyOnceInFrozenWholePlotsAndReleasesOnlyAtFamilyEnd
+170: [       OK ] S180Session.RunsExactlyOnceInFrozenWholePlotsAndReleasesOnlyAtFamilyEnd (911 ms)
+170: [----------] 1 test from S180Session (911 ms total)
+170: 
+170: [----------] Global test environment tear-down
+170: [==========] 1 test from 1 test suite ran. (911 ms total)
+170: [  PASSED  ] 1 test.
+ 7/30 Test #170: runner.s180.S180Session.RunsExactlyOnceInFrozenWholePlotsAndReleasesOnlyAtFamilyEnd ..............................   Passed    1.00 sec
+test 171
+      Start 171: runner.s180.S180Session.FirstCaptureOrArchiveFailureStopsAndPreservesFailedEvidence
+
+171: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.FirstCaptureOrArchiveFailureStopsAndPreservesFailedEvidence" "--gtest_also_run_disabled_tests"
+171: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+171: Test timeout computed to be: 1500
+171: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+171: Note: Google Test filter = S180Session.FirstCaptureOrArchiveFailureStopsAndPreservesFailedEvidence
+171: [==========] Running 1 test from 1 test suite.
+171: [----------] Global test environment set-up.
+171: [----------] 1 test from S180Session
+171: [ RUN      ] S180Session.FirstCaptureOrArchiveFailureStopsAndPreservesFailedEvidence
+171: [       OK ] S180Session.FirstCaptureOrArchiveFailureStopsAndPreservesFailedEvidence (1647 ms)
+171: [----------] 1 test from S180Session (1647 ms total)
+171: 
+171: [----------] Global test environment tear-down
+171: [==========] 1 test from 1 test suite ran. (1647 ms total)
+171: [  PASSED  ] 1 test.
+ 8/30 Test #171: runner.s180.S180Session.FirstCaptureOrArchiveFailureStopsAndPreservesFailedEvidence ..............................   Passed    1.74 sec
+test 172
+      Start 172: runner.s180.S180Session.PreparationMarkerEnterAndRecoveryFailuresCannotAdvance
+
+172: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.PreparationMarkerEnterAndRecoveryFailuresCannotAdvance" "--gtest_also_run_disabled_tests"
+172: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+172: Test timeout computed to be: 1500
+172: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+172: Note: Google Test filter = S180Session.PreparationMarkerEnterAndRecoveryFailuresCannotAdvance
+172: [==========] Running 1 test from 1 test suite.
+172: [----------] Global test environment set-up.
+172: [----------] 1 test from S180Session
+172: [ RUN      ] S180Session.PreparationMarkerEnterAndRecoveryFailuresCannotAdvance
+172: [       OK ] S180Session.PreparationMarkerEnterAndRecoveryFailuresCannotAdvance (2449 ms)
+172: [----------] 1 test from S180Session (2449 ms total)
+172: 
+172: [----------] Global test environment tear-down
+172: [==========] 1 test from 1 test suite ran. (2450 ms total)
+172: [  PASSED  ] 1 test.
+ 9/30 Test #172: runner.s180.S180Session.PreparationMarkerEnterAndRecoveryFailuresCannotAdvance ...................................   Passed    2.55 sec
+test 173
+      Start 173: runner.s180.S180Session.ExpiredOrResetWindowAndExpiryDuringMarkerBlockCapture
+
+173: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.ExpiredOrResetWindowAndExpiryDuringMarkerBlockCapture" "--gtest_also_run_disabled_tests"
+173: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+173: Test timeout computed to be: 1500
+173: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+173: Note: Google Test filter = S180Session.ExpiredOrResetWindowAndExpiryDuringMarkerBlockCapture
+173: [==========] Running 1 test from 1 test suite.
+173: [----------] Global test environment set-up.
+173: [----------] 1 test from S180Session
+173: [ RUN      ] S180Session.ExpiredOrResetWindowAndExpiryDuringMarkerBlockCapture
+173: [       OK ] S180Session.ExpiredOrResetWindowAndExpiryDuringMarkerBlockCapture (2003 ms)
+173: [----------] 1 test from S180Session (2003 ms total)
+173: 
+173: [----------] Global test environment tear-down
+173: [==========] 1 test from 1 test suite ran. (2003 ms total)
+173: [  PASSED  ] 1 test.
+10/30 Test #173: runner.s180.S180Session.ExpiredOrResetWindowAndExpiryDuringMarkerBlockCapture ....................................   Passed    2.10 sec
+test 174
+      Start 174: runner.s180.S180Session.CleanupAndFinalPublicationFailureNeverBecomeComplete
+
+174: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.CleanupAndFinalPublicationFailureNeverBecomeComplete" "--gtest_also_run_disabled_tests"
+174: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+174: Test timeout computed to be: 1500
+174: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+174: Note: Google Test filter = S180Session.CleanupAndFinalPublicationFailureNeverBecomeComplete
+174: [==========] Running 1 test from 1 test suite.
+174: [----------] Global test environment set-up.
+174: [----------] 1 test from S180Session
+174: [ RUN      ] S180Session.CleanupAndFinalPublicationFailureNeverBecomeComplete
+174: [       OK ] S180Session.CleanupAndFinalPublicationFailureNeverBecomeComplete (1238 ms)
+174: [----------] 1 test from S180Session (1238 ms total)
+174: 
+174: [----------] Global test environment tear-down
+174: [==========] 1 test from 1 test suite ran. (1239 ms total)
+174: [  PASSED  ] 1 test.
+11/30 Test #174: runner.s180.S180Session.CleanupAndFinalPublicationFailureNeverBecomeComplete .....................................   Passed    1.33 sec
+test 175
+      Start 175: runner.s180.S180Session.RegressedClockAndSourceDeadlineCannotReachHardware
+
+175: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.RegressedClockAndSourceDeadlineCannotReachHardware" "--gtest_also_run_disabled_tests"
+175: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+175: Test timeout computed to be: 1500
+175: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+175: Note: Google Test filter = S180Session.RegressedClockAndSourceDeadlineCannotReachHardware
+175: [==========] Running 1 test from 1 test suite.
+175: [----------] Global test environment set-up.
+175: [----------] 1 test from S180Session
+175: [ RUN      ] S180Session.RegressedClockAndSourceDeadlineCannotReachHardware
+175: [       OK ] S180Session.RegressedClockAndSourceDeadlineCannotReachHardware (1516 ms)
+175: [----------] 1 test from S180Session (1516 ms total)
+175: 
+175: [----------] Global test environment tear-down
+175: [==========] 1 test from 1 test suite ran. (1516 ms total)
+175: [  PASSED  ] 1 test.
+12/30 Test #175: runner.s180.S180Session.RegressedClockAndSourceDeadlineCannotReachHardware .......................................   Passed    1.60 sec
+test 176
+      Start 176: runner.s180.S180Session.PhysicalSourceAliasesAndReservedIdentityRejectWholeFamilyCold
+
+176: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.PhysicalSourceAliasesAndReservedIdentityRejectWholeFamilyCold" "--gtest_also_run_disabled_tests"
+176: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+176: Test timeout computed to be: 1500
+176: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+176: Note: Google Test filter = S180Session.PhysicalSourceAliasesAndReservedIdentityRejectWholeFamilyCold
+176: [==========] Running 1 test from 1 test suite.
+176: [----------] Global test environment set-up.
+176: [----------] 1 test from S180Session
+176: [ RUN      ] S180Session.PhysicalSourceAliasesAndReservedIdentityRejectWholeFamilyCold
+176: [       OK ] S180Session.PhysicalSourceAliasesAndReservedIdentityRejectWholeFamilyCold (1131 ms)
+176: [----------] 1 test from S180Session (1131 ms total)
+176: 
+176: [----------] Global test environment tear-down
+176: [==========] 1 test from 1 test suite ran. (1131 ms total)
+176: [  PASSED  ] 1 test.
+13/30 Test #176: runner.s180.S180Session.PhysicalSourceAliasesAndReservedIdentityRejectWholeFamilyCold ............................   Passed    1.21 sec
+test 177
+      Start 177: runner.s180.S180Session.NativeEntryRejectsUnqualifiedSourceAndBrokerBeforePreparingData
+
+177: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.NativeEntryRejectsUnqualifiedSourceAndBrokerBeforePreparingData" "--gtest_also_run_disabled_tests"
+177: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+177: Test timeout computed to be: 1500
+177: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+177: Note: Google Test filter = S180Session.NativeEntryRejectsUnqualifiedSourceAndBrokerBeforePreparingData
+177: [==========] Running 1 test from 1 test suite.
+177: [----------] Global test environment set-up.
+177: [----------] 1 test from S180Session
+177: [ RUN      ] S180Session.NativeEntryRejectsUnqualifiedSourceAndBrokerBeforePreparingData
+177: [       OK ] S180Session.NativeEntryRejectsUnqualifiedSourceAndBrokerBeforePreparingData (794 ms)
+177: [----------] 1 test from S180Session (794 ms total)
+177: 
+177: [----------] Global test environment tear-down
+177: [==========] 1 test from 1 test suite ran. (794 ms total)
+177: [  PASSED  ] 1 test.
+14/30 Test #177: runner.s180.S180Session.NativeEntryRejectsUnqualifiedSourceAndBrokerBeforePreparingData ..........................   Passed    0.88 sec
+test 178
+      Start 178: runner.s180.S180Session.CompleteBudgetIncludesTransitionAndFinalReportReservation
+
+178: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_s180_io_tests "--gtest_filter=S180Session.CompleteBudgetIncludesTransitionAndFinalReportReservation" "--gtest_also_run_disabled_tests"
+178: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+178: Test timeout computed to be: 1500
+178: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+178: Note: Google Test filter = S180Session.CompleteBudgetIncludesTransitionAndFinalReportReservation
+178: [==========] Running 1 test from 1 test suite.
+178: [----------] Global test environment set-up.
+178: [----------] 1 test from S180Session
+178: [ RUN      ] S180Session.CompleteBudgetIncludesTransitionAndFinalReportReservation
+178: [       OK ] S180Session.CompleteBudgetIncludesTransitionAndFinalReportReservation (2140 ms)
+178: [----------] 1 test from S180Session (2140 ms total)
+178: 
+178: [----------] Global test environment tear-down
+178: [==========] 1 test from 1 test suite ran. (2141 ms total)
+178: [  PASSED  ] 1 test.
+15/30 Test #178: runner.s180.S180Session.CompleteBudgetIncludesTransitionAndFinalReportReservation ................................   Passed    2.23 sec
+test 203
+      Start 203: analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution
+
+203: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_capture_tests "--gtest_filter=Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution" "--gtest_also_run_disabled_tests"
+203: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+203: Test timeout computed to be: 60
+203: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+203: Note: Google Test filter = Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution
+203: [==========] Running 1 test from 1 test suite.
+203: [----------] Global test environment set-up.
+203: [----------] 1 test from Stage18Capture
+203: [ RUN      ] Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution
+203: [       OK ] Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution (55 ms)
+203: [----------] 1 test from Stage18Capture (55 ms total)
+203: 
+203: [----------] Global test environment tear-down
+203: [==========] 1 test from 1 test suite ran. (56 ms total)
+203: [  PASSED  ] 1 test.
+16/30 Test #203: analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution ...   Passed    0.13 sec
+test 204
+      Start 204: analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles
+
+204: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_capture_tests "--gtest_filter=Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles" "--gtest_also_run_disabled_tests"
+204: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+204: Test timeout computed to be: 60
+204: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+204: Note: Google Test filter = Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles
+204: [==========] Running 1 test from 1 test suite.
+204: [----------] Global test environment set-up.
+204: [----------] 1 test from Stage18Capture
+204: [ RUN      ] Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles
+204: [       OK ] Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles (47 ms)
+204: [----------] 1 test from Stage18Capture (47 ms total)
+204: 
+204: [----------] Global test environment tear-down
+204: [==========] 1 test from 1 test suite ran. (47 ms total)
+204: [  PASSED  ] 1 test.
+17/30 Test #204: analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles .......   Passed    0.08 sec
+test 205
+      Start 205: analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages
+
+205: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_capture_tests "--gtest_filter=Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages" "--gtest_also_run_disabled_tests"
+205: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+205: Test timeout computed to be: 60
+205: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+205: Note: Google Test filter = Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages
+205: [==========] Running 1 test from 1 test suite.
+205: [----------] Global test environment set-up.
+205: [----------] 1 test from Stage18Capture
+205: [ RUN      ] Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages
+205: [       OK ] Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages (48 ms)
+205: [----------] 1 test from Stage18Capture (48 ms total)
+205: 
+205: [----------] Global test environment tear-down
+205: [==========] 1 test from 1 test suite ran. (48 ms total)
+205: [  PASSED  ] 1 test.
+18/30 Test #205: analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages .....................   Passed    0.08 sec
+test 206
+      Start 206: analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation
+
+206: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_capture_tests "--gtest_filter=Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation" "--gtest_also_run_disabled_tests"
+206: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+206: Test timeout computed to be: 60
+206: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+206: Note: Google Test filter = Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation
+206: [==========] Running 1 test from 1 test suite.
+206: [----------] Global test environment set-up.
+206: [----------] 1 test from Stage18Capture
+206: [ RUN      ] Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation
+206: [       OK ] Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation (47 ms)
+206: [----------] 1 test from Stage18Capture (47 ms total)
+206: 
+206: [----------] Global test environment tear-down
+206: [==========] 1 test from 1 test suite ran. (47 ms total)
+206: [  PASSED  ] 1 test.
+19/30 Test #206: analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation ..............   Passed    0.08 sec
+test 207
+      Start 207: analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement
+
+207: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_capture_tests "--gtest_filter=Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement" "--gtest_also_run_disabled_tests"
+207: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+207: Test timeout computed to be: 60
+207: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+207: Note: Google Test filter = Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement
+207: [==========] Running 1 test from 1 test suite.
+207: [----------] Global test environment set-up.
+207: [----------] 1 test from Stage18Capture
+207: [ RUN      ] Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement
+207: [       OK ] Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement (46 ms)
+207: [----------] 1 test from Stage18Capture (46 ms total)
+207: 
+207: [----------] Global test environment tear-down
+207: [==========] 1 test from 1 test suite ran. (47 ms total)
+207: [  PASSED  ] 1 test.
+20/30 Test #207: analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement ....   Passed    0.08 sec
+test 208
+      Start 208: analysis.stage18_publication.Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings
+
+208: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_publication_tests "--gtest_filter=Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings" "--gtest_also_run_disabled_tests"
+208: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+208: Test timeout computed to be: 60
+208: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+208: Note: Google Test filter = Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings
+208: [==========] Running 1 test from 1 test suite.
+208: [----------] Global test environment set-up.
+208: [----------] 1 test from Stage18Publication
+208: [ RUN      ] Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings
+208: [       OK ] Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings (211 ms)
+208: [----------] 1 test from Stage18Publication (211 ms total)
+208: 
+208: [----------] Global test environment tear-down
+208: [==========] 1 test from 1 test suite ran. (211 ms total)
+208: [  PASSED  ] 1 test.
+21/30 Test #208: analysis.stage18_publication.Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings ............   Passed    0.25 sec
+test 209
+      Start 209: analysis.stage18_publication.Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold
+
+209: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_publication_tests "--gtest_filter=Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold" "--gtest_also_run_disabled_tests"
+209: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+209: Test timeout computed to be: 60
+209: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+209: Note: Google Test filter = Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold
+209: [==========] Running 1 test from 1 test suite.
+209: [----------] Global test environment set-up.
+209: [----------] 1 test from Stage18Publication
+209: [ RUN      ] Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold
+209: [       OK ] Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold (1210 ms)
+209: [----------] 1 test from Stage18Publication (1210 ms total)
+209: 
+209: [----------] Global test environment tear-down
+209: [==========] 1 test from 1 test suite ran. (1210 ms total)
+209: [  PASSED  ] 1 test.
+22/30 Test #209: analysis.stage18_publication.Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold ............   Passed    1.25 sec
+test 210
+      Start 210: analysis.stage18_publication.Stage18Publication.EighthBlockKeepsItsOwnIdentityBeyondS180OrdinalLimit
+
+210: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_publication_tests "--gtest_filter=Stage18Publication.EighthBlockKeepsItsOwnIdentityBeyondS180OrdinalLimit" "--gtest_also_run_disabled_tests"
+210: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+210: Test timeout computed to be: 60
+210: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+210: Note: Google Test filter = Stage18Publication.EighthBlockKeepsItsOwnIdentityBeyondS180OrdinalLimit
+210: [==========] Running 1 test from 1 test suite.
+210: [----------] Global test environment set-up.
+210: [----------] 1 test from Stage18Publication
+210: [ RUN      ] Stage18Publication.EighthBlockKeepsItsOwnIdentityBeyondS180OrdinalLimit
+210: [       OK ] Stage18Publication.EighthBlockKeepsItsOwnIdentityBeyondS180OrdinalLimit (211 ms)
+210: [----------] 1 test from Stage18Publication (211 ms total)
+210: 
+210: [----------] Global test environment tear-down
+210: [==========] 1 test from 1 test suite ran. (211 ms total)
+210: [  PASSED  ] 1 test.
+23/30 Test #210: analysis.stage18_publication.Stage18Publication.EighthBlockKeepsItsOwnIdentityBeyondS180OrdinalLimit .............   Passed    0.25 sec
+test 211
+      Start 211: analysis.stage18_publication.Stage18Publication.BoundedInputSnapshotSurvivesSinkCallbacks
+
+211: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_publication_tests "--gtest_filter=Stage18Publication.BoundedInputSnapshotSurvivesSinkCallbacks" "--gtest_also_run_disabled_tests"
+211: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+211: Test timeout computed to be: 60
+211: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+211: Note: Google Test filter = Stage18Publication.BoundedInputSnapshotSurvivesSinkCallbacks
+211: [==========] Running 1 test from 1 test suite.
+211: [----------] Global test environment set-up.
+211: [----------] 1 test from Stage18Publication
+211: [ RUN      ] Stage18Publication.BoundedInputSnapshotSurvivesSinkCallbacks
+211: [       OK ] Stage18Publication.BoundedInputSnapshotSurvivesSinkCallbacks (211 ms)
+211: [----------] 1 test from Stage18Publication (211 ms total)
+211: 
+211: [----------] Global test environment tear-down
+211: [==========] 1 test from 1 test suite ran. (211 ms total)
+211: [  PASSED  ] 1 test.
+24/30 Test #211: analysis.stage18_publication.Stage18Publication.BoundedInputSnapshotSurvivesSinkCallbacks ........................   Passed    0.25 sec
+test 212
+      Start 212: analysis.stage18_publication.Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware
+
+212: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_publication_tests "--gtest_filter=Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware" "--gtest_also_run_disabled_tests"
+212: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+212: Test timeout computed to be: 60
+212: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+212: Note: Google Test filter = Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware
+212: [==========] Running 1 test from 1 test suite.
+212: [----------] Global test environment set-up.
+212: [----------] 1 test from Stage18Publication
+212: [ RUN      ] Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware
+212: [       OK ] Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware (207 ms)
+212: [----------] 1 test from Stage18Publication (207 ms total)
+212: 
+212: [----------] Global test environment tear-down
+212: [==========] 1 test from 1 test suite ran. (207 ms total)
+212: [  PASSED  ] 1 test.
+25/30 Test #212: analysis.stage18_publication.Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware .................   Passed    0.24 sec
+test 213
+      Start 213: analysis.stage18_publication.Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites
+
+213: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_publication_tests "--gtest_filter=Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites" "--gtest_also_run_disabled_tests"
+213: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+213: Test timeout computed to be: 60
+213: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+213: Note: Google Test filter = Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites
+213: [==========] Running 1 test from 1 test suite.
+213: [----------] Global test environment set-up.
+213: [----------] 1 test from Stage18Publication
+213: [ RUN      ] Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites
+213: [       OK ] Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites (114 ms)
+213: [----------] 1 test from Stage18Publication (114 ms total)
+213: 
+213: [----------] Global test environment tear-down
+213: [==========] 1 test from 1 test suite ran. (114 ms total)
+213: [  PASSED  ] 1 test.
+26/30 Test #213: analysis.stage18_publication.Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites ....   Passed    0.15 sec
+test 214
+      Start 214: analysis.stage18_publication.Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites
+
+214: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_publication_tests "--gtest_filter=Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites" "--gtest_also_run_disabled_tests"
+214: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+214: Test timeout computed to be: 60
+214: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+214: Note: Google Test filter = Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites
+214: [==========] Running 1 test from 1 test suite.
+214: [----------] Global test environment set-up.
+214: [----------] 1 test from Stage18Publication
+214: [ RUN      ] Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites
+214: [       OK ] Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites (114 ms)
+214: [----------] 1 test from Stage18Publication (114 ms total)
+214: 
+214: [----------] Global test environment tear-down
+214: [==========] 1 test from 1 test suite ran. (114 ms total)
+214: [  PASSED  ] 1 test.
+27/30 Test #214: analysis.stage18_publication.Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites ...............   Passed    0.15 sec
+test 215
+      Start 215: analysis.stage18_publication.Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals
+
+215: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_publication_tests "--gtest_filter=Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals" "--gtest_also_run_disabled_tests"
+215: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+215: Test timeout computed to be: 60
+215: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+215: Note: Google Test filter = Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals
+215: [==========] Running 1 test from 1 test suite.
+215: [----------] Global test environment set-up.
+215: [----------] 1 test from Stage18Publication
+215: [ RUN      ] Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals
+215: [       OK ] Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals (182 ms)
+215: [----------] 1 test from Stage18Publication (182 ms total)
+215: 
+215: [----------] Global test environment tear-down
+215: [==========] 1 test from 1 test suite ran. (182 ms total)
+215: [  PASSED  ] 1 test.
+28/30 Test #215: analysis.stage18_publication.Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals .......   Passed    0.22 sec
+test 506
+      Start 506: analysis.stage18_native_publication_v1
+
+506: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_publication_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_publication_tests"
+506: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+506: Test timeout computed to be: 120
+506: {
+506:   "accepted_deterministic_arena_and_nodes_matched": true,
+506:   "artifacts": [
+506:     {
+506:       "file_name": "s18-e0-control.json",
+506:       "sha256": "df3cdebd866183a36a92a86b6a83f71d1bf0de3758ed5d834b2f0f5e53d6453a",
+506:       "size_bytes": 18205
+506:     },
+506:     {
+506:       "file_name": "s18-e0-measurement-consumer.bin",
+506:       "sha256": "65b70c7f3df7016cac7bcefbea37a78b31b0912280579d80942ff934a10b1f79",
+506:       "size_bytes": 864
+506:     },
+506:     {
+506:       "file_name": "s18-e0-measurement-producer.bin",
+506:       "sha256": "959e74e866403241cfe5b0f8397d34fd9c4cf3809595ec473734e1c0ab4c4959",
+506:       "size_bytes": 1024
+506:     },
+506:     {
+506:       "file_name": "s18-e0-node-order.bin",
+506:       "sha256": "d6597ed19d358be4e15fcd8a02d4a4c92da187fad21f5ff71ecf1f726fb99678",
+506:       "size_bytes": 32776
+506:     },
+506:     {
+506:       "file_name": "s18-e0-warmup-consumer.bin",
+506:       "sha256": "c3e783f3df6b0eb3d54fbde9cb924b2e6093ee33e68409f30f6fdb8b389526e1",
+506:       "size_bytes": 896
+506:     },
+506:     {
+506:       "file_name": "s18-e0-warmup-producer.bin",
+506:       "sha256": "e4e86e6e9181827d6d7807481e3480278d2f3a097571fc73ca091070b3646b0d",
+506:       "size_bytes": 1056
+506:     }
+506:   ],
+506:   "control_header_and_prospective_row_verified": true,
+506:   "control_sha256": "df3cdebd866183a36a92a86b6a83f71d1bf0de3758ed5d834b2f0f5e53d6453a",
+506:   "data_kind": "TEST_LINKED_NATIVE_PUBLICATION_BYTES_ONLY",
+506:   "execution_authority": false,
+506:   "hardware_observed": false,
+506:   "joined_phases": [
+506:     {
+506:       "joined_sha256": "26025766044b24ab9a8d0244634e99f4658577765a21f9b99e8ea89ac4e4a1a3",
+506:       "joined_size_bytes": 1344,
+506:       "phase": "WARMUP",
+506:       "rows": 4
+506:     },
+506:     {
+506:       "joined_sha256": "690bbcd19ad92e3507a9dfedd867387d8b822cac6c77befdcd5aca067d3865c7",
+506:       "joined_size_bytes": 1312,
+506:       "phase": "MEASUREMENT",
+506:       "rows": 4
+506:     }
+506:   ],
+506:   "live_controller_admitted": false,
+506:   "native_envelope_executed": false,
+506:   "native_image_sha256": "7c3fb412feb365eb7353d7dfff5eeed9d7cc466651b232f7f2c215a8410cc14c",
+506:   "native_image_size_bytes": 72701192,
+506:   "native_publisher_qualified": false,
+506:   "operational_window_started": false,
+506:   "original_artifact_count": 6,
+506:   "original_sources_republished": false,
+506:   "phase18_authority": false,
+506:   "raw_rows_and_checksums_checked": true,
+506:   "research_measurements": 0,
+506:   "schema_version": "cpu-prefetch-stage18-native-publication-software-proof/1",
+506:   "stand_commands": 0,
+506:   "whole_process_memory_qualified": false
+506: }
+29/30 Test #506: analysis.stage18_native_publication_v1 ...........................................................................   Passed    0.56 sec
+test 507
+      Start 507: analysis.stage18_native_session_v1
+
+507: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_session_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_session_tests"
+507: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+507: Test timeout computed to be: 180
+507: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+507: [==========] Running 17 tests from 1 test suite.
+507: [----------] Global test environment set-up.
+507: [----------] 17 tests from Stage18Session
+507: [ RUN      ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders
+507: [       OK ] Stage18Session.Full1440AndSixteenWholePlotsPreserveBothBlockOrders (31440 ms)
+507: [ RUN      ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor
+507: [       OK ] Stage18Session.EverySharedContextHasThirtyPairedUsesAndFixedWindowFloor (15 ms)
+507: [ RUN      ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks
+507: [       OK ] Stage18Session.MismatchedBindingsMissingBudgetOrShortWindowRejectBeforeCallbacks (16 ms)
+507: [ RUN      ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork
+507: [       OK ] Stage18Session.ExpiredMissingRegressedAndInsufficientInitialWindowsDoNoWork (66 ms)
+507: [ RUN      ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce
+507: [       OK ] Stage18Session.PreparationAndPartialPlotFailuresStillCleanAndRestoreOnce (65 ms)
+507: [ RUN      ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry
+507: [       OK ] Stage18Session.FullKnownLowAndNativeFailureRetainFailedPrefixWithoutRetry (50 ms)
+507: [ RUN      ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp
+507: [       OK ] Stage18Session.UndefinedEffectiveCountRemainsUnresolvedWithoutTopUp (77 ms)
+507: [ RUN      ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop
+507: [       OK ] Stage18Session.InvalidCountsOverflowAndUnknownGateRetainThenStop (67 ms)
+507: [ RUN      ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore
+507: [       OK ] Stage18Session.CaptureExceptionsArchiveUnknownOnceThenRestore (17 ms)
+507: [ RUN      ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture
+507: [       OK ] Stage18Session.FailedOrThrowingArchivesNeverPermitAnotherCapture (33 ms)
+507: [ RUN      ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration
+507: [       OK ] Stage18Session.MarkerFailureDoesNotInventCaptureOrSkipRestoration (16 ms)
+507: [ RUN      ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit
+507: [       OK ] Stage18Session.RestoreCleanupAndFinalPublicationFailuresRemainExplicit (235 ms)
+507: [ RUN      ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork
+507: [       OK ] Stage18Session.DeadlineAndClockFailureAtEveryBoundaryStopButKeepExitWork (739 ms)
+507: [ RUN      ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline
+507: [       OK ] Stage18Session.CallerWindowMutationCannotResetValidatedDeadline (92 ms)
+507: [ RUN      ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix
+507: [       OK ] Stage18Session.PlotBlockAndTerminalGateFailuresKeepExactRetainedPrefix (152 ms)
+507: [ RUN      ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure
+507: [       OK ] Stage18Session.SecondaryExitFailuresDoNotHideTheOriginalMeasurementFailure (16 ms)
+507: [ RUN      ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback
+507: [       OK ] Stage18Session.EmptyRequiredMeasurementRejectsBeforeAnySessionCallback (31398 ms)
+507: [----------] 17 tests from Stage18Session (64504 ms total)
+507: 
+507: [----------] Global test environment tear-down
+507: [==========] 17 tests from 1 test suite ran. (64504 ms total)
+507: [  PASSED  ] 17 tests.
+507: {"accepted_generation_verified": false, "captures_in_complete_script": 1440, "data_kind": "SCRIPTED_NATIVE_SESSION_CONTROL_FLOW_ONLY", "durable_archive_custody_verified": false, "exact_native_definitions_checked": true, "execution_authority": false, "native_capture_envelope_executed": false, "native_cases": 17, "native_image_sha256": "3753818562825bfdd27779338d8508159a91f59a3f6c9327f5f7ee2ff9867cb1", "operational_window_started": false, "original_source_payloads_loaded": false, "phase18_authority": false, "physical_restoration_verified": false, "plots_in_complete_script": 16, "request_sha256": "cbff81d8633335a6baecbe902656fb304dc9bfa0ebf9024c897c64c39da44d01", "research_measurements": 0, "scripted_clock": true, "stand_commands": 0, "whole_process_memory_qualified": false}
+30/30 Test #507: analysis.stage18_native_session_v1 ...............................................................................   Passed   69.17 sec
+
+The following tests passed:
+	runner.s180.S180Publication.OriginalSealedSourcesFlowThroughMappedCaptureAndPublication
+	runner.s180.S180Publication.CompletedWarmupSurvivesMeasurementFailureAndSinkFailureStops
+	runner.s180.S180Publication.UnobservedPreparationIsNeverInvented
+	runner.s180.S180Publication.FamilyCleanupRetainsActualReleaseCallsAndUnknownContexts
+	runner.s180.S180Session.FrozenFullMatrixCommonSourcesAndResourceEnvelopeValidate
+	runner.s180.S180Session.ScientificOrderIdentitySharingAndFiniteResourceDriftRejectCold
+	runner.s180.S180Session.RunsExactlyOnceInFrozenWholePlotsAndReleasesOnlyAtFamilyEnd
+	runner.s180.S180Session.FirstCaptureOrArchiveFailureStopsAndPreservesFailedEvidence
+	runner.s180.S180Session.PreparationMarkerEnterAndRecoveryFailuresCannotAdvance
+	runner.s180.S180Session.ExpiredOrResetWindowAndExpiryDuringMarkerBlockCapture
+	runner.s180.S180Session.CleanupAndFinalPublicationFailureNeverBecomeComplete
+	runner.s180.S180Session.RegressedClockAndSourceDeadlineCannotReachHardware
+	runner.s180.S180Session.PhysicalSourceAliasesAndReservedIdentityRejectWholeFamilyCold
+	runner.s180.S180Session.NativeEntryRejectsUnqualifiedSourceAndBrokerBeforePreparingData
+	runner.s180.S180Session.CompleteBudgetIncludesTransitionAndFinalReportReservation
+	analysis.stage18_capture.Stage18Capture.AllFivePackagesBindOwnedOriginalsToSyntheticSharedDataWithoutExecution
+	analysis.stage18_capture.Stage18Capture.PrestatePathsAndVectorsSurviveOriginalStorageDescriptorsAndHandles
+	analysis.stage18_capture.Stage18Capture.CompleteContextIdentityIsRequiredEvenForRingPackages
+	analysis.stage18_capture.Stage18Capture.SourceSubstitutionAndReservedAliasesRefuseBeforePreparation
+	analysis.stage18_capture.Stage18Capture.DefinitionsRejectInlineSourcesLiveViewsWrongCountsAndEmptyMeasurement
+	analysis.stage18_publication.Stage18Publication.OriginalSnapshotsAndHeadersUseDistinctStage18Bindings
+	analysis.stage18_publication.Stage18Publication.AllTenPairedSettingsAndTwoHundredSecondWindowBindCold
+	analysis.stage18_publication.Stage18Publication.EighthBlockKeepsItsOwnIdentityBeyondS180OrdinalLimit
+	analysis.stage18_publication.Stage18Publication.BoundedInputSnapshotSurvivesSinkCallbacks
+	analysis.stage18_publication.Stage18Publication.FailedMeasurementRetainsWarmupAndUnknownHardware
+	analysis.stage18_publication.Stage18Publication.MismatchedBindingLayoutSourceAndSharedViewsRejectBeforeWrites
+	analysis.stage18_publication.Stage18Publication.ExplicitWorkOutputAndClockLimitsRejectBeforeWrites
+	analysis.stage18_publication.Stage18Publication.SinkFailureFalseBindingAndControlQuotaKeepPartialOriginals
+	analysis.stage18_native_publication_v1
+	analysis.stage18_native_session_v1
+
+100% tests passed, 0 tests failed out of 30
+
+Label Time Summary:
+analysis       =  72.91 sec*proc (15 tests)
+control        =  69.17 sec*proc (1 test)
+pilot          =  94.86 sec*proc (30 tests)
+publication    =   3.30 sec*proc (9 tests)
+python         =  69.73 sec*proc (2 tests)
+runner         =  21.95 sec*proc (15 tests)
+synthetic      =  94.86 sec*proc (30 tests)
+
+Total Test time (real) =  95.05 sec

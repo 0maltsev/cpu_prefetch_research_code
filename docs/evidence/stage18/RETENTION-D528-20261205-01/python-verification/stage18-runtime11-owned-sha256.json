@@ -1,0 +1,46 @@
+{
+  "config/schemas/stage18-demo-q15-authorization-v12.schema.json": {
+    "sha256": "9e1020384f724237a869062341f0f9f24a21aeb8abec9341643b4fa3ee1a37dc",
+    "size_bytes": 13177
+  },
+  "config/stage18/candidates/demo360-restart11-20261205/measured-budget.json": {
+    "sha256": "a39e06bf45d720517662e76c63a35b20e61c2420117341638872f9f0ff5ea1ca",
+    "size_bytes": 7143
+  },
+  "config/stage18/candidates/demo360-restart11-20261205/service-plan.json": {
+    "sha256": "0dffa1a3a7a26e0326e2357ea928aa486dd41125cace047a45a3e3dee50caab2",
+    "size_bytes": 6315
+  },
+  "tests/test_stage18_demo_isolation_v1.py": {
+    "sha256": "e9bf84a981c0a4322260dcefad0464cd63165e163e0c61c255fdc81917440ffc",
+    "size_bytes": 17904
+  },
+  "tests/test_stage18_demo_namespace_v1.py": {
+    "sha256": "1027b7dfc70dd98e89952f9bf056b21cac0f25badadc3265f68c974d86ac730e",
+    "size_bytes": 18755
+  },
+  "tests/test_stage18_demo_service_plan_v1.py": {
+    "sha256": "c6ff7beaad6b588f241b5916c7aa4d583891b42ab10412a0fff1be55c7246016",
+    "size_bytes": 11161
+  },
+  "tools/stage18_demo_exit_v1.py": {
+    "sha256": "1a95091d793d7db8be44690cdb28b997ea0a95c4c1b7553c9ec74a298c35659a",
+    "size_bytes": 25847
+  },
+  "tools/stage18_demo_isolation_v1.py": {
+    "sha256": "b2e00536b688c408c79a47c2fb7d2f5e8cb14f6dc549a905102d07a9fd4cccce",
+    "size_bytes": 16678
+  },
+  "tools/stage18_demo_platform_v1.py": {
+    "sha256": "042ff64d3326543b247e6a93f9b6567ba70c002ce0fd2738cf5121a58e46899f",
+    "size_bytes": 38504
+  },
+  "tools/stage18_demo_q15_authority_v1.py": {
+    "sha256": "25512244ea54c127bee6013f763bb0c22a6afa92c9b0bb1cb3ac1be0e31b6d91",
+    "size_bytes": 9979
+  },
+  "tools/stage18_demo_service_plan_v1.py": {
+    "sha256": "2db7f971af47849095f1f6744e53d984bb510242e0278ba11b98a0188e74e3ab",
+    "size_bytes": 18656
+  }
+}

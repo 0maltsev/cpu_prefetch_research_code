@@ -1,0 +1,88 @@
+{
+  "after": {
+    "condition-0/compaction/restoration.json": {
+      "ctime_ns": 1796387706985453023,
+      "dev": 2307,
+      "gid": 0,
+      "ino": 64882612,
+      "links": 1,
+      "mode": 420,
+      "mtime_ns": 1796387706985453023,
+      "sha256": "527f2a007f2b71ef5951f8f958d8f63c5f1b8feb8f629e9f52146f2b8eaf9179",
+      "size": 252,
+      "uid": 0
+    },
+    "condition-0/isolation-01/restoration.json": {
+      "ctime_ns": 1796392285514020515,
+      "dev": 2307,
+      "gid": 0,
+      "ino": 64882613,
+      "links": 1,
+      "mode": 256,
+      "mtime_ns": 1796387709486527337,
+      "sha256": "857a7dd01568a80ce25e88057ae0b74fe19c5e417389dbc792928d8e9f60e115",
+      "size": 842,
+      "uid": 0
+    },
+    "condition-1/isolation-01/restoration.json": {
+      "ctime_ns": 1796392285514020515,
+      "dev": 2307,
+      "gid": 0,
+      "ino": 64882601,
+      "links": 1,
+      "mode": 256,
+      "mtime_ns": 1796387671478538522,
+      "sha256": "4fa64c6d5d05e92d0acf75e9923e61e36848304b42cafae34012cfd1cc50ee56",
+      "size": 842,
+      "uid": 0
+    }
+  },
+  "before": {
+    "condition-0/compaction/restoration.json": {
+      "ctime_ns": 1796387706985453023,
+      "dev": 2307,
+      "gid": 0,
+      "ino": 64882612,
+      "links": 1,
+      "mode": 420,
+      "mtime_ns": 1796387706985453023,
+      "sha256": "527f2a007f2b71ef5951f8f958d8f63c5f1b8feb8f629e9f52146f2b8eaf9179",
+      "size": 252,
+      "uid": 0
+    },
+    "condition-0/isolation-01/restoration.json": {
+      "ctime_ns": 1796387709487820355,
+      "dev": 2307,
+      "gid": 1000,
+      "ino": 64882613,
+      "links": 1,
+      "mode": 256,
+      "mtime_ns": 1796387709486527337,
+      "sha256": "857a7dd01568a80ce25e88057ae0b74fe19c5e417389dbc792928d8e9f60e115",
+      "size": 842,
+      "uid": 1000
+    },
+    "condition-1/isolation-01/restoration.json": {
+      "ctime_ns": 1796387671478700523,
+      "dev": 2307,
+      "gid": 1000,
+      "ino": 64882601,
+      "links": 1,
+      "mode": 256,
+      "mtime_ns": 1796387671478538522,
+      "sha256": "4fa64c6d5d05e92d0acf75e9923e61e36848304b42cafae34012cfd1cc50ee56",
+      "size": 842,
+      "uid": 1000
+    }
+  },
+  "historical_contents_changed": false,
+  "original_research_code_changed": false,
+  "preserved_incomplete_package": "/opt/cpu-prefetch-stage18-demo-07-incomplete-custody-20261204",
+  "profile_file_count": 10854,
+  "profile_sha256": "0da1b50752494921fec73898880bf493d52a3a3edf2c2c1ee84337e79f040efd",
+  "realtime_ns": 1796392285520487309,
+  "scientific_measurements": 0,
+  "scientific_policy_changed": false,
+  "status": "EXACT_BYTES_ROOT_CUSTODY_TRANSFERRED",
+  "window_started": false
+}

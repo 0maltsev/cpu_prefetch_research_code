@@ -1,0 +1,19 @@
+{
+  "error": "SSH banner exchange timed out before command execution",
+  "subsequent_readback_utc": "2026-11-26T07:52:59.032471+00:00",
+  "operator": {
+    "ActiveEnterTimestampMonotonic": "0",
+    "ActiveState": "inactive",
+    "ControlPID": "0",
+    "ExecMainStartTimestampMonotonic": "0",
+    "ExecMainStatus": "0",
+    "InvocationID": "",
+    "MainPID": "0",
+    "NRestarts": "0",
+    "Result": "success",
+    "RuntimeMaxUSec": "23h 55min",
+    "SubState": "dead"
+  },
+  "operational_attempt_consumed": false,
+  "automatic_experiment_retry": false
+}

@@ -1,0 +1,22 @@
+{
+  "approved_contract": {
+    "path": "config/stage18/proposals/d463-demo-two-blocks-v1.json",
+    "sha256": "f2250c4e0b39bfa1cafae0f95a93c5006187872a8cd1b60783849b36f91b23b1",
+    "size_bytes": 2621
+  },
+  "conservative_data_ready_target": "2026-12-10T00:00:00+03:00",
+  "deadline_answer": "data should be gathered till 10.12",
+  "deadline_question_item_id": "[\"request_user_input_async\",\"call_ba564bed9dbd41558456af8847526eb1\",1]",
+  "design_answer": "Approve 360-capture exploratory demo (Recommended)",
+  "design_question_item_id": "[\"request_user_input_async\",\"call_ba564bed9dbd41558456af8847526eb1\",0]",
+  "exact_execution_admission_required": true,
+  "measurement_or_window_started": false,
+  "owner_scope": {
+    "path": "config/stage18/owner-demo-scope-d462-v1.json",
+    "sha256": "6954ecf71c08bff0b74fd5a7d46964d5201b6122cf6385e50784fe331deefbba",
+    "size_bytes": 918
+  },
+  "recorded_at_utc": "2026-12-01T18:45:54Z",
+  "schema_version": "cpu-prefetch-stage18-demo-owner-acceptance/1",
+  "target_interpretation": "Aim before 10 December2026 in the workspace Europe/Moscow timezone; owner supplied a date, not an hour."
+}

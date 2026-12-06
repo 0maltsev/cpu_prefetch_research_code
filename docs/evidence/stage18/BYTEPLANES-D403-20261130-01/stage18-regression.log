@@ -1,0 +1,38 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 589: analysis.stage18_predictor_native
+ 1/12 Test #589: analysis.stage18_predictor_native ............   Passed    0.20 sec
+      Start 590: analysis.stage18_byteplanes_native
+ 2/12 Test #590: analysis.stage18_byteplanes_native ...........   Passed    0.13 sec
+      Start 591: analysis.stage18_byteplanes_python
+ 3/12 Test #591: analysis.stage18_byteplanes_python ...........   Passed    6.25 sec
+      Start 592: analysis.stage18_predictor_native_python
+ 4/12 Test #592: analysis.stage18_predictor_native_python .....   Passed    0.29 sec
+      Start 593: analysis.stage18_cold_store_v1
+ 5/12 Test #593: analysis.stage18_cold_store_v1 ...............   Passed    1.37 sec
+      Start 719: analysis.stage18_pilot_metadata_audit_v1
+ 6/12 Test #719: analysis.stage18_pilot_metadata_audit_v1 .....   Passed    0.67 sec
+      Start 720: analysis.stage18_archive_predictor_v1
+ 7/12 Test #720: analysis.stage18_archive_predictor_v1 ........   Passed    0.10 sec
+      Start 721: analysis.stage18_join_reconstruction_v1
+ 8/12 Test #721: analysis.stage18_join_reconstruction_v1 ......   Passed    0.09 sec
+      Start 722: analysis.stage18_control_budget_v1
+ 9/12 Test #722: analysis.stage18_control_budget_v1 ...........   Passed    0.08 sec
+      Start 723: analysis.stage18_control_reader_v1
+10/12 Test #723: analysis.stage18_control_reader_v1 ...........   Passed    0.28 sec
+      Start 724: analysis.stage18_native_memory_v1
+11/12 Test #724: analysis.stage18_native_memory_v1 ............   Passed    0.08 sec
+      Start 725: analysis.stage18_retained_layout_replay_v1
+12/12 Test #725: analysis.stage18_retained_layout_replay_v1 ...   Passed   40.87 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Label Time Summary:
+analysis     =  50.40 sec*proc (12 tests)
+archive      =   8.42 sec*proc (7 tests)
+control      =   0.28 sec*proc (1 test)
+pilot        =   0.67 sec*proc (1 test)
+planning     =  41.03 sec*proc (3 tests)
+python       =  50.07 sec*proc (10 tests)
+synthetic    =  50.40 sec*proc (12 tests)
+
+Total Test time (real) =  50.43 sec

@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_scratch_integrity_guard_survives_final_original_namespace_work (__main__.ControlsTests.test_scratch_integrity_guard_survives_final_original_namespace_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_pilot_controls_v1.py", line 253, in test_scratch_integrity_guard_survives_final_original_namespace_work
+    with patch.object(controls,'_snapshot',side_effect=capture),patch.object(controls.lifecycle,'_originals_unchanged',side_effect=mutate),self.assertRaises(controls.Error):self.run_case()
+                                                                                                                                           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 15.962s
+
+FAILED (failures=1)

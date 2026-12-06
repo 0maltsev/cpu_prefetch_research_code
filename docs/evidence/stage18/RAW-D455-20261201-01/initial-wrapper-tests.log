@@ -1,0 +1,31 @@
+FE......
+======================================================================
+ERROR: test_actual_stream_hash_and_same_byte_epoch_drift_are_rejected (__main__.ReconcileTests.test_actual_stream_hash_and_same_byte_epoch_drift_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_reconcile_native_v1.py", line 72, in test_actual_stream_hash_and_same_byte_epoch_drift_are_rejected
+    with self.assertRaises(ValueError):self.run_native()
+                                       ~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_reconcile_native_v1.py", line 35, in run_native
+    args.update(changes);return self.backend.derive(**args)
+                                ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_reconcile_native_v1.py", line 111, in derive
+    for stream in streams.values():stream.finish()
+                                   ~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_raw_stream_decoder_v2.py", line 124, in finish
+    raise DecodeError(self.label + ': byte count/SHA-256 mismatch')
+stage17_raw_stream_decoder_v1.DecodeError: producer: byte count/SHA-256 mismatch
+
+======================================================================
+FAIL: test_accepted_timestamp_bracket_order_and_u64_overflow_are_not_relaxed (__main__.ReconcileTests.test_accepted_timestamp_bracket_order_and_u64_overflow_are_not_relaxed) (kind='consumer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_reconcile_native_v1.py", line 101, in test_accepted_timestamp_bracket_order_and_u64_overflow_are_not_relaxed
+    with self.subTest(kind=kind),self.assertRaises(ValueError):self.run_native()
+                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.349s
+
+FAILED (failures=1, errors=1)

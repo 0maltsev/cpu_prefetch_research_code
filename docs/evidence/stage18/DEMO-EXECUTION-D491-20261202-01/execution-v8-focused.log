@@ -1,0 +1,6 @@
+test_full_capture_is_granted_transferred_archived_released_and_stopped (__main__.ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 32.012s
+
+OK

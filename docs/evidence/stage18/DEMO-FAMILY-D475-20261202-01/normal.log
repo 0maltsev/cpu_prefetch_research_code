@@ -1,0 +1,19 @@
+test_changed_scope_or_admission_rejected (__main__.DemoFamilyTests.test_changed_scope_or_admission_rejected) ... ok
+test_cleanup_failure_without_retained_frame_still_fails (__main__.DemoFamilyTests.test_cleanup_failure_without_retained_frame_still_fails) ... ok
+test_complete_native_operational_census_must_agree (__main__.DemoFamilyTests.test_complete_native_operational_census_must_agree) ... ok
+test_complete_projection_and_all_360_frames_remain_exploratory (__main__.DemoFamilyTests.test_complete_projection_and_all_360_frames_remain_exploratory) ... ok
+test_every_setting_is_required_without_topup_or_duplicate (__main__.DemoFamilyTests.test_every_setting_is_required_without_topup_or_duplicate) ... ok
+test_full_public_validator_and_projector_reject_demo (__main__.DemoFamilyTests.test_full_public_validator_and_projector_reject_demo) ... ok
+test_loss_cannot_be_a_complete_demo_or_allow_a_later_frame (__main__.DemoFamilyTests.test_loss_cannot_be_a_complete_demo_or_allow_a_later_frame) ... ok
+test_loss_prefix_is_retained_and_reported_as_stopped (__main__.DemoFamilyTests.test_loss_prefix_is_retained_and_reported_as_stopped) ... ok
+test_low_effective_failures_are_reported_without_stopping_or_promoting (__main__.DemoFamilyTests.test_low_effective_failures_are_reported_without_stopping_or_promoting) ... ok
+test_missing_failed_and_null_cleanup_clocks_rejected (__main__.DemoFamilyTests.test_missing_failed_and_null_cleanup_clocks_rejected) ... ok
+test_omitting_acknowledged_prefix_or_missing_native_record_rejected (__main__.DemoFamilyTests.test_omitting_acknowledged_prefix_or_missing_native_record_rejected) ... ok
+test_prefix_preserves_all_prepared_cleanup_without_inventing_frames (__main__.DemoFamilyTests.test_prefix_preserves_all_prepared_cleanup_without_inventing_frames) ... ok
+test_short_recovery_wrong_baseline_and_wrong_restore_rejected (__main__.DemoFamilyTests.test_short_recovery_wrong_baseline_and_wrong_restore_rejected) ... ok
+test_uncertain_publication_and_clock_failure_not_promoted (__main__.DemoFamilyTests.test_uncertain_publication_and_clock_failure_not_promoted) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 30.262s
+
+OK

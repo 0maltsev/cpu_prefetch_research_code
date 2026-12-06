@@ -1,0 +1,93 @@
+{
+  "observed_at_utc": "2026-11-24T22:27:26.264694+00:00",
+  "observed_monotonic_ns": 1995780561251400,
+  "unit": {
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "NeedDaemonReload": "no",
+    "InvocationID": "6b3c908f6ea440d287ebee2a44a280fd",
+    "MainPID": "0",
+    "ControlPID": "0",
+    "Result": "exit-code",
+    "NRestarts": "0",
+    "ExecMainStatus": "1",
+    "ExecStopPost": "{ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-3/stop_post.py ; ignore_errors=no ; start_time=[Tue 2026-11-24 22:22:53 MSK] ; stop_time=[Tue 2026-11-24 22:22:55 MSK] ; pid=408089 ; code=exited ; status=0 }"
+  },
+  "original_documents": [
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/controller-intent.json",
+      "size_bytes": 1581,
+      "sha256": "752b3af5d70b1e5a13559010cda616fb417df6aece027873a381ec1175a0fe7f"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/controller-failure.json",
+      "size_bytes": 339,
+      "sha256": "6dd6f26382b363e9ccc3494d6bebcab82ea5f42529e26ac0cfea020b040ba0f2"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/completion.json",
+      "size_bytes": 759,
+      "sha256": "caab2835fdc46a7435f4320473791eb251f5005b859311b720ed6510d8ffb828"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/source-author/failure.json",
+      "size_bytes": 277,
+      "sha256": "1f82fddd189a7eb1b8b8e1dc1e8ddd0439d8fcd2a904611d3837cf6a743e73c6"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/namespace/source-binding.json",
+      "size_bytes": 14126,
+      "sha256": "e93593de956b26cde29a0ede224639e8bd6dcf4d9aef84fa54a3e9ab8199e387"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/namespace/failure.json",
+      "size_bytes": 251,
+      "sha256": "b716500858da4514ad87dc140b2f4e15fbbd16e2ae19541a6cccf9319ebccc54"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/isolation/s180-restoration.json",
+      "size_bytes": 960,
+      "sha256": "1c6d251bb16c012780c6150015cd161b336c71c8da224a08e6f1cd7c2322eefc"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/isolation/restoration.json",
+      "size_bytes": 842,
+      "sha256": "a8e0f87f62ce0c935891ad4059f704a0171d3189ea43925ccbcc5a70f7cd2a45"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/clock-qualification/completion.json",
+      "size_bytes": 1377,
+      "sha256": "277b400f8be5bd049dc25c298009a78847b309a24531f44afe70b1e50ebf87c1"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/q15-qualification/terminal.json",
+      "size_bytes": 2739,
+      "sha256": "ac3b1fc3ca05027beb7baf89d417afdb02ba1e024c11ba3703d309418ca2a865"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/q15-qualification/q15-w-output-v3.json",
+      "size_bytes": 1068,
+      "sha256": "da0c53a2e1573a03bea5727cc72ecd1e12c48e70bb88c3d6bbc125188910a6e4"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d369-1/compaction/guard/restoration.json",
+      "size_bytes": 252,
+      "sha256": "51edf4c39240d3cdf3991bc3ff0097e4b119c12eaa5707c477d8d0af2237043a"
+    }
+  ],
+  "remaining_old_window_seconds": 53368,
+  "unchanged_declared_work_seconds": 71281,
+  "fits_old_window": false,
+  "live_msr_0x1a4": {
+    "0": 0,
+    "1": 0,
+    "8": 0
+  },
+  "compact_unevictable_allowed": 1,
+  "isolated_cpus": "",
+  "recovery_cgroup_exists": false,
+  "admission_complete_exists": false,
+  "handoff_exists": false,
+  "new_window_started": false,
+  "execution_authority": false
+}

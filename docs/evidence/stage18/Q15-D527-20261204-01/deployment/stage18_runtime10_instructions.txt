@@ -1,0 +1,212 @@
+Runtime10 / D527 — FROZEN MATCHED SCRIPT CONTRACT
+
+Six scripts, exclusively /tmp outputs:
+  /tmp/qualify_stage18_operator_d527.py
+  /tmp/install_stage18_operator_d527.py
+  /tmp/check_stage18_service_d527.py
+  /tmp/arm_stage18_restart_d527.py
+  /tmp/start_stage18_service_d527.py
+  /tmp/capture_stage18_restart_d527.py
+
+Handoff evidence:
+  /tmp/stage18_runtime10_review.json
+  /tmp/stage18_runtime10_qualification_labels.json
+  /tmp/prepare_stage18_runtime10_scripts.py
+  /tmp/review_stage18_runtime10_bindings.py
+
+Prepared from the six frozen /tmp/*d526.py scripts. All six compile. The final
+focused review checks parameter/image/receipt/namespace/epoch bindings against
+current Main source. The old static suite was not rerun. No source was edited;
+no git, native, deployment, stand or SSH execution occurred. Only Python text
+generation, compilation and read-only binding checks ran. Actual native Release
+images/manifests, root historical capsules and stand qualification remain unverified
+by this preparation. Their hashes are never guessed from source revisions.
+
+Namespaces and preserved design
+
+  stage basename operator-d527-20261204-10
+  package /opt/cpu-prefetch-stage18-demo-10
+  recovery /run/cpu-prefetch-stage18-demo-operator-10
+  operator cpu-prefetch-stage18-demo-operator-10.service
+  observer cpu-prefetch-stage18-demo-exit-10.service
+  isolation/recovery unit cpu-prefetch-recovery-stage18-demo-10.service
+  campaign /var/lib/cpu-prefetch-stage18/stage18-demo-10
+  plan config/stage18/candidates/demo360-restart10-20261204/service-plan.json
+
+Same original72 runtime04 source bytes, freshly replayed under new ownership.
+Preserve campaigns/reservations/signatures01–09, all failed evidence, D513/D521
+diagnostics and D524 root custody. Same360 captures/two balanced blocks, clocks
+and strict verdicts, zero-fault gate, loss/correctness/custody gates and first
+failure stop. RuntimeMaxSec323120 and96h operational cap remain. Main supplies
+the actual calendar estimate using the40–60h planning range before launch.
+No automatic retry, top-up, source redraw, low-count repeat or OS tuning is added.
+
+Four production lineages, total14 images
+
+- NATIVE_REVISION aaac33b769c525698e450766a400c70fc6b21815 remains legacy.
+  Eleven production images keep that lineage; the original codecs/runtime stay.
+- WORKER_REVISION e203ea50b2b475f831911168fbb108dedf3e3bc5 remains unchanged.
+  Worker image and separate publication fixture keep PUBLICATION-D526 manifests.
+- CLOCK_REVISION5f7b1e85ad48479f8b148b472c5920dda9db7e52 stays unchanged,
+  using CLOCK-D522 helper/fixture manifests and the exact CLOCKv3 policy hash.
+- RUNNER_REVISION is a REQUIRED --runner-revision CLI input. Main's sealed runner
+  commit is9fc6e444ac38d9b8c2d7bbf1996956269dd51f84. No deployment script
+  hardcodes that new SHA; it must match Main's authenticated RUNNER_REVISION and
+  the qualified manifest's qualification_source_revision. The runner defaults to
+  STAGE/cpu_prefetch_runner, or an explicit --runner-image path in qualifier and
+  installer. Both use that staged new runner, not the old private05 runner.
+
+Runner manifest:
+  docs/evidence/stage18/Q15-D527-20261204-01/runner-image.json
+  exact sole key cpu_prefetch_runner
+Separate Q15 SOFTWARE manifest:
+  docs/evidence/stage18/Q15-D527-20261204-01/software-fixtures.json
+  exact sole key cpu_prefetch_q15_probe_tests
+Both must have the new runner revision, source_clean=true and exact byte size/hash.
+The production runner must be a Release image. Optional fixture test_count, if
+provided, must agree with the confirmed full count22. No native worker rebuild
+or publication-fixture replacement is needed for this runner-only repair.
+
+Profile5 adds runner_revision while retaining worker_revision and legacy
+native_revision. Plan stays3; execution-admission5, source-permission10 and Q15
+authority11 belong to Main's source. Main native Preparation uses worker_revision;
+the actual Q15 session uses runner_revision. The installer authenticates profile5
+and separate image-role revisions. Installation, start attempts, observed starts,
+successful-check and armed-unit bindings carry the runner revision end to end.
+The check wrapper forwards it and pins the exact frozen starter. Capture also
+requires --runner-revision and binds it to the observed start/installation.
+
+Staged inputs required before any operational invocation
+
+  source.tar.gz from Main's final clean operator commit, including all manifests
+  cpu_prefetch_runner                         new sealed runner Release
+  cpu_prefetch_q15_probe_tests                 new runner SOFTWARE fixture
+  cpu_prefetch_stage18_worker                 unchanged qualified N9 worker
+  cpu_prefetch_stage18_native_session_tests   unchanged N9 publication fixture
+  cpu_prefetch_q15_clock_qualification_tool   unchanged5f helper
+  cpu_prefetch_s180_clock_fixture             unchanged5f SOFTWARE fixture
+  software-runtime/libgtest.so.1.17.0
+  software-runtime/libgtest_main.so.1.17.0
+  software-runtime/LICENSE                  preserved pre-provisioned GTest license
+
+Software libraries are already-established pre-provisioned dependency bytes:
+  libgtest.so.1.17.0       size489544
+    9c7810a49c91f259b87432fcddb791723cca25dbd6ca432e4a5fbad59524f9be
+  libgtest_main.so.1.17.0  size14208
+    64c48e810e47b4763e5d99eea00f09ff6f0ce605b4e72751407073094204b4e1
+Provenance is retained in RESTART-LAUNCH-20261204-09/software-dependency-continuation.json.
+The scripts verify exact staged bytes, root ownership, canonical regular files,
+single links and protected modes. Stage the preserved pre-provisioned LICENSE
+alongside the two libraries. The validator permits only these libraries and
+LICENSE (the existing library guard also permits omission of LICENSE). No fetching,
+provisioning flow or old-package mutation
+is implemented. Main stages the pre-provisioned bytes separately.
+
+Only publication_thread-* and q15_boundary-* SOFTWARE labels get
+LD_LIBRARY_PATH=STAGE/software-runtime:OLD_PRIVATE_RUNTIME. The combined loader
+check supplies that path only to SOFTWARE fixture rows; clock/runner/worker rows
+use the original private runtime alone. Production units and installed native
+loader checks remain strictly NEW_PACKAGE/native/runtime, containing the original
+libstdc++/libgcc bytes. GTest libraries are not copied into production or05.
+
+41 SOFTWARE records and Q15 boundary proof
+
+Retain the original39 label identities/order, inserting q15_boundary-normal and
+q15_boundary-debug after publication_thread-normal/debug and before the final
+protocol/self-test/loader records. Exact order is in the label JSON.
+Full native prestart and actual Store regression enforcement remains unchanged.
+Publication still uses the D526 driver publication-thread profile with three
+exact cases, scripted worker results and NO --demo.
+
+Each new Q15 label runs the full staged binary directly:
+  STAGE/cpu_prefetch_q15_probe_tests --gtest_color=no
+No Python driver or demo flag is added. Normal/debug outer environments retain
+the existing modes; both use the verified software library directory. The
+qualifier independently requires exactly22 run, exactly22 passed, no SKIPPED,
+and exactly one successful native line for each of the six confirmed cases:
+  Q15DynamicFaultWindow.OpenAndResetFaultsAreOutsideTheCountedBracket
+  Q15DynamicFaultWindow.EnableAndDisableFaultsRemainPositiveAndDenyQualification
+  Q15DynamicFaultWindow.FaultReadFailureAfterSetupClosesExactlyOnce
+  Q15DynamicFaultWindow.BeginTimeFailureAfterSetupClosesExactlyOnce
+  Q15DynamicFaultWindow.EntryCpuFailureAfterSetupClosesExactlyOnce
+  Q15DynamicFaultWindow.TracePreservesOneLifecycleAndAllResidencySnapshots
+The full22 count was confirmed by Main after initially being left unset. The
+observed total is still parsed from native output and independently checked by
+the installer. A missing/skipped/failing case or inconsistent count fails the
+qualification report. The enclosing report records SOFTWARE-only/no-Window
+scope and verified source/image bytes. These constructed probes perform no
+real PMU/affinity/NUMA/MSR qualification or empirical measurement.
+
+Runtime09 root history, exact70 epochs
+
+Exact09 original invocation dfa043625ff440cfa1c514e9583aa275 must remain failed,
+MainPID=ControlPID=0, ExecMainStatus=1. Preserve all earlier stopped identities
+separately, with04 remaining source authority. Installation's immediate
+predecessor_invocation now identifies09; stopped08_invocation retains138e...
+and stopped07/06/05 plus retained_source_predecessor_invocation remain distinct.
+
+Installer calls _q15_stopped_attempt(probe,deadline) AFTER _collection_stopped_attempt
+and the earlier04/05/06/07+D521 checks, using one shared read-only probe deadline.
+Exact nine09 file hashes and reservation come from /tmp/runtime10-stopped09-pins.json
+and are embedded in qualifier/installer assertions; that /tmp file is not read
+by deployment entry points. Main exports Q15_STOPPED_ATTEMPT/FILES/
+SOURCE_ADMISSION_SHA and uses q15stopped09/<filename>, q15stopped09-reservation.
+Count is old60 +9 capsule files +1 reservation =70; exact union is enforced.
+
+09 native directory EXISTS EMPTY. Controller, execution-admission and final are
+ABSENT; there is no09 exit preparation capsule. Store's seven transaction
+directories are empty while scope.json and owner.lock remain retained. Source
+replay72 and selected clock pairs2 passed; Q15 failed on one minor fault before
+any native grant/collection. Main's helper validates actual scope/restoration and
+no-grant evidence without rewriting08's different post-grant failure history.
+
+Matched CLI forms — documented only, not executed here
+
+Use full root and /usr/bin/python3.14 -S -B, without -O. Set R10_STAGE to the
+actual stage ending operator-d527-20261204-10, R10_OPERATOR_REVISION and archive
+SHA from Main's final clean archive, R10_RUNNER_REVISION to the sealed runner
+above, R10_WORKER_REVISION to unchangedN9 and R10_CLOCK_REVISION to unchanged5f.
+Run each step separately, inspect its exact result and stop on failure.
+
+1. SOFTWARE41:
+   /usr/bin/python3.14 -S -B /tmp/qualify_stage18_operator_d527.py \
+     "$R10_OPERATOR_REVISION" "$R10_STAGE" "$R10_ARCHIVE_SHA256" "$R10_CLOCK_REVISION" \
+     --worker-revision "$R10_WORKER_REVISION" --runner-revision "$R10_RUNNER_REVISION"
+   Review41 records and hash complete results-qualified.json bytes.
+2. Install CHECK-mode without start:
+   /usr/bin/python3.14 -S -B /tmp/install_stage18_operator_d527.py \
+     --operator-revision "$R10_OPERATOR_REVISION" --clock-revision "$R10_CLOCK_REVISION" \
+     --worker-revision "$R10_WORKER_REVISION" --runner-revision "$R10_RUNNER_REVISION" \
+     --stage "$R10_STAGE" --archive-sha256 "$R10_ARCHIVE_SHA256" \
+     --clock-image "$R10_STAGE/cpu_prefetch_q15_clock_qualification_tool" \
+     --qualification-sha256 "$R10_QUALIFICATION_SHA256"
+   Review installation/70-epoch/loader receipts and obtain profile/installation hashes.
+3. Explicit no-Window CHECK:
+   /usr/bin/python3.14 -S -B /tmp/check_stage18_service_d527.py \
+     --stage "$R10_STAGE" --operator-revision "$R10_OPERATOR_REVISION" \
+     --clock-revision "$R10_CLOCK_REVISION" --worker-revision "$R10_WORKER_REVISION" \
+     --runner-revision "$R10_RUNNER_REVISION" --profile-sha256 "$R10_PROFILE_SHA256" \
+     --installation-sha256 "$R10_INSTALLATION_SHA256"
+   Wait for the exact invocation's successful CHECKED_NO_WINDOW result. Successful
+   inactive InvocationID is empty; completed identity comes from journal/receipts.
+4. Arm without starting:
+   /usr/bin/python3.14 -S -B /tmp/arm_stage18_restart_d527.py \
+     --stage "$R10_STAGE" --operator-revision "$R10_OPERATOR_REVISION" \
+     --clock-revision "$R10_CLOCK_REVISION" --worker-revision "$R10_WORKER_REVISION" \
+     --runner-revision "$R10_RUNNER_REVISION" --check-invocation "$R10_CHECK_INVOCATION" \
+     --installation-sha256 "$R10_INSTALLATION_SHA256"
+   Review run-unit.json and complete Main's release/readiness/calendar ETA.
+5. One explicit RUN:
+   /usr/bin/python3.14 -S -B /tmp/start_stage18_service_d527.py \
+     --stage "$R10_STAGE" --action run --operator-revision "$R10_OPERATOR_REVISION" \
+     --clock-revision "$R10_CLOCK_REVISION" --worker-revision "$R10_WORKER_REVISION" \
+     --runner-revision "$R10_RUNNER_REVISION" --profile-sha256 "$R10_PROFILE_SHA256" \
+     --installation-sha256 "$R10_INSTALLATION_SHA256"
+6. Observe the exact run identity:
+   /usr/bin/python3.14 -S -B /tmp/capture_stage18_restart_d527.py \
+     "$R10_STAGE" "$R10_RUN_INVOCATION" --worker-revision "$R10_WORKER_REVISION" \
+     --runner-revision "$R10_RUNNER_REVISION"
+
+Exclusive receipts stay retained; there is no reset, continuation or automatic
+retry implementation. Script freeze is distinct from native release, root
+capsule verification, actual no-Window admission and launch authority.

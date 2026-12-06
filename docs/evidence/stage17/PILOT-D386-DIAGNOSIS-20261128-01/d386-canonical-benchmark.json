@@ -1,0 +1,34 @@
+{
+  "candidate_sha256": "792d9492d34534691012bd9710a0a94f9ecafc704f3a32b99332d0405ba06855",
+  "real_program_writes": 0,
+  "results": [
+    {
+      "chain_sha256": "2e30989b9f17da40cac164bc9888d5e741122dec03a7ae42af2606ab13d5ec9e",
+      "cpu_seconds": 17.025869309,
+      "families_sha256": "63a432ef4585c8542c2c34b0db59f9640e35cf1364d8abb381af93d861234b39",
+      "mode": "baseline",
+      "records": 93198,
+      "seconds": 17.029263369,
+      "states": 10085
+    },
+    {
+      "chain_sha256": "2e30989b9f17da40cac164bc9888d5e741122dec03a7ae42af2606ab13d5ec9e",
+      "cpu_seconds": 16.322604731,
+      "families_sha256": "63a432ef4585c8542c2c34b0db59f9640e35cf1364d8abb381af93d861234b39",
+      "mode": "candidate",
+      "records": 93198,
+      "seconds": 16.325330749,
+      "states": 10085
+    },
+    {
+      "chain_sha256": "2e30989b9f17da40cac164bc9888d5e741122dec03a7ae42af2606ab13d5ec9e",
+      "cpu_seconds": 16.272979605,
+      "families_sha256": "63a432ef4585c8542c2c34b0db59f9640e35cf1364d8abb381af93d861234b39",
+      "mode": "candidate",
+      "records": 93198,
+      "seconds": 16.276950656,
+      "states": 10085
+    }
+  ],
+  "software_only": true
+}

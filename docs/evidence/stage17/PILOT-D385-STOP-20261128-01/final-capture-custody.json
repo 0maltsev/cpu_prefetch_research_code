@@ -1,0 +1,1295 @@
+{
+  "files": {
+    "s180-e178-archive-custody.json": {
+      "document": {
+        "artifacts": [
+          {
+            "archive_name": "48c5f3fc6f2c0c553316d8d9207c560a555d1e045f2eb426994a0a07fa6a6af7.cpfa",
+            "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-producer.bin",
+            "expected_logical": {
+              "file_name": "s180-e178-warmup-producer.bin",
+              "sha256": "e6a229a8a6e32dc09ee5ce9ccc1e9814225a5681c5b4cfc3df9b036b12d17ac8",
+              "size_bytes": 1052184840
+            },
+            "failure_receipt": null,
+            "logical": {
+              "file_name": "s180-e178-warmup-producer.bin",
+              "sha256": "e6a229a8a6e32dc09ee5ce9ccc1e9814225a5681c5b4cfc3df9b036b12d17ac8",
+              "size_bytes": 1052184840
+            },
+            "physical": {
+              "sha256": "40b8939d34280c33783bdfe04e880b63fa8bf3ff32fdb287ab305a3f772ea955",
+              "size_bytes": 163546052
+            },
+            "released_record": {
+              "file_name": "0000000000093139.json",
+              "sha256": "bd0b866df4a92bf1f1a22db54535f0617a0e3129fff81bdd2bc1cf90a6df97ce",
+              "size_bytes": 2487
+            }
+          },
+          {
+            "archive_name": "2a45d3e903ffe73dbd8c9fdcb644cbcf0ccdc1b925fc8e6bf6ba02011be40f29.cpfa",
+            "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-consumer.bin",
+            "expected_logical": {
+              "file_name": "s180-e178-warmup-consumer.bin",
+              "sha256": "12ffa937b87729c290f1c76f903bfaab7a81988386ee1e1daf05f018b732177a",
+              "size_bytes": 801664640
+            },
+            "failure_receipt": null,
+            "logical": {
+              "file_name": "s180-e178-warmup-consumer.bin",
+              "sha256": "12ffa937b87729c290f1c76f903bfaab7a81988386ee1e1daf05f018b732177a",
+              "size_bytes": 801664640
+            },
+            "physical": {
+              "sha256": "4bd9aece419b80d2ad361ce4f582bc0b33c9ababb61c21718944f37417b8ab9d",
+              "size_bytes": 127123889
+            },
+            "released_record": {
+              "file_name": "0000000000093147.json",
+              "sha256": "745214f245c3597222b04e5a5d2c32cd0554deab35267f93c4bd3782b2082edb",
+              "size_bytes": 2484
+            }
+          },
+          {
+            "archive_name": "5f69fcad6db15b3fa52e1c0ad666c345a6e96ac336017f0def01f35c3279dd97.cpfa",
+            "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-producer.bin",
+            "expected_logical": {
+              "file_name": "s180-e178-measurement-producer.bin",
+              "sha256": "be792393b4bb4dcb86fc43a2d2f062b68ea197784e41ae9f4f7a62b4d0a3aaed",
+              "size_bytes": 210533568
+            },
+            "failure_receipt": null,
+            "logical": {
+              "file_name": "s180-e178-measurement-producer.bin",
+              "sha256": "be792393b4bb4dcb86fc43a2d2f062b68ea197784e41ae9f4f7a62b4d0a3aaed",
+              "size_bytes": 210533568
+            },
+            "physical": {
+              "sha256": "9caec007f169c9c2546ec1f78d0535813d2269f4a362adb84fc517d0d1d76f70",
+              "size_bytes": 33041479
+            },
+            "released_record": {
+              "file_name": "0000000000093155.json",
+              "sha256": "902a72992d72bd6bb4b3272df9ebfce0c086bf5c24befed6e1412db81b4333e6",
+              "size_bytes": 2501
+            }
+          },
+          {
+            "archive_name": "49d91e45a4fa4b0f449226b5ee64a3d8d7cb4e4faa622f7f2295bfe105367d12.cpfa",
+            "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-consumer.bin",
+            "expected_logical": {
+              "file_name": "s180-e178-measurement-consumer.bin",
+              "sha256": "0699789740e1c1a11105ca25db09b42eaeb584b59b9ed3be9d91f5fa418f84c3",
+              "size_bytes": 160406528
+            },
+            "failure_receipt": null,
+            "logical": {
+              "file_name": "s180-e178-measurement-consumer.bin",
+              "sha256": "0699789740e1c1a11105ca25db09b42eaeb584b59b9ed3be9d91f5fa418f84c3",
+              "size_bytes": 160406528
+            },
+            "physical": {
+              "sha256": "5d19825dcf68a2d77cd9960a2fc86e6eed822f06ce8f9e8a16e11657bf3f04b2",
+              "size_bytes": 25253521
+            },
+            "released_record": {
+              "file_name": "0000000000093163.json",
+              "sha256": "b549eade99b4c91bed2feec0f1677107986bb36453ce092af80e20a296a5bcef",
+              "size_bytes": 2501
+            }
+          },
+          {
+            "archive_name": "2833b29e0f6e041f6842d1566f513b1b23273456ae5acd0acef12f1dc97f85ff.cpfa",
+            "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-node-order.bin",
+            "expected_logical": {
+              "file_name": "s180-e178-node-order.bin",
+              "sha256": "53290fe76e131d79ae612584cb73dc68394667ba39430494f57e4986447a87f2",
+              "size_bytes": 8388616
+            },
+            "failure_receipt": null,
+            "logical": {
+              "file_name": "s180-e178-node-order.bin",
+              "sha256": "53290fe76e131d79ae612584cb73dc68394667ba39430494f57e4986447a87f2",
+              "size_bytes": 8388616
+            },
+            "physical": {
+              "sha256": "47d06b7f0215f379f0dcd13a2f19404c4adf2a17f590754446f07bd4ea02b79c",
+              "size_bytes": 3823146
+            },
+            "released_record": {
+              "file_name": "0000000000093171.json",
+              "sha256": "0f1d4b38f87911566663ec0ab375ccd2e104e1ad934eaddb8458c23e7dc2c47e",
+              "size_bytes": 2379
+            }
+          },
+          {
+            "archive_name": "102d8c153cfbb2aa99ce320b41961f9bffe7ffe0bd00306d2fe36b4bfa97eb6e.cpfa",
+            "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-warmup-schedule.bin",
+            "expected_logical": {
+              "file_name": "s180-e178-warmup-schedule.bin",
+              "sha256": "79068a0a070ffa797f40a477d5f457e3d71dfba98e566d3f879c5da6a10eb655",
+              "size_bytes": 50104040
+            },
+            "failure_receipt": null,
+            "logical": {
+              "file_name": "s180-e178-warmup-schedule.bin",
+              "sha256": "79068a0a070ffa797f40a477d5f457e3d71dfba98e566d3f879c5da6a10eb655",
+              "size_bytes": 50104040
+            },
+            "physical": {
+              "sha256": "b7bbd584b674a9c9a9a7b1cfdbb02ba4810ce8cb116441a0139b0072f1239bda",
+              "size_bytes": 21439298
+            },
+            "released_record": {
+              "file_name": "0000000000093179.json",
+              "sha256": "df9fb4c019b0441465067a60f222ca4de97bbb14eaf50b98dda3caff01fdf8b0",
+              "size_bytes": 2481
+            }
+          },
+          {
+            "archive_name": "d487971a174d03e580fb84b6ea61f8f8e5b811411e3ddeafad9226caa845e4cd.cpfa",
+            "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-measurement-schedule.bin",
+            "expected_logical": {
+              "file_name": "s180-e178-measurement-schedule.bin",
+              "sha256": "56d699750967e1045a8204afde77d0fa06bc064dc8e83114d0cad2960e235f3f",
+              "size_bytes": 10025408
+            },
+            "failure_receipt": null,
+            "logical": {
+              "file_name": "s180-e178-measurement-schedule.bin",
+              "sha256": "56d699750967e1045a8204afde77d0fa06bc064dc8e83114d0cad2960e235f3f",
+              "size_bytes": 10025408
+            },
+            "physical": {
+              "sha256": "fdfe66e0b831a70e2358f36243b0a0f73f2853a64b9b74f0a768502f8ba9eadf",
+              "size_bytes": 4294979
+            },
+            "released_record": {
+              "file_name": "0000000000093187.json",
+              "sha256": "be733dbed0ab7be2c7936be29f70a893210c23041722eb9cd89cf584b7021599",
+              "size_bytes": 2498
+            }
+          },
+          {
+            "archive_name": "d4806d649e5e10106ad95b2349b0b4a2a2622663b9336a3dd0143a2c03fba40c.cpfa",
+            "artifact_id": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6:s180-e178-control.json",
+            "expected_logical": {
+              "file_name": "s180-e178-control.json",
+              "sha256": "4d34f0ac422810bc3eebc04760950f4941011b234efb0142069e5020c8d68ebe",
+              "size_bytes": 85745834
+            },
+            "failure_receipt": null,
+            "logical": {
+              "file_name": "s180-e178-control.json",
+              "sha256": "4d34f0ac422810bc3eebc04760950f4941011b234efb0142069e5020c8d68ebe",
+              "size_bytes": 85745834
+            },
+            "physical": {
+              "sha256": "d3dc2921937f2ab2fa8de1a1a0d21cf39efd913d5a6b8c76768c621898062959",
+              "size_bytes": 3621299
+            },
+            "released_record": {
+              "file_name": "0000000000093195.json",
+              "sha256": "150daa1490ec637643fdb8f3372898a49b9fe859e88815a9080d9ae5f61bb60b",
+              "size_bytes": 2418
+            }
+          }
+        ],
+        "checkpoint": {
+          "file_name": "s180-e178-checkpoint.json",
+          "sha256": "b31986c0a17e2c413327716f624abd4517f305f2ebc467db589a3b376b57ba5f",
+          "size_bytes": 15490
+        },
+        "execution_authority": false,
+        "execution_ordinal": 178,
+        "ledger_tip": {
+          "file_name": "0000000000093196.json",
+          "sha256": "e3cb19cbdc284834b1bede7d952e0d5e6c9be69b148306ad9bd0185d3609cd21",
+          "size_bytes": 1333
+        },
+        "phase18_authority": false,
+        "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+        "program_scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+        "schema_version": "cpu-prefetch-stage17-s180-archive-custody/1",
+        "scientific_validity": "NOT_ASSESSED",
+        "status": "ARCHIVED_AND_RELEASED",
+        "storage_extension": {
+          "file_name": "s180-extension-bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6.json",
+          "sha256": "690de3bab8f1e6a3b0ec7e82c5d2e1527292dcef45270da88c23321497e64068",
+          "size_bytes": 938
+        }
+      },
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/working/bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6/s180-e178-archive-custody.json",
+      "sha256": "de8305f30e4df40060dfb1adb6c0ab35da77b6fa34e76c19bb9577d33367db0d",
+      "size_bytes": 7330
+    },
+    "s180-e178-checkpoint.json": {
+      "document": {
+        "artifacts": [
+          {
+            "file_name": "s180-e178-warmup-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "e6a229a8a6e32dc09ee5ce9ccc1e9814225a5681c5b4cfc3df9b036b12d17ac8",
+            "size_bytes": 1052184840
+          },
+          {
+            "file_name": "s180-e178-warmup-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "12ffa937b87729c290f1c76f903bfaab7a81988386ee1e1daf05f018b732177a",
+            "size_bytes": 801664640
+          },
+          {
+            "file_name": "s180-e178-measurement-producer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "be792393b4bb4dcb86fc43a2d2f062b68ea197784e41ae9f4f7a62b4d0a3aaed",
+            "size_bytes": 210533568
+          },
+          {
+            "file_name": "s180-e178-measurement-consumer.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PRIMARY_RAW",
+            "schema_identity": "RAW-OBS-U64LE-LP-RUNID-v1",
+            "sha256": "0699789740e1c1a11105ca25db09b42eaeb584b59b9ed3be9d91f5fa418f84c3",
+            "size_bytes": 160406528
+          },
+          {
+            "file_name": "s180-e178-node-order.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_NODE_ORDER",
+            "schema_identity": "NODEORDER-U64LE-v1",
+            "sha256": "53290fe76e131d79ae612584cb73dc68394667ba39430494f57e4986447a87f2",
+            "size_bytes": 8388616
+          },
+          {
+            "file_name": "s180-e178-warmup-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "79068a0a070ffa797f40a477d5f457e3d71dfba98e566d3f879c5da6a10eb655",
+            "size_bytes": 50104040
+          },
+          {
+            "file_name": "s180-e178-measurement-schedule.bin",
+            "media_type": "application/octet-stream",
+            "role": "S180_PREPARED_SCHEDULE",
+            "schema_identity": "SCHEDULE-DEADLINES-U64LE-v1",
+            "sha256": "56d699750967e1045a8204afde77d0fa06bc064dc8e83114d0cad2960e235f3f",
+            "size_bytes": 10025408
+          },
+          {
+            "file_name": "s180-e178-control.json",
+            "media_type": "application/json",
+            "role": "S180_CAPTURE_CONTROL",
+            "schema_identity": "cpu-prefetch-stage17-s180-capture-control/1",
+            "sha256": "4d34f0ac422810bc3eebc04760950f4941011b234efb0142069e5020c8d68ebe",
+            "size_bytes": 85745834
+          }
+        ],
+        "execution_authority": false,
+        "execution_ordinal": 178,
+        "native_complete": true,
+        "native_result_after_private_cleanup": {
+          "cleanup_scope": "PRIVATE_CAPTURE_ONLY_SHARED_DATA_REMAINS_FAMILY_OWNED",
+          "clock_origin": {
+            "absolute_nanoseconds": 2251047598576942,
+            "status": 0
+          },
+          "controller_stack": {
+            "after_populate": {
+              "affinity": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "affinity_cpu_count": 1,
+              "current_cpu": {
+                "error_number": 0,
+                "return_value": 2
+              },
+              "faults": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "major_faults": 0,
+              "minor_faults": 511,
+              "requested_cpu_in_affinity": true,
+              "thread_id": {
+                "error_number": 0,
+                "return_value": 479649
+              }
+            },
+            "base_page_bytes": {
+              "error_number": 0,
+              "return_value": 4096
+            },
+            "before_populate": {
+              "affinity": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "affinity_cpu_count": 1,
+              "current_cpu": {
+                "error_number": 0,
+                "return_value": 2
+              },
+              "faults": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "major_faults": 0,
+              "minor_faults": 1,
+              "requested_cpu_in_affinity": true,
+              "thread_id": {
+                "error_number": 0,
+                "return_value": 479649
+              }
+            },
+            "binding": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "cleanup_attempted": true,
+            "guard": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "lock": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "mapping": {
+              "address": 133020460765184,
+              "error_number": 0
+            },
+            "minimum_stack_bytes": {
+              "error_number": 0,
+              "return_value": 16384
+            },
+            "no_huge_pages": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "populate": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "requested": {
+              "bytes": 2097152,
+              "owner_cpu": 2,
+              "requested_node": 0,
+              "verified_base_page_bytes": 4096
+            },
+            "stop": 11,
+            "thread": {
+              "attribute_affinity": 0,
+              "attribute_destroy": 0,
+              "attribute_guard": 0,
+              "attribute_init": 0,
+              "attribute_stack": 0,
+              "create": 0,
+              "join": 0
+            },
+            "unlock": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "unmap": {
+              "error_number": 0,
+              "return_value": 0
+            }
+          },
+          "core_mapping": {
+            "affinity_request": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "after_touch": {
+              "affinity": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "affinity_cpu_count": 1,
+              "current_cpu": {
+                "error_number": 0,
+                "return_value": 2
+              },
+              "faults": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "major_faults": 0,
+              "minor_faults": 515,
+              "requested_cpu_in_affinity": true,
+              "thread_id": {
+                "error_number": 0,
+                "return_value": 479649
+              }
+            },
+            "base_page_bytes": {
+              "error_number": 0,
+              "return_value": 4096
+            },
+            "before_touch": {
+              "affinity": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "affinity_cpu_count": 1,
+              "current_cpu": {
+                "error_number": 0,
+                "return_value": 2
+              },
+              "faults": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "major_faults": 0,
+              "minor_faults": 511,
+              "requested_cpu_in_affinity": true,
+              "thread_id": {
+                "error_number": 0,
+                "return_value": 479649
+              }
+            },
+            "binding": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "cleanup_attempted": true,
+            "lock": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "mapping": {
+              "address": 133020859346944,
+              "error_number": 0
+            },
+            "no_huge_pages": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "prefaulted_pages": 4,
+            "read_only": null,
+            "requested": {
+              "bytes": 16384,
+              "owner_cpu": 2,
+              "requested_node": 0,
+              "verified_base_page_bytes": 4096
+            },
+            "stop": 10,
+            "unlock": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "unmap": {
+              "error_number": 0,
+              "return_value": 0
+            }
+          },
+          "monitor_mapping": {
+            "affinity_request": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "after_touch": {
+              "affinity": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "affinity_cpu_count": 1,
+              "current_cpu": {
+                "error_number": 0,
+                "return_value": 2
+              },
+              "faults": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "major_faults": 0,
+              "minor_faults": 18636,
+              "requested_cpu_in_affinity": true,
+              "thread_id": {
+                "error_number": 0,
+                "return_value": 479649
+              }
+            },
+            "base_page_bytes": {
+              "error_number": 0,
+              "return_value": 4096
+            },
+            "before_touch": {
+              "affinity": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "affinity_cpu_count": 1,
+              "current_cpu": {
+                "error_number": 0,
+                "return_value": 2
+              },
+              "faults": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "major_faults": 0,
+              "minor_faults": 515,
+              "requested_cpu_in_affinity": true,
+              "thread_id": {
+                "error_number": 0,
+                "return_value": 479649
+              }
+            },
+            "binding": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "cleanup_attempted": true,
+            "lock": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "mapping": {
+              "address": 133019787268096,
+              "error_number": 0
+            },
+            "no_huge_pages": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "prefaulted_pages": 18121,
+            "read_only": null,
+            "requested": {
+              "bytes": 74223616,
+              "owner_cpu": 2,
+              "requested_node": 0,
+              "verified_base_page_bytes": 4096
+            },
+            "stop": 10,
+            "unlock": {
+              "error_number": 0,
+              "return_value": 0
+            },
+            "unmap": {
+              "error_number": 0,
+              "return_value": 0
+            }
+          },
+          "publication_attempted": true,
+          "publication_succeeded": true,
+          "session": {
+            "initial_queue_reset": true,
+            "scheduled": {
+              "lifecycle": {
+                "clock_origin": {
+                  "absolute_nanoseconds": 2251047598576942
+                },
+                "phases": [
+                  {
+                    "after_observed": true,
+                    "before_observed": true,
+                    "consumer": {
+                      "consumed_including_drain": 6263005,
+                      "drained": true,
+                      "empty": 19033984,
+                      "last_clock_status": 0,
+                      "last_observed_tick": 7318831941000,
+                      "polls": 25296989
+                    },
+                    "drain_checkpoint": {
+                      "absolute_nanoseconds": 2251055076726348,
+                      "relative_picoseconds": 7478149406000,
+                      "status": 0
+                    },
+                    "during_observed": true,
+                    "observed_origin": 2318833338000,
+                    "origin_sample": {
+                      "absolute_nanoseconds": 2251049917410280,
+                      "relative_picoseconds": 2318833338000
+                    },
+                    "origin_status": 0,
+                    "producer": {
+                      "accepted": 6263005,
+                      "arrivals_finished_published": true,
+                      "attempted": 6263005,
+                      "deadline_reached": false,
+                      "full": 0,
+                      "last_clock_status": 0,
+                      "last_observed_tick": 7318831178000
+                    },
+                    "released": true,
+                    "validated": true,
+                    "window": {
+                      "drain_deadline_ticks": 37318833338000,
+                      "duration_ticks": 5000000000000,
+                      "origin_ticks": 2318833338000,
+                      "producer_deadline_ticks": 7318833338000
+                    }
+                  },
+                  {
+                    "after_observed": true,
+                    "before_observed": true,
+                    "consumer": {
+                      "consumed_including_drain": 1253176,
+                      "drained": true,
+                      "empty": 3989910,
+                      "last_clock_status": 0,
+                      "last_observed_tick": 10316848738000,
+                      "polls": 5243086
+                    },
+                    "drain_checkpoint": {
+                      "absolute_nanoseconds": 2251058074453787,
+                      "relative_picoseconds": 10475876845000,
+                      "status": 0
+                    },
+                    "during_observed": true,
+                    "observed_origin": 9316849344000,
+                    "origin_sample": {
+                      "absolute_nanoseconds": 2251056915426286,
+                      "relative_picoseconds": 9316849344000
+                    },
+                    "origin_status": 0,
+                    "producer": {
+                      "accepted": 1253176,
+                      "arrivals_finished_published": true,
+                      "attempted": 1253176,
+                      "deadline_reached": false,
+                      "full": 0,
+                      "last_clock_status": 0,
+                      "last_observed_tick": 10316848478000
+                    },
+                    "released": true,
+                    "validated": true,
+                    "window": {
+                      "drain_deadline_ticks": 40316849344000,
+                      "duration_ticks": 1000000000000,
+                      "origin_ticks": 9316849344000,
+                      "producer_deadline_ticks": 10316849344000
+                    }
+                  }
+                ],
+                "prepared": [
+                  true,
+                  true
+                ],
+                "private_reset": [
+                  true,
+                  true
+                ],
+                "queue_reset": true,
+                "stop": 1
+              },
+              "schedules": [
+                {
+                  "all_arrivals_attempted": true,
+                  "mapped_last_deadline": 7318830831956,
+                  "mapped_schedule_validated": true,
+                  "offered": 6263005,
+                  "producer_completion": {
+                    "absolute_nanoseconds": 2251054917408120,
+                    "relative_picoseconds": 7318831178000,
+                    "status": 0
+                  },
+                  "producer_wait_polls": 56931688,
+                  "source_horizon_ticks": 5000000000000,
+                  "source_origin_ticks": 0
+                },
+                {
+                  "all_arrivals_attempted": true,
+                  "mapped_last_deadline": 10316848116958,
+                  "mapped_schedule_validated": true,
+                  "offered": 1253176,
+                  "producer_completion": {
+                    "absolute_nanoseconds": 2251057915425420,
+                    "relative_picoseconds": 10316848478000,
+                    "status": 0
+                  },
+                  "producer_wait_polls": 10948302,
+                  "source_horizon_ticks": 1000000000000,
+                  "source_origin_ticks": 0
+                }
+              ]
+            }
+          },
+          "stop": 14,
+          "worker_mappings": [
+            {
+              "affinity_request": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "after_touch": {
+                "affinity": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "affinity_cpu_count": 1,
+                "current_cpu": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "faults": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "major_faults": 0,
+                "minor_faults": 15192,
+                "requested_cpu_in_affinity": true,
+                "thread_id": {
+                  "error_number": 0,
+                  "return_value": 479650
+                }
+              },
+              "base_page_bytes": {
+                "error_number": 0,
+                "return_value": 4096
+              },
+              "before_touch": {
+                "affinity": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "affinity_cpu_count": 1,
+                "current_cpu": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "faults": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "major_faults": 0,
+                "minor_faults": 511,
+                "requested_cpu_in_affinity": true,
+                "thread_id": {
+                  "error_number": 0,
+                  "return_value": 479650
+                }
+              },
+              "binding": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "cleanup_attempted": true,
+              "lock": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "mapping": {
+                "address": 133019640426496,
+                "error_number": 0
+              },
+              "no_huge_pages": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "prefaulted_pages": 14681,
+              "read_only": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "requested": {
+                "bytes": 60133376,
+                "owner_cpu": 0,
+                "requested_node": 0,
+                "verified_base_page_bytes": 4096
+              },
+              "stop": 10,
+              "unlock": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "unmap": {
+                "error_number": 0,
+                "return_value": 0
+              }
+            },
+            {
+              "affinity_request": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "after_touch": {
+                "affinity": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "affinity_cpu_count": 1,
+                "current_cpu": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "faults": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "major_faults": 0,
+                "minor_faults": 631868,
+                "requested_cpu_in_affinity": true,
+                "thread_id": {
+                  "error_number": 0,
+                  "return_value": 479650
+                }
+              },
+              "base_page_bytes": {
+                "error_number": 0,
+                "return_value": 4096
+              },
+              "before_touch": {
+                "affinity": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "affinity_cpu_count": 1,
+                "current_cpu": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "faults": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "major_faults": 0,
+                "minor_faults": 15192,
+                "requested_cpu_in_affinity": true,
+                "thread_id": {
+                  "error_number": 0,
+                  "return_value": 479650
+                }
+              },
+              "binding": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "cleanup_attempted": true,
+              "lock": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "mapping": {
+                "address": 133012409925632,
+                "error_number": 0
+              },
+              "no_huge_pages": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "prefaulted_pages": 616676,
+              "read_only": null,
+              "requested": {
+                "bytes": 2525904896,
+                "owner_cpu": 0,
+                "requested_node": 0,
+                "verified_base_page_bytes": 4096
+              },
+              "stop": 10,
+              "unlock": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "unmap": {
+                "error_number": 0,
+                "return_value": 0
+              }
+            },
+            {
+              "affinity_request": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "after_touch": {
+                "affinity": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "affinity_cpu_count": 1,
+                "current_cpu": {
+                  "error_number": 0,
+                  "return_value": 1
+                },
+                "faults": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "major_faults": 0,
+                "minor_faults": 470360,
+                "requested_cpu_in_affinity": true,
+                "thread_id": {
+                  "error_number": 0,
+                  "return_value": 479651
+                }
+              },
+              "base_page_bytes": {
+                "error_number": 0,
+                "return_value": 4096
+              },
+              "before_touch": {
+                "affinity": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "affinity_cpu_count": 1,
+                "current_cpu": {
+                  "error_number": 0,
+                  "return_value": 1
+                },
+                "faults": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "major_faults": 0,
+                "minor_faults": 511,
+                "requested_cpu_in_affinity": true,
+                "thread_id": {
+                  "error_number": 0,
+                  "return_value": 479651
+                }
+              },
+              "binding": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "cleanup_attempted": true,
+              "lock": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "mapping": {
+                "address": 133016031227904,
+                "error_number": 0
+              },
+              "no_huge_pages": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "prefaulted_pages": 469849,
+              "read_only": null,
+              "requested": {
+                "bytes": 1924501504,
+                "owner_cpu": 1,
+                "requested_node": 0,
+                "verified_base_page_bytes": 4096
+              },
+              "stop": 10,
+              "unlock": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "unmap": {
+                "error_number": 0,
+                "return_value": 0
+              }
+            }
+          ],
+          "worker_stacks": [
+            {
+              "after_populate": {
+                "affinity": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "affinity_cpu_count": 1,
+                "current_cpu": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "faults": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "major_faults": 0,
+                "minor_faults": 511,
+                "requested_cpu_in_affinity": true,
+                "thread_id": {
+                  "error_number": 0,
+                  "return_value": 479650
+                }
+              },
+              "base_page_bytes": {
+                "error_number": 0,
+                "return_value": 4096
+              },
+              "before_populate": {
+                "affinity": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "affinity_cpu_count": 1,
+                "current_cpu": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "faults": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "major_faults": 0,
+                "minor_faults": 1,
+                "requested_cpu_in_affinity": true,
+                "thread_id": {
+                  "error_number": 0,
+                  "return_value": 479650
+                }
+              },
+              "binding": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "cleanup_attempted": true,
+              "guard": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "lock": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "mapping": {
+                "address": 133020458663936,
+                "error_number": 0
+              },
+              "minimum_stack_bytes": {
+                "error_number": 0,
+                "return_value": 16384
+              },
+              "no_huge_pages": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "populate": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "requested": {
+                "bytes": 2097152,
+                "owner_cpu": 0,
+                "requested_node": 0,
+                "verified_base_page_bytes": 4096
+              },
+              "stop": 11,
+              "thread": {
+                "attribute_affinity": 0,
+                "attribute_destroy": 0,
+                "attribute_guard": 0,
+                "attribute_init": 0,
+                "attribute_stack": 0,
+                "create": 0,
+                "join": 0
+              },
+              "unlock": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "unmap": {
+                "error_number": 0,
+                "return_value": 0
+              }
+            },
+            {
+              "after_populate": {
+                "affinity": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "affinity_cpu_count": 1,
+                "current_cpu": {
+                  "error_number": 0,
+                  "return_value": 1
+                },
+                "faults": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "major_faults": 0,
+                "minor_faults": 511,
+                "requested_cpu_in_affinity": true,
+                "thread_id": {
+                  "error_number": 0,
+                  "return_value": 479651
+                }
+              },
+              "base_page_bytes": {
+                "error_number": 0,
+                "return_value": 4096
+              },
+              "before_populate": {
+                "affinity": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "affinity_cpu_count": 1,
+                "current_cpu": {
+                  "error_number": 0,
+                  "return_value": 1
+                },
+                "faults": {
+                  "error_number": 0,
+                  "return_value": 0
+                },
+                "major_faults": 0,
+                "minor_faults": 1,
+                "requested_cpu_in_affinity": true,
+                "thread_id": {
+                  "error_number": 0,
+                  "return_value": 479651
+                }
+              },
+              "binding": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "cleanup_attempted": true,
+              "guard": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "lock": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "mapping": {
+                "address": 133020456562688,
+                "error_number": 0
+              },
+              "minimum_stack_bytes": {
+                "error_number": 0,
+                "return_value": 16384
+              },
+              "no_huge_pages": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "populate": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "requested": {
+                "bytes": 2097152,
+                "owner_cpu": 1,
+                "requested_node": 0,
+                "verified_base_page_bytes": 4096
+              },
+              "stop": 11,
+              "thread": {
+                "attribute_affinity": 0,
+                "attribute_destroy": 0,
+                "attribute_guard": 0,
+                "attribute_init": 0,
+                "attribute_stack": 0,
+                "create": 0,
+                "join": 0
+              },
+              "unlock": {
+                "error_number": 0,
+                "return_value": 0
+              },
+              "unmap": {
+                "error_number": 0,
+                "return_value": 0
+              }
+            }
+          ]
+        },
+        "phase18_authority": false,
+        "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+        "program_scope_sha256": "4d0ddac91ec96bb7038f2903b965a2f1a785b63b108b5b05e645742ac8dcc0c2",
+        "schema_version": "cpu-prefetch-stage17-s180-capture-checkpoint/1",
+        "scientific_validity": "NOT_ASSESSED",
+        "session_id": "S180-D369-1-SESSION",
+        "shared_data_still_family_owned": true
+      },
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/working/bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6/s180-e178-checkpoint.json",
+      "sha256": "b31986c0a17e2c413327716f624abd4517f305f2ebc467db589a3b376b57ba5f",
+      "size_bytes": 15490
+    },
+    "s180-parent-bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6-e178.json": {
+      "document": {
+        "broker_cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 470433,
+            "local_pid": 470433,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              470433
+            ],
+            "nspid": [
+              470433
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 470433,
+            "visible_pid": 470433
+          },
+          "process_group_gone": true,
+          "returncode": 0,
+          "terminal_cleanup_outcome": "NORMAL_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "broker_processes": 25,
+        "checkpoint": {
+          "file_name": "s180-e178-checkpoint.json",
+          "sha256": "b31986c0a17e2c413327716f624abd4517f305f2ebc467db589a3b376b57ba5f",
+          "size_bytes": 15490
+        },
+        "custody_receipt": {
+          "file_name": "s180-e178-archive-custody.json",
+          "sha256": "de8305f30e4df40060dfb1adb6c0ab35da77b6fa34e76c19bb9577d33367db0d",
+          "size_bytes": 7330
+        },
+        "custody_registration": {
+          "file_name": "0000000000093197.json",
+          "sha256": "2e30989b9f17da40cac164bc9888d5e741122dec03a7ae42af2606ab13d5ec9e",
+          "size_bytes": 669
+        },
+        "execution_authority": false,
+        "execution_ordinal": 178,
+        "phase18_authority": false,
+        "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+        "platform_guard": {
+          "after_capture": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "AFTER_CAPTURE",
+            "execution_authority": false,
+            "execution_ordinal": 178,
+            "observed_monotonic_ns": 2251024791770482,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          },
+          "before_release": {
+            "approval_sha256": "5ca1d5e2f742606f171a8bec35c20cb5a02ed1d9bd59b0157d722e7e43506019",
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "boundary": "BEFORE_RELEASE",
+            "execution_authority": false,
+            "execution_ordinal": 178,
+            "observed_monotonic_ns": 2251164285657205,
+            "observed_value": 0,
+            "owner_sha256": "a677d19bd3641b714812d67a69f9ef6591e40d2052c50f3c8bb63dffdfb4a40b",
+            "requested_value": 0,
+            "verified": true
+          }
+        },
+        "request_sha256": "eeb311018ad645900f0c5266ef74ec1a339ec9bfc97dc4e7de8083590aa9f853",
+        "schema_version": "cpu-prefetch-stage17-s180-parent-custody/1",
+        "scientific_validity": "NOT_ASSESSED",
+        "status": "ARCHIVED_AND_RELEASED"
+      },
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/metadata/s180-parent-bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6-e178.json",
+      "sha256": "a7af533de42a54c4789e0d184f9014286096d1e32b954441f8a3991f60dc5fcd",
+      "size_bytes": 2220
+    }
+  },
+  "observed_at_utc": "2026-11-28T08:28:19.062186+00:00",
+  "raw_payload_read": false
+}

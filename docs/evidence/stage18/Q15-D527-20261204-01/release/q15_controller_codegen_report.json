@@ -1,0 +1,66 @@
+{
+  "schema_version": "cpu-prefetch-q15-controller-codegen/1",
+  "profile_id": "Q15-R-STATIC-CONTROLLER-v1",
+  "scope": "fixed graph and no-retry controller structure only; fake backend, no stand access, qualification execution, or performance claim",
+  "binary": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_q15_controller_codegen_probe",
+    "sha256": "7f6e5504a3896b3584ac27b74d399aba77a516eb14c1ff516b598dbdd0c9a0d4"
+  },
+  "mutant": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-d527/cpu_prefetch_q15_controller_codegen_mutant",
+    "sha256": "57edc16725da317e9db43062cf26ea3ba95c32975ee11b152ae27e7ad21eb9b6"
+  },
+  "rule_set": {
+    "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-d527/tools/check_q15_controller_codegen.py",
+    "sha256": "508710e84a74828dd6ca6d569572f575a41ff2ed0eab5c0a51d0ec618f401275"
+  },
+  "tools": {
+    "GNU_OBJDUMP": {
+      "status": "PASS",
+      "path": "/usr/bin/objdump",
+      "version": "GNU Binutils 2.47",
+      "controller": {
+        "status": "PASS",
+        "indirect_run_step_call_sites": 1,
+        "direct_system_calls": 0,
+        "body_sha256": "3619693b739f4907e78e44e068f53de85fc1ae92f6f39f7adf47a9eb437b0a36"
+      },
+      "retry_mutant": {
+        "status": "EXPECTED_REJECTION",
+        "reason": "cpu_prefetch_q15_controller_retry_mutant must contain exactly one virtual run_step call site; observed=['*0x10(%rax)', '*0x10(%rax)']",
+        "body_sha256": "26a740e613e2ef65ce2838ae422d421743d52d7b59caf3e0412ae5fb220b7b5c"
+      }
+    },
+    "LLVM_OBJDUMP": {
+      "status": "PASS",
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/llvm-objdump",
+      "version": "LLVM 22.1.6",
+      "controller": {
+        "status": "PASS",
+        "indirect_run_step_call_sites": 1,
+        "direct_system_calls": 0,
+        "body_sha256": "eac18a58ef66aa040cae56d830ec6dc370c2871806f91e41703b669daf8a1f5d"
+      },
+      "retry_mutant": {
+        "status": "EXPECTED_REJECTION",
+        "reason": "cpu_prefetch_q15_controller_retry_mutant must contain exactly one virtual run_step call site; observed=['*0x10(%rax)', '*0x10(%rax)']",
+        "body_sha256": "be0afd91558d014c16afb31d817da27ec4a664bafd77efefef3b3c6a9992284e"
+      }
+    }
+  },
+  "source_contract": {
+    "status": "PASS",
+    "graph_steps": 15,
+    "run_step_source_sites": 1,
+    "header": {
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-d527/include/cpu_prefetch/qualification/q15_controller.hpp",
+      "sha256": "2b58f48dda6c76dc8eefb917f1bf9670f03f2578638f1ab06f2c84e5669698de"
+    },
+    "source": {
+      "path": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-d527/src/qualification/q15_controller.cpp",
+      "sha256": "6e1d5f3b0b4fedb10ef1f91b7fbe3e5fde53bf070ad8ff7695be491c3618e50f"
+    }
+  },
+  "status": "PASS",
+  "missing_tools": []
+}

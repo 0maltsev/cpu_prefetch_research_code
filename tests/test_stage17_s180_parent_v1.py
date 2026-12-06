@@ -31,6 +31,7 @@ class ParentTests(unittest.TestCase):
 
     def setUp(self):
         self.f=fixtures.S180BrokerTests()
+        self.f.store_class=parent.stores.ProgramStore
         self.f.encoder=self.encoder;self.f.channel_fixture=self.channel_fixture
         self.f.reserve_before_admission=True
         self.f.setUp();self.addCleanup(self.f.doCleanups)
@@ -250,6 +251,26 @@ class ParentTests(unittest.TestCase):
         with self.assertRaisesRegex(parent.ParentError,'another admitted family'):
             fixture.exchange(constructor_changes=dict(platform_guard=guard))
         self.assertFalse(list((fixture.f.root/'archives').iterdir()))
+
+    def test_expiry_after_final_guard_retains_receipt_and_never_acknowledges(self):
+        fixture,guard,_=self.guarded_fixture()
+        checked=guard.check
+        actual_clock=time.monotonic_ns
+        calls=[]
+        def delayed(**args):
+            result=checked(**args);calls.append(args['boundary'])
+            if len(calls)==3:
+                samples=iter([fixture.f.deadline+1])
+                patch=mock.patch.object(parent.time,'monotonic_ns',
+                    side_effect=lambda:next(samples,actual_clock()))
+                patch.start();self.addCleanup(patch.stop)
+            return result
+        with mock.patch.object(guard,'check',side_effect=delayed):
+            with self.assertRaisesRegex(parent.ParentError,'final platform guard exceeded original archive deadline'):
+                fixture.exchange(constructor_changes=dict(platform_guard=guard))
+        self.assertEqual(calls,['AFTER_CAPTURE','BEFORE_RELEASE','BEFORE_RELEASE'])
+        self.assertTrue(list((fixture.f.root/'metadata').glob('s180-parent-*-e0.json')))
+        self.assertTrue(list((fixture.f.root/'archives').iterdir()))
 
 
 if __name__=='__main__':

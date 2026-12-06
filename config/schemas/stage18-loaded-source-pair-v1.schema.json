@@ -1,0 +1,160 @@
+{
+  "$id": "https://cpu-prefetch.invalid/schemas/stage18-loaded-source-pair-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "D414 cold pair structural loading only; parent separately proves provenance. No worker or hardware authority.",
+  "properties": {
+    "accepted_generation_verified": {
+      "const": false
+    },
+    "block_ordinal": {
+      "maximum": 7,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "context_ordinal": {
+      "maximum": 17,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "declaration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "execution_authority": {
+      "const": false
+    },
+    "hardware_access_performed": {
+      "const": false
+    },
+    "native_capture_plan_prepared": {
+      "const": false
+    },
+    "native_request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "owned_deadline_vectors_created": {
+      "const": true
+    },
+    "phase18_authority": {
+      "const": false
+    },
+    "schema_version": {
+      "const": "cpu-prefetch-stage18-loaded-source-pair/1"
+    },
+    "source_bank_report_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "canonical_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "first_deadline": {
+            "anyOf": [
+              {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "horizon_ticks": {
+            "maximum": 18446744073709551615,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "last_deadline": {
+            "anyOf": [
+              {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "loaded_count": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "offered_count": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "origin_ticks": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "original_descriptor_offset": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "phase": {
+            "enum": [
+              "warmup",
+              "measurement"
+            ]
+          },
+          "source_ordinal": {
+            "maximum": 287,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "source_ordinal",
+          "phase",
+          "artifact_id",
+          "canonical_sha256",
+          "offered_count",
+          "origin_ticks",
+          "horizon_ticks",
+          "loaded_count",
+          "first_deadline",
+          "last_deadline",
+          "original_descriptor_offset"
+        ],
+        "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "native_request_sha256",
+    "declaration_sha256",
+    "source_bank_report_sha256",
+    "block_ordinal",
+    "context_ordinal",
+    "sources",
+    "owned_deadline_vectors_created",
+    "accepted_generation_verified",
+    "native_capture_plan_prepared",
+    "hardware_access_performed",
+    "execution_authority",
+    "phase18_authority"
+  ],
+  "type": "object"
+}

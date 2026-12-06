@@ -1,0 +1,118 @@
+{
+  "attempts_started": 179,
+  "checkpoint_count": 179,
+  "clock-qualification/completion.json": {
+    "clock_pairs_qualified": true,
+    "completed_monotonic_ns": 2227040627671682
+  },
+  "durable_custody_receipts": 179,
+  "durable_parent_receipts": 179,
+  "latest_attempt": {
+    "cell_ordinal": 80,
+    "deadline_monotonic_ns": 2251254814287838,
+    "execution_ordinal": 178,
+    "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+    "retry_allowed": false,
+    "run_id": "CPU-PREFETCH-V5-D310-S180-1:C080:R000",
+    "schema_version": "cpu-prefetch-stage17-s180-run-attempt/1",
+    "session_id": "S180-D369-1-SESSION"
+  },
+  "latest_checkpoint_native_complete": true,
+  "latest_custody_bytes": 7330,
+  "latest_custody_seconds_ago": 39761.51620974,
+  "latest_custody_summary": {
+    "execution_ordinal": 178,
+    "scientific_validity": "NOT_ASSESSED"
+  },
+  "latest_setting": {
+    "cell_ordinal": 80,
+    "execution_ordinal": 178,
+    "load_level": "L075",
+    "package": "R2",
+    "placement": "NEAR",
+    "requested_hardware_state": "H0",
+    "working_set_class": "BEYOND_LLC"
+  },
+  "launch_terminal": {
+    "acknowledged_captures": 178,
+    "attempt": {
+      "file_name": "s180-parent-attempt-bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6.json",
+      "sha256": "2cc996d19b3fac55403a99d97ab5ae22408cf089c98e20e5c0d3e744e968163e",
+      "size_bytes": 1623
+    },
+    "attempt_file_name": "s180-parent-attempt-bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6.json",
+    "automatic_retries": 0,
+    "console_hex": "",
+    "environment_restoration": {
+      "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+      "compaction_restoration_verified": true,
+      "cpu_isolation_restoration_verified": true,
+      "errors": [],
+      "hardware_restoration_verified": true,
+      "maintenance_restoration_verified": true,
+      "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+      "schema_version": "cpu-prefetch-stage17-s180-environment-restoration/2"
+    },
+    "environment_restoration_failure": null,
+    "execution_authority": false,
+    "failure": "original archive deadline expired before acknowledgement",
+    "native_child_rlimits_verified": true,
+    "native_cleanup": {
+      "cleanup_deadline_overrun": false,
+      "cleanup_diagnostics": [],
+      "descendants_detected_after_leader_exit": false,
+      "leader_reaped": true,
+      "leader_wait_timed_out": false,
+      "maximum_descendant_count": 0,
+      "namespace_snapshot": {
+        "local_pgid": 470433,
+        "local_pid": 470433,
+        "namespace_inode": "4026531836",
+        "nspgid": [
+          470433
+        ],
+        "nspid": [
+          470433
+        ],
+        "procfs_namespace_inode": "4026531836",
+        "visible_pgid": 470433,
+        "visible_pid": 470433
+      },
+      "process_group_gone": true,
+      "returncode": -9,
+      "terminal_cleanup_outcome": "SIGTERM_LEADER_REAPED_GROUP_QUIESCENT"
+    },
+    "native_partition_placement_verified": true,
+    "native_pid": 472413,
+    "native_result": null,
+    "native_spawned": true,
+    "native_start_ticks": 222722544,
+    "phase18_authority": false,
+    "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+    "quarantined": false,
+    "request_sha256": "eeb311018ad645900f0c5266ef74ec1a339ec9bfc97dc4e7de8083590aa9f853",
+    "requested_native_limits": {
+      "cleanup_reserve_ns": 120000000000,
+      "max_console_bytes": 16384,
+      "native_address_space_bytes": 68719476736,
+      "native_file_bytes": 2199023255552,
+      "native_memlock_bytes": 68719476736,
+      "native_open_files": 1024,
+      "post_native_reserve_ns": 7200000000000
+    },
+    "schema_version": "cpu-prefetch-stage17-s180-launch-terminal/1",
+    "scientific_validity": "NOT_ASSESSED",
+    "status": "STOPPED"
+  },
+  "native_acknowledged_lower_bound": 178,
+  "observed_at_utc": "2026-11-28T08:26:13.049482+00:00",
+  "plan_sha256": "bbaaa8b5201f27221361566929bd6e89ad792706fe2fbd94f2d92bd435df1ef6",
+  "planned_captures": 180,
+  "q15-qualification/terminal.json": {
+    "automatic_retries": 0,
+    "clock_and_q15_evidence_complete": true,
+    "completed_monotonic_ns": 2227046392915523,
+    "failure": null,
+    "status": "Q15_RW_VERIFIED"
+  }
+}

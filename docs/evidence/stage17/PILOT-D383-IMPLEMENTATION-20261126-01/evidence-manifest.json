@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "32d42510ca538be27494a52187a9757ff4f2fb8b486078b4a43f66147206b255",
+      "size_bytes": 4634
+    },
+    {
+      "path": "d383-affected-tests.log",
+      "sha256": "4ccb8e4622af746e74841fae49038975b9dd57902c475e4e5db9516761a73988",
+      "size_bytes": 6778
+    },
+    {
+      "path": "d383-chain-probe.py",
+      "sha256": "f13f48883a11100c4b8dc3fc0e596923a45e5e23d89e24aed7b58c489d23ac17",
+      "size_bytes": 4582
+    },
+    {
+      "path": "d383-complete-probes-final.json",
+      "sha256": "871dc1d90467e6bce697f049df2079fbf59dd70689dbb27cf25162a3baef7035",
+      "size_bytes": 9571
+    },
+    {
+      "path": "d383-complete-probes.json",
+      "sha256": "9248887ec840af868a0a59a23078e1d033bd849f688d68d8966e073d78872814",
+      "size_bytes": 1188
+    },
+    {
+      "path": "d383-final-contract-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "d383-final-handoff-tests.log",
+      "sha256": "e7fa51c9cdb78f572a7906c01e1e324217fad06903207def047a1e4b33a4db37",
+      "size_bytes": 686
+    },
+    {
+      "path": "d383-final-history-tests.log",
+      "sha256": "efc0d6214727b491b5fef1a3cdd33f04ba0158671f9516ad674b578964452a22",
+      "size_bytes": 830
+    },
+    {
+      "path": "d383-final-tests.log",
+      "sha256": "74ab1ba6e4ff068a0f1389b9c25bcf1e6b7d9a46050972554556dc3594974636",
+      "size_bytes": 3543
+    },
+    {
+      "path": "d383-probe-initial-errors.txt",
+      "sha256": "38a752889123688d529e6577cc707e52dc050c4366f89a2d2f6c76f93bad1b22",
+      "size_bytes": 925
+    },
+    {
+      "path": "d383-probe-second-errors.txt",
+      "sha256": "683ab9489ba1ba69c0aa0fb700745cb13e97786678b4d51c8c49d770aa860909",
+      "size_bytes": 1750
+    },
+    {
+      "path": "d383-programme-profile.json",
+      "sha256": "fdfab78989ee969153f70ea289ad7f800a3b086bd7ba7b13b43b707cb13dcfa4",
+      "size_bytes": 5551
+    },
+    {
+      "path": "d383-programme-profile.py",
+      "sha256": "002c5e14ddbf18607969a5ed0059a93a385d732efdbfbbe1639d72296646eee5",
+      "size_bytes": 2702
+    },
+    {
+      "path": "d383-run-probes.py",
+      "sha256": "1ebee70ae678981b298284b4ebad56b673939a4e923bcd787e6ab3437b9e2f5b",
+      "size_bytes": 767
+    }
+  ],
+  "software_only": true,
+  "stage17_complete": false
+}

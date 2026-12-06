@@ -1,0 +1,42 @@
+{
+  "check": {
+    "budget_sha256": "587900693e7ba21a486c9275ece40882fb6413d203e95421ed2753ead1e43e57",
+    "execution_authority": false,
+    "operational_window_started": false,
+    "profile_sha256": "6c4f54286fa281dba5c72b7a318e1af53944c7ad890e6ba858c0dc4825856b59",
+    "schema_version": "cpu-prefetch-stage18-demo-fixed-service/1",
+    "status": "CHECKED_NO_WINDOW"
+  },
+  "journal": [
+    {
+      "MESSAGE": "{\"budget_sha256\": \"587900693e7ba21a486c9275ece40882fb6413d203e95421ed2753ead1e43e57\", \"execution_authority\": false, \"operational_window_started\": false, \"profile_sha256\": \"6c4f54286fa281dba5c72b7a318e1af53944c7ad890e6ba858c0dc4825856b59\", \"schema_version\": \"cpu-prefetch-stage18-demo-fixed-service/1\", \"status\": \"CHECKED_NO_WINDOW\"}",
+      "PRIORITY": "6",
+      "SYSLOG_FACILITY": "3",
+      "SYSLOG_IDENTIFIER": "python3.14",
+      "_BOOT_ID": "4c08cd05b36249ddb37f629e9c7ad79a",
+      "_CAP_EFFECTIVE": "1ffffffffff",
+      "_CMDLINE": "/usr/bin/python3.14 -B /opt/cpu-prefetch-stage18-demo-01/stage18_demo_service_v1.py check --profile-sha256 6c4f54286fa281dba5c72b7a318e1af53944c7ad890e6ba858c0dc4825856b59",
+      "_COMM": "python3.14",
+      "_EXE": "/usr/bin/python3.14",
+      "_GID": "0",
+      "_HOSTNAME": "cpu-prefetch-v5",
+      "_MACHINE_ID": "cbd480f127f6e7cb730f3daa6ad74d62",
+      "_PID": "558739",
+      "_RUNTIME_SCOPE": "system",
+      "_STREAM_ID": "8669632da7064556b633540d9049651d",
+      "_SYSTEMD_CGROUP": "/cpu-prefetch-stage18-demo-operator-01.service",
+      "_SYSTEMD_INVOCATION_ID": "16848838f9c444f5bd8f7e3369b86575",
+      "_SYSTEMD_SLICE": "-.slice",
+      "_SYSTEMD_UNIT": "cpu-prefetch-stage18-demo-operator-01.service",
+      "_TRANSPORT": "stdout",
+      "_UID": "0",
+      "__CURSOR": "s=0bcba2d692ef44f99f78341a2ccae04f;i=59f01;b=4c08cd05b36249ddb37f629e9c7ad79a;m=27123b5f208;t=661adacf75106;x=7dec5f999224055b",
+      "__MONOTONIC_TIMESTAMP": "2684953686536",
+      "__REALTIME_TIMESTAMP": "1796248419389702",
+      "__SEQNUM": "368385",
+      "__SEQNUM_ID": "0bcba2d692ef44f99f78341a2ccae04f"
+    }
+  ],
+  "scientific_measurements": 0,
+  "unit": "OnSuccess=\nOnFailure=\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlPID=0\nResult=success\nExecMainCode=0\nExecMainStatus=0\n"
+}

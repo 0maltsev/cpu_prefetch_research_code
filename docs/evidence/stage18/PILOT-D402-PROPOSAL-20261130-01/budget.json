@@ -1,0 +1,655 @@
+{
+  "assumptions": [
+    "one historical capture per context, not all180 treatments or future long windows",
+    "source counts and old run-ID widths scaled linearly; consumer budgeted at all offered events",
+    "control growth and old representative source costs are unqualified analogies",
+    "wrappers, custody/index, filesystem charges and full operational costs are not complete",
+    "no compression concurrency or actual all-in campaign ETA inferred",
+    "scientific adequacy/LOO review and final repetition counts unresolved"
+  ],
+  "capacity_snapshot_sha256": "24b0836499c33f382dd7818f0810cc11b6a42862566ab10ce54128e2babc9792",
+  "conditional_fixed_control_bytes_per_block": {
+    "denominator": 1,
+    "numerator": 435825866
+  },
+  "conditional_no_loss_primary_canonical_bytes_per_block": {
+    "denominator": 1,
+    "numerator": 3451423009520
+  },
+  "conditional_proportional_control_bytes_per_block": {
+    "denominator": 1,
+    "numerator": 5582148793
+  },
+  "conditional_shared_source_bytes_per_block": {
+    "denominator": 1,
+    "numerator": 4010201003
+  },
+  "counts_or_horizons_activated": false,
+  "d392_custody_proof_summary_sha256": "ad46822aaf579a0df13fd06154d7959f9fc247097995fd85c59c1e9bbff41204",
+  "d392_full_proof_cost_is_production_eta": false,
+  "execution_authority": false,
+  "illustrative_available_archive_bytes": 5127116759040,
+  "overlapping_tail_variance_algebra_synthetic_cases": 9,
+  "phase18_authority": false,
+  "pilot_captures": 1440,
+  "pilot_serial_d392_full_proof_seconds_analogy": {
+    "denominator": 1736234681250000,
+    "numerator": 10651693267687975363313
+  },
+  "pilot_windows_and_recovery_hours_lower_bound": {
+    "denominator": 45,
+    "numerator": 1201
+  },
+  "profiles": [
+    {
+      "conditional_no_loss_primary_bytes_per_block": {
+        "denominator": 237518621804369270278589886378597,
+        "numerator": 54785490376865113319467737446939650943326640
+      },
+      "conditional_primary_compression_call_ns_per_block": {
+        "denominator": 237518621804369270278589886378597,
+        "numerator": 5322034531647348282895980129061030288486636150
+      },
+      "level": 7
+    },
+    {
+      "conditional_no_loss_primary_bytes_per_block": {
+        "denominator": 237518621804369270278589886378597,
+        "numerator": 53491032524997177293500998107247243742660540
+      },
+      "conditional_primary_compression_call_ns_per_block": {
+        "denominator": 7197533994071796069048178375109,
+        "numerator": 217618222636351816691653467489958872283415500
+      },
+      "level": 9
+    }
+  ],
+  "proposal_sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+  "scenarios": [
+    {
+      "arithmetic_fits": true,
+      "conditional_archive_ceiling_bytes": 1922000107505,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": 3205116651535,
+      "illustrative_main_blocks": 0,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 593796554510923175696474715946492500000,
+        "numerator": 106440690632946965657919602581220605769732723
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 96080
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": true,
+      "conditional_archive_ceiling_bytes": 2106526238418,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": 3020590520622,
+      "illustrative_main_blocks": 0,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 10,
+        "numerator": 11
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 593796554510923175696474715946492500000,
+        "numerator": 106440690632946965657919602581220605769732723
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 96080
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": true,
+      "conditional_archive_ceiling_bytes": 2383315434789,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": 2743801324251,
+      "illustrative_main_blocks": 0,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 4,
+        "numerator": 5
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 593796554510923175696474715946492500000,
+        "numerator": 106440690632946965657919602581220605769732723
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 96080
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 6727000376265,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -1599883617225,
+      "illustrative_main_blocks": 20,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 1187593109021846351392949431892985000000,
+        "numerator": 745084834430628759605437218068544240388129061
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 336280
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 7372841834462,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -2245725075422,
+      "illustrative_main_blocks": 20,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 10,
+        "numerator": 11
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 1187593109021846351392949431892985000000,
+        "numerator": 745084834430628759605437218068544240388129061
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 336280
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 8341604021759,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -3214487262719,
+      "illustrative_main_blocks": 20,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 4,
+        "numerator": 5
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 1187593109021846351392949431892985000000,
+        "numerator": 745084834430628759605437218068544240388129061
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 336280
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 9129500510645,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -4002383751605,
+      "illustrative_main_blocks": 30,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 125009800949668036988731519146630000000,
+        "numerator": 106440690632946965657919602581220605769732723
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 456380
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 10005999632484,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -4878882873444,
+      "illustrative_main_blocks": 30,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 10,
+        "numerator": 11
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 125009800949668036988731519146630000000,
+        "numerator": 106440690632946965657919602581220605769732723
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 456380
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 11320748315244,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -6193631556204,
+      "illustrative_main_blocks": 30,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 4,
+        "numerator": 5
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 125009800949668036988731519146630000000,
+        "numerator": 106440690632946965657919602581220605769732723
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 456380
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 11532000645025,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -6404883885985,
+      "illustrative_main_blocks": 40,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 98966092418487195949412452657748750000,
+        "numerator": 106440690632946965657919602581220605769732723
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 576480
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 12639157430506,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -7512040671466,
+      "illustrative_main_blocks": 40,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 10,
+        "numerator": 11
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 98966092418487195949412452657748750000,
+        "numerator": 106440690632946965657919602581220605769732723
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 576480
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 14299892608729,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -9172775849689,
+      "illustrative_main_blocks": 40,
+      "level": 7,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 4,
+        "numerator": 5
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 98966092418487195949412452657748750000,
+        "numerator": 106440690632946965657919602581220605769732723
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 576480
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": true,
+      "conditional_archive_ceiling_bytes": 1878400735227,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": 3248716023813,
+      "illustrative_main_blocks": 0,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 1799383498517949017262044593777250000,
+        "numerator": 435236445272703633383306934979917744566831
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 96080
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": true,
+      "conditional_archive_ceiling_bytes": 2058566928913,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": 3068549830127,
+      "illustrative_main_blocks": 0,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 10,
+        "numerator": 11
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 1799383498517949017262044593777250000,
+        "numerator": 435236445272703633383306934979917744566831
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 96080
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": true,
+      "conditional_archive_ceiling_bytes": 2328816219441,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": 2798300539599,
+      "illustrative_main_blocks": 0,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 4,
+        "numerator": 5
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 1799383498517949017262044593777250000,
+        "numerator": 435236445272703633383306934979917744566831
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 96080
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 6574402573293,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -1447285814253,
+      "illustrative_main_blocks": 20,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 3598766997035898034524089187554500000,
+        "numerator": 3046655116908925433683148544859424211967817
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 336280
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 7204984251193,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -2077867492153,
+      "illustrative_main_blocks": 20,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 10,
+        "numerator": 11
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 3598766997035898034524089187554500000,
+        "numerator": 3046655116908925433683148544859424211967817
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 336280
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 8150856768044,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -3023740009004,
+      "illustrative_main_blocks": 20,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 4,
+        "numerator": 5
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 3598766997035898034524089187554500000,
+        "numerator": 3046655116908925433683148544859424211967817
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 336280
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 8922403492325,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -3795286733285,
+      "illustrative_main_blocks": 30,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 378817578635357687844640967111000000,
+        "numerator": 435236445272703633383306934979917744566831
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 456380
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 9778192912333,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -4651076153293,
+      "illustrative_main_blocks": 30,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 10,
+        "numerator": 11
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 378817578635357687844640967111000000,
+        "numerator": 435236445272703633383306934979917744566831
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 456380
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 11061877042345,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -5934760283305,
+      "illustrative_main_blocks": 30,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 4,
+        "numerator": 5
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 378817578635357687844640967111000000,
+        "numerator": 435236445272703633383306934979917744566831
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 456380
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 11270404411358,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -6143287652318,
+      "illustrative_main_blocks": 40,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 899691749258974508631022296888625000,
+        "numerator": 1305709335818110900149920804939753233700493
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 576480
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 12351401573473,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -7224284814433,
+      "illustrative_main_blocks": 40,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 10,
+        "numerator": 11
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 899691749258974508631022296888625000,
+        "numerator": 1305709335818110900149920804939753233700493
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 576480
+      },
+      "whole_storage_budget_qualified": false
+    },
+    {
+      "arithmetic_fits": false,
+      "conditional_archive_ceiling_bytes": 13972897316646,
+      "conditional_available_archive_bytes": 5127116759040,
+      "conditional_headroom_bytes": -8845780557606,
+      "illustrative_main_blocks": 40,
+      "level": 9,
+      "main_count_scientifically_selected": false,
+      "pilot_blocks": 8,
+      "primary_cost_inflation": {
+        "denominator": 4,
+        "numerator": 5
+      },
+      "single_core_primary_compression_call_seconds_proxy": {
+        "denominator": 899691749258974508631022296888625000,
+        "numerator": 1305709335818110900149920804939753233700493
+      },
+      "total_elapsed_time_estimate_qualified": false,
+      "warmup_measurement_recovery_seconds": {
+        "denominator": 1,
+        "numerator": 576480
+      },
+      "whole_storage_budget_qualified": false
+    }
+  ],
+  "schema_version": "cpu-prefetch-stage18-d402-proposal-budget/1",
+  "scientific_or_resource_admission": false,
+  "source_codec_comparison_sha256": "0fa11fedfc97e388080080549748f89bdb550914fd2791d9f85de70dc71db357",
+  "source_retained_native_report_sha256": "77fff66f912c846bd52601268f1863f1db064a35b0a5da519160ade0047f2401",
+  "window_seconds_per_complete_block": {
+    "denominator": 1,
+    "numerator": 11890
+  },
+  "workspace_scratch_reserve_bytes": 841813590016
+}

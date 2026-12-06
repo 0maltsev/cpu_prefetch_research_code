@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "5502e53c3e8a858556bbbdbe5413d359835e2b33678bcf6ac6ccc7f13e2fcbaf",
+      "size_bytes": 3518
+    },
+    {
+      "path": "d383-check-installed-units.py",
+      "sha256": "26f44326cb97249ab07d4eead4e7d42123c4de1d42719f35acce09a7b298f5ed",
+      "size_bytes": 2588
+    },
+    {
+      "path": "d383-first-health.json",
+      "sha256": "03e591f0a6e6c979b7f1a19097f22f3810484e5f294fad29d5f4da52cf1065d4",
+      "size_bytes": 5350
+    },
+    {
+      "path": "d383-handoff-poll.json",
+      "sha256": "1ed497f62cdc0716cb3a0aa1e12aed4e82804951cf64f3b268259b9068c212c4",
+      "size_bytes": 12520
+    },
+    {
+      "path": "d383-install-units.py",
+      "sha256": "dd4f91fdb00b532f19a9acd3d5276505727e9124da2a7c71823a4ba7e8e523c9",
+      "size_bytes": 3173
+    },
+    {
+      "path": "d383-installed-service.json",
+      "sha256": "847e87da758eeb648b4cfbab2384adc003dad8e7e08a302b8ca58724679ff91c",
+      "size_bytes": 1439
+    },
+    {
+      "path": "d383-installed-units.json",
+      "sha256": "45474b290b1ace095ac91491f259d70d6791bc474b50b61ce505e5792450ce42",
+      "size_bytes": 4173
+    },
+    {
+      "path": "d383-live-detail.json",
+      "sha256": "1387bc64cdfba1c14c2f2f5eb1181a27dc5e680be33fb0044e39f9de8edd9d98",
+      "size_bytes": 3488
+    },
+    {
+      "path": "d383-live-detail.py",
+      "sha256": "6e550f70541dd071a4fdaa6deea7ba907501ffd8dd65787893931be03627e453",
+      "size_bytes": 1416
+    },
+    {
+      "path": "d383-pc-transport-cleanup.json",
+      "sha256": "4295e7aa45ff6e523c1c880a3dd49b996aaa2b34fcc768b9e4addd2c58ccedae",
+      "size_bytes": 980
+    },
+    {
+      "path": "d383-poll.py",
+      "sha256": "2e7defd6115bbef3ff016cd51439ba6836666b33ff15ad81e931dde9137560cf",
+      "size_bytes": 3290
+    },
+    {
+      "path": "d383-preflight-progress.json",
+      "sha256": "16a01dcefc9913dbeb447b07f1bd18b2c95f963e6a976b7493f967e5b348d5d7",
+      "size_bytes": 519
+    },
+    {
+      "path": "d383-preflight-progress.py",
+      "sha256": "575b2985815f49d39d7fe1da0d91727621ee5f204a6348386f0250f77fcc77fc",
+      "size_bytes": 782
+    },
+    {
+      "path": "d383-service-package.json",
+      "sha256": "be667c888e0db992eda20297fc5b745d5a1cd68808e1a5bacbaedeca4e7db168",
+      "size_bytes": 432
+    },
+    {
+      "path": "d383-service-profile.json",
+      "sha256": "019b0046ce5613ca7e2a8a233f63138f5d197883d3f56606acd56b3b1ecded8d",
+      "size_bytes": 12268
+    },
+    {
+      "path": "d383-software-probe-cleanup.json",
+      "sha256": "9eb5ed0465a2146a25e8208fb1927ded491cd5f3f5199d6569c877edac0c3634",
+      "size_bytes": 250
+    },
+    {
+      "path": "d383-stand-preflight.json",
+      "sha256": "96aa309c99c784b2f70aad0d18cb939208985388a1b25692fa2179e125414ee8",
+      "size_bytes": 14907
+    },
+    {
+      "path": "d383-stand-preflight.py",
+      "sha256": "b079915184ef380d67661821c56848230f6cdb5e7b4d54aa038393f0418abfdc",
+      "size_bytes": 2867
+    },
+    {
+      "path": "d383-start-once.json",
+      "sha256": "bde24d9e430b832f3c4ffbd24c19b04bbac56fd2f2904a7aa67c19dee19fe22f",
+      "size_bytes": 1744
+    },
+    {
+      "path": "d383-start-once.py",
+      "sha256": "28412e1cc2c782394f20c25c2bde78003526257b63ca5c1d74bb4d7270950167",
+      "size_bytes": 2435
+    },
+    {
+      "path": "d383-startup-poll.json",
+      "sha256": "8b54996849de8e1501135ec7f0302fbb8c7b1e73bfec29a40fe2c20853d85b94",
+      "size_bytes": 5350
+    },
+    {
+      "path": "d383-window-poll.json",
+      "sha256": "57e66787ba6a92f2d52b954bd2551b1e15972f9ef6dc33bf48e53c2e86f2f4d8",
+      "size_bytes": 7078
+    },
+    {
+      "path": "launch-summary.json",
+      "sha256": "4ec4ef95cfae81d64c77a2678c986694e6515d8f8cff926ec0175574dd0ea5d4",
+      "size_bytes": 1382
+    }
+  ]
+}

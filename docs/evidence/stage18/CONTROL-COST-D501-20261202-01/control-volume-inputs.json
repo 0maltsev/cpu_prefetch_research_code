@@ -1,0 +1,27 @@
+{
+  "execution_authority": false,
+  "files": [
+    {
+      "file_name": "native-json-volume",
+      "sha256": "ba4f9fe637b4fbbe25cf7e4f8f9faf1b4fdec0b6a5a600f13125238709b03ddc",
+      "size_bytes": 120336
+    },
+    {
+      "file_name": "native-json-volume.cpp",
+      "sha256": "af373473ad90c123bab5f73f9315d52bee63cf8b91d1acbb9a902ffff1aea49f",
+      "size_bytes": 3108
+    },
+    {
+      "file_name": "generate_control_volume.py",
+      "sha256": "cc9fdfb2e6a749e661955fa74ce106a021c9a1798710af2eb79d5440953b2f4b",
+      "size_bytes": 5282
+    },
+    {
+      "file_name": "run_control_volume.py",
+      "sha256": "3d1fb624b07c103997b435efd148112ea47b2de0ea87a2ba4b9717d9f9f0d07a",
+      "size_bytes": 9693
+    }
+  ],
+  "kind": "SOFTWARE_CONTROL_COST_PROXY_NO_OBSERVATIONS",
+  "scientific_measurements": 0
+}

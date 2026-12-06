@@ -1,0 +1,221 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 227
+      Start 227: analysis.stage18_worker.Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint
+
+227: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_worker_tests "--gtest_filter=Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint" "--gtest_also_run_disabled_tests"
+227: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+227: Test timeout computed to be: 90
+227: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+227: Note: Google Test filter = Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint
+227: [==========] Running 1 test from 1 test suite.
+227: [----------] Global test environment set-up.
+227: [----------] 1 test from Stage18Worker
+227: [ RUN      ] Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint
+227: [       OK ] Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint (253 ms)
+227: [----------] 1 test from Stage18Worker (253 ms total)
+227: 
+227: [----------] Global test environment tear-down
+227: [==========] 1 test from 1 test suite ran. (253 ms total)
+227: [  PASSED  ] 1 test.
+ 1/10 Test #227: analysis.stage18_worker.Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint ...............   Passed    0.30 sec
+test 228
+      Start 228: analysis.stage18_worker.Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker
+
+228: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_worker_tests "--gtest_filter=Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker" "--gtest_also_run_disabled_tests"
+228: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+228: Test timeout computed to be: 90
+228: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+228: Note: Google Test filter = Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker
+228: [==========] Running 1 test from 1 test suite.
+228: [----------] Global test environment set-up.
+228: [----------] 1 test from Stage18Worker
+228: [ RUN      ] Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker
+228: [       OK ] Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker (1599 ms)
+228: [----------] 1 test from Stage18Worker (1599 ms total)
+228: 
+228: [----------] Global test environment tear-down
+228: [==========] 1 test from 1 test suite ran. (1599 ms total)
+228: [  PASSED  ] 1 test.
+ 2/10 Test #228: analysis.stage18_worker.Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker ............   Passed    1.64 sec
+test 229
+      Start 229: analysis.stage18_worker.Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite
+
+229: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_worker_tests "--gtest_filter=Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite" "--gtest_also_run_disabled_tests"
+229: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+229: Test timeout computed to be: 90
+229: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+229: Note: Google Test filter = Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite
+229: [==========] Running 1 test from 1 test suite.
+229: [----------] Global test environment set-up.
+229: [----------] 1 test from Stage18Worker
+229: [ RUN      ] Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite
+229: [       OK ] Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite (129 ms)
+229: [----------] 1 test from Stage18Worker (129 ms total)
+229: 
+229: [----------] Global test environment tear-down
+229: [==========] 1 test from 1 test suite ran. (129 ms total)
+229: [  PASSED  ] 1 test.
+ 3/10 Test #229: analysis.stage18_worker.Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite ................   Passed    0.16 sec
+test 230
+      Start 230: analysis.stage18_worker.Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation
+
+230: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_worker_tests "--gtest_filter=Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation" "--gtest_also_run_disabled_tests"
+230: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+230: Test timeout computed to be: 90
+230: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+230: Note: Google Test filter = Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation
+230: [==========] Running 1 test from 1 test suite.
+230: [----------] Global test environment set-up.
+230: [----------] 1 test from Stage18Worker
+230: [ RUN      ] Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation
+230: [       OK ] Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation (213 ms)
+230: [----------] 1 test from Stage18Worker (213 ms total)
+230: 
+230: [----------] Global test environment tear-down
+230: [==========] 1 test from 1 test suite ran. (214 ms total)
+230: [  PASSED  ] 1 test.
+ 4/10 Test #230: analysis.stage18_worker.Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation ...............   Passed    0.25 sec
+test 231
+      Start 231: analysis.stage18_worker.Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion
+
+231: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_worker_tests "--gtest_filter=Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion" "--gtest_also_run_disabled_tests"
+231: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+231: Test timeout computed to be: 90
+231: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+231: Note: Google Test filter = Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion
+231: [==========] Running 1 test from 1 test suite.
+231: [----------] Global test environment set-up.
+231: [----------] 1 test from Stage18Worker
+231: [ RUN      ] Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion
+231: [       OK ] Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion (284 ms)
+231: [----------] 1 test from Stage18Worker (284 ms total)
+231: 
+231: [----------] Global test environment tear-down
+231: [==========] 1 test from 1 test suite ran. (284 ms total)
+231: [  PASSED  ] 1 test.
+ 5/10 Test #231: analysis.stage18_worker.Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion ..........   Passed    0.32 sec
+test 232
+      Start 232: analysis.stage18_worker.Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct
+
+232: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_worker_tests "--gtest_filter=Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct" "--gtest_also_run_disabled_tests"
+232: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+232: Test timeout computed to be: 90
+232: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+232: Note: Google Test filter = Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct
+232: [==========] Running 1 test from 1 test suite.
+232: [----------] Global test environment set-up.
+232: [----------] 1 test from Stage18Worker
+232: [ RUN      ] Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct
+232: [       OK ] Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct (225 ms)
+232: [----------] 1 test from Stage18Worker (225 ms total)
+232: 
+232: [----------] Global test environment tear-down
+232: [==========] 1 test from 1 test suite ran. (225 ms total)
+232: [  PASSED  ] 1 test.
+ 6/10 Test #232: analysis.stage18_worker.Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct .................   Passed    0.26 sec
+test 233
+      Start 233: analysis.stage18_worker.Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty
+
+233: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_worker_tests "--gtest_filter=Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty" "--gtest_also_run_disabled_tests"
+233: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+233: Test timeout computed to be: 90
+233: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+233: Note: Google Test filter = Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty
+233: [==========] Running 1 test from 1 test suite.
+233: [----------] Global test environment set-up.
+233: [----------] 1 test from Stage18Worker
+233: [ RUN      ] Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty
+233: [       OK ] Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty (212 ms)
+233: [----------] 1 test from Stage18Worker (212 ms total)
+233: 
+233: [----------] Global test environment tear-down
+233: [==========] 1 test from 1 test suite ran. (213 ms total)
+233: [  PASSED  ] 1 test.
+ 7/10 Test #233: analysis.stage18_worker.Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty ...   Passed    0.25 sec
+test 234
+      Start 234: analysis.stage18_worker.Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry
+
+234: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_worker_tests "--gtest_filter=Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry" "--gtest_also_run_disabled_tests"
+234: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+234: Test timeout computed to be: 90
+234: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+234: Note: Google Test filter = Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry
+234: [==========] Running 1 test from 1 test suite.
+234: [----------] Global test environment set-up.
+234: [----------] 1 test from Stage18Worker
+234: [ RUN      ] Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry
+234: [       OK ] Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry (363 ms)
+234: [----------] 1 test from Stage18Worker (363 ms total)
+234: 
+234: [----------] Global test environment tear-down
+234: [==========] 1 test from 1 test suite ran. (363 ms total)
+234: [  PASSED  ] 1 test.
+ 8/10 Test #234: analysis.stage18_worker.Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry ...........   Passed    0.40 sec
+test 235
+      Start 235: analysis.stage18_worker.Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence
+
+235: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_worker_tests "--gtest_filter=Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence" "--gtest_also_run_disabled_tests"
+235: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+235: Test timeout computed to be: 90
+235: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+235: Note: Google Test filter = Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence
+235: [==========] Running 1 test from 1 test suite.
+235: [----------] Global test environment set-up.
+235: [----------] 1 test from Stage18Worker
+235: [ RUN      ] Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence
+235: [       OK ] Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence (282 ms)
+235: [----------] 1 test from Stage18Worker (282 ms total)
+235: 
+235: [----------] Global test environment tear-down
+235: [==========] 1 test from 1 test suite ran. (283 ms total)
+235: [  PASSED  ] 1 test.
+ 9/10 Test #235: analysis.stage18_worker.Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence .................   Passed    0.32 sec
+test 236
+      Start 236: analysis.stage18_worker.Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline
+
+236: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_pilot_worker_tests "--gtest_filter=Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline" "--gtest_also_run_disabled_tests"
+236: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+236: Test timeout computed to be: 90
+236: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+236: Note: Google Test filter = Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline
+236: [==========] Running 1 test from 1 test suite.
+236: [----------] Global test environment set-up.
+236: [----------] 1 test from Stage18Worker
+236: [ RUN      ] Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline
+236: [       OK ] Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline (199 ms)
+236: [----------] 1 test from Stage18Worker (199 ms total)
+236: 
+236: [----------] Global test environment tear-down
+236: [==========] 1 test from 1 test suite ran. (200 ms total)
+236: [  PASSED  ] 1 test.
+10/10 Test #236: analysis.stage18_worker.Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline ...............   Passed    0.24 sec
+
+The following tests passed:
+	analysis.stage18_worker.Stage18Worker.RealWorkerLinksOwnedSourcesPublicationAndFinalCheckpoint
+	analysis.stage18_worker.Stage18Worker.AllPairedSettingsLongWindowAndEighthBlockReachTheSameWorker
+	analysis.stage18_worker.Stage18Worker.BindingAndFiniteResourceFailuresNeverEnterNativeOrWrite
+	analysis.stage18_worker.Stage18Worker.PublicationBindingSnapshotSurvivesNativeCallbackMutation
+	analysis.stage18_worker.Stage18Worker.CleanupFailureAndDuplicateCallbackCannotClaimNativeCompletion
+	analysis.stage18_worker.Stage18Worker.EarlyFailureAndExceptionsKeepUnknownFinalFactsDistinct
+	analysis.stage18_worker.Stage18Worker.FailedThrowingOrFalseCaptureReceiptsKeepVerifiedPrefixAndUncertainty
+	analysis.stage18_worker.Stage18Worker.FailedOrFalseCheckpointKeepsSixVerifiedOriginalsWithoutRetry
+	analysis.stage18_worker.Stage18Worker.ControlAndCheckpointSizeFailuresRetainOriginalEvidence
+	analysis.stage18_worker.Stage18Worker.LateCheckpointKeepsItsVerifiedReceiptButFailsTheDeadline
+
+100% tests passed, 0 tests failed out of 10
+
+Label Time Summary:
+analysis     =   4.13 sec*proc (10 tests)
+pilot        =   4.13 sec*proc (10 tests)
+synthetic    =   4.13 sec*proc (10 tests)
+worker       =   4.13 sec*proc (10 tests)
+
+Total Test time (real) =   4.15 sec

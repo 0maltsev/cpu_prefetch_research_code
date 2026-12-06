@@ -1,0 +1,41 @@
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+      Start 682: runner.s180_q15_session_v1
+      Start 683: runner.s180_qualification_evidence_v1
+ 1/15 Test #682: runner.s180_q15_session_v1 ..............   Passed  133.59 sec
+      Start 695: runner.s180_exit_v1
+ 2/15 Test #695: runner.s180_exit_v1 .....................   Passed   28.76 sec
+      Start 688: runner.s180_retained_bank_v1
+ 3/15 Test #688: runner.s180_retained_bank_v1 ............   Passed   13.45 sec
+      Start 679: runner.s180_compaction_v1
+ 4/15 Test #683: runner.s180_qualification_evidence_v1 ...   Passed  183.06 sec
+      Start 694: runner.s180_execution_v1
+ 5/15 Test #679: runner.s180_compaction_v1 ...............   Passed   22.54 sec
+      Start 687: runner.s180_source_author_v1
+ 6/15 Test #694: runner.s180_execution_v1 ................   Passed   16.38 sec
+      Start 686: runner.s180_namespace_admission_v1
+ 7/15 Test #686: runner.s180_namespace_admission_v1 ......   Passed    7.32 sec
+      Start 676: runner.s180_environment_v1
+ 8/15 Test #676: runner.s180_environment_v1 ..............   Passed    4.90 sec
+      Start 692: runner.s180_history_restart_v1
+ 9/15 Test #692: runner.s180_history_restart_v1 ..........   Passed    0.32 sec
+      Start 693: runner.s180_restart_reservation_v1
+10/15 Test #693: runner.s180_restart_reservation_v1 ......   Passed    0.63 sec
+      Start 696: runner.s180_service_v1
+11/15 Test #687: runner.s180_source_author_v1 ............   Passed   14.81 sec
+      Start 712: runner.s180_namespace_audit_v1
+12/15 Test #696: runner.s180_service_v1 ..................   Passed    2.17 sec
+      Start 681: runner.s180_q15_authority_v1
+13/15 Test #712: runner.s180_namespace_audit_v1 ..........   Passed    1.77 sec
+      Start 691: runner.s180_schema_restart_v1
+14/15 Test #691: runner.s180_schema_restart_v1 ...........   Passed    0.33 sec
+15/15 Test #681: runner.s180_q15_authority_v1 ............   Passed    0.84 sec
+
+100% tests passed, 0 tests failed out of 15
+
+Label Time Summary:
+pilot        = 430.87 sec*proc (15 tests)
+python       = 430.87 sec*proc (15 tests)
+runner       = 430.87 sec*proc (15 tests)
+synthetic    = 430.87 sec*proc (15 tests)
+
+Total Test time (real) = 215.64 sec

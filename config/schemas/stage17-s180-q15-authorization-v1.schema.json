@@ -139,10 +139,10 @@
           "const": "STAGE17-FIXED-ACTION-WORKER-v4"
         },
         "size_bytes": {
-          "const": 6151832
+          "const": 6152256
         },
         "sha256": {
-          "const": "7460102040fb9685af75131e6810494960b149fcf82d95d776347e4379d8f0fc"
+          "const": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1"
         }
       }
     },
@@ -172,13 +172,13 @@
           "const": "STAGE17-FIXED-ACTION-WORKER-v4"
         },
         "worker_size_bytes": {
-          "const": 6151832
+          "const": 6152256
         },
         "worker_sha256": {
-          "const": "7460102040fb9685af75131e6810494960b149fcf82d95d776347e4379d8f0fc"
+          "const": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1"
         },
         "source_revision": {
-          "const": "34247cedab4abe4b44732daae8fdac1700eccffd"
+          "const": "55f40650521ebe4e11378781437fccfcb3a29251"
         }
       }
     },
@@ -194,7 +194,7 @@
       ],
       "properties": {
         "absolute_path": {
-          "const": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/q15-qualification"
+          "const": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d386-1/q15-qualification"
         },
         "device": {
           "type": "integer",

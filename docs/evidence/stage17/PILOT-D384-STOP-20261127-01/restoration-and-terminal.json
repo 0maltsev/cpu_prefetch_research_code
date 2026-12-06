@@ -1,0 +1,536 @@
+{
+  "absent": {
+    "/run/systemd/system/cpu-prefetch-recovery-s180-10.service": true,
+    "/sys/fs/cgroup/cpu-prefetch-recovery-s180-10.service": true,
+    "/sys/fs/cgroup/cpu-prefetch-s180-operator-10.service": true
+  },
+  "admission_complete": false,
+  "automatic_retry": false,
+  "current_controls": {
+    "compaction_value": 1,
+    "hardware": [
+      {
+        "cpu": 0,
+        "device": [
+          7,
+          171,
+          51712
+        ],
+        "observed_value": 0
+      },
+      {
+        "cpu": 1,
+        "device": [
+          7,
+          173,
+          51713
+        ],
+        "observed_value": 0
+      },
+      {
+        "cpu": 8,
+        "device": [
+          7,
+          187,
+          51720
+        ],
+        "observed_value": 0
+      }
+    ],
+    "lease_identity": [
+      28,
+      54699
+    ],
+    "maintenance": {
+      "apt-daily-upgrade.service": {
+        "UnitFileState": "static"
+      },
+      "apt-daily-upgrade.timer": {
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      },
+      "apt-daily.service": {
+        "UnitFileState": "static"
+      },
+      "apt-daily.timer": {
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      }
+    },
+    "root": {
+      "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+      "cgroup.subtree_control": "cpu memory pids",
+      "cpuset.cpus.effective": "0-31",
+      "cpuset.cpus.isolated": "",
+      "cpuset.mems.effective": "0-1"
+    }
+  },
+  "frozen_common_has_missing_schemas": {},
+  "missing_q15_schemas": [],
+  "native_console": "S17-Q15R-CPU-DIAG identity_present=1 family=6 model=0x3e mapping_registered=1 cpu_set_accepted=1\nrunner: FAIL: Q15-R evidence publication failed\n",
+  "observed_at_utc": "2026-11-27T07:49:17.304166+00:00",
+  "original_controls_match": true,
+  "profile_authenticated": true,
+  "profile_sha256": "d7808d8f846a09fe925adb02adaf9ab394d2ad58c0b48f3ff6c0f73b8c6c3ee8",
+  "q15_directory_exists": true,
+  "qualification_inventory": {
+    "clock-qualification/attempt.json": 355,
+    "clock-qualification/completion.json": 1377,
+    "q15-qualification/preparation.json": 3117,
+    "q15-qualification/q15-r-attempt.json": 422,
+    "q15-qualification/q15-r-authorization.json": 4008,
+    "q15-qualification/q15-r-authorization.json.sig": 322,
+    "q15-qualification/q15-r-context.json": 1577,
+    "q15-qualification/q15-r-request.json": 2844,
+    "q15-qualification/terminal.json": 1543
+  },
+  "reports": {
+    "clock-qualification/completion.json": {
+      "document": {
+        "clock_pairs_qualified": true,
+        "completed_monotonic_ns": 2175179842271391,
+        "deadline_monotonic_ns": 2176732303133812,
+        "execution_authority": false,
+        "full_qualification": false,
+        "pair_results": [
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d384-1/clock-qualification/near/result.json",
+            "sha256": "8eb5766291a1ea1b4771490214fce8d8b9d959f589e98aaed797930eb7b5dc35",
+            "size_bytes": 6212
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d384-1/clock-qualification/near/clock-raw.json",
+            "sha256": "a02cecc776c43aef4969ef40cc1f6b6aac170e5117947fd0afa5341d6916632c",
+            "size_bytes": 485
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d384-1/clock-qualification/far/result.json",
+            "sha256": "45264a079731ad6f6c1c3e2056880d716f0888908a1325b3f9e98222406b4d4c",
+            "size_bytes": 6202
+          },
+          {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d384-1/clock-qualification/far/clock-raw.json",
+            "sha256": "b2b7a9febe4a9a46dece2ae63def2e8e9f8dfaa7a95a1e4c524775458560daa3",
+            "size_bytes": 484
+          }
+        ],
+        "plan_sha256": "0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387",
+        "schema_version": "cpu-prefetch-stage17-s180-clock-qualification/1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2248432030149856,
+          "start_monotonic_ns": 2162032030149856
+        }
+      },
+      "sha256": "190f4d2cdb4f6af7b253405fd1154af37433ccb5cf77d371836ccb18423170c1",
+      "size_bytes": 1377
+    },
+    "compaction/guard/restoration.json": {
+      "document": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "intent_sha256": "21f6da6851c8515b864f693b1166e7a295afd8299e0048313804656859fa3e0c",
+        "observed_value": 1,
+        "requested_value": 1,
+        "schema_version": "cpu-prefetch-locked-compaction-restoration/1",
+        "verified": true
+      },
+      "sha256": "14993a921bde63c3acefbce626b6aefc855d6ad4084b887ba63f01e507ece7bf",
+      "size_bytes": 252
+    },
+    "compaction/normal-platform.json": {
+      "document": {
+        "execution_authority": false,
+        "owner_sha256": "1660cf6a2f11c2c11ac7a5f6546ed07d223a794ded597f3677d889d5cd6e6f5b",
+        "platform": {
+          "cpu_isolation_restoration_verified": true,
+          "errors": [],
+          "hardware_restoration_verified": true,
+          "maintenance_restoration_verified": true
+        }
+      },
+      "sha256": "a520db701bfe45576ef975950a46a04b3680c399c369ed68c9531f69c5c9951f",
+      "size_bytes": 255
+    },
+    "controller-failure.json": {
+      "document": {
+        "automatic_retry": false,
+        "error_type": "ArchiveError",
+        "execution_authority": false,
+        "failure": "worker exited or pidfd is invalid",
+        "phase18_authority": false,
+        "stage17_complete": false,
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2248432030149856,
+          "start_monotonic_ns": 2162032030149856
+        }
+      },
+      "sha256": "c98a68ccbda9d2e8fde90faddbd1c91b734a1c2177846dd169d68ec0b889d53a",
+      "size_bytes": 320
+    },
+    "isolation/restoration.json": {
+      "document": {
+        "errors": [],
+        "maintenance": {
+          "apt-daily-upgrade.service": {
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "UnitFileState": "static"
+          },
+          "apt-daily-upgrade.timer": {
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "UnitFileState": "enabled"
+          },
+          "apt-daily.service": {
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "UnitFileState": "static"
+          },
+          "apt-daily.timer": {
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "UnitFileState": "enabled"
+          }
+        },
+        "maintenance_restoration_verified": true,
+        "partition_absent": true,
+        "partition_cleanup": {
+          "controller_already_absent": false,
+          "removed": true
+        },
+        "root": {
+          "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+          "cgroup.subtree_control": "cpu memory pids",
+          "cpuset.cpus.effective": "0-31",
+          "cpuset.cpus.isolated": "",
+          "cpuset.mems.effective": "0-1"
+        },
+        "root_restoration_verified": true,
+        "utc": "2026-11-27T00:17:30.049696+00:00",
+        "verified": true
+      },
+      "sha256": "9213ba33f9a5f7ef2e0cf670ba2d63ffdcd94b8f641adcbe6e895e70048d8e27",
+      "size_bytes": 842
+    },
+    "isolation/s180-restoration.json": {
+      "document": {
+        "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+        "cleanup_deadline_monotonic_ns": 2248432030149856,
+        "collection_authority_extended": false,
+        "compaction_restoration_verified": true,
+        "cpu_isolation_restoration_verified": true,
+        "errors": [],
+        "execution_authority": false,
+        "hardware_readbacks": [
+          {
+            "before_value": 0,
+            "cpu": 8,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          },
+          {
+            "before_value": 0,
+            "cpu": 1,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          },
+          {
+            "before_value": 0,
+            "cpu": 0,
+            "expected_value": 0,
+            "observed_value": 0,
+            "verified": true,
+            "write_attempted": false
+          }
+        ],
+        "maintenance_restoration_verified": true,
+        "operational_deadline_overrun": false,
+        "phase18_authority": false,
+        "plan_sha256": "0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387",
+        "scientific_validity": "NOT_ASSESSED",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2248432030149856,
+          "start_monotonic_ns": 2162032030149856
+        }
+      },
+      "sha256": "ccfc17578d30fb311bc29635246b295d69adf707624a5f6b857447b1471dcb3e",
+      "size_bytes": 960
+    },
+    "pre-hardware-state.json": {
+      "document": {
+        "execution_authority": false,
+        "hardware_prestate": [
+          {
+            "cpu": 0,
+            "value": 0
+          },
+          {
+            "cpu": 1,
+            "value": 0
+          },
+          {
+            "cpu": 8,
+            "value": 0
+          }
+        ],
+        "observation": {
+          "compaction_value": 1,
+          "hardware": [
+            {
+              "cpu": 0,
+              "device": [
+                7,
+                171,
+                51712
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 1,
+              "device": [
+                7,
+                173,
+                51713
+              ],
+              "observed_value": 0
+            },
+            {
+              "cpu": 8,
+              "device": [
+                7,
+                187,
+                51720
+              ],
+              "observed_value": 0
+            }
+          ],
+          "lease_identity": [
+            28,
+            54699
+          ],
+          "maintenance": {
+            "apt-daily-upgrade.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily-upgrade.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            },
+            "apt-daily.service": {
+              "UnitFileState": "static"
+            },
+            "apt-daily.timer": {
+              "ActiveState": "active",
+              "UnitFileState": "enabled"
+            }
+          },
+          "root": {
+            "cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+            "cgroup.subtree_control": "cpu memory pids",
+            "cpuset.cpus.effective": "0-31",
+            "cpuset.cpus.isolated": "",
+            "cpuset.mems.effective": "0-1"
+          }
+        },
+        "owner_pid": 462895,
+        "owner_start_ticks": 216168933,
+        "phase18_authority": false,
+        "schema_version": "cpu-prefetch-stage17-s180-pre-hardware-state/1",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2248432030149856,
+          "start_monotonic_ns": 2162032030149856
+        }
+      },
+      "sha256": "496b21480f3b9f1692537f46b8d4e95b95a80349f009b2a95d8dbe6cb4ded50b",
+      "size_bytes": 1103
+    },
+    "q15-qualification/preparation.json": {
+      "document": {
+        "clock_proof": {
+          "clock_pairs_qualified": true,
+          "clocks_completed_monotonic_ns": 2175179842271391,
+          "completion": {
+            "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d384-1/clock-qualification/completion.json",
+            "sha256": "190f4d2cdb4f6af7b253405fd1154af37433ccb5cf77d371836ccb18423170c1",
+            "size_bytes": 1377
+          },
+          "execution_authority": false,
+          "full_qualification": false,
+          "phase18_authority": false,
+          "plan_sha256": "0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387",
+          "qualification_deadline_monotonic_ns": 2176732303133812,
+          "qualification_started_monotonic_ns": 2174932303211938,
+          "schema_version": "cpu-prefetch-stage17-s180-clock-qualification/1",
+          "selected_pairs": [
+            "near",
+            "far"
+          ],
+          "window_binding": {
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "end_monotonic_ns": 2248432030149856,
+            "start_monotonic_ns": 2162032030149856
+          }
+        },
+        "context": {
+          "action_id": "Q15-R",
+          "action_inputs": {
+            "attempt_id": "S180-Q15-0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387-R-ATTEMPT",
+            "probe_platform_binding": {
+              "cpu": 0,
+              "numa_node": 0,
+              "verified_base_page_bytes": 4096,
+              "verified_local_llc_bytes": 26214400
+            },
+            "qualification_id": "S180-Q15-0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387-QUAL",
+            "session_id": "S180-Q15-0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387-SESSION"
+          },
+          "evidence_root_binding": {
+            "absolute_path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d384-1/q15-qualification",
+            "device": 2307,
+            "inode": 211815134,
+            "mode": "0700",
+            "owner_uid": 0
+          },
+          "phase18_authority": false,
+          "plan_sha256": "0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387",
+          "qualification_deadline_monotonic_ns": 2176732303133812,
+          "qualification_id": "S180-Q15-0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387-QUAL",
+          "qualification_started_monotonic_ns": 2174932303211938,
+          "release_binding": {
+            "artifact_role": "STAGE17_FIXED_ACTION_WORKER",
+            "runtime_profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+            "source_resolution_id": "D310-S180-Q15-QUALIFIED-PROFILE-v1",
+            "source_resolution_sha256": "d7808d8f846a09fe925adb02adaf9ab394d2ad58c0b48f3ff6c0f73b8c6c3ee8",
+            "source_revision": "55f40650521ebe4e11378781437fccfcb3a29251",
+            "worker_sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+            "worker_size_bytes": 6152256
+          },
+          "runtime_binding": {
+            "profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+            "role": "STAGE17_FIXED_ACTION_WORKER",
+            "sha256": "ce27513bf1c623c63d807f3dedc9bad2d854b9e58819fd4c1e12507a9e6024f1",
+            "size_bytes": 6152256
+          },
+          "schema_version": "cpu-prefetch-stage17-s180-q15-input-context/1",
+          "session_id": "S180-Q15-0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387-SESSION",
+          "stand_id": "CPU-PREFETCH-V5",
+          "window_binding": {
+            "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+            "end_monotonic_ns": 2248432030149856,
+            "start_monotonic_ns": 2162032030149856
+          }
+        },
+        "execution_authority": false,
+        "observed_cache": {
+          "coherency_line_size": "64",
+          "level": "3",
+          "size": "25600K",
+          "type": "Unified"
+        },
+        "operator_profile_sha256": "d7808d8f846a09fe925adb02adaf9ab394d2ad58c0b48f3ff6c0f73b8c6c3ee8",
+        "package_qualification_performed_here": false,
+        "schema_version": "cpu-prefetch-stage17-s180-q15-session/1"
+      },
+      "sha256": "0b888a395e0bbf6f7f58fb81c56da10cef143ddf057a2ae09eff89720fa66b38",
+      "size_bytes": 3117
+    },
+    "q15-qualification/terminal.json": {
+      "document": {
+        "automatic_retries": 0,
+        "cleanup": {
+          "cleanup_deadline_overrun": false,
+          "cleanup_diagnostics": [],
+          "descendants_detected_after_leader_exit": false,
+          "leader_reaped": true,
+          "leader_wait_timed_out": false,
+          "maximum_descendant_count": 0,
+          "namespace_snapshot": {
+            "local_pgid": 462895,
+            "local_pid": 462895,
+            "namespace_inode": "4026531836",
+            "nspgid": [
+              462895
+            ],
+            "nspid": [
+              462895
+            ],
+            "procfs_namespace_inode": "4026531836",
+            "visible_pgid": 462895,
+            "visible_pid": 462895
+          },
+          "process_group_gone": true,
+          "returncode": 1,
+          "terminal_cleanup_outcome": "SIGTERM_LEADER_REAPED_GROUP_QUIESCENT"
+        },
+        "clock_and_q15_evidence_complete": false,
+        "completed_monotonic_ns": 2175183928763582,
+        "console_hex": "5331372d513135522d4350552d44494147206964656e746974795f70726573656e743d312066616d696c793d36206d6f64656c3d30783365206d617070696e675f726567697374657265643d31206370755f7365745f61636365707465643d310a72756e6e65723a204641494c3a205131352d522065766964656e6365207075626c69636174696f6e206661696c65640a",
+        "execution_authority": false,
+        "failure": "worker exited or pidfd is invalid",
+        "native_pid": 465104,
+        "native_start_ticks": 217518239,
+        "original_msr_readbacks": null,
+        "phase18_authority": false,
+        "plan_sha256": "0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387",
+        "qualification_deadline_monotonic_ns": 2176732303133812,
+        "read_barrier": null,
+        "read_result": null,
+        "schema_version": "cpu-prefetch-stage17-s180-q15-session/1",
+        "status": "STOPPED",
+        "window_binding": {
+          "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+          "end_monotonic_ns": 2248432030149856,
+          "start_monotonic_ns": 2162032030149856
+        },
+        "write_barrier": null,
+        "write_result": null
+      },
+      "sha256": "c7e95bac535bd5d9a8f12f33c4a11a633e62ae87ee1528329ec9497f76b9ab65",
+      "size_bytes": 1543
+    },
+    "source-author/completion.json": {
+      "document": {
+        "completed_monotonic_ns": 2174882396522180,
+        "execution_authority": false,
+        "full_ext008_admission": false,
+        "independent_generation_verification_passes": 1,
+        "namespace_source_binding": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d384-1/namespace/source-binding.json",
+          "sha256": "29b83bb0f8974e1861db017fbc9a0038dc75ebb3159bec4e1421e5e8e91ef1c1",
+          "size_bytes": 14126
+        },
+        "original_generation_passes": 1,
+        "original_generation_receipt_sha256": "0baaff852e19093a98d9f41be7707712f4f70a1e07c3bee0a75ec52b99846c6b",
+        "original_generation_repeated": false,
+        "plan_sha256": "0dad8f966ef90c272d49371bfc059a2bab8cf79a44b99751015f426da4067387",
+        "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+        "source_verification_deadline_ns": 2176432647512341
+      },
+      "sha256": "5de30a249dc54a30d74486202b8198e910a4cf51d65c54901f1dca60f3fad0b0",
+      "size_bytes": 759
+    },
+    "source-author/failure.json": {
+      "document": {
+        "automatic_retry": false,
+        "execution_authority": false,
+        "failure": "worker exited or pidfd is invalid",
+        "original_generation_repeated": false,
+        "partial_outputs_retained": true,
+        "schema_version": "cpu-prefetch-stage17-s180-source-author/1",
+        "source_reuse_consumed": true
+      },
+      "sha256": "eec153073a845c2ef2b3d99046745ea72035436642d450ff84d7b47f7e640955",
+      "size_bytes": 258
+    }
+  },
+  "restoration_verified": true,
+  "stage17_complete": false,
+  "unit": "ActiveState=failed\nSubState=failed\nInactiveEnterTimestamp=Fri 2026-11-27 03:17:38 MSK\nMainPID=0\nControlPID=0\nNRestarts=0\nExecMainExitTimestamp=Fri 2026-11-27 03:17:36 MSK\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-10/stop_post.py ; ignore_errors=no ; start_time=[Fri 2026-11-27 03:17:36 MSK] ; stop_time=[Fri 2026-11-27 03:17:38 MSK] ; pid=465397 ; code=exited ; status=0 }\n"
+}

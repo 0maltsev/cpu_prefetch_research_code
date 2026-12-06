@@ -1,0 +1,199 @@
+{
+  "base_revision": "e2c9c54",
+  "execution_authority": false,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "fc86bdd28501b52c7513c3e8e8908a5a555946c53a10380188f17bd5adde59d1",
+      "size_bytes": 4116
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "ca0bb23c7a07a3a1e2172f014138cbb155c24578df0d4f5391748528c766a364",
+      "size_bytes": 241644
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "b438476d503b8af55d6940c0eb2fffc97c92b1fce6eda8c404ad7efb8f8b039a",
+      "size_bytes": 193586
+    },
+    {
+      "path": "README.md",
+      "sha256": "ab7eb6b6965f01b421ca2c27eaf3a6747e8b6e85f1264c9d319115e350051d34",
+      "size_bytes": 200498
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "566391a344db7137b09b14e5fececaf9ed719732005f060bac01055ee16026bc",
+      "size_bytes": 219415
+    },
+    {
+      "path": "config/schemas/stage18-pilot-checkpoint-custody-v1.schema.json",
+      "sha256": "f5069b084f666850cae2e5973c8d31cebef740e8e2aa7f425b59bf0f333cffc4",
+      "size_bytes": 14882
+    },
+    {
+      "path": "config/schemas/stage18-pilot-checkpoint-validation-v1.schema.json",
+      "sha256": "dbac624eea45fec388459a55f001278927ce128121861662917d465e7c5642d7",
+      "size_bytes": 97668
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "c0ad99909fbd53286d0a4ff9e1013b6c20184478cd6f2ea7c1bfcd90133c60a4",
+      "size_bytes": 26431
+    },
+    {
+      "path": "docs/decisions/0429-stage18-guarded-checkpoint-validation-and-cold-custody.md",
+      "sha256": "fcdf37c1564e25d08adf0796dd1202bb0395cde3b45855ce9655369ebe00825d",
+      "size_bytes": 4242
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/REPORT.md",
+      "sha256": "73486a5149f0fde7e1f470875f8a86ce1f433b0af86a11c593ee80fb77a52e0f",
+      "size_bytes": 3888
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/before.json",
+      "sha256": "9d35cfd154e928194507349d490690a62ec9382b19349071ee6e77b00f237230",
+      "size_bytes": 285
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/compatibility-completion.json",
+      "sha256": "4556b982b7ee1b947641dff56eb4e81dbad6f0f4dd5620a8344676a0d3420b61",
+      "size_bytes": 478
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/compatibility.log",
+      "sha256": "f22f27b3732f12dc1d9f6e6410d762328defd607852c0958570534c9bff16fa2",
+      "size_bytes": 4656
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/document-scope.json",
+      "sha256": "f95492a8e70eeac0043605a0feaf8cc251f7b7bf0dbd68b2ea23065e5a929b85",
+      "size_bytes": 2208
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/first-completion.json",
+      "sha256": "857083931f08c288225f27e756902abb91901c23469ab3f1ff418cfff763f13b",
+      "size_bytes": 1506
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/first-test.log",
+      "sha256": "b5f8fabfa3b335498e1d08c0b793cd3e889ab890a6fc3d106b8ec9dee8056856",
+      "size_bytes": 1878
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/initial-build.log",
+      "sha256": "0780023b64cd1ebdf255c25f37a4a92f95e015366097117b897f7a29f3f9ca64",
+      "size_bytes": 225
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/initial-suite.json",
+      "sha256": "992046bb596b4b4f2d7c0e60d471e4a16b8b2679a3402ab972ccbaf50413cf9e",
+      "size_bytes": 340
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/initial-suite.log",
+      "sha256": "7bddabd44f70ec06890c1dc6b7279bdb986567c4419b7621f2d17bb69e52040b",
+      "size_bytes": 2180
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/normal-completion.json",
+      "sha256": "95729b86be388389fc646ea8f3a5b1a66aed98e8aa52a7a75a71a8ecf7adb3cb",
+      "size_bytes": 1125
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/normal-proof.json",
+      "sha256": "e3843d58631e241a06ee1d9c5a3579c25645ff22058d0e0186ca236a88fd0bee",
+      "size_bytes": 104635
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/normal.log",
+      "sha256": "6cb07010613416ce0a6c1e831bb81de4f3506936b68f7ebdf33dc30d703a7e2d",
+      "size_bytes": 114
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/python-debug-completion.json",
+      "sha256": "6b7bcf24d4cc7a43972d6018126a3b31522a7b94ab0a28c84207f0aa1c15a32c",
+      "size_bytes": 1131
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/python-debug-proof.json",
+      "sha256": "1c38d8f4645f8ffe55022e608fed03ff0c725dc555aaeb91d23485115b9dc0b9",
+      "size_bytes": 104635
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/python-debug.log",
+      "sha256": "e3e4ab4d1642b26c9ad8b410b72fbc609d635f0ece6a67520453eff625982f76",
+      "size_bytes": 114
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/repository-checks-completion.json",
+      "sha256": "8561f45786f028e4c274e4c652456a7e95d996b0379cbad0170195bfca8d4f6c",
+      "size_bytes": 357
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/repository-checks.log",
+      "sha256": "998acb58624dd3a7ab19c0ec95a49af8636bd6a8b0f4acbed7ba92912195d1a2",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/second-completion.json",
+      "sha256": "9008e8032bd1d4cfcc711f98972d557288abff07e630618225f882116a2ff8ee",
+      "size_bytes": 1078
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/second-test.log",
+      "sha256": "ab685848bcdc0c40909ba7e5aaa6cc93e20584e71329d954b2a4a7179025f5c0",
+      "size_bytes": 101
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/source-bindings.json",
+      "sha256": "512487112db237a4592128f24f80a43a01c71087b7022d1566f91d38babcd2b3",
+      "size_bytes": 23273
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/test-registry.json",
+      "sha256": "2e4af7347ab749921b6498731ea7066d02a0dfde7e8489a7f3b6addf2891ad1b",
+      "size_bytes": 1316
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/verification.json",
+      "sha256": "964823a92977b576bd5602de05befe7a3319f6da32fff6b7b2b15cb062d404a3",
+      "size_bytes": 5901
+    },
+    {
+      "path": "docs/evidence/stage18/CHECKPOINT-D429-20261130-01/verify_packet.py",
+      "sha256": "f2f32f3d6895ce885d341cfc6bd4fb794165f17fc0e4e79d130005520b380e56",
+      "size_bytes": 5800
+    },
+    {
+      "path": "tests/test_stage18_pilot_checkpoint_v1.py",
+      "sha256": "bd26f978b1895f9e4392a67fe303a80f3def451f46409e9331be07bfd70b42e8",
+      "size_bytes": 16464
+    },
+    {
+      "path": "tools/stage18_pilot_capture_v1.py",
+      "sha256": "73167d74753051ee9b00d4d66c011395a5fdb5ef0cf9eda4ec34b8a1a7ab818b",
+      "size_bytes": 10069
+    },
+    {
+      "path": "tools/stage18_pilot_checkpoint_v1.py",
+      "sha256": "89053460977c84cea4ac7638ecd79b75d3c2e721624008b87b9037f1bfab6940",
+      "size_bytes": 18764
+    },
+    {
+      "path": "tools/stage18_pilot_family_v1.py",
+      "sha256": "03df3b336019b15999490e83a8618888da5981955ece96193a233c80d173a762",
+      "size_bytes": 21496
+    }
+  ],
+  "research_measurements": 0,
+  "schema_version": "cpu-prefetch-stage18-d429-evidence-manifest/1",
+  "stand_commands": 0
+}

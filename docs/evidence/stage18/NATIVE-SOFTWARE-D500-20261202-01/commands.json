@@ -1,0 +1,510 @@
+[
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+      "--build",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75",
+      "--parallel",
+      "2",
+      "--target",
+      "queue-codegen-check",
+      "queue-provenance-check"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237452273231385,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-original-cmake-queue-gates.log",
+    "log_sha256": "60649db06fc461b6a0125400e6684827e43634ce42f4fd552ab7b2b386295db6",
+    "name": "d499-original-cmake-queue-gates",
+    "started_unix_ns": 1796237452101389839
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+      "-S",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+      "-B",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_TESTING=ON",
+      "-DCMAKE_C_COMPILER=/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/gcc",
+      "-DCMAKE_CXX_COMPILER=/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/g++",
+      "-DCMAKE_PREFIX_PATH=/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr",
+      "-DPython3_EXECUTABLE=/usr/bin/python3.14",
+      "-DCPU_PREFETCH_ENABLE_PROPERTY_TESTS=ON",
+      "-DCPU_PREFETCH_RAPIDCHECK_REVISION=ff6af6f",
+      "-DCPU_PREFETCH_WARNINGS_AS_ERRORS=ON",
+      "-DCPU_PREFETCH_SANITIZER=NONE",
+      "-DCPU_PREFETCH_USE_LIBCXX=OFF",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DCPU_PREFETCH_GNU_OBJDUMP=/usr/bin/objdump",
+      "-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
+      "-DFETCHCONTENT_UPDATES_DISCONNECTED=ON",
+      "-DCPU_PREFETCH_STAGE18_PRESTART_IMAGE=/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_worker",
+      "-DCPU_PREFETCH_STAGE18_PRESTART_REVISION=aaac33b769c525698e450766a400c70fc6b21815"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237452743684965,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-configure.log",
+    "log_sha256": "bd70c798ab46a593c9c7d5fb9df9c5a1d22fb3ffb6a1da02b822f5a97f93bf26",
+    "name": "d499-configure",
+    "started_unix_ns": 1796237452344186940
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+      "--build",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75",
+      "--parallel",
+      "2",
+      "--target",
+      "cpu_prefetch_stage18_worker",
+      "cpu_prefetch_runner",
+      "cpu_prefetch_q15_clock_qualification_tool",
+      "cpu_prefetch_q15_qualification_evidence_tool",
+      "cpu_prefetch_q15_tool",
+      "cpu_prefetch_stage18_pilot_layout_tool",
+      "cpu_prefetch_stage18_pilot_exact_tool",
+      "cpu_prefetch_stage18_pilot_sources_tool",
+      "cpu_prefetch_stage18_predictor_native",
+      "cpu_prefetch_stage18_zigzag_native",
+      "cpu_prefetch_stage18_reference_native",
+      "cpu_prefetch_stage18_join_native",
+      "cpu_prefetch_stage18_reference_join_native",
+      "cpu_prefetch_stage18_worker_peer",
+      "cpu_prefetch_stage18_native_session_tests",
+      "cpu_prefetch_stage18_demo_session_tests",
+      "cpu_prefetch_stage18_pilot_publication_tests",
+      "cpu_prefetch_stage18_pilot_worker_tests",
+      "cpu_prefetch_stage18_source_channel_tests",
+      "cpu_prefetch_stage18_directory_sink_tests",
+      "cpu_prefetch_s180_clock_fixture",
+      "cpu_prefetch_s180_q15_fixture",
+      "cpu_prefetch_stage18_predictor_native_tests",
+      "cpu_prefetch_stage18_zigzag_native_tests",
+      "cpu_prefetch_stage18_reference_native_tests",
+      "cpu_prefetch_stage18_join_native_tests",
+      "cpu_prefetch_stage18_reference_join_tests"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237459684847322,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-build-package-and-test-prerequisites.log",
+    "log_sha256": "91e1feb3b934bd6f267609838033ee5681059666b43be07b3d35b193b5382cc4",
+    "name": "d499-build-package-and-test-prerequisites",
+    "started_unix_ns": 1796237457272463931
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_runner",
+      "--stage17-runtime-identity-v4"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237512073430439,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-runner-runtime-identity.log",
+    "log_sha256": "58a2a767cfef0d46f9fba937bf2ff7f7aa350e31cc47c6f7ca80ef47964ee2c0",
+    "name": "d499-runner-runtime-identity",
+    "started_unix_ns": 1796237512059475502
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_runner",
+      "--stage17-s180-runtime-identity-v1"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237512082179940,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-runner-s180-runtime-identity.log",
+    "log_sha256": "5d53d9d26fd5d07030aa0184e4e407d087fd68238c07e2f6b66e6bfd4f8b3c52",
+    "name": "d499-runner-s180-runtime-identity",
+    "started_unix_ns": 1796237512073805134
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_runner",
+      "--help"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237512086194662,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-cpu_prefetch_runner-help.log",
+    "log_sha256": "d362c239c976cb2fe23fe06d5993c67011b20c2ca027d80f2f365b5652d7c3f5",
+    "name": "d499-cpu_prefetch_runner-help",
+    "started_unix_ns": 1796237512082503721
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_clock_qualification_tool",
+      "--help"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237512090905835,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-cpu_prefetch_q15_clock_qualification_tool-help.log",
+    "log_sha256": "24ef542d5ea475b49a7ef1d13c5d354b4cde07c58c1aebdead1e67abb579079e",
+    "name": "d499-cpu_prefetch_q15_clock_qualification_tool-help",
+    "started_unix_ns": 1796237512086407815
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_qualification_evidence_tool",
+      "--help"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237512094150074,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-cpu_prefetch_q15_qualification_evidence_tool-help.log",
+    "log_sha256": "518ee05ae944f090d97be67efadddc8baebf3bf4d12903acca789ce034b7e320",
+    "name": "d499-cpu_prefetch_q15_qualification_evidence_tool-help",
+    "started_unix_ns": 1796237512091187223
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_tool",
+      "--help"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237512097945845,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-cpu_prefetch_q15_tool-help.log",
+    "log_sha256": "dc53745f0fee041e70dd64296bf83966620b641ae1701f384a7c4c025ef7f9b0",
+    "name": "d499-cpu_prefetch_q15_tool-help",
+    "started_unix_ns": 1796237512094354219
+  },
+  {
+    "argv": [
+      "/usr/bin/python3.14",
+      "-B",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75/tools/check_discovery_codegen.py",
+      "--binary",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_worker",
+      "--source-root",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+      "--output",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/stage18_worker_discovery_codegen_report.json",
+      "--gnu-objdump",
+      "/usr/bin/objdump",
+      "--llvm-objdump",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/llvm-objdump"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237540103635943,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-actual-stage18-worker-discovery.log",
+    "log_sha256": "c3ae93705f80b6b74a9a4d5a8049f4c73213e6cff4fc1e589fb014338aa0fe2d",
+    "name": "d499-actual-stage18-worker-discovery",
+    "started_unix_ns": 1796237512254875206
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/cmake",
+      "--build",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75",
+      "--parallel",
+      "1",
+      "--target",
+      "queue-provenance-check",
+      "release-policy-check",
+      "timing-codegen-check",
+      "queue-codegen-check",
+      "workload-codegen-check",
+      "storage-codegen-check",
+      "runner-relax-codegen-check",
+      "runner-combined-codegen-check",
+      "software-prefetch-mapping-codegen-check",
+      "software-prefetch-t0-mapping-codegen-check",
+      "discovery-codegen-check",
+      "s180-codegen-check",
+      "q15-probe-codegen-check",
+      "q15-runtime-codegen-check",
+      "q15-controller-codegen-check",
+      "--",
+      "-k",
+      "0"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237729482454264,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-all-original-strict-gates.log",
+    "log_sha256": "fe410707f25d6b5e9be6aa5fe9a448e839b04147fc42b80789ca8ebb650e151a",
+    "name": "d499-all-original-strict-gates",
+    "started_unix_ns": 1796237512257814451
+  },
+  {
+    "argv": [
+      "/usr/bin/python3.14",
+      "-B",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75/tools/check_s180_codegen.py",
+      "--binary",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_worker",
+      "--source-root",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+      "--output",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/stage18_worker_s180_codegen_report.json",
+      "--gnu-objdump",
+      "/usr/bin/objdump",
+      "--llvm-objdump",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/llvm-objdump"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237755574479783,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-actual-stage18-worker-s180.log",
+    "log_sha256": "1e1d96870a0ee9d3cc0e43dfc35db4f9b6276be2c345656cfb7613814984abcf",
+    "name": "d499-actual-stage18-worker-s180",
+    "started_unix_ns": 1796237540104020485
+  },
+  {
+    "argv": [
+      "/usr/bin/python3.14",
+      "-B",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75/tests/test_stage17_s180_codegen.py",
+      "--report",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/stage18_worker_s180_codegen_report.json",
+      "--binary",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_stage18_worker",
+      "--source-root",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237756152157497,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-actual-stage18-s180-binding-regressions.log",
+    "log_sha256": "7166b0f794c53f0538bd5514e55533973c8ed5a9dadb39cb8d915da0cae75ee7",
+    "name": "d499-actual-stage18-s180-binding-regressions",
+    "started_unix_ns": 1796237755574879691
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_runner",
+      "--self-test"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237790180844026,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-cpu_prefetch_runner-software-self-test.log",
+    "log_sha256": "7c4d6a725865b789d72acac98d19d5271951926cc29c078bcf84fcccb593ee40",
+    "name": "d499-cpu_prefetch_runner-software-self-test",
+    "started_unix_ns": 1796237790177140305
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_clock_qualification_tool",
+      "--self-test"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237790185142719,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-cpu_prefetch_q15_clock_qualification_tool-software-self-test.log",
+    "log_sha256": "f047fcae5b91420a396ca59db1805cf79b566a06d4a1718bcd5e85327ae4d078",
+    "name": "d499-cpu_prefetch_q15_clock_qualification_tool-software-self-test",
+    "started_unix_ns": 1796237790181099503
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_qualification_evidence_tool",
+      "--self-test"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237790189852144,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-cpu_prefetch_q15_qualification_evidence_tool-software-self-test.log",
+    "log_sha256": "79909ceaf40e589509d73924b8fcc0e86233edcf56ee7724da4dcd34dff10b46",
+    "name": "d499-cpu_prefetch_q15_qualification_evidence_tool-software-self-test",
+    "started_unix_ns": 1796237790185447154
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75/cpu_prefetch_q15_tool",
+      "--self-test"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237790192973952,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-cpu_prefetch_q15_tool-software-self-test.log",
+    "log_sha256": "0c669cbd89717a9cae3cb61d12038a0414c0610fffe9d96af501010fa1e53b8b",
+    "name": "d499-cpu_prefetch_q15_tool-software-self-test",
+    "started_unix_ns": 1796237790190125361
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+      "--test-dir",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/managed-tests.xml",
+      "--parallel",
+      "1",
+      "--no-tests=error",
+      "-R",
+      "^analysis\\.stage18_(demo_layout_v1|native_(publication|worker)_v1|sink\\.)|^analysis\\.stage18_(predictor_native|zigzag_native|reference_native|join_native|reference_join_native)$|^runner\\.stage18_demo_(clocks|q15_session)_v1$"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237820836387811,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-managed-native-software-tests.log",
+    "log_sha256": "3f97ddf65e598452782feb247b1deda65248317f3899eb85161d797a4c1fe9f5",
+    "name": "d499-managed-native-software-tests",
+    "started_unix_ns": 1796237790345137904
+  },
+  {
+    "argv": [
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin/ctest",
+      "--test-dir",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-build-dadeb75",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/final-d499/ipc-tests.xml",
+      "--parallel",
+      "1",
+      "--no-tests=error",
+      "-R",
+      "^analysis\\.stage18_(demo_(native_source_channel|native_backend|entry)_v1|native_entry_v1)$"
+    ],
+    "cwd": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75",
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+      "LD_LIBRARY_PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/lib",
+      "PATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-toolchain-20261101/root/usr/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/site-packages"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1796237920445217441,
+    "log": "/home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-evidence-dadeb75/d499-outside-sandbox-native-software-tests.log",
+    "log_sha256": "e6b88f16f4dab70a805af1b205dc150f01d0857f2c1887cf57079d15c0874839",
+    "name": "d499-outside-sandbox-native-software-tests",
+    "started_unix_ns": 1796237859163844914
+  }
+]

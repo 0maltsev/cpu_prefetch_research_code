@@ -1,0 +1,1261 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 245
+      Start 245: analysis.stage18_channel.Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops
+
+245: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops" "--gtest_also_run_disabled_tests"
+245: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+245: Test timeout computed to be: 30
+test 241
+      Start 241: analysis.stage18_channel.Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted
+
+241: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted" "--gtest_also_run_disabled_tests"
+241: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+241: Test timeout computed to be: 30
+245: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+245: Note: Google Test filter = Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops
+245: [==========] Running 1 test from 1 test suite.
+245: [----------] Global test environment set-up.
+245: [----------] 1 test from Stage18CheckpointSoftware
+245: [ RUN      ] Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops
+241: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+241: Note: Google Test filter = Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted
+241: [==========] Running 1 test from 1 test suite.
+241: [----------] Global test environment set-up.
+241: [----------] 1 test from Stage18CheckpointSoftware
+241: [ RUN      ] Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted
+241: [       OK ] Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted (6 ms)
+241: [----------] 1 test from Stage18CheckpointSoftware (6 ms total)
+241: 
+241: [----------] Global test environment tear-down
+241: [==========] 1 test from 1 test suite ran. (6 ms total)
+241: [  PASSED  ] 1 test.
+ 1/62 Test #241: analysis.stage18_channel.Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted ...................................................   Passed    0.01 sec
+test 238
+      Start 238: analysis.stage18_channel.Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt
+
+238: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt" "--gtest_also_run_disabled_tests"
+238: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+238: Test timeout computed to be: 30
+238: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+238: Note: Google Test filter = Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt
+238: [==========] Running 1 test from 1 test suite.
+238: [----------] Global test environment set-up.
+238: [----------] 1 test from Stage18CheckpointSoftware
+238: [ RUN      ] Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt
+238: [       OK ] Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt (2 ms)
+238: [----------] 1 test from Stage18CheckpointSoftware (3 ms total)
+238: 
+238: [----------] Global test environment tear-down
+238: [==========] 1 test from 1 test suite ran. (3 ms total)
+238: [  PASSED  ] 1 test.
+ 2/62 Test #238: analysis.stage18_channel.Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt ...................................................................   Passed    0.01 sec
+test 272
+      Start 272: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_zero"
+
+272: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/13" "--gtest_also_run_disabled_tests"
+272: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+272: Test timeout computed to be: 30
+272: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+272: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/13
+272: [==========] Running 1 test from 1 test suite.
+272: [----------] Global test environment set-up.
+272: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+272: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/13
+272: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/13 (1 ms)
+272: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+272: 
+272: [----------] Global test environment tear-down
+272: [==========] 1 test from 1 test suite ran. (1 ms total)
+272: [  PASSED  ] 1 test.
+ 3/62 Test #272: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_zero" .........................   Passed    0.01 sec
+test 281
+      Start 281: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"full_exceeds_offered"
+
+281: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/22" "--gtest_also_run_disabled_tests"
+281: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+281: Test timeout computed to be: 30
+281: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+281: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/22
+281: [==========] Running 1 test from 1 test suite.
+281: [----------] Global test environment set-up.
+281: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+281: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/22
+281: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/22 (2 ms)
+281: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+281: 
+281: [----------] Global test environment tear-down
+281: [==========] 1 test from 1 test suite ran. (2 ms total)
+281: [  PASSED  ] 1 test.
+ 4/62 Test #281: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"full_exceeds_offered" .................   Passed    0.01 sec
+test 271
+      Start 271: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_other_ordinal"
+
+271: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/12" "--gtest_also_run_disabled_tests"
+271: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+271: Test timeout computed to be: 30
+271: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+271: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/12
+271: [==========] Running 1 test from 1 test suite.
+271: [----------] Global test environment set-up.
+271: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+271: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/12
+271: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/12 (2 ms)
+271: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+271: 
+271: [----------] Global test environment tear-down
+271: [==========] 1 test from 1 test suite ran. (2 ms total)
+271: [  PASSED  ] 1 test.
+ 5/62 Test #271: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_other_ordinal" ................   Passed    0.01 sec
+test 293
+      Start 293: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_window_end_monotonic_ns"
+
+293: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/34" "--gtest_also_run_disabled_tests"
+293: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+293: Test timeout computed to be: 30
+293: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+293: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/34
+293: [==========] Running 1 test from 1 test suite.
+293: [----------] Global test environment set-up.
+293: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+293: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/34
+293: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/34 (2 ms)
+293: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+293: 
+293: [----------] Global test environment tear-down
+293: [==========] 1 test from 1 test suite ran. (2 ms total)
+293: [  PASSED  ] 1 test.
+ 6/62 Test #293: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_window_end_monotonic_ns" ......   Passed    0.01 sec
+test 264
+      Start 264: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"gate"
+
+264: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/5" "--gtest_also_run_disabled_tests"
+264: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+264: Test timeout computed to be: 30
+264: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+264: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/5
+264: [==========] Running 1 test from 1 test suite.
+264: [----------] Global test environment set-up.
+264: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+264: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/5
+264: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/5 (2 ms)
+264: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+264: 
+264: [----------] Global test environment tear-down
+264: [==========] 1 test from 1 test suite ran. (2 ms total)
+264: [  PASSED  ] 1 test.
+ 7/62 Test #264: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"gate" .................................   Passed    0.01 sec
+test 292
+      Start 292: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_window_start_monotonic_ns"
+
+292: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/33" "--gtest_also_run_disabled_tests"
+292: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+292: Test timeout computed to be: 30
+292: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+292: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/33
+292: [==========] Running 1 test from 1 test suite.
+292: [----------] Global test environment set-up.
+292: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+292: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/33
+292: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/33 (1 ms)
+292: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+292: 
+292: [----------] Global test environment tear-down
+292: [==========] 1 test from 1 test suite ran. (1 ms total)
+292: [  PASSED  ] 1 test.
+ 8/62 Test #292: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_window_start_monotonic_ns" ....   Passed    0.01 sec
+test 263
+      Start 263: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"deadline"
+
+263: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/4" "--gtest_also_run_disabled_tests"
+263: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+263: Test timeout computed to be: 30
+263: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+263: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/4
+263: [==========] Running 1 test from 1 test suite.
+263: [----------] Global test environment set-up.
+263: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+263: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/4
+263: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/4 (2 ms)
+263: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+263: 
+263: [----------] Global test environment tear-down
+263: [==========] 1 test from 1 test suite ran. (2 ms total)
+263: [  PASSED  ] 1 test.
+ 9/62 Test #263: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"deadline" .............................   Passed    0.01 sec
+test 277
+      Start 277: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"analysis_incomplete"
+
+277: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/18" "--gtest_also_run_disabled_tests"
+277: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+277: Test timeout computed to be: 30
+277: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+277: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/18
+277: [==========] Running 1 test from 1 test suite.
+277: [----------] Global test environment set-up.
+277: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+277: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/18
+277: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/18 (2 ms)
+277: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+277: 
+277: [----------] Global test environment tear-down
+277: [==========] 1 test from 1 test suite ran. (2 ms total)
+277: [  PASSED  ] 1 test.
+10/62 Test #277: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"analysis_incomplete" ..................   Passed    0.01 sec
+test 298
+      Start 298: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_checkpoint_sha256"
+
+298: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/39" "--gtest_also_run_disabled_tests"
+298: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+298: Test timeout computed to be: 30
+298: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+298: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/39
+298: [==========] Running 1 test from 1 test suite.
+298: [----------] Global test environment set-up.
+298: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+298: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/39
+298: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/39 (2 ms)
+298: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+298: 
+298: [----------] Global test environment tear-down
+298: [==========] 1 test from 1 test suite ran. (2 ms total)
+298: [  PASSED  ] 1 test.
+11/62 Test #298: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_checkpoint_sha256" ............   Passed    0.01 sec
+test 286
+      Start 286: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"duplicate"
+
+286: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/27" "--gtest_also_run_disabled_tests"
+286: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+286: Test timeout computed to be: 30
+286: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+286: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/27
+286: [==========] Running 1 test from 1 test suite.
+286: [----------] Global test environment set-up.
+286: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+286: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/27
+286: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/27 (1 ms)
+286: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+286: 
+286: [----------] Global test environment tear-down
+286: [==========] 1 test from 1 test suite ran. (1 ms total)
+286: [  PASSED  ] 1 test.
+12/62 Test #286: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"duplicate" ............................   Passed    0.01 sec
+test 237
+      Start 237: analysis.stage18_channel.Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate
+
+237: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate" "--gtest_also_run_disabled_tests"
+237: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+237: Test timeout computed to be: 30
+237: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+237: Note: Google Test filter = Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate
+237: [==========] Running 1 test from 1 test suite.
+237: [----------] Global test environment set-up.
+237: [----------] 1 test from Stage18CheckpointSoftware
+237: [ RUN      ] Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate
+237: [       OK ] Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate (2 ms)
+237: [----------] 1 test from Stage18CheckpointSoftware (2 ms total)
+237: 
+237: [----------] Global test environment tear-down
+237: [==========] 1 test from 1 test suite ran. (2 ms total)
+237: [  PASSED  ] 1 test.
+13/62 Test #237: analysis.stage18_channel.Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate ....................................................   Passed    0.01 sec
+test 287
+      Start 287: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_session_id"
+
+287: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/28" "--gtest_also_run_disabled_tests"
+287: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+287: Test timeout computed to be: 30
+287: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+287: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/28
+287: [==========] Running 1 test from 1 test suite.
+287: [----------] Global test environment set-up.
+287: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+287: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/28
+287: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/28 (2 ms)
+287: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+287: 
+287: [----------] Global test environment tear-down
+287: [==========] 1 test from 1 test suite ran. (2 ms total)
+287: [  PASSED  ] 1 test.
+14/62 Test #287: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_session_id" ...................   Passed    0.01 sec
+test 265
+      Start 265: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"null_gate"
+
+265: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/6" "--gtest_also_run_disabled_tests"
+265: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+265: Test timeout computed to be: 30
+265: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+265: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/6
+265: [==========] Running 1 test from 1 test suite.
+265: [----------] Global test environment set-up.
+265: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+265: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/6
+265: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/6 (1 ms)
+265: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+265: 
+265: [----------] Global test environment tear-down
+265: [==========] 1 test from 1 test suite ran. (1 ms total)
+265: [  PASSED  ] 1 test.
+15/62 Test #265: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"null_gate" ............................   Passed    0.01 sec
+test 242
+      Start 242: analysis.stage18_channel.Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint
+
+242: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint" "--gtest_also_run_disabled_tests"
+242: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+242: Test timeout computed to be: 30
+242: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+242: Note: Google Test filter = Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint
+242: [==========] Running 1 test from 1 test suite.
+242: [----------] Global test environment set-up.
+242: [----------] 1 test from Stage18CheckpointSoftware
+242: [ RUN      ] Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint
+242: [       OK ] Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint (2 ms)
+242: [----------] 1 test from Stage18CheckpointSoftware (2 ms total)
+242: 
+242: [----------] Global test environment tear-down
+242: [==========] 1 test from 1 test suite ran. (2 ms total)
+242: [  PASSED  ] 1 test.
+245: [       OK ] Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops (100 ms)
+245: [----------] 1 test from Stage18CheckpointSoftware (101 ms total)
+245: 
+245: [----------] Global test environment tear-down
+245: [==========] 1 test from 1 test suite ran. (101 ms total)
+245: [  PASSED  ] 1 test.
+16/62 Test #242: analysis.stage18_channel.Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint ...............................................   Passed    0.01 sec
+test 266
+      Start 266: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"execution_authority"
+
+266: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/7" "--gtest_also_run_disabled_tests"
+266: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+266: Test timeout computed to be: 30
+17/62 Test #245: analysis.stage18_channel.Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops .................................................................   Passed    0.11 sec
+test 244
+      Start 244: analysis.stage18_channel.Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis
+
+244: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis" "--gtest_also_run_disabled_tests"
+244: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+244: Test timeout computed to be: 30
+266: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+266: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/7
+266: [==========] Running 1 test from 1 test suite.
+266: [----------] Global test environment set-up.
+266: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+266: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/7
+244: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+244: Note: Google Test filter = Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis
+244: [==========] Running 1 test from 1 test suite.
+244: [----------] Global test environment set-up.
+244: [----------] 1 test from Stage18CheckpointSoftware
+244: [ RUN      ] Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis
+266: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/7 (1 ms)
+266: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+266: 
+266: [----------] Global test environment tear-down
+266: [==========] 1 test from 1 test suite ran. (1 ms total)
+266: [  PASSED  ] 1 test.
+18/62 Test #266: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"execution_authority" ..................   Passed    0.01 sec
+test 268
+      Start 268: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"raw_release_authority"
+
+268: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/9" "--gtest_also_run_disabled_tests"
+268: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+268: Test timeout computed to be: 30
+244: [       OK ] Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis (2 ms)
+244: [----------] 1 test from Stage18CheckpointSoftware (2 ms total)
+244: 
+244: [----------] Global test environment tear-down
+244: [==========] 1 test from 1 test suite ran. (2 ms total)
+244: [  PASSED  ] 1 test.
+19/62 Test #244: analysis.stage18_channel.Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis .....................................................   Passed    0.01 sec
+test 284
+      Start 284: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"noncanonical"
+
+284: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/25" "--gtest_also_run_disabled_tests"
+284: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+284: Test timeout computed to be: 30
+268: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+268: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/9
+268: [==========] Running 1 test from 1 test suite.
+268: [----------] Global test environment set-up.
+268: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+268: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/9
+284: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+284: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/25
+284: [==========] Running 1 test from 1 test suite.
+284: [----------] Global test environment set-up.
+284: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+284: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/25
+268: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/9 (2 ms)
+268: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+268: 
+268: [----------] Global test environment tear-down
+268: [==========] 1 test from 1 test suite ran. (2 ms total)
+268: [  PASSED  ] 1 test.
+20/62 Test #268: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"raw_release_authority" ................   Passed    0.01 sec
+test 291
+      Start 291: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_source_bank_report_sha256"
+
+291: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/32" "--gtest_also_run_disabled_tests"
+291: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+291: Test timeout computed to be: 30
+284: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/25 (2 ms)
+284: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+284: 
+284: [----------] Global test environment tear-down
+284: [==========] 1 test from 1 test suite ran. (2 ms total)
+284: [  PASSED  ] 1 test.
+21/62 Test #284: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"noncanonical" .........................   Passed    0.01 sec
+test 290
+      Start 290: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_program_scope_sha256"
+
+290: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/31" "--gtest_also_run_disabled_tests"
+290: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+290: Test timeout computed to be: 30
+291: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+291: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/32
+291: [==========] Running 1 test from 1 test suite.
+291: [----------] Global test environment set-up.
+291: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+291: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/32
+290: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+290: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/31
+290: [==========] Running 1 test from 1 test suite.
+290: [----------] Global test environment set-up.
+290: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+290: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/31
+291: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/32 (2 ms)
+291: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+291: 
+291: [----------] Global test environment tear-down
+291: [==========] 1 test from 1 test suite ran. (2 ms total)
+291: [  PASSED  ] 1 test.
+22/62 Test #291: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_source_bank_report_sha256" ....   Passed    0.01 sec
+test 278
+      Start 278: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"wrong_counts"
+
+278: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/19" "--gtest_also_run_disabled_tests"
+278: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+278: Test timeout computed to be: 30
+290: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/31 (1 ms)
+290: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+290: 
+290: [----------] Global test environment tear-down
+290: [==========] 1 test from 1 test suite ran. (1 ms total)
+290: [  PASSED  ] 1 test.
+23/62 Test #290: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_program_scope_sha256" .........   Passed    0.01 sec
+test 270
+      Start 270: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_name"
+
+270: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/11" "--gtest_also_run_disabled_tests"
+270: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+270: Test timeout computed to be: 30
+278: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+278: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/19
+278: [==========] Running 1 test from 1 test suite.
+278: [----------] Global test environment set-up.
+278: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+278: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/19
+270: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+270: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/11
+270: [==========] Running 1 test from 1 test suite.
+270: [----------] Global test environment set-up.
+270: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+270: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/11
+278: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/19 (2 ms)
+278: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+278: 
+278: [----------] Global test environment tear-down
+278: [==========] 1 test from 1 test suite ran. (2 ms total)
+278: [  PASSED  ] 1 test.
+270: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/11 (2 ms)
+270: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+270: 
+270: [----------] Global test environment tear-down
+270: [==========] 1 test from 1 test suite ran. (2 ms total)
+270: [  PASSED  ] 1 test.
+24/62 Test #278: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"wrong_counts" .........................   Passed    0.01 sec
+test 257
+      Start 257: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4
+
+257: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4" "--gtest_also_run_disabled_tests"
+257: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+257: Test timeout computed to be: 30
+25/62 Test #270: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_name" .........................   Passed    0.01 sec
+test 297
+      Start 297: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_prospective_capture_sha256"
+
+297: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/38" "--gtest_also_run_disabled_tests"
+297: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+297: Test timeout computed to be: 30
+257: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+257: Note: Google Test filter = All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4
+257: [==========] Running 1 test from 1 test suite.
+257: [----------] Global test environment set-up.
+257: [----------] 1 test from All/Stage18CheckpointGatesSoftware
+257: [ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4
+297: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+297: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/38
+297: [==========] Running 1 test from 1 test suite.
+297: [----------] Global test environment set-up.
+297: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+297: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/38
+257: [       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4 (1 ms)
+257: [----------] 1 test from All/Stage18CheckpointGatesSoftware (1 ms total)
+257: 
+257: [----------] Global test environment tear-down
+257: [==========] 1 test from 1 test suite ran. (1 ms total)
+257: [  PASSED  ] 1 test.
+26/62 Test #257: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4 ..........................................   Passed    0.01 sec
+test 275
+      Start 275: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"analysis_extra"
+
+275: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/16" "--gtest_also_run_disabled_tests"
+275: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+275: Test timeout computed to be: 30
+297: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/38 (2 ms)
+297: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+297: 
+297: [----------] Global test environment tear-down
+297: [==========] 1 test from 1 test suite ran. (2 ms total)
+297: [  PASSED  ] 1 test.
+27/62 Test #297: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_prospective_capture_sha256" ...   Passed    0.01 sec
+test 248
+      Start 248: analysis.stage18_channel.Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange
+
+248: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange" "--gtest_also_run_disabled_tests"
+248: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+248: Test timeout computed to be: 30
+275: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+275: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/16
+275: [==========] Running 1 test from 1 test suite.
+275: [----------] Global test environment set-up.
+275: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+275: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/16
+248: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+248: Note: Google Test filter = Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange
+248: [==========] Running 1 test from 1 test suite.
+248: [----------] Global test environment set-up.
+248: [----------] 1 test from Stage18CheckpointSoftware
+248: [ RUN      ] Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange
+275: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/16 (2 ms)
+275: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+275: 
+275: [----------] Global test environment tear-down
+275: [==========] 1 test from 1 test suite ran. (2 ms total)
+275: [  PASSED  ] 1 test.
+248: [       OK ] Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange (2 ms)
+248: [----------] 1 test from Stage18CheckpointSoftware (2 ms total)
+248: 
+248: [----------] Global test environment tear-down
+248: [==========] 1 test from 1 test suite ran. (2 ms total)
+248: [  PASSED  ] 1 test.
+28/62 Test #275: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"analysis_extra" .......................   Passed    0.01 sec
+29/62 Test #248: analysis.stage18_channel.Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange .............................................................   Passed    0.01 sec
+test 294
+      Start 294: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_execution_ordinal"
+
+294: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/35" "--gtest_also_run_disabled_tests"
+294: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+294: Test timeout computed to be: 30
+test 288
+      Start 288: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_declaration_sha256"
+
+288: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/29" "--gtest_also_run_disabled_tests"
+288: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+288: Test timeout computed to be: 30
+294: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+294: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/35
+294: [==========] Running 1 test from 1 test suite.
+294: [----------] Global test environment set-up.
+294: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+294: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/35
+288: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+288: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/29
+288: [==========] Running 1 test from 1 test suite.
+288: [----------] Global test environment set-up.
+288: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+288: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/29
+294: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/35 (2 ms)
+294: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+294: 
+294: [----------] Global test environment tear-down
+294: [==========] 1 test from 1 test suite ran. (2 ms total)
+294: [  PASSED  ] 1 test.
+288: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/29 (1 ms)
+288: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+288: 
+288: [----------] Global test environment tear-down
+288: [==========] 1 test from 1 test suite ran. (1 ms total)
+288: [  PASSED  ] 1 test.
+30/62 Test #294: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_execution_ordinal" ............   Passed    0.01 sec
+test 262
+      Start 262: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"status"
+
+262: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/3" "--gtest_also_run_disabled_tests"
+262: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+262: Test timeout computed to be: 30
+31/62 Test #288: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_declaration_sha256" ...........   Passed    0.01 sec
+test 267
+      Start 267: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"final_custody_verified"
+
+267: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/8" "--gtest_also_run_disabled_tests"
+267: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+267: Test timeout computed to be: 30
+262: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+262: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/3
+262: [==========] Running 1 test from 1 test suite.
+262: [----------] Global test environment set-up.
+262: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+262: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/3
+267: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+267: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/8
+267: [==========] Running 1 test from 1 test suite.
+267: [----------] Global test environment set-up.
+267: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+267: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/8
+262: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/3 (2 ms)
+262: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+262: 
+262: [----------] Global test environment tear-down
+262: [==========] 1 test from 1 test suite ran. (2 ms total)
+262: [  PASSED  ] 1 test.
+267: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/8 (2 ms)
+267: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+267: 
+267: [----------] Global test environment tear-down
+267: [==========] 1 test from 1 test suite ran. (2 ms total)
+267: [  PASSED  ] 1 test.
+32/62 Test #267: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"final_custody_verified" ...............   Passed    0.01 sec
+test 273
+      Start 273: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_hash"
+
+273: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/14" "--gtest_also_run_disabled_tests"
+273: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+273: Test timeout computed to be: 30
+33/62 Test #262: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"status" ...............................   Passed    0.01 sec
+test 253
+      Start 253: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0
+
+253: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0" "--gtest_also_run_disabled_tests"
+253: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+253: Test timeout computed to be: 30
+273: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+273: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/14
+273: [==========] Running 1 test from 1 test suite.
+273: [----------] Global test environment set-up.
+273: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+273: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/14
+253: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+253: Note: Google Test filter = All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0
+253: [==========] Running 1 test from 1 test suite.
+253: [----------] Global test environment set-up.
+253: [----------] 1 test from All/Stage18CheckpointGatesSoftware
+253: [ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0
+273: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/14 (2 ms)
+273: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+273: 
+273: [----------] Global test environment tear-down
+273: [==========] 1 test from 1 test suite ran. (2 ms total)
+273: [  PASSED  ] 1 test.
+34/62 Test #273: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_hash" .........................   Passed    0.01 sec
+test 261
+      Start 261: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"schema"
+
+261: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/2" "--gtest_also_run_disabled_tests"
+261: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+261: Test timeout computed to be: 30
+253: [       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0 (2 ms)
+253: [----------] 1 test from All/Stage18CheckpointGatesSoftware (2 ms total)
+253: 
+253: [----------] Global test environment tear-down
+253: [==========] 1 test from 1 test suite ran. (2 ms total)
+253: [  PASSED  ] 1 test.
+35/62 Test #253: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0 ..........................................   Passed    0.01 sec
+test 279
+      Start 279: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"different_valid_counts"
+
+279: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/20" "--gtest_also_run_disabled_tests"
+279: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+279: Test timeout computed to be: 30
+279: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+279: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/20
+279: [==========] Running 1 test from 1 test suite.
+279: [----------] Global test environment set-up.
+279: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+279: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/20
+261: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+261: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/2
+261: [==========] Running 1 test from 1 test suite.
+261: [----------] Global test environment set-up.
+261: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+261: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/2
+279: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/20 (1 ms)
+279: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+279: 
+279: [----------] Global test environment tear-down
+279: [==========] 1 test from 1 test suite ran. (1 ms total)
+279: [  PASSED  ] 1 test.
+36/62 Test #279: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"different_valid_counts" ...............   Passed    0.01 sec
+test 256
+      Start 256: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3
+
+256: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3" "--gtest_also_run_disabled_tests"
+256: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+256: Test timeout computed to be: 30
+261: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/2 (2 ms)
+261: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+261: 
+261: [----------] Global test environment tear-down
+261: [==========] 1 test from 1 test suite ran. (2 ms total)
+261: [  PASSED  ] 1 test.
+37/62 Test #261: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"schema" ...............................   Passed    0.01 sec
+test 260
+      Start 260: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"extra"
+
+260: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/1" "--gtest_also_run_disabled_tests"
+260: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+260: Test timeout computed to be: 30
+256: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+256: Note: Google Test filter = All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3
+256: [==========] Running 1 test from 1 test suite.
+256: [----------] Global test environment set-up.
+256: [----------] 1 test from All/Stage18CheckpointGatesSoftware
+256: [ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3
+260: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+260: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/1
+260: [==========] Running 1 test from 1 test suite.
+260: [----------] Global test environment set-up.
+260: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+260: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/1
+260: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/1 (1 ms)
+260: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+260: 
+260: [----------] Global test environment tear-down
+260: [==========] 1 test from 1 test suite ran. (1 ms total)
+260: [  PASSED  ] 1 test.
+38/62 Test #260: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"extra" ................................   Passed    0.01 sec
+test 258
+      Start 258: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5
+
+258: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5" "--gtest_also_run_disabled_tests"
+258: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+258: Test timeout computed to be: 30
+256: [       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3 (2 ms)
+256: [----------] 1 test from All/Stage18CheckpointGatesSoftware (2 ms total)
+256: 
+256: [----------] Global test environment tear-down
+256: [==========] 1 test from 1 test suite ran. (2 ms total)
+256: [  PASSED  ] 1 test.
+39/62 Test #256: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3 ..........................................   Passed    0.01 sec
+test 255
+      Start 255: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2
+
+255: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2" "--gtest_also_run_disabled_tests"
+255: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+255: Test timeout computed to be: 30
+255: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+255: Note: Google Test filter = All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2
+255: [==========] Running 1 test from 1 test suite.
+255: [----------] Global test environment set-up.
+255: [----------] 1 test from All/Stage18CheckpointGatesSoftware
+255: [ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2
+258: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+258: Note: Google Test filter = All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5
+258: [==========] Running 1 test from 1 test suite.
+258: [----------] Global test environment set-up.
+258: [----------] 1 test from All/Stage18CheckpointGatesSoftware
+258: [ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5
+255: [       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2 (2 ms)
+255: [----------] 1 test from All/Stage18CheckpointGatesSoftware (2 ms total)
+255: 
+255: [----------] Global test environment tear-down
+255: [==========] 1 test from 1 test suite ran. (2 ms total)
+255: [  PASSED  ] 1 test.
+258: [       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5 (2 ms)
+258: [----------] 1 test from All/Stage18CheckpointGatesSoftware (2 ms total)
+258: 
+258: [----------] Global test environment tear-down
+258: [==========] 1 test from 1 test suite ran. (2 ms total)
+258: [  PASSED  ] 1 test.
+40/62 Test #255: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2 ..........................................   Passed    0.01 sec
+test 254
+      Start 254: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1
+
+254: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1" "--gtest_also_run_disabled_tests"
+254: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+254: Test timeout computed to be: 30
+41/62 Test #258: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5 ..........................................   Passed    0.01 sec
+test 276
+      Start 276: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"analysis_missing"
+
+276: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/17" "--gtest_also_run_disabled_tests"
+276: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+276: Test timeout computed to be: 30
+254: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+254: Note: Google Test filter = All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1
+254: [==========] Running 1 test from 1 test suite.
+254: [----------] Global test environment set-up.
+254: [----------] 1 test from All/Stage18CheckpointGatesSoftware
+254: [ RUN      ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1
+276: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+276: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/17
+276: [==========] Running 1 test from 1 test suite.
+276: [----------] Global test environment set-up.
+276: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+276: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/17
+254: [       OK ] All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1 (2 ms)
+254: [----------] 1 test from All/Stage18CheckpointGatesSoftware (2 ms total)
+254: 
+254: [----------] Global test environment tear-down
+254: [==========] 1 test from 1 test suite ran. (2 ms total)
+254: [  PASSED  ] 1 test.
+276: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/17 (2 ms)
+276: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+276: 
+276: [----------] Global test environment tear-down
+276: [==========] 1 test from 1 test suite ran. (2 ms total)
+276: [  PASSED  ] 1 test.
+42/62 Test #276: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"analysis_missing" .....................   Passed    0.01 sec
+test 274
+      Start 274: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_extra"
+
+274: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/15" "--gtest_also_run_disabled_tests"
+274: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+274: Test timeout computed to be: 30
+43/62 Test #254: analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1 ..........................................   Passed    0.01 sec
+test 240
+      Start 240: analysis.stage18_channel.Stage18CheckpointSoftware.ParentPasscredLeavesNativeAcknowledgementAncillaryFree
+
+240: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.ParentPasscredLeavesNativeAcknowledgementAncillaryFree" "--gtest_also_run_disabled_tests"
+240: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+240: Test timeout computed to be: 30
+274: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+274: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/15
+274: [==========] Running 1 test from 1 test suite.
+274: [----------] Global test environment set-up.
+274: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+274: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/15
+240: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+240: Note: Google Test filter = Stage18CheckpointSoftware.ParentPasscredLeavesNativeAcknowledgementAncillaryFree
+240: [==========] Running 1 test from 1 test suite.
+240: [----------] Global test environment set-up.
+240: [----------] 1 test from Stage18CheckpointSoftware
+240: [ RUN      ] Stage18CheckpointSoftware.ParentPasscredLeavesNativeAcknowledgementAncillaryFree
+274: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/15 (2 ms)
+274: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+274: 
+274: [----------] Global test environment tear-down
+274: [==========] 1 test from 1 test suite ran. (2 ms total)
+274: [  PASSED  ] 1 test.
+240: [       OK ] Stage18CheckpointSoftware.ParentPasscredLeavesNativeAcknowledgementAncillaryFree (2 ms)
+240: [----------] 1 test from Stage18CheckpointSoftware (2 ms total)
+240: 
+240: [----------] Global test environment tear-down
+240: [==========] 1 test from 1 test suite ran. (2 ms total)
+240: [  PASSED  ] 1 test.
+44/62 Test #274: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_extra" ........................   Passed    0.01 sec
+test 295
+      Start 295: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_run_id"
+
+295: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/36" "--gtest_also_run_disabled_tests"
+295: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+295: Test timeout computed to be: 30
+45/62 Test #240: analysis.stage18_channel.Stage18CheckpointSoftware.ParentPasscredLeavesNativeAcknowledgementAncillaryFree .................................................   Passed    0.01 sec
+test 243
+      Start 243: analysis.stage18_channel.Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis
+
+243: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis" "--gtest_also_run_disabled_tests"
+243: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+243: Test timeout computed to be: 30
+295: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+295: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/36
+295: [==========] Running 1 test from 1 test suite.
+295: [----------] Global test environment set-up.
+295: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+295: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/36
+243: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+243: Note: Google Test filter = Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis
+243: [==========] Running 1 test from 1 test suite.
+243: [----------] Global test environment set-up.
+243: [----------] 1 test from Stage18CheckpointSoftware
+243: [ RUN      ] Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis
+295: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/36 (1 ms)
+295: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+295: 
+295: [----------] Global test environment tear-down
+295: [==========] 1 test from 1 test suite ran. (1 ms total)
+295: [  PASSED  ] 1 test.
+46/62 Test #295: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_run_id" .......................   Passed    0.01 sec
+test 259
+      Start 259: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"missing"
+
+259: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/0" "--gtest_also_run_disabled_tests"
+259: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+259: Test timeout computed to be: 30
+243: [       OK ] Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis (1 ms)
+243: [----------] 1 test from Stage18CheckpointSoftware (1 ms total)
+243: 
+243: [----------] Global test environment tear-down
+243: [==========] 1 test from 1 test suite ran. (1 ms total)
+243: [  PASSED  ] 1 test.
+47/62 Test #243: analysis.stage18_channel.Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis ........................................................   Passed    0.01 sec
+test 296
+      Start 296: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_warmup_run_id"
+
+296: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/37" "--gtest_also_run_disabled_tests"
+296: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+296: Test timeout computed to be: 30
+259: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+259: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/0
+259: [==========] Running 1 test from 1 test suite.
+259: [----------] Global test environment set-up.
+259: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+259: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/0
+296: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+296: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/37
+296: [==========] Running 1 test from 1 test suite.
+296: [----------] Global test environment set-up.
+296: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+296: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/37
+296: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/37 (1 ms)
+296: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+296: 
+296: [----------] Global test environment tear-down
+296: [==========] 1 test from 1 test suite ran. (1 ms total)
+296: [  PASSED  ] 1 test.
+259: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/0 (2 ms)
+259: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+259: 
+259: [----------] Global test environment tear-down
+259: [==========] 1 test from 1 test suite ran. (2 ms total)
+259: [  PASSED  ] 1 test.
+48/62 Test #296: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_warmup_run_id" ................   Passed    0.00 sec
+test 280
+      Start 280: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"zero_offered"
+
+280: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/21" "--gtest_also_run_disabled_tests"
+280: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+280: Test timeout computed to be: 30
+49/62 Test #259: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"missing" ..............................   Passed    0.01 sec
+test 289
+      Start 289: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_exact_request_sha256"
+
+289: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/30" "--gtest_also_run_disabled_tests"
+289: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+289: Test timeout computed to be: 30
+280: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+280: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/21
+280: [==========] Running 1 test from 1 test suite.
+280: [----------] Global test environment set-up.
+280: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+280: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/21
+289: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+289: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/30
+289: [==========] Running 1 test from 1 test suite.
+289: [----------] Global test environment set-up.
+289: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+289: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/30
+280: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/21 (2 ms)
+280: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+280: 
+280: [----------] Global test environment tear-down
+280: [==========] 1 test from 1 test suite ran. (2 ms total)
+280: [  PASSED  ] 1 test.
+50/62 Test #280: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"zero_offered" .........................   Passed    0.01 sec
+test 269
+      Start 269: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"authority_type"
+
+269: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/10" "--gtest_also_run_disabled_tests"
+269: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+269: Test timeout computed to be: 30
+289: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/30 (2 ms)
+289: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+289: 
+289: [----------] Global test environment tear-down
+289: [==========] 1 test from 1 test suite ran. (2 ms total)
+289: [  PASSED  ] 1 test.
+51/62 Test #289: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_exact_request_sha256" .........   Passed    0.01 sec
+test 283
+      Start 283: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"array"
+
+283: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/24" "--gtest_also_run_disabled_tests"
+283: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+283: Test timeout computed to be: 30
+269: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+269: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/10
+269: [==========] Running 1 test from 1 test suite.
+269: [----------] Global test environment set-up.
+269: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+269: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/10
+283: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+283: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/24
+283: [==========] Running 1 test from 1 test suite.
+283: [----------] Global test environment set-up.
+283: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+283: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/24
+283: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/24 (1 ms)
+283: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+283: 
+283: [----------] Global test environment tear-down
+283: [==========] 1 test from 1 test suite ran. (1 ms total)
+283: [  PASSED  ] 1 test.
+269: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/10 (2 ms)
+269: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (2 ms total)
+269: 
+269: [----------] Global test environment tear-down
+269: [==========] 1 test from 1 test suite ran. (2 ms total)
+269: [  PASSED  ] 1 test.
+52/62 Test #283: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"array" ................................   Passed    0.01 sec
+test 250
+      Start 250: analysis.stage18_channel.Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed
+
+250: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed" "--gtest_also_run_disabled_tests"
+250: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+250: Test timeout computed to be: 30
+53/62 Test #269: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"authority_type" .......................   Passed    0.01 sec
+test 285
+      Start 285: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"oversized"
+
+285: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/26" "--gtest_also_run_disabled_tests"
+285: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+285: Test timeout computed to be: 30
+250: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+250: Note: Google Test filter = Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed
+250: [==========] Running 1 test from 1 test suite.
+250: [----------] Global test environment set-up.
+250: [----------] 1 test from Stage18CheckpointSoftware
+250: [ RUN      ] Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed
+285: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+285: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/26
+285: [==========] Running 1 test from 1 test suite.
+285: [----------] Global test environment set-up.
+285: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+285: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/26
+250: [       OK ] Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed (1 ms)
+250: [----------] 1 test from Stage18CheckpointSoftware (1 ms total)
+250: 
+250: [----------] Global test environment tear-down
+250: [==========] 1 test from 1 test suite ran. (1 ms total)
+250: [  PASSED  ] 1 test.
+54/62 Test #250: analysis.stage18_channel.Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed ....................................................   Passed    0.00 sec
+test 282
+      Start 282: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"malformed"
+
+282: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/23" "--gtest_also_run_disabled_tests"
+282: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+282: Test timeout computed to be: 30
+285: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/26 (1 ms)
+285: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+285: 
+285: [----------] Global test environment tear-down
+285: [==========] 1 test from 1 test suite ran. (1 ms total)
+285: [  PASSED  ] 1 test.
+55/62 Test #285: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"oversized" ............................   Passed    0.00 sec
+test 249
+      Start 249: analysis.stage18_channel.Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo
+
+249: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo" "--gtest_also_run_disabled_tests"
+249: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+249: Test timeout computed to be: 30
+282: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+282: Note: Google Test filter = All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/23
+282: [==========] Running 1 test from 1 test suite.
+282: [----------] Global test environment set-up.
+282: [----------] 1 test from All/Stage18CheckpointBadAckSoftware
+282: [ RUN      ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/23
+249: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+249: Note: Google Test filter = Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo
+249: [==========] Running 1 test from 1 test suite.
+249: [----------] Global test environment set-up.
+249: [----------] 1 test from Stage18CheckpointSoftware
+249: [ RUN      ] Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo
+249: [       OK ] Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo (0 ms)
+249: [----------] 1 test from Stage18CheckpointSoftware (0 ms total)
+249: 
+249: [----------] Global test environment tear-down
+249: [==========] 1 test from 1 test suite ran. (0 ms total)
+249: [  PASSED  ] 1 test.
+56/62 Test #249: analysis.stage18_channel.Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo ..........................................................................   Passed    0.00 sec
+test 252
+      Start 252: analysis.stage18_channel.Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow
+
+252: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow" "--gtest_also_run_disabled_tests"
+252: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+252: Test timeout computed to be: 30
+282: [       OK ] All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/23 (1 ms)
+282: [----------] 1 test from All/Stage18CheckpointBadAckSoftware (1 ms total)
+282: 
+282: [----------] Global test environment tear-down
+282: [==========] 1 test from 1 test suite ran. (1 ms total)
+282: [  PASSED  ] 1 test.
+57/62 Test #282: analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"malformed" ............................   Passed    0.01 sec
+test 251
+      Start 251: analysis.stage18_channel.Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType
+
+251: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType" "--gtest_also_run_disabled_tests"
+251: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+251: Test timeout computed to be: 30
+252: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+252: Note: Google Test filter = Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow
+252: [==========] Running 1 test from 1 test suite.
+252: [----------] Global test environment set-up.
+252: [----------] 1 test from Stage18CheckpointFactorySoftware
+252: [ RUN      ] Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow
+251: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+251: Note: Google Test filter = Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType
+251: [==========] Running 1 test from 1 test suite.
+251: [----------] Global test environment set-up.
+251: [----------] 1 test from Stage18CheckpointFactorySoftware
+251: [ RUN      ] Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType
+252: [       OK ] Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow (0 ms)
+252: [----------] 1 test from Stage18CheckpointFactorySoftware (0 ms total)
+252: 
+252: [----------] Global test environment tear-down
+252: [==========] 1 test from 1 test suite ran. (0 ms total)
+252: [  PASSED  ] 1 test.
+251: [       OK ] Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType (0 ms)
+251: [----------] 1 test from Stage18CheckpointFactorySoftware (0 ms total)
+251: 
+251: [----------] Global test environment tear-down
+251: [==========] 1 test from 1 test suite ran. (0 ms total)
+251: [  PASSED  ] 1 test.
+58/62 Test #252: analysis.stage18_channel.Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow .................................................   Passed    0.00 sec
+test 239
+      Start 239: analysis.stage18_channel.Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor
+
+239: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor" "--gtest_also_run_disabled_tests"
+239: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+239: Test timeout computed to be: 30
+59/62 Test #251: analysis.stage18_channel.Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType ......................................................   Passed    0.00 sec
+test 247
+      Start 247: analysis.stage18_channel.Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried
+
+247: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried" "--gtest_also_run_disabled_tests"
+247: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+247: Test timeout computed to be: 30
+239: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+239: Note: Google Test filter = Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor
+239: [==========] Running 1 test from 1 test suite.
+239: [----------] Global test environment set-up.
+239: [----------] 1 test from Stage18CheckpointSoftware
+239: [ RUN      ] Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor
+239: [       OK ] Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor (0 ms)
+239: [----------] 1 test from Stage18CheckpointSoftware (0 ms total)
+239: 
+239: [----------] Global test environment tear-down
+239: [==========] 1 test from 1 test suite ran. (0 ms total)
+239: [  PASSED  ] 1 test.
+247: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+247: Note: Google Test filter = Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried
+247: [==========] Running 1 test from 1 test suite.
+247: [----------] Global test environment set-up.
+247: [----------] 1 test from Stage18CheckpointSoftware
+247: [ RUN      ] Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried
+247: [       OK ] Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried (0 ms)
+247: [----------] 1 test from Stage18CheckpointSoftware (0 ms total)
+247: 
+247: [----------] Global test environment tear-down
+247: [==========] 1 test from 1 test suite ran. (0 ms total)
+247: [  PASSED  ] 1 test.
+60/62 Test #239: analysis.stage18_channel.Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor ........................................................   Passed    0.00 sec
+test 246
+      Start 246: analysis.stage18_channel.Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo
+
+246: Test command: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16/cpu_prefetch_stage18_checkpoint_channel_tests "--gtest_filter=Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo" "--gtest_also_run_disabled_tests"
+246: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/dev-gcc16
+246: Test timeout computed to be: 30
+61/62 Test #247: analysis.stage18_channel.Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried ..............................................................   Passed    0.00 sec
+246: Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+246: Note: Google Test filter = Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo
+246: [==========] Running 1 test from 1 test suite.
+246: [----------] Global test environment set-up.
+246: [----------] 1 test from Stage18CheckpointSoftware
+246: [ RUN      ] Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo
+246: [       OK ] Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo (0 ms)
+246: [----------] 1 test from Stage18CheckpointSoftware (0 ms total)
+246: 
+246: [----------] Global test environment tear-down
+246: [==========] 1 test from 1 test suite ran. (0 ms total)
+246: [  PASSED  ] 1 test.
+62/62 Test #246: analysis.stage18_channel.Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo ............................................................   Passed    0.00 sec
+
+The following tests passed:
+	analysis.stage18_channel.Stage18CheckpointSoftware.CanonicalAcknowledgementAt8192ByteBoundaryIsAccepted
+	analysis.stage18_channel.Stage18CheckpointSoftware.ExactCanonicalRequestAndOwnedReceipt
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_zero"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"full_exceeds_offered"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_other_ordinal"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_window_end_monotonic_ns"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"gate"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_window_start_monotonic_ns"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"deadline"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"analysis_incomplete"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_checkpoint_sha256"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"duplicate"
+	analysis.stage18_channel.Stage18CheckpointSoftware.AuthenticatesKernelPidUidGidAndOwnsCloexecDuplicate
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_session_id"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"null_gate"
+	analysis.stage18_channel.Stage18CheckpointSoftware.CallerMutationCannotChangeOwnedScopeIdentityOrCheckpoint
+	analysis.stage18_channel.Stage18CheckpointSoftware.MissingAckUsesOriginalDeadlineAndStops
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"execution_authority"
+	analysis.stage18_channel.Stage18CheckpointSoftware.InvalidNativeCountsCannotBePromotedByValidAnalysis
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"raw_release_authority"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"noncanonical"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_source_bank_report_sha256"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_program_scope_sha256"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"wrong_counts"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_name"
+	analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/4
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_prospective_capture_sha256"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"analysis_extra"
+	analysis.stage18_channel.Stage18CheckpointSoftware.ReplayFailsBeforeIoAfterSuccessfulExchange
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_execution_ordinal"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_declaration_sha256"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"final_custody_verified"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"status"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_hash"
+	analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/0
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"different_valid_counts"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"schema"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"extra"
+	analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/3
+	analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/2
+	analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/5
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"analysis_missing"
+	analysis.stage18_channel.All/Stage18CheckpointGatesSoftware.RetainsAllGatesAndFullStopsWithoutTransportFailure/1
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"receipt_extra"
+	analysis.stage18_channel.Stage18CheckpointSoftware.ParentPasscredLeavesNativeAcknowledgementAncillaryFree
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_run_id"
+	analysis.stage18_channel.Stage18CheckpointSoftware.IncompleteNativeCannotBePromotedByValidAnalysis
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_warmup_run_id"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"missing"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"zero_offered"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"binding_exact_request_sha256"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"array"
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"authority_type"
+	analysis.stage18_channel.Stage18CheckpointSoftware.UnexpectedRightsRejectedAndReceivedDescriptorClosed
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"oversized"
+	analysis.stage18_channel.Stage18CheckpointSoftware.OversizedRequestFailsBeforeIo
+	analysis.stage18_channel.All/Stage18CheckpointBadAckSoftware.RejectsUnboundIncompleteOrAuthorityBearingAckAndStops/"malformed"
+	analysis.stage18_channel.Stage18CheckpointFactorySoftware.RejectsMalformedExpiredAndShiftedOriginalWindow
+	analysis.stage18_channel.Stage18CheckpointFactorySoftware.RejectsWrongPidNonSocketAndWrongSocketType
+	analysis.stage18_channel.Stage18CheckpointSoftware.ClosingChannelPreservesBorrowedCallerDescriptor
+	analysis.stage18_channel.Stage18CheckpointSoftware.OutOfOrderFailsBeforeIoAndCannotBeRetried
+	analysis.stage18_channel.Stage18CheckpointSoftware.ExpiredAndOutsideOriginalWindowFailBeforeIo
+
+100% tests passed, 0 tests failed out of 62
+
+Label Time Summary:
+analysis     =   0.46 sec*proc (62 tests)
+control      =   0.46 sec*proc (62 tests)
+pilot        =   0.46 sec*proc (62 tests)
+synthetic    =   0.46 sec*proc (62 tests)
+
+Total Test time (real) =   0.26 sec

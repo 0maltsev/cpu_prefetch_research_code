@@ -1,0 +1,82 @@
+{"software_verification_only": true, "stand_execution": false, "interpreter_identity_fixture_mapping": "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/bin/python3.14", "procfs_discovery_fixture_mapping": {"/proc/1/ns/pid": "/proc/self/ns/pid"}, "foreign_process_discovery_fixture": "foreign UID entries excluded", "actual_owned_child_identity_checks": true}
+E/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/subprocess.py:1139: ResourceWarning: subprocess 669167 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=25, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=24, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=23, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=22, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=21, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=20, family=1, type=5, proto=0>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+======================================================================
+ERROR: test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis (__main__.FinalTests.test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 103, in _namespace_inode
+    target = os.readlink(path)
+PermissionError: [Errno 13] Permission denied: '/proc/2411/ns/pid'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 86, in running
+    process=lifetime.spawn([str(self.image.path),'-B',str(ROOT/'tests/stage18_demo_execution_peer.py'),str(path),*[str(fd) for fd in fds]],
+        pass_fds=(*fds,p._output_fd,*[child.fileno() for _,child in pairs]),environment=p._environment)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_child_supervision_v1.py", line 140, in spawn
+    self._leader=self._lease.identity_model.identity_for_local_pid(self._process.pid)
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 215, in identity_for_local_pid
+    identity = self._identity_at(int(entry.name))
+  File "/tmp/run_d522_local_software.py", line 24, in fixture_identity
+    return identity(self,pid)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v3.py", line 93, in _identity_at
+    namespace_inode = _namespace_inode(root / "ns/pid")
+  File "/tmp/run_d522_local_software.py", line 16, in fixture_namespace
+    return namespace(Path('/proc/self/ns/pid') if str(path)=='/proc/1/ns/pid' else path)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage17_process_group_supervisor_v2.py", line 105, in _namespace_inode
+    raise SupervisorError(f"cannot read PID namespace identity: {exception}") from exception
+stage17_process_group_supervisor_v2.SupervisorError: cannot read PID namespace identity: [Errno 13] Permission denied: '/proc/2411/ns/pid'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/test_stage18_demo_finalization_v1.py", line 42, in test_real_archived_control_frame_and_stopped_family_without_second_raw_analysis
+    with self.completed() as (f,s,p):
+         ~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tests/test_stage18_demo_finalization_v1.py", line 24, in completed
+    with self.running(case_arguments=dict(clock_offset_ns=120*10**9)) as f:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/build/ext007-runtime-20261101/root/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_demo_execution_v1.py", line 136, in running
+    if not platform.closed:platform.restore()
+                           ~~~~~~~~~~~~~~~~^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 548, in restore
+    need(not errors and result['compaction_restoration_verified'],'platform restoration failed; retained lease remains quarantined')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_demo_platform_v1.py", line 51, in need
+    if not ok:raise Error('Stage18 demo platform: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_demo_platform_v1.Error: Stage18 demo platform: platform restoration failed; retained lease remains quarantined
+
+----------------------------------------------------------------------
+Ran 1 test in 8.948s
+
+FAILED (errors=1)
+<sys>:0: ResourceWarning: unclosed file <_io.BufferedReader name=32>
+<sys>:0: ResourceWarning: unclosed file <_io.BufferedReader name=30>

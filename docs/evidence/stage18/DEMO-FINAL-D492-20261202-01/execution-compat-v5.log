@@ -1,0 +1,8 @@
+test_full_capture_is_granted_transferred_archived_released_and_stopped (__main__.ExecutionTests.test_full_capture_is_granted_transferred_archived_released_and_stopped) ... ok
+test_terminal_failure_preserves_prefix_and_never_returns_success (__main__.ExecutionTests.test_terminal_failure_preserves_prefix_and_never_returns_success) ... ok
+test_foreign_thread_cannot_consume_attempt_or_close_actual_native (__main__.ExecutionTests.test_foreign_thread_cannot_consume_attempt_or_close_actual_native) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 130.092s
+
+OK

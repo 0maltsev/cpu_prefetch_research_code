@@ -1,0 +1,130 @@
+{
+  "base_revision": "7fa42ba93f16a075972d32aa3145af80d10cb611",
+  "files": [
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/REPORT.md",
+      "sha256": "eebb6fdc232dc8e74dd76a416718b6b989d0889dafcca98b815f3c6c7c4b51da",
+      "size_bytes": 4122
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/checkpoint-debug.log",
+      "sha256": "5aaaac289ceda71ab7f7750a5ada07e0084c17311987eb38bbdcb0c7e5ca339f",
+      "size_bytes": 2324
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/checkpoint-normal.log",
+      "sha256": "337d2e6983094b545ebf427d899fbdec9c4d1436b09e41984be9b311467fb1cd",
+      "size_bytes": 2324
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/d437-checkpoint-auth-before.log",
+      "sha256": "57c43a5d65ec4644ac493d72f4457637f3a1ef60887f67f035774dd24732c8bf",
+      "size_bytes": 955
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/d437-checkpoint-auth-repro.py",
+      "sha256": "0c90356a31716374a5acfce5539ccc5d302d3cf8bc66273e1f6a06a2932a860b",
+      "size_bytes": 3183
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/d438-source-auth-after-both.log",
+      "sha256": "a338b0d4c9286946880871886d84b044d5742a6f50a76a4ae9212312c4027d39",
+      "size_bytes": 656
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/d438-source-auth-after-release.log",
+      "sha256": "781f425fda72d803bcdacb16c1ce47de5924382a9e3ab5e26af426491c029453",
+      "size_bytes": 578
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/d438-source-auth-before-observation.json",
+      "sha256": "69159823509c7aa5fce3b46f31ec771546b26bf376bf5cb67358d184ac524485",
+      "size_bytes": 606
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/d438-source-auth-repro.py",
+      "sha256": "bdffc6aeb41dd77995c9b8f32e1b44a3d780eb6191b516635b189f5fa614a17e",
+      "size_bytes": 3903
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/document-scope.json",
+      "sha256": "e13228bdd04af39ded5e90ba0584233762e37c9d9440fbfa1d9c61feb31a3053",
+      "size_bytes": 1910
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/initial-checkpoint-compatibility.log",
+      "sha256": "d6c77b3299611d1a8d1737792888c9ae29b6c9fd2e72e256f614af42cccee7dc",
+      "size_bytes": 160783
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/initial-debug-native-peer-timeout.log",
+      "sha256": "c715d32b847cc980f5ee5ffc46b56adff8a54dd58fa64c98707a55d4f7b92079",
+      "size_bytes": 2061
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/initial-native-sanitizer-timeout.log",
+      "sha256": "e0bdca37cd184fa068b4df6299265e90603de6848b0bf434305c0ee5d136ad0c",
+      "size_bytes": 3389
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/initial-python-timeout.log",
+      "sha256": "645d476ddf0e2efc865802e1e5aa20c345cbf87f6960f084ceb6875b46a4d062",
+      "size_bytes": 4849
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/native-normal.log",
+      "sha256": "ca0552328d829f5e4d8d19f90701c853bad91803ab72f436a91dbaec7aa6d8d9",
+      "size_bytes": 136454
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/native-sanitizer.log",
+      "sha256": "5d7ba0c644b2a1450fa0e1f6f11e191198d14c3f3af2378dda7625c1304c0a5e",
+      "size_bytes": 137301
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/owner-regression.log",
+      "sha256": "807eadc0feb08b5e47b11937749f29303f28e86ae18aa79d215473d1414c4b92",
+      "size_bytes": 1662
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/repository-checks.log",
+      "sha256": "6eab339774ff7d1a10efc966815aa8c6c71a5f41be4b880a1e868d4e68d1e4ea",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/source-bindings.json",
+      "sha256": "94afce2d1980fb62983d6b4402d7d4649e9d9863ffd3b7e384cedc17922cd8b1",
+      "size_bytes": 5709
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/source-debug.log",
+      "sha256": "c6dc6d1ac51930a90f060857a926e90d878da210a1b458c9c01260cfc06feb56",
+      "size_bytes": 2789
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/source-normal.log",
+      "sha256": "f9d0dae4509d2556fc34d2c71883d1d8e365037f61a479cc4b357f6221afd235",
+      "size_bytes": 2789
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/static-analysis.log",
+      "sha256": "c81bb46573aee2d0f836c2324d39d0f232e3c2ca452ae0828db58c0c15e927aa",
+      "size_bytes": 885
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/verification.json",
+      "sha256": "77806e691cdeb2f9a488e513dd0ed52a111013bd73dc5881930ee6075d2c94ba",
+      "size_bytes": 5377
+    },
+    {
+      "path": "docs/evidence/stage18/SOURCES-D438-20261201-01/verify_packet.py",
+      "sha256": "6a2e2222fc2291e32052a6e3fbb2efd4aa768e4519f04e9392a29a25c5cf1046",
+      "size_bytes": 3149
+    }
+  ]
+}

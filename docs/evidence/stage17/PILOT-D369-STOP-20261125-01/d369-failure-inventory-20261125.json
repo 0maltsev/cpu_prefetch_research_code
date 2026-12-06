@@ -1,0 +1,233 @@
+{
+  "files": [
+    {
+      "path": "pre-hardware-state.json",
+      "size_bytes": 1103
+    },
+    {
+      "path": "controller-failure.json",
+      "size_bytes": 339
+    },
+    {
+      "path": "controller-intent.json",
+      "size_bytes": 1581
+    },
+    {
+      "path": "hardware-preparation-intent.json",
+      "size_bytes": 421
+    },
+    {
+      "path": "namespace/reuse-intent.json",
+      "size_bytes": 1211
+    },
+    {
+      "path": "namespace/source-binding.json",
+      "size_bytes": 14126
+    },
+    {
+      "path": "namespace/intent.json",
+      "size_bytes": 4098
+    },
+    {
+      "path": "namespace/stand-history.json",
+      "size_bytes": 21778290
+    },
+    {
+      "path": "namespace/ready.json",
+      "size_bytes": 743
+    },
+    {
+      "path": "namespace/failure.json",
+      "size_bytes": 251
+    },
+    {
+      "path": "isolation/prospective-prestate.json",
+      "size_bytes": 2366
+    },
+    {
+      "path": "isolation/before-reload.json",
+      "size_bytes": 1516
+    },
+    {
+      "path": "isolation/s180-restoration.json",
+      "size_bytes": 960
+    },
+    {
+      "path": "isolation/after-reload.json",
+      "size_bytes": 1516
+    },
+    {
+      "path": "isolation/preparation-intent.json",
+      "size_bytes": 1948
+    },
+    {
+      "path": "isolation/restoration.json",
+      "size_bytes": 842
+    },
+    {
+      "path": "isolation/isolation-ready.json",
+      "size_bytes": 1699
+    },
+    {
+      "path": "source-author/plan.json",
+      "size_bytes": 3285609
+    },
+    {
+      "path": "source-author/intent.json",
+      "size_bytes": 2308
+    },
+    {
+      "path": "source-author/plan-preparation.json",
+      "size_bytes": 1179
+    },
+    {
+      "path": "source-author/failure.json",
+      "size_bytes": 277
+    },
+    {
+      "path": "source-author/completion.json",
+      "size_bytes": 759
+    },
+    {
+      "path": "q15-qualification/q15-r-software-prefetch-raw-v1.json",
+      "size_bytes": 544
+    },
+    {
+      "path": "q15-qualification/q15-w-attempt.json",
+      "size_bytes": 422
+    },
+    {
+      "path": "q15-qualification/q15-r-context.json",
+      "size_bytes": 1577
+    },
+    {
+      "path": "q15-qualification/stage17-q15-r-result-v4.json",
+      "size_bytes": 3985
+    },
+    {
+      "path": "q15-qualification/q15-r-atomic-layout-raw-v1.json",
+      "size_bytes": 604
+    },
+    {
+      "path": "q15-qualification/q15-r-request.json",
+      "size_bytes": 2844
+    },
+    {
+      "path": "q15-qualification/q15-w-request.json",
+      "size_bytes": 2870
+    },
+    {
+      "path": "q15-qualification/q15-w-context.json",
+      "size_bytes": 1577
+    },
+    {
+      "path": "q15-qualification/terminal.json",
+      "size_bytes": 2739
+    },
+    {
+      "path": "q15-qualification/q15-r-attempt.json",
+      "size_bytes": 422
+    },
+    {
+      "path": "q15-qualification/stage17-q15-w-result-v4.json",
+      "size_bytes": 2860
+    },
+    {
+      "path": "q15-qualification/stage17-q15-session-waiting-v1.json",
+      "size_bytes": 431
+    },
+    {
+      "path": "q15-qualification/preparation.json",
+      "size_bytes": 3117
+    },
+    {
+      "path": "q15-qualification/q15-r-cpu-migration-raw-v1.json",
+      "size_bytes": 571
+    },
+    {
+      "path": "q15-qualification/q15-r-address-residency-raw-v1.json",
+      "size_bytes": 768
+    },
+    {
+      "path": "q15-qualification/q15-r-authorization.json",
+      "size_bytes": 4008
+    },
+    {
+      "path": "q15-qualification/q15-w-authorization.json",
+      "size_bytes": 4034
+    },
+    {
+      "path": "q15-qualification/q15-w-output-v3.json",
+      "size_bytes": 1068
+    },
+    {
+      "path": "q15-qualification/q15-r-output-v3.json",
+      "size_bytes": 1224
+    },
+    {
+      "path": "clock-qualification/completion.json",
+      "size_bytes": 1377
+    },
+    {
+      "path": "clock-qualification/attempt.json",
+      "size_bytes": 355
+    },
+    {
+      "path": "compaction/worker-near.json",
+      "size_bytes": 258
+    },
+    {
+      "path": "compaction/worker-q15.json",
+      "size_bytes": 257
+    },
+    {
+      "path": "compaction/normal-platform.json",
+      "size_bytes": 255
+    },
+    {
+      "path": "compaction/owner.json",
+      "size_bytes": 3288713
+    },
+    {
+      "path": "compaction/worker-far.json",
+      "size_bytes": 257
+    },
+    {
+      "path": "compaction/guard/prepared.json",
+      "size_bytes": 105
+    },
+    {
+      "path": "compaction/guard/intent.json",
+      "size_bytes": 303
+    },
+    {
+      "path": "compaction/guard/restoration.json",
+      "size_bytes": 252
+    },
+    {
+      "path": "clock-qualification/near/result.json",
+      "size_bytes": 6201
+    },
+    {
+      "path": "clock-qualification/near/clock-raw.json",
+      "size_bytes": 485
+    },
+    {
+      "path": "clock-qualification/near/intent.json",
+      "size_bytes": 2985
+    },
+    {
+      "path": "clock-qualification/far/result.json",
+      "size_bytes": 6195
+    },
+    {
+      "path": "clock-qualification/far/clock-raw.json",
+      "size_bytes": 484
+    },
+    {
+      "path": "clock-qualification/far/intent.json",
+      "size_bytes": 2984
+    }
+  ],
+  "unit_stop": "Result=exit-code\nNRestarts=0\nExecStopPost={ path=/usr/bin/python3.14 ; argv[]=/usr/bin/python3.14 -B /run/cpu-prefetch-s180-operator-3/stop_post.py ; ignore_errors=no ; start_time=[Tue 2026-11-24 22:22:53 MSK] ; stop_time=[Tue 2026-11-24 22:22:55 MSK] ; pid=408089 ; code=exited ; status=0 }\n"
+}

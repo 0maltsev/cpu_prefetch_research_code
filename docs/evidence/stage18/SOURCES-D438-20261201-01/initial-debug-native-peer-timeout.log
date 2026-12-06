@@ -1,0 +1,29 @@
+test_cpp_peer_acquires_exact_real_sources_without_capture (__main__.SourceTests.test_cpp_peer_acquires_exact_real_sources_without_capture) ... ERROR
+
+======================================================================
+ERROR: test_cpp_peer_acquires_exact_real_sources_without_capture (__main__.SourceTests.test_cpp_peer_acquires_exact_real_sources_without_capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_source_channel_v1.py", line 379, in test_cpp_peer_acquires_exact_real_sources_without_capture
+    proof=parent.serve(deadline_ns=f['deadline_monotonic_ns'])
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_source_channel_v1.py", line 201, in serve
+    request=self._receive(deadline_ns)
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_source_channel_v1.py", line 121, in _receive
+    self._wait(select.POLLIN,deadline)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_source_channel_v1.py", line 115, in _wait
+    need(len(events)==1 and events[0][0]==self._channel.fileno() and events[0][1]&event
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         and not events[0][1]&(select.POLLERR|select.POLLHUP|select.POLLNVAL),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'channel closed, interrupted or timed out')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_source_channel_v1.py", line 39, in need
+    if not ok:raise Error('Stage18 source channel: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_source_channel_v1.Error: Stage18 source channel: channel closed, interrupted or timed out
+
+----------------------------------------------------------------------
+Ran 1 test in 43.434s
+
+FAILED (errors=1)

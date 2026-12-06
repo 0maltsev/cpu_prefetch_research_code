@@ -1,0 +1,96 @@
+{
+  "base_revision": "eb60b8b",
+  "preserved_files": [
+    {
+      "path": "config/stage18/approved-method-d402-v1.json",
+      "size_bytes": 3076,
+      "sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+      "size_bytes": 18224,
+      "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+      "size_bytes": 8722,
+      "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "docs/decisions/0402-stage18-eight-block-pilot-design-proposal.md",
+      "size_bytes": 11699,
+      "sha256": "88e151b6069ed509f2daf5338784550497ab68ff3f1948b132f0c09bfa411d59",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D406-20261130-01/owner-acceptance.json",
+      "size_bytes": 2192,
+      "sha256": "1329ed488311734facb6416636549589ad50ba12cc7ea167bea346b6c8c2bfe7",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-QHCB8-IMPLEMENTATION-v1.md",
+      "size_bytes": 4413,
+      "sha256": "d616e789bb1e6079a17d782a09048e5cb72a18aee041c956a28aa69897bda094",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "docs/protocol-amendments/proposals/AMEND-2.0.0-pre.3-STAGE18-QHCB8-v1.md",
+      "size_bytes": 1851,
+      "sha256": "6bf5d106bd1c339c8414bd2811121b2d739d57fce6571431a2d135012304e7f0",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "src/runner/stage17_schedule_source.cpp",
+      "size_bytes": 6373,
+      "sha256": "3fd7b3e9aefed3be82894dc913b891e206f78ef3767afc85f0753fd816e62e81",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "src/runner/stage18_pilot_layout.cpp",
+      "size_bytes": 24770,
+      "sha256": "44427e961dd57ac344153f53d197e9214543b1d6e1ebcc369361b85897c1f81e",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "tools/generate_schedule.py",
+      "size_bytes": 24093,
+      "sha256": "2997834dbe2018dd75843b9446e09b0ab9f0c17f423e5522c433a6cb41cc919f",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "tools/stage17_q16c_schedule_provenance_v1.py",
+      "size_bytes": 14002,
+      "sha256": "f47d18fb050f18fe27b65db6100fa104597131e3f06ac7c0c34c106c9d87fe18",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "tools/stage17_s180_source_provenance_v1.py",
+      "size_bytes": 14663,
+      "sha256": "b4f58e87e8c9ab9e6e58f04ac2af4d7e583b52a17a1aced98e9994908ddb6863",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "tools/stage17_s180_verified_sources_v1.py",
+      "size_bytes": 11936,
+      "sha256": "b9740903d956326b59db61a763b9fd08ccee0473ba93fd9f11ca1d7dd09ee233",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "tools/stage18_pilot_input_v1.py",
+      "size_bytes": 14764,
+      "sha256": "0efa876a8f6b2a71ca277caa14885ccf3b63e6de32bff570fe5f310e1ccae9d3",
+      "unchanged_from": "eb60b8b"
+    },
+    {
+      "path": "tools/stage18_pilot_layout_v1.py",
+      "size_bytes": 13832,
+      "sha256": "31b1eccdbf9c9eed972a83b89582c17dee27433010e5b8adef54b41363d23948",
+      "unchanged_from": "eb60b8b"
+    }
+  ],
+  "execution_authority": false
+}

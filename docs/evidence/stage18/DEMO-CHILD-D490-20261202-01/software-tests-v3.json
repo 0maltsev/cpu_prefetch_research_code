@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "elapsed_ns": 65716294019,
+      "log": {
+        "path": "/home/omaltsev/stage18-software-preparation/child-supervision-f7fa264-20261202-01/native-prestart-v3.log",
+        "sha256": "31f48f409cc58ecaa4c16f9b817cc26cb7cf63a672440cf77c881ac2592b7e03",
+        "size_bytes": 1980
+      },
+      "name": "native-prestart",
+      "returncode": 0
+    },
+    {
+      "elapsed_ns": 2820463021,
+      "log": {
+        "path": "/home/omaltsev/stage18-software-preparation/child-supervision-f7fa264-20261202-01/owned-child-v3.log",
+        "sha256": "d9e0d763bd3c75ccdaee5603f486a1368648f259b6cad5c5eb5a77c48be7085e",
+        "size_bytes": 2693
+      },
+      "name": "owned-child",
+      "returncode": 0
+    },
+    {
+      "elapsed_ns": 17492562574,
+      "log": {
+        "path": "/home/omaltsev/stage18-software-preparation/child-supervision-f7fa264-20261202-01/isolation-process-v3.log",
+        "sha256": "901e4b164b5c047c4e56dd2908a548ad6f12355d70faf1e3352cb13064e37ad9",
+        "size_bytes": 479
+      },
+      "name": "isolation-process",
+      "returncode": 0
+    }
+  ],
+  "execution_authority": false,
+  "hardware_controls_changed": false,
+  "kind": "STAND_SOFTWARE_ONLY_NO_START_GRANT",
+  "scientific_measurements": 0
+}

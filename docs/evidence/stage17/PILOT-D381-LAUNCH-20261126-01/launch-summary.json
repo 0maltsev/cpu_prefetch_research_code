@@ -1,0 +1,36 @@
+{
+  "automatic_retry": false,
+  "captures": 0,
+  "expected_finish_moscow": [
+    "2026-11-26T22:55:00+03:00",
+    "2026-11-27T00:55:00+03:00"
+  ],
+  "failures": {},
+  "invocation_id": "dbafbc8cb41e4ca894d7abcfe88c4a67",
+  "observed_at_utc": "2026-11-26T08:04:48.095818+00:00",
+  "operational_window_started": true,
+  "phase": "RETAINED_INPUT_VERIFICATION_RUNNING",
+  "pid": 448778,
+  "planned_settings": 180,
+  "profile_sha256": "649550f2cca7d4cee3a9038322c58700b4545eacac079925d18ec36aa5dfa9b5",
+  "projected_source_verification_deadline_moscow": "2026-11-26T14:59:54.529295+03:00",
+  "projected_source_verification_started_moscow": "2026-11-26T11:03:13.339641+03:00",
+  "projected_supervisor_cutoff_moscow": "2026-11-27T10:49:05.603892+03:00",
+  "projected_window_end_moscow": "2026-11-27T10:59:54.383833+03:00",
+  "projected_window_start_moscow": "2026-11-26T10:59:54.383833+03:00",
+  "qualification_complete": false,
+  "raw_payload_transferred": false,
+  "requested_at_utc": "2026-11-26T07:53:58.537042+00:00",
+  "restarts": 0,
+  "source_revision": "fc4f8e1d3042cc257c561ba26cf92120c0ce4933",
+  "source_verification_complete": false,
+  "source_verification_started": true,
+  "stage17_complete": false,
+  "stage18_authority": false,
+  "unit": "cpu-prefetch-s180-operator-8.service",
+  "window_binding": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "end_monotonic_ns": 2202928680672067,
+    "start_monotonic_ns": 2116528680672067
+  }
+}

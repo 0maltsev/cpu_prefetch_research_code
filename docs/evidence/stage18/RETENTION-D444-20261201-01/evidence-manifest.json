@@ -1,0 +1,75 @@
+{
+  "base_revision": "53c7709834490940b94789a7df1b23c475d4be78",
+  "files": [
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/REPORT.md",
+      "sha256": "7962ecaf0941f4196bae72a8167f2dcc979e744eda6ee140fadeb585d5147559",
+      "size_bytes": 3820
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/debug-tests.log",
+      "sha256": "5df0e9d28dfe5a62bd587878d69e88df8893829fce607e16ca75034c3e676ace",
+      "size_bytes": 2429
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/document-scope.json",
+      "sha256": "153008a2876d0dd9c192dd7d2188127d0cf7b3eb636671a147f6793528e61caa",
+      "size_bytes": 257
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/initial-debug-tests.log",
+      "sha256": "83daab8e121133dd4ce5c52fd304350d1f0f0c44acb2fe58f038c9d2e83e2a4d",
+      "size_bytes": 192029
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/initial-normal-tests.log",
+      "sha256": "71445a1b8ef855356919a290cd052caf21f771d65848929c7e9014b55b8d5c5f",
+      "size_bytes": 192029
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/normal-tests.log",
+      "sha256": "707b83b49c0e6914e2a271c93c28f9988ed598604ec83b6b0eba4cb6a4c9dd7d",
+      "size_bytes": 2429
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/repository-checks.log",
+      "sha256": "125e5c555be9996184884dc8d72b2be853764bbca3d960ce13889847e8b0cdbe",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/software-analysis.json",
+      "sha256": "0d73d81518933400fa27d4f2eb99e328ae2d01492d81e74a92d50df81ebeca77",
+      "size_bytes": 29004
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/software-snapshot.json",
+      "sha256": "a417c21dabfdb0129249e24ec8fdd8344ab8850eb166d7d381e6693e5bcd81ac",
+      "size_bytes": 8816
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/source-bindings.json",
+      "sha256": "83aadecde12d238b690cd468aa11eecc0f8159777bae0e03ab342f570d11d559",
+      "size_bytes": 3272
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/stand-observation.json",
+      "sha256": "1c1500f7323144aa741d0ba043c8b04c35e8ef14fa80599e175cded9b59fa5c7",
+      "size_bytes": 9428
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/stand-preliminary-name-query.json",
+      "sha256": "f3f291ca639e948371b771f47da99e4b22eec79df0799839387aa994ab788143",
+      "size_bytes": 423
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/verification.json",
+      "sha256": "86ddf87784342266ba54d682f29b4c2f8b6c9dfac57fbd9098f5cb885bfad47e",
+      "size_bytes": 1653
+    },
+    {
+      "path": "docs/evidence/stage18/RETENTION-D444-20261201-01/verify_packet.py",
+      "sha256": "966f676c0e45c026f92a76ac69a1ae804908c8585cd21591e12d61a47eee498c",
+      "size_bytes": 3632
+    }
+  ]
+}

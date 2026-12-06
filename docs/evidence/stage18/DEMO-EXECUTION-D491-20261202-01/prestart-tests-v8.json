@@ -1,0 +1,13 @@
+{
+  "elapsed_ns": 67217992189,
+  "execution_authority": false,
+  "hardware_controls_changed": false,
+  "kind": "PRODUCTION_WAITING_ONLY_NO_NATIVE_GRANT",
+  "log": {
+    "path": "/home/omaltsev/stage18-software-preparation/execution-414649a-20261202-01/native-prestart-v8.log",
+    "sha256": "e660f7ad049c41ebd6885f41caa9bc4cdd1f5d84d111901808d6a687ef8a08b1",
+    "size_bytes": 1980
+  },
+  "returncode": 0,
+  "scientific_measurements": 0
+}

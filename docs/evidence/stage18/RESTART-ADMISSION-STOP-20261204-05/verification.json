@@ -1,0 +1,17 @@
+{
+  "capture_count": 0,
+  "detailed_exec_stop_post_status_available": false,
+  "execution_admission": "FAILED_STORE_LIFECYCLE",
+  "far_selected": "PASS",
+  "far_strict": "FAIL",
+  "near_selected": "PASS",
+  "production_code_modified": false,
+  "q15": "PASS",
+  "raw_transferred_or_deleted": false,
+  "reader_sha256": "4dc000fb86a76565264405c0297a3588e18ee288cf65af09220af90b16e9b3e4",
+  "restart_performed": false,
+  "restoration_verified": true,
+  "source_count_verified": 72,
+  "status": "STOP_OBSERVATION_VERIFIED",
+  "stopped_status_sha256": "24821aa2125e058ea5459a47b49607f79a0d494974428471e1ccb0d45d7fe6f7"
+}

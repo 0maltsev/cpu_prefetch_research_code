@@ -1,0 +1,117 @@
+{
+  "hardware_qualification": false,
+  "operational_window_started": false,
+  "operator_revision": "425db6fc8c2ab01828b37b652fd42833cf6180d0",
+  "private_dependencies_manifest_sha256": "1266ba9d3097d1e51087e845966d771eb5bc9c8aaa978c0dcbb5bc3a357f8cc5",
+  "production_start_grant": false,
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-425db6fc-20261203-01/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 619355191,
+      "label": "plan-normal",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.505s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-425db6fc-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 880577298,
+      "label": "admission-normal",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.743s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-425db6fc-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 5520624872,
+      "label": "service-normal",
+      "returncode": 0,
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 5.364s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-425db6fc-20261203-01/source/tests/test_stage18_demo_service_plan_v1.py"
+      ],
+      "elapsed_ns": 731282714,
+      "label": "plan-debug",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.601s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-425db6fc-20261203-01/source/tests/test_stage18_demo_service_admission_v1.py"
+      ],
+      "elapsed_ns": 953268201,
+      "label": "admission-debug",
+      "returncode": 0,
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.810s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-425db6fc-20261203-01/source/tests/test_stage18_demo_service_v1.py"
+      ],
+      "elapsed_ns": 6523906658,
+      "label": "service-debug",
+      "returncode": 0,
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 6.347s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-425db6fc-20261203-01/source/tools/check_protocol.py"
+      ],
+      "elapsed_ns": 16622558070,
+      "label": "protocol",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "protocol-check: PASS (3 snapshots, 54 artifacts, 12 authoritative hashes, 21 imported and 513 implementation Draft 2020-12 schemas)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-S",
+        "-B",
+        "/home/omaltsev/stage18-software-preparation/operator-425db6fc-20261203-01/source/docs/evidence/stage18/GUARD-API-D505-20261203-01/verify_packet.py"
+      ],
+      "elapsed_ns": 41162525,
+      "label": "packet",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "D505 artifact API SOFTWARE repair verified; actual new admission remains separate\n"
+    }
+  ],
+  "scientific_measurements": 0,
+  "source_archive_sha256": "e4073c057c11309466215868842c275208a4dfbed2879439e26613b4d39a37b5",
+  "source_bank_generated": false,
+  "system_packages_modified": false
+}

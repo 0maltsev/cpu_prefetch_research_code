@@ -1,0 +1,13 @@
+{
+  "cpu_prefetch_runner": {
+    "build_type": "Release",
+    "compiler": {
+      "id": "GNU",
+      "version": "16.1.1"
+    },
+    "qualification_source_revision": "9fc6e444ac38d9b8c2d7bbf1996956269dd51f84",
+    "sha256": "c8e8e077ea182bee82dafbc84cf0a27d7e324e684a446c115cb879dfc7e6101a",
+    "size_bytes": 6161400,
+    "source_clean": true
+  }
+}

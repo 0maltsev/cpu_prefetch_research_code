@@ -1,0 +1,148 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/REPORT.md",
+      "sha256": "cf50cff9c32cec6d1dca092f0e5a57267320fb51be557d5c78c6daa4de42f8af",
+      "size_bytes": 6610
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/binding-and-document-verification.log",
+      "sha256": "3c1eb49d505b19c61e917e21470e00c2d2db17348a875b0cd576cfbddf8579c8",
+      "size_bytes": 240
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/calibration-arithmetic-tests.log",
+      "sha256": "e2b907d95a1063a8eeaa56bbe16fa5ae3e17a16c82b7ba15517423b726acc1bb",
+      "size_bytes": 110
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/d389-owner-acceptance.json",
+      "sha256": "7d8c002de678084eada1839c81b1f52816a92c6b777027261dc52d417f0d4fb2",
+      "size_bytes": 1145
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/document-check.log",
+      "sha256": "3a2a7b7395148865cb943a786c8f1309576f5c9255b1e306d06c1ba46ea3e5d3",
+      "size_bytes": 2663
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/owner-acceptance.json",
+      "sha256": "79f0c912547c2ca75f051e0ced14a5b57659a005c9bd714a3354b8c14ae0f37a",
+      "size_bytes": 1259
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/pc-duplicate-cleanup.json",
+      "sha256": "f698b2275cf9133a36be9e61953391003c72b1e73116272a8ce3a1304735c186",
+      "size_bytes": 1685
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/pilot-contexts.json",
+      "sha256": "8aeac56b9a40e207f5846b5c5a849e865ccdeb33329ee2962f64b0026ac7d939",
+      "size_bytes": 53538
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/planning-diagnostic.json",
+      "sha256": "9e7ce1bd6613562056407e7ac316a27934f8ea79e879677328474fca15462334",
+      "size_bytes": 8959
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/registered-checks.log",
+      "sha256": "ad0bf80897c8f303cef1ec9fefd9ef18682c3af4eee76ad82a11ec89f7ac3ca0",
+      "size_bytes": 462
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/stand-state.json",
+      "sha256": "3f17da40f237bfaff7f78a4826da4954e12b4c70298d46f779444c5f4882d081",
+      "size_bytes": 956
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/verify_planning_bounds.py",
+      "sha256": "337ad39587d40312fa1ad6003691057d04a5bc9b7b0267031272384e8ac87d65",
+      "size_bytes": 6651
+    },
+    {
+      "path": "config/stage18/research-margin-d388-v1.json",
+      "sha256": "df09dca61a22b7555bf6b06e9b0e93ebca338624f5bf72c5563d00522801a2ca",
+      "size_bytes": 1113
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-v1.json",
+      "sha256": "e04c18f70a5e105395be53cdaee1ef0a69b53d05dc86a845fec91f366d6abbe9",
+      "size_bytes": 2760
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-FIXED-LOAD-OBSERVED-LOSS-v1.md",
+      "sha256": "38ebe41a1272dd86c175476ad92b431af31e9a04da89b4b9b5774c58ad579f30",
+      "size_bytes": 3541
+    },
+    {
+      "path": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-RESEARCH-MARGIN-v1.md",
+      "sha256": "4835b97d513129e3e716391682a0525f6c7f9815520a984182d681924ee12a0b",
+      "size_bytes": 3278
+    },
+    {
+      "path": "README.md",
+      "sha256": "28414e4e0904fbf6ed615f23f23ad9ea92a3069e5bd3b2d2c54a6f173b913d53",
+      "size_bytes": 167697
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "a64b5ab1ed37e2badf8427ab829bd8d526673440455ef569c8e6be2eef294cf6",
+      "size_bytes": 186614
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "e228d09c7d335cd9bf2112b3587f47f31de0814d87e662b6515394675669b9d8",
+      "size_bytes": 160785
+    },
+    {
+      "path": "docs/STAGE18_PREPARATION_PLAN.md",
+      "sha256": "723fb0b663d9d275a609b2f9b4d056f274838adbbebb465b22ee07fe6bf07c38",
+      "size_bytes": 5928
+    },
+    {
+      "path": "tools/calibration_statistics.py",
+      "sha256": "9f79b9b01628fed0d8c9f55158417e2e08ff00af007b226199f57b59bb95a2b3",
+      "size_bytes": 27408
+    },
+    {
+      "path": "tests/test_calibration_statistics.py",
+      "sha256": "8bdb468d22db5a29eebdd2909bb494d1216b429e22c2db1fc1f45440988872dd",
+      "size_bytes": 12911
+    },
+    {
+      "path": "docs/evidence/stage17/PILOT-D386-COMPLETE-20261129-01/family-validation.json",
+      "sha256": "2676d398101652573a70265811c6ac869aeb6917272091246c8be2848e9b8b14",
+      "size_bytes": 540507
+    },
+    {
+      "path": "docs/evidence/stage18/PILOT-PREPARATION-D387-20261129-01/pilot-audit.json",
+      "sha256": "55a551ba56521bedf8c3ee5996bafc7c03cdf58d182c7cbd8fd24e1b3a7cac4c",
+      "size_bytes": 234404
+    },
+    {
+      "path": "protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md",
+      "sha256": "a32a518d146d76ce81165db049c72d4bf7367841b1b6d59e1ad031888a816cb7",
+      "size_bytes": 78625
+    },
+    {
+      "path": "docs/decisions/0388-stage18-application-independent-research-margin-proposal.md",
+      "sha256": "42ca534ecdc84dd1ec34b9243ba32b7787c5f8230c62145bfa5a25bdfe3dde5d",
+      "size_bytes": 5330
+    },
+    {
+      "path": "docs/decisions/0389-stage18-descriptive-load-and-observed-zero-loss-proposal.md",
+      "sha256": "c5dbe82b2279939ca99012e23bc95c242d9473c266035517b8a4f9eec77e5cf4",
+      "size_bytes": 4632
+    },
+    {
+      "path": "docs/evidence/stage18/ENTRY-D388-20261129-01/budget-planning-preference.json",
+      "sha256": "1ad7070219fc22843c281eac7a1c9a60c3697aa02d7d118c7a36f42ab4ba7adc",
+      "size_bytes": 545
+    }
+  ],
+  "base_repository_commit": "86a22109b2956c529d5b903a6e658a26530c4a4b",
+  "phase18_execution_authority": false,
+  "schema_version": "cpu-prefetch-stage18-entry-evidence/1",
+  "scope": "APPROVED_SCIENTIFIC_SELECTIONS_AND_NONEXECUTING_ENTRY_ASSESSMENT"
+}

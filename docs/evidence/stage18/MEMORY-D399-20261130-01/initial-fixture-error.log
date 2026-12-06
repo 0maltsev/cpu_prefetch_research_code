@@ -1,0 +1,20 @@
+..E...
+======================================================================
+ERROR: test_mutually_exclusive_copy_and_control_peaks_are_compared_not_added (__main__.MemoryTests.test_mutually_exclusive_copy_and_control_peaks_are_compared_not_added)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_memory_v1.py", line 55, in test_mutually_exclusive_copy_and_control_peaks_are_compared_not_added
+    out=m.publication_ledger(layout=layout,page_bytes=4096,persistent_shared_bytes=4*4096,retained_source_vector_bytes=100,
+        maximum_primary_copy_bytes=500,control_heap_model_bytes=700,sink_retained_payload_bytes=0,external_process_caps_bytes={'parent':1000,'sealed_sources':200})
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_native_memory_v1.py", line 64, in publication_ledger
+    need(monitor%page==0 and total==add(*regions,monitor,3*page),'native total/guard-page accounting differs')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tools/stage18_native_memory_v1.py", line 18, in need
+    if not ok:raise Error('Stage18 native memory: '+message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage18_native_memory_v1.Error: Stage18 native memory: native total/guard-page accounting differs
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (errors=1)

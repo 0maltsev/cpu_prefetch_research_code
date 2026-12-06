@@ -1,0 +1,16 @@
+E
+======================================================================
+ERROR: test_shared_source_payload_preserves_distinct_original_identities_after_reopen (__main__.ColdTests.test_shared_source_payload_preserves_distinct_original_identities_after_reopen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_store_v1.py", line 81, in test_shared_source_payload_preserves_distinct_original_identities_after_reopen
+    first=self.source_recipe(store,data,payload,'original-1')
+  File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_cold_store_v1.py", line 74, in source_recipe
+    return store.publish_source_recipe(identity=self.source_identity(data,aid,**changes),payload=payload,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Store' object has no attribute 'publish_source_recipe'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+FAILED (errors=1)

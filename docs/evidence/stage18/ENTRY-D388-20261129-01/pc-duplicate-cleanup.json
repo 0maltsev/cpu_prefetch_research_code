@@ -1,0 +1,46 @@
+{
+  "only_redundant_local_metadata_removed": true,
+  "raw_data_deleted": false,
+  "removed": [
+    {
+      "path": "build/stage18-entry-d388/stand-state.json",
+      "size_bytes": 956,
+      "verified_copy": "docs/evidence/stage18/ENTRY-D388-20261129-01/stand-state.json"
+    },
+    {
+      "path": "build/stage18-entry-d388/pilot-contexts.json",
+      "size_bytes": 53538,
+      "verified_copy": "docs/evidence/stage18/ENTRY-D388-20261129-01/pilot-contexts.json"
+    },
+    {
+      "path": "build/stage18-entry-d388/planning-diagnostic-final.json",
+      "size_bytes": 8959,
+      "verified_copy": "docs/evidence/stage18/ENTRY-D388-20261129-01/planning-diagnostic.json"
+    },
+    {
+      "path": "build/stage18-entry-d388/registered-checks.log",
+      "size_bytes": 462,
+      "verified_copy": "docs/evidence/stage18/ENTRY-D388-20261129-01/registered-checks.log"
+    },
+    {
+      "path": "build/stage18-entry-d388/calibration-arithmetic-tests.log",
+      "size_bytes": 110,
+      "verified_copy": "docs/evidence/stage18/ENTRY-D388-20261129-01/calibration-arithmetic-tests.log"
+    },
+    {
+      "path": "build/stage18-entry-d388/document-check-final.log",
+      "size_bytes": 2663,
+      "verified_copy": "docs/evidence/stage18/ENTRY-D388-20261129-01/document-check.log"
+    },
+    {
+      "path": "build/stage18-entry-d388/document-check.log",
+      "size_bytes": 2663,
+      "verified_copy": "docs/evidence/stage18/ENTRY-D388-20261129-01/document-check.log"
+    },
+    {
+      "path": "build/stage18-entry-d388/planning-diagnostic.json",
+      "reason": "Earlier mathematical diagnostic is a strict subset of the final retained diagnostic",
+      "size_bytes": 5424
+    }
+  ]
+}

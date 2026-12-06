@@ -1,0 +1,54 @@
+UpdateCTestConfiguration  from :/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Parse Config file:/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/DartConfiguration.tcl
+Test project /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 593
+    Start 593: analysis.stage18_native_source_channel_v1
+
+593: Test command: /usr/bin/python3.14 "-B" "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_source_channel_v1.py" "--native" "/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_source_channel_tests"
+593: Working Directory: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc
+593: Test timeout computed to be: 180
+593: Traceback (most recent call last):
+593:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_source_channel_v1.py", line 90, in <module>
+593:     main()
+593:     ~~~~^^
+593:   File "/home/omaltsev/research/cpu_prefetch_research_code/tests/test_stage18_native_source_channel_v1.py", line 56, in main
+593:     result = subprocess.run([str(native)], env=env, capture_output=True, timeout=90)
+593:   File "/usr/lib/python3.14/subprocess.py", line 557, in run
+593:     stdout, stderr = process.communicate(input, timeout=timeout)
+593:                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+593:   File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+593:     stdout, stderr = self._communicate(input, endtime, timeout)
+593:                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+593:   File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+593:     self._check_timeout(endtime, orig_timeout, stdout, stderr)
+593:     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+593:   File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+593:     raise TimeoutExpired(
+593:     ...<2 lines>...
+593:             stderr=b''.join(stderr_seq) if stderr_seq else None)
+593: subprocess.TimeoutExpired: Command '['/home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/cpu_prefetch_stage18_source_channel_tests']' timed out after 90 seconds
+1/1 Test #593: analysis.stage18_native_source_channel_v1 ...***Failed   96.22 sec
+
+0% tests passed, 1 tests failed out of 1
+
+Label Time Summary:
+analysis     =  96.22 sec*proc (1 test)
+control      =  96.22 sec*proc (1 test)
+pilot        =  96.22 sec*proc (1 test)
+python       =  96.22 sec*proc (1 test)
+schedule     =  96.22 sec*proc (1 test)
+synthetic    =  96.22 sec*proc (1 test)
+
+Total Test time (real) =  96.24 sec
+
+The following tests FAILED:
+	593 - analysis.stage18_native_source_channel_v1 (Failed) analysis control pilot python schedule synthetic
+Errors while running CTest
+Output from these tests are in: /home/omaltsev/research/cpu_prefetch_research_code/build/stage17-s180-native/asan-ubsan-gcc/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.

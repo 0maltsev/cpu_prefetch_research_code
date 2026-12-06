@@ -1,0 +1,15 @@
+{
+  "schema_version": "cpu-prefetch-build-metadata/1",
+  "protocol_version": "2.0.0-pre.3",
+  "source_revision": "aaac33b769c525698e450766a400c70fc6b21815",
+  "source_revision_short": "aaac33b",
+  "source_dirty": false,
+  "compiler": {
+    "id": "GNU",
+    "version": "16.1.1"
+  },
+  "standard_library": "libstdc++",
+  "language_standard": "C++20",
+  "generator": "Ninja",
+  "build_type": "Release"
+}

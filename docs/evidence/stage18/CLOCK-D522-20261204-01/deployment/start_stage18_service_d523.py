@@ -1,0 +1,137 @@
+"""Start one independently reviewed runtime07 check/run; retain every attempt."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import sys
+import time
+
+parser=argparse.ArgumentParser()
+parser.add_argument('--stage',type=Path,required=True)
+parser.add_argument('--action',choices=('check','run'),required=True)
+parser.add_argument('--operator-revision',required=True)
+parser.add_argument('--clock-revision',required=True)
+parser.add_argument('--profile-sha256',required=True)
+parser.add_argument('--installation-sha256',required=True)
+arguments=parser.parse_args()
+assert os.getresuid()==(0,0,0) and not sys.flags.optimize
+for value in (arguments.operator_revision,arguments.clock_revision):assert re.fullmatch('[0-9a-f]{40}',value)
+for value in (arguments.profile_sha256,arguments.installation_sha256):assert re.fullmatch('[0-9a-f]{64}',value)
+stage=arguments.stage.resolve(strict=True)
+assert stage.name=='operator-d523-20261204-07'
+action=arguments.action;profile_sha=arguments.profile_sha256
+operator='cpu-prefetch-stage18-demo-operator-07.service'
+package=Path('/opt/cpu-prefetch-stage18-demo-07')
+assert hashlib.sha256((package/'profile.json').read_bytes()).hexdigest()==profile_sha
+installation_raw=(stage/'installation.json').read_bytes()
+assert hashlib.sha256(installation_raw).hexdigest()==arguments.installation_sha256
+installation=json.loads(installation_raw)
+assert installation['profile_sha256']==profile_sha
+assert installation['status']=='INSTALLED_NOT_STARTED'
+assert installation['native_revision']=='aaac33b769c525698e450766a400c70fc6b21815'
+assert installation['predecessor_invocation']=='509a7293fa2946f28037928b2ef1ae2d'
+assert installation['stopped05_invocation']=='d8465fe54c6a4849be305ce384a5e048'
+assert installation['retained_source_predecessor_invocation']=='24e8c0dc63a14b4695ddfef4d9edf325'
+profile=json.loads((package/'profile.json').read_bytes())
+assert profile['schema_version']=='cpu-prefetch-stage18-demo-service-profile/3'
+assert profile['operator_revision']==arguments.operator_revision
+assert profile['native_revision']==installation['native_revision']
+assert profile['plan_sha256']==hashlib.sha256((package/'source'/'config/stage18/candidates/demo360-restart07-20261204/service-plan.json').read_bytes()).hexdigest()
+assert installation['operator_revision']==arguments.operator_revision
+assert installation['clock_revision']==arguments.clock_revision and installation['private_runtime_verified'] is True
+assert installation['clock_policy']['policy_id']=='CLOCK-QUAL-LMRV3-DEMO-ONLY'
+assert installation['clock_policy']['policy_limits']==dict(interval_width_picoseconds=500000,offset_lower_picoseconds=-250000,
+    offset_upper_picoseconds=250000,midpoint_range_twice_picoseconds=200000)
+
+assert installation['clock_policy']['schema_version']=='cpu-prefetch-stage18-demo-clock-policy/3'
+assert installation['clock_policy']['per_core_policy_limits']==dict(p999_delta_picoseconds=1000000,p99999_delta_picoseconds=20000000)
+assert installation['clock_policy']['strict_per_core_policy_limits']==dict(p999_delta_picoseconds=1000000,p99999_delta_picoseconds=10000000)
+assert installation['clock_policy']['strict_policy_limits']==dict(interval_width_picoseconds=200000,offset_lower_picoseconds=-100000,
+    offset_upper_picoseconds=100000,midpoint_range_twice_picoseconds=100000)
+assert installation['clock_policy']['exploratory_only'] is True and installation['clock_policy']['latency_correction_applied'] is False
+assert installation['clock_policy']['continuous_latency_error_guarantee'] is False
+
+assert hashlib.sha256(json.dumps(installation['clock_policy'],sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()==installation['clock_policy_sha256']
+expected_data={'admission.lock','diagnostics-d513','stage18-demo-01','source-admission-01.json','source-admission-01.json.sig','stage18-demo-02','source-admission-02.json','source-admission-02.json.sig','stage18-demo-03','source-admission-03.json','source-admission-03.json.sig','stage18-demo-04','source-admission-04.json','source-admission-04.json.sig','stage18-demo-05','source-admission-05.json','source-admission-05.json.sig',
+    'stage18-demo-06','source-admission-06.json','source-admission-06.json.sig','diagnostics-d521'}
+assert set(os.listdir('/var/lib/cpu-prefetch-stage18'))==expected_data
+assert Path('/proc/sys/vm/compact_unevictable_allowed').read_text().strip()=='1'
+assert Path('/run/cpu-prefetch-locked-compaction-v1.lease').stat().st_size==0
+unit=Path('/run/systemd/system')/operator
+original=installation['units'][operator]
+expected_start=f'ExecStart=/usr/bin/python3.14 -B {package}/stage18_demo_service_v1.py check --profile-sha256 {profile_sha}\n'
+assert original.count(expected_start)==1
+assert profile['clock_policy']==installation['clock_policy']
+assert profile['clock_policy_sha256']==installation['clock_policy_sha256']
+
+state04=subprocess.run(['/usr/bin/systemctl','show','cpu-prefetch-stage18-demo-operator-04.service',
+    '--property=MainPID,ControlPID,ActiveState,InvocationID,ExecMainStatus'],capture_output=True,text=True,check=True,timeout=30).stdout
+assert dict(line.split('=',1) for line in state04.splitlines())==dict(MainPID='0',ControlPID='0',ActiveState='failed',
+    InvocationID='24e8c0dc63a14b4695ddfef4d9edf325',ExecMainStatus='1')
+
+state05=subprocess.run(['/usr/bin/systemctl','show','cpu-prefetch-stage18-demo-operator-05.service',
+    '--property=MainPID,ControlPID,ActiveState,InvocationID,ExecMainStatus'],capture_output=True,text=True,check=True,timeout=30).stdout
+assert dict(line.split('=',1) for line in state05.splitlines())==dict(MainPID='0',ControlPID='0',ActiveState='failed',
+    InvocationID='d8465fe54c6a4849be305ce384a5e048',ExecMainStatus='1')
+
+state06=subprocess.run(['/usr/bin/systemctl','show','cpu-prefetch-stage18-demo-operator-06.service',
+    '--property=MainPID,ControlPID,ActiveState,InvocationID,ExecMainStatus'],capture_output=True,text=True,check=True,timeout=30).stdout
+assert dict(line.split('=',1) for line in state06.splitlines())==dict(MainPID='0',ControlPID='0',ActiveState='failed',
+    InvocationID='509a7293fa2946f28037928b2ef1ae2d',ExecMainStatus='1')
+
+
+if action=='check':assert unit.read_text()==original
+else:
+    armed=json.loads((stage/'run-unit.json').read_bytes())
+    assert armed['status']=='RUN_UNIT_CONFIGURED_NOT_STARTED' and armed['profile_sha256']==profile_sha
+    assert armed['operator_revision']==arguments.operator_revision and armed['clock_revision']==arguments.clock_revision
+    assert armed['installation_sha256']==arguments.installation_sha256
+    expected_run=original.replace('software admission check','approved D523 retained-source runtime07 attempt')
+    expected_run=expected_run.replace('\n\n[Service]','\nOnSuccess=cpu-prefetch-stage18-demo-exit-07.service\n\n[Service]',1)
+    expected_run=expected_run.replace(' check --profile-sha256 ',' run --profile-sha256 ',1)
+    assert unit.read_text()==expected_run
+    assert hashlib.sha256(unit.read_bytes()).hexdigest()==armed['run_unit_sha256']
+
+
+def fields(timeout):
+    result=subprocess.run(['/usr/bin/systemctl','show',operator,
+        '--property=ActiveState,MainPID,ControlPID,InvocationID,ExecMainStatus,FragmentPath,DropInPaths,NeedDaemonReload,ExecStart,OnSuccess,OnFailure'],
+        capture_output=True,text=True,check=True,timeout=timeout)
+    return dict(line.split('=',1) for line in result.stdout.splitlines())
+
+
+def save(path,value):
+    descriptor=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+    with os.fdopen(descriptor,'w') as stream:
+        json.dump(value,stream,sort_keys=True,indent=2);stream.flush();os.fsync(stream.fileno())
+
+
+before=fields(10)
+assert before['ActiveState']=='inactive' and before['MainPID']==before['ControlPID']=='0'
+assert before['FragmentPath']==str(unit) and before['DropInPaths']=='' and before['NeedDaemonReload']=='no'
+assert before['OnSuccess']==('cpu-prefetch-stage18-demo-exit-07.service' if action=='run' else '')
+assert before['OnFailure']==''
+loaded_argv=re.findall(r'argv\[\]=(.*?) ;',before['ExecStart'])
+assert len(loaded_argv)==1
+assert shlex.split(loaded_argv[0])==['/usr/bin/python3.14','-B',str(package/'stage18_demo_service_v1.py'),
+    action,'--profile-sha256',profile_sha]
+save(stage/(action+'-start-attempt.json'),dict(action=action,profile_sha256=profile_sha,
+    operator_revision=arguments.operator_revision,clock_revision=arguments.clock_revision,
+    installation_sha256=arguments.installation_sha256,
+    before=before,requested_realtime_ns=time.time_ns(),automatic_retry=False))
+subprocess.run(['/usr/bin/systemctl','start','--no-block',operator],check=True,timeout=10)
+deadline=time.monotonic_ns()+30*10**9
+while time.monotonic_ns()<deadline:
+    current=fields(max(.001,min(5,(deadline-time.monotonic_ns())/10**9)))
+    if len(current['InvocationID'])==32 and current['InvocationID']!=before['InvocationID']:
+        record=dict(action=action,profile_sha256=profile_sha,observed_realtime_ns=time.time_ns(),unit=current,
+            installation_sha256=arguments.installation_sha256,
+            operator_revision=arguments.operator_revision,clock_revision=arguments.clock_revision)
+        save(stage/(action+'-started.json'),record);print(json.dumps(record),flush=True)
+        break
+    time.sleep(min(.1,max(0,(deadline-time.monotonic_ns())/10**9)))
+else:raise RuntimeError('No fresh invocation observed; do not retry automatically')

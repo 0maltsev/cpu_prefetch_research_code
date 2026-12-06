@@ -1,0 +1,50 @@
+{
+  "accepted_checks": [
+    {
+      "exit_code": 0,
+      "log": "normal-tests.log",
+      "name": "full integrated normal suite"
+    },
+    {
+      "exit_code": 0,
+      "log": "debug-tests.log",
+      "name": "full integrated Python debug suite"
+    },
+    {
+      "exit_code": 0,
+      "log": "repository-checks.log",
+      "name": "format/protocol/schema/canonical"
+    }
+  ],
+  "actual_record_schemas_verified": true,
+  "base_revision": "53c7709834490940b94789a7df1b23c475d4be78",
+  "checkpoint_v2_ack_implemented": false,
+  "data_release_operations": 0,
+  "execution_authority": false,
+  "guarded_encoded_retention_implemented": true,
+  "implementation_schemas": 488,
+  "independent_review_performed": false,
+  "independent_review_required": false,
+  "native_dispatcher_complete": false,
+  "native_images_unchanged_from_d443": {
+    "normal": {
+      "path": "build/stage17-s180-native/dev-gcc16/libcpu_prefetch_stage18_reference_join_native.so",
+      "sha256": "274d273979a8c6a8d2e82cffb4d734ae340a1ee78124c484ed6ca80ae7ad3cb3",
+      "size_bytes": 62144
+    },
+    "sanitizer": {
+      "path": "build/stage17-s180-native/asan-ubsan-gcc/libcpu_prefetch_stage18_reference_join_native.so",
+      "sha256": "10784ff1628ee529f7ecce9d4148a7a3575ccc55eae8c3ab1ad4133378702469",
+      "size_bytes": 224992
+    }
+  },
+  "operational_window_started": false,
+  "physical_qualification_verified": false,
+  "python_cases_per_mode": 14,
+  "read_only_stand_observations": 2,
+  "readiness_state": "BLOCKED",
+  "research_measurements": 0,
+  "source_generation_operations": 0,
+  "storage_release_authority": false,
+  "working_copy_release_implemented": false
+}

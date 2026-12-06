@@ -1,0 +1,40 @@
+{
+  "analysis_worker_pool_status": "PASSED",
+  "captures_collected_archived_acknowledged": 180,
+  "captures_independently_analyzed": 180,
+  "completed_at_moscow": "2026-11-29T00:08:00.115505+03:00",
+  "controller_handoff_signature_verified": true,
+  "exit_observer_successful_termination_verified": true,
+  "family_data_consistency": "PASSED",
+  "measurements_repeated": false,
+  "operator_profile_sha256": "aa3e77d1680d011e97fa3017c262d972679faf25fb81822e9c37eb8c47ca5243",
+  "operator_source_revision": "cfdcffb54afa4976df7ce151604bfddf69d349ca",
+  "original_archives_inversely_verified": 1440,
+  "original_failed_d385_datasets_preserved": 179,
+  "phase18_authority": false,
+  "plan_sha256": "5409364347310bdfdce6a483a05f80e830abb7cf6379c3c4b63b355fe4c47190",
+  "raw_inverse_repeated_by_status_check": false,
+  "raw_payload_bytes_read_by_status_check": 0,
+  "restarts": 0,
+  "restoration_verified": true,
+  "scientific_limitations": {
+    "block_length_candidate_events": 2500,
+    "block_length_candidate_is_freeze": false,
+    "inferential_freeze_established": false,
+    "measurement_full_count": 215,
+    "measurement_zero_loss_failed_ordinals": [
+      117
+    ],
+    "primary_effective_count_gates_not_passed": 180,
+    "repeated_block_covariance_estimated": false,
+    "secondary_p9999_withheld_capture_count": 180,
+    "warmup_full_count": 136004,
+    "warmup_zero_loss_failed_capture_count": 39
+  },
+  "scope": "D310-S180-DESCRIPTIVE-PILOT",
+  "scoped_exit_signature_verified": true,
+  "services_inactive": true,
+  "stage17_descriptive_scope_operationally_complete": true,
+  "status": "SCOPED_STAGE17_OPERATIONALLY_COMPLETE",
+  "verified_at_moscow": "2026-11-29T00:24:00.522750+03:00"
+}

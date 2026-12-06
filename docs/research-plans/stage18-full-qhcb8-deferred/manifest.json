@@ -1,0 +1,50 @@
+{
+  "accepted_operational_cap_seconds": 604800,
+  "captures": 1440,
+  "complete_blocks": 8,
+  "d461_30_day_cap_accepted": false,
+  "execution_authority": false,
+  "local_branch": "archive/stage18-full-qhcb8-20261201",
+  "measurement_horizons_seconds_max": 200,
+  "measurement_horizons_seconds_min": 5,
+  "measurements_started": false,
+  "profiles": [
+    {
+      "path": "config/stage18/proposals/d402-qhcb8-v1.json",
+      "sha256": "bec6abcfe6316aad27297b7c64f669cd79f9d881b03eb87b076e9249333349a6",
+      "size_bytes": 18224
+    },
+    {
+      "path": "config/stage18/selected-science-d388-d389-d394-v1.json",
+      "sha256": "d53d99217959862a2a870789cd170f7ba2e52d2861825f3b384416dfcd29d45a",
+      "size_bytes": 8722
+    },
+    {
+      "path": "config/stage18/approved-method-d402-v1.json",
+      "sha256": "a46a8fee33d807a8836e827c82822a63e604305bca01ed71872590b382a5e2cd",
+      "size_bytes": 3076
+    },
+    {
+      "path": "config/stage18/approved-method-d402-d433-a-d442-v1.json",
+      "sha256": "3a7fe1193dadd253033fd6f7596878d41e605b358aa62d0fdb21b2d9ba80fa01",
+      "size_bytes": 2789
+    },
+    {
+      "path": "config/stage18/approved-pilot-custody-d440-v1.json",
+      "sha256": "a58c6f837dc7a7410e295e12a5e87d86ba1d1f0bec29fec482a49a5254599082",
+      "size_bytes": 2698
+    },
+    {
+      "path": "config/stage18/proposals/d461-operational-cap-30d-v1.json",
+      "sha256": "fb2a3ce4d596ecca115c2dbab0fded73ddb6b83bb929917db2aa6205d3e7fa3f",
+      "size_bytes": 1663
+    }
+  ],
+  "resume_rule": "Resume only at a later explicit owner request, preserving all original scientific/readiness gates; the first-article demo cannot be promoted into this campaign.",
+  "schema_version": "cpu-prefetch-stage18-deferred-full-campaign/1",
+  "scientific_source_bank_generated": false,
+  "settings_per_block": 180,
+  "source_commit": "c99582e1a877a02e2c052f6350e4a5f7f23fc74d",
+  "state": "DEFERRED_FOR_FIRST_ARTICLE_DEMO",
+  "warmup_seconds": 5
+}

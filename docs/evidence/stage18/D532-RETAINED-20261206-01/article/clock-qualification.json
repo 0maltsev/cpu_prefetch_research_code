@@ -1,0 +1,250 @@
+{
+  "final_terminal_sha256": "23ff9d92c6eebb688d3de0b4dda1455da5d02c33a1fcced801e153f51de6eba3",
+  "clock_evidence": {
+    "clock_policy": {
+      "accepted_offset_bound_picoseconds": 250000,
+      "continuous_latency_error_guarantee": false,
+      "exploratory_only": true,
+      "latency_correction_applied": false,
+      "owner_instruction_sha256": "58197010927337ecf76b00d7cc5fff1836a274abe29d4ff1a3facd51f852a1ce",
+      "per_core_policy_limits": {
+        "p99999_delta_picoseconds": 20000000,
+        "p999_delta_picoseconds": 1000000
+      },
+      "policy_id": "CLOCK-QUAL-LMRV3-DEMO-ONLY",
+      "policy_limits": {
+        "interval_width_picoseconds": 500000,
+        "midpoint_range_twice_picoseconds": 200000,
+        "offset_lower_picoseconds": -250000,
+        "offset_upper_picoseconds": 250000
+      },
+      "schema_version": "cpu-prefetch-stage18-demo-clock-policy/3",
+      "strict_per_core_policy_limits": {
+        "p99999_delta_picoseconds": 10000000,
+        "p999_delta_picoseconds": 1000000
+      },
+      "strict_policy_limits": {
+        "interval_width_picoseconds": 200000,
+        "midpoint_range_twice_picoseconds": 100000,
+        "offset_lower_picoseconds": -100000,
+        "offset_upper_picoseconds": 100000
+      }
+    },
+    "clock_policy_sha256": "ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc",
+    "outcome_informed_policy": true,
+    "pair_outcomes": {
+      "far": {
+        "cross_core_observations": {
+          "consumer_to_producer": {
+            "causal_regressions": 0,
+            "exchange_count_per_window": 100000,
+            "midpoint_range_twice_picoseconds": 78000,
+            "window_start_span_nanoseconds": 60000000058,
+            "windows": [
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -156000,
+                "midpoint_twice_picoseconds": 28000,
+                "upper_picoseconds": 184000,
+                "width_picoseconds": 340000
+              },
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -156000,
+                "midpoint_twice_picoseconds": 22000,
+                "upper_picoseconds": 178000,
+                "width_picoseconds": 334000
+              },
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -151000,
+                "midpoint_twice_picoseconds": -50000,
+                "upper_picoseconds": 101000,
+                "width_picoseconds": 252000
+              }
+            ]
+          },
+          "producer_to_consumer": {
+            "causal_regressions": 0,
+            "exchange_count_per_window": 100000,
+            "midpoint_range_twice_picoseconds": 31000,
+            "window_start_span_nanoseconds": 60000000043,
+            "windows": [
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -187000,
+                "midpoint_twice_picoseconds": -39000,
+                "upper_picoseconds": 148000,
+                "width_picoseconds": 335000
+              },
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -190000,
+                "midpoint_twice_picoseconds": -8000,
+                "upper_picoseconds": 182000,
+                "width_picoseconds": 372000
+              },
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -194000,
+                "midpoint_twice_picoseconds": -8000,
+                "upper_picoseconds": 186000,
+                "width_picoseconds": 380000
+              }
+            ]
+          }
+        },
+        "per_core_observations": {
+          "consumer": {
+            "accepted_policy_sample_count": true,
+            "affinity_passes": true,
+            "delta_count": 10000000,
+            "equal_count": 0,
+            "maximum_delta_picoseconds": 7998000,
+            "p99999_delta_picoseconds": 3786000,
+            "p999_delta_picoseconds": 316000,
+            "prime_count_passes": true,
+            "read_status_passes": true,
+            "regression_count": 0,
+            "selected_passed": true,
+            "strict_passed": true
+          },
+          "producer": {
+            "accepted_policy_sample_count": true,
+            "affinity_passes": true,
+            "delta_count": 10000000,
+            "equal_count": 0,
+            "maximum_delta_picoseconds": 12895000,
+            "p99999_delta_picoseconds": 2872000,
+            "p999_delta_picoseconds": 73000,
+            "prime_count_passes": true,
+            "read_status_passes": true,
+            "regression_count": 0,
+            "selected_passed": true,
+            "strict_passed": true
+          }
+        },
+        "per_core_outcomes": {
+          "consumer": {
+            "selected_passed": true,
+            "strict_passed": true
+          },
+          "producer": {
+            "selected_passed": true,
+            "strict_passed": true
+          }
+        },
+        "selected_cross_core_passed": true,
+        "selected_pair_passed": true,
+        "strict_cross_core_passed": false,
+        "strict_pair_passed": false
+      },
+      "near": {
+        "cross_core_observations": {
+          "consumer_to_producer": {
+            "causal_regressions": 0,
+            "exchange_count_per_window": 100000,
+            "midpoint_range_twice_picoseconds": 1000,
+            "window_start_span_nanoseconds": 60000000047,
+            "windows": [
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -71000,
+                "midpoint_twice_picoseconds": -5000,
+                "upper_picoseconds": 66000,
+                "width_picoseconds": 137000
+              },
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -70000,
+                "midpoint_twice_picoseconds": -4000,
+                "upper_picoseconds": 66000,
+                "width_picoseconds": 136000
+              },
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -71000,
+                "midpoint_twice_picoseconds": -5000,
+                "upper_picoseconds": 66000,
+                "width_picoseconds": 137000
+              }
+            ]
+          },
+          "producer_to_consumer": {
+            "causal_regressions": 0,
+            "exchange_count_per_window": 100000,
+            "midpoint_range_twice_picoseconds": 1000,
+            "window_start_span_nanoseconds": 60000000044,
+            "windows": [
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -69000,
+                "midpoint_twice_picoseconds": 4000,
+                "upper_picoseconds": 73000,
+                "width_picoseconds": 142000
+              },
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -70000,
+                "midpoint_twice_picoseconds": 3000,
+                "upper_picoseconds": 73000,
+                "width_picoseconds": 143000
+              },
+              {
+                "interval_nonempty": true,
+                "lower_picoseconds": -69000,
+                "midpoint_twice_picoseconds": 4000,
+                "upper_picoseconds": 73000,
+                "width_picoseconds": 142000
+              }
+            ]
+          }
+        },
+        "per_core_observations": {
+          "consumer": {
+            "accepted_policy_sample_count": true,
+            "affinity_passes": true,
+            "delta_count": 10000000,
+            "equal_count": 0,
+            "maximum_delta_picoseconds": 4964000,
+            "p99999_delta_picoseconds": 2883000,
+            "p999_delta_picoseconds": 306000,
+            "prime_count_passes": true,
+            "read_status_passes": true,
+            "regression_count": 0,
+            "selected_passed": true,
+            "strict_passed": true
+          },
+          "producer": {
+            "accepted_policy_sample_count": true,
+            "affinity_passes": true,
+            "delta_count": 10000000,
+            "equal_count": 0,
+            "maximum_delta_picoseconds": 8948000,
+            "p99999_delta_picoseconds": 2340000,
+            "p999_delta_picoseconds": 307000,
+            "prime_count_passes": true,
+            "read_status_passes": true,
+            "regression_count": 0,
+            "selected_passed": true,
+            "strict_passed": true
+          }
+        },
+        "per_core_outcomes": {
+          "consumer": {
+            "selected_passed": true,
+            "strict_passed": true
+          },
+          "producer": {
+            "selected_passed": true,
+            "strict_passed": true
+          }
+        },
+        "selected_cross_core_passed": true,
+        "selected_pair_passed": true,
+        "strict_cross_core_passed": true,
+        "strict_pair_passed": true
+      }
+    }
+  }
+}

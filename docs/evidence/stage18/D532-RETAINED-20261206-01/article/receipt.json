@@ -1,0 +1,29 @@
+{
+  "automatic_retry_allowed": false,
+  "controller_invocation_id": "68b066db11ad40148f1c627f354ee032",
+  "controller_process_exit_verified": true,
+  "execution_authority": false,
+  "final_capture_custody_verified": true,
+  "final_family_complete": false,
+  "final_terminal_sha256": "23ff9d92c6eebb688d3de0b4dda1455da5d02c33a1fcced801e153f51de6eba3",
+  "formal_d402_credit": false,
+  "handoff_sha256": "057f582edfaa9965f81182d3803df1675480d7ca8514e5b7e27b1d727e25f289",
+  "measurements_repeated": false,
+  "native_process_exit_verified": true,
+  "observer_invocation_id": "07364f6777d944988a6db05ea93271c7",
+  "observer_still_running": true,
+  "operational_exit_verified": true,
+  "original_custody_epochs_verified": 6950,
+  "raw_inverse_repeated": false,
+  "schema_version": "cpu-prefetch-stage18-demo-operational-exit/1",
+  "scope": {
+    "declaration_sha256": "8baf0ec06696a36b116a92d42a1f12fbc0b76c2aacea7661499dd06005dc7d9b",
+    "exact_request_sha256": "509ee1ca537b0e593d14626dbf7f8d2f6f1c79f9ee9994c38cfc1c8a76d403e6",
+    "program_scope_sha256": "e759342c063f0ca313b0f9ea80e5c82df8f5fb92bcfefcd9892bf5ebe3b32ca9",
+    "session_id": "STAGE18-DEMO360-D532-20261205-01",
+    "source_bank_report_sha256": "6ce316b88cf234e99ac9fb90349ab59fcb39adfff7d0c976525e8ea2201b28fe",
+    "window_end_monotonic_ns": 3261403227068668,
+    "window_start_monotonic_ns": 2915803227068668
+  },
+  "status": "DEMO_STOPPED_PREFIX_VERIFIED"
+}

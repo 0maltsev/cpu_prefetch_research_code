@@ -1,6 +1,6 @@
 # Stage A Implementation Plan
 
-**Stage 18 D532 collection stopped, 6 December 2026.** The 354th capture reconciled 762 measurement FULL returns and triggered the registered zero-loss stop. All 354 acknowledged captures have archive verification receipts. Platform restoration reported zero errors and final custody verification is in progress. [Stop report](docs/evidence/stage18/D532-FULL-20261206-01/REPORT.md). The retained-data inventory covers all 180 settings, including 174 observed in both blocks. [Coverage and article tables](docs/evidence/stage18/D532-RETAINED-20261206-01/REPORT.md).
+**Stage 18 exploratory results available, 6 December 2026.** The stand verified custody and exit for all 354 retained captures. The demo stopped on its registered zero-loss rule with six captures uncollected. All 180 settings have observations, 174 in both blocks. The first-article results include per-run latencies, paired comparisons, and the clock and precision limitations. The full campaign remains deferred. [Article results and figure](docs/evidence/stage18/D532-RETAINED-20261206-01/article/RESULTS.md).
 
 **Stage 18 D532 successor running, 5 December 2026.** The stand started the new service at 17:00 Moscow. All 43 software checks and admission passed. The operational window is open and fresh source generation has begun, with 0/360 captures at the launch observation. Estimated completion is 7 December 09:00 to 8 December 05:00 Moscow. [Verified launch](docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/REPORT.md).
 

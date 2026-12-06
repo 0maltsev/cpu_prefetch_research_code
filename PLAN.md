@@ -1,5 +1,7 @@
 # Stage A Implementation Plan
 
+**Stage 18 D532 collection stopped, 6 December 2026.** The 354th capture reconciled 762 measurement FULL returns and triggered the registered zero-loss stop. All 354 acknowledged captures have archive verification receipts. Platform restoration reported zero errors and final custody verification is in progress. [Stop report](docs/evidence/stage18/D532-FULL-20261206-01/REPORT.md). The retained-data inventory covers all 180 settings, including 174 observed in both blocks. [Coverage and article tables](docs/evidence/stage18/D532-RETAINED-20261206-01/REPORT.md).
+
 **Stage 18 D532 successor running, 5 December 2026.** The stand started the new service at 17:00 Moscow. All 43 software checks and admission passed. The operational window is open and fresh source generation has begun, with 0/360 captures at the launch observation. Estimated completion is 7 December 09:00 to 8 December 05:00 Moscow. [Verified launch](docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/REPORT.md).
 
 **Stage 18 successor frozen, 5 December 2026.** The owner approved a separate D532 exploratory demo. Its first prospective seed pair passed the unchanged address-pattern limits across all 12 contexts and 360 captures. Runtime13’s four archived captures remain in the closed family. The fresh-source package must pass stand qualification and time/resource admission before launch. [Successor evidence](docs/evidence/stage18/SUCCESSOR-D532-20261205-01/REPORT.md).

@@ -1,0 +1,539 @@
+[
+  {
+    "id": "ALG-F-0001",
+    "local_ids": [
+      "ALG-F-0001"
+    ],
+    "domain": "Algorithms",
+    "related_domains": [
+      "Theory",
+      "Reproducibility"
+    ],
+    "title": "The held-out upper bound calibrates the opposite tail of the centered bootstrap error",
+    "state": "open",
+    "severity": "critical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "red",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "PDF and printed page 22 §6.8",
+        "quote": "Each upper limit"
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 258",
+        "quote": null
+      }
+    ],
+    "problem": "For simultaneous upper endpoints Dhat+c s, coverage requires max((D−Dhat)/s)≤c. The bootstrap analogue uses (Dhat−Dhat*)/s. The printed statistic uses (Dhat*−Dhat)/s. These laws need not agree for the conditional 54 selected-minus-alternative comparisons.",
+    "evidence": [
+      {
+        "description": "With eight validation blocks having paired differences [1,1,1,1,1,1,1,0], the resampled number of zeros K is Binomial(8,1/8). Dhat*−Dhat=(1−K)/8. Its exact .95 percentile is 1/8, versus 1/4 for its negative. A common positive standard error cancels in the endpoint increment. Identical coordinates give the same maximum in higher dimension. This is a counterexample to interchangeability, not an estimate of actual D532 coverage. The 540-member sizing set contains reverse pairs; the selected 54 need not.",
+        "source": "02_Algorithms.md",
+        "locator": "ALG-OBJ-0024 and ALG-F-0001",
+        "version": "D532-20261206-210813"
+      }
+    ],
+    "impact": "Changing the tail can change whether every limit falls below the research margin. This affects the proposed deployment decision. No H3 analysis was applied to the measured prefix.",
+    "recommendation": "Use the reflected centered bootstrap root for upper endpoints, or justify the chosen upper-limit method under explicit distributional conditions. Recheck prospective sizing and any future H3 implementation on asymmetric block data.",
+    "closure_criterion": "The direction follows from the coverage event and an asymmetric example agrees with the specified reference implementation; record applicability to the historical design and amended protocol separately.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned manuscript."
+      }
+    ],
+    "object_ids": [
+      "ALG-OBJ-0024"
+    ],
+    "proof": "With eight validation blocks having paired differences [1,1,1,1,1,1,1,0], the resampled number of zeros K is Binomial(8,1/8). Dhat*−Dhat=(1−K)/8. Its exact .95 percentile is 1/8, versus 1/4 for its negative. A common positive standard error cancels in the endpoint increment. Identical coordinates give the same maximum in higher dimension. This is a counterexample to interchangeability, not an estimate of actual D532 coverage. The 540-member sizing set contains reverse pairs; the selected 54 need not.",
+    "locator": "dissertation.pdf p. 22 §6.8",
+    "fix": "Use the reflected centered bootstrap root for upper endpoints, or justify the chosen upper-limit method under explicit distributional conditions. Recheck prospective sizing and any future H3 implementation on asymmetric block data.",
+    "closure": "The direction follows from the coverage event and an asymmetric example agrees with the specified reference implementation; record applicability to the historical design and amended protocol separately.",
+    "card": "For simultaneous upper endpoints Dhat+c s, coverage requires max((D−Dhat)/s)≤c. The bootstrap analogue uses (Dhat−Dhat*)/s. The printed statistic uses (Dhat*−Dhat)/s. These laws need not agree for the conditional 54 selected-minus-alternative comparisons. Changing the tail can change whether every limit falls below the research margin. This affects the proposed deployment decision. No H3 analysis was applied to the measured prefix. Use the reflected centered bootstrap root for upper endpoints, or justify the chosen upper-limit method under explicit distributional conditions. Recheck prospective sizing and any future H3 implementation on asymmetric block data."
+  },
+  {
+    "id": "ALG-F-0002",
+    "local_ids": [
+      "ALG-F-0002"
+    ],
+    "domain": "Algorithms",
+    "related_domains": [
+      "Reproducibility",
+      "Practice",
+      "Theory"
+    ],
+    "title": "The reported precision gate omits the effective-count estimator",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "PDF and printed page 21 §6.7 and 26 §8",
+        "quote": "effective tail count"
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 235",
+        "quote": null
+      }
+    ],
+    "problem": "The paper defines a ten-lag correlation horizon and thresholds but does not state how ordered latencies become the N_eff values used for all 354 gates. A horizon and a moving-block length do not determine an effective sample size.",
+    "evidence": [
+      {
+        "description": "D346 lines 31–79 and tools/stage18_pilot_tail_v1.py:100–158 specify a strict exceedance indicator, fixed-N centering, truncation at first nonpositive adjacent pair and a capped integrated autocorrelation time. Distinct autocorrelation sequences can cross the same ten-lag threshold yet have different preceding sums. Released counts range from 1001.58 to 133725.77.",
+        "source": "02_Algorithms.md",
+        "locator": "ALG-OBJ-0022 and ALG-F-0002",
+        "version": "D532-20261206-210813"
+      }
+    ],
+    "impact": "Readers can verify the numerical comparison with 200000 from the CSV but cannot derive the quantity from the manuscript. The observed gate outcomes remain supported by the recorded summaries.",
+    "recommendation": "Add the indicator, truncation, tau and N_eff formula, and the undefined cases or a precise versioned pointer with a short formula. Distinguish the moving-block sensitivity analysis.",
+    "closure_criterion": "A reader can derive the same effective count, including ties and undefined cases, from a supplied ordered latency vector.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned manuscript."
+      }
+    ],
+    "object_ids": [
+      "ALG-OBJ-0022"
+    ],
+    "proof": "D346 lines 31–79 and tools/stage18_pilot_tail_v1.py:100–158 specify a strict exceedance indicator, fixed-N centering, truncation at first nonpositive adjacent pair and a capped integrated autocorrelation time. Distinct autocorrelation sequences can cross the same ten-lag threshold yet have different preceding sums. Released counts range from 1001.58 to 133725.77.",
+    "locator": "dissertation.pdf p. 21 §6.7 and 26 §8",
+    "fix": "Add the indicator, truncation, tau and N_eff formula, and the undefined cases or a precise versioned pointer with a short formula. Distinguish the moving-block sensitivity analysis.",
+    "closure": "A reader can derive the same effective count, including ties and undefined cases, from a supplied ordered latency vector.",
+    "card": "The paper defines a ten-lag correlation horizon and thresholds but does not state how ordered latencies become the N_eff values used for all 354 gates. A horizon and a moving-block length do not determine an effective sample size. Readers can verify the numerical comparison with 200000 from the CSV but cannot derive the quantity from the manuscript. The observed gate outcomes remain supported by the recorded summaries. Add the indicator, truncation, tau and N_eff formula, and the undefined cases or a precise versioned pointer with a short formula. Distinguish the moving-block sensitivity analysis."
+  },
+  {
+    "id": "ALG-F-0003",
+    "local_ids": [
+      "ALG-F-0003"
+    ],
+    "domain": "Algorithms",
+    "related_domains": [
+      "Practice",
+      "Reproducibility"
+    ],
+    "title": "The executed load fractions lack their actual denominator",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "PDF and printed page 24 §7.1 and 16 §6.4",
+        "quote": "of the calibration reference"
+      },
+      {
+        "artifact": "paper/sections/07_exploratory_results.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 5",
+        "quote": null
+      }
+    ],
+    "problem": "Section 7 uses “the calibration reference” where the only explicit in-paper calibration procedure takes a minimum of lower confidence bounds. The executed reference comes from a descriptive observed minimum.",
+    "evidence": [
+      {
+        "description": "D389 fixed-load amendment lines 16–29 explicitly disclaims qualified mu_ref. D532 v8 lines 3–7 retains those rates; the declaration's 72 schedules name exact rates 1670571/4, 1670571/2 or 5011713/4 events/s. The general historical-version warning on p. 2 does not identify this substitution.",
+        "source": "02_Algorithms.md",
+        "locator": "ALG-OBJ-0014 and ALG-F-0003",
+        "version": "D532-20261206-210813"
+      }
+    ],
+    "impact": "The load axis can be misread as calibrated utilization or a guaranteed sub-saturation fraction. Counts, pair keys, and observed ratios are unchanged.",
+    "recommendation": "State the observed Q16b minimum of 1,670,571 events/s and the three nominal rates; identify the descriptive reference and observed-loss stopping rule.",
+    "closure_criterion": "The D532 rates and provenance are recoverable from §7, and the prospective confidence-bound calibration is clearly distinguished.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned manuscript."
+      }
+    ],
+    "object_ids": [
+      "ALG-OBJ-0014"
+    ],
+    "proof": "D389 fixed-load amendment lines 16–29 explicitly disclaims qualified mu_ref. D532 v8 lines 3–7 retains those rates; the declaration's 72 schedules name exact rates 1670571/4, 1670571/2 or 5011713/4 events/s. The general historical-version warning on p. 2 does not identify this substitution.",
+    "locator": "dissertation.pdf p. 24 §7.1 and 16 §6.4",
+    "fix": "State the observed Q16b minimum of 1,670,571 events/s and the three nominal rates; identify the descriptive reference and observed-loss stopping rule.",
+    "closure": "The D532 rates and provenance are recoverable from §7, and the prospective confidence-bound calibration is clearly distinguished.",
+    "card": "Section 7 uses “the calibration reference” where the only explicit in-paper calibration procedure takes a minimum of lower confidence bounds. The executed reference comes from a descriptive observed minimum. The load axis can be misread as calibrated utilization or a guaranteed sub-saturation fraction. Counts, pair keys, and observed ratios are unchanged. State the observed Q16b minimum of 1,670,571 events/s and the three nominal rates; identify the descriptive reference and observed-loss stopping rule."
+  },
+  {
+    "id": "ALG-F-0004",
+    "local_ids": [
+      "ALG-F-0004"
+    ],
+    "domain": "Algorithms",
+    "related_domains": [
+      "Practice",
+      "Reproducibility"
+    ],
+    "title": "The measured R2 treatment omits the binding two-line floor",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "PDF and printed page 15 §6.4 and 25 Table 12",
+        "quote": "Ring latency-matched/off"
+      },
+      {
+        "artifact": "paper/sections/07_exploratory_results.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 45–48",
+        "quote": null
+      }
+    ],
+    "problem": "The method gives a design formula and the empirical table calls the treatment latency-matched; the executed-study account does not say which branch of that formula selected the distance.",
+    "evidence": [
+      {
+        "description": "config/stage17/d310-s180-blueprint-v1.json, captures[].distance, gives raw_slots 1 or 2, raw_lines 1, d1_slots 8 and d2_cache_lines 2 for all six placement/class contexts. tools/stage18_demo_operator_v1.py:388–411 binds those distances by context; src/runner/stage18_pilot_layout.cpp:479–483 assigns R1=1 line and R2=context distance.",
+        "source": "02_Algorithms.md",
+        "locator": "ALG-OBJ-0011 and ALG-F-0004",
+        "version": "D532-20261206-210813"
+      }
+    ],
+    "impact": "A reader cannot tell that the evaluated R2 procedure issued a fixed two-line lookahead everywhere. The data cannot distinguish a context-adaptive distance response from this floor-limited treatment.",
+    "recommendation": "Give the realized R1/R2 distances and identify the binding floor in §7 or the table caption.",
+    "closure_criterion": "Table 12 readers can identify the treatment as one versus two cache lines and reconstruct how the floor applies across the six contexts.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned manuscript."
+      }
+    ],
+    "object_ids": [
+      "ALG-OBJ-0011"
+    ],
+    "proof": "config/stage17/d310-s180-blueprint-v1.json, captures[].distance, gives raw_slots 1 or 2, raw_lines 1, d1_slots 8 and d2_cache_lines 2 for all six placement/class contexts. tools/stage18_demo_operator_v1.py:388–411 binds those distances by context; src/runner/stage18_pilot_layout.cpp:479–483 assigns R1=1 line and R2=context distance.",
+    "locator": "dissertation.pdf p. 15 §6.4 and 25 Table 12",
+    "fix": "Give the realized R1/R2 distances and identify the binding floor in §7 or the table caption.",
+    "closure": "Table 12 readers can identify the treatment as one versus two cache lines and reconstruct how the floor applies across the six contexts.",
+    "card": "The method gives a design formula and the empirical table calls the treatment latency-matched; the executed-study account does not say which branch of that formula selected the distance. A reader cannot tell that the evaluated R2 procedure issued a fixed two-line lookahead everywhere. The data cannot distinguish a context-adaptive distance response from this floor-limited treatment. Give the realized R1/R2 distances and identify the binding floor in §7 or the table caption."
+  },
+  {
+    "id": "ALG-F-0005",
+    "local_ids": [
+      "ALG-F-0005"
+    ],
+    "domain": "Algorithms",
+    "related_domains": [
+      "Theory",
+      "Reproducibility"
+    ],
+    "title": "Clock hooks bracket the queue operations used to define residence",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "PDF and printed page 8 §4.2 and 18 §6.6",
+        "quote": "queue-specific publication/linearization boundary"
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 26–45",
+        "quote": null
+      }
+    ],
+    "problem": "The manuscript calls p and d recorded linearization boundaries. The code samples before release publication and after the successful acquire observation. Those reads are distinguishable from the atomic actions even with a perfect clock.",
+    "evidence": [
+      {
+        "description": "D030 lines 48–52; ring_spsc.hpp:202–207,243–256; linked_spsc.hpp:188–192,220–243; timing/capture.hpp:122,171. A worker pause after the producer clock read and before the release store increases measured residence while the item is still unpublished. The intermediate times still cancel in f−a.",
+        "source": "02_Algorithms.md",
+        "locator": "ALG-OBJ-0008 and ALG-F-0005",
+        "version": "D532-20261206-210813"
+      }
+    ],
+    "impact": "Measured admission, residence and delivery use operational proxies. The reported end-to-end percentiles do not depend on either intermediate timestamp.",
+    "recommendation": "Identify the before-release/after-acquire convention and distinguish exact identities of recorded boundaries from attribution of a subinterval to the queue.",
+    "closure_criterion": "Readers can place both timestamp instructions relative to the queue operations and explain why an intervening delay changes the decomposition only.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned manuscript."
+      }
+    ],
+    "object_ids": [
+      "ALG-OBJ-0008"
+    ],
+    "proof": "D030 lines 48–52; ring_spsc.hpp:202–207,243–256; linked_spsc.hpp:188–192,220–243; timing/capture.hpp:122,171. A worker pause after the producer clock read and before the release store increases measured residence while the item is still unpublished. The intermediate times still cancel in f−a.",
+    "locator": "dissertation.pdf p. 8 §4.2 and 18 §6.6",
+    "fix": "Identify the before-release/after-acquire convention and distinguish exact identities of recorded boundaries from attribution of a subinterval to the queue.",
+    "closure": "Readers can place both timestamp instructions relative to the queue operations and explain why an intervening delay changes the decomposition only.",
+    "card": "The manuscript calls p and d recorded linearization boundaries. The code samples before release publication and after the successful acquire observation. Those reads are distinguishable from the atomic actions even with a perfect clock. Measured admission, residence and delivery use operational proxies. The reported end-to-end percentiles do not depend on either intermediate timestamp. Identify the before-release/after-acquire convention and distinguish exact identities of recorded boundaries from attribution of a subinterval to the queue."
+  },
+  {
+    "id": "ALG-F-0006",
+    "local_ids": [
+      "ALG-F-0006"
+    ],
+    "domain": "Algorithms",
+    "related_domains": [
+      "Theory",
+      "Practice"
+    ],
+    "title": "The max-T procedure lacks a disposition for an unusable component",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "PDF and printed page 20 §6.7 and 23 Table 10",
+        "quote": "the complete vector"
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 225–235",
+        "quote": null
+      }
+    ],
+    "problem": "Every replicate and the maximum require the complete family vector and division by each component's scale. The protocol simultaneously permits only some contrasts to be outside the estimand and gives no procedure for a zero scale.",
+    "evidence": [
+      {
+        "description": "If a contrast is identical across resampled block vectors, its covariance diagonal is zero and step 4 divides 0 by 0. With a genuine FULL or low-count cell the paper blocks dependent contrasts, yet requires every member in steps 2 and 5. Dropping a member and recalculating the critical value changes the specified family. If using a numerical out-of-regime component only for calibration is intended, that rule is unstated.",
+        "source": "02_Algorithms.md",
+        "locator": "ALG-OBJ-0021 and ALG-F-0006",
+        "version": "D532-20261206-210813"
+      }
+    ],
+    "impact": "A reader can implement the ordinary all-estimable path but cannot uniquely determine whether to withhold the whole family or how to calibrate remaining limits. This is prospective and does not change Table 12.",
+    "recommendation": "Predeclare the whole-family stop or a justified simultaneous rule for unavailable/zero-scale components. Report their statuses explicitly.",
+    "closure_criterion": "A test vector with a zero variance and a block with one out-of-regime cell each have a deterministic disposition and multiplicity treatment before unblinding.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned manuscript."
+      }
+    ],
+    "object_ids": [
+      "ALG-OBJ-0021"
+    ],
+    "proof": "If a contrast is identical across resampled block vectors, its covariance diagonal is zero and step 4 divides 0 by 0. With a genuine FULL or low-count cell the paper blocks dependent contrasts, yet requires every member in steps 2 and 5. Dropping a member and recalculating the critical value changes the specified family. If using a numerical out-of-regime component only for calibration is intended, that rule is unstated.",
+    "locator": "dissertation.pdf p. 20 §6.7 and 23 Table 10",
+    "fix": "Predeclare the whole-family stop or a justified simultaneous rule for unavailable/zero-scale components. Report their statuses explicitly.",
+    "closure": "A test vector with a zero variance and a block with one out-of-regime cell each have a deterministic disposition and multiplicity treatment before unblinding.",
+    "card": "Every replicate and the maximum require the complete family vector and division by each component's scale. The protocol simultaneously permits only some contrasts to be outside the estimand and gives no procedure for a zero scale. A reader can implement the ordinary all-estimable path but cannot uniquely determine whether to withhold the whole family or how to calibrate remaining limits. This is prospective and does not change Table 12. Predeclare the whole-family stop or a justified simultaneous rule for unavailable/zero-scale components. Report their statuses explicitly."
+  },
+  {
+    "id": "ALG-F-0007",
+    "local_ids": [
+      "ALG-F-0007"
+    ],
+    "domain": "Algorithms",
+    "related_domains": [
+      "Reproducibility",
+      "Practice"
+    ],
+    "title": "The release sequence lacks an explicit terminal path after failed training",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "PDF and printed page 16 §6.4 and 21–22 §6.8",
+        "quote": "SELECTION_FROZEN"
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 254–258",
+        "quote": null
+      }
+    ],
+    "problem": "Training failure prohibits dropping a candidate or choosing a winner, but the normal release path requires a hashed selection, completed validation, and sealed evaluation to unlock H1/H2.",
+    "evidence": [
+      {
+        "description": "If one required medium-load training cell fails the effective-count gate, §6.8 makes H3 unresolved. No normal six-winner record exists to authorize VALIDATION_UNSEALED. H1/H2 release still requires that transition and evaluation. The pre-outcome option to narrow an infeasible H3 does not resolve an observed training failure.",
+        "source": "02_Algorithms.md",
+        "locator": "ALG-OBJ-0024 and ALG-F-0007",
+        "version": "D532-20261206-210813"
+      }
+    ],
+    "impact": "Unaffected H1/H2 contrasts have an ambiguous access disposition. The D532 dataset had no H3 role, so this is a future protocol decision.",
+    "recommendation": "Specify either that training failure blocks all subsequent confirmatory access or a separate, authorized H3-unresolved terminal record with explicit H1/H2 eligibility and leakage controls.",
+    "closure_criterion": "Trace an otherwise valid block set with one failed required training gate through the authorized final H1/H2 state without inventing a winner.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned manuscript."
+      }
+    ],
+    "object_ids": [
+      "ALG-OBJ-0024"
+    ],
+    "proof": "If one required medium-load training cell fails the effective-count gate, §6.8 makes H3 unresolved. No normal six-winner record exists to authorize VALIDATION_UNSEALED. H1/H2 release still requires that transition and evaluation. The pre-outcome option to narrow an infeasible H3 does not resolve an observed training failure.",
+    "locator": "dissertation.pdf p. 16 §6.4 and 21–22 §6.8",
+    "fix": "Specify either that training failure blocks all subsequent confirmatory access or a separate, authorized H3-unresolved terminal record with explicit H1/H2 eligibility and leakage controls.",
+    "closure": "Trace an otherwise valid block set with one failed required training gate through the authorized final H1/H2 state without inventing a winner.",
+    "card": "Training failure prohibits dropping a candidate or choosing a winner, but the normal release path requires a hashed selection, completed validation, and sealed evaluation to unlock H1/H2. Unaffected H1/H2 contrasts have an ambiguous access disposition. The D532 dataset had no H3 role, so this is a future protocol decision. Specify either that training failure blocks all subsequent confirmatory access or a separate, authorized H3-unresolved terminal record with explicit H1/H2 eligibility and leakage controls."
+  },
+  {
+    "id": "ALG-F-0008",
+    "local_ids": [
+      "ALG-F-0008"
+    ],
+    "domain": "Algorithms",
+    "related_domains": [
+      "Theory",
+      "Practice"
+    ],
+    "title": "The matrix exposure product needs a per-block count convention",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "PDF and printed page 16 §6.4 Eq. 20",
+        "quote": "planned exposure"
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 104–109",
+        "quote": null
+      }
+    ],
+    "problem": "With a distinct Poisson schedule per block a single realized count in cell c cannot generally be multiplied by Rtotal to get that cell's exact planned exposure. N_sched,c has no stated common-ceiling or block-average convention.",
+    "evidence": [
+      {
+        "description": "For a concrete illustration the two observed D532 captures at the ordinal-0 setting, ordinals 0 and 325, have 835380 and 834345 offers. Summing them gives 1669725; doubling the smaller gives 1668690. These illustrate schedule variability, not an application of the historical feasibility gate to D532.",
+        "source": "02_Algorithms.md",
+        "locator": "ALG-OBJ-0015 and ALG-F-0008",
+        "version": "D532-20261206-210813"
+      }
+    ],
+    "impact": "Under-counted exposure can overstate the prospective union-bound lower probability. The union-bound reasoning itself works with correct exposures.",
+    "recommendation": "For sealed schedules write E_c=Σ_b N_sched,b,c, or name an explicit conservative upper bound for each planned block and sum it. If integrating over random schedules, state an unconditional exposure model and its assumptions.",
+    "closure_criterion": "The computation uses exact planned per-block counts or justified ceilings and remains conservative when counts differ.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned manuscript."
+      }
+    ],
+    "object_ids": [
+      "ALG-OBJ-0015"
+    ],
+    "proof": "For a concrete illustration the two observed D532 captures at the ordinal-0 setting, ordinals 0 and 325, have 835380 and 834345 offers. Summing them gives 1669725; doubling the smaller gives 1668690. These illustrate schedule variability, not an application of the historical feasibility gate to D532.",
+    "locator": "dissertation.pdf p. 16 §6.4 Eq. 20",
+    "fix": "For sealed schedules write E_c=Σ_b N_sched,b,c, or name an explicit conservative upper bound for each planned block and sum it. If integrating over random schedules, state an unconditional exposure model and its assumptions.",
+    "closure": "The computation uses exact planned per-block counts or justified ceilings and remains conservative when counts differ.",
+    "card": "With a distinct Poisson schedule per block a single realized count in cell c cannot generally be multiplied by Rtotal to get that cell's exact planned exposure. N_sched,c has no stated common-ceiling or block-average convention. Under-counted exposure can overstate the prospective union-bound lower probability. The union-bound reasoning itself works with correct exposures. For sealed schedules write E_c=Σ_b N_sched,b,c, or name an explicit conservative upper bound for each planned block and sum it. If integrating over random schedules, state an unconditional exposure model and its assumptions."
+  }
+]

@@ -1,0 +1,540 @@
+[
+  {
+    "id": "NAR-F-0001",
+    "local_ids": [
+      "NAR-F-0001"
+    ],
+    "domain": "Narrative",
+    "related_domains": [
+      "Practice",
+      "Algorithms"
+    ],
+    "title": "The title promises factor effects beyond the exploratory result",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "supported",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "file/printed p. 1",
+        "quote": "Effects of Access Pattern, Placement, and Offered Load"
+      },
+      {
+        "artifact": "dissertation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "line 30",
+        "quote": null
+      }
+    ],
+    "problem": "The subtitle invites readers to expect estimated contributions from each named factor.",
+    "evidence": [
+      {
+        "description": "Section 7.3 reports stratified hardware ratios by placement. Section 4.3 bundles address pattern with queue/recycler costs, and §8 explicitly leaves RQ1 and RQ2 unresolved.",
+        "source": "06_Narrative.md",
+        "locator": "NAR-OBJ-0001",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "Readers discovering the work by title may expect an identified access-pattern effect or load-response result. The body and abstract qualify the evidence, so this is a scope cue.",
+    "recommendation": "Use “Prefetching and Tail Latency in Two Inter-Core Queue Packages: A Measurement Protocol and Exploratory Results on One Xeon Platform.”",
+    "closure_criterion": "Title identifies the descriptive evidence and avoids promising resolved factor effects.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation."
+      }
+    ],
+    "object_ids": [
+      "NAR-OBJ-0001"
+    ],
+    "proof": "Section 7.3 reports stratified hardware ratios by placement. Section 4.3 bundles address pattern with queue/recycler costs, and §8 explicitly leaves RQ1 and RQ2 unresolved.",
+    "fix": "Use “Prefetching and Tail Latency in Two Inter-Core Queue Packages: A Measurement Protocol and Exploratory Results on One Xeon Platform.”",
+    "closure": "Title identifies the descriptive evidence and avoids promising resolved factor effects.",
+    "card": "The subtitle invites readers to expect estimated contributions from each named factor. Section 7.3 reports stratified hardware ratios by placement. Section 4.3 bundles address pattern with queue/recycler costs, and §8 explicitly leaves RQ1 and RQ2 unresolved. Use “Prefetching and Tail Latency in Two Inter-Core Queue Packages: A Measurement Protocol and Exploratory Results on One Xeon Platform.”"
+  },
+  {
+    "id": "NAR-F-0002",
+    "local_ids": [
+      "NAR-F-0002"
+    ],
+    "domain": "Narrative",
+    "related_domains": [
+      "Practice"
+    ],
+    "title": "The abstract leaves the stopping capture’s inclusion ambiguous",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "file/printed p. 1",
+        "quote": "before the first capture with queue-full returns stopped collection"
+      },
+      {
+        "artifact": "dissertation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "line 38",
+        "quote": null
+      }
+    ],
+    "problem": "“Before the first capture” can place the loss-bearing capture outside the reported 354.",
+    "evidence": [
+      {
+        "description": "Section 7.1 and ordinal 353 establish that the 354th retained capture contained all 762 FULL returns. The six later scheduled captures lack observations.",
+        "source": "06_Narrative.md",
+        "locator": "NAR-OBJ-0004",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "Including the trigger matters to the latency and paired summaries. The correct counts in the body make the repair local.",
+    "recommendation": "Use “We retained 354 captures across all 180 settings, including the final capture, whose queue-full returns triggered the stop.”",
+    "closure_criterion": "The abstract identifies both the stop rule and the terminal capture’s membership.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation."
+      }
+    ],
+    "object_ids": [
+      "NAR-OBJ-0004"
+    ],
+    "proof": "Section 7.1 and ordinal 353 establish that the 354th retained capture contained all 762 FULL returns. The six later scheduled captures lack observations.",
+    "fix": "Use “We retained 354 captures across all 180 settings, including the final capture, whose queue-full returns triggered the stop.”",
+    "closure": "The abstract identifies both the stop rule and the terminal capture’s membership.",
+    "card": "“Before the first capture” can place the loss-bearing capture outside the reported 354. Section 7.1 and ordinal 353 establish that the 354th retained capture contained all 762 FULL returns. The six later scheduled captures lack observations. Use “We retained 354 captures across all 180 settings, including the final capture, whose queue-full returns triggered the stop.”"
+  },
+  {
+    "id": "NAR-F-0003",
+    "local_ids": [
+      "NAR-F-0003"
+    ],
+    "domain": "Narrative",
+    "related_domains": [
+      "Practice"
+    ],
+    "title": "The abstract leaves the measured latency endpoints implicit",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "file/printed p. 1",
+        "quote": "A high latency percentile measures what happened to the events that entered."
+      },
+      {
+        "artifact": "dissertation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "line 38",
+        "quote": null
+      }
+    ],
+    "problem": "An abstract reader cannot distinguish time spent inside the queue from the scheduled-arrival-to-completion interval.",
+    "evidence": [
+      {
+        "description": "Section 7.1 includes producer lateness before publication and consumer action after removal. The abstract only identifies the accepted-event population.",
+        "source": "06_Narrative.md",
+        "locator": "NAR-OBJ-0002, NAR-OBJ-0028",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "Operation service time and queue residence are plausible alternative readings of the headline microseconds. The full text defines the interval precisely.",
+    "recommendation": "Use “For accepted events, we measured time from scheduled arrival to completion of the consumer action. We counted queue-full returns separately.”",
+    "closure_criterion": "The standalone abstract gives start, end and accepted-event population.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation."
+      }
+    ],
+    "object_ids": [
+      "NAR-OBJ-0002",
+      "NAR-OBJ-0028"
+    ],
+    "proof": "Section 7.1 includes producer lateness before publication and consumer action after removal. The abstract only identifies the accepted-event population.",
+    "fix": "Use “For accepted events, we measured time from scheduled arrival to completion of the consumer action. We counted queue-full returns separately.”",
+    "closure": "The standalone abstract gives start, end and accepted-event population.",
+    "card": "An abstract reader cannot distinguish time spent inside the queue from the scheduled-arrival-to-completion interval. Section 7.1 includes producer lateness before publication and consumer action after removal. The abstract only identifies the accepted-event population. Use “For accepted events, we measured time from scheduled arrival to completion of the consumer action. We counted queue-full returns separately.”"
+  },
+  {
+    "id": "NAR-F-0004",
+    "local_ids": [
+      "NAR-F-0004"
+    ],
+    "domain": "Narrative",
+    "related_domains": [
+      "Theory",
+      "Practice"
+    ],
+    "title": "The abstract invokes an effective-count gate without explaining it",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "file/printed p. 1",
+        "quote": "below the specified effective-count threshold"
+      },
+      {
+        "artifact": "dissertation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "line 38",
+        "quote": null
+      }
+    ],
+    "problem": "The gate is central to the limit on policy selection. A nonspecialist reader cannot tell what distinguishes the effective count from the number of accepted events.",
+    "evidence": [
+      {
+        "description": "Section 6.7 relates the gate to dependence among tail observations and sets its primary threshold at 200,000. Section 8 applies it to every run.",
+        "source": "06_Narrative.md",
+        "locator": "NAR-OBJ-0008, NAR-OBJ-0030",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "Readers may mistake a failed precision gate for missing events, or interpret small ratios as measured equivalence. The numerical summaries themselves survive.",
+    "recommendation": "Use “After accounting for dependence among observations, every capture fell below the effective-count threshold of 200,000 for estimating the 99.9th percentile. We therefore report the observed tails descriptively.”",
+    "closure_criterion": "The abstract explains the kind of information assessed and the consequence of failing the gate.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation."
+      }
+    ],
+    "object_ids": [
+      "NAR-OBJ-0008",
+      "NAR-OBJ-0030"
+    ],
+    "proof": "Section 6.7 relates the gate to dependence among tail observations and sets its primary threshold at 200,000. Section 8 applies it to every run.",
+    "fix": "Use “After accounting for dependence among observations, every capture fell below the effective-count threshold of 200,000 for estimating the 99.9th percentile. We therefore report the observed tails descriptively.”",
+    "closure": "The abstract explains the kind of information assessed and the consequence of failing the gate.",
+    "card": "The gate is central to the limit on policy selection. A nonspecialist reader cannot tell what distinguishes the effective count from the number of accepted events. Section 6.7 relates the gate to dependence among tail observations and sets its primary threshold at 200,000. Section 8 applies it to every run. Use “After accounting for dependence among observations, every capture fell below the effective-count threshold of 200,000 for estimating the 99.9th percentile. We therefore report the observed tails descriptively.”"
+  },
+  {
+    "id": "NAR-F-0005",
+    "local_ids": [
+      "NAR-F-0005"
+    ],
+    "domain": "Narrative",
+    "related_domains": [
+      "Theory",
+      "Reproducibility"
+    ],
+    "title": "Historical margin language reads as current protocol status",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "file/printed p. 2, 9–11, 21",
+        "quote": "No application latency budget or authorized engineering decision exists in the repository."
+      },
+      {
+        "artifact": "sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "line 82",
+        "quote": null
+      }
+    ],
+    "problem": "Section 1 dates the original design, but readers landing in §4.4 encounter a current-sounding claim that no decision exists.",
+    "evidence": [
+      {
+        "description": "Page 2 reports adoption of ln(1.05) as a research margin, p.9 calls the same value sensitivity-only, Table 3 says “to be frozen,” and §6.8 still makes future sizing contingent on an unresolved margin. The historical qualification is seven pages away at first recurrence.",
+        "source": "06_Narrative.md",
+        "locator": "NAR-OBJ-0017, NAR-OBJ-0040, NAR-OBJ-0061, NAR-OBJ-0062",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "A reader may apply the wrong margin status when moving from protocol to results. The chronology is recoverable and §8 correctly limits inference.",
+    "recommendation": "Add at §4.4: “At the pre.1 handoff the margin remained open. The later specification adopted ln(1.05) as a research margin (Section 1). The rules below describe the historical design.” Mark Table 3 and the §6.8 freeze language as historical.",
+    "closure_criterion": "A reader entering §§4–6 can distinguish historical freeze conditions, the later research margin and the absence of an empirical equivalence decision.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation."
+      }
+    ],
+    "object_ids": [
+      "NAR-OBJ-0017",
+      "NAR-OBJ-0040",
+      "NAR-OBJ-0061",
+      "NAR-OBJ-0062"
+    ],
+    "proof": "Page 2 reports adoption of ln(1.05) as a research margin, p.9 calls the same value sensitivity-only, Table 3 says “to be frozen,” and §6.8 still makes future sizing contingent on an unresolved margin. The historical qualification is seven pages away at first recurrence.",
+    "fix": "Add at §4.4: “At the pre.1 handoff the margin remained open. The later specification adopted ln(1.05) as a research margin (Section 1). The rules below describe the historical design.” Mark Table 3 and the §6.8 freeze language as historical.",
+    "closure": "A reader entering §§4–6 can distinguish historical freeze conditions, the later research margin and the absence of an empirical equivalence decision.",
+    "card": "Section 1 dates the original design, but readers landing in §4.4 encounter a current-sounding claim that no decision exists. Page 2 reports adoption of ln(1.05) as a research margin, p.9 calls the same value sensitivity-only, Table 3 says “to be frozen,” and §6.8 still makes future sizing contingent on an unresolved margin. The historical qualification is seven pages away at first recurrence. Add at §4.4: “At the pre.1 handoff the margin remained open. The later specification adopted ln(1.05) as a research margin (Section 1). The rules below describe the historical design.” Mark Table 3 and the §6.8 freeze language as historical."
+  },
+  {
+    "id": "NAR-F-0006",
+    "local_ids": [
+      "NAR-F-0006"
+    ],
+    "domain": "Narrative",
+    "related_domains": [
+      "Editorial",
+      "Literature"
+    ],
+    "title": "Contribution statements lack adjacent destination references",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "file/printed p. 2",
+        "quote": "We report the incomplete second block"
+      },
+      {
+        "artifact": "dissertation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "line 62",
+        "quote": null
+      }
+    ],
+    "problem": "The introduction gives a broad roadmap in its penultimate paragraph, but lacks parenthetical destinations next to the protocol and empirical contributions.",
+    "evidence": [
+      {
+        "description": "The protocol outputs are in §§4.4, 6.7–6.8. The distinct parts of the empirical account are in §§7.1–7.3 and §8. The RQs themselves are questions.",
+        "source": "06_Narrative.md",
+        "locator": "NAR-OBJ-0018, NAR-OBJ-0026, NAR-OBJ-0027",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "Readers must map a long historical design to a short results section unaided at the contribution statement; no extra claimed contributions are required.",
+    "recommendation": "Add the two contribution sentences and exact parenthetical references in the contribution table below.",
+    "closure_criterion": "Each contribution has an immediately adjacent reference to the actual section(s) developing it.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation."
+      }
+    ],
+    "object_ids": [
+      "NAR-OBJ-0018",
+      "NAR-OBJ-0026",
+      "NAR-OBJ-0027"
+    ],
+    "proof": "The protocol outputs are in §§4.4, 6.7–6.8. The distinct parts of the empirical account are in §§7.1–7.3 and §8. The RQs themselves are questions.",
+    "fix": "Add the two contribution sentences and exact parenthetical references in the contribution table below.",
+    "closure": "Each contribution has an immediately adjacent reference to the actual section(s) developing it.",
+    "card": "The introduction gives a broad roadmap in its penultimate paragraph, but lacks parenthetical destinations next to the protocol and empirical contributions. The protocol outputs are in §§4.4, 6.7–6.8. The distinct parts of the empirical account are in §§7.1–7.3 and §8. The RQs themselves are questions. Add the two contribution sentences and exact parenthetical references in the contribution table below."
+  },
+  {
+    "id": "NAR-F-0007",
+    "local_ids": [
+      "NAR-F-0007"
+    ],
+    "domain": "Narrative",
+    "related_domains": [
+      "Editorial"
+    ],
+    "title": "Six sections need opening guides to their subsections",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "file/printed p. 2, 4, 6, 10, 13, 24",
+        "quote": "Experimental Methodology"
+      },
+      {
+        "artifact": "sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "line 1",
+        "quote": null
+      }
+    ],
+    "problem": "Five parent sections begin directly with a subsection. The sixth names its general purpose without previewing all its children.",
+    "evidence": [
+      {
+        "description": "Sections 2, 3, 4, 6 and 7 have no intervening prose. Section 5 has a useful two-sentence opening that omits its notation and model sequence. The independent heading census finds 26 subsections.",
+        "source": "06_Narrative.md",
+        "locator": "NAR-OBJ-0045, NAR-OBJ-0046, NAR-OBJ-0047, NAR-OBJ-0048, NAR-OBJ-0049, NAR-OBJ-0050",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "The ten-part methodology and transition from historical protocol to executed evidence are particularly difficult to navigate. The technical material is present.",
+    "recommendation": "Insert a compact topic-and-order guide before each first subsection. Proposed wording for each parent is supplied below.",
+    "closure_criterion": "All six parent openings preview the actual subsection topics in reading order. Sections 1 and 8 have no numbered subsections.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation."
+      }
+    ],
+    "object_ids": [
+      "NAR-OBJ-0045",
+      "NAR-OBJ-0046",
+      "NAR-OBJ-0047",
+      "NAR-OBJ-0048",
+      "NAR-OBJ-0049",
+      "NAR-OBJ-0050"
+    ],
+    "proof": "Sections 2, 3, 4, 6 and 7 have no intervening prose. Section 5 has a useful two-sentence opening that omits its notation and model sequence. The independent heading census finds 26 subsections.",
+    "fix": "Insert a compact topic-and-order guide before each first subsection. Proposed wording for each parent is supplied below.",
+    "closure": "All six parent openings preview the actual subsection topics in reading order. Sections 1 and 8 have no numbered subsections.",
+    "card": "Five parent sections begin directly with a subsection. The sixth names its general purpose without previewing all its children. Sections 2, 3, 4, 6 and 7 have no intervening prose. Section 5 has a useful two-sentence opening that omits its notation and model sequence. The independent heading census finds 26 subsections. Insert a compact topic-and-order guide before each first subsection. Proposed wording for each parent is supplied below."
+  },
+  {
+    "id": "NAR-F-0008",
+    "local_ids": [
+      "NAR-F-0008"
+    ],
+    "domain": "Narrative",
+    "related_domains": [
+      "Algorithms",
+      "Editorial",
+      "Notation"
+    ],
+    "title": "The main text lacks a diagram of the measured event path",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "file/printed p. 8, 11, 25",
+        "quote": "Latency variables"
+      },
+      {
+        "artifact": "sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "line 24",
+        "quote": null
+      }
+    ],
+    "problem": "No main-text figure depicts what is timed for an accepted event or where a rejected event exits.",
+    "evidence": [
+      {
+        "description": "The only figure is an informative percentile-versus-ordinal plot. The “Mechanism map” in §5.2 is prose and equations. The underlying event-path relations are available in §§2.3 and 4.2.",
+        "source": "06_Narrative.md",
+        "locator": "NAR-OBJ-0079",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "A reader must mentally reconstruct the distinction between end-to-end delay, queue residence and loss. This affects accessibility; the textual definitions are present.",
+    "recommendation": "Place a diagram next to §4.2 showing scheduled arrival, the producer’s one attempt, a FULL branch ending in a count, and an accepted branch through publication, removal and consumer-action completion. Mark the three additive intervals and refer to it in the text.",
+    "closure_criterion": "A cited explanatory diagram in the main text depicts the two outcomes and the endpoints without attributing a consumer latency to FULL.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation."
+      }
+    ],
+    "object_ids": [
+      "NAR-OBJ-0079"
+    ],
+    "proof": "The only figure is an informative percentile-versus-ordinal plot. The “Mechanism map” in §5.2 is prose and equations. The underlying event-path relations are available in §§2.3 and 4.2.",
+    "fix": "Place a diagram next to §4.2 showing scheduled arrival, the producer’s one attempt, a FULL branch ending in a count, and an accepted branch through publication, removal and consumer-action completion. Mark the three additive intervals and refer to it in the text.",
+    "closure": "A cited explanatory diagram in the main text depicts the two outcomes and the endpoints without attributing a consumer latency to FULL.",
+    "card": "No main-text figure depicts what is timed for an accepted event or where a rejected event exits. The only figure is an informative percentile-versus-ordinal plot. The “Mechanism map” in §5.2 is prose and equations. The underlying event-path relations are available in §§2.3 and 4.2. Place a diagram next to §4.2 showing scheduled arrival, the producer’s one attempt, a FULL branch ending in a count, and an accepted branch through publication, removal and consumer-action completion. Mark the three additive intervals and refer to it in the text."
+  }
+]

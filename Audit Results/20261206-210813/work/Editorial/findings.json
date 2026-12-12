@@ -1,0 +1,713 @@
+[
+  {
+    "id": "ED-F-0001",
+    "local_ids": [
+      "ED-F-0001"
+    ],
+    "domain": "Editorial",
+    "related_domains": [],
+    "title": "Keep the Table 3 caption with its column heads",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 10, §5.1, bottom, and p. 11, top; sections/05_cost_model.tex:8–13",
+        "quote": "Table 3: Primary notation used in the operational and estimable models."
+      }
+    ],
+    "problem": "The caption is the last content on page 10. The entire symbol table begins on page 11 without its number or title.",
+    "evidence": [
+      {
+        "description": "The page-10 render ends after the caption, while page 11 begins with “Symbol / Definition and unit.” The source places captionof and tabularx sequentially in a breakable center environment.",
+        "source": "paper/dissertation.pdf",
+        "locator": "p. 10, §5.1, bottom, and p. 11, top; sections/05_cost_model.tex:8–13",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "Readers must turn back a page to identify the table.",
+    "recommendation": "Place the caption and table together in a table environment or reserve sufficient space before the heading and caption.",
+    "closure_criterion": "The rendered table opens on the same page as its number, title and first data row.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Verified against the pinned PDF and source."
+      }
+    ],
+    "object_ids": [
+      "ED-OBJ-0010",
+      "ED-OBJ-0011",
+      "ED-OBJ-0041",
+      "ED-OBJ-0060"
+    ]
+  },
+  {
+    "id": "ED-F-0002",
+    "local_ids": [
+      "ED-F-0002"
+    ],
+    "domain": "Editorial",
+    "related_domains": [],
+    "title": "Give Tables 3–6 explicit references in the prose",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 10–11, §5.1; sections/05_cost_model.tex:10",
+        "quote": "Primary notation"
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 12, §5.3; sections/05_cost_model.tex:82",
+        "quote": "Model terms"
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 13, §6.2; sections/06_methodology.tex:14",
+        "quote": "Mandatory queue packages"
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 14, §6.3; sections/06_methodology.tex:44",
+        "quote": "Mandatory Stage A allocation"
+      }
+    ],
+    "problem": "Each table has a caption and label, but none of the four is identified by number in running text.",
+    "evidence": [
+      {
+        "description": "All 34 active ref occurrences and every printed table mention were matched to the 12-table inventory. No running-text occurrence identifies Tables 3, 4, 5 or 6.",
+        "source": "paper/dissertation.pdf",
+        "locator": "p. 10–11, §5.1; sections/05_cost_model.tex:10",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "Readers lack an explicit handoff from the exposition to the notation, model roles, queue contract and placement policy.",
+    "recommendation": "Use the four ready-to-insert sentences in the figure and table inventory.",
+    "closure_criterion": "Find a correct numbered prose callout with a stated purpose for each table in the revised PDF.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Verified against the pinned PDF and source."
+      }
+    ],
+    "object_ids": [
+      "ED-OBJ-0041",
+      "ED-OBJ-0043",
+      "ED-OBJ-0045",
+      "ED-OBJ-0046",
+      "ED-OBJ-0060",
+      "ED-OBJ-0061",
+      "ED-OBJ-0062",
+      "ED-OBJ-0063"
+    ]
+  },
+  {
+    "id": "ED-F-0003",
+    "local_ids": [
+      "ED-F-0003"
+    ],
+    "domain": "Editorial",
+    "related_domains": [],
+    "title": "Expose the entire loss marker in Figure 1",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, Fig. 1, just left of the hatched band at ordinal 353; sections/07_exploratory_results.tex:29–31",
+        "quote": "The outlined point marks the"
+      }
+    ],
+    "problem": "The hatching’s opaque background obscures the right side of the outlined point for the only loss-bearing capture.",
+    "evidence": [
+      {
+        "description": "The enlarged page crop shows the ring cut vertically at the band boundary. The plotter places the circular marker at 353 and the span starts at 353.5; their printed extents overlap.",
+        "source": "paper/dissertation.pdf",
+        "locator": "p. 25, Fig. 1, just left of the hatched band at ordinal 353; sections/07_exploratory_results.tex:29–31",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "The point is still locatable, but its shape differs from the complete outline shown in the legend at the most consequential boundary.",
+    "recommendation": "Draw the hatched span behind the scatter artists with an explicit lower zorder, or label ordinal 353 directly; keep the six missing ordinals shaded.",
+    "closure_criterion": "At print size the entire outline for the accepted-event percentile at 353 is visible against the band and matches its legend.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Verified against the pinned PDF and source."
+      }
+    ],
+    "object_ids": [
+      "ED-OBJ-0025",
+      "ED-OBJ-0070"
+    ]
+  },
+  {
+    "id": "ED-F-0004",
+    "local_ids": [
+      "ED-F-0004"
+    ],
+    "domain": "Editorial",
+    "related_domains": [],
+    "title": "Reflow short final lines in the printed paragraphs",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 1, single column, line top approximately 368 pt from page top",
+        "quote": "measurement windows."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 2, single column, line top approximately 195 pt from page top",
+        "quote": "The confirmatory study asks three questions:"
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 2, single column, line top approximately 249 pt from page top",
+        "quote": "working-set residency class?"
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 2, single column, line top approximately 466 pt from page top",
+        "quote": "two-block exploratory design."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 2, single column, line top approximately 613 pt from page top",
+        "quote": "try-operation, not guaranteed admission."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 3, single column, line top approximately 127 pt from page top",
+        "quote": "Section 6.9."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 3, single column, line top approximately 339 pt from page top",
+        "quote": "detail [1]."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 3, single column, line top approximately 583 pt from page top",
+        "quote": "default."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 4, single column, line top approximately 545 pt from page top",
+        "quote": "schedule of logical arrivals."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 5, single column, line top approximately 113 pt from page top",
+        "quote": "randomized latency contrasts."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 5, single column, line top approximately 244 pt from page top",
+        "quote": "precision rather than convention [7]."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 5, single column, line top approximately 312 pt from page top",
+        "quote": "imbalanced experiment open."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 5, single column, line top approximately 360 pt from page top",
+        "quote": "topology/open-loop."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 6, single column, line top approximately 342 pt from page top",
+        "quote": "changes those conclusions."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 6, single column, line top approximately 693 pt from page top",
+        "quote": "after deletion."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 7, single column, line top approximately 506 pt from page top",
+        "quote": "to irregular pointer dependence."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 9, single column, line top approximately 202 pt from page top",
+        "quote": "definition, and measurement protocol."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 9, single column, line top approximately 310 pt from page top",
+        "quote": "exploratory ablations."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 9, single column, line top approximately 628 pt from page top",
+        "quote": "in Table 8."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 10, single column, line top approximately 210 pt from page top",
+        "quote": "treatments."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 10, single column, line top approximately 306 pt from page top",
+        "quote": "H2-specific max-T family."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 11, single column, line top approximately 606 pt from page top",
+        "quote": "gate."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 12, single column, line top approximately 669 pt from page top",
+        "quote": "no column or cell is silently removed or imputed."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 14, single column, line top approximately 339 pt from page top",
+        "quote": "policies are Stage C treatments."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 15, single column, line top approximately 154 pt from page top",
+        "quote": "consumer’s remote LLC is never added to it."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 15, single column, line top approximately 262 pt from page top",
+        "quote": "named cache."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 15, single column, line top approximately 352 pt from page top",
+        "quote": "a separately declared exploratory ablation."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 15, single column, line top approximately 710 pt from page top",
+        "quote": "beyond one acquired successor."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 16, single column, line top approximately 140 pt from page top",
+        "quote": "fix arrival, node, and event orders."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 16, single column, line top approximately 601 pt from page top",
+        "quote": "total."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 17, single column, line top approximately 172 pt from page top",
+        "quote": "exploratory."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 17, single column, line top approximately 290 pt from page top",
+        "quote": "boundary."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 17, single column, line top approximately 669 pt from page top",
+        "quote": "hot metadata."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 18, single column, line top approximately 515 pt from page top",
+        "quote": "output, or file I/O occurs on the hot path."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 19, single column, line top approximately 197 pt from page top",
+        "quote": "and 0 its predeclared within-contrast baseline."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 19, single column, line top approximately 288 pt from page top",
+        "quote": "working-set, and load cells."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 20, single column, line top approximately 573 pt from page top",
+        "quote": "and the split-plot structure."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 20, single column, line top approximately 600 pt from page top",
+        "quote": "or contrast is selected within a replicate."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 20, single column, line top approximately 663 pt from page top",
+        "quote": "adjusted interval inside [−δ ∗ , δ ∗ ]."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 21, single column, line top approximately 493 pt from page top",
+        "quote": "imputed and no candidate is removed."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 21, single column, line top approximately 628 pt from page top",
+        "quote": "validation cannot begin while δ ∗ is unresolved."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 23, single column, line top approximately 73 pt from page top",
+        "quote": "estimability/regime failures."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 23, single column, line top approximately 429 pt from page top",
+        "quote": "limited to those contexts."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 24, single column, line top approximately 253 pt from page top",
+        "quote": "latency."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 24, single column, line top approximately 375 pt from page top",
+        "quote": "paired comparisons."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, single column, line top approximately 340 pt from page top",
+        "quote": "Hatching marks the six uncollected ordinals."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, single column, line top approximately 400 pt from page top",
+        "quote": "percentile wherever it occurs in a pair."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, single column, line top approximately 459 pt from page top",
+        "quote": "comparisons observed in both."
+      },
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 26, single column, line top approximately 327 pt from page top",
+        "quote": "individual events."
+      }
+    ],
+    "problem": "The listed prose endings occupy less than half of their own available line width.",
+    "evidence": [
+      {
+        "description": "The detailed table reports geometric PDF widths with block-specific denominators, including captions and prose list items. Every location has a closing excerpt and a local revision.",
+        "source": "paper/dissertation.pdf",
+        "locator": "p. 1, single column, line top approximately 368 pt from page top",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "This is a noncritical space-use rule of the requested audit framework. It carries no venue penalty in this review.",
+    "recommendation": "Apply local edits from the detailed inventory and remeasure after pagination settles.",
+    "closure_criterion": "Each revised prose final line fills at least half the relevant width, or the paragraph closes on the preceding line; verify in the final PDF.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Verified against the pinned PDF and source."
+      }
+    ],
+    "object_ids": [
+      "ED-OBJ-0001",
+      "ED-OBJ-0002",
+      "ED-OBJ-0003",
+      "ED-OBJ-0004",
+      "ED-OBJ-0005",
+      "ED-OBJ-0006",
+      "ED-OBJ-0007",
+      "ED-OBJ-0009",
+      "ED-OBJ-0010",
+      "ED-OBJ-0011",
+      "ED-OBJ-0012",
+      "ED-OBJ-0014",
+      "ED-OBJ-0015",
+      "ED-OBJ-0016",
+      "ED-OBJ-0017",
+      "ED-OBJ-0018",
+      "ED-OBJ-0019",
+      "ED-OBJ-0020",
+      "ED-OBJ-0021",
+      "ED-OBJ-0023",
+      "ED-OBJ-0024",
+      "ED-OBJ-0025",
+      "ED-OBJ-0026"
+    ]
+  },
+  {
+    "id": "ED-F-0005",
+    "local_ids": [
+      "ED-F-0005"
+    ],
+    "domain": "Editorial",
+    "related_domains": [],
+    "title": "State the block-length sensitivity changes as multipliers",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 21, §6.7, paragraph immediately before §6.8; sections/06_methodology.tex:235",
+        "quote": "vary the event block length by one half and two"
+      }
+    ],
+    "problem": "“By one half and two” can be read as an additive change. The same paragraph earlier specifies half/double block-length checks.",
+    "evidence": [
+      {
+        "description": "The first and last sentences about sensitivity in this paragraph supply the intended multiplicative interpretation.",
+        "source": "paper/dissertation.pdf",
+        "locator": "p. 21, §6.7, paragraph immediately before §6.8; sections/06_methodology.tex:235",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "A reader following the final instruction in isolation could implement a different sensitivity check.",
+    "recommendation": "Write “repeat the analysis at half and twice the reference event block length.”",
+    "closure_criterion": "The two sensitivity lengths are unambiguously one-half and twice the reference length.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Verified against the pinned PDF and source."
+      }
+    ],
+    "object_ids": [
+      "ED-OBJ-0050"
+    ]
+  },
+  {
+    "id": "ED-F-0006",
+    "local_ids": [
+      "ED-F-0006"
+    ],
+    "domain": "Editorial",
+    "related_domains": [],
+    "title": "Preserve the capitalization of Intel in reference [15]",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 27, reference [15]; references.bib:192",
+        "quote": "on an intel Nehalem multiprocessor system"
+      }
+    ],
+    "problem": "The rendered entry lowercases the manufacturer name.",
+    "evidence": [
+      {
+        "description": "The bibliography source spells “Intel” correctly but protects only Nehalem from the plain style’s title case transformation.",
+        "source": "paper/dissertation.pdf",
+        "locator": "p. 27, reference [15]; references.bib:192",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "This is a local proper-name error in a readable, reachable entry.",
+    "recommendation": "Use “an {Intel} {Nehalem} Multiprocessor System” in the BibTeX title.",
+    "closure_criterion": "Reference [15] in the rebuilt PDF prints “Intel Nehalem.”",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Verified against the pinned PDF and source."
+      }
+    ],
+    "object_ids": [
+      "ED-OBJ-0027",
+      "ED-OBJ-0199"
+    ]
+  },
+  {
+    "id": "ED-F-0007",
+    "local_ids": [
+      "ED-F-0007"
+    ],
+    "domain": "Editorial",
+    "related_domains": [],
+    "title": "Identify the producer row by its accepted ordinal",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 18, §6.6; sections/06_methodology.tex:141",
+        "quote": "producer and consumer row k must match"
+      }
+    ],
+    "problem": "The compressed wording can denote the kth physical row in each stream, although the producer stream also contains full returns.",
+    "evidence": [
+      {
+        "description": "Section 4.1 on pp. 7–8 already gives the intended key as run identity plus accepted ordinal. The shortened statement drops the accepted-row qualifier.",
+        "source": "paper/dissertation.pdf",
+        "locator": "p. 18, §6.6; sections/06_methodology.tex:141",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "The local summary admits a false reading after a full return. The detailed specification elsewhere resolves the ambiguity.",
+    "recommendation": "Write “Within each run, consumer observation k must match the producer’s kth accepted event.”",
+    "closure_criterion": "The revised summary states the accepted subsequence and within-run scope.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Verified against the pinned PDF and source."
+      }
+    ],
+    "object_ids": [
+      "ED-OBJ-0049"
+    ]
+  }
+]

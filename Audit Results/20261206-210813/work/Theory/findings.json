@@ -1,0 +1,600 @@
+[
+  {
+    "id": "TH-F-0001",
+    "local_ids": [
+      "TH-F-0001"
+    ],
+    "domain": "Theory",
+    "related_domains": [
+      "Algorithms",
+      "Reproducibility",
+      "Notation"
+    ],
+    "title": "A successful acquire cannot always linearize removal under the stated FULL semantics",
+    "state": "open",
+    "severity": "critical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "red",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 8, 13–14, 22, Bounded FIFO removal and FULL refinement (§§4.2, 6.2, 6.9)",
+        "quote": "removal/linearization"
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 22–40",
+        "quote": null
+      }
+    ],
+    "problem": "The stated removal point and strict bounded-FIFO FULL semantics cannot both hold in every allowed interleaving.",
+    "evidence": [
+      {
+        "description": "Fill C slots, let the consumer observe the head and pause before capacity release, then invoke a producer. Its FULL occurs entirely after the claimed removal. Abstract occupancy would then be C−1. The source tests explicitly expect FULL in this interval for both packages.",
+        "source": "tests/queue_model_test.cpp",
+        "locator": "265–288 and 320–346; docs/QUEUE_CORRECTNESS.md:42–45, 87–89, 99–116; ring_spsc.hpp:244–256; linked_spsc.hpp:221–243",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "The central queue correctness contract and interpretation of the removal timestamp need a consistent refinement. The count of observed FULL returns and the total f−a duration still have operational meanings.",
+    "recommendation": "Name d the successful observation boundary. Give a capacity-consistent dequeue linearization proof (e.g. analyze clearing/return publication) or explicitly define a different abstract try-FIFO with temporary reservations and its FULL rule.",
+    "closure_criterion": "The same revised sequential specification validates the full-queue pause interleaving for both packages and explains what residence and occupancy measure.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit; primary text and object-specific derivation checked."
+      }
+    ],
+    "object_ids": [
+      "TH-OBJ-0002"
+    ],
+    "proof": "Fill C slots, let the consumer observe the head and pause before capacity release, then invoke a producer. Its FULL occurs entirely after the claimed removal. Abstract occupancy would then be C−1. The source tests explicitly expect FULL in this interval for both packages.",
+    "locator": "pp. 8, 13–14, 22, Bounded FIFO removal and FULL refinement (§§4.2, 6.2, 6.9)",
+    "fix": "Name d the successful observation boundary. Give a capacity-consistent dequeue linearization proof (e.g. analyze clearing/return publication) or explicitly define a different abstract try-FIFO with temporary reservations and its FULL rule.",
+    "closure": "The same revised sequential specification validates the full-queue pause interleaving for both packages and explains what residence and occupancy measure."
+  },
+  {
+    "id": "TH-F-0002",
+    "local_ids": [
+      "TH-F-0002"
+    ],
+    "domain": "Theory",
+    "related_domains": [
+      "Algorithms",
+      "Practice",
+      "Reproducibility"
+    ],
+    "title": "The H3 upper-limit root uses the opposite bootstrap tail",
+    "state": "open",
+    "severity": "critical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "red",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 22, H3 one-sided upper limits (§6.8)",
+        "quote": "Each upper limit is"
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 258",
+        "quote": null
+      }
+    ],
+    "problem": "The centered one-sided statistic in §6.8 does not invert the event for a simultaneous upper confidence bound unless an additional distributional argument is supplied.",
+    "evidence": [
+      {
+        "description": "D≤Dhat+c s requires max(D−Dhat)/s≤c; the printed root uses max(D*−Dhat)/s. With eight validation blocks and paired log differences (−1,0,…,0), exact empirical resampling gives unscaled 95% critical increments 1/8 versus 1/4. Replicating the contrast across the selected family preserves the discrepancy.",
+        "source": "src/analysis/analysis.cpp",
+        "locator": "598–631 and 1688; protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md:409; check.py exact Binomial calculation",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "The signed choice changes an upper endpoint used for prospective noninferiority. A symmetric large-sample limit can justify first-order agreement but supplies no finite-sample sign identity. D532 issued no H3 recommendation.",
+    "recommendation": "Calibrate max(Dhat−D*)/s for centered-error upper-limit inversion, or specify and justify the intended simultaneous percentile construction and regime. Update the versioned analysis before validation.",
+    "closure_criterion": "A skewed-block regression distinguishes the orientations, coverage assumptions are stated, and the published formula, code and gate agree for the selected 54.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit; primary text and object-specific derivation checked."
+      }
+    ],
+    "object_ids": [
+      "TH-OBJ-0053"
+    ],
+    "proof": "D≤Dhat+c s requires max(D−Dhat)/s≤c; the printed root uses max(D*−Dhat)/s. With eight validation blocks and paired log differences (−1,0,…,0), exact empirical resampling gives unscaled 95% critical increments 1/8 versus 1/4. Replicating the contrast across the selected family preserves the discrepancy.",
+    "locator": "pp. 22, H3 one-sided upper limits (§6.8)",
+    "fix": "Calibrate max(Dhat−D*)/s for centered-error upper-limit inversion, or specify and justify the intended simultaneous percentile construction and regime. Update the versioned analysis before validation.",
+    "closure": "A skewed-block regression distinguishes the orientations, coverage assumptions are stated, and the published formula, code and gate agree for the selected 54."
+  },
+  {
+    "id": "TH-F-0003",
+    "local_ids": [
+      "TH-F-0003"
+    ],
+    "domain": "Theory",
+    "related_domains": [
+      "Practice",
+      "Algorithms"
+    ],
+    "title": "Runs in the same whole plot are not marginally independent",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 12, 19–20, Replication and block covariance (Eq. 18; §6.7)",
+        "quote": "The run is the independent unit."
+      },
+      {
+        "artifact": "paper/sections/05_cost_model.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 96–104",
+        "quote": null
+      }
+    ],
+    "problem": "The text conflates one run-level response with the independent cluster in the proposed model.",
+    "evidence": [
+      {
+        "description": "Under Eq. 18 even with independent random effects, Var(v)+Var(g) enters the covariance between two runs in the same block and hardware plot.",
+        "source": "paper/dissertation.pdf",
+        "locator": "p. 12 Eq. 18 and p. 20 bootstrap step 1",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "A reader could use the number of cells as independent replication. The specified cluster bootstrap already preserves whole blocks.",
+    "recommendation": "Call the run the response unit, hardware state a whole-plot treatment, and temporal block the resampling unit; state the between-block independence or exchangeability condition.",
+    "closure_criterion": "Both declarations of run independence are reconciled with Eq. 18 and the stated cluster resampling.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit; primary text and object-specific derivation checked."
+      }
+    ],
+    "object_ids": [
+      "TH-OBJ-0014"
+    ],
+    "proof": "Under Eq. 18 even with independent random effects, Var(v)+Var(g) enters the covariance between two runs in the same block and hardware plot.",
+    "locator": "pp. 12, 19–20, Replication and block covariance (Eq. 18; §6.7)",
+    "fix": "Call the run the response unit, hardware state a whole-plot treatment, and temporal block the resampling unit; state the between-block independence or exchangeability condition.",
+    "closure": "Both declarations of run independence are reconciled with Eq. 18 and the stated cluster resampling."
+  },
+  {
+    "id": "TH-F-0004",
+    "local_ids": [
+      "TH-F-0004"
+    ],
+    "domain": "Theory",
+    "related_domains": [
+      "Notation",
+      "Algorithms"
+    ],
+    "title": "Dequeue service may begin before publication",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 8, Timestamp partition and overlapping diagnostics (Eqs. 4–8)",
+        "quote": "dequeue service and the consumer action are nested within the post-publication path"
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 24–40",
+        "quote": null
+      }
+    ],
+    "problem": "A successful dequeue invocation can precede publication, even though its successful observation follows publication.",
+    "evidence": [
+      {
+        "description": "Take v=2,p=3,d=4,r=5,f=6. Invocation-to-response overlaps publication. This schedule respects all causal operation boundaries.",
+        "source": "paper/dissertation.pdf",
+        "locator": "p. 8 Eqs. 4–8 and the following paragraph",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "The three-term elapsed-time identity survives; nesting cannot justify attributing the entire dequeue call to post-publication work.",
+    "recommendation": "State that dequeue service can overlap admission or straddle residence and delivery; only action is confined to delivery.",
+    "closure_criterion": "The wording permits v<p<d and still excludes double counting.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit; primary text and object-specific derivation checked."
+      }
+    ],
+    "object_ids": [
+      "TH-OBJ-0007"
+    ],
+    "proof": "Take v=2,p=3,d=4,r=5,f=6. Invocation-to-response overlaps publication. This schedule respects all causal operation boundaries.",
+    "locator": "pp. 8, Timestamp partition and overlapping diagnostics (Eqs. 4–8)",
+    "fix": "State that dequeue service can overlap admission or straddle residence and delivery; only action is confined to delivery.",
+    "closure": "The wording permits v<p<d and still excludes double counting."
+  },
+  {
+    "id": "TH-F-0005",
+    "local_ids": [
+      "TH-F-0005"
+    ],
+    "domain": "Theory",
+    "related_domains": [
+      "Algorithms",
+      "Notation"
+    ],
+    "title": "The mechanism function has already been determined by the elapsed-time identity",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 11, Mechanism map (Eqs. 15–16)",
+        "quote": "G is not additive"
+      },
+      {
+        "artifact": "paper/sections/05_cost_model.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 31–45",
+        "quote": null
+      }
+    ],
+    "problem": "Eq. 16 uses the realized three D intervals as inputs to a non-additive explanation of their exact sum.",
+    "evidence": [
+      {
+        "description": "On feasible data Eq. 8 fixes G(x,y,z,Z;…) = x+y+z. Different counter values at fixed elapsed components cannot change that value.",
+        "source": "paper/dissertation.pdf",
+        "locator": "pp. 8, 11 Eqs. 8, 15–16",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "The displayed mechanism model adds no identifiable relationship. The warning about counting simultaneous hardware events remains correct.",
+    "recommendation": "Retain Eq. 8 and use a qualitative map from mechanism markers to the three subintervals, or write a properly conditioned component model.",
+    "closure_criterion": "The model distinguishes nonadditive hardware mechanisms from additive realized times, without redundant inputs.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit; primary text and object-specific derivation checked."
+      }
+    ],
+    "object_ids": [
+      "TH-OBJ-0011"
+    ],
+    "proof": "On feasible data Eq. 8 fixes G(x,y,z,Z;…) = x+y+z. Different counter values at fixed elapsed components cannot change that value.",
+    "locator": "pp. 11, Mechanism map (Eqs. 15–16)",
+    "fix": "Retain Eq. 8 and use a qualitative map from mechanism markers to the three subintervals, or write a properly conditioned component model.",
+    "closure": "The model distinguishes nonadditive hardware mechanisms from additive realized times, without redundant inputs."
+  },
+  {
+    "id": "TH-F-0006",
+    "local_ids": [
+      "TH-F-0006"
+    ],
+    "domain": "Theory",
+    "related_domains": [
+      "Algorithms",
+      "Notation"
+    ],
+    "title": "The quarter-cap rule also permits a zero R2 distance",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 11, 15, Lookahead calibration and cap (Eqs. 17, 19; Table 7)",
+        "quote": "collapses d2 to d1"
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 75–100",
+        "quote": null
+      }
+    ],
+    "problem": "The written ineligibility test describes only equality to d₁, although the rounded cap can be even smaller.",
+    "evidence": [
+      {
+        "description": "For d₁=8 and C=16 the floor multiplier is zero; d₂=0 regardless of calibration. At C=32 it is one, and C≥64 is needed to admit two lines.",
+        "source": "src/calibration/calibration.cpp",
+        "locator": "875–879; PDF p. 15 Eq. 19",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "The implementation rejects this case. The printed rule alone could let a putative latency-matched policy point at the current slot. No actual D532 cell is asserted to have this fault.",
+    "recommendation": "Require floor(C/(4d₁))≥2, equivalently C≥8d₁, as a precondition for a feasible R2 cell.",
+    "closure_criterion": "The formula, precondition and revision/ineligibility rule cover cap multipliers zero and one.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit; primary text and object-specific derivation checked."
+      }
+    ],
+    "object_ids": [
+      "TH-OBJ-0012"
+    ],
+    "proof": "For d₁=8 and C=16 the floor multiplier is zero; d₂=0 regardless of calibration. At C=32 it is one, and C≥64 is needed to admit two lines.",
+    "locator": "pp. 11, 15, Lookahead calibration and cap (Eqs. 17, 19; Table 7)",
+    "fix": "Require floor(C/(4d₁))≥2, equivalently C≥8d₁, as a precondition for a feasible R2 cell.",
+    "closure": "The formula, precondition and revision/ineligibility rule cover cap multipliers zero and one."
+  },
+  {
+    "id": "TH-F-0007",
+    "local_ids": [
+      "TH-F-0007"
+    ],
+    "domain": "Theory",
+    "related_domains": [
+      "Practice",
+      "Reproducibility",
+      "Narrative"
+    ],
+    "title": "The load fractions omit the changed statistical meaning of the D532 reference",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 16, 24, Service reference and nominal loads (§§6.4, 7.1)",
+        "quote": "of the calibration reference"
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 102–109",
+        "quote": null
+      }
+    ],
+    "problem": "Section 7.1 does not identify which reference its 0.25/0.50/0.75 fractions divide by; §6.4 last defined a qualified lower bound.",
+    "evidence": [
+      {
+        "description": "The approved scoped reference is the observed minimum 1,670,571 events/s. The accepted amendment explicitly removes the old 95/95 capacity qualification and the advance matrix loss-free guarantee.",
+        "source": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-FIXED-LOAD-OBSERVED-LOSS-v1.md",
+        "locator": "14–36, 54–56; compare dissertation.pdf pp. 16, 24",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "The rates and ordering are interpretable nominally. A reader cannot inherit the old confidence statement for those rates or the achieved safety probability.",
+    "recommendation": "State the descriptive reference and three nominal rates in §7.1; say the precollection matrix guarantee was unavailable and the observed loss stop applied.",
+    "closure_criterion": "A reader can recover the rates and distinguish the actual denominator and admission rule from the historical proposal.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit; primary text and object-specific derivation checked."
+      }
+    ],
+    "object_ids": [
+      "TH-OBJ-0016"
+    ],
+    "proof": "The approved scoped reference is the observed minimum 1,670,571 events/s. The accepted amendment explicitly removes the old 95/95 capacity qualification and the advance matrix loss-free guarantee.",
+    "locator": "pp. 16, 24, Service reference and nominal loads (§§6.4, 7.1)",
+    "fix": "State the descriptive reference and three nominal rates in §7.1; say the precollection matrix guarantee was unavailable and the observed loss stop applied.",
+    "closure": "A reader can recover the rates and distinguish the actual denominator and admission rule from the historical proposal."
+  },
+  {
+    "id": "TH-F-0008",
+    "local_ids": [
+      "TH-F-0008"
+    ],
+    "domain": "Theory",
+    "related_domains": [
+      "Algorithms",
+      "Reproducibility"
+    ],
+    "title": "Required zero-variance contrasts leave the printed max-T statistic undefined",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19–21, Two-sided block max-T (§6.7)",
+        "quote": "standardized complete-block bootstrap"
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 225–235",
+        "quote": null
+      }
+    ],
+    "problem": "A full-rank design and complete cells do not ensure positive contrast bootstrap standard errors. The stated algorithm divides by s_j without a boundary rule.",
+    "evidence": [
+      {
+        "description": "If a required paired contrast has the same value in every block, every resampled mean has that value. Its SD is zero and its centered numerator is zero. Final analysis special-cases zero; the later sizing decision makes required-zero uncertainty unresolved.",
+        "source": "src/analysis/analysis.cpp",
+        "locator": "603–618; docs/decisions/0418-stage18-full-loo-bootstrap-sizing.md:43–48,63–65",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "At this allowed boundary the manuscript does not determine the family decision. Observed constancy alone does not establish a zero population uncertainty.",
+    "recommendation": "Specify a prespecified zero/undefined-scale outcome for each sizing and inference stage and its effect on the entire required family.",
+    "closure_criterion": "A constant contrast, a near-constant positive-scale contrast and a nonfinite fit all produce explicitly described outcomes.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit; primary text and object-specific derivation checked."
+      }
+    ],
+    "object_ids": [
+      "TH-OBJ-0049"
+    ],
+    "proof": "If a required paired contrast has the same value in every block, every resampled mean has that value. Its SD is zero and its centered numerator is zero. Final analysis special-cases zero; the later sizing decision makes required-zero uncertainty unresolved.",
+    "locator": "pp. 19–21, Two-sided block max-T (§6.7)",
+    "fix": "Specify a prespecified zero/undefined-scale outcome for each sizing and inference stage and its effect on the entire required family.",
+    "closure": "A constant contrast, a near-constant positive-scale contrast and a nonfinite fit all produce explicitly described outcomes."
+  },
+  {
+    "id": "TH-F-0009",
+    "local_ids": [
+      "TH-F-0009"
+    ],
+    "domain": "Theory",
+    "related_domains": [
+      "Reproducibility",
+      "Practice",
+      "Narrative"
+    ],
+    "title": "The paper gives the effective-count thresholds without the estimator used to reach them",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 18, 20–21, 26, Effective tail count, ties and threshold (§§6.6–6.7, 8)",
+        "quote": "estimate within-run effective tail count"
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 233–235",
+        "quote": null
+      }
+    ],
+    "problem": "The ten-lag horizon and moving-block prescription do not identify the effective-count fraction used in §8.",
+    "evidence": [
+      {
+        "description": "D346 defines a strict indicator, fixed-N covariances, a separate adjacent-pair stopping rule, a floor of one on correlation time and unresolved cases. Two researchers using the displayed ten-lag horizon can therefore calculate different Neff values.",
+        "source": "docs/decisions/0346-s180-prospective-tail-numerical-conventions-proposal.md",
+        "locator": "36–86; docs/decisions/0347-s180-exact-approved-tail-numerics.md:15–24",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "The public fractions verify the stated threshold failures. The text does not let a reader determine the estimator or assess whether the criterion is a heuristic or a confidence statement.",
+    "recommendation": "Give the estimator and its stop/cap convention or point to the exact version, distinguish it from the block-length rule, and identify the threshold as a protocol gate.",
+    "closure_criterion": "The paper specifies > versus ≥ at ties, covariance and stopping conventions, undefined cases and why no general confidence coverage is implied.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit; primary text and object-specific derivation checked."
+      }
+    ],
+    "object_ids": [
+      "TH-OBJ-0050"
+    ],
+    "proof": "D346 defines a strict indicator, fixed-N covariances, a separate adjacent-pair stopping rule, a floor of one on correlation time and unresolved cases. Two researchers using the displayed ten-lag horizon can therefore calculate different Neff values.",
+    "locator": "pp. 18, 20–21, 26, Effective tail count, ties and threshold (§§6.6–6.7, 8)",
+    "fix": "Give the estimator and its stop/cap convention or point to the exact version, distinguish it from the block-length rule, and identify the threshold as a protocol gate.",
+    "closure": "The paper specifies > versus ≥ at ties, covariance and stopping conventions, undefined cases and why no general confidence coverage is implied."
+  }
+]

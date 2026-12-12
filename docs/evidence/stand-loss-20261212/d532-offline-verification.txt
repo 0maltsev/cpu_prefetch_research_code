@@ -1,0 +1,13 @@
+Observed captures: 354 Missing ordinals: [354, 355, 356, 357, 358, 359]
+Offered, accepted, FULL: 295299109 295298347 762
+S18-DEMO-001 captures and median p50, p99, p99.9 (µs): 180 0.606904 1.8768905 10.0202465
+S18-DEMO-002 captures and median p50, p99, p99.9 (µs): 174 0.607495 2.043704 9.863953
+HW available pairs and p99.9 median ratios: 90 0.987851012348773 84 0.9755833956548344 matched/reversed: 84 31
+NEAR common pairs and medians: 42 1.0341785132579595 1.0339537165904844
+FAR common pairs and medians: 42 0.8722441003785506 0.9035297681607567
+R1 available pairs and p99.9 median ratios: 36 0.978093493935663 32 0.995480911482606 matched/reversed: 32 18
+R2 available pairs and p99.9 median ratios: 36 1.0047266654914877 33 1.014456111367528 matched/reversed: 33 13
+L1 available pairs and p99.9 median ratios: 36 1.0187349469221434 34 1.0166080468174306 matched/reversed: 34 16
+Reversed, matched: 78 183 both outside, both inside, one outside: 40 10 28
+H3 mathematical regression (forward, reflected increments): 1/8 1/4
+Historical vs proposed upper endpoints: 0 1/8 for 54 identical contrasts

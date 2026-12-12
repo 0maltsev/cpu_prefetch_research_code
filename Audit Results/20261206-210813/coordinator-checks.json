@@ -1,0 +1,19 @@
+{
+  "matched_directions": {
+    "paired": 183,
+    "direction_change": 78,
+    "both_cross_research_margin": 40,
+    "both_inside_research_margin": 10
+  },
+  "hardware_common_support_medians": {
+    "NEAR": {
+      "S18-DEMO-001": 1.0341785132579595,
+      "S18-DEMO-002": 1.0339537165904844
+    },
+    "FAR": {
+      "S18-DEMO-001": 0.8722441003785506,
+      "S18-DEMO-002": 0.9035297681607567
+    }
+  },
+  "all_quantile_ratios_checked": 1188
+}

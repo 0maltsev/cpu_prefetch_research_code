@@ -1,0 +1,272 @@
+[
+  {
+    "id": "REP-F-0001",
+    "local_ids": [
+      "REP-F-0001"
+    ],
+    "domain": "Reproducibility",
+    "related_domains": [
+      "Practice",
+      "Algorithms"
+    ],
+    "title": "Identify the calibration that supplied the three executed loads",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 16, 24, §§6.4 and 7.1",
+        "quote": "of the calibration reference"
+      }
+    ],
+    "problem": "Section 7 gives fractions of a reference without identifying its estimator or value. Section 6 describes a historical one-sided 95% lower confidence bound.",
+    "evidence": [
+      {
+        "description": "The frozen Q16b output labels the reference DESCRIPTIVE_OBSERVED_MINIMUM, uses two one-second runs per cell, disclaims a tolerance guarantee and gives 1,670,571 events/s. All 72 declared schedule rates agree with its three base rates.",
+        "source": "config/stage17/d310-s180-blueprint-v1.json → calibration_freeze.path → outputs.q16b; config/stage18/candidates/demo360-d532-20261205/declaration.json → schedules[].nominal_rate_events_per_second",
+        "locator": "config/stage17/d310-s180-blueprint-v1.json → calibration_freeze.path → outputs.q16b; config/stage18/candidates/demo360-d532-20261205/declaration.json → schedules[].nominal_rate_events_per_second",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "Using the historical confidence procedure to choose new loads could change queue occupancy, loss and tail latency. The deposited schedules fix the original exposure, so the descriptive tables stand.",
+    "recommendation": "Name the descriptive minimum and its value in §7.1 and point to the D307 freeze.",
+    "closure_criterion": "From the revised paper or explicitly linked result sheet, recover the actual estimator and all three exact rates without treating them as confidence bounds.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned materials."
+      }
+    ],
+    "card": "Section 7 gives fractions of a reference without identifying its estimator or value. Section 6 describes a historical one-sided 95% lower confidence bound. The frozen Q16b output labels the reference DESCRIPTIVE_OBSERVED_MINIMUM, uses two one-second runs per cell, disclaims a tolerance guarantee and gives 1,670,571 events/s. All 72 declared schedule rates agree with its three base rates. Name the descriptive minimum and its value in §7.1 and point to the D307 freeze."
+  },
+  {
+    "id": "REP-F-0002",
+    "local_ids": [
+      "REP-F-0002"
+    ],
+    "domain": "Reproducibility",
+    "related_domains": [
+      "Algorithms",
+      "Practice"
+    ],
+    "title": "Specify the actual hardware change and ring hint on this processor",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 15–16, Table 7 and §6.4; pp. 24–25, §§7.1–7.3",
+        "quote": "documented changed prefetch state"
+      }
+    ],
+    "problem": "The measured design names H1 and a latency-matched ring policy without identifying the selected MSR change, instruction mapping or resolved distances. Table 7 offers two producer hint forms.",
+    "evidence": [
+      {
+        "description": "The model-0x3E registry and D386 request select PREFETCHT0 for every hinted role. D310 resolves d1=8 and d2=16 slots in all six contexts. ADR-0172 specifies H1 as saved state OR 0x0f at MSR 0x1A4.",
+        "source": "include/cpu_prefetch/runner/software_prefetch.hpp:70–117; src/calibration/native_pilot_capture.cpp:89–104; config/stage17/d386-s180-retained-sizing-v1.json → hardware; docs/decisions/0172-stage17-ivy-bridge-ep-hardware-prefetch-control-mapping.md:33–42",
+        "locator": "include/cpu_prefetch/runner/software_prefetch.hpp:70–117; src/calibration/native_pilot_capture.cpp:89–104; config/stage17/d386-s180-retained-sizing-v1.json → hardware; docs/decisions/0172-stage17-ivy-bridge-ep-hardware-prefetch-control-mapping.md:33–42",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "A reader could repeat another hardware toggle or a write-intent ring hint, measuring a different intervention. Exact operational settings are recoverable with the two checkouts.",
+    "recommendation": "List H0/H1 bit semantics, the T0-only fallback, the two slot distances and the per-placement worker pair in the executed-design description. Link the frozen control and verification records.",
+    "closure_criterion": "A reader can configure the same treatment from the result description and distinguish the requested setting from its verification.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned materials."
+      }
+    ],
+    "card": "The measured design names H1 and a latency-matched ring policy without identifying the selected MSR change, instruction mapping or resolved distances. Table 7 offers two producer hint forms. The model-0x3E registry and D386 request select PREFETCHT0 for every hinted role. D310 resolves d1=8 and d2=16 slots in all six contexts. ADR-0172 specifies H1 as saved state OR 0x0f at MSR 0x1A4. List H0/H1 bit semantics, the T0-only fallback, the two slot distances and the per-placement worker pair in the executed-design description. Link the frozen control and verification records."
+  },
+  {
+    "id": "REP-F-0003",
+    "local_ids": [
+      "REP-F-0003"
+    ],
+    "domain": "Reproducibility",
+    "related_domains": [
+      "Algorithms",
+      "Theory",
+      "Practice"
+    ],
+    "title": "Identify the executed effective-count estimator",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 21, 26, §§6.7 and 8",
+        "quote": "all 354 primary effective-count estimates were defined"
+      }
+    ],
+    "problem": "The threshold and moving-block pilot discussion do not identify the exact rule that produced the 354 reported effective counts.",
+    "evidence": [
+      {
+        "description": "The numerical kernel uses the binary strict exceedance of the run p99.9, fixed-N lag covariances, positive adjacent pairs starting at lags 0 and 1, and an observed nonpositive pair to stop. It clips positive autocorrelation time below one to one and emits explicit undefined states.",
+        "source": "tools/stage18_pilot_tail_v1.py:100–175; tools/stage18_pilot_raw_phase_v1.py:175–186",
+        "locator": "tools/stage18_pilot_tail_v1.py:100–175; tools/stage18_pilot_raw_phase_v1.py:175–186",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "Different tie, truncation or degeneracy rules can change individual counts or gates. Every deposited fraction independently satisfies the published threshold statement.",
+    "recommendation": "Add the executed estimator ID and a precise reference for ties, lag normalization, truncation, clamping and undefined outcomes alongside the gate.",
+    "closure_criterion": "An independent analyst given an ordered accepted-latency series can implement the same fraction or undefined reason, then apply the 200,000 gate.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned materials."
+      }
+    ],
+    "card": "The threshold and moving-block pilot discussion do not identify the exact rule that produced the 354 reported effective counts. The numerical kernel uses the binary strict exceedance of the run p99.9, fixed-N lag covariances, positive adjacent pairs starting at lags 0 and 1, and an observed nonpositive pair to stop. It clips positive autocorrelation time below one to one and emits explicit undefined states. Add the executed estimator ID and a precise reference for ties, lag normalization, truncation, clamping and undefined outcomes alongside the gate."
+  },
+  {
+    "id": "REP-F-0004",
+    "local_ids": [
+      "REP-F-0004"
+    ],
+    "domain": "Reproducibility",
+    "related_domains": [
+      "Practice"
+    ],
+    "title": "Report a scoped elapsed-time budget for repeating D532",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 16–17, §6.4, Eq. 22; pp. 24–26, §§7–8",
+        "quote": "five-second warmup and a fixed one-second measurement"
+      }
+    ],
+    "problem": "The dissertation gives measurement windows and a prospective cost equation, but does not connect a total elapsed stand-time estimate to the executed study in the paper or its cited evidence index.",
+    "evidence": [
+      {
+        "description": "The launch estimate budgets 40–60 elapsed hours for the planned 360, covering source generation, verification, qualification, collection, archives and exit. The four-day ceiling is a limit. The 354 observed warmup and measurement pairs sum to 0.590 h.",
+        "source": "docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/prelaunch-estimate.json → scope, planning_range_hours, measured_whole_lifecycle; docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/REPORT.md",
+        "locator": "docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/prelaunch-estimate.json → scope, planning_range_hours, measured_whole_lifecycle; docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/REPORT.md",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "Readers can misbudget the stand by orders of magnitude. The supporting records already contain a qualified planning range and resource limits.",
+    "recommendation": "Report elapsed hours on one stand, distinguish the planned full matrix from the stopped prefix, and enumerate what the estimate includes. Link the timing and storage records.",
+    "closure_criterion": "The cited reproduction material supplies a justified elapsed-hour budget, CPU/topology, storage, included stages and repeat scope, with actual times kept separate from estimates.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned materials."
+      }
+    ],
+    "card": "The dissertation gives measurement windows and a prospective cost equation, but does not connect a total elapsed stand-time estimate to the executed study in the paper or its cited evidence index. The launch estimate budgets 40–60 elapsed hours for the planned 360, covering source generation, verification, qualification, collection, archives and exit. The four-day ceiling is a limit. The 354 observed warmup and measurement pairs sum to 0.590 h. Report elapsed hours on one stand, distinguish the planned full matrix from the stopped prefix, and enumerate what the estimate includes. Link the timing and storage records."
+  },
+  {
+    "id": "REP-F-0005",
+    "local_ids": [
+      "REP-F-0005"
+    ],
+    "domain": "Reproducibility",
+    "related_domains": [
+      "Editorial",
+      "Practice"
+    ],
+    "title": "Give readers stable entry points for the paper and execution releases",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 26, §8, Data availability",
+        "quote": "The accompanying dissertation evidence record identifies these files"
+      }
+    ],
+    "problem": "The PDF names the implementation repository and evidence record generically. The evidence index uses relative links that assume sibling checkouts. It pins five output files but omits the deployed release coordinates.",
+    "evidence": [
+      {
+        "description": "The launch package independently identifies operator 953d6eaa, runner a466e07c, worker e203ea50 and clock 5f7b1e85. The audit code checkout is cef33870. Its presence does not identify which revisions produced the observations.",
+        "source": "docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/deployment-inputs.json → operator_revision, runner_revision, worker_revision, clock_revision; installation.json → image hashes",
+        "locator": "docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/deployment-inputs.json → operator_revision, runner_revision, worker_revision, clock_revision; installation.json → image hashes",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "An auditor supplied both repositories can recover the chain. A reader starting with the PDF lacks a permanent route to the same executable build, analysis and data.",
+    "recommendation": "Link a versioned evidence index from the PDF and pin the results checkout, deployment manifest and analysis/plot entry points there. State the access conditions for the stand-resident originals.",
+    "closure_criterion": "From a clean environment a reader can resolve the identified revisions, verify the published hashes and reproduce the aggregates without guessing paths or using a moving branch.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "opened",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned materials."
+      }
+    ],
+    "card": "The PDF names the implementation repository and evidence record generically. The evidence index uses relative links that assume sibling checkouts. It pins five output files but omits the deployed release coordinates. The launch package independently identifies operator 953d6eaa, runner a466e07c, worker e203ea50 and clock 5f7b1e85. The audit code checkout is cef33870. Its presence does not identify which revisions produced the observations. Link a versioned evidence index from the PDF and pin the results checkout, deployment manifest and analysis/plot entry points there. State the access conditions for the stand-resident originals."
+  }
+]

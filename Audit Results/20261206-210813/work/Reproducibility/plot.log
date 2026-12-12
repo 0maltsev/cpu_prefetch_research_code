@@ -1,0 +1,5 @@
+3.14.9 (main, Oct 25 2026, 14:52:47) [GCC 16.2.1 20260810] mpl 3.11.2 numpy 2.5.5
+elapsed seconds 0.8652343340218067
+latency-by-capture.pdf f722f730f6d5dc5e1880a158eff73fa297cef7462a41c49ecc53f9916e3825ee
+plot_latency.py 2f11a00dae4c9bc9167d461c2e5facad063f66f09b8f6cfe1632d2aea5c83f09
+observations.csv 23a1a55aa67918c124c85f023a722d73a02dce02d88d9d7b8d3f12953ec911c8

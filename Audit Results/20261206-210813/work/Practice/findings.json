@@ -1,0 +1,107 @@
+[
+  {
+    "id": "EXP-F-0001",
+    "local_ids": [
+      "EXP-F-0001"
+    ],
+    "domain": "Practice",
+    "related_domains": [
+      "Editorial",
+      "Notation"
+    ],
+    "title": "Add local direction markers to the two results tables",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 24–25, Tables 11–12, 07_exploratory_results.tex:19,43",
+        "quote": "Median p50"
+      }
+    ],
+    "problem": "Table 11 has no direction marker beside its three latency medians. Table 12 gives block numbers without naming the ratio or showing its direction there.",
+    "evidence": [
+      {
+        "description": "Direct inspection of both rendered pages confirms missing ↓ markers. Section 7.3 explains that a ratio below one favors the numerator. The counts and reversal fractions have no intrinsic optimum.",
+        "source": "dissertation.pdf",
+        "locator": "p. 24 Table 11 header and p. 25 Table 12 header",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+      }
+    ],
+    "impact": "A reader scanning the tables must recover the direction from the surrounding text. The rankings and numerical values are unaffected.",
+    "recommendation": "Use p50 ↓, p99 ↓ and p99.9 ↓ in the median headers. Label both block columns p99.9 ratio ↓ (pairs). Leave range width, counts and reversals unranked.",
+    "closure_criterion": "Every directional performance metric in the two results tables has its local arrow. Descriptive coverage and variability remain clearly identified.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "registered",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit against pinned materials."
+      }
+    ]
+  },
+  {
+    "id": "EXP-F-0002",
+    "local_ids": [
+      "EXP-F-0002"
+    ],
+    "domain": "Practice",
+    "related_domains": [
+      "Narrative"
+    ],
+    "title": "Show the magnitude behind the direction-reversal count",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1, 25–26, abstract, §7.3 and §8, 07_exploratory_results.tex:53",
+        "quote": "direction reversed in 78 of 183 comparisons"
+      }
+    ],
+    "problem": "A crossing of one counts equally whether the apparent change is tiny or substantial. The headline describes signs accurately but gives little evidence about the size of the changes behind the count.",
+    "evidence": [
+      {
+        "description": "From the 78 opposite-sign pairs, 40 lie on opposite sides outside [1/1.05,1.05] in both blocks, 10 stay inside in both, and 28 have one inside. These counts use exact p99.9 ratios and the paper’s research margin only as a descriptive scale.",
+        "source": "docs/evidence/stage18/D532-RETAINED-20261206-01/article/within-block-ratios.csv",
+        "locator": "all repeated keys under §7.3, work/Practice/recheck.py and recheck.log",
+        "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+      }
+    ],
+    "impact": "The count alone cannot separate small movements near a tie from larger descriptive excursions. This qualification preserves the central sign count and avoids an inference about stability of treatment effects.",
+    "recommendation": "Add the three magnitude counts or an equivalent paired-ratio display near Table 12, labeled descriptive and dependent.",
+    "closure_criterion": "A reader can distinguish near-one crossings from movements outside both bounds without a policy or equivalence claim.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "registered",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit against pinned materials."
+      }
+    ]
+  }
+]

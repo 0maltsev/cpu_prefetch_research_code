@@ -1,0 +1,2756 @@
+[
+  {
+    "object_id": "TH-OBJ-0001",
+    "domain": "Theory",
+    "type": "definition",
+    "title": "FIFO specification and progress (§2.1, Table 5)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 2–3, 13, FIFO specification and progress (§2.1, Table 5)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/02_background.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 6–10",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Linearizability requires a legal sequential ordering consistent with real time. Lock freedom is system-wide and wait freedom is per active operation.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Between-invocation-and-response points order disjoint calls correctly. An immediate FULL or EMPTY completes a try operation, so bounded work and failed admission can coexist. Herlihy–Wing §2.2 also allows completing pending calls when checking arbitrary histories. The paper describes the completed-call case; it claims no wall-clock deadline."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Between-invocation-and-response points order disjoint calls correctly. An immediate FULL or EMPTY completes a try operation, so bounded work and failed admission can coexist. Herlihy–Wing §2.2 also allows completing pending calls when checking arbitrary histories. The paper describes the completed-call case; it claims no wall-clock deadline.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0001"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0002",
+    "domain": "Theory",
+    "type": "proof",
+    "title": "Bounded FIFO removal and FULL refinement (§§4.2, 6.2, 6.9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 8, 13–14, 22, Bounded FIFO removal and FULL refinement (§§4.2, 6.2, 6.9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 22–40",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "The dequeue observation serves as removal/linearization; FULL should refine a sequential capacity-C FIFO.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Starting full, consumer reads an item, then pauses before releasing its slot or old sentinel. A newly invoked producer returns FULL while the consumer remains paused. With removal fixed at the earlier acquire the abstract size is C−1 for that entire enqueue. No point in its interval permits FULL. Ring and linked source and deterministic phase-test expectations reproduce the two orderings on paper. An overlapping history can order FULL first; the fixed removal point is the failed premise."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "Starting full, consumer reads an item, then pauses before releasing its slot or old sentinel. A newly invoked producer returns FULL while the consumer remains paused. With removal fixed at the earlier acquire the abstract size is C−1 for that entire enqueue. No point in its interval permits FULL. Ring and linked source and deterministic phase-test expectations reproduce the two orderings on paper. An overlapping history can order FULL first; the fixed removal point is the failed premise.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0002"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0001"
+    ],
+    "local_finding_ids": [
+      "TH-F-0001"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0003",
+    "domain": "Theory",
+    "type": "proof",
+    "title": "Reusable-node cycle and safe access (§§2.1, 4.1, 6.2)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 2–3, 7, 13–14, Reusable-node cycle and safe access (§§2.1, 4.1, 6.2)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 10–14",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "FIFO recycling yields a fixed cyclic permutation; immutable records allow shared references.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Initially free supply is π₁…π_C. Dequeuing the first item frees π₀; thereafter the old head returned on each dequeue is the immediately preceding allocated node in FIFO order. Induction appends π₀,π₁,… behind the original supply regardless of pauses; an exhausted supply cannot advance allocation. Release/acquire on return orders last access before reuse. Repetition of an immutable record pointer creates no conflicting write. These ownership facts alone do not prove the FULL linearization."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Initially free supply is π₁…π_C. Dequeuing the first item frees π₀; thereafter the old head returned on each dequeue is the immediately preceding allocated node in FIFO order. Induction appends π₀,π₁,… behind the original supply regardless of pauses; an exhausted supply cannot advance allocation. Release/acquire on return orders last access before reuse. Repetition of an immutable record pointer creates no conflicting write. These ownership facts alone do not prove the FULL linearization.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0003"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0001",
+      "TH-OBJ-0002"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0004",
+    "domain": "Theory",
+    "type": "assumption",
+    "title": "Address dependence and stride-screen interpretation (§§1, 2.2, 3.2, 4.1)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1, 3–4, 7, Address dependence and stride-screen interpretation (§§1, 2.2, 3.2, 4.1)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 10–14",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "A future ring slot is arithmetic; obtaining a linked successor in the unchanged traversal needs the link value.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Modulo indexing supplies the future slot. Recursing next(next(x)) needs an intermediate load. A full permutation visits C+1 distinct start lines before repeating, so a shorter node-identity period is impossible. The 1% delta caps restrict frequencies of individual signed deltas, not multi-stride prediction or physical contiguity. The manuscript appropriately limits mechanism attribution. D532 blind seed screening conditions the realized draws on passing this gate."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Modulo indexing supplies the future slot. Recursing next(next(x)) needs an intermediate load. A full permutation visits C+1 distinct start lines before repeating, so a shorter node-identity period is impossible. The 1% delta caps restrict frequencies of individual signed deltas, not multi-stride prediction or physical contiguity. The manuscript appropriately limits mechanism attribution. D532 blind seed screening conditions the realized draws on passing this gate.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0004"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0003"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0005",
+    "domain": "Theory",
+    "type": "assumption",
+    "title": "Open arrivals and Poisson idealization (§§2.3, 3.3, 4.1)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 4–6, Open arrivals and Poisson idealization (§§2.3, 3.3, 4.1)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 6–8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Completion-independent pre-generated exponential gaps define the open workload.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "For ideal gaps, the renewal counting process has independent stationary Poisson increments; counts starting at zero are not themselves a stationary level process. Pinned generator floors cumulative elapsed time, so two deadlines can share a tick. The stored integer gaps are not exactly exponential. Logical deadlines survive backlog because future deadlines are fixed; actual invocation times can bunch. Read “Poisson” as the underlying model and “stationary” as increment/rate stationarity. Schroeder et al. Fig. 1 supports the scheduling distinction."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "For ideal gaps, the renewal counting process has independent stationary Poisson increments; counts starting at zero are not themselves a stationary level process. Pinned generator floors cumulative elapsed time, so two deadlines can share a tick. The stored integer gaps are not exactly exponential. Logical deadlines survive backlog because future deadlines are fixed; actual invocation times can bunch. Read “Poisson” as the underlying model and “stationary” as increment/rate stationarity. Schroeder et al. Fig. 1 supports the scheduling distinction.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0005"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0006",
+    "domain": "Theory",
+    "type": "proof",
+    "title": "Conservation, drain, and accepted-ordinal join (Eqs. 1–3)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 7–8, 18, 22–23, Conservation, drain, and accepted-ordinal join (Eqs. 1–3)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 16–22",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Offered=attempted=accepted+full; accepted=consumed+remaining.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "The first equality is a bijection of offers to attempts. Accepted and FULL partition attempts. Each accepted item increments occupancy and one removal decrements it. Summing from O(start)=0 gives the last identity; after drain accepted=consumed. Comparing kth accepted and kth consumed records by run ID tests FIFO value order. Repeated equal immutable values cannot distinguish a swap of identical values by content alone. No inference from counts alone to FIFO order."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "The first equality is a bijection of offers to attempts. Accepted and FULL partition attempts. Each accepted item increments occupancy and one removal decrements it. Summing from O(start)=0 gives the last identity; after drain accepted=consumed. Comparing kth accepted and kth consumed records by run ID tests FIFO value order. Repeated equal immutable values cannot distinguish a swap of identical values by content alone. No inference from counts alone to FIFO order.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0006"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0001",
+      "TH-OBJ-0003",
+      "TH-OBJ-0005"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0007",
+    "domain": "Theory",
+    "type": "derivation",
+    "title": "Timestamp partition and overlapping diagnostics (Eqs. 4–8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 8, Timestamp partition and overlapping diagnostics (Eqs. 4–8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 24–40",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "The three D terms sum to f−a; the paper also puts dequeue service inside the post-publication path.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "(p−a)+(d−p)+(f−d)=f−a by cancellation. Lookup c−b, enqueue e−u, dequeue r−v and action f−r measure different boundaries. Example a=0,v=2,p=3,d=4,r=5,f=6 permits a successful acquire after publication. Then [v,r]=[2,5] begins before [p,f]=[3,6]. Service can overlap the partition; only action is guaranteed inside delivery. No sum of marginal quantiles follows from the per-event identity."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "(p−a)+(d−p)+(f−d)=f−a by cancellation. Lookup c−b, enqueue e−u, dequeue r−v and action f−r measure different boundaries. Example a=0,v=2,p=3,d=4,r=5,f=6 permits a successful acquire after publication. Then [v,r]=[2,5] begins before [p,f]=[3,6]. Service can overlap the partition; only action is guaranteed inside delivery. No sum of marginal quantiles follows from the per-event identity.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0007"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0002",
+      "TH-OBJ-0006"
+    ],
+    "local_finding_ids": [
+      "TH-F-0004"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0008",
+    "domain": "Theory",
+    "type": "definition",
+    "title": "Latent time and observation error (Eq. 9; Table 3)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 8, 10–11, 18, 26, Latent time and observation error (Eq. 9; Table 3)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 40–45",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Lobs=L*+ε relates an observed interval to the latent interval.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "An additive error can always be defined by subtraction. If latent endpoint errors are ηa,ηf then their contribution is ηf−ηa. Integer-tick telescoping checks consistency among observations only. ADR-0030 lines 48–52 samples just before release and after acquire; bracket widths/instrumentation enter subpath interpretation. No independence, unbiasedness, or continuous per-event error ceiling follows. §8 limits clock claims accordingly."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "An additive error can always be defined by subtraction. If latent endpoint errors are ηa,ηf then their contribution is ηf−ηa. Integer-tick telescoping checks consistency among observations only. ADR-0030 lines 48–52 samples just before release and after acquire; bracket widths/instrumentation enter subpath interpretation. No independence, unbiasedness, or continuous per-event error ceiling follows. §8 limits clock claims accordingly.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0008"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0007"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0009",
+    "domain": "Theory",
+    "type": "derivation",
+    "title": "Inverse ECDF and run response (Eqs. 10–11)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 8, 18–19, 24, Inverse ECDF and run response (Eqs. 10–11)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 47–57",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Each accepted latency contributes one order statistic at rank ceil(pN); the primary response is log of the run p99.9.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "The smallest rank k with k/N≥p is ceil(pN), including ties as individual records. N=1 gives the sole observation. A missing/all-FULL run has no order statistic, a zero time has no real logarithm. D346 lines 24–34 preserves those states. Changing time units shifts all log responses by the same constant and leaves contrasts unchanged. Pooling instead changes weights and the target."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "The smallest rank k with k/N≥p is ceil(pN), including ties as individual records. N=1 gives the sole observation. A missing/all-FULL run has no order statistic, a zero time has no real logarithm. D346 lines 24–34 preserves those states. Changing time units shifts all log responses by the same constant and leaves contrasts unchanged. Pooling instead changes weights and the target.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0009"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0006",
+      "TH-OBJ-0008"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0010",
+    "domain": "Theory",
+    "type": "definition",
+    "title": "Complete-package estimand and H1/H2 means (Eqs. 12–14)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 9–10, Complete-package estimand and H1/H2 means (Eqs. 12–14)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 59–88",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Expected log responses yield hardware-averaged within-family differences and equal-weight context modifications.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Two opposite signs per within-family difference cancel common shifts; averaging over two states supplies 1/2. Subtracting linked from ring effects is a log ratio of geometric-mean ratios. It does not estimate a pure pointer-dependence effect, a common numeric distance, or a difference of marginal event quantiles. Recycler cost and unequal footprints belong to the estimand."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Two opposite signs per within-family difference cancel common shifts; averaging over two states supplies 1/2. Subtracting linked from ring effects is a log ratio of geometric-mean ratios. It does not estimate a pure pointer-dependence effect, a common numeric distance, or a difference of marginal event quantiles. Recycler cost and unequal footprints belong to the estimand.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0010"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0004",
+      "TH-OBJ-0009"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0011",
+    "domain": "Theory",
+    "type": "definition",
+    "title": "Mechanism map (Eqs. 15–16)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 11, Mechanism map (Eqs. 15–16)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/05_cost_model.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 31–45",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "L* is written as a non-additive function of the three realized component intervals and markers.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Holding the realized Ds fixed forces L*=Dadm+Dres+Ddelivery on their entire feasible domain. Hence adding Z at those fixed Ds cannot explain further variation in L*. A non-additive model of causes of the Ds is possible; the stated arguments instead give an identity. A remote miss can contribute to multiple markers without changing the exact elapsed-time partition."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "Holding the realized Ds fixed forces L*=Dadm+Dres+Ddelivery on their entire feasible domain. Hence adding Z at those fixed Ds cannot explain further variation in L*. A non-additive model of causes of the Ds is possible; the stated arguments instead give an identity. A remote miss can contribute to multiple markers without changing the exact elapsed-time partition.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0011"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0007",
+      "TH-OBJ-0008"
+    ],
+    "local_finding_ids": [
+      "TH-F-0005"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0012",
+    "domain": "Theory",
+    "type": "derivation",
+    "title": "Lookahead calibration and cap (Eqs. 17, 19; Table 7)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 11, 15, Lookahead calibration and cap (Eqs. 17, 19; Table 7)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 75–100",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Choose a whole-line distance from a conservative lead-time heuristic and capacity cap.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "ℓ*/c* has units slots; dividing by d₁, taking a ceiling, and multiplying by d₁ rounds upward. The minimum may limit lead time, so Eq. 17 predicts no improvement. The cap allows ≥2d₁ iff C≥8d₁; C<4d₁ gives zero rather than the stated collapse to d₁. Pinned src/calibration/calibration.cpp:875–879 rejects both cases. Treat infeasibility as d₂<2d₁ for the text."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "ℓ*/c* has units slots; dividing by d₁, taking a ceiling, and multiplying by d₁ rounds upward. The minimum may limit lead time, so Eq. 17 predicts no improvement. The cap allows ≥2d₁ iff C≥8d₁; C<4d₁ gives zero rather than the stated collapse to d₁. Pinned src/calibration/calibration.cpp:875–879 rejects both cases. Treat infeasibility as d₂<2d₁ for the text.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0012"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0004"
+    ],
+    "local_finding_ids": [
+      "TH-F-0006"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0013",
+    "domain": "Theory",
+    "type": "proof",
+    "title": "Package and fixed-design rank (Eq. 18; Table 4)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 11–12, Package and fixed-design rank (Eq. 18; Table 4)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/05_cost_model.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 54–78",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "The package basis plus intercept spans five means; the intended complete single-platform fixed design has independent columns.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Subtract R0 from the other rows: R1 and R2 give independent software coordinates; L0 gives q; L1−L0 gives the last coordinate. Products of independent factor bases on a Cartesian grid form a tensor basis. Eq. 18 takes a subset of that basis, hence has rank 40: 1+4+1+5+5+4+5+15. Reconstructed matrix is 180×40, numerical rank 40. This does not certify variance components or a rank for missing cells."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Subtract R0 from the other rows: R1 and R2 give independent software coordinates; L0 gives q; L1−L0 gives the last coordinate. Products of independent factor bases on a Cartesian grid form a tensor basis. Eq. 18 takes a subset of that basis, hence has rank 40: 1+4+1+5+5+4+5+15. Reconstructed matrix is 180×40, numerical rank 40. This does not certify variance components or a rank for missing cells.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0013"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0014",
+    "domain": "Theory",
+    "type": "assumption",
+    "title": "Replication and block covariance (Eq. 18; §6.7)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 12, 19–20, Replication and block covariance (Eq. 18; §6.7)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/05_cost_model.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 96–104",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Run is called independent while the model specifies shared block and hardware whole-plot intercepts.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Even under independent random terms, covariance for two runs in the same whole plot is Var(v_mb)+Var(g_mbh); different plots of one block still share Var(v_mb). Conditional residual independence is a different claim. A run contributes one response, whereas complete blocks supply independent resampling units if exchangeable across time. The bootstrap does resample those blocks."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "Even under independent random terms, covariance for two runs in the same whole plot is Var(v_mb)+Var(g_mbh); different plots of one block still share Var(v_mb). Conditional residual independence is a different claim. A run contributes one response, whereas complete blocks supply independent resampling units if exchangeable across time. The bootstrap does resample those blocks.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0014"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0013"
+    ],
+    "local_finding_ids": [
+      "TH-F-0003"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0015",
+    "domain": "Theory",
+    "type": "definition",
+    "title": "Working-set class feasibility (Table 6; §6.3)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 14–15, Working-set class feasibility (Table 6; §6.3)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 60–70",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Choose common C so *both* measured footprints satisfy the placement-specific inequalities.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "For the L2 band the joint constraints are min(F_R,F_L)>4B and max(F_R,F_L)≤K₂/2. The LLC band similarly uses min>2K₂ and max≤Khome/2; beyond LLC uses min≥2Khome. Extrema are over discrete feasible capacities, with empty sets declared ineligible. A remote LLC is excluded from the denominator. Thresholds classify footprint, not actual per-access residence."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "For the L2 band the joint constraints are min(F_R,F_L)>4B and max(F_R,F_L)≤K₂/2. The LLC band similarly uses min>2K₂ and max≤Khome/2; beyond LLC uses min≥2Khome. Extrema are over discrete feasible capacities, with empty sets declared ineligible. A remote LLC is excluded from the denominator. Thresholds classify footprint, not actual per-access residence.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0015"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0016",
+    "domain": "Theory",
+    "type": "derivation",
+    "title": "Service reference and nominal loads (§§6.4, 7.1)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 16, 24, Service reference and nominal loads (§§6.4, 7.1)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 102–109",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Frozen reference sets the three nominal rates; D532 calls it “the calibration reference.”",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "D035 lines 43–61 uses the minimum of ≥59 i.i.d. run throughputs: at least one falls below the population fifth percentile with confidence ≥1−0.95^59. This is a lower tolerance statistic. D389 approved override uses observed 1,670,571/s without that qualification, giving 417,642.75, 835,285.5 and 1,252,928.25 offers/s. A nominal fraction is not an estimate of actual per-cell utilization. §7 leaves the material change of denominator to be inferred."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "D035 lines 43–61 uses the minimum of ≥59 i.i.d. run throughputs: at least one falls below the population fifth percentile with confidence ≥1−0.95^59. This is a lower tolerance statistic. D389 approved override uses observed 1,670,571/s without that qualification, giving 417,642.75, 835,285.5 and 1,252,928.25 offers/s. A nominal fraction is not an estimate of actual per-cell utilization. §7 leaves the material change of denominator to be inferred.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0016"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0005",
+      "TH-OBJ-0010"
+    ],
+    "local_finding_ids": [
+      "TH-F-0007"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0017",
+    "domain": "Theory",
+    "type": "proof",
+    "title": "Whole-matrix zero-loss bound (Eq. 20)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 6, 16, 24, Whole-matrix zero-loss bound (Eq. 20)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 104–109",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "A union bound supplies a lower probability of completing Stage A without FULL.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "On the confidence event, P(any FULL)≤ΣᵢP(Fᵢ)≤Σc E_c pᵁ_c; complement and clip at zero. Dependence among FULL events requires no product approximation. Use E_c=Σ_b N_sched,cb if counts vary; R times one count presumes common count or a conservative allowance. Confidence of the pilot bounds and success probability of the future matrix are different levels. D036 lines 44–75 assumes run-cluster independence and common marginals; D389 replaced the advance guarantee for the scoped study."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "On the confidence event, P(any FULL)≤ΣᵢP(Fᵢ)≤Σc E_c pᵁ_c; complement and clip at zero. Dependence among FULL events requires no product approximation. Use E_c=Σ_b N_sched,cb if counts vary; R times one count presumes common count or a conservative allowance. Confidence of the pilot bounds and success probability of the future matrix are different levels. D036 lines 44–75 assumes run-cluster independence and common marginals; D389 replaced the advance guarantee for the scoped study.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0017"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0005",
+      "TH-OBJ-0016"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0018",
+    "domain": "Theory",
+    "type": "derivation",
+    "title": "Factorial size, role accounting and time budget (Eqs. 21–22)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 16–17, 21–22, Factorial size, role accounting and time budget (Eqs. 21–22)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 109–125",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "A complete block has 180 cells; shared block roles avoid adding the same runs twice.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "5×2×2×3×3=180. R12=max of separately sized H1 and H2 requirements; 20–30 gives 3,600–5,400 only for that component. Supplemental=max(0,R12−Rtrain−Rval), so total=max(R12,Rtrain+Rval). All time terms are durations; state changes add once per component and retries/replacements require separate budget. No actual completion bound follows from pilot projections."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "5×2×2×3×3=180. R12=max of separately sized H1 and H2 requirements; 20–30 gives 3,600–5,400 only for that component. Supplemental=max(0,R12−Rtrain−Rval), so total=max(R12,Rtrain+Rval). All time terms are durations; state changes add once per component and retries/replacements require separate budget. No actual completion bound follows from pilot projections.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0018"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0019",
+    "domain": "Theory",
+    "type": "derivation",
+    "title": "Warm-start horizon, termination and storage (§§6.5–6.6)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 17–18, Warm-start horizon, termination and storage (§§6.5–6.6)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 131–145",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Warmup and sample storage have dimensional bounds; measurement starts empty and drains its own events.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "hmax lags/(events per second) is a time scale. max(5s,10hmax/ρmin) is a design prescription, not a stationarity guarantee. Reset and final drain give the zero boundary condition in Eq. 3. One producer row per offer plus one consumer row per accepted event gives Ns bP+Na bC≤Ns(bP+bC). The operational cap on effective count implies Na≥Neff for eligible runs. Compression later cannot lower that hot payload requirement."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "hmax lags/(events per second) is a time scale. max(5s,10hmax/ρmin) is a design prescription, not a stationarity guarantee. Reset and final drain give the zero boundary condition in Eq. 3. One producer row per offer plus one consumer row per accepted event gives Ns bP+Na bC≤Ns(bP+bC). The operational cap on effective count implies Na≥Neff for eligible runs. Compression later cannot lower that hot payload requirement.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0019"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0006",
+      "TH-OBJ-0009",
+      "TH-OBJ-0018"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0020",
+    "domain": "Theory",
+    "type": "derivation",
+    "title": "Differential tail amplification (Eq. 23)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19, Differential tail amplification (Eq. 23)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 150–156",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Subtract the p50 treatment log-ratio from the p99.9 treatment log-ratio.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "log(Qt,tail/Q0,tail)−log(Qt,med/Q0,med)=log[(Qt,tail/Qt,med)/(Q0,tail/Q0,med)]. A pure common multiplicative shift within treatment leaves this contrast zero. It describes disproportionate tail change, not the quantile of individual event ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "log(Qt,tail/Q0,tail)−log(Qt,med/Q0,med)=log[(Qt,tail/Qt,med)/(Q0,tail/Q0,med)]. A pure common multiplicative shift within treatment leaves this contrast zero. It describes disproportionate tail change, not the quantile of individual event ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0020"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0009"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0021",
+    "domain": "Theory",
+    "type": "definition",
+    "title": "Simultaneous decisions and research margin (§§1, 4.4, 6.7)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 2, 9–10, 19–20, Simultaneous decisions and research margin (§§1, 4.4, 6.7)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/04_problem_formulation.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 80–91",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Whole simultaneous intervals are compared to ±δ in each separately registered family.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "For δ=ln(1.05), the ratio band is [1/1.05,1.05]≈[0.952381,1.05]. An interval can exclude zero effect yet intersect a practical boundary, yielding no practically directional claim. Seven and twenty constitute separate families. Neither 95% within-family target gives a joint 95% guarantee across both; no such joint claim appears. Descriptive point ratios do not establish equivalence."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "For δ=ln(1.05), the ratio band is [1/1.05,1.05]≈[0.952381,1.05]. An interval can exclude zero effect yet intersect a practical boundary, yielding no practically directional claim. Seven and twenty constitute separate families. Neither 95% within-family target gives a joint 95% guarantee across both; no such joint claim appears. Descriptive point ratios do not establish equivalence.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0021"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0014"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0022",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H1-SW-R1 (Table 8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19, H1-SW-R1 (Table 8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 175",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Equal-context contrast (R1−R0)−(L1−L0).",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Substitution gives β_R1−β_L1: centered h averages to zero in software effects and sums of context columns vanish. Each difference holds family fixed; both H levels and 18 contexts have equal weight."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Substitution gives β_R1−β_L1: centered h averages to zero in software effects and sums of context columns vanish. Each difference holds family fixed; both H levels and 18 contexts have equal weight.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0022"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0023",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H1-SW-R2 (Table 8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19, H1-SW-R2 (Table 8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 176",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Equal-context contrast (R2−R0)−(L1−L0).",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Substitution gives β_R2−β_L1: centered h averages to zero in software effects and sums of context columns vanish. Same subtraction with latency-matched ring rather than one-line ring."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Substitution gives β_R2−β_L1: centered h averages to zero in software effects and sums of context columns vanish. Same subtraction with latency-matched ring rather than one-line ring.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0023"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0024",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H1-HQ (Table 8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19, H1-HQ (Table 8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 177",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Equal-context contrast ΔH(L0)−ΔH(R0).",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Substitution gives γ_HQ: centered h averages to zero in software effects and sums of context columns vanish. Both packages are OFF, and h changes by one."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Substitution gives γ_HQ: centered h averages to zero in software effects and sums of context columns vanish. Both packages are OFF, and h changes by one.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0024"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0025",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H1-HS-R1 (Table 8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19, H1-HS-R1 (Table 8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 178",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Equal-context contrast ΔH(R1)−ΔH(R0).",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Substitution gives γ_HS,R1: centered h averages to zero in software effects and sums of context columns vanish. The common hardware effect cancels between ring on and off."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Substitution gives γ_HS,R1: centered h averages to zero in software effects and sums of context columns vanish. The common hardware effect cancels between ring on and off.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0025"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0026",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H1-HS-R2 (Table 8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19, H1-HS-R2 (Table 8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 179",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Equal-context contrast ΔH(R2)−ΔH(R0).",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Substitution gives γ_HS,R2: centered h averages to zero in software effects and sums of context columns vanish. The common ring hardware response cancels; only the R2 hardware modification remains."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Substitution gives γ_HS,R2: centered h averages to zero in software effects and sums of context columns vanish. The common ring hardware response cancels; only the R2 hardware modification remains.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0026"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0027",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H1-HS-L1 (Table 8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19, H1-HS-L1 (Table 8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 180",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Equal-context contrast ΔH(L1)−ΔH(L0).",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Substitution gives γ_HS,L1: centered h averages to zero in software effects and sums of context columns vanish. The linked baseline h×q term cancels, preserving the within-linked contrast."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Substitution gives γ_HS,L1: centered h averages to zero in software effects and sums of context columns vanish. The linked baseline h×q term cancels, preserving the within-linked contrast.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0027"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0028",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H1-R12 (Table 8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19, H1-R12 (Table 8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 181",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Equal-context contrast E_R2−E_R1.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Substitution gives β_R2−β_R1: centered h averages to zero in software effects and sums of context columns vanish. The common ring OFF cancels; identically SW-R2 minus SW-R1. A singular contrast covariance does not prevent a componentwise max with positive diagonal."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Substitution gives β_R2−β_R1: centered h averages to zero in software effects and sums of context columns vanish. The common ring OFF cancels; identically SW-R2 minus SW-R1. A singular contrast covariance does not prevent a componentwise max with positive diagonal.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0028"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0029",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-P-H (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19, H2-P-H (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 202",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply far minus near to H1−H0 averaged over five packages.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 45 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the far minus near coding-row difference applied to η_H for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 45 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the far minus near coding-row difference applied to η_H for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0029"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0030",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-P-R1 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19, H2-P-R1 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 203",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply far minus near to R1−R0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 18 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the far minus near coding-row difference applied to θ_R1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 18 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the far minus near coding-row difference applied to θ_R1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0030"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0031",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-P-R2 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-P-R2 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 204",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply far minus near to R2−R0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 18 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the far minus near coding-row difference applied to θ_R2 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 18 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the far minus near coding-row difference applied to θ_R2 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0031"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0032",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-P-L1 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-P-L1 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 205",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply far minus near to L1−L0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 18 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the far minus near coding-row difference applied to θ_L1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 18 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the far minus near coding-row difference applied to θ_L1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0032"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0033",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-W12-H (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-W12-H (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 206",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply LLC minus L2 to H1−H0 averaged over five packages.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 30 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the LLC minus L2 coding-row difference applied to η_H for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 30 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the LLC minus L2 coding-row difference applied to η_H for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0033"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0034",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-W12-R1 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-W12-R1 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 207",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply LLC minus L2 to R1−R0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the LLC minus L2 coding-row difference applied to θ_R1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the LLC minus L2 coding-row difference applied to θ_R1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0034"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0035",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-W12-R2 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-W12-R2 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 208",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply LLC minus L2 to R2−R0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the LLC minus L2 coding-row difference applied to θ_R2 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the LLC minus L2 coding-row difference applied to θ_R2 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0035"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0036",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-W12-L1 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-W12-L1 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 209",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply LLC minus L2 to L1−L0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the LLC minus L2 coding-row difference applied to θ_L1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the LLC minus L2 coding-row difference applied to θ_L1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0036"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0037",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-W23-H (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-W23-H (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 210",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply beyond minus LLC to H1−H0 averaged over five packages.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 30 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the beyond minus LLC coding-row difference applied to η_H for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 30 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the beyond minus LLC coding-row difference applied to η_H for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0037"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0038",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-W23-R1 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-W23-R1 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 211",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply beyond minus LLC to R1−R0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the beyond minus LLC coding-row difference applied to θ_R1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the beyond minus LLC coding-row difference applied to θ_R1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0038"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0039",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-W23-R2 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-W23-R2 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 212",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply beyond minus LLC to R2−R0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the beyond minus LLC coding-row difference applied to θ_R2 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the beyond minus LLC coding-row difference applied to θ_R2 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0039"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0040",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-W23-L1 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-W23-L1 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 213",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply beyond minus LLC to L1−L0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the beyond minus LLC coding-row difference applied to θ_L1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the beyond minus LLC coding-row difference applied to θ_L1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0040"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0041",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-A12-H (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-A12-H (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 214",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply 0.50 minus 0.25 to H1−H0 averaged over five packages.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 30 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.50 minus 0.25 coding-row difference applied to η_H for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 30 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.50 minus 0.25 coding-row difference applied to η_H for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0041"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0042",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-A12-R1 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-A12-R1 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 215",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply 0.50 minus 0.25 to R1−R0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.50 minus 0.25 coding-row difference applied to θ_R1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.50 minus 0.25 coding-row difference applied to θ_R1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0042"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0043",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-A12-R2 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-A12-R2 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 216",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply 0.50 minus 0.25 to R2−R0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.50 minus 0.25 coding-row difference applied to θ_R2 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.50 minus 0.25 coding-row difference applied to θ_R2 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0043"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0044",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-A12-L1 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-A12-L1 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 217",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply 0.50 minus 0.25 to L1−L0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.50 minus 0.25 coding-row difference applied to θ_L1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.50 minus 0.25 coding-row difference applied to θ_L1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0044"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0045",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-A23-H (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-A23-H (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 218",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply 0.75 minus 0.50 to H1−H0 averaged over five packages.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 30 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.75 minus 0.50 coding-row difference applied to η_H for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 30 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.75 minus 0.50 coding-row difference applied to η_H for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0045"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0046",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-A23-R1 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-A23-R1 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 219",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply 0.75 minus 0.50 to R1−R0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.75 minus 0.50 coding-row difference applied to θ_R1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.75 minus 0.50 coding-row difference applied to θ_R1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0046"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0047",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-A23-R2 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-A23-R2 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 220",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply 0.75 minus 0.50 to R2−R0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.75 minus 0.50 coding-row difference applied to θ_R2 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.75 minus 0.50 coding-row difference applied to θ_R2 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0047"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0048",
+    "domain": "Theory",
+    "type": "contrast",
+    "title": "H2-A23-L1 (Table 9)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 20, H2-A23-L1 (Table 9)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 221",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Apply 0.75 minus 0.50 to L1−L0 averaged over two hardware states.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.75 minus 0.50 coding-row difference applied to θ_L1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Each side has 12 equally weighted differences. Subtracting in the stated direction cancels the effect intercept and all averaged-axis terms, leaving the 0.75 minus 0.50 coding-row difference applied to θ_L1 for this axis. Signed full-cell weights sum to zero. This is a linear effect modification in log response, unlike a median of ratios.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0048"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0010",
+      "TH-OBJ-0013",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0049",
+    "domain": "Theory",
+    "type": "proof",
+    "title": "Two-sided block max-T (§6.7)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19–21, Two-sided block max-T (§6.7)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 225–235",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Use the family 95th percentile of the maximum absolute standardized bootstrap error.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Shared draws preserve pairing and joint signs. Center C*−Ĉ, divide by column SD, take maximum of absolute values; simultaneous coverage event is max_j abs(Ĉ_j−C_j)/s_j≤c. The absolute value removes the tail-orientation ambiguity. This is an approximate sampling calibration, not exact at 20 blocks. Dependence among contrast coordinates does not demand matrix inversion. Zero SD makes the printed ratio 0/0 for a constant column; D418 lines 43–48 and 63–67 fails closed for required zero errors in sizing, whereas analysis.cpp:603–618 assigns standardized zero for zero deviation in final intervals."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "Shared draws preserve pairing and joint signs. Center C*−Ĉ, divide by column SD, take maximum of absolute values; simultaneous coverage event is max_j abs(Ĉ_j−C_j)/s_j≤c. The absolute value removes the tail-orientation ambiguity. This is an approximate sampling calibration, not exact at 20 blocks. Dependence among contrast coordinates does not demand matrix inversion. Zero SD makes the printed ratio 0/0 for a constant column; D418 lines 43–48 and 63–67 fails closed for required zero errors in sizing, whereas analysis.cpp:603–618 assigns standardized zero for zero deviation in final intervals.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0049"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0014",
+      "TH-OBJ-0021"
+    ],
+    "local_finding_ids": [
+      "TH-F-0008"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0050",
+    "domain": "Theory",
+    "type": "definition",
+    "title": "Effective tail count, ties and threshold (§§6.6–6.7, 8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 18, 20–21, 26, Effective tail count, ties and threshold (§§6.6–6.7, 8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 233–235",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Primary/secondary estimability thresholds use Neff≥200,000/2,000,000.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "At nominal tail masses 0.001 and 0.0001 both thresholds correspond to 200 nominal effective exceedances. With ties, strict exceedances can be fewer or zero. The ten-lag ACF screen freezes a pilot block length; it does not calculate the reported Neff. D346 separately uses strict exceedances, fixed-N centered covariance, first nonpositive adjacent-pair stop, τ=max(1,−1+2ΣG_j), Neff=N/τ, with explicit undefined states. These rules and their relation to the screen are missing in the paper. All fractions in the public table fail the primary threshold."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "At nominal tail masses 0.001 and 0.0001 both thresholds correspond to 200 nominal effective exceedances. With ties, strict exceedances can be fewer or zero. The ten-lag ACF screen freezes a pilot block length; it does not calculate the reported Neff. D346 separately uses strict exceedances, fixed-N centered covariance, first nonpositive adjacent-pair stop, τ=max(1,−1+2ΣG_j), Neff=N/τ, with explicit undefined states. These rules and their relation to the screen are missing in the paper. All fractions in the public table fail the primary threshold.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0050"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0009",
+      "TH-OBJ-0019"
+    ],
+    "local_finding_ids": [
+      "TH-F-0009"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0051",
+    "domain": "Theory",
+    "type": "proof",
+    "title": "H3 training selection (Eqs. 24–25)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 10, 21, H3 training selection (Eqs. 24–25)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 240–254",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Minimizing mean log run quantile equals minimizing geometric mean over complete training blocks.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Exponentiating average log Q gives the Rth root of the product. Strict monotonicity of exp preserves every ordering and tie. A finite list attains a minimum and the declared order selects exactly one even at equality. No claim follows about minimizing pooled event quantiles, expected raw time, or latency at absent settings."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Exponentiating average log Q gives the Rth root of the product. Strict monotonicity of exp preserves every ordering and tie. A finite list attains a minimum and the declared order selects exactly one even at equality. No claim follows about minimizing pooled event quantiles, expected raw time, or latency at absent settings.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0051"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0009",
+      "TH-OBJ-0018"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0052",
+    "domain": "Theory",
+    "type": "derivation",
+    "title": "H3 pre-selection precision families and sealing (§§4.4, 6.8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 10, 21–22, H3 pre-selection precision families and sealing (§§4.4, 6.8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 254–260",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Size training over 270 unordered pairs, validation over 540 ordered pairs; report 54 after independent selection.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "6×10×9/2=270; doubling for both directions gives 540. After selection six winners each have nine alternatives. The selected family is a subset of the pre-selection family for every possible training outcome, hence its maximum cannot exceed the full-family maximum on identical draws/scales. This is sizing protection, not proof of achieved validation coverage. Rank refers to estimability of underlying means/design: ordered-pair covariance cannot have rank 540, since each context has at most nine independent differences. Independence from held-out data depends on genuinely separate blocks."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "6×10×9/2=270; doubling for both directions gives 540. After selection six winners each have nine alternatives. The selected family is a subset of the pre-selection family for every possible training outcome, hence its maximum cannot exceed the full-family maximum on identical draws/scales. This is sizing protection, not proof of achieved validation coverage. Rank refers to estimability of underlying means/design: ordered-pair covariance cannot have rank 540, since each context has at most nine independent differences. Independence from held-out data depends on genuinely separate blocks.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0052"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0014",
+      "TH-OBJ-0018",
+      "TH-OBJ-0051"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0053",
+    "domain": "Theory",
+    "type": "proof",
+    "title": "H3 one-sided upper limits (§6.8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 22, H3 one-sided upper limits (§6.8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 258",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Upper limits use the quantile of max[(D*−Dhat)/s] added to Dhat for selected-minus-alternative differences.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "For upper limits U=Dhat+c s, the coverage event is max[(D−Dhat)/s]≤c, giving max[(Dhat−D*)/s] for a centered-error bootstrap inversion. Opposite signs agree for jointly symmetric error laws or a family closed under reversal, but the selected family lacks reverse pairs. Eight complete block vectors, seven with all 54 differences 0 and one with all −1, give K~Binomial(8,1/8), Dhat=−1/8 and D*=−K/8. The 95th percentiles of the unscaled printed and inverted errors are 1/8 and 1/4. The resulting endpoints are 0 and 1/8. These can straddle ln(1.05). The example distinguishes the two bootstrap calibrations; it does not estimate actual repeated-study coverage."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "For upper limits U=Dhat+c s, the coverage event is max[(D−Dhat)/s]≤c, giving max[(Dhat−D*)/s] for a centered-error bootstrap inversion. Opposite signs agree for jointly symmetric error laws or a family closed under reversal, but the selected family lacks reverse pairs. Eight complete block vectors, seven with all 54 differences 0 and one with all −1, give K~Binomial(8,1/8), Dhat=−1/8 and D*=−K/8. The 95th percentiles of the unscaled printed and inverted errors are 1/8 and 1/4. The resulting endpoints are 0 and 1/8. These can straddle ln(1.05). The example distinguishes the two bootstrap calibrations; it does not estimate actual repeated-study coverage.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0053"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0049",
+      "TH-OBJ-0051",
+      "TH-OBJ-0052"
+    ],
+    "local_finding_ids": [
+      "TH-F-0002"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0054",
+    "domain": "Theory",
+    "type": "definition",
+    "title": "Eligibility, invalid blocks and release (§§6.8–6.10; Table 10)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 21–23, Eligibility, invalid blocks and release (§§6.8–6.10; Table 10)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/06_methodology.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 262–293",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Integrity failures, low precision and observed FULL have distinct consequences; H3 requires all selected comparisons.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "A set of 180 distinct keys drawn from the 180-element Cartesian product equals the whole product. New complete blocks retain roles and independent identities; complete-block resampling excludes invalid originals. A true FULL or low Neff remains observed and blocks dependent confirmatory inference; it is not a license to condition away loss or repeat the run. H3 acceptance Δ<δ for every alternative implies noninferiority within the margin, not exact optimality or deployment validity."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "A set of 180 distinct keys drawn from the 180-element Cartesian product equals the whole product. New complete blocks retain roles and independent identities; complete-block resampling excludes invalid originals. A true FULL or low Neff remains observed and blocks dependent confirmatory inference; it is not a license to condition away loss or repeat the run. H3 acceptance Δ<δ for every alternative implies noninferiority within the margin, not exact optimality or deployment validity.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0054"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0006",
+      "TH-OBJ-0018",
+      "TH-OBJ-0021",
+      "TH-OBJ-0053"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0055",
+    "domain": "Theory",
+    "type": "empirical implication",
+    "title": "Loss and accepted-event estimand (abstract, §§7.1, 8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1, 24, 26, Loss and accepted-event estimand (abstract, §§7.1, 8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/07_exploratory_results.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 4–11",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "The retained prefix contains a single loss-bearing capture; latency is conditional on acceptance.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Direct rowwise conservation holds in all 354 rows. 295,299,109−295,298,347=762, all ordinal 353. 100×762/835,799=0.0911702…%; the accepted-event p99.9 is 17.298764 µs. A drop lacks a consumer completion, so this value imposes no delay on rejected events. Censoring of the six remaining H1 cells precludes a full second-block estimate without extra assumptions."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Direct rowwise conservation holds in all 354 rows. 295,299,109−295,298,347=762, all ordinal 353. 100×762/835,799=0.0911702…%; the accepted-event p99.9 is 17.298764 µs. A drop lacks a consumer completion, so this value imposes no delay on rejected events. Censoring of the six remaining H1 cells precludes a full second-block estimate without extra assumptions.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0055"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0006",
+      "TH-OBJ-0009",
+      "TH-OBJ-0054"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0056",
+    "domain": "Theory",
+    "type": "empirical implication",
+    "title": "Run quantile summaries and zero-loss excursion (Table 11, Fig. 1)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1, 24–26, Run quantile summaries and zero-loss excursion (Table 11, Fig. 1)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/07_exploratory_results.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 9–32",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Median run percentiles describe observed blocks; zero loss does not bound accepted latency.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Recomputing from integer ps gives (p50,p99,p99.9) medians (0.606904,1.8768905,10.0202465) and (0.607495,2.043704,9.863953) µs. Ranges are [4.864146,28.162018] and [4.160768,2746.256766]. Ordinals 11/314 share the setting, zero FULL, and ratio 2746256766/12141475≈226.19. These rows witness separation of acceptance and tail excursion; neither identifies the cause. The plot marks 353 and the six missing ordinals."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Recomputing from integer ps gives (p50,p99,p99.9) medians (0.606904,1.8768905,10.0202465) and (0.607495,2.043704,9.863953) µs. Ranges are [4.864146,28.162018] and [4.160768,2746.256766]. Ordinals 11/314 share the setting, zero FULL, and ratio 2746256766/12141475≈226.19. These rows witness separation of acceptance and tail excursion; neither identifies the cause. The plot marks 353 and the six missing ordinals.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0056"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0009",
+      "TH-OBJ-0055"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0057",
+    "domain": "Theory",
+    "type": "empirical implication",
+    "title": "Within-block ratio directions and dependence (Table 12)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1, 24–26, Within-block ratio directions and dependence (Table 12)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/07_exploratory_results.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 34–53",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Matched ratios reverse in 78/183 repeat comparisons.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "All 396 planned pairs were traced to both ordinals; 381 are defined. 5×18 hardware and 3×2×18 software comparisons give 198/block. First/second pair counts are 90/84,36/32,36/33,36/34. Reversal counts computed on unrounded fractions are 31+18+13+16=78; the repeat denominators sum to 183. The eight rounded median ratios match Table 12. Shared baselines prevent a binomial independent-trial interpretation."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "All 396 planned pairs were traced to both ordinals; 381 are defined. 5×18 hardware and 3×2×18 software comparisons give 198/block. First/second pair counts are 90/84,36/32,36/33,36/34. Reversal counts computed on unrounded fractions are 31+18+13+16=78; the repeat denominators sum to 183. The eight rounded median ratios match Table 12. Shared baselines prevent a binomial independent-trial interpretation.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0057"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0009",
+      "TH-OBJ-0010",
+      "TH-OBJ-0055"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0058",
+    "domain": "Theory",
+    "type": "empirical implication",
+    "title": "Placement medians versus H2 interaction (§7.3)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 25–26, Placement medians versus H2 interaction (§7.3)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/07_exploratory_results.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 53–55",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Within-placement hardware medians differ in both observed blocks.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Near medians 1.0336967 and 1.0339537, far 0.8914988 and 0.9035298 (45 and 42 each). These are medians of available ratios, whereas H2-P-H averages changes in expected logs with equal weights over all combinations. Even complete coverage cannot equate those nonlinear summaries in general. No test or interaction effect is claimed for D532."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Near medians 1.0336967 and 1.0339537, far 0.8914988 and 0.9035298 (45 and 42 each). These are medians of available ratios, whereas H2-P-H averages changes in expected logs with equal weights over all combinations. Even complete coverage cannot equate those nonlinear summaries in general. No test or interaction effect is claimed for D532.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0058"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0029",
+      "TH-OBJ-0057"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  },
+  {
+    "object_id": "TH-OBJ-0059",
+    "domain": "Theory",
+    "type": "empirical implication",
+    "title": "Tail precision, clock scope and RQ3 (§8)",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 26, Tail precision, clock scope and RQ3 (§8)",
+        "quote": null
+      },
+      {
+        "artifact": "paper/sections/08_discussion_conclusion.tex",
+        "version": "c355a619f6de587397ac23122a797518862a8a98",
+        "locator": "lines 4–10",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "D532 has insufficient gated precision; its snapshots do not certify every event or support held-out selection.",
+      "Determine required conditions, reconstruct the step, and check its claimed regime."
+    ],
+    "performed_checks": [
+      "Exact fraction comparison gives 354/354 below 200,000 (approximate range 1,001.58–133,725.76). Per-placement qualification windows in both directions give widths 136–143 ns near and 252–380 ns far; all far widths exceed 200 ns and stay within 500 ns. These finite windows cannot upper-bound unknown offset between samples without a drift hypothesis. No distributional claim about all future captures or policy recommendation follows."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Exact fraction comparison gives 354/354 below 200,000 (approximate range 1,001.58–133,725.76). Per-placement qualification windows in both directions give widths 136–143 ns near and 252–380 ns far; all far widths exceed 200 ns and stay within 500 ns. These finite windows cannot upper-bound unknown offset between samples without a drift hypothesis. No distributional claim about all future captures or policy recommendation follows.",
+        "artifact": "01_Theory.md",
+        "locator": "TH-OBJ-0059"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0008",
+      "TH-OBJ-0050",
+      "TH-OBJ-0053",
+      "TH-OBJ-0055"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-63e7-7943-99b1-19a59e680638"
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+PIN dissertation.pdf b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229
+PIN dissertation.tex 3f3a044ac577f8b08db4df260abaf2d7845824178ea98ba6e1ce3243de31afda
+PIN references.bib b4cf28815908999c7467f72a868c4c1277e40b2346eb75e7bc11950af4c96ddb
+PIN 01_introduction.tex 7b8ca269ee2a597237defb3678adf04f7e5def5e13c41c26b230e7104b3df56e
+PIN 02_background.tex 1c76bb76e846b9846ca877fec3aa65f77e2bf602032b1406e6e5b8fc12a0fb29
+PIN 03_related_work.tex ae14ab73df5a3569999fe283eff009923f64e537661dc3534464ac80b7bbb5d8
+PIN 04_problem_formulation.tex 1a478c7fea8d3a7e882a9c66afda9cd8a098f5f69db6768faeeddc4c31fd1ab8
+PIN 05_cost_model.tex 2aefb7627e0d90b5f970683c32ad4c94560102663c09b38c7f13c601d181bf7d
+PIN 06_methodology.tex ce124e6b3f84603cbf392175f74cd4da3ff8fd763541918e0d91e4c79216b889
+PIN 07_conclusion.tex cf9c7241813936c7f29beba0b060f70b98fc4856534ab6d19a2dacde5a2f5144
+PIN 07_exploratory_results.tex 44ca41b0658f3b258e09a3d85d4d115e23d2df502fa52a98947ef2fcf44c09d6
+PIN 08_discussion_conclusion.tex f0288ad728caeb836dc0e32fe629816067892e42ca4dceb99f2a17530efb8730
+PIN d532-latency.pdf f722f730f6d5dc5e1880a158eff73fa297cef7462a41c49ecc53f9916e3825ee
+PIN RESULTS.md 2cfc313f950929ac19e98ecaafd1dd9cfcc8439e2ce9c22b46f433d956dd9634
+PIN clock-qualification.json d3cccb8f0f814f85b00e6fe5cbb5519c729de7c1bca803b83c965930c2e00d1d
+PIN latency-by-capture.pdf f722f730f6d5dc5e1880a158eff73fa297cef7462a41c49ecc53f9916e3825ee
+PIN observations.csv 23a1a55aa67918c124c85f023a722d73a02dce02d88d9d7b8d3f12953ec911c8
+PIN plot_latency.py 2f11a00dae4c9bc9167d461c2e5facad063f66f09b8f6cfe1632d2aea5c83f09
+PIN receipt.json 0b0e15460a6f9f6cdd8719f2cfdde51e3b3a1f45b763dd24f724302d2a33aa64
+PIN within-block-ratios.csv 9f098761bc7ee18ffc9aca18538eea71afeb61d23971b40c46d9d3b64ae89e02
+Counts Counter({'RETAINED_ZERO_LOSS': 353, 'UNCOLLECTED': 6, 'RETAINED_FULL': 1}) [295299109, 295298347, 762]
+Cases [(11, '12141475', '837433', '0'), (314, '2746256766', '834757', '0'), (353, '17298764', '835799', '762')]
+min/max effective [(213, 1001.5804781106367), (15, 133725.76417145814)]
+Block 1 [0.606904, 1.8768905, 10.0202465] (4.864146, 28.162018)
+Block 2 [0.607495, 2.043704, 9.863953] (4.160768, 2746.256766)
+missing [('354', 'H1', 'R0', 'FAR', 'LLC_RESIDENT', 'L075'), ('355', 'H1', 'L0', 'NEAR', 'L2_RESIDENT', 'L050'), ('356', 'H1', 'R0', 'FAR', 'LLC_RESIDENT', 'L025'), ('357', 'H1', 'R1', 'NEAR', 'LLC_RESIDENT', 'L075'), ('358', 'H1', 'L1', 'FAR', 'LLC_RESIDENT', 'L025'), ('359', 'H1', 'R0', 'NEAR', 'L2_RESIDENT', 'L075')]
+Ratios HW 90 0.987851012348773 84 0.9755833956548344 31 15 4 0
+Placement NEAR [(45, 1.033696704429781), (42, 1.0341785132579595), (42, 1.0339537165904844)]
+Placement FAR [(45, 0.8914988257780042), (42, 0.8722441003785506), (42, 0.9035297681607567)]
+Ratios R1 36 0.978093493935663 32 0.995480911482606 18 10 2 0
+Ratios R2 36 1.0047266654914877 33 1.014456111367528 13 7 1 0
+Ratios L1 36 1.0187349469221434 34 1.0166080468174306 16 8 3 0
+Clock ns far [340.0, 334.0, 252.0, 335.0, 372.0, 380.0]
+Clock ns near [137.0, 136.0, 137.0, 142.0, 143.0, 142.0]
+Offered counts min/max 416414 1256056
+Accepted counts min/max 416414 1256056
+Rates [('L025', "{'denominator': 4, 'numerator': 1670571}"), ('L050', "{'denominator': 2, 'numerator': 1670571}"), ('L075', "{'denominator': 4, 'numerator': 5011713}")]
+PDF points p50_ps 354 maximum axis-coordinate error (pt) 1.6641479305690154e-09
+PDF points p99_ps 354 maximum axis-coordinate error (pt) 1.6641479305690154e-09
+PDF points p999_ps 354 maximum axis-coordinate error (pt) 1.6641479305690154e-09

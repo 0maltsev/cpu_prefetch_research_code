@@ -1,0 +1,890 @@
+[
+  {
+    "object_id": "REP-OBJ-0001",
+    "domain": "Reproducibility",
+    "type": "provenance",
+    "title": "Pinned paper, active inputs and figure",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1–28",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Verify identity, scope and included files"
+    ],
+    "performed_checks": [
+      "All 20 size/digest entries and both repository HEADs matched. Seven active chapter inputs plus the inline introduction generate §§1–8. The older 01_introduction and 07_conclusion files are listed in the manifest but absent from the active input graph. No separate appendix."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "dissertation.tex:35–74; evidence index lines 3–19; check.log",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0001"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "static"
+  },
+  {
+    "object_id": "REP-OBJ-0002",
+    "domain": "Reproducibility",
+    "type": "provenance",
+    "title": "Release, access and reader entry point",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 26, §8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Trace paper and code release to actual invocation"
+    ],
+    "performed_checks": [
+      "Five paper evidence hashes match the released bytes. Deployment identifies four constituent revisions; GNU 16.1.1 Release image hashes distinguish worker, runner and clock. Git comparisons showed the inspected join, tail, request compiler, native dispatch and emitter files unchanged between the relevant release and the audit checkout. Finding 5 covers discoverability."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "08_discussion_conclusion.tex:10; paper README:3–5; evidence index:5–19; launch deployment-inputs.json and installation.json",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0002"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [
+      "REP-F-0005"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "static"
+  },
+  {
+    "object_id": "REP-OBJ-0003",
+    "domain": "Reproducibility",
+    "type": "specification",
+    "title": "Frozen seed, schedule and block order",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 6–7, 16, 24, §§4.1, 6.4, 7.1",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check randomization, independence and repeat controls"
+    ],
+    "performed_checks": [
+      "Two distinct block seeds, first acceptable HMAC-derived pair, 12 paired layouts and 72 warmup/measurement schedules. The two 90-cell whole plots run H1,H0 then H0,H1. All 360 run IDs and five factor fields matched released rows ordinal by ordinal. Arrival generation is open-loop, with separate warmup identities."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "D532 amendment lines 3–13; successor candidate-0.json, freeze.json, entropy.json and declaration block_inputs, shared_contexts, schedules, captures; operator_v1.py:82–100",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0003"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "static"
+  },
+  {
+    "object_id": "REP-OBJ-0004",
+    "domain": "Reproducibility",
+    "type": "specification",
+    "title": "D532 physical queue and placement controls",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 7, 13–16, 24, Tables 5–7",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Resolve capacity, CPU pair, node, R0/R1/R2/L0/L1 and hardware change"
+    ],
+    "performed_checks": [
+      "CPU0 produces, CPU1 or CPU8 consumes on node 0 or 1. Capacities 512, 65,536, 1,048,576 at 64 B line and 4 KiB page. Ring has C slots, fixed linked arena C+1 nodes, with recycler. R0 and L0 omit software hints. In R1 and R2 the producer and consumer target ring slots 8 and 16 slots ahead; L1 hints the acquired successor. Selected mapping and H1 are missing from the measured description."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "06_methodology.tex:28–39,60–75,85–102; operator_v1.compile_requests:370–431; D310 captures, D386 hardware; native_pilot_capture.cpp:89–104",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0004"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [
+      "REP-F-0002"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "static"
+  },
+  {
+    "object_id": "REP-OBJ-0005",
+    "domain": "Reproducibility",
+    "type": "specification",
+    "title": "Executed load reference and exact rates",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 16, 24, §§6.4, 7.1",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Recover estimator, repetitions and exact load inputs"
+    ],
+    "performed_checks": [
+      "The deposited descriptive minimum over 60 cells with two one-second observations per cell is 1,670,571/s. The three rational rates are 1,670,571/4, 1,670,571/2 and 5,011,713/4 per second. Table values use observed counts; these nominal rates specify generation."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "06_methodology.tex:104–109; 07_exploratory_results.tex:5; D310 calibration_freeze.path → outputs.q16b; D532 declaration schedules",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0005"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [
+      "REP-F-0001"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "static"
+  },
+  {
+    "object_id": "REP-OBJ-0006",
+    "domain": "Reproducibility",
+    "type": "implementation",
+    "title": "Event population, queue join and order statistic",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 7–8, 17–19, 24, §§4.2, 6.5–6.7, 7.1",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Trace accepted-event population, timestamps, FULL, drain, ties and units"
+    ],
+    "performed_checks": [
+      "Reference code matches scheduled arrivals in the half-open horizon, advances consumer only on acceptance, checks accepted ordinal and record index, allows completion until drain and subtracts due from final action time. Integer picoseconds sorted at ceil(pN) give the inverse ECDF with no interpolation. The exporter reads measurement phase 1 and verifies accepted count and units."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "04_problem_formulation.tex:28–57; raw_join_v1._derive:135–170; stage18_pilot_raw_phase_v1.py:175–186; stage18_pilot_tail_v1.analyze:163–175; retained_report.py:42–59",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0006"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "static"
+  },
+  {
+    "object_id": "REP-OBJ-0007",
+    "domain": "Reproducibility",
+    "type": "empirical",
+    "title": "Retained coverage and stopping",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 24, §7.1",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Count distinct settings, monitor event and missing suffix"
+    ],
+    "performed_checks": [
+      "2×2×5×3×3=180 settings per block. Of 360 planned, every setting occurs in block 1 and 174 recur in block 2. Ordinals 354–359 are H1 and all measured fields are empty. All 353 zero-loss rows precede the only retained FULL. The earlier runtime13 archive has separate identities."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "07_exploratory_results.tex:5–7; declaration.captures; observations.csv rows 2–361; retained_report.py:62–107",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0007"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "REP-OBJ-0003"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction"
+  },
+  {
+    "object_id": "REP-OBJ-0008",
+    "domain": "Reproducibility",
+    "type": "empirical",
+    "title": "Exposure and terminal FULL case",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 24, §7.1",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Reconcile all counts and terminal case"
+    ],
+    "performed_checks": [
+      "Every retained row satisfied offered=accepted+FULL. Totals 295,299,109=295,298,347+762. All loss belongs to H1/R1/FAR/L2/L050 at ordinal 353: 762/835,799=0.09117025%; 835,037 accepted; 17,298,764 ps rounds to 17.30 µs."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "07_exploratory_results.tex:7; observations.csv, ordinal 353; check.log, specific and loss%",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0008"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction"
+  },
+  {
+    "object_id": "REP-OBJ-0009",
+    "domain": "Reproducibility",
+    "type": "empirical",
+    "title": "Table 11 and the repeated-setting tail excursion",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 24, §7.2, Table 11",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Recover block medians, range and matched example"
+    ],
+    "performed_checks": [
+      "Unweighted block medians in µs (0.606904,1.8768905,10.0202465) and (0.607495,2.043704,9.863953); p99.9 ranges [4.864146,28.162018] and [4.160768,2746.256766]. Matched ordinals 11/314 both had 0 FULL and 12.141475/2746.256766 µs respectively. Values agree at printed precision."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "07_exploratory_results.tex:11–22; observations.csv p50_ps, p99_ps, p999_ps; check.log",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0009"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction"
+  },
+  {
+    "object_id": "REP-OBJ-0010",
+    "domain": "Reproducibility",
+    "type": "empirical",
+    "title": "Figure 1, all three series and annotations",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, Fig. 1, §7.2",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Regenerate all points and annotations from publication data"
+    ],
+    "performed_checks": [
+      "354 × 3 observations at original ordinals scaled by 10⁶ ps/µs, logarithmic ordinate; loss marked at 353, missing region 353.5–359.5, boundary at 179.5. Generated PDF SHA-256 f722f730…e3825ee matches both the article PDF and the TeX input byte-for-byte. Rendered dissertation page shows those elements."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "07_exploratory_results.tex:27–32; plot_latency.py:13–43; plot.log and results.png",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0010"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction"
+  },
+  {
+    "object_id": "REP-OBJ-0011",
+    "domain": "Reproducibility",
+    "type": "baseline comparison",
+    "title": "Table 12 H1/H0",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, §7.3, Table 12, H1/H0",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Rebuild pairing, denominator, median, reversal and count"
+    ],
+    "performed_checks": [
+      "Matched the same package under H0 within the same block, placement, working set and load. Median run-level p99.9 ratios 0.9878510123 (90) and 0.9755833957 (84); 31/84 reversed. Independent exact fraction checks cover all populated p50/p99/p99.9 quotients and blank incomplete pairs."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "07_exploratory_results.tex:34–53; export_tables.ratios:23–39; paired CSV linked by both ordinals; check.log",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0011"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "REP-OBJ-0003",
+      "REP-OBJ-0006",
+      "REP-OBJ-0007"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction"
+  },
+  {
+    "object_id": "REP-OBJ-0012",
+    "domain": "Reproducibility",
+    "type": "baseline comparison",
+    "title": "Table 12 R1/R0",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, §7.3, Table 12, R1/R0",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Rebuild pairing, denominator, median, reversal and count"
+    ],
+    "performed_checks": [
+      "Matched ring-off at identical hardware within the same block, placement, working set and load. Median run-level p99.9 ratios 0.9780934939 (36) and 0.9954809115 (32); 18/32 reversed. Independent exact fraction checks cover all populated p50/p99/p99.9 quotients and blank incomplete pairs."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "07_exploratory_results.tex:34–53; export_tables.ratios:23–39; paired CSV linked by both ordinals; check.log",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0012"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "REP-OBJ-0003",
+      "REP-OBJ-0006",
+      "REP-OBJ-0007"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction"
+  },
+  {
+    "object_id": "REP-OBJ-0013",
+    "domain": "Reproducibility",
+    "type": "baseline comparison",
+    "title": "Table 12 R2/R0",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, §7.3, Table 12, R2/R0",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Rebuild pairing, denominator, median, reversal and count"
+    ],
+    "performed_checks": [
+      "Matched ring-off at identical hardware within the same block, placement, working set and load. Median run-level p99.9 ratios 1.0047266655 (36) and 1.0144561114 (33); 13/33 reversed. Independent exact fraction checks cover all populated p50/p99/p99.9 quotients and blank incomplete pairs."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "07_exploratory_results.tex:34–53; export_tables.ratios:23–39; paired CSV linked by both ordinals; check.log",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0013"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "REP-OBJ-0003",
+      "REP-OBJ-0006",
+      "REP-OBJ-0007"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction"
+  },
+  {
+    "object_id": "REP-OBJ-0014",
+    "domain": "Reproducibility",
+    "type": "baseline comparison",
+    "title": "Table 12 L1/L0",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, §7.3, Table 12, L1/L0",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Rebuild pairing, denominator, median, reversal and count"
+    ],
+    "performed_checks": [
+      "Matched linked-off at identical hardware within the same block, placement, working set and load. Median run-level p99.9 ratios 1.0187349469 (36) and 1.0166080468 (34); 16/34 reversed. Independent exact fraction checks cover all populated p50/p99/p99.9 quotients and blank incomplete pairs."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "07_exploratory_results.tex:34–53; export_tables.ratios:23–39; paired CSV linked by both ordinals; check.log",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0014"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "REP-OBJ-0003",
+      "REP-OBJ-0006",
+      "REP-OBJ-0007"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction"
+  },
+  {
+    "object_id": "REP-OBJ-0015",
+    "domain": "Reproducibility",
+    "type": "empirical",
+    "title": "Availability and reversal across all comparisons",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, §7.3",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check denominators, missing values and cross-block matching"
+    ],
+    "performed_checks": [
+      "There are 396 prospective ratios, 198 defined in block 1 and 183 in block 2. The exact product (r1−1)(r2−1)<0 holds 31+18+13+16=78 times among 183 repeat comparisons. No missing value contributes and retaining the FULL row preserves its observed accepted latency in both applicable contrasts. Shared captures preclude an independent-trials interpretation."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "07_exploratory_results.tex:35,53; export_tables.py:23–39; check.py groups by factor tuple",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0015"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction"
+  },
+  {
+    "object_id": "REP-OBJ-0016",
+    "domain": "Reproducibility",
+    "type": "empirical",
+    "title": "Within-placement hardware medians",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, §7.3 final paragraph",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Join hardware numerator, stratify within block, check medians and counts"
+    ],
+    "performed_checks": [
+      "Near 1.033696704/1.033953717, far 0.891498826/0.903529768, each with 45/42 pairs. Medians use all available pairings in each stratum, including settings observed in only the first block. Rounding yields the four stated values."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "07_exploratory_results.tex:55; evidence index:15; check.log placement rows",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0016"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction"
+  },
+  {
+    "object_id": "REP-OBJ-0017",
+    "domain": "Reproducibility",
+    "type": "specification",
+    "title": "Effective-count method and observed gates",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 21, 26, §§6.7, 8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Identify tail estimator and recalculate every released gate"
+    ],
+    "performed_checks": [
+      "For ordered latencies form the indicator L>Q̂. Sum consecutive positive even/odd autocorrelation pairs until first nonpositive pair; τraw=−1+2Σpairs, τ=max(1,τraw) for positive τraw, Neff=N/τ. All 354 deposited fractions positive, DEFINED, below 200,000 (range 1,001.58–133,725.76); both recorded gates FAIL. The fractions permit checking the conclusion, while ordered data are required to regenerate the inputs."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "06_methodology.tex:235; 08_discussion_conclusion.tex:6; stage18_pilot_tail_v1.py:100–175; observations.csv effective_count and two gate columns",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0017"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [
+      "REP-F-0003"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction (gate); static (estimator)"
+  },
+  {
+    "object_id": "REP-OBJ-0018",
+    "domain": "Reproducibility",
+    "type": "empirical",
+    "title": "Clock qualification and correction",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 26, §8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Resolve policy ID, observed windows, core limits, bounds and clock correction"
+    ],
+    "performed_checks": [
+      "The policies and final-terminal digest agree across files. Six widths per pair are endpoint differences: near 136–143 ns, far 252–380 ns. Four worker-role observations meet strict per-core thresholds with ten million deltas each. Strict pair pass near/fail far; both meet exploratory policy. No correction and no continuous-error guarantee are explicit."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "08_discussion_conclusion.tex:6; clock-qualification.json → clock_evidence; service-plan.json → clock_policy; receipt.json → final_terminal_sha256",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0018"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "reproduction (summary)"
+  },
+  {
+    "object_id": "REP-OBJ-0019",
+    "domain": "Reproducibility",
+    "type": "provenance",
+    "title": "Receipt, archive extraction and event-level repeatability",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 24, 26, §§7.1, 8 Data availability",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Trace release to receipt and independent original streams"
+    ],
+    "performed_checks": [
+      "Released receipt verifies a stopped prefix; same invocation, declaration SHA and terminal digest as associated inputs. raw_inverse_repeated=false and measurements_repeated=false. Archive extractor checks phase, row binding and accepted count before exporting. All 354 per-run raw primary streams/final report inputs for independent event-level replay are unavailable in the publication material."
+    ],
+    "coverage_status": "partial",
+    "verdict": "unresolved",
+    "evidence": [
+      {
+        "description": "receipt.json; retained_report.py:22–59,75–97; export_tables.py:42–60; D532 v1 custody terms",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0019"
+      }
+    ],
+    "limitations": [
+      {
+        "remaining_check": "Recompute per-run quantiles, dependence estimates and physical custody from original observations.",
+        "reason": "Stand-only custody and no stand access in this audit. The receipt is supplied evidence.",
+        "next_action": "Use approved custodian-mediated archive access and independent event-level analysis if authorized."
+      }
+    ],
+    "related_object_ids": [
+      "REP-OBJ-0006",
+      "REP-OBJ-0017"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "static"
+  },
+  {
+    "object_id": "REP-OBJ-0020",
+    "domain": "Reproducibility",
+    "type": "resources",
+    "title": "Hardware, roles, archive space and elapsed hours",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 16–18, 24, §§6.4–6.6 and 7.1",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Quantify repeats, concurrent CPU roles, time and resource scope"
+    ],
+    "performed_checks": [
+      "One stand, Intel Xeon E5-2667 v2, core pair 0/1 or 0/8, 16 CPUs requested for source pool. 354×6 s=2,124 s =0.590 h timed windows. Full-matrix estimate 40–60 elapsed hours, hard cap 96 h, service allocation 323,120 s. Paper gives no scoped mapping to that estimate."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "stand-planning-observation.json; D532 amendment lines 3,13; service-plan.json; prelaunch-estimate.json → scope and planning_range_hours",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0020"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [
+      "REP-F-0004"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "static"
+  },
+  {
+    "object_id": "REP-OBJ-0021",
+    "domain": "Reproducibility",
+    "type": "prospective",
+    "title": "H1/H2 precision families and replacement",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 9–13, 16–23, Tables 3–4, 8–10",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Distinguish required future controls from observed estimators/results"
+    ],
+    "performed_checks": [
+      "Full-rank model and two complete-block max-T families of 7 and 20, separate half-width gates and block replacement on invalidity are specified prospectively. Historical design sizes 20–30 blocks only after blinded precision sizing; later research margin ln(1.05) is explicitly distinguished. D532 has two exploratory blocks, six missing and no confirmatory family, fitted effect or released interval to reconstruct."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "dissertation.tex:60; 05_cost_model.tex:78–104; 06_methodology.tex:104–125,147–235,265–287; D532 v1 lines 17–29",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0021"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "description"
+  },
+  {
+    "object_id": "REP-OBJ-0022",
+    "domain": "Reproducibility",
+    "type": "prospective",
+    "title": "Held-out H3, sensitivity and extensions",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 13, 18, 21–23, 26, §§6.1, 6.6–6.10, 8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Recover split, candidate, tie rule, precision/failure and actual applicability"
+    ],
+    "performed_checks": [
+      "At load .50, six placement×working-set contexts, 10 candidates, min mean log p99.9 in training and a frozen tie order. Separate ≥12 training and ≥8 validation blocks, sizing over 270 unordered and 540 ordered comparisons, then 54 actual held-out contrasts. Protocol separates calibration, counters, half/double block sensitivity and Stages B/C. D532 has no eligible training or validation roles, separate counter study or extension results."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "06_methodology.tex:4–6,145,235–260,289–293; 08_discussion_conclusion.tex:8",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0022"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "description"
+  },
+  {
+    "object_id": "REP-OBJ-0023",
+    "domain": "Reproducibility",
+    "type": "applicability",
+    "title": "Code-package anonymity and venue",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 1 and audit manifest stage",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Determine whether reviewer-package anonymity checks apply"
+    ],
+    "performed_checks": [
+      "The assigned stage is a dissertation draft. No anonymous submission package is designated. No identity disclosure, repository anonymity certificate or venue-compliance determination follows."
+    ],
+    "coverage_status": "not_applicable",
+    "verdict": "not_applicable",
+    "evidence": [
+      {
+        "description": "manifest.md → stage, review_mode; no target venue or explicitly anonymous submission designated",
+        "artifact": "04_Reproducibility.md",
+        "locator": "#rep-obj-0023"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5d3a-7370-9ce4-5a23144e21be"
+    ],
+    "verification_level": "description"
+  }
+]

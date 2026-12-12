@@ -1,0 +1,224 @@
+[
+  {
+    "id": "LIT-F-0001",
+    "local_ids": [
+      "LIT-F-0001"
+    ],
+    "domain": "Literature",
+    "related_domains": [
+      "Practice",
+      "Narrative"
+    ],
+    "title": "Two queue studies explicitly varied topology in rows marked otherwise",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 5, Table 1, Preud’homme [19] and Morrison–Afek [16]",
+        "quote": "Top./OL"
+      }
+    ],
+    "problem": "Both rows show a dash for topology. BatchQueue §3/Figs. 6–7 deliberately contrasts two core pairs with and without shared L2. LCRQ Figs. 6–8 contrasts one processor with threads explicitly pinned across four and plots operation-latency CDFs.",
+    "evidence": [
+      {
+        "description": "Both rows show a dash for topology. BatchQueue §3/Figs. 6–7 deliberately contrasts two core pairs with and without shared L2. LCRQ Figs. 6–8 contrasts one processor with threads explicitly pinned across four and plots operation-latency CDFs.",
+        "source": "https://pages.saclay.inria.fr/gael.thomas/research/biblio/2010/preudhomme10sbac-batchqueue.pdf",
+        "locator": "BatchQueue §3, Figs. 6–7; Morrison and Afek Figs. 6–8",
+        "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+      },
+      {
+        "description": "Both rows show a dash for topology. BatchQueue §3/Figs. 6–7 deliberately contrasts two core pairs with and without shared L2. LCRQ Figs. 6–8 contrasts one processor with threads explicitly pinned across four and plots operation-latency CDFs.",
+        "source": "https://doi.org/10.1145/2442516.2442527",
+        "locator": "BatchQueue §3, Figs. 6–7; Morrison and Afek Figs. 6–8",
+        "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+      }
+    ],
+    "impact": "The comparison matrix understates earlier placement and latency-distribution evidence. Neither experiment supplies the scheduled-arrival FIFO p99.9 estimand, so the narrow joint gap survives.",
+    "recommendation": "Mark topology present for both. List operation-latency CDF for LCRQ and clarify whether Tail means a specified percentile threshold or any upper-tail distribution. Preserve the open-loop distinction.",
+    "closure_criterion": "Both topology entries agree with the source configurations, and the LCRQ response accurately distinguishes its operation CDF from end-to-end p99.9.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation"
+      }
+    ]
+  },
+  {
+    "id": "LIT-F-0002",
+    "local_ids": [
+      "LIT-F-0002"
+    ],
+    "domain": "Literature",
+    "related_domains": [
+      "Algorithms"
+    ],
+    "title": "Michael–Scott explicitly addresses node reuse",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 5, Table 1, Michael and Scott [14]",
+        "quote": "reclamation and tail latency outside scope"
+      }
+    ],
+    "problem": "The original §2 and Fig. 1 discuss safe reuse of dequeued nodes, implement a nonblocking free list and return the old dummy at D19. The row can be read as excluding reclamation entirely.",
+    "evidence": [
+      {
+        "description": "The original §2 and Fig. 1 discuss safe reuse of dequeued nodes, implement a nonblocking free list and return the old dummy at D19. The row can be read as excluding reclamation entirely.",
+        "source": "https://doi.org/10.1145/248052.248106",
+        "locator": "§2, Fig. 1 E1 and D19",
+        "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+      }
+    ],
+    "impact": "This erases a design distinction relevant to the dissertation’s fixed recycler. Arbitrary return to a general-purpose allocator and type-preserving reuse are different claims.",
+    "recommendation": "Describe free-list reuse under the original assumptions and specify which general reclamation or timing comparison is absent.",
+    "closure_criterion": "The cell acknowledges the original reuse discipline and accurately identifies the missing comparison.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation"
+      }
+    ]
+  },
+  {
+    "id": "LIT-F-0003",
+    "local_ids": [
+      "LIT-F-0003"
+    ],
+    "domain": "Literature",
+    "related_domains": [
+      "Practice",
+      "Narrative"
+    ],
+    "title": "A close SPSC latency study is missing from the comparison",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "supported",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 4–6, §§3.1–3.3 and Tables 1–2",
+        "quote": "closest latency-oriented study"
+      }
+    ],
+    "problem": "Maffione et al. compare Lamport and FastForward families, embedded and indirect payloads and producer/consumer operating regimes. §5.3 measures two-queue ping-pong using inverse transaction rate. It directly addresses SPSC latency and cache effects with single-item exchanges.",
+    "evidence": [
+      {
+        "description": "Maffione et al. compare Lamport and FastForward families, embedded and indirect payloads and producer/consumer operating regimes. §5.3 measures two-queue ping-pong using inverse transaction rate. It directly addresses SPSC latency and cache effects with single-item exchanges.",
+        "source": "https://doi.org/10.1002/spe.2675",
+        "locator": "§§2, 5.2–5.3, Fig. 20",
+        "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+      }
+    ],
+    "impact": "This is a closer comparator for the SPSC object and payload regime than the MPMC tail studies. It clarifies what measuring independently scheduled per-item p99.9 adds to earlier average round-trip costs. It supplies no priority counterexample or mandatory extra experiment.",
+    "recommendation": "Add the operating-regime and endpoint comparison alongside Torquati; retain RCQ as the item-tail comparator.",
+    "closure_criterion": "The discussion distinguishes the closest SPSC latency/cache comparison from both RCQ and the present endpoint and workload.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation"
+      }
+    ]
+  },
+  {
+    "id": "LIT-F-0004",
+    "local_ids": [
+      "LIT-F-0004"
+    ],
+    "domain": "Literature",
+    "related_domains": [
+      "Editorial"
+    ],
+    "title": "B-Queue is in issue 1",
+    "state": "open",
+    "severity": "noncritical",
+    "confidence": "confirmed",
+    "is_new_this_run": false,
+    "color": "yellow",
+    "locations": [
+      {
+        "artifact": "paper/dissertation.pdf",
+        "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 28, reference [25]; references.bib, wang2013bqueue",
+        "quote": "41(2):137–159"
+      }
+    ],
+    "problem": "Crossref’s Springer deposit and the first author’s publication list both specify volume 41, issue 1. The local first page confirms the title, volume, pages and 2013 issue year. Online-first was in 2012.",
+    "evidence": [
+      {
+        "description": "Crossref’s Springer deposit and the first author’s publication list both specify volume 41, issue 1. The local first page confirms the title, volume, pages and 2013 issue year. Online-first was in 2012.",
+        "source": "https://doi.org/10.1007/s10766-012-0213-x",
+        "locator": "Crossref message.issue and author publication list, IJPP 2013",
+        "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+      },
+      {
+        "description": "Crossref’s Springer deposit and the first author’s publication list both specify volume 41, issue 1. The local first page confirms the title, volume, pages and 2013 issue year. Online-first was in 2012.",
+        "source": "https://junchangwang.github.io/",
+        "locator": "Crossref message.issue and author publication list, IJPP 2013",
+        "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+      }
+    ],
+    "impact": "Only the issue locator is wrong. The DOI and pages identify the intended source.",
+    "recommendation": "Change number to 1 and rebuild the reference.",
+    "closure_criterion": "The compiled entry reads 41(1), 137–159, 2013.",
+    "verification_required": null,
+    "first_seen_run": "D532-20261206-210813",
+    "last_checked_run": "D532-20261206-210813",
+    "previous_ids": [],
+    "duplicate_of": null,
+    "resolution": null,
+    "history": [
+      {
+        "run_id": "D532-20261206-210813",
+        "date": "2026-12-06",
+        "event": "identified",
+        "from_state": null,
+        "to_state": "open",
+        "reason": "Initial audit of pinned dissertation"
+      }
+    ]
+  }
+]

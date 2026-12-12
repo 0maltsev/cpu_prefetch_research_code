@@ -1,0 +1,1216 @@
+[
+  {
+    "object_id": "EXP-OBJ-0001",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 1, queue literature",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 5, §3.3, 03_related_work.tex:27–47",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Determine if numerical results are imported and whether external controls fit this experiment."
+    ],
+    "performed_checks": [
+      "All ten rows name responses and coverage categories. No measured latency, throughput, or memory value enters D532. Strict/relaxed and MPMC designs change concurrency or semantics. External timing is therefore unsuitable as an H0 or software-off denominator."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "All ten rows name responses and coverage categories. No measured latency, throughput, or memory value enters D532. Strict/relaxed and MPMC designs change concurrency or semantics. External timing is therefore unsuitable as an H0 or software-off denominator.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0001"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0002",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 2, prefetch and tail literature",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 6, §3.3, 03_related_work.tex:56–71",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Classify all rows, comparisons and metrics."
+    ],
+    "performed_checks": [
+      "Luk/Mowry, Roth/Sohi, Lee et al., Xue et al. and Li et al. are compared by setting and factor coverage. The hardware proposals, linked application kernels and network-service latency use different measured paths. No numeric performance ranking is drawn."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Luk/Mowry, Roth/Sohi, Lee et al., Xue et al. and Li et al. are compared by setting and factor coverage. The hardware proposals, linked application kernels and network-service latency use different measured paths. No numeric performance ranking is drawn.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0002"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0003",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 3, operational symbols",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 10–11, §5.1, 05_cost_model.tex:10–27",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Separate observables, outcomes, and design constants."
+    ],
+    "performed_checks": [
+      "The table distinguishes time stamps, observed/latent time, measurement error, occupancy, factors, response and random effects. It contains definitions and units, with zero measured cells."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "The table distinguishes time stamps, observed/latent time, measurement error, occupancy, factors, response and random effects. It contains definitions and units, with zero measured cells.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0003"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0004",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 4, model terms",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 12, §5.3, 05_cost_model.tex:82 onward",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Identify any reported effect estimates and their scope."
+    ],
+    "performed_checks": [
+      "All ten rows classify fixed effects, joint terms, random effects or exploratory higher-order terms. None contains a fit or effect size. The HW-by-context terms describe planned averages across five packages. The two placement medians in §7.3 are a different statistic."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "All ten rows classify fixed effects, joint terms, random effects or exploratory higher-order terms. None contains a fit or effect size. The HW-by-context terms describe planned averages across five packages. The two placement medians in §7.3 are a different statistic.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0004"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0005",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 5, mandatory package comparison",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 13, §6.2, 06_methodology.tex:14–29",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check the object, comparator and sources of package differences."
+    ],
+    "performed_checks": [
+      "Across the eight properties, both use one producer, one consumer and C events. The linked sentinel, recycler, publication, lifetime and timed path change together. Torquati figures 3 and 6 are design references. A package contrast cannot isolate pointer dependence."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Across the eight properties, both use one producer, one consumer and C events. The linked sentinel, recycler, publication, lifetime and timed path change together. Torquati figures 3 and 6 are design references. A package contrast cannot isolate pointer dependence.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0005"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0006",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 6, allocation and first touch",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 14, §6.3, 06_methodology.tex:44–58",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check matched placement and what the control can support."
+    ],
+    "performed_checks": [
+      "Ring/control, linked/recycler, record pool, private producer and consumer samples, and schedule/manifest have explicit homes. Shared storage remains producer-home when the consumer moves. FAR couples cross-LLC, cross-NUMA and inter-socket travel. No individual contribution is identified."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Ring/control, linked/recycler, record pool, private producer and consumer samples, and schedule/manifest have explicit homes. Shared storage remains producer-home when the consumer moves. FAR couples cross-LLC, cross-NUMA and inter-socket travel. No individual contribution is identified.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0006"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0007",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 7, prefetch sites",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 15, §6.4, 06_methodology.tex:80–92",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Determine how well an ablation isolates a component."
+    ],
+    "performed_checks": [
+      "Five rows specify a preferred producer write-intent form with a read-oriented fallback, a ring consumer read-intent form, linked consumer one-hop, and the two no-hint targets (events and recycler). R1 and R2 each change two hint sites together. No result decomposes producer and consumer benefits."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Five rows specify a preferred producer write-intent form with a read-oriented fallback, a ring consumer read-intent form, linked consumer one-hop, and the two no-hint targets (events and recycler). R1 and R2 each change two hint sites together. No result decomposes producer and consumer benefits.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0007"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0008",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 8, seven H1 estimands",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 19, §6.7, 06_methodology.tex:164–181",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Reconcile all rows and whether tested."
+    ],
+    "performed_checks": [
+      "SW-R1/SW-R2 compare within-family software log differences, HQ contrasts the hardware effect with hints off, HS-R1/R2/L1 contrast the hardware effects of software policies, and R12 contrasts positive ring levels. Two + one + three + one = seven. No row is an observed §7 median."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "SW-R1/SW-R2 compare within-family software log differences, HQ contrasts the hardware effect with hints off, HS-R1/R2/L1 contrast the hardware effects of software policies, and R12 contrasts positive ring levels. Two + one + three + one = seven. No row is an observed §7 median.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0008"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0009",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 9, twenty H2 estimands",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 19–20, §6.7, 06_methodology.tex:191–220",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Reconcile axes, multiplicity and claimed interaction."
+    ],
+    "performed_checks": [
+      "All four effects H, R1, R2, L1 cross five operators P, W12, W23, A12, A23. Each operator averages the other two axes, producing 20 prespecified two-sided comparisons. D532 supplies four descriptive placement medians, with no simultaneous intervals for these 20 contrasts."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "All four effects H, R1, R2, L1 cross five operators P, W12, W23, A12, A23. Each operator averages the other two axes, producing 20 prespecified two-sided comparisons. D532 supplies four descriptive placement medians, with no simultaneous intervals for these 20 contrasts.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0009"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0010",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 10, failure classification",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 23, §6.9, 06_methodology.tex:274–285",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Compare five rules with the loss and missingness actually reported."
+    ],
+    "performed_checks": [
+      "Correctness and reconciliation failures invalidate. Reconciled FULL is retained, blocks zero-loss eligibility, and differs from effective-count failure. The D532 loss-bearing capture remains in both result summaries. Its six unscheduled-in-practice successors stay visibly uncollected."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Correctness and reconciliation failures invalidate. Reconciled FULL is retained, blocks zero-loss eligibility, and differs from effective-count failure. The D532 loss-bearing capture remains in both result summaries. Its six unscheduled-in-practice successors stay visibly uncollected.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0010"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0011",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 11, both block rows and all columns",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 24, §7.2, 07_exploratory_results.tex:13–25",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Recompute counts, medians, endpoints, units, rounding and local direction."
+    ],
+    "performed_checks": [
+      "Dividing integer ps by 10^6 gives block medians (0.606904, 1.8768905, 10.0202465) and (0.607495, 2.043704, 9.863953) µs. Ranges are 4.864146–28.162018 and 4.160768–2746.256766 µs. Both denominators and every displayed number agree. The ↓ headers are missing."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "Dividing integer ps by 10^6 gives block medians (0.606904, 1.8768905, 10.0202465) and (0.607495, 2.043704, 9.863953) µs. Ranges are 4.864146–28.162018 and 4.160768–2746.256766 µs. Both denominators and every displayed number agree. The ↓ headers are missing.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0011"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "EXP-OBJ-0016",
+      "EXP-OBJ-0017"
+    ],
+    "local_finding_ids": [
+      "EXP-F-0001"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0012",
+    "domain": "Practice",
+    "type": "table",
+    "title": "Table 12, four ratio rows and all columns",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, §7.3, 07_exploratory_results.tex:39–48",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Reconstruct all available, missing and repeated ratios and inspect header semantics."
+    ],
+    "performed_checks": [
+      "The four rows contain 90/84, 36/32, 36/33 and 36/34 pairs in blocks 1/2. Every median rounds as printed and opposite-side counts are 31/84, 18/32, 13/33 and 16/34. Each unavailable ratio corresponds to a missing observation. No best-method emphasis or implied common ranking. Block headers omit the directional ratio label."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "The four rows contain 90/84, 36/32, 36/33 and 36/34 pairs in blocks 1/2. Every median rounds as printed and opposite-side counts are 31/84, 18/32, 13/33 and 16/34. Each unavailable ratio corresponds to a missing observation. No best-method emphasis or implied common ranking. Block headers omit the directional ratio label.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0012"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "EXP-OBJ-0019",
+      "EXP-OBJ-0020",
+      "EXP-OBJ-0021",
+      "EXP-OBJ-0022",
+      "EXP-OBJ-0023"
+    ],
+    "local_finding_ids": [
+      "EXP-F-0001"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0013",
+    "domain": "Practice",
+    "type": "figure panel",
+    "title": "Figure 1, capture trajectories, one panel",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, §7.2, 07_exploratory_results.tex:27–32",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Verify all three series, units, transformation, loss marker, boundary, missing suffix, peak and legend."
+    ],
+    "performed_checks": [
+      "The source figure matches the release SHA. Accumulating its vector marker transforms for all 354 × 3 observations gives the CSV x coordinate and logarithmic ps-to-µs y coordinate to <0.00001 PDF point. Peak is 314, outlined loss is 353, split is 179.5 and hatching starts at 353.5. No observations lie beyond the limits. Pages 24–25 were inspected visually."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "The source figure matches the release SHA. Accumulating its vector marker transforms for all 354 × 3 observations gives the CSV x coordinate and logarithmic ps-to-µs y coordinate to <0.00001 PDF point. Peak is 314, outlined loss is 353, split is 179.5 and hatching starts at 353.5. No observations lie beyond the limits. Pages 24–25 were inspected visually.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0013"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "EXP-OBJ-0011",
+      "EXP-OBJ-0018"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0014",
+    "domain": "Practice",
+    "type": "experiment",
+    "title": "D532 planned matrix, prefix and selection",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 2, 7, 16, 24–26, §§4.1, 6.4, 7.1, 8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Reconcile design, order, inclusion, role, randomness and historical exclusions."
+    ],
+    "performed_checks": [
+      "All 360 run IDs and five-factor keys match the frozen declaration. Each block contains all 180 distinct planned settings. H1/H0 then H0/H1 each occupy 90 slots. Receipt binds the declaration; candidate 0 passed the pre-outcome node-pattern screen and earlier four captures were excluded by study ID. All 354 measured rows remain. The six blanks are all in block 2 H1."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "All 360 run IDs and five-factor keys match the frozen declaration. Each block contains all 180 distinct planned settings. H1/H0 then H0/H1 each occupy 90 slots. Receipt binds the declaration; candidate 0 passed the pre-outcome node-pattern screen and earlier four captures were excluded by study ID. All 354 measured rows remain. The six blanks are all in block 2 H1.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0014"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "EXP-OBJ-0015",
+      "EXP-OBJ-0028"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0015",
+    "domain": "Practice",
+    "type": "protocol",
+    "title": "Executed loads and rate provenance",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 16 and 24, §§6.4 and 7.1",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Match load labels and exposure to the executed source."
+    ],
+    "performed_checks": [
+      "L025, L050 and L075 specify 417642.75, 835285.5 and 1252928.25 events/s from the same descriptive Q16b minimum of 1670571. These are rates of scheduled arrivals and give different event counts in different seeds. They do not measure queue utilization or demonstrate a simultaneous loss-free service envelope."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "L025, L050 and L075 specify 417642.75, 835285.5 and 1252928.25 events/s from the same descriptive Q16b minimum of 1670571. These are rates of scheduled arrivals and give different event counts in different seeds. They do not measure queue utilization or demonstrate a simultaneous loss-free service envelope.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0015"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "REP-OBJ-0005"
+    ],
+    "local_finding_ids": [
+      "REP-F-0001"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0016",
+    "domain": "Practice",
+    "type": "protocol",
+    "title": "Capture quantile and equal weighting",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 7–9, 24, §§4.1–4.2, 7.1–7.2",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check population, window, dimensions, pooling, inclusion, rank and comparison preprocessing."
+    ],
+    "performed_checks": [
+      "Open logical arrival through consumer action and drain; one try per arrival, 5 s warmup excluded, 1 s arrival horizon. Rank ceil(pN) among accepted events, retain ties. Accepted N ranges 416414–1256056. Each run then contributes one percentile, equal weight despite different N. No training resolution, resizing or feature extractor applies."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Open logical arrival through consumer action and drain; one try per arrival, 5 s warmup excluded, 1 s arrival horizon. Rank ceil(pN) among accepted events, retain ties. Accepted N ranges 416414–1256056. Each run then contributes one percentile, equal weight despite different N. No training resolution, resizing or feature extractor applies.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0016"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0017",
+    "domain": "Practice",
+    "type": "result",
+    "title": "Loss stop and denominators",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 24, §7.1 and p. 26, §8, 07_exploratory_results.tex:7",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Verify each count identity, endpoint, percent, inclusion and claim."
+    ],
+    "performed_checks": [
+      "Every offer count equals accepted plus FULL in each measured row. Totals 295299109 and 295298347 differ by 762. Ordinal 353 has 835799 offers, 835037 accepted, 17.298764 µs accepted p99.9 and 0.0911702455% FULL. Its two matched numerator comparisons use ordinals 237 and 320. This single stopping capture supplies no treatment loss-rate estimate."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Every offer count equals accepted plus FULL in each measured row. Totals 295299109 and 295298347 differ by 762. Ordinal 353 has 835799 offers, 835037 accepted, 17.298764 µs accepted p99.9 and 0.0911702455% FULL. Its two matched numerator comparisons use ordinals 237 and 320. This single stopping capture supplies no treatment loss-rate estimate.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0017"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0018",
+    "domain": "Practice",
+    "type": "result",
+    "title": "Repeated extreme and maximum",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1, 24, 26, abstract, §§7.2 and 8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Match the settings, both accepted samples, maximum and contrast with loss event."
+    ],
+    "performed_checks": [
+      "Ordinals 11 and 314 share H1/R1/FAR/LLC/L050, each with zero FULL. Their offered counts are 837433 and 834757, their p99.9 values 12.141475 and 2746.256766 µs, a 226.188-fold ratio. Ordinal 314 is the overall maximum. This supports an existence example under different block realizations only."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Ordinals 11 and 314 share H1/R1/FAR/LLC/L050, each with zero FULL. Their offered counts are 837433 and 834757, their p99.9 values 12.141475 and 2746.256766 µs, a 226.188-fold ratio. Ordinal 314 is the overall maximum. This supports an existence example under different block realizations only.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0018"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0019",
+    "domain": "Practice",
+    "type": "comparison",
+    "title": "H1/H0 whole-plot hardware contrast",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 16, 24–25, §7.3, Table 12 row 1",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check baseline intervention, paired keys, ratio direction, medians and replication."
+    ],
+    "performed_checks": [
+      "Changed/default within an identical package and P/W/A in the same block yields medians 0.987851 and 0.975583. There are 31 reversals over 84 repeated keys. Hardware changes en bloc, with elapsed-time and run-history exposures. The mask and meanings of the numerator need an experimental description."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "Changed/default within an identical package and P/W/A in the same block yields medians 0.987851 and 0.975583. There are 31 reversals over 84 repeated keys. Hardware changes en bloc, with elapsed-time and run-history exposures. The mask and meanings of the numerator need an experimental description.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0019"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "REP-OBJ-0004"
+    ],
+    "local_finding_ids": [
+      "REP-F-0002"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0020",
+    "domain": "Practice",
+    "type": "comparison",
+    "title": "R1/R0 within-family ring contrast",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 15, 24–25, §7.3, Table 12 row 2",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check direction, comparable inputs, observations and isolation."
+    ],
+    "performed_checks": [
+      "Same H/P/W/A and ring, both producer and consumer one-line hints versus off. Median 0.978093 and 0.995481, with 18/32 reversals. Neither median establishes a speed advantage. Same offered count within each valid pair supports matching of source exposure."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Same H/P/W/A and ring, both producer and consumer one-line hints versus off. Median 0.978093 and 0.995481, with 18/32 reversals. Neither median establishes a speed advantage. Same offered count within each valid pair supports matching of source exposure.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0020"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0021",
+    "domain": "Practice",
+    "type": "comparison",
+    "title": "R2/R0 within-family ring contrast",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 15, 25, §7.3, Table 12 row 3",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check calibration, matching, direction and realized treatment scope."
+    ],
+    "performed_checks": [
+      "At fixed H/P/W/A, medians 1.004727 and 1.014456; 13/33 reversals. Inherited calibration had raw one line before the two-line minimum in every context. Data describe the R2 two-line policy applied to both workers."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "At fixed H/P/W/A, medians 1.004727 and 1.014456; 13/33 reversals. Inherited calibration had raw one line before the two-line minimum in every context. Data describe the R2 two-line policy applied to both workers.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0021"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "ALG-OBJ-0011"
+    ],
+    "local_finding_ids": [
+      "ALG-F-0004"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0022",
+    "domain": "Practice",
+    "type": "comparison",
+    "title": "L1/L0 within-family linked contrast",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 15, 25, §7.3, Table 12 row 4",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check matching, target, ratios and counterfactual."
+    ],
+    "performed_checks": [
+      "Same H/P/W/A and linked-plus-recycler package; one acquired successor hint versus off. Medians 1.018735 and 1.016608, 16/34 reversals. Neither event records nor the recycler are hint targets. These timings do not identify pure pointer-chase costs."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Same H/P/W/A and linked-plus-recycler package; one acquired successor hint versus off. Medians 1.018735 and 1.016608, 16/34 reversals. Neither event records nor the recycler are hint targets. These timings do not identify pure pointer-chase costs.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0022"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0023",
+    "domain": "Practice",
+    "type": "result",
+    "title": "Matched directions and magnitude sensitivity",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1, 25–26, abstract, §§7.3 and 8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Compare exact rather than rounded ratios, dependencies, threshold sensitivity."
+    ],
+    "performed_checks": [
+      "No ties at one among the 183 repeated keys. The strict sign-product rule yields 78 crossings. Exact interval [20/21,21/20] classifies them into 40 that cross both limits, 10 inside both times and 28 with one inside. Numerator and comparator runs recur across families. These are dependent descriptive counts."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "No ties at one among the 183 repeated keys. The strict sign-product rule yields 78 crossings. Exact interval [20/21,21/20] classifies them into 40 that cross both limits, 10 inside both times and 28 with one inside. Numerator and comparator runs recur across families. These are dependent descriptive counts.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0023"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "EXP-OBJ-0019",
+      "EXP-OBJ-0020",
+      "EXP-OBJ-0021",
+      "EXP-OBJ-0022"
+    ],
+    "local_finding_ids": [
+      "EXP-F-0002"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0024",
+    "domain": "Practice",
+    "type": "result",
+    "title": "Hardware by placement on common support",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 25, §7.3 final paragraph, 07_exploratory_results.tex:55",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Compute both available-case and shared-key medians, test scope of interaction language."
+    ],
+    "performed_checks": [
+      "NEAR available 1.033697 (45) and 1.033954 (42), common block-1 1.034179 (42). FAR available 0.891499 (45) and 0.903530 (42), common block-1 0.872244 (42). Holding keys constant changes far magnitude but preserves the near-above/far-below-one ordering. Whole plots, missingness and clocks preclude an inferred interaction."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "NEAR available 1.033697 (45) and 1.033954 (42), common block-1 1.034179 (42). FAR available 0.891499 (45) and 0.903530 (42), common block-1 0.872244 (42). Holding keys constant changes far magnitude but preserves the near-above/far-below-one ordering. Whole plots, missingness and clocks preclude an inferred interaction.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0024"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "EXP-OBJ-0019",
+      "EXP-OBJ-0026"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0025",
+    "domain": "Practice",
+    "type": "result",
+    "title": "Primary effective counts and uncertainty",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1, 21, 26, §§6.7 and 8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check sample-size definition, effective counts, thresholds and claim about precision."
+    ],
+    "performed_checks": [
+      "All 354 estimates are defined exact fractions. Range approximately 1001.58 (ordinal 213) to 133725.76 (15), all below 200000; both primary and measurement estimability gates FAIL in every observed row. The count of accepted events alone would incorrectly pass the threshold. No event bootstrap, CI or p-value was reported for these descriptive ratios."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "All 354 estimates are defined exact fractions. Range approximately 1001.58 (ordinal 213) to 133725.76 (15), all below 200000; both primary and measurement estimability gates FAIL in every observed row. The count of accepted events alone would incorrectly pass the threshold. No event bootstrap, CI or p-value was reported for these descriptive ratios.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0025"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0026",
+    "domain": "Practice",
+    "type": "result",
+    "title": "Clock-policy scope by direction and placement",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 26, §8, 08_discussion_conclusion.tex:6",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check measured window widths, flags, policy, adjustment and scope of statement."
+    ],
+    "performed_checks": [
+      "Six near widths 137,136,137 and 142,143,142 ns. Six far widths 340,334,252 and 335,372,380 ns. Near passes strict and selected checks; far passes only selected cross-core bounds. All four role-by-placement per-core checks pass strict. File records prior outcome-informed policy, no correction, no continuous latency-error guarantee."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Six near widths 137,136,137 and 142,143,142 ns. Six far widths 340,334,252 and 335,372,380 ns. Near passes strict and selected checks; far passes only selected cross-core bounds. All four role-by-placement per-core checks pass strict. File records prior outcome-informed policy, no correction, no continuous latency-error guarantee.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0026"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0027",
+    "domain": "Practice",
+    "type": "protocol",
+    "title": "Independence, repetition and prospective inference",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 12, 16, 19–23, §§5.3, 6.4, 6.7–6.9",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check level of randomization, family sizes, weighting, clustering, uncertainty and feasibility."
+    ],
+    "performed_checks": [
+      "Single-capture percentiles yield one response each. Hardware is randomized at whole-plot level, seeds and temporal block are shared, and complete-block max-T preserves dependencies. Planned 20–30 complete blocks give 3600–5400 runs for H1/H2 only if precision gates pass. Two exploratory blocks including one incomplete cannot supply this design."
+    ],
+    "coverage_status": "checked",
+    "verdict": "issue_found",
+    "evidence": [
+      {
+        "description": "Single-capture percentiles yield one response each. Hardware is randomized at whole-plot level, seeds and temporal block are shared, and complete-block max-T preserves dependencies. Planned 20–30 complete blocks give 3600–5400 runs for H1/H2 only if precision gates pass. Two exploratory blocks including one incomplete cannot supply this design.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0027"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "TH-OBJ-0014"
+    ],
+    "local_finding_ids": [
+      "TH-F-0003"
+    ],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0028",
+    "domain": "Practice",
+    "type": "protocol",
+    "title": "H3 selection and held-out information boundary",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 2, 10, 21–22, 26, §§4.4, 6.8 and 8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Check availability of training and validation, tuning, candidate multiplicity, inference."
+    ],
+    "performed_checks": [
+      "Six half-load contexts × 45 unordered candidate pairs = 270 training comparisons. Six × ten × nine = 540 sizing comparisons; six × nine = 54 reported post-selection. Training and validation roles are prespecified with ordered unsealing. Frozen D532 role EXPLORATORY_DEMO and final receipt formal_d402_credit=false supply neither. No held-out performance or leakage inference from D532."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Six half-load contexts × 45 unordered candidate pairs = 270 training comparisons. Six × ten × nine = 540 sizing comparisons; six × nine = 54 reported post-selection. Training and validation roles are prespecified with ordered unsealing. Frozen D532 role EXPLORATORY_DEMO and final receipt formal_d402_credit=false supply neither. No held-out performance or leakage inference from D532.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0028"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0029",
+    "domain": "Practice",
+    "type": "provenance",
+    "title": "External protocol descriptors, RCQ",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1–5, §§1, 2.1, 3.1 and Table 1, dissertation.tex:48, 02_background.tex:10, 03_related_work.tex:8,46",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Verify external p99.9 metric at every appearance and compare operation, wait and task endpoints and load generation."
+    ],
+    "performed_checks": [
+      "I read the author-uploaded TOPC journal text. In §7.2.4 the producer waits for a completion signal. In §7.2.5 variable NOPs before enqueue or after dequeue create rate imbalance. Fig. 8 (p. 16:29) measures operation p99.9, Fig. 9(b,d) (p. 16:30) measures closed-system task p99.9, and §7.2.7 and Fig. 10 (p. 16:31) compare open-system wait and closed-system task tails. These support the dissertation’s protocol description. D532 uses an externally scheduled arrival-to-action endpoint and imports no RCQ latency value."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "I read the author-uploaded TOPC journal text. In §7.2.4 the producer waits for a completion signal. In §7.2.5 variable NOPs before enqueue or after dequeue create rate imbalance. Fig. 8 (p. 16:29) measures operation p99.9, Fig. 9(b,d) (p. 16:30) measures closed-system task p99.9, and §7.2.7 and Fig. 10 (p. 16:31) compare open-system wait and closed-system task tails. These support the dissertation’s protocol description. D532 uses an externally scheduled arrival-to-action endpoint and imports no RCQ latency value.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0029"
+      },
+      {
+        "description": "Kappes and Anastasiadis, ACM Transactions on Parallel Computing 9(4), article 16, December 2022. Author-uploaded journal full text accessed 6 December 2026.",
+        "artifact": "https://www.researchgate.net/publication/364150133_A_Family_of_Relaxed_Concurrent_Queues_for_Low-latency_Operations_and_Item_Transfers",
+        "locator": "§§7.2.4–7.2.7, Figs. 8–10, pp. 16:27–16:31. Closed-task endpoint is explicit in the Fig. 9 caption and §7.2.6."
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "LIT-OBJ-0008",
+      "LIT-OBJ-0073",
+      "LIT-OBJ-0094"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0030",
+    "domain": "Practice",
+    "type": "provenance",
+    "title": "External protocol descriptors, NBLFQ",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "p. 4, §3.1, Table 1 p. 5, 03_related_work.tex:8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Verify four architectures and metric scope against the primary evaluation."
+    ],
+    "performed_checks": [
+      "The author manuscript Experimental testbed lists henri, william, adastra, pyxis; Figs. 4–7 report queue throughput and Figs. 8–11 median communication latency. Four means four machine platforms, including two Intel systems. No published latency value is copied into D532."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "The author manuscript Experimental testbed lists henri, william, adastra, pyxis; Figs. 4–7 report queue throughput and Figs. 8–11 median communication latency. Four means four machine platforms, including two Intel systems. No published latency value is copied into D532.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0030"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0031",
+    "domain": "Practice",
+    "type": "provenance",
+    "title": "External protocol descriptors, Li et al.",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1, 5–6, §§1, 3.3, Table 2, 03_related_work.tex:18",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Verify median/p99.9 open-loop claim and transfer limits."
+    ],
+    "performed_checks": [
+      "Tales of the Tail, abstract and experimental setup, reports median and p99.9 networked-service latencies under open-loop Poisson requests. The endpoints include network/service work and differ from D532 consumer action completion. No original numeric service latency enters this experiment."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Tales of the Tail, abstract and experimental setup, reports median and p99.9 networked-service latencies under open-loop Poisson requests. The endpoints include network/service work and differ from D532 consumer action completion. No original numeric service latency enters this experiment.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0031"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  },
+  {
+    "object_id": "EXP-OBJ-0032",
+    "domain": "Practice",
+    "type": "interpretation",
+    "title": "Abstract, RQ1–3, discussion and exploratory boundaries",
+    "locations": [
+      {
+        "artifact": "dissertation.pdf",
+        "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+        "locator": "pp. 1–2, 24–26, abstract, end of introduction, §§7–8",
+        "quote": null
+      }
+    ],
+    "required_checks": [
+      "Map all result-bearing conclusions and planned/omitted experiments to admissible claims."
+    ],
+    "performed_checks": [
+      "Loss-free tails can differ greatly at one repeated setting; the four observed ratios and placement summaries vary within the stopped prefix. No component attribution, superiority, equivalence, stable loss rate, population interaction or validated policy follows. Stages B/C, pure worker-site ablations, counters, held-out rule and 27 formal contrasts are prospective. The conclusion respects these boundaries."
+    ],
+    "coverage_status": "checked",
+    "verdict": "no_issue_found",
+    "evidence": [
+      {
+        "description": "Loss-free tails can differ greatly at one repeated setting; the four observed ratios and placement summaries vary within the stopped prefix. No component attribution, superiority, equivalence, stable loss rate, population interaction or validated policy follows. Stages B/C, pure worker-site ablations, counters, held-out rule and 27 formal contrasts are prospective. The conclusion respects these boundaries.",
+        "artifact": "03_Practice.md",
+        "locator": "EXP-OBJ-0032"
+      }
+    ],
+    "limitations": [],
+    "related_object_ids": [
+      "EXP-OBJ-0017",
+      "EXP-OBJ-0018",
+      "EXP-OBJ-0023",
+      "EXP-OBJ-0024",
+      "EXP-OBJ-0025",
+      "EXP-OBJ-0026",
+      "EXP-OBJ-0028"
+    ],
+    "local_finding_ids": [],
+    "issue_ids": [],
+    "reviewed_by": [
+      "01a24c8b-5f38-7c10-8f0c-8084c0ad82fe"
+    ]
+  }
+]

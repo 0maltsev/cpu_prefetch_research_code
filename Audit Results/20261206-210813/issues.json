@@ -1,0 +1,3324 @@
+{
+  "instruction_source": "https://github.com/iamalexkorotin/ToughAIPaperReviewer/tree/04adaedb1e4279763af529e9054e1eceb86c35c0",
+  "audit_status": "partial",
+  "objects_file": "objects.json",
+  "acceptance_file": "acceptance.md",
+  "run_id": "D532-20261206-210813",
+  "review_mode": "initial",
+  "paper_id": "D532-dissertation",
+  "paper_version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+  "previous_run_ids": [],
+  "comparison_scope": "Initial review of empirical edition; original protocol revision notes provide context only.",
+  "issues": [
+    {
+      "id": "ISSUE-0001",
+      "local_ids": [
+        "TH-F-0001"
+      ],
+      "domain": "Theory",
+      "related_domains": [
+        "Algorithms",
+        "Notation",
+        "Reproducibility"
+      ],
+      "title": "A successful acquire cannot always linearize removal under the stated FULL semantics",
+      "state": "open",
+      "severity": "critical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "red",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 8, 13–14, 22, Bounded FIFO removal and FULL refinement (§§4.2, 6.2, 6.9)",
+          "quote": "removal/linearization"
+        },
+        {
+          "artifact": "paper/sections/04_problem_formulation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 22–40",
+          "quote": null
+        }
+      ],
+      "problem": "The stated removal point and strict bounded-FIFO FULL semantics cannot both hold in every allowed interleaving.",
+      "evidence": [
+        {
+          "description": "Fill C slots, let the consumer observe the head and pause before capacity release, then invoke a producer. Its FULL occurs entirely after the claimed removal. Abstract occupancy would then be C−1. The source tests explicitly expect FULL in this interval for both packages.",
+          "source": "tests/queue_model_test.cpp",
+          "locator": "265–288 and 320–346; docs/QUEUE_CORRECTNESS.md:42–45, 87–89, 99–116; ring_spsc.hpp:244–256; linked_spsc.hpp:221–243",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        }
+      ],
+      "impact": "The central queue correctness contract and interpretation of the removal timestamp need a consistent refinement. The count of observed FULL returns and the total f−a duration still have operational meanings.",
+      "recommendation": "Name d the successful observation boundary. Give a capacity-consistent dequeue linearization proof (e.g. analyze clearing/return publication) or explicitly define a different abstract try-FIFO with temporary reservations and its FULL rule.",
+      "closure_criterion": "The same revised sequential specification validates the full-queue pause interleaving for both packages and explains what residence and occupancy measure.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "TH-OBJ-0002"
+      ],
+      "proof": "Fill C slots, let the consumer observe the head and pause before capacity release, then invoke a producer. Its FULL occurs entirely after the claimed removal. Abstract occupancy would then be C−1. The source tests explicitly expect FULL in this interval for both packages.",
+      "locator": "pp. 8, 13–14, 22, Bounded FIFO removal and FULL refinement (§§4.2, 6.2, 6.9)",
+      "fix": "Name d the successful observation boundary. Give a capacity-consistent dequeue linearization proof (e.g. analyze clearing/return publication) or explicitly define a different abstract try-FIFO with temporary reservations and its FULL rule.",
+      "closure": "The same revised sequential specification validates the full-queue pause interleaving for both packages and explains what residence and occupancy measure."
+    },
+    {
+      "id": "ISSUE-0002",
+      "local_ids": [
+        "TH-F-0002",
+        "ALG-F-0001"
+      ],
+      "domain": "Theory",
+      "related_domains": [
+        "Algorithms",
+        "Practice",
+        "Reproducibility"
+      ],
+      "title": "The H3 upper-limit root uses the opposite bootstrap tail",
+      "state": "open",
+      "severity": "critical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "red",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 22, H3 one-sided upper limits (§6.8)",
+          "quote": "Each upper limit is"
+        },
+        {
+          "artifact": "paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 258",
+          "quote": null
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "PDF and printed page 22 §6.8",
+          "quote": "Each upper limit"
+        }
+      ],
+      "problem": "The centered one-sided statistic in §6.8 does not invert the event for a simultaneous upper confidence bound unless an additional distributional argument is supplied.",
+      "evidence": [
+        {
+          "description": "D≤Dhat+c s requires max(D−Dhat)/s≤c; the printed root uses max(D*−Dhat)/s. With eight validation blocks and paired log differences (−1,0,…,0), exact empirical resampling gives unscaled 95% critical increments 1/8 versus 1/4. Replicating the contrast across the selected family preserves the discrepancy.",
+          "source": "src/analysis/analysis.cpp",
+          "locator": "598–631 and 1688; protocol/2.0.0-pre.3/EXPERIMENT_IMPLEMENTATION_SPEC.md:409; check.py exact Binomial calculation",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        },
+        {
+          "description": "With eight validation blocks having paired differences [1,1,1,1,1,1,1,0], the resampled number of zeros K is Binomial(8,1/8). Dhat*−Dhat=(1−K)/8. Its exact .95 percentile is 1/8, versus 1/4 for its negative. A common positive standard error cancels in the endpoint increment. Identical coordinates give the same maximum in higher dimension. This is a counterexample to interchangeability, not an estimate of actual D532 coverage. The 540-member sizing set contains reverse pairs; the selected 54 need not.",
+          "source": "02_Algorithms.md",
+          "locator": "ALG-OBJ-0024 and ALG-F-0001",
+          "version": "D532-20261206-210813"
+        }
+      ],
+      "impact": "The signed choice changes an upper endpoint used for prospective noninferiority. A symmetric large-sample limit can justify first-order agreement but supplies no finite-sample sign identity. D532 issued no H3 recommendation.",
+      "recommendation": "Calibrate max(Dhat−D*)/s for centered-error upper-limit inversion, or specify and justify the intended simultaneous percentile construction and regime. Update the versioned analysis before validation.",
+      "closure_criterion": "A skewed-block regression distinguishes the orientations, coverage assumptions are stated, and the published formula, code and gate agree for the selected 54.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "TH-OBJ-0053",
+        "ALG-OBJ-0024"
+      ],
+      "proof": "D≤Dhat+c s requires max(D−Dhat)/s≤c; the printed root uses max(D*−Dhat)/s. With eight validation blocks and paired log differences (−1,0,…,0), exact empirical resampling gives unscaled 95% critical increments 1/8 versus 1/4. Replicating the contrast across the selected family preserves the discrepancy.",
+      "locator": "pp. 22, H3 one-sided upper limits (§6.8)",
+      "fix": "Calibrate max(Dhat−D*)/s for centered-error upper-limit inversion, or specify and justify the intended simultaneous percentile construction and regime. Update the versioned analysis before validation.",
+      "closure": "A skewed-block regression distinguishes the orientations, coverage assumptions are stated, and the published formula, code and gate agree for the selected 54."
+    },
+    {
+      "id": "ISSUE-0003",
+      "local_ids": [
+        "TH-F-0003"
+      ],
+      "domain": "Theory",
+      "related_domains": [
+        "Algorithms",
+        "Practice"
+      ],
+      "title": "Runs in the same whole plot are not marginally independent",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 12, 19–20, Replication and block covariance (Eq. 18; §6.7)",
+          "quote": "The run is the independent unit."
+        },
+        {
+          "artifact": "paper/sections/05_cost_model.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 96–104",
+          "quote": null
+        }
+      ],
+      "problem": "The text conflates one run-level response with the independent cluster in the proposed model.",
+      "evidence": [
+        {
+          "description": "Under Eq. 18 even with independent random effects, Var(v)+Var(g) enters the covariance between two runs in the same block and hardware plot.",
+          "source": "paper/dissertation.pdf",
+          "locator": "p. 12 Eq. 18 and p. 20 bootstrap step 1",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "A reader could use the number of cells as independent replication. The specified cluster bootstrap already preserves whole blocks.",
+      "recommendation": "Call the run the response unit, hardware state a whole-plot treatment, and temporal block the resampling unit; state the between-block independence or exchangeability condition.",
+      "closure_criterion": "Both declarations of run independence are reconciled with Eq. 18 and the stated cluster resampling.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "TH-OBJ-0014",
+        "EXP-OBJ-0027"
+      ],
+      "proof": "Under Eq. 18 even with independent random effects, Var(v)+Var(g) enters the covariance between two runs in the same block and hardware plot.",
+      "locator": "pp. 12, 19–20, Replication and block covariance (Eq. 18; §6.7)",
+      "fix": "Call the run the response unit, hardware state a whole-plot treatment, and temporal block the resampling unit; state the between-block independence or exchangeability condition.",
+      "closure": "Both declarations of run independence are reconciled with Eq. 18 and the stated cluster resampling."
+    },
+    {
+      "id": "ISSUE-0004",
+      "local_ids": [
+        "TH-F-0004"
+      ],
+      "domain": "Theory",
+      "related_domains": [
+        "Algorithms",
+        "Notation"
+      ],
+      "title": "Dequeue service may begin before publication",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 8, Timestamp partition and overlapping diagnostics (Eqs. 4–8)",
+          "quote": "dequeue service and the consumer action are nested within the post-publication path"
+        },
+        {
+          "artifact": "paper/sections/04_problem_formulation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 24–40",
+          "quote": null
+        }
+      ],
+      "problem": "A successful dequeue invocation can precede publication, even though its successful observation follows publication.",
+      "evidence": [
+        {
+          "description": "Take v=2,p=3,d=4,r=5,f=6. Invocation-to-response overlaps publication. This schedule respects all causal operation boundaries.",
+          "source": "paper/dissertation.pdf",
+          "locator": "p. 8 Eqs. 4–8 and the following paragraph",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "The three-term elapsed-time identity survives; nesting cannot justify attributing the entire dequeue call to post-publication work.",
+      "recommendation": "State that dequeue service can overlap admission or straddle residence and delivery; only action is confined to delivery.",
+      "closure_criterion": "The wording permits v<p<d and still excludes double counting.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "TH-OBJ-0007"
+      ],
+      "proof": "Take v=2,p=3,d=4,r=5,f=6. Invocation-to-response overlaps publication. This schedule respects all causal operation boundaries.",
+      "locator": "pp. 8, Timestamp partition and overlapping diagnostics (Eqs. 4–8)",
+      "fix": "State that dequeue service can overlap admission or straddle residence and delivery; only action is confined to delivery.",
+      "closure": "The wording permits v<p<d and still excludes double counting."
+    },
+    {
+      "id": "ISSUE-0005",
+      "local_ids": [
+        "TH-F-0005"
+      ],
+      "domain": "Theory",
+      "related_domains": [
+        "Algorithms",
+        "Notation"
+      ],
+      "title": "The mechanism function has already been determined by the elapsed-time identity",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 11, Mechanism map (Eqs. 15–16)",
+          "quote": "G is not additive"
+        },
+        {
+          "artifact": "paper/sections/05_cost_model.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 31–45",
+          "quote": null
+        }
+      ],
+      "problem": "Eq. 16 uses the realized three D intervals as inputs to a non-additive explanation of their exact sum.",
+      "evidence": [
+        {
+          "description": "On feasible data Eq. 8 fixes G(x,y,z,Z;…) = x+y+z. Different counter values at fixed elapsed components cannot change that value.",
+          "source": "paper/dissertation.pdf",
+          "locator": "pp. 8, 11 Eqs. 8, 15–16",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "The displayed mechanism model adds no identifiable relationship. The warning about counting simultaneous hardware events remains correct.",
+      "recommendation": "Retain Eq. 8 and use a qualitative map from mechanism markers to the three subintervals, or write a properly conditioned component model.",
+      "closure_criterion": "The model distinguishes nonadditive hardware mechanisms from additive realized times, without redundant inputs.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "TH-OBJ-0011"
+      ],
+      "proof": "On feasible data Eq. 8 fixes G(x,y,z,Z;…) = x+y+z. Different counter values at fixed elapsed components cannot change that value.",
+      "locator": "pp. 11, Mechanism map (Eqs. 15–16)",
+      "fix": "Retain Eq. 8 and use a qualitative map from mechanism markers to the three subintervals, or write a properly conditioned component model.",
+      "closure": "The model distinguishes nonadditive hardware mechanisms from additive realized times, without redundant inputs."
+    },
+    {
+      "id": "ISSUE-0006",
+      "local_ids": [
+        "TH-F-0006"
+      ],
+      "domain": "Theory",
+      "related_domains": [
+        "Algorithms",
+        "Notation"
+      ],
+      "title": "The quarter-cap rule also permits a zero R2 distance",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 11, 15, Lookahead calibration and cap (Eqs. 17, 19; Table 7)",
+          "quote": "collapses d2 to d1"
+        },
+        {
+          "artifact": "paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 75–100",
+          "quote": null
+        }
+      ],
+      "problem": "The written ineligibility test describes only equality to d₁, although the rounded cap can be even smaller.",
+      "evidence": [
+        {
+          "description": "For d₁=8 and C=16 the floor multiplier is zero; d₂=0 regardless of calibration. At C=32 it is one, and C≥64 is needed to admit two lines.",
+          "source": "src/calibration/calibration.cpp",
+          "locator": "875–879; PDF p. 15 Eq. 19",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        }
+      ],
+      "impact": "The implementation rejects this case. The printed rule alone could let a putative latency-matched policy point at the current slot. No actual D532 cell is asserted to have this fault.",
+      "recommendation": "Require floor(C/(4d₁))≥2, equivalently C≥8d₁, as a precondition for a feasible R2 cell.",
+      "closure_criterion": "The formula, precondition and revision/ineligibility rule cover cap multipliers zero and one.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "TH-OBJ-0012"
+      ],
+      "proof": "For d₁=8 and C=16 the floor multiplier is zero; d₂=0 regardless of calibration. At C=32 it is one, and C≥64 is needed to admit two lines.",
+      "locator": "pp. 11, 15, Lookahead calibration and cap (Eqs. 17, 19; Table 7)",
+      "fix": "Require floor(C/(4d₁))≥2, equivalently C≥8d₁, as a precondition for a feasible R2 cell.",
+      "closure": "The formula, precondition and revision/ineligibility rule cover cap multipliers zero and one."
+    },
+    {
+      "id": "ISSUE-0007",
+      "local_ids": [
+        "REP-F-0001",
+        "TH-F-0007",
+        "ALG-F-0003"
+      ],
+      "domain": "Reproducibility",
+      "related_domains": [
+        "Algorithms",
+        "Practice",
+        "Theory"
+      ],
+      "title": "Identify the calibration that supplied the three executed loads",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 16, 24, §§6.4 and 7.1",
+          "quote": "of the calibration reference"
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 16, 24, Service reference and nominal loads (§§6.4, 7.1)",
+          "quote": "of the calibration reference"
+        },
+        {
+          "artifact": "paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 102–109",
+          "quote": null
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "PDF and printed page 24 §7.1 and 16 §6.4",
+          "quote": "of the calibration reference"
+        },
+        {
+          "artifact": "paper/sections/07_exploratory_results.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 5",
+          "quote": null
+        }
+      ],
+      "problem": "Section 7 gives fractions of a reference without identifying its estimator or value. Section 6 describes a historical one-sided 95% lower confidence bound.",
+      "evidence": [
+        {
+          "description": "The frozen Q16b output labels the reference DESCRIPTIVE_OBSERVED_MINIMUM, uses two one-second runs per cell, disclaims a tolerance guarantee and gives 1,670,571 events/s. All 72 declared schedule rates agree with its three base rates.",
+          "source": "config/stage17/d310-s180-blueprint-v1.json → calibration_freeze.path → outputs.q16b; config/stage18/candidates/demo360-d532-20261205/declaration.json → schedules[].nominal_rate_events_per_second",
+          "locator": "config/stage17/d310-s180-blueprint-v1.json → calibration_freeze.path → outputs.q16b; config/stage18/candidates/demo360-d532-20261205/declaration.json → schedules[].nominal_rate_events_per_second",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        },
+        {
+          "description": "The approved scoped reference is the observed minimum 1,670,571 events/s. The accepted amendment explicitly removes the old 95/95 capacity qualification and the advance matrix loss-free guarantee.",
+          "source": "docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-FIXED-LOAD-OBSERVED-LOSS-v1.md",
+          "locator": "14–36, 54–56; compare dissertation.pdf pp. 16, 24",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        },
+        {
+          "description": "D389 fixed-load amendment lines 16–29 explicitly disclaims qualified mu_ref. D532 v8 lines 3–7 retains those rates; the declaration's 72 schedules name exact rates 1670571/4, 1670571/2 or 5011713/4 events/s. The general historical-version warning on p. 2 does not identify this substitution.",
+          "source": "02_Algorithms.md",
+          "locator": "ALG-OBJ-0014 and ALG-F-0003",
+          "version": "D532-20261206-210813"
+        }
+      ],
+      "impact": "Using the historical confidence procedure to choose new loads could change queue occupancy, loss and tail latency. The deposited schedules fix the original exposure, so the descriptive tables stand.",
+      "recommendation": "Name the descriptive minimum and its value in §7.1 and point to the D307 freeze.",
+      "closure_criterion": "From the revised paper or explicitly linked result sheet, recover the actual estimator and all three exact rates without treating them as confidence bounds.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "card": "Section 7 gives fractions of a reference without identifying its estimator or value. Section 6 describes a historical one-sided 95% lower confidence bound. The frozen Q16b output labels the reference DESCRIPTIVE_OBSERVED_MINIMUM, uses two one-second runs per cell, disclaims a tolerance guarantee and gives 1,670,571 events/s. All 72 declared schedule rates agree with its three base rates. Name the descriptive minimum and its value in §7.1 and point to the D307 freeze.",
+      "object_ids": [
+        "TH-OBJ-0016",
+        "ALG-OBJ-0014",
+        "EXP-OBJ-0015",
+        "REP-OBJ-0005"
+      ]
+    },
+    {
+      "id": "ISSUE-0008",
+      "local_ids": [
+        "ALG-F-0006",
+        "TH-F-0008"
+      ],
+      "domain": "Algorithms",
+      "related_domains": [
+        "Practice",
+        "Theory"
+      ],
+      "title": "The max-T procedure lacks a disposition for an unusable component",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "PDF and printed page 20 §6.7 and 23 Table 10",
+          "quote": "the complete vector"
+        },
+        {
+          "artifact": "paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 225–235",
+          "quote": null
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 19–21, Two-sided block max-T (§6.7)",
+          "quote": "standardized complete-block bootstrap"
+        }
+      ],
+      "problem": "Every replicate and the maximum require the complete family vector and division by each component's scale. The protocol simultaneously permits only some contrasts to be outside the estimand and gives no procedure for a zero scale.",
+      "evidence": [
+        {
+          "description": "If a contrast is identical across resampled block vectors, its covariance diagonal is zero and step 4 divides 0 by 0. With a genuine FULL or low-count cell the paper blocks dependent contrasts, yet requires every member in steps 2 and 5. Dropping a member and recalculating the critical value changes the specified family. If using a numerical out-of-regime component only for calibration is intended, that rule is unstated.",
+          "source": "02_Algorithms.md",
+          "locator": "ALG-OBJ-0021 and ALG-F-0006",
+          "version": "D532-20261206-210813"
+        },
+        {
+          "description": "If a required paired contrast has the same value in every block, every resampled mean has that value. Its SD is zero and its centered numerator is zero. Final analysis special-cases zero; the later sizing decision makes required-zero uncertainty unresolved.",
+          "source": "src/analysis/analysis.cpp",
+          "locator": "603–618; docs/decisions/0418-stage18-full-loo-bootstrap-sizing.md:43–48,63–65",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        }
+      ],
+      "impact": "A reader can implement the ordinary all-estimable path but cannot uniquely determine whether to withhold the whole family or how to calibrate remaining limits. This is prospective and does not change Table 12.",
+      "recommendation": "Predeclare the whole-family stop or a justified simultaneous rule for unavailable/zero-scale components. Report their statuses explicitly.",
+      "closure_criterion": "A test vector with a zero variance and a block with one out-of-regime cell each have a deterministic disposition and multiplicity treatment before unblinding.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "TH-OBJ-0049",
+        "ALG-OBJ-0021"
+      ],
+      "proof": "If a contrast is identical across resampled block vectors, its covariance diagonal is zero and step 4 divides 0 by 0. With a genuine FULL or low-count cell the paper blocks dependent contrasts, yet requires every member in steps 2 and 5. Dropping a member and recalculating the critical value changes the specified family. If using a numerical out-of-regime component only for calibration is intended, that rule is unstated.",
+      "locator": "dissertation.pdf p. 20 §6.7 and 23 Table 10",
+      "fix": "Predeclare the whole-family stop or a justified simultaneous rule for unavailable/zero-scale components. Report their statuses explicitly.",
+      "closure": "A test vector with a zero variance and a block with one out-of-regime cell each have a deterministic disposition and multiplicity treatment before unblinding.",
+      "card": "Every replicate and the maximum require the complete family vector and division by each component's scale. The protocol simultaneously permits only some contrasts to be outside the estimand and gives no procedure for a zero scale. A reader can implement the ordinary all-estimable path but cannot uniquely determine whether to withhold the whole family or how to calibrate remaining limits. This is prospective and does not change Table 12. Predeclare the whole-family stop or a justified simultaneous rule for unavailable/zero-scale components. Report their statuses explicitly."
+    },
+    {
+      "id": "ISSUE-0009",
+      "local_ids": [
+        "REP-F-0003",
+        "TH-F-0009",
+        "ALG-F-0002",
+        "NOT-F-0001"
+      ],
+      "domain": "Reproducibility",
+      "related_domains": [
+        "Algorithms",
+        "Notation",
+        "Practice",
+        "Theory"
+      ],
+      "title": "Identify the executed effective-count estimator",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 21, 26, §§6.7 and 8",
+          "quote": "all 354 primary effective-count estimates were defined"
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 18, 20–21, 26, Effective tail count, ties and threshold (§§6.6–6.7, 8)",
+          "quote": "estimate within-run effective tail count"
+        },
+        {
+          "artifact": "paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 233–235",
+          "quote": null
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "PDF and printed page 21 §6.7 and 26 §8",
+          "quote": "effective tail count"
+        },
+        {
+          "artifact": "paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 235",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 18, §6.6 storage",
+          "quote": "effective"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 141–143",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 21, §6.7 correlation horizon",
+          "quote": "1.96"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 235",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 26, §8 effective count",
+          "quote": "200,000"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/08_discussion_conclusion.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 6",
+          "quote": null
+        }
+      ],
+      "problem": "The threshold and moving-block pilot discussion do not identify the exact rule that produced the 354 reported effective counts.",
+      "evidence": [
+        {
+          "description": "The numerical kernel uses the binary strict exceedance of the run p99.9, fixed-N lag covariances, positive adjacent pairs starting at lags 0 and 1, and an observed nonpositive pair to stop. It clips positive autocorrelation time below one to one and emits explicit undefined states.",
+          "source": "tools/stage18_pilot_tail_v1.py:100–175; tools/stage18_pilot_raw_phase_v1.py:175–186",
+          "locator": "tools/stage18_pilot_tail_v1.py:100–175; tools/stage18_pilot_raw_phase_v1.py:175–186",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        },
+        {
+          "description": "D346 defines a strict indicator, fixed-N covariances, a separate adjacent-pair stopping rule, a floor of one on correlation time and unresolved cases. Two researchers using the displayed ten-lag horizon can therefore calculate different Neff values.",
+          "source": "docs/decisions/0346-s180-prospective-tail-numerical-conventions-proposal.md",
+          "locator": "36–86; docs/decisions/0347-s180-exact-approved-tail-numerics.md:15–24",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        },
+        {
+          "description": "D346 lines 31–79 and tools/stage18_pilot_tail_v1.py:100–158 specify a strict exceedance indicator, fixed-N centering, truncation at first nonpositive adjacent pair and a capped integrated autocorrelation time. Distinct autocorrelation sequences can cross the same ten-lag threshold yet have different preceding sums. Released counts range from 1001.58 to 133725.77.",
+          "source": "02_Algorithms.md",
+          "locator": "ALG-OBJ-0022 and ALG-F-0002",
+          "version": "D532-20261206-210813"
+        },
+        {
+          "description": "The ten-lag ACF rule gives a correlation horizon, not the divisor of the raw count. The released first capture has 835380 accepted events and a fractional effective_count; the protocol implementation spec §§10.4–10.5 and tools/stage18_pilot_tail_v1.py:100–156,163–171 use strict exceedances and a positive-sequence autocorrelation-time calculation.",
+          "source": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "locator": "file/printed p. 18, §6.6 storage",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "Different tie, truncation or degeneracy rules can change individual counts or gates. Every deposited fraction independently satisfies the published threshold statement.",
+      "recommendation": "Add the executed estimator ID and a precise reference for ties, lag normalization, truncation, clamping and undefined outcomes alongside the gate.",
+      "closure_criterion": "An independent analyst given an ordered accepted-latency series can implement the same fraction or undefined reason, then apply the 200,000 gate.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "card": "The threshold and moving-block pilot discussion do not identify the exact rule that produced the 354 reported effective counts. The numerical kernel uses the binary strict exceedance of the run p99.9, fixed-N lag covariances, positive adjacent pairs starting at lags 0 and 1, and an observed nonpositive pair to stop. It clips positive autocorrelation time below one to one and emits explicit undefined states. Add the executed estimator ID and a precise reference for ties, lag normalization, truncation, clamping and undefined outcomes alongside the gate.",
+      "object_ids": [
+        "TH-OBJ-0050",
+        "ALG-OBJ-0022",
+        "REP-OBJ-0017",
+        "NOT-OBJ-0177",
+        "NOT-OBJ-0200",
+        "NOT-OBJ-0270"
+      ]
+    },
+    {
+      "id": "ISSUE-0010",
+      "local_ids": [
+        "ALG-F-0004"
+      ],
+      "domain": "Algorithms",
+      "related_domains": [
+        "Practice",
+        "Reproducibility"
+      ],
+      "title": "The measured R2 treatment omits the binding two-line floor",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "PDF and printed page 15 §6.4 and 25 Table 12",
+          "quote": "Ring latency-matched/off"
+        },
+        {
+          "artifact": "paper/sections/07_exploratory_results.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 45–48",
+          "quote": null
+        }
+      ],
+      "problem": "The method gives a design formula and the empirical table calls the treatment latency-matched; the executed-study account does not say which branch of that formula selected the distance.",
+      "evidence": [
+        {
+          "description": "config/stage17/d310-s180-blueprint-v1.json, captures[].distance, gives raw_slots 1 or 2, raw_lines 1, d1_slots 8 and d2_cache_lines 2 for all six placement/class contexts. tools/stage18_demo_operator_v1.py:388–411 binds those distances by context; src/runner/stage18_pilot_layout.cpp:479–483 assigns R1=1 line and R2=context distance.",
+          "source": "02_Algorithms.md",
+          "locator": "ALG-OBJ-0011 and ALG-F-0004",
+          "version": "D532-20261206-210813"
+        }
+      ],
+      "impact": "A reader cannot tell that the evaluated R2 procedure issued a fixed two-line lookahead everywhere. The data cannot distinguish a context-adaptive distance response from this floor-limited treatment.",
+      "recommendation": "Give the realized R1/R2 distances and identify the binding floor in §7 or the table caption.",
+      "closure_criterion": "Table 12 readers can identify the treatment as one versus two cache lines and reconstruct how the floor applies across the six contexts.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "ALG-OBJ-0011",
+        "EXP-OBJ-0021"
+      ],
+      "proof": "config/stage17/d310-s180-blueprint-v1.json, captures[].distance, gives raw_slots 1 or 2, raw_lines 1, d1_slots 8 and d2_cache_lines 2 for all six placement/class contexts. tools/stage18_demo_operator_v1.py:388–411 binds those distances by context; src/runner/stage18_pilot_layout.cpp:479–483 assigns R1=1 line and R2=context distance.",
+      "locator": "dissertation.pdf p. 15 §6.4 and 25 Table 12",
+      "fix": "Give the realized R1/R2 distances and identify the binding floor in §7 or the table caption.",
+      "closure": "Table 12 readers can identify the treatment as one versus two cache lines and reconstruct how the floor applies across the six contexts.",
+      "card": "The method gives a design formula and the empirical table calls the treatment latency-matched; the executed-study account does not say which branch of that formula selected the distance. A reader cannot tell that the evaluated R2 procedure issued a fixed two-line lookahead everywhere. The data cannot distinguish a context-adaptive distance response from this floor-limited treatment. Give the realized R1/R2 distances and identify the binding floor in §7 or the table caption."
+    },
+    {
+      "id": "ISSUE-0011",
+      "local_ids": [
+        "ALG-F-0005"
+      ],
+      "domain": "Algorithms",
+      "related_domains": [
+        "Reproducibility",
+        "Theory"
+      ],
+      "title": "Clock hooks bracket the queue operations used to define residence",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "PDF and printed page 8 §4.2 and 18 §6.6",
+          "quote": "queue-specific publication/linearization boundary"
+        },
+        {
+          "artifact": "paper/sections/04_problem_formulation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 26–45",
+          "quote": null
+        }
+      ],
+      "problem": "The manuscript calls p and d recorded linearization boundaries. The code samples before release publication and after the successful acquire observation. Those reads are distinguishable from the atomic actions even with a perfect clock.",
+      "evidence": [
+        {
+          "description": "D030 lines 48–52; ring_spsc.hpp:202–207,243–256; linked_spsc.hpp:188–192,220–243; timing/capture.hpp:122,171. A worker pause after the producer clock read and before the release store increases measured residence while the item is still unpublished. The intermediate times still cancel in f−a.",
+          "source": "02_Algorithms.md",
+          "locator": "ALG-OBJ-0008 and ALG-F-0005",
+          "version": "D532-20261206-210813"
+        }
+      ],
+      "impact": "Measured admission, residence and delivery use operational proxies. The reported end-to-end percentiles do not depend on either intermediate timestamp.",
+      "recommendation": "Identify the before-release/after-acquire convention and distinguish exact identities of recorded boundaries from attribution of a subinterval to the queue.",
+      "closure_criterion": "Readers can place both timestamp instructions relative to the queue operations and explain why an intervening delay changes the decomposition only.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "ALG-OBJ-0008"
+      ],
+      "proof": "D030 lines 48–52; ring_spsc.hpp:202–207,243–256; linked_spsc.hpp:188–192,220–243; timing/capture.hpp:122,171. A worker pause after the producer clock read and before the release store increases measured residence while the item is still unpublished. The intermediate times still cancel in f−a.",
+      "locator": "dissertation.pdf p. 8 §4.2 and 18 §6.6",
+      "fix": "Identify the before-release/after-acquire convention and distinguish exact identities of recorded boundaries from attribution of a subinterval to the queue.",
+      "closure": "Readers can place both timestamp instructions relative to the queue operations and explain why an intervening delay changes the decomposition only.",
+      "card": "The manuscript calls p and d recorded linearization boundaries. The code samples before release publication and after the successful acquire observation. Those reads are distinguishable from the atomic actions even with a perfect clock. Measured admission, residence and delivery use operational proxies. The reported end-to-end percentiles do not depend on either intermediate timestamp. Identify the before-release/after-acquire convention and distinguish exact identities of recorded boundaries from attribution of a subinterval to the queue."
+    },
+    {
+      "id": "ISSUE-0012",
+      "local_ids": [
+        "ALG-F-0007"
+      ],
+      "domain": "Algorithms",
+      "related_domains": [
+        "Practice",
+        "Reproducibility"
+      ],
+      "title": "The release sequence lacks an explicit terminal path after failed training",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "PDF and printed page 16 §6.4 and 21–22 §6.8",
+          "quote": "SELECTION_FROZEN"
+        },
+        {
+          "artifact": "paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 254–258",
+          "quote": null
+        }
+      ],
+      "problem": "Training failure prohibits dropping a candidate or choosing a winner, but the normal release path requires a hashed selection, completed validation, and sealed evaluation to unlock H1/H2.",
+      "evidence": [
+        {
+          "description": "If one required medium-load training cell fails the effective-count gate, §6.8 makes H3 unresolved. No normal six-winner record exists to authorize VALIDATION_UNSEALED. H1/H2 release still requires that transition and evaluation. The pre-outcome option to narrow an infeasible H3 does not resolve an observed training failure.",
+          "source": "02_Algorithms.md",
+          "locator": "ALG-OBJ-0024 and ALG-F-0007",
+          "version": "D532-20261206-210813"
+        }
+      ],
+      "impact": "Unaffected H1/H2 contrasts have an ambiguous access disposition. The D532 dataset had no H3 role, so this is a future protocol decision.",
+      "recommendation": "Specify either that training failure blocks all subsequent confirmatory access or a separate, authorized H3-unresolved terminal record with explicit H1/H2 eligibility and leakage controls.",
+      "closure_criterion": "Trace an otherwise valid block set with one failed required training gate through the authorized final H1/H2 state without inventing a winner.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "ALG-OBJ-0024"
+      ],
+      "proof": "If one required medium-load training cell fails the effective-count gate, §6.8 makes H3 unresolved. No normal six-winner record exists to authorize VALIDATION_UNSEALED. H1/H2 release still requires that transition and evaluation. The pre-outcome option to narrow an infeasible H3 does not resolve an observed training failure.",
+      "locator": "dissertation.pdf p. 16 §6.4 and 21–22 §6.8",
+      "fix": "Specify either that training failure blocks all subsequent confirmatory access or a separate, authorized H3-unresolved terminal record with explicit H1/H2 eligibility and leakage controls.",
+      "closure": "Trace an otherwise valid block set with one failed required training gate through the authorized final H1/H2 state without inventing a winner.",
+      "card": "Training failure prohibits dropping a candidate or choosing a winner, but the normal release path requires a hashed selection, completed validation, and sealed evaluation to unlock H1/H2. Unaffected H1/H2 contrasts have an ambiguous access disposition. The D532 dataset had no H3 role, so this is a future protocol decision. Specify either that training failure blocks all subsequent confirmatory access or a separate, authorized H3-unresolved terminal record with explicit H1/H2 eligibility and leakage controls."
+    },
+    {
+      "id": "ISSUE-0013",
+      "local_ids": [
+        "ALG-F-0008"
+      ],
+      "domain": "Algorithms",
+      "related_domains": [
+        "Practice",
+        "Theory"
+      ],
+      "title": "The matrix exposure product needs a per-block count convention",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "PDF and printed page 16 §6.4 Eq. 20",
+          "quote": "planned exposure"
+        },
+        {
+          "artifact": "paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 104–109",
+          "quote": null
+        }
+      ],
+      "problem": "With a distinct Poisson schedule per block a single realized count in cell c cannot generally be multiplied by Rtotal to get that cell's exact planned exposure. N_sched,c has no stated common-ceiling or block-average convention.",
+      "evidence": [
+        {
+          "description": "For a concrete illustration the two observed D532 captures at the ordinal-0 setting, ordinals 0 and 325, have 835380 and 834345 offers. Summing them gives 1669725; doubling the smaller gives 1668690. These illustrate schedule variability, not an application of the historical feasibility gate to D532.",
+          "source": "02_Algorithms.md",
+          "locator": "ALG-OBJ-0015 and ALG-F-0008",
+          "version": "D532-20261206-210813"
+        }
+      ],
+      "impact": "Under-counted exposure can overstate the prospective union-bound lower probability. The union-bound reasoning itself works with correct exposures.",
+      "recommendation": "For sealed schedules write E_c=Σ_b N_sched,b,c, or name an explicit conservative upper bound for each planned block and sum it. If integrating over random schedules, state an unconditional exposure model and its assumptions.",
+      "closure_criterion": "The computation uses exact planned per-block counts or justified ceilings and remains conservative when counts differ.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "ALG-OBJ-0015"
+      ],
+      "proof": "For a concrete illustration the two observed D532 captures at the ordinal-0 setting, ordinals 0 and 325, have 835380 and 834345 offers. Summing them gives 1669725; doubling the smaller gives 1668690. These illustrate schedule variability, not an application of the historical feasibility gate to D532.",
+      "locator": "dissertation.pdf p. 16 §6.4 Eq. 20",
+      "fix": "For sealed schedules write E_c=Σ_b N_sched,b,c, or name an explicit conservative upper bound for each planned block and sum it. If integrating over random schedules, state an unconditional exposure model and its assumptions.",
+      "closure": "The computation uses exact planned per-block counts or justified ceilings and remains conservative when counts differ.",
+      "card": "With a distinct Poisson schedule per block a single realized count in cell c cannot generally be multiplied by Rtotal to get that cell's exact planned exposure. N_sched,c has no stated common-ceiling or block-average convention. Under-counted exposure can overstate the prospective union-bound lower probability. The union-bound reasoning itself works with correct exposures. For sealed schedules write E_c=Σ_b N_sched,b,c, or name an explicit conservative upper bound for each planned block and sum it. If integrating over random schedules, state an unconditional exposure model and its assumptions."
+    },
+    {
+      "id": "ISSUE-0014",
+      "local_ids": [
+        "EXP-F-0001"
+      ],
+      "domain": "Practice",
+      "related_domains": [
+        "Editorial",
+        "Notation"
+      ],
+      "title": "Add local direction markers to the two results tables",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "dissertation.pdf",
+          "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 24–25, Tables 11–12, 07_exploratory_results.tex:19,43",
+          "quote": "Median p50"
+        }
+      ],
+      "problem": "Table 11 has no direction marker beside its three latency medians. Table 12 gives block numbers without naming the ratio or showing its direction there.",
+      "evidence": [
+        {
+          "description": "Direct inspection of both rendered pages confirms missing ↓ markers. Section 7.3 explains that a ratio below one favors the numerator. The counts and reversal fractions have no intrinsic optimum.",
+          "source": "dissertation.pdf",
+          "locator": "p. 24 Table 11 header and p. 25 Table 12 header",
+          "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "A reader scanning the tables must recover the direction from the surrounding text. The rankings and numerical values are unaffected.",
+      "recommendation": "Use p50 ↓, p99 ↓ and p99.9 ↓ in the median headers. Label both block columns p99.9 ratio ↓ (pairs). Leave range width, counts and reversals unranked.",
+      "closure_criterion": "Every directional performance metric in the two results tables has its local arrow. Descriptive coverage and variability remain clearly identified.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "EXP-OBJ-0011",
+        "EXP-OBJ-0012"
+      ]
+    },
+    {
+      "id": "ISSUE-0015",
+      "local_ids": [
+        "EXP-F-0002"
+      ],
+      "domain": "Practice",
+      "related_domains": [
+        "Narrative"
+      ],
+      "title": "Show the magnitude behind the direction-reversal count",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "dissertation.pdf",
+          "version": "sha256:b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 1, 25–26, abstract, §7.3 and §8, 07_exploratory_results.tex:53",
+          "quote": "direction reversed in 78 of 183 comparisons"
+        }
+      ],
+      "problem": "A crossing of one counts equally whether the apparent change is tiny or substantial. The headline describes signs accurately but gives little evidence about the size of the changes behind the count.",
+      "evidence": [
+        {
+          "description": "From the 78 opposite-sign pairs, 40 lie on opposite sides outside [1/1.05,1.05] in both blocks, 10 stay inside in both, and 28 have one inside. These counts use exact p99.9 ratios and the paper’s research margin only as a descriptive scale.",
+          "source": "docs/evidence/stage18/D532-RETAINED-20261206-01/article/within-block-ratios.csv",
+          "locator": "all repeated keys under §7.3, work/Practice/recheck.py and recheck.log",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        }
+      ],
+      "impact": "The count alone cannot separate small movements near a tie from larger descriptive excursions. This qualification preserves the central sign count and avoids an inference about stability of treatment effects.",
+      "recommendation": "Add the three magnitude counts or an equivalent paired-ratio display near Table 12, labeled descriptive and dependent.",
+      "closure_criterion": "A reader can distinguish near-one crossings from movements outside both bounds without a policy or equivalence claim.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "EXP-OBJ-0023"
+      ]
+    },
+    {
+      "id": "ISSUE-0016",
+      "local_ids": [
+        "REP-F-0002"
+      ],
+      "domain": "Reproducibility",
+      "related_domains": [
+        "Algorithms",
+        "Practice"
+      ],
+      "title": "Specify the actual hardware change and ring hint on this processor",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 15–16, Table 7 and §6.4; pp. 24–25, §§7.1–7.3",
+          "quote": "documented changed prefetch state"
+        }
+      ],
+      "problem": "The measured design names H1 and a latency-matched ring policy without identifying the selected MSR change, instruction mapping or resolved distances. Table 7 offers two producer hint forms.",
+      "evidence": [
+        {
+          "description": "The model-0x3E registry and D386 request select PREFETCHT0 for every hinted role. D310 resolves d1=8 and d2=16 slots in all six contexts. ADR-0172 specifies H1 as saved state OR 0x0f at MSR 0x1A4.",
+          "source": "include/cpu_prefetch/runner/software_prefetch.hpp:70–117; src/calibration/native_pilot_capture.cpp:89–104; config/stage17/d386-s180-retained-sizing-v1.json → hardware; docs/decisions/0172-stage17-ivy-bridge-ep-hardware-prefetch-control-mapping.md:33–42",
+          "locator": "include/cpu_prefetch/runner/software_prefetch.hpp:70–117; src/calibration/native_pilot_capture.cpp:89–104; config/stage17/d386-s180-retained-sizing-v1.json → hardware; docs/decisions/0172-stage17-ivy-bridge-ep-hardware-prefetch-control-mapping.md:33–42",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        }
+      ],
+      "impact": "A reader could repeat another hardware toggle or a write-intent ring hint, measuring a different intervention. Exact operational settings are recoverable with the two checkouts.",
+      "recommendation": "List H0/H1 bit semantics, the T0-only fallback, the two slot distances and the per-placement worker pair in the executed-design description. Link the frozen control and verification records.",
+      "closure_criterion": "A reader can configure the same treatment from the result description and distinguish the requested setting from its verification.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "card": "The measured design names H1 and a latency-matched ring policy without identifying the selected MSR change, instruction mapping or resolved distances. Table 7 offers two producer hint forms. The model-0x3E registry and D386 request select PREFETCHT0 for every hinted role. D310 resolves d1=8 and d2=16 slots in all six contexts. ADR-0172 specifies H1 as saved state OR 0x0f at MSR 0x1A4. List H0/H1 bit semantics, the T0-only fallback, the two slot distances and the per-placement worker pair in the executed-design description. Link the frozen control and verification records.",
+      "object_ids": [
+        "EXP-OBJ-0019",
+        "REP-OBJ-0004"
+      ]
+    },
+    {
+      "id": "ISSUE-0017",
+      "local_ids": [
+        "REP-F-0004"
+      ],
+      "domain": "Reproducibility",
+      "related_domains": [
+        "Practice"
+      ],
+      "title": "Report a scoped elapsed-time budget for repeating D532",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 16–17, §6.4, Eq. 22; pp. 24–26, §§7–8",
+          "quote": "five-second warmup and a fixed one-second measurement"
+        }
+      ],
+      "problem": "The dissertation gives measurement windows and a prospective cost equation, but does not connect a total elapsed stand-time estimate to the executed study in the paper or its cited evidence index.",
+      "evidence": [
+        {
+          "description": "The launch estimate budgets 40–60 elapsed hours for the planned 360, covering source generation, verification, qualification, collection, archives and exit. The four-day ceiling is a limit. The 354 observed warmup and measurement pairs sum to 0.590 h.",
+          "source": "docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/prelaunch-estimate.json → scope, planning_range_hours, measured_whole_lifecycle; docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/REPORT.md",
+          "locator": "docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/prelaunch-estimate.json → scope, planning_range_hours, measured_whole_lifecycle; docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/REPORT.md",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        }
+      ],
+      "impact": "Readers can misbudget the stand by orders of magnitude. The supporting records already contain a qualified planning range and resource limits.",
+      "recommendation": "Report elapsed hours on one stand, distinguish the planned full matrix from the stopped prefix, and enumerate what the estimate includes. Link the timing and storage records.",
+      "closure_criterion": "The cited reproduction material supplies a justified elapsed-hour budget, CPU/topology, storage, included stages and repeat scope, with actual times kept separate from estimates.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "card": "The dissertation gives measurement windows and a prospective cost equation, but does not connect a total elapsed stand-time estimate to the executed study in the paper or its cited evidence index. The launch estimate budgets 40–60 elapsed hours for the planned 360, covering source generation, verification, qualification, collection, archives and exit. The four-day ceiling is a limit. The 354 observed warmup and measurement pairs sum to 0.590 h. Report elapsed hours on one stand, distinguish the planned full matrix from the stopped prefix, and enumerate what the estimate includes. Link the timing and storage records.",
+      "object_ids": [
+        "REP-OBJ-0020"
+      ]
+    },
+    {
+      "id": "ISSUE-0018",
+      "local_ids": [
+        "REP-F-0005"
+      ],
+      "domain": "Reproducibility",
+      "related_domains": [
+        "Editorial",
+        "Practice"
+      ],
+      "title": "Give readers stable entry points for the paper and execution releases",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 26, §8, Data availability",
+          "quote": "The accompanying dissertation evidence record identifies these files"
+        }
+      ],
+      "problem": "The PDF names the implementation repository and evidence record generically. The evidence index uses relative links that assume sibling checkouts. It pins five output files but omits the deployed release coordinates.",
+      "evidence": [
+        {
+          "description": "The launch package independently identifies operator 953d6eaa, runner a466e07c, worker e203ea50 and clock 5f7b1e85. The audit code checkout is cef33870. Its presence does not identify which revisions produced the observations.",
+          "source": "docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/deployment-inputs.json → operator_revision, runner_revision, worker_revision, clock_revision; installation.json → image hashes",
+          "locator": "docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/deployment-inputs.json → operator_revision, runner_revision, worker_revision, clock_revision; installation.json → image hashes",
+          "version": "cef33870a711debc9fa5ed465a3d31d21eb18835"
+        }
+      ],
+      "impact": "An auditor supplied both repositories can recover the chain. A reader starting with the PDF lacks a permanent route to the same executable build, analysis and data.",
+      "recommendation": "Link a versioned evidence index from the PDF and pin the results checkout, deployment manifest and analysis/plot entry points there. State the access conditions for the stand-resident originals.",
+      "closure_criterion": "From a clean environment a reader can resolve the identified revisions, verify the published hashes and reproduce the aggregates without guessing paths or using a moving branch.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "card": "The PDF names the implementation repository and evidence record generically. The evidence index uses relative links that assume sibling checkouts. It pins five output files but omits the deployed release coordinates. The launch package independently identifies operator 953d6eaa, runner a466e07c, worker e203ea50 and clock 5f7b1e85. The audit code checkout is cef33870. Its presence does not identify which revisions produced the observations. Link a versioned evidence index from the PDF and pin the results checkout, deployment manifest and analysis/plot entry points there. State the access conditions for the stand-resident originals.",
+      "object_ids": [
+        "REP-OBJ-0002"
+      ]
+    },
+    {
+      "id": "ISSUE-0019",
+      "local_ids": [
+        "LIT-F-0001"
+      ],
+      "domain": "Literature",
+      "related_domains": [
+        "Narrative",
+        "Practice"
+      ],
+      "title": "Two queue studies explicitly varied topology in rows marked otherwise",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 5, Table 1, Preud’homme [19] and Morrison–Afek [16]",
+          "quote": "Top./OL"
+        }
+      ],
+      "problem": "Both rows show a dash for topology. BatchQueue §3/Figs. 6–7 deliberately contrasts two core pairs with and without shared L2. LCRQ Figs. 6–8 contrasts one processor with threads explicitly pinned across four and plots operation-latency CDFs.",
+      "evidence": [
+        {
+          "description": "Both rows show a dash for topology. BatchQueue §3/Figs. 6–7 deliberately contrasts two core pairs with and without shared L2. LCRQ Figs. 6–8 contrasts one processor with threads explicitly pinned across four and plots operation-latency CDFs.",
+          "source": "https://pages.saclay.inria.fr/gael.thomas/research/biblio/2010/preudhomme10sbac-batchqueue.pdf",
+          "locator": "BatchQueue §3, Figs. 6–7; Morrison and Afek Figs. 6–8",
+          "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+        },
+        {
+          "description": "Both rows show a dash for topology. BatchQueue §3/Figs. 6–7 deliberately contrasts two core pairs with and without shared L2. LCRQ Figs. 6–8 contrasts one processor with threads explicitly pinned across four and plots operation-latency CDFs.",
+          "source": "https://doi.org/10.1145/2442516.2442527",
+          "locator": "BatchQueue §3, Figs. 6–7; Morrison and Afek Figs. 6–8",
+          "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+        }
+      ],
+      "impact": "The comparison matrix understates earlier placement and latency-distribution evidence. Neither experiment supplies the scheduled-arrival FIFO p99.9 estimand, so the narrow joint gap survives.",
+      "recommendation": "Mark topology present for both. List operation-latency CDF for LCRQ and clarify whether Tail means a specified percentile threshold or any upper-tail distribution. Preserve the open-loop distinction.",
+      "closure_criterion": "Both topology entries agree with the source configurations, and the LCRQ response accurately distinguishes its operation CDF from end-to-end p99.9.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "LIT-OBJ-0088",
+        "LIT-OBJ-0091"
+      ]
+    },
+    {
+      "id": "ISSUE-0020",
+      "local_ids": [
+        "LIT-F-0002"
+      ],
+      "domain": "Literature",
+      "related_domains": [
+        "Algorithms"
+      ],
+      "title": "Michael–Scott explicitly addresses node reuse",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 5, Table 1, Michael and Scott [14]",
+          "quote": "reclamation and tail latency outside scope"
+        }
+      ],
+      "problem": "The original §2 and Fig. 1 discuss safe reuse of dequeued nodes, implement a nonblocking free list and return the old dummy at D19. The row can be read as excluding reclamation entirely.",
+      "evidence": [
+        {
+          "description": "The original §2 and Fig. 1 discuss safe reuse of dequeued nodes, implement a nonblocking free list and return the old dummy at D19. The row can be read as excluding reclamation entirely.",
+          "source": "https://doi.org/10.1145/248052.248106",
+          "locator": "§2, Fig. 1 E1 and D19",
+          "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+        }
+      ],
+      "impact": "This erases a design distinction relevant to the dissertation’s fixed recycler. Arbitrary return to a general-purpose allocator and type-preserving reuse are different claims.",
+      "recommendation": "Describe free-list reuse under the original assumptions and specify which general reclamation or timing comparison is absent.",
+      "closure_criterion": "The cell acknowledges the original reuse discipline and accurately identifies the missing comparison.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "LIT-OBJ-0090"
+      ]
+    },
+    {
+      "id": "ISSUE-0021",
+      "local_ids": [
+        "LIT-F-0003"
+      ],
+      "domain": "Literature",
+      "related_domains": [
+        "Narrative",
+        "Practice"
+      ],
+      "title": "A close SPSC latency study is missing from the comparison",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "supported",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "pp. 4–6, §§3.1–3.3 and Tables 1–2",
+          "quote": "closest latency-oriented study"
+        }
+      ],
+      "problem": "Maffione et al. compare Lamport and FastForward families, embedded and indirect payloads and producer/consumer operating regimes. §5.3 measures two-queue ping-pong using inverse transaction rate. It directly addresses SPSC latency and cache effects with single-item exchanges.",
+      "evidence": [
+        {
+          "description": "Maffione et al. compare Lamport and FastForward families, embedded and indirect payloads and producer/consumer operating regimes. §5.3 measures two-queue ping-pong using inverse transaction rate. It directly addresses SPSC latency and cache effects with single-item exchanges.",
+          "source": "https://doi.org/10.1002/spe.2675",
+          "locator": "§§2, 5.2–5.3, Fig. 20",
+          "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+        }
+      ],
+      "impact": "This is a closer comparator for the SPSC object and payload regime than the MPMC tail studies. It clarifies what measuring independently scheduled per-item p99.9 adds to earlier average round-trip costs. It supplies no priority counterexample or mandatory extra experiment.",
+      "recommendation": "Add the operating-regime and endpoint comparison alongside Torquati; retain RCQ as the item-tail comparator.",
+      "closure_criterion": "The discussion distinguishes the closest SPSC latency/cache comparison from both RCQ and the present endpoint and workload.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "LIT-OBJ-0104",
+        "LIT-OBJ-0108"
+      ]
+    },
+    {
+      "id": "ISSUE-0022",
+      "local_ids": [
+        "LIT-F-0004"
+      ],
+      "domain": "Literature",
+      "related_domains": [
+        "Editorial"
+      ],
+      "title": "B-Queue is in issue 1",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 28, reference [25]; references.bib, wang2013bqueue",
+          "quote": "41(2):137–159"
+        }
+      ],
+      "problem": "Crossref’s Springer deposit and the first author’s publication list both specify volume 41, issue 1. The local first page confirms the title, volume, pages and 2013 issue year. Online-first was in 2012.",
+      "evidence": [
+        {
+          "description": "Crossref’s Springer deposit and the first author’s publication list both specify volume 41, issue 1. The local first page confirms the title, volume, pages and 2013 issue year. Online-first was in 2012.",
+          "source": "https://doi.org/10.1007/s10766-012-0213-x",
+          "locator": "Crossref message.issue and author publication list, IJPP 2013",
+          "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+        },
+        {
+          "description": "Crossref’s Springer deposit and the first author’s publication list both specify volume 41, issue 1. The local first page confirms the title, volume, pages and 2013 issue year. Online-first was in 2012.",
+          "source": "https://junchangwang.github.io/",
+          "locator": "Crossref message.issue and author publication list, IJPP 2013",
+          "version": "primary paper or bibliographic record as indicated; accessed 2026-12-06"
+        }
+      ],
+      "impact": "Only the issue locator is wrong. The DOI and pages identify the intended source.",
+      "recommendation": "Change number to 1 and rebuild the reference.",
+      "closure_criterion": "The compiled entry reads 41(1), 137–159, 2013.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "LIT-OBJ-0025"
+      ]
+    },
+    {
+      "id": "ISSUE-0023",
+      "local_ids": [
+        "NAR-F-0001"
+      ],
+      "domain": "Narrative",
+      "related_domains": [
+        "Algorithms",
+        "Practice"
+      ],
+      "title": "The title promises factor effects beyond the exploratory result",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "supported",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 1",
+          "quote": "Effects of Access Pattern, Placement, and Offered Load"
+        },
+        {
+          "artifact": "dissertation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "line 30",
+          "quote": null
+        }
+      ],
+      "problem": "The subtitle invites readers to expect estimated contributions from each named factor.",
+      "evidence": [
+        {
+          "description": "Section 7.3 reports stratified hardware ratios by placement. Section 4.3 bundles address pattern with queue/recycler costs, and §8 explicitly leaves RQ1 and RQ2 unresolved.",
+          "source": "06_Narrative.md",
+          "locator": "NAR-OBJ-0001",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "Readers discovering the work by title may expect an identified access-pattern effect or load-response result. The body and abstract qualify the evidence, so this is a scope cue.",
+      "recommendation": "Use “Prefetching and Tail Latency in Two Inter-Core Queue Packages: A Measurement Protocol and Exploratory Results on One Xeon Platform.”",
+      "closure_criterion": "Title identifies the descriptive evidence and avoids promising resolved factor effects.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NAR-OBJ-0001"
+      ],
+      "proof": "Section 7.3 reports stratified hardware ratios by placement. Section 4.3 bundles address pattern with queue/recycler costs, and §8 explicitly leaves RQ1 and RQ2 unresolved.",
+      "fix": "Use “Prefetching and Tail Latency in Two Inter-Core Queue Packages: A Measurement Protocol and Exploratory Results on One Xeon Platform.”",
+      "closure": "Title identifies the descriptive evidence and avoids promising resolved factor effects.",
+      "card": "The subtitle invites readers to expect estimated contributions from each named factor. Section 7.3 reports stratified hardware ratios by placement. Section 4.3 bundles address pattern with queue/recycler costs, and §8 explicitly leaves RQ1 and RQ2 unresolved. Use “Prefetching and Tail Latency in Two Inter-Core Queue Packages: A Measurement Protocol and Exploratory Results on One Xeon Platform.”"
+    },
+    {
+      "id": "ISSUE-0024",
+      "local_ids": [
+        "NAR-F-0002"
+      ],
+      "domain": "Narrative",
+      "related_domains": [
+        "Practice"
+      ],
+      "title": "The abstract leaves the stopping capture’s inclusion ambiguous",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 1",
+          "quote": "before the first capture with queue-full returns stopped collection"
+        },
+        {
+          "artifact": "dissertation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "line 38",
+          "quote": null
+        }
+      ],
+      "problem": "“Before the first capture” can place the loss-bearing capture outside the reported 354.",
+      "evidence": [
+        {
+          "description": "Section 7.1 and ordinal 353 establish that the 354th retained capture contained all 762 FULL returns. The six later scheduled captures lack observations.",
+          "source": "06_Narrative.md",
+          "locator": "NAR-OBJ-0004",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "Including the trigger matters to the latency and paired summaries. The correct counts in the body make the repair local.",
+      "recommendation": "Use “We retained 354 captures across all 180 settings, including the final capture, whose queue-full returns triggered the stop.”",
+      "closure_criterion": "The abstract identifies both the stop rule and the terminal capture’s membership.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NAR-OBJ-0004"
+      ],
+      "proof": "Section 7.1 and ordinal 353 establish that the 354th retained capture contained all 762 FULL returns. The six later scheduled captures lack observations.",
+      "fix": "Use “We retained 354 captures across all 180 settings, including the final capture, whose queue-full returns triggered the stop.”",
+      "closure": "The abstract identifies both the stop rule and the terminal capture’s membership.",
+      "card": "“Before the first capture” can place the loss-bearing capture outside the reported 354. Section 7.1 and ordinal 353 establish that the 354th retained capture contained all 762 FULL returns. The six later scheduled captures lack observations. Use “We retained 354 captures across all 180 settings, including the final capture, whose queue-full returns triggered the stop.”"
+    },
+    {
+      "id": "ISSUE-0025",
+      "local_ids": [
+        "NAR-F-0003"
+      ],
+      "domain": "Narrative",
+      "related_domains": [
+        "Practice"
+      ],
+      "title": "The abstract leaves the measured latency endpoints implicit",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 1",
+          "quote": "A high latency percentile measures what happened to the events that entered."
+        },
+        {
+          "artifact": "dissertation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "line 38",
+          "quote": null
+        }
+      ],
+      "problem": "An abstract reader cannot distinguish time spent inside the queue from the scheduled-arrival-to-completion interval.",
+      "evidence": [
+        {
+          "description": "Section 7.1 includes producer lateness before publication and consumer action after removal. The abstract only identifies the accepted-event population.",
+          "source": "06_Narrative.md",
+          "locator": "NAR-OBJ-0002, NAR-OBJ-0028",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "Operation service time and queue residence are plausible alternative readings of the headline microseconds. The full text defines the interval precisely.",
+      "recommendation": "Use “For accepted events, we measured time from scheduled arrival to completion of the consumer action. We counted queue-full returns separately.”",
+      "closure_criterion": "The standalone abstract gives start, end and accepted-event population.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NAR-OBJ-0002",
+        "NAR-OBJ-0028"
+      ],
+      "proof": "Section 7.1 includes producer lateness before publication and consumer action after removal. The abstract only identifies the accepted-event population.",
+      "fix": "Use “For accepted events, we measured time from scheduled arrival to completion of the consumer action. We counted queue-full returns separately.”",
+      "closure": "The standalone abstract gives start, end and accepted-event population.",
+      "card": "An abstract reader cannot distinguish time spent inside the queue from the scheduled-arrival-to-completion interval. Section 7.1 includes producer lateness before publication and consumer action after removal. The abstract only identifies the accepted-event population. Use “For accepted events, we measured time from scheduled arrival to completion of the consumer action. We counted queue-full returns separately.”"
+    },
+    {
+      "id": "ISSUE-0026",
+      "local_ids": [
+        "NAR-F-0004"
+      ],
+      "domain": "Narrative",
+      "related_domains": [
+        "Practice",
+        "Theory"
+      ],
+      "title": "The abstract invokes an effective-count gate without explaining it",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 1",
+          "quote": "below the specified effective-count threshold"
+        },
+        {
+          "artifact": "dissertation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "line 38",
+          "quote": null
+        }
+      ],
+      "problem": "The gate is central to the limit on policy selection. A nonspecialist reader cannot tell what distinguishes the effective count from the number of accepted events.",
+      "evidence": [
+        {
+          "description": "Section 6.7 relates the gate to dependence among tail observations and sets its primary threshold at 200,000. Section 8 applies it to every run.",
+          "source": "06_Narrative.md",
+          "locator": "NAR-OBJ-0008, NAR-OBJ-0030",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "Readers may mistake a failed precision gate for missing events, or interpret small ratios as measured equivalence. The numerical summaries themselves survive.",
+      "recommendation": "Use “After accounting for dependence among observations, every capture fell below the effective-count threshold of 200,000 for estimating the 99.9th percentile. We therefore report the observed tails descriptively.”",
+      "closure_criterion": "The abstract explains the kind of information assessed and the consequence of failing the gate.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NAR-OBJ-0008",
+        "NAR-OBJ-0030"
+      ],
+      "proof": "Section 6.7 relates the gate to dependence among tail observations and sets its primary threshold at 200,000. Section 8 applies it to every run.",
+      "fix": "Use “After accounting for dependence among observations, every capture fell below the effective-count threshold of 200,000 for estimating the 99.9th percentile. We therefore report the observed tails descriptively.”",
+      "closure": "The abstract explains the kind of information assessed and the consequence of failing the gate.",
+      "card": "The gate is central to the limit on policy selection. A nonspecialist reader cannot tell what distinguishes the effective count from the number of accepted events. Section 6.7 relates the gate to dependence among tail observations and sets its primary threshold at 200,000. Section 8 applies it to every run. Use “After accounting for dependence among observations, every capture fell below the effective-count threshold of 200,000 for estimating the 99.9th percentile. We therefore report the observed tails descriptively.”"
+    },
+    {
+      "id": "ISSUE-0027",
+      "local_ids": [
+        "NAR-F-0005"
+      ],
+      "domain": "Narrative",
+      "related_domains": [
+        "Reproducibility",
+        "Theory"
+      ],
+      "title": "Historical margin language reads as current protocol status",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 2, 9–11, 21",
+          "quote": "No application latency budget or authorized engineering decision exists in the repository."
+        },
+        {
+          "artifact": "sections/04_problem_formulation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "line 82",
+          "quote": null
+        }
+      ],
+      "problem": "Section 1 dates the original design, but readers landing in §4.4 encounter a current-sounding claim that no decision exists.",
+      "evidence": [
+        {
+          "description": "Page 2 reports adoption of ln(1.05) as a research margin, p.9 calls the same value sensitivity-only, Table 3 says “to be frozen,” and §6.8 still makes future sizing contingent on an unresolved margin. The historical qualification is seven pages away at first recurrence.",
+          "source": "06_Narrative.md",
+          "locator": "NAR-OBJ-0017, NAR-OBJ-0040, NAR-OBJ-0061, NAR-OBJ-0062",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "A reader may apply the wrong margin status when moving from protocol to results. The chronology is recoverable and §8 correctly limits inference.",
+      "recommendation": "Add at §4.4: “At the pre.1 handoff the margin remained open. The later specification adopted ln(1.05) as a research margin (Section 1). The rules below describe the historical design.” Mark Table 3 and the §6.8 freeze language as historical.",
+      "closure_criterion": "A reader entering §§4–6 can distinguish historical freeze conditions, the later research margin and the absence of an empirical equivalence decision.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NAR-OBJ-0017",
+        "NAR-OBJ-0040",
+        "NAR-OBJ-0061",
+        "NAR-OBJ-0062"
+      ],
+      "proof": "Page 2 reports adoption of ln(1.05) as a research margin, p.9 calls the same value sensitivity-only, Table 3 says “to be frozen,” and §6.8 still makes future sizing contingent on an unresolved margin. The historical qualification is seven pages away at first recurrence.",
+      "fix": "Add at §4.4: “At the pre.1 handoff the margin remained open. The later specification adopted ln(1.05) as a research margin (Section 1). The rules below describe the historical design.” Mark Table 3 and the §6.8 freeze language as historical.",
+      "closure": "A reader entering §§4–6 can distinguish historical freeze conditions, the later research margin and the absence of an empirical equivalence decision.",
+      "card": "Section 1 dates the original design, but readers landing in §4.4 encounter a current-sounding claim that no decision exists. Page 2 reports adoption of ln(1.05) as a research margin, p.9 calls the same value sensitivity-only, Table 3 says “to be frozen,” and §6.8 still makes future sizing contingent on an unresolved margin. The historical qualification is seven pages away at first recurrence. Add at §4.4: “At the pre.1 handoff the margin remained open. The later specification adopted ln(1.05) as a research margin (Section 1). The rules below describe the historical design.” Mark Table 3 and the §6.8 freeze language as historical."
+    },
+    {
+      "id": "ISSUE-0028",
+      "local_ids": [
+        "NAR-F-0006"
+      ],
+      "domain": "Narrative",
+      "related_domains": [
+        "Editorial",
+        "Literature"
+      ],
+      "title": "Contribution statements lack adjacent destination references",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 2",
+          "quote": "We report the incomplete second block"
+        },
+        {
+          "artifact": "dissertation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "line 62",
+          "quote": null
+        }
+      ],
+      "problem": "The introduction gives a broad roadmap in its penultimate paragraph, but lacks parenthetical destinations next to the protocol and empirical contributions.",
+      "evidence": [
+        {
+          "description": "The protocol outputs are in §§4.4, 6.7–6.8. The distinct parts of the empirical account are in §§7.1–7.3 and §8. The RQs themselves are questions.",
+          "source": "06_Narrative.md",
+          "locator": "NAR-OBJ-0018, NAR-OBJ-0026, NAR-OBJ-0027",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "Readers must map a long historical design to a short results section unaided at the contribution statement; no extra claimed contributions are required.",
+      "recommendation": "Add the two contribution sentences and exact parenthetical references in the contribution table below.",
+      "closure_criterion": "Each contribution has an immediately adjacent reference to the actual section(s) developing it.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NAR-OBJ-0018",
+        "NAR-OBJ-0026",
+        "NAR-OBJ-0027"
+      ],
+      "proof": "The protocol outputs are in §§4.4, 6.7–6.8. The distinct parts of the empirical account are in §§7.1–7.3 and §8. The RQs themselves are questions.",
+      "fix": "Add the two contribution sentences and exact parenthetical references in the contribution table below.",
+      "closure": "Each contribution has an immediately adjacent reference to the actual section(s) developing it.",
+      "card": "The introduction gives a broad roadmap in its penultimate paragraph, but lacks parenthetical destinations next to the protocol and empirical contributions. The protocol outputs are in §§4.4, 6.7–6.8. The distinct parts of the empirical account are in §§7.1–7.3 and §8. The RQs themselves are questions. Add the two contribution sentences and exact parenthetical references in the contribution table below."
+    },
+    {
+      "id": "ISSUE-0029",
+      "local_ids": [
+        "NAR-F-0007"
+      ],
+      "domain": "Narrative",
+      "related_domains": [
+        "Editorial"
+      ],
+      "title": "Six sections need opening guides to their subsections",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 2, 4, 6, 10, 13, 24",
+          "quote": "Experimental Methodology"
+        },
+        {
+          "artifact": "sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "line 1",
+          "quote": null
+        }
+      ],
+      "problem": "Five parent sections begin directly with a subsection. The sixth names its general purpose without previewing all its children.",
+      "evidence": [
+        {
+          "description": "Sections 2, 3, 4, 6 and 7 have no intervening prose. Section 5 has a useful two-sentence opening that omits its notation and model sequence. The independent heading census finds 26 subsections.",
+          "source": "06_Narrative.md",
+          "locator": "NAR-OBJ-0045, NAR-OBJ-0046, NAR-OBJ-0047, NAR-OBJ-0048, NAR-OBJ-0049, NAR-OBJ-0050",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "The ten-part methodology and transition from historical protocol to executed evidence are particularly difficult to navigate. The technical material is present.",
+      "recommendation": "Insert a compact topic-and-order guide before each first subsection. Proposed wording for each parent is supplied below.",
+      "closure_criterion": "All six parent openings preview the actual subsection topics in reading order. Sections 1 and 8 have no numbered subsections.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NAR-OBJ-0045",
+        "NAR-OBJ-0046",
+        "NAR-OBJ-0047",
+        "NAR-OBJ-0048",
+        "NAR-OBJ-0049",
+        "NAR-OBJ-0050"
+      ],
+      "proof": "Sections 2, 3, 4, 6 and 7 have no intervening prose. Section 5 has a useful two-sentence opening that omits its notation and model sequence. The independent heading census finds 26 subsections.",
+      "fix": "Insert a compact topic-and-order guide before each first subsection. Proposed wording for each parent is supplied below.",
+      "closure": "All six parent openings preview the actual subsection topics in reading order. Sections 1 and 8 have no numbered subsections.",
+      "card": "Five parent sections begin directly with a subsection. The sixth names its general purpose without previewing all its children. Sections 2, 3, 4, 6 and 7 have no intervening prose. Section 5 has a useful two-sentence opening that omits its notation and model sequence. The independent heading census finds 26 subsections. Insert a compact topic-and-order guide before each first subsection. Proposed wording for each parent is supplied below."
+    },
+    {
+      "id": "ISSUE-0030",
+      "local_ids": [
+        "NAR-F-0008"
+      ],
+      "domain": "Narrative",
+      "related_domains": [
+        "Algorithms",
+        "Editorial",
+        "Notation"
+      ],
+      "title": "The main text lacks a diagram of the measured event path",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 8, 11, 25",
+          "quote": "Latency variables"
+        },
+        {
+          "artifact": "sections/04_problem_formulation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "line 24",
+          "quote": null
+        }
+      ],
+      "problem": "No main-text figure depicts what is timed for an accepted event or where a rejected event exits.",
+      "evidence": [
+        {
+          "description": "The only figure is an informative percentile-versus-ordinal plot. The “Mechanism map” in §5.2 is prose and equations. The underlying event-path relations are available in §§2.3 and 4.2.",
+          "source": "06_Narrative.md",
+          "locator": "NAR-OBJ-0079",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "A reader must mentally reconstruct the distinction between end-to-end delay, queue residence and loss. This affects accessibility; the textual definitions are present.",
+      "recommendation": "Place a diagram next to §4.2 showing scheduled arrival, the producer’s one attempt, a FULL branch ending in a count, and an accepted branch through publication, removal and consumer-action completion. Mark the three additive intervals and refer to it in the text.",
+      "closure_criterion": "A cited explanatory diagram in the main text depicts the two outcomes and the endpoints without attributing a consumer latency to FULL.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NAR-OBJ-0079"
+      ],
+      "proof": "The only figure is an informative percentile-versus-ordinal plot. The “Mechanism map” in §5.2 is prose and equations. The underlying event-path relations are available in §§2.3 and 4.2.",
+      "fix": "Place a diagram next to §4.2 showing scheduled arrival, the producer’s one attempt, a FULL branch ending in a count, and an accepted branch through publication, removal and consumer-action completion. Mark the three additive intervals and refer to it in the text.",
+      "closure": "A cited explanatory diagram in the main text depicts the two outcomes and the endpoints without attributing a consumer latency to FULL.",
+      "card": "No main-text figure depicts what is timed for an accepted event or where a rejected event exits. The only figure is an informative percentile-versus-ordinal plot. The “Mechanism map” in §5.2 is prose and equations. The underlying event-path relations are available in §§2.3 and 4.2. Place a diagram next to §4.2 showing scheduled arrival, the producer’s one attempt, a FULL branch ending in a count, and an accepted branch through publication, removal and consumer-action completion. Mark the three additive intervals and refer to it in the text."
+    },
+    {
+      "id": "ISSUE-0031",
+      "local_ids": [
+        "NOT-F-0002"
+      ],
+      "domain": "Notation",
+      "related_domains": [
+        "Algorithms"
+      ],
+      "title": "Separate an 18-way context from a 180-way cell",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "color": "yellow",
+      "is_new_this_run": null,
+      "locations": [
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 9, §4.4 Eqs. (12)–(14)",
+          "quote": "c = (P,W,A)"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/04_problem_formulation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 70–80",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 16, §6.4 Eqs. (20)–(21)",
+          "quote": "cell c"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 104–112",
+          "quote": null
+        }
+      ],
+      "problem": "c changes from a (P,W,A) context to a full matrix cell in the loss-probability sum.",
+      "proof": "Each of 18 contexts has five package levels and two hardware states. Carrying the earlier domain through Σ_c omits nine of ten exposures per context unless they are explicitly aggregated. The following sentence intends 180 cells.",
+      "evidence": [
+        {
+          "description": "Each of 18 contexts has five package levels and two hardware states. Carrying the earlier domain through Σ_c omits nine of ten exposures per context unless they are explicitly aggregated. The following sentence intends 180 cells.",
+          "source": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "locator": "file/printed p. 9, §4.4 Eqs. (12)–(14)",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "The prose identifies the intended size, but direct transcription of the gate can undercount exposure.",
+      "recommendation": "Define z=(g,h,c) and use Σ_z E_z p_z^U and N_sched,z in this paragraph; reserve c for contexts in H1/H2/H3.",
+      "closure_criterion": "The sum’s domain explicitly contains all 180 full treatment cells, and each required exposure and probability has the same index.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NOT-OBJ-0071",
+        "NOT-OBJ-0147",
+        "NOT-OBJ-0148",
+        "NOT-OBJ-0149",
+        "NOT-OBJ-0150",
+        "NOT-OBJ-0151",
+        "NOT-OBJ-0268"
+      ],
+      "card": "c changes from a (P,W,A) context to a full matrix cell in the loss-probability sum. Each of 18 contexts has five package levels and two hardware states. Carrying the earlier domain through Σ_c omits nine of ten exposures per context unless they are explicitly aggregated. The following sentence intends 180 cells. Define z=(g,h,c) and use Σ_z E_z p_z^U and N_sched,z in this paragraph; reserve c for contexts in H1/H2/H3.",
+      "locator": [
+        "file/printed p. 9, §4.4 Eqs. (12)–(14)",
+        "lines 70–80",
+        "file/printed p. 16, §6.4 Eqs. (20)–(21)",
+        "lines 104–112"
+      ],
+      "fix": "Define z=(g,h,c) and use Σ_z E_z p_z^U and N_sched,z in this paragraph; reserve c for contexts in H1/H2/H3.",
+      "closure": "The sum’s domain explicitly contains all 180 full treatment cells, and each required exposure and probability has the same index."
+    },
+    {
+      "id": "ISSUE-0032",
+      "local_ids": [
+        "NOT-F-0003"
+      ],
+      "domain": "Notation",
+      "related_domains": [],
+      "title": "Distinguish the package level from the set of packages",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "color": "yellow",
+      "is_new_this_run": null,
+      "locations": [
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 9, §4.3–4.4",
+          "quote": "five queue/software packages"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/04_problem_formulation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 61,70",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 11, §5.2 Eq. (16)",
+          "quote": "operational relation"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/05_cost_model.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 39–45",
+          "quote": null
+        }
+      ],
+      "problem": "G receives 𝒢, the complete set of five policies, in an equation for an individual event.",
+      "proof": "Changing a run from R0 to L1 changes the realized g but leaves 𝒢 unchanged. The other arguments include actual intervals and markers, so the equation does not establish that the package alone predicts a latency.",
+      "evidence": [
+        {
+          "description": "Changing a run from R0 to L1 changes the realized g but leaves 𝒢 unchanged. The other arguments include actual intervals and markers, so the equation does not establish that the package alone predicts a latency.",
+          "source": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "locator": "file/printed p. 9, §4.3–4.4",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "Local argument-type mismatch in a conceptual mechanism map. The exact timing partition and measured observations do not depend on fitting G.",
+      "recommendation": "Use g∈𝒢 at this argument and h for the realized hardware state; explicitly scope the remaining arguments to the event’s run.",
+      "closure_criterion": "Every treatment argument identifies either the measured level or an explicitly declared design-wide object.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NOT-OBJ-0057",
+        "NOT-OBJ-0058",
+        "NOT-OBJ-0092",
+        "NOT-OBJ-0266"
+      ],
+      "card": "G receives 𝒢, the complete set of five policies, in an equation for an individual event. Changing a run from R0 to L1 changes the realized g but leaves 𝒢 unchanged. The other arguments include actual intervals and markers, so the equation does not establish that the package alone predicts a latency. Use g∈𝒢 at this argument and h for the realized hardware state; explicitly scope the remaining arguments to the event’s run.",
+      "locator": [
+        "file/printed p. 9, §4.3–4.4",
+        "lines 61,70",
+        "file/printed p. 11, §5.2 Eq. (16)",
+        "lines 39–45"
+      ],
+      "fix": "Use g∈𝒢 at this argument and h for the realized hardware state; explicitly scope the remaining arguments to the event’s run.",
+      "closure": "Every treatment argument identifies either the measured level or an explicitly declared design-wide object."
+    },
+    {
+      "id": "ISSUE-0033",
+      "local_ids": [
+        "NOT-F-0004"
+      ],
+      "domain": "Notation",
+      "related_domains": [
+        "Theory"
+      ],
+      "title": "Give both hardware whole plots their own within-block index",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "color": "yellow",
+      "is_new_this_run": null,
+      "locations": [
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 11, §5.1 Table 3",
+          "quote": "whole-plot effects"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/05_cost_model.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 26",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 12, §5.3 Eq. (18)",
+          "quote": "hardware whole plot"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/05_cost_model.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 58–75,102",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 16, §6.4 order",
+          "quote": "within each state"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 102",
+          "quote": null
+        }
+      ],
+      "problem": "Table 3 writes g_mbh; the model instead writes g_mbh_b and introduces h_b without specifying how it takes two values within one b.",
+      "proof": "A complete temporal block contains both H0 and H1. Treating h_b as a function solely of b gives just one whole-plot effect in that block. The stated split-plot design and block resampling identify the intended grouping.",
+      "evidence": [
+        {
+          "description": "A complete temporal block contains both H0 and H1. Treating h_b as a function solely of b gives just one whole-plot effect in that block. The stated split-plot design and block resampling identify the intended grouping.",
+          "source": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "locator": "file/printed p. 11, §5.1 Table 3",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "An implementation based only on the subscript could collapse the two whole plots. No fitted confirmatory coefficient is reported.",
+      "recommendation": "Use the categorical key (m,b,w) with w∈{H0,H1}, state its numeric code h(w)=±1/2, and use that key in Table 3, Y, g and the run error in Eq. (18).",
+      "closure_criterion": "Two runs at different states in the same block can be assigned distinct whole-plot keys by the printed formula alone.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NOT-OBJ-0108",
+        "NOT-OBJ-0110",
+        "NOT-OBJ-0131",
+        "NOT-OBJ-0267"
+      ],
+      "card": "Table 3 writes g_mbh; the model instead writes g_mbh_b and introduces h_b without specifying how it takes two values within one b. A complete temporal block contains both H0 and H1. Treating h_b as a function solely of b gives just one whole-plot effect in that block. The stated split-plot design and block resampling identify the intended grouping. Use the categorical key (m,b,w) with w∈{H0,H1}, state its numeric code h(w)=±1/2, and use that key in Table 3, Y, g and the run error in Eq. (18).",
+      "locator": [
+        "file/printed p. 11, §5.1 Table 3",
+        "lines 26",
+        "file/printed p. 12, §5.3 Eq. (18)",
+        "lines 58–75,102",
+        "file/printed p. 16, §6.4 order",
+        "lines 102"
+      ],
+      "fix": "Use the categorical key (m,b,w) with w∈{H0,H1}, state its numeric code h(w)=±1/2, and use that key in Table 3, Y, g and the run error in Eq. (18).",
+      "closure": "Two runs at different states in the same block can be assigned distinct whole-plot keys by the printed formula alone."
+    },
+    {
+      "id": "ISSUE-0034",
+      "local_ids": [
+        "NOT-F-0005",
+        "ED-F-0007"
+      ],
+      "domain": "Notation",
+      "related_domains": [
+        "Algorithms",
+        "Editorial"
+      ],
+      "title": "Qualify the producer ordinal after a FULL return",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "color": "yellow",
+      "is_new_this_run": null,
+      "locations": [
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 7, §4.1 accepted sequence",
+          "quote": "accepted event"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/04_problem_formulation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 22",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 18, §6.6 timing",
+          "quote": "producer and consumer row"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 141",
+          "quote": null
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 18, §6.6; sections/06_methodology.tex:141",
+          "quote": "producer and consumer row k must match"
+        }
+      ],
+      "problem": "“Producer and consumer row k must match” can be read as a physical row number on both streams.",
+      "proof": "For accepted, FULL, accepted, the second consumed event matches the third producer offer, the second member of the filtered accepted subsequence. §4.1 and the remainder of §6.6 expressly deny FULL an accepted ordinal.",
+      "evidence": [
+        {
+          "description": "For accepted, FULL, accepted, the second consumed event matches the third producer offer, the second member of the filtered accepted subsequence. §4.1 and the remainder of §6.6 expressly deny FULL an accepted ordinal.",
+          "source": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "locator": "file/printed p. 7, §4.1 accepted sequence",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        },
+        {
+          "description": "Section 4.1 on pp. 7–8 already gives the intended key as run identity plus accepted ordinal. The shortened statement drops the accepted-row qualifier.",
+          "source": "paper/dissertation.pdf",
+          "locator": "p. 18, §6.6; sections/06_methodology.tex:141",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "A literal row-index join after a loss would mismatch the streams. The detailed earlier definition already supplies the intended rule.",
+      "recommendation": "Write “Within each run, consumer row k must match the kth accepted producer row.” Retain the source-row ordinals separately.",
+      "closure_criterion": "The shorthand distinguishes accepted rank from original producer row number wherever the join is specified.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NOT-OBJ-0028",
+        "NOT-OBJ-0264",
+        "ED-OBJ-0049"
+      ],
+      "card": "“Producer and consumer row k must match” can be read as a physical row number on both streams. For accepted, FULL, accepted, the second consumed event matches the third producer offer, the second member of the filtered accepted subsequence. §4.1 and the remainder of §6.6 expressly deny FULL an accepted ordinal. Write “Within each run, consumer row k must match the kth accepted producer row.” Retain the source-row ordinals separately.",
+      "locator": [
+        "file/printed p. 7, §4.1 accepted sequence",
+        "lines 22",
+        "file/printed p. 18, §6.6 timing",
+        "lines 141"
+      ],
+      "fix": "Write “Within each run, consumer row k must match the kth accepted producer row.” Retain the source-row ordinals separately.",
+      "closure": "The shorthand distinguishes accepted rank from original producer row number wherever the join is specified."
+    },
+    {
+      "id": "ISSUE-0035",
+      "local_ids": [
+        "NOT-F-0006"
+      ],
+      "domain": "Notation",
+      "related_domains": [],
+      "title": "State the time reference of the logged response",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "color": "yellow",
+      "is_new_this_run": null,
+      "locations": [
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 8, §4.2 Eq. (11)",
+          "quote": "primary run-level response"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/04_problem_formulation.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 52–57",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 11, Table 3",
+          "quote": "log time"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/05_cost_model.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 24",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 21, §6.8 Eq. (25)",
+          "quote": "arithmetic mean"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 248–254",
+          "quote": null
+        }
+      ],
+      "problem": "Eq. (11) logs a duration without identifying the unit or fixed reference duration for its numerical value.",
+      "proof": "An unchanged run expressed first in ps and then in µs has log responses differing by ln(10⁶). The Table 11 display unit and the integer-unit artifact field do not set a common modeling normalization.",
+      "evidence": [
+        {
+          "description": "An unchanged run expressed first in ps and then in µs has log responses differing by ln(10⁶). The Table 11 display unit and the integer-unit artifact field do not set a common modeling normalization.",
+          "source": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "locator": "file/printed p. 8, §4.2 Eq. (11)",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "Absolute Y values, model intercepts and training means are unit-dependent. Pairwise contrasts, ratios and rankings under a common conversion are unchanged.",
+      "recommendation": "Define Y_r=ln(Q̂_0.999,r/t_ref) and declare one common reference duration across runs, or explicitly specify the physical unit before logging.",
+      "closure_criterion": "Independent readers agree on numerical Y_r after converting the same positive latency from any time unit.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NOT-OBJ-0055",
+        "NOT-OBJ-0110",
+        "NOT-OBJ-0269"
+      ],
+      "card": "Eq. (11) logs a duration without identifying the unit or fixed reference duration for its numerical value. An unchanged run expressed first in ps and then in µs has log responses differing by ln(10⁶). The Table 11 display unit and the integer-unit artifact field do not set a common modeling normalization. Define Y_r=ln(Q̂_0.999,r/t_ref) and declare one common reference duration across runs, or explicitly specify the physical unit before logging.",
+      "locator": [
+        "file/printed p. 8, §4.2 Eq. (11)",
+        "lines 52–57",
+        "file/printed p. 11, Table 3",
+        "lines 24",
+        "file/printed p. 21, §6.8 Eq. (25)",
+        "lines 248–254"
+      ],
+      "fix": "Define Y_r=ln(Q̂_0.999,r/t_ref) and declare one common reference duration across runs, or explicitly specify the physical unit before logging.",
+      "closure": "Independent readers agree on numerical Y_r after converting the same positive latency from any time unit."
+    },
+    {
+      "id": "ISSUE-0036",
+      "local_ids": [
+        "NOT-F-0007"
+      ],
+      "domain": "Notation",
+      "related_domains": [],
+      "title": "Identify the study-specific protocol and packages locally",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "color": "yellow",
+      "is_new_this_run": null,
+      "locations": [
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 10–12, Tables 3–4",
+          "quote": "packages"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/05_cost_model.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 10–26,82–97",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 13–15, Tables 5–7",
+          "quote": "Mandatory queue packages"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 14–27,44–55,80–90",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 19–20,23, Tables 8–10",
+          "quote": "Stage A"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/06_methodology.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 164–221,274–284",
+          "quote": null
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "file/printed p. 24–25, Tables 11–12 and Fig. 1",
+          "quote": "Descriptive ratios"
+        },
+        {
+          "artifact": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/07_exploratory_results.tex",
+          "version": "c355a619f6de587397ac23122a797518862a8a98",
+          "locator": "lines 15–49",
+          "quote": null
+        }
+      ],
+      "problem": "The displays presenting this study’s design, package variants or aggregate outcomes lack the locally required (ours) identifier.",
+      "proof": "Table 5 credits Torquati for the source algorithms while presenting the bounded ordered instantiation. Table 7 names the study treatments R1/R2/L1. Table 12 names ratios for those variants, and Fig. 1 displays their aggregate D532 measurements. Local captions/headers do not distinguish authorship with the required label.",
+      "evidence": [
+        {
+          "description": "Table 5 credits Torquati for the source algorithms while presenting the bounded ordered instantiation. Table 7 names the study treatments R1/R2/L1. Table 12 names ratios for those variants, and Fig. 1 displays their aggregate D532 measurements. Local captions/headers do not distinguish authorship with the required label.",
+          "source": "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf",
+          "locator": "file/printed p. 10–12, Tables 3–4",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "A local attribution requirement of this audit framework; this does not change any observation or establish a venue violation.",
+      "recommendation": "Mark the study-specific instance, protocol, contrast set or D532 experiment as “(ours)” in the relevant table headers or rows and figure caption. Keep external source algorithms and generic metrics unmarked.",
+      "closure_criterion": "All applicable displays identified in the attribution table carry unambiguous local labels; Tables 1–2 retain their external-study attribution.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "NOT-OBJ-0288",
+        "NOT-OBJ-0289",
+        "NOT-OBJ-0290",
+        "NOT-OBJ-0291",
+        "NOT-OBJ-0292",
+        "NOT-OBJ-0293",
+        "NOT-OBJ-0294",
+        "NOT-OBJ-0295",
+        "NOT-OBJ-0296",
+        "NOT-OBJ-0297",
+        "NOT-OBJ-0298"
+      ],
+      "card": "The displays presenting this study’s design, package variants or aggregate outcomes lack the locally required (ours) identifier. Table 5 credits Torquati for the source algorithms while presenting the bounded ordered instantiation. Table 7 names the study treatments R1/R2/L1. Table 12 names ratios for those variants, and Fig. 1 displays their aggregate D532 measurements. Local captions/headers do not distinguish authorship with the required label. Mark the study-specific instance, protocol, contrast set or D532 experiment as “(ours)” in the relevant table headers or rows and figure caption. Keep external source algorithms and generic metrics unmarked.",
+      "locator": [
+        "file/printed p. 10–12, Tables 3–4",
+        "lines 10–26,82–97",
+        "file/printed p. 13–15, Tables 5–7",
+        "lines 14–27,44–55,80–90",
+        "file/printed p. 19–20,23, Tables 8–10",
+        "lines 164–221,274–284",
+        "file/printed p. 24–25, Tables 11–12 and Fig. 1",
+        "lines 15–49"
+      ],
+      "fix": "Mark the study-specific instance, protocol, contrast set or D532 experiment as “(ours)” in the relevant table headers or rows and figure caption. Keep external source algorithms and generic metrics unmarked.",
+      "closure": "All applicable displays identified in the attribution table carry unambiguous local labels; Tables 1–2 retain their external-study attribution."
+    },
+    {
+      "id": "ISSUE-0037",
+      "local_ids": [
+        "ED-F-0001"
+      ],
+      "domain": "Editorial",
+      "related_domains": [],
+      "title": "Keep the Table 3 caption with its column heads",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 10, §5.1, bottom, and p. 11, top; sections/05_cost_model.tex:8–13",
+          "quote": "Table 3: Primary notation used in the operational and estimable models."
+        }
+      ],
+      "problem": "The caption is the last content on page 10. The entire symbol table begins on page 11 without its number or title.",
+      "evidence": [
+        {
+          "description": "The page-10 render ends after the caption, while page 11 begins with “Symbol / Definition and unit.” The source places captionof and tabularx sequentially in a breakable center environment.",
+          "source": "paper/dissertation.pdf",
+          "locator": "p. 10, §5.1, bottom, and p. 11, top; sections/05_cost_model.tex:8–13",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "Readers must turn back a page to identify the table.",
+      "recommendation": "Place the caption and table together in a table environment or reserve sufficient space before the heading and caption.",
+      "closure_criterion": "The rendered table opens on the same page as its number, title and first data row.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "ED-OBJ-0010",
+        "ED-OBJ-0011",
+        "ED-OBJ-0041",
+        "ED-OBJ-0060"
+      ]
+    },
+    {
+      "id": "ISSUE-0038",
+      "local_ids": [
+        "ED-F-0002"
+      ],
+      "domain": "Editorial",
+      "related_domains": [],
+      "title": "Give Tables 3–6 explicit references in the prose",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 10–11, §5.1; sections/05_cost_model.tex:10",
+          "quote": "Primary notation"
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 12, §5.3; sections/05_cost_model.tex:82",
+          "quote": "Model terms"
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 13, §6.2; sections/06_methodology.tex:14",
+          "quote": "Mandatory queue packages"
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 14, §6.3; sections/06_methodology.tex:44",
+          "quote": "Mandatory Stage A allocation"
+        }
+      ],
+      "problem": "Each table has a caption and label, but none of the four is identified by number in running text.",
+      "evidence": [
+        {
+          "description": "All 34 active ref occurrences and every printed table mention were matched to the 12-table inventory. No running-text occurrence identifies Tables 3, 4, 5 or 6.",
+          "source": "paper/dissertation.pdf",
+          "locator": "p. 10–11, §5.1; sections/05_cost_model.tex:10",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "Readers lack an explicit handoff from the exposition to the notation, model roles, queue contract and placement policy.",
+      "recommendation": "Use the four ready-to-insert sentences in the figure and table inventory.",
+      "closure_criterion": "Find a correct numbered prose callout with a stated purpose for each table in the revised PDF.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "ED-OBJ-0041",
+        "ED-OBJ-0043",
+        "ED-OBJ-0045",
+        "ED-OBJ-0046",
+        "ED-OBJ-0060",
+        "ED-OBJ-0061",
+        "ED-OBJ-0062",
+        "ED-OBJ-0063"
+      ]
+    },
+    {
+      "id": "ISSUE-0039",
+      "local_ids": [
+        "ED-F-0003"
+      ],
+      "domain": "Editorial",
+      "related_domains": [],
+      "title": "Expose the entire loss marker in Figure 1",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 25, Fig. 1, just left of the hatched band at ordinal 353; sections/07_exploratory_results.tex:29–31",
+          "quote": "The outlined point marks the"
+        }
+      ],
+      "problem": "The hatching’s opaque background obscures the right side of the outlined point for the only loss-bearing capture.",
+      "evidence": [
+        {
+          "description": "The enlarged page crop shows the ring cut vertically at the band boundary. The plotter places the circular marker at 353 and the span starts at 353.5; their printed extents overlap.",
+          "source": "paper/dissertation.pdf",
+          "locator": "p. 25, Fig. 1, just left of the hatched band at ordinal 353; sections/07_exploratory_results.tex:29–31",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "The point is still locatable, but its shape differs from the complete outline shown in the legend at the most consequential boundary.",
+      "recommendation": "Draw the hatched span behind the scatter artists with an explicit lower zorder, or label ordinal 353 directly; keep the six missing ordinals shaded.",
+      "closure_criterion": "At print size the entire outline for the accepted-event percentile at 353 is visible against the band and matches its legend.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "ED-OBJ-0025",
+        "ED-OBJ-0070"
+      ]
+    },
+    {
+      "id": "ISSUE-0040",
+      "local_ids": [
+        "ED-F-0004"
+      ],
+      "domain": "Editorial",
+      "related_domains": [],
+      "title": "Reflow short final lines in the printed paragraphs",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 1, single column, line top approximately 368 pt from page top",
+          "quote": "measurement windows."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 2, single column, line top approximately 195 pt from page top",
+          "quote": "The confirmatory study asks three questions:"
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 2, single column, line top approximately 249 pt from page top",
+          "quote": "working-set residency class?"
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 2, single column, line top approximately 466 pt from page top",
+          "quote": "two-block exploratory design."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 2, single column, line top approximately 613 pt from page top",
+          "quote": "try-operation, not guaranteed admission."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 3, single column, line top approximately 127 pt from page top",
+          "quote": "Section 6.9."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 3, single column, line top approximately 339 pt from page top",
+          "quote": "detail [1]."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 3, single column, line top approximately 583 pt from page top",
+          "quote": "default."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 4, single column, line top approximately 545 pt from page top",
+          "quote": "schedule of logical arrivals."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 5, single column, line top approximately 113 pt from page top",
+          "quote": "randomized latency contrasts."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 5, single column, line top approximately 244 pt from page top",
+          "quote": "precision rather than convention [7]."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 5, single column, line top approximately 312 pt from page top",
+          "quote": "imbalanced experiment open."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 5, single column, line top approximately 360 pt from page top",
+          "quote": "topology/open-loop."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 6, single column, line top approximately 342 pt from page top",
+          "quote": "changes those conclusions."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 6, single column, line top approximately 693 pt from page top",
+          "quote": "after deletion."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 7, single column, line top approximately 506 pt from page top",
+          "quote": "to irregular pointer dependence."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 9, single column, line top approximately 202 pt from page top",
+          "quote": "definition, and measurement protocol."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 9, single column, line top approximately 310 pt from page top",
+          "quote": "exploratory ablations."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 9, single column, line top approximately 628 pt from page top",
+          "quote": "in Table 8."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 10, single column, line top approximately 210 pt from page top",
+          "quote": "treatments."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 10, single column, line top approximately 306 pt from page top",
+          "quote": "H2-specific max-T family."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 11, single column, line top approximately 606 pt from page top",
+          "quote": "gate."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 12, single column, line top approximately 669 pt from page top",
+          "quote": "no column or cell is silently removed or imputed."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 14, single column, line top approximately 339 pt from page top",
+          "quote": "policies are Stage C treatments."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 15, single column, line top approximately 154 pt from page top",
+          "quote": "consumer’s remote LLC is never added to it."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 15, single column, line top approximately 262 pt from page top",
+          "quote": "named cache."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 15, single column, line top approximately 352 pt from page top",
+          "quote": "a separately declared exploratory ablation."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 15, single column, line top approximately 710 pt from page top",
+          "quote": "beyond one acquired successor."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 16, single column, line top approximately 140 pt from page top",
+          "quote": "fix arrival, node, and event orders."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 16, single column, line top approximately 601 pt from page top",
+          "quote": "total."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 17, single column, line top approximately 172 pt from page top",
+          "quote": "exploratory."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 17, single column, line top approximately 290 pt from page top",
+          "quote": "boundary."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 17, single column, line top approximately 669 pt from page top",
+          "quote": "hot metadata."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 18, single column, line top approximately 515 pt from page top",
+          "quote": "output, or file I/O occurs on the hot path."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 19, single column, line top approximately 197 pt from page top",
+          "quote": "and 0 its predeclared within-contrast baseline."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 19, single column, line top approximately 288 pt from page top",
+          "quote": "working-set, and load cells."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 20, single column, line top approximately 573 pt from page top",
+          "quote": "and the split-plot structure."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 20, single column, line top approximately 600 pt from page top",
+          "quote": "or contrast is selected within a replicate."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 20, single column, line top approximately 663 pt from page top",
+          "quote": "adjusted interval inside [−δ ∗ , δ ∗ ]."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 21, single column, line top approximately 493 pt from page top",
+          "quote": "imputed and no candidate is removed."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 21, single column, line top approximately 628 pt from page top",
+          "quote": "validation cannot begin while δ ∗ is unresolved."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 23, single column, line top approximately 73 pt from page top",
+          "quote": "estimability/regime failures."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 23, single column, line top approximately 429 pt from page top",
+          "quote": "limited to those contexts."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 24, single column, line top approximately 253 pt from page top",
+          "quote": "latency."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 24, single column, line top approximately 375 pt from page top",
+          "quote": "paired comparisons."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 25, single column, line top approximately 340 pt from page top",
+          "quote": "Hatching marks the six uncollected ordinals."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 25, single column, line top approximately 400 pt from page top",
+          "quote": "percentile wherever it occurs in a pair."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 25, single column, line top approximately 459 pt from page top",
+          "quote": "comparisons observed in both."
+        },
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 26, single column, line top approximately 327 pt from page top",
+          "quote": "individual events."
+        }
+      ],
+      "problem": "The listed prose endings occupy less than half of their own available line width.",
+      "evidence": [
+        {
+          "description": "The detailed table reports geometric PDF widths with block-specific denominators, including captions and prose list items. Every location has a closing excerpt and a local revision.",
+          "source": "paper/dissertation.pdf",
+          "locator": "p. 1, single column, line top approximately 368 pt from page top",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "This is a noncritical space-use rule of the requested audit framework. It carries no venue penalty in this review.",
+      "recommendation": "Apply local edits from the detailed inventory and remeasure after pagination settles.",
+      "closure_criterion": "Each revised prose final line fills at least half the relevant width, or the paragraph closes on the preceding line; verify in the final PDF.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "ED-OBJ-0001",
+        "ED-OBJ-0002",
+        "ED-OBJ-0003",
+        "ED-OBJ-0004",
+        "ED-OBJ-0005",
+        "ED-OBJ-0006",
+        "ED-OBJ-0007",
+        "ED-OBJ-0009",
+        "ED-OBJ-0010",
+        "ED-OBJ-0011",
+        "ED-OBJ-0012",
+        "ED-OBJ-0014",
+        "ED-OBJ-0015",
+        "ED-OBJ-0016",
+        "ED-OBJ-0017",
+        "ED-OBJ-0018",
+        "ED-OBJ-0019",
+        "ED-OBJ-0020",
+        "ED-OBJ-0021",
+        "ED-OBJ-0023",
+        "ED-OBJ-0024",
+        "ED-OBJ-0025",
+        "ED-OBJ-0026"
+      ]
+    },
+    {
+      "id": "ISSUE-0041",
+      "local_ids": [
+        "ED-F-0005"
+      ],
+      "domain": "Editorial",
+      "related_domains": [],
+      "title": "State the block-length sensitivity changes as multipliers",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 21, §6.7, paragraph immediately before §6.8; sections/06_methodology.tex:235",
+          "quote": "vary the event block length by one half and two"
+        }
+      ],
+      "problem": "“By one half and two” can be read as an additive change. The same paragraph earlier specifies half/double block-length checks.",
+      "evidence": [
+        {
+          "description": "The first and last sentences about sensitivity in this paragraph supply the intended multiplicative interpretation.",
+          "source": "paper/dissertation.pdf",
+          "locator": "p. 21, §6.7, paragraph immediately before §6.8; sections/06_methodology.tex:235",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "A reader following the final instruction in isolation could implement a different sensitivity check.",
+      "recommendation": "Write “repeat the analysis at half and twice the reference event block length.”",
+      "closure_criterion": "The two sensitivity lengths are unambiguously one-half and twice the reference length.",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "ED-OBJ-0050"
+      ]
+    },
+    {
+      "id": "ISSUE-0042",
+      "local_ids": [
+        "ED-F-0006"
+      ],
+      "domain": "Editorial",
+      "related_domains": [],
+      "title": "Preserve the capitalization of Intel in reference [15]",
+      "state": "open",
+      "severity": "noncritical",
+      "confidence": "confirmed",
+      "is_new_this_run": null,
+      "color": "yellow",
+      "locations": [
+        {
+          "artifact": "paper/dissertation.pdf",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229",
+          "locator": "p. 27, reference [15]; references.bib:192",
+          "quote": "on an intel Nehalem multiprocessor system"
+        }
+      ],
+      "problem": "The rendered entry lowercases the manufacturer name.",
+      "evidence": [
+        {
+          "description": "The bibliography source spells “Intel” correctly but protects only Nehalem from the plain style’s title case transformation.",
+          "source": "paper/dissertation.pdf",
+          "locator": "p. 27, reference [15]; references.bib:192",
+          "version": "b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229"
+        }
+      ],
+      "impact": "This is a local proper-name error in a readable, reachable entry.",
+      "recommendation": "Use “an {Intel} {Nehalem} Multiprocessor System” in the BibTeX title.",
+      "closure_criterion": "Reference [15] in the rebuilt PDF prints “Intel Nehalem.”",
+      "verification_required": null,
+      "first_seen_run": "D532-20261206-210813",
+      "last_checked_run": "D532-20261206-210813",
+      "previous_ids": [],
+      "duplicate_of": null,
+      "resolution": null,
+      "history": [
+        {
+          "run_id": "D532-20261206-210813",
+          "date": "2026-12-06",
+          "event": "identified",
+          "from_state": null,
+          "to_state": "open",
+          "reason": "Initial audit and cross-domain reconciliation."
+        }
+      ],
+      "object_ids": [
+        "ED-OBJ-0027",
+        "ED-OBJ-0199"
+      ]
+    }
+  ]
+}

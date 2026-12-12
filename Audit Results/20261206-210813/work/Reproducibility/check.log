@@ -1,0 +1,43 @@
+time UTC 2026-12-06T18:11:46.218589+00:00 interpreter /usr/bin/python 3.14.9 (main, Oct 25 2026, 14:52:47) [GCC 16.2.1 20260810] platform Linux-7.2.11-arch1-1-x86_64-with-glibc2.44 x86_64
+pin dissertation.pdf 544382 b560ffd91aa0801c1d8917ecef098597fcbe7979404c18782a56d52cfe76a229
+pin dissertation.tex 7894 3f3a044ac577f8b08db4df260abaf2d7845824178ea98ba6e1ce3243de31afda
+pin references.bib 11370 b4cf28815908999c7467f72a868c4c1277e40b2346eb75e7bc11950af4c96ddb
+pin 01_introduction.tex 6770 7b8ca269ee2a597237defb3678adf04f7e5def5e13c41c26b230e7104b3df56e
+pin 02_background.tex 7127 1c76bb76e846b9846ca877fec3aa65f77e2bf602032b1406e6e5b8fc12a0fb29
+pin 03_related_work.tex 8103 ae14ab73df5a3569999fe283eff009923f64e537661dc3534464ac80b7bbb5d8
+pin 04_problem_formulation.tex 17309 1a478c7fea8d3a7e882a9c66afda9cd8a098f5f69db6768faeeddc4c31fd1ab8
+pin 05_cost_model.tex 8459 2aefb7627e0d90b5f970683c32ad4c94560102663c09b38c7f13c601d181bf7d
+pin 06_methodology.tex 43846 ce124e6b3f84603cbf392175f74cd4da3ff8fd763541918e0d91e4c79216b889
+pin 07_conclusion.tex 1784 cf9c7241813936c7f29beba0b060f70b98fc4856534ab6d19a2dacde5a2f5144
+pin 07_exploratory_results.tex 5965 44ca41b0658f3b258e09a3d85d4d115e23d2df502fa52a98947ef2fcf44c09d6
+pin 08_discussion_conclusion.tex 2888 f0288ad728caeb836dc0e32fe629816067892e42ca4dceb99f2a17530efb8730
+pin d532-latency.pdf 28797 f722f730f6d5dc5e1880a158eff73fa297cef7462a41c49ecc53f9916e3825ee
+pin RESULTS.md 5120 2cfc313f950929ac19e98ecaafd1dd9cfcc8439e2ce9c22b46f433d956dd9634
+pin clock-qualification.json 8877 d3cccb8f0f814f85b00e6fe5cbb5519c729de7c1bca803b83c965930c2e00d1d
+pin latency-by-capture.pdf 28797 f722f730f6d5dc5e1880a158eff73fa297cef7462a41c49ecc53f9916e3825ee
+pin observations.csv 73118 23a1a55aa67918c124c85f023a722d73a02dce02d88d9d7b8d3f12953ec911c8
+pin plot_latency.py 2398 2f11a00dae4c9bc9167d461c2e5facad063f66f09b8f6cfe1632d2aea5c83f09
+pin receipt.json 1427 0b0e15460a6f9f6cdd8719f2cfdde51e3b3a1f45b763dd24f724302d2a33aa64
+pin within-block-ratios.csv 38934 9f098761bc7ee18ffc9aca18538eea71afeb61d23971b40c46d9d3b64ae89e02
+HEAD /home/omaltsev/research/cpu_prefetch_research_paper/paper c355a619f6de587397ac23122a797518862a8a98
+HEAD /home/omaltsev/research/cpu_prefetch_research_code cef33870a711debc9fa5ed465a3d31d21eb18835
+schedule phases 72 shared contexts 12 plots [('S18-DEMO-001', 'H1'), ('S18-DEMO-001', 'H0'), ('S18-DEMO-002', 'H0'), ('S18-DEMO-002', 'H1')]
+offer/accepted/FULL 295299109 295298347 762
+specific 11 ('S18-DEMO-001', 'H1', 'R1', 'FAR', 'LLC_RESIDENT', 'L050') 837433 837433 0 12141475
+specific 314 ('S18-DEMO-002', 'H1', 'R1', 'FAR', 'LLC_RESIDENT', 'L050') 834757 834757 0 2746256766
+specific 353 ('S18-DEMO-002', 'H1', 'R1', 'FAR', 'L2_RESIDENT', 'L050') 835799 835037 762 17298764
+loss% 0.09117024547768064
+S18-DEMO-001 180 [0.606904, 1.8768905, 10.0202465] [4.864146, 28.162018]
+S18-DEMO-002 174 [0.607495, 2.043704, 9.863953] [4.160768, 2746.256766]
+all effective counts defined fail; min/max 1001.5804781106367 133725.76417145814
+H block counts and medians 90 0.987851012348773 84 0.9755833956548344 reversed 31 / 84
+R1 block counts and medians 36 0.978093493935663 32 0.995480911482606 reversed 18 / 32
+R2 block counts and medians 36 1.0047266654914877 33 1.014456111367528 reversed 13 / 33
+L1 block counts and medians 36 1.0187349469221434 34 1.0166080468174306 reversed 16 / 34
+placement ('S18-DEMO-001', 'FAR') 45 0.8914988257780042
+placement ('S18-DEMO-001', 'NEAR') 45 1.033696704429781
+placement ('S18-DEMO-002', 'FAR') 42 0.9035297681607567
+placement ('S18-DEMO-002', 'NEAR') 42 1.0339537165904844
+clock far 252.0 380.0 False True
+clock near 136.0 143.0 True True
+elapsed seconds 0.030173069972079247

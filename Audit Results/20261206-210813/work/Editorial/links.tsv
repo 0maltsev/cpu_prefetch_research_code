@@ -1,0 +1,222 @@
+A	1	2	
+A	1	2	
+A	1	2	
+A	1	2	
+A	1	2	
+A	1	2	
+A	1	2	
+A	1	2	
+A	1	2	
+A	1	2	
+A	1	2	
+A	1	2	
+L	1	335.3	712.1	cite.nikolaev2022wcq	28	18
+L	1	318.0	712.1	cite.nikolaev2019scq	28	17
+L	1	171.6	698.6	cite.kappes2022rcq	27	8
+L	1	504.8	630.8	cite.xue2025augur	28	26
+L	1	486.1	630.8	cite.roth1999jump	28	21
+L	1	467.3	630.8	cite.roth1998dependence	28	20
+L	1	448.5	630.8	cite.luk1996recursive	27	11
+L	1	299.0	563.1	cite.wang2013bqueue	28	25
+L	1	281.3	563.1	cite.preudhomme2010batchqueue	28	19
+L	1	263.6	563.1	cite.torquati2010spsc	28	24
+L	1	251.3	563.1	cite.giacomoni2008fastforward	27	6
+L	1	364.6	508.9	cite.li2014tail	27	10
+A	2	2	
+A	2	2	
+A	2	2	
+A	2	2	
+A	2	2	
+A	2	2	
+A	2	2	
+A	2	2	
+A	2	2	
+A	2	2	
+L	2	192.1	696.8	cite.torquati2010spsc	28	24
+L	2	138.1	656.1	cite.torquati2010spsc	28	24
+L	2	109.1	385.4	section.7	24	7
+L	2	168.6	345.4	section.6	13	6
+L	2	115.3	345.4	section.4	6	4
+L	2	524.2	115.7	cite.mahling2025fetch	27	12
+L	2	512.1	115.7	cite.lee2012prefetch	27	9
+L	2	500.0	115.7	cite.ebrahimi2009coordinated	27	4
+L	2	482.4	115.7	cite.srinath2007feedback	28	23
+L	2	242.8	75.1	cite.denis2025nblfq	26	3
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+A	3	2	
+L	3	227.7	558.5	cite.mahling2025fetch	27	12
+L	3	146.0	544.9	cite.lee2012prefetch	27	9
+L	3	133.9	544.9	cite.ebrahimi2009coordinated	27	4
+L	3	116.3	544.9	cite.srinath2007feedback	28	23
+L	3	418.2	450.1	cite.roth1999jump	28	21
+L	3	104.3	341.7	cite.calciu2017numa	26	1
+L	3	323.6	314.6	cite.david2013synchronization	26	2
+L	3	306.0	314.6	cite.molka2009nehalem	27	15
+L	3	121.0	197.0	cite.denis2025nblfq	26	3
+L	3	109.0	197.0	cite.kappes2022rcq	27	8
+L	3	91.5	197.0	cite.nikolaev2022wcq	28	18
+L	3	74.0	197.0	cite.nikolaev2019scq	28	17
+L	3	409.4	169.9	cite.michael2004hazard	27	13
+L	3	333.8	156.4	cite.michael1996queue	27	14
+L	3	109.2	128.6	subsection.6.9	22	6.9
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+A	4	2	
+L	4	529.7	705.9	cite.lee2012prefetch	27	9
+L	4	477.1	692.4	cite.ebrahimi2009coordinated	27	4
+L	4	459.5	692.4	cite.srinath2007feedback	28	23
+L	4	489.6	638.2	cite.xue2025augur	28	26
+L	4	485.8	624.6	cite.roth1999jump	28	21
+L	4	467.8	624.6	cite.roth1998dependence	28	20
+L	4	240.8	611.1	cite.luk1996recursive	27	11
+L	4	529.7	507.1	cite.kappes2022rcq	27	8
+L	4	232.3	493.5	cite.denis2025nblfq	26	3
+L	4	420.3	466.4	cite.nikolaev2022wcq	28	18
+L	4	178.2	466.4	cite.nikolaev2019scq	28	17
+L	4	161.8	466.4	cite.morrison2013queues	27	16
+L	4	148.4	452.9	cite.michael1996queue	27	14
+L	4	118.6	425.8	cite.preudhomme2010batchqueue	28	19
+L	4	363.7	385.1	cite.wang2013bqueue	28	25
+L	4	346.0	385.1	cite.preudhomme2010batchqueue	28	19
+L	4	328.4	385.1	cite.torquati2010spsc	28	24
+L	4	316.2	385.1	cite.giacomoni2008fastforward	27	6
+L	4	208.3	291.2	section.4	6	4
+L	4	504.2	278.3	cite.friedrich2017omission	27	5
+L	4	131.1	264.8	cite.schroeder2006open	28	22
+L	4	303.1	156.4	cite.torquati2010spsc	28	24
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+A	5	2	
+L	5	158.1	669.9	cite.denis2025nblfq	26	3
+L	5	165.8	636.5	cite.kappes2022rcq	27	8
+L	5	157.7	603.1	cite.nikolaev2022wcq	28	18
+L	5	150.4	569.7	cite.nikolaev2019scq	28	17
+L	5	133.9	558.2	cite.morrison2013queues	27	16
+L	5	136.6	535.7	cite.michael1996queue	27	14
+L	5	162.0	502.3	cite.wang2013bqueue	28	25
+L	5	137.1	490.8	cite.preudhomme2010batchqueue	28	19
+L	5	150.4	446.4	cite.torquati2010spsc	28	24
+L	5	112.5	423.9	cite.giacomoni2008fastforward	27	6
+L	5	153.2	259.7	table.2	6	2
+L	5	122.6	259.7	table.1	5	1
+L	5	232.4	246.8	cite.kalibera2013rigorous	27	7
+L	5	393.5	206.2	cite.friedrich2017omission	27	5
+L	5	384.6	192.6	cite.schroeder2006open	28	22
+L	5	74.1	192.6	cite.li2014tail	27	10
+L	5	249.6	88.6	cite.mahling2025fetch	27	12
+A	6	2	
+A	6	2	
+A	6	2	
+A	6	2	
+A	6	2	
+A	6	2	
+L	6	145.6	248.7	cite.li2014tail	27	10
+L	6	153.4	215.3	cite.xue2025augur	28	26
+L	6	151.2	181.9	cite.lee2012prefetch	27	9
+L	6	109.6	159.4	cite.roth1999jump	28	21
+L	6	109.6	137.0	cite.luk1996recursive	27	11
+L	6	443.6	72.9	table.1	5	1
+A	8	2	
+A	8	2	
+A	8	2	
+L	8	234.4	683.2	equation.10	8	10
+L	8	118.9	429.1	equation.8	8	8
+L	8	231.7	361.4	equation.8	8	8
+A	9	2	
+A	9	2	
+L	9	113.7	630.2	table.8	19	8
+L	9	478.9	588.9	equation.14	9	14
+A	10	2	
+A	10	2	
+A	10	2	
+L	10	485.6	377.7	subsection.6.8	21	6.8
+L	10	99.6	254.0	table.9	19	9
+L	10	161.5	130.4	table.8	19	8
+A	11	2	
+A	11	2	
+A	11	2	
+L	11	109.3	594.2	section.4	6	4
+L	11	356.8	526.4	equation.17	11	17 selects a level and does not predict improvement. In the linked package, the immediate success
+L	11	368.7	152.2	equation.9	8	for event i (time) timestamp and calibration error in Eq. 9 (time) nested enqueue, dequeue, lookup, and co
+A	13	2	
+A	13	2	
+A	13	2	
+L	13	388.5	388.1	cite.torquati2010spsc	28	24
+L	13	237.5	377.1	cite.torquati2010spsc	28	24
+L	13	439.8	222.6	cite.denis2025nblfq	26	3
+A	14	2	
+L	14	122.4	115.1	section.4	6	4
+A	15	2	
+L	15	99.0	312.7	table.7	15	7
+A	16	2	
+A	16	2	
+L	16	388.5	589.5	subsection.6.8	21	6.8
+L	16	397.3	364.8	equation.20	16	out assuming independent full outcomes; observing zero pilot drops does not make pU c zero. If Eq. 20
+A	18	2	
+L	18	123.7	313.9	section.4	6	4
+A	19	2	
+A	19	2	
+A	19	2	
+A	19	2	
+L	19	305.9	239.2	table.9	19	9
+L	19	275.8	239.2	table.8	19	8
+L	19	281.0	226.3	subsection.4.4	9	4.4
+L	19	508.4	95.0	equation.10	8	10
+A	21	2	
+A	21	2	
+L	21	265.6	437.7	equation.24	21	24 for an exact numerical tie. Because Y = log Q0.999 , this minimizes the geometric mean of the run-l
+L	21	144.8	87.3	equation.10	8	10
+A	22	2	
+L	22	366.4	711.5	table.10	23	10
+A	24	2	
+A	24	2	
+A	24	2	
+L	24	203.6	669.0	table.12	25	12
+L	24	237.2	508.3	figure.1	25	1
+L	24	102.1	427.0	table.11	24	11

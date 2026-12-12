@@ -1,5 +1,7 @@
 # CPU Prefetch Research Code
 
+**Stand deletion, 12 December 2026.** The owner reported that the bare-metal stand was deleted. The D532 per-capture tables, paired ratios, clock summary, receipt and dissertation supplement survive on the PC. The receipt describes custody on 6 December. For present availability of event-level data and earlier Stage 17 evidence, see the [preservation inventory](docs/evidence/stand-loss-20261212/README.md).
+
 **Stage 18 exploratory results available, 6 December 2026.** The stand verified custody and exit for all 354 retained captures. The demo stopped on its registered zero-loss rule with six captures uncollected. All 180 settings have observations, 174 in both blocks. The first-article results include per-run latencies, paired comparisons, and the clock and precision limitations. The full campaign remains deferred. [Article results and figure](docs/evidence/stage18/D532-RETAINED-20261206-01/article/RESULTS.md).
 
 **Stage 18 D532 successor running, 5 December 2026.** The stand started the new service at 17:00 Moscow. All 43 software checks and admission passed. The operational window is open and fresh source generation has begun, with 0/360 captures at the launch observation. Estimated completion is 7 December 09:00 to 8 December 05:00 Moscow. [Verified launch](docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/REPORT.md).

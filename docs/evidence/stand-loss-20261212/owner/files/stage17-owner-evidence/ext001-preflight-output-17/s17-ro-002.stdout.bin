@@ -1,0 +1,1 @@
+{"observation_id":"S17-RO-PREFLIGHT-002-ARCHIVE-AND-SIDECAR-BYTE-VERIFICATION","result":{"archive_sha256":"c17811a5b5cf7bce33ab9328d2604d43965cd792510a1c1c1bc27e91a1ab0073","archive_size_bytes":10549769,"sidecar_sha256":"b128b56702cc128f9e95edee0824a1160315b1dec3546cfd6caf82519fce40d4","sidecar_size_bytes":135}}

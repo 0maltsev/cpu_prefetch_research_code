@@ -1,0 +1,82 @@
+\section{Related Work}
+\label{sec:related}
+
+Studies of inter-core queues provide the closest comparisons for transfer latency. Prefetch studies establish when a future address becomes available and at what cost. Studies of service tails explain how arrival timing and replication affect the interpretation of a high percentile.
+
+\subsection{Inter-core and concurrent queues}
+
+Cache-conscious SPSC queues reduce coherence traffic through temporal separation, local state or batching \cite{giacomoni2008fastforward,torquati2010spsc,preudhomme2010batchqueue,wang2013bqueue}. FastForward lets the producer advance far enough for the consumer to benefit from hardware prefetch. Torquati compares circular and linked queues at several core placements. BatchQueue explicitly pairs cores that share an L2 cache and cores that do not; handing off a batch amortizes transfers but can delay its first item \cite{preudhomme2010batchqueue}.
+
+Maffione et al. provide a close comparison for the SPSC object itself \cite{maffione2019spsc}. They study Lamport and FastForward variants with embedded or indirect payloads and vary the relative speeds of producer and consumer. In their latency test, one thread sends an item on one queue and waits for a reply on another. The inverse transaction rate gives the average round-trip time. The dissertation times each accepted event from its scheduled arrival to consumer completion. A late start by the producer therefore contributes to the measured tail.
+
+Queue algorithms for multiple producers and consumers address other constraints. Michael and Scott reuse unlinked dummy nodes through a free list \cite{michael1996queue}. Morrison and Afek's LCRQ chains ring segments; their experiments compare threads on one processor with threads pinned across four. Their cumulative distributions describe the latency of individual queue operations \cite{morrison2013queues}. SCQ provides a bounded lock-free ring, and wCQ adds wait-freedom with bounded memory \cite{nikolaev2019scq,nikolaev2022wcq}. NBLFQ targets low contention. Its evaluation on four machines measures queue throughput and reports median latency over 10,000 network round trips \cite{denis2025nblfq}.
+
+The closest precedent for the item-transfer tail is RCQ \cite{kappes2022rcq}. Its evaluation reports \pctl{99.9} for enqueue, wait and task latency. In the closed workload an enqueuer waits for completion; the open imbalance experiment changes the work performed by an enqueuer or dequeuer between requests. That design exposes the effect of unequal rates. Here, arrivals have independently generated deadlines, so time spent waiting for a late producer is part of the end-to-end response.
+
+\subsection{Prefetching linked and regular accesses}
+
+Compiler prefetching for recursive structures is limited by when a future address becomes available \cite{luk1996recursive}. Dependence-based hardware can follow likely descendants, and jump pointers can expose distant nodes through added metadata \cite{roth1998dependence,roth1999jump}. Augur instead extracts correlations among node addresses for temporal prefetching. Its authors report speedup over earlier hardware prefetchers on linked-data workloads and quantify the storage needed to keep the address correlations \cite{xue2025augur}.
+
+Aggressive prefetch can consume bandwidth or displace useful lines. Feedback-directed and coordinated hardware policies regulate these costs, including interference between cores \cite{srinath2007feedback,ebrahimi2009coordinated}. Lee et al. evaluate hardware and software prefetch separately and together on application workloads \cite{lee2012prefetch}. Mahling et al. demonstrate that the behavior of software hints varies across processors and memory distances \cite{mahling2025fetch}. In the present design, the hardware configuration is checked at each whole plot, and mechanism counters accompany the randomized latency contrasts as diagnostics.
+
+\subsection{Tail-latency methodology}
+
+Li et al. report median and \pctl{99.9} network-service response times with open-loop Poisson clients. Their placement, background-work and power-management experiments identify sources of tail variation \cite{li2014tail}. Schroeder et al. distinguish open and closed arrivals \cite{schroeder2006open}; Friedrich et al. trace coordinated omission to requests that a stalled generator fails to time as intended \cite{friedrich2017omission}. Kalibera and Jones use independent levels of variation and a precision goal to choose replication \cite{kalibera2013rigorous}. These studies motivate the scheduled-arrival clock and replication of complete blocks.
+
+Tables~\ref{tab:rw-queues} and~\ref{tab:rw-prefetch-tail} distinguish the measured response from the experimental conditions. Tail includes an upper percentile or an operation-latency distribution that explicitly discusses its upper end. PF denotes hardware/software prefetch comparisons. Top./OL denotes topology or NUMA coverage and arrivals scheduled independently of completion. A check mark identifies an evaluated dimension. A dash identifies a dimension absent from the reviewed evaluation. For Augur, a question mark identifies a dimension that its published abstract leaves open.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}p{2.25cm}p{2.15cm}p{2.35cm}c c c p{3.45cm}@{}}
+\caption{Concurrent queues. Tail refers to the listed response. PF: hardware/software prefetch. Top./OL: topology/open-loop.}\label{tab:rw-queues}\\
+\toprule
+Work & Object & Main response & Tail & PF & Top./OL & Limitation relative to this study \\
+\midrule
+\endfirsthead
+\toprule
+Work & Object & Main response & Tail & PF & Top./OL & Limitation relative to this study \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Giacomoni et al. \cite{giacomoni2008fastforward} & bounded SPSC ring & operation latency, pipeline speed & -- & --/-- & \yes/-- & no tail quantiles or prefetch treatments \\
+Torquati \cite{torquati2010spsc} & ring, linked, and block SPSC & average operation latency & -- & --/-- & \yes/-- & mean operation time at pinned placements \\
+Preud'homme et al. \cite{preudhomme2010batchqueue} & batched SPSC & transfer time, throughput & -- & --/-- & \yes/-- & shared versus separate L2; batch handoff \\
+Wang et al. \cite{wang2013bqueue} & bounded SPSC ring & throughput, stability & -- & --/-- & \yes/-- & no tail or prefetch factor \\
+Maffione et al. \cite{maffione2019spsc} & SPSC ring variants & mean round-trip time, throughput & -- & --/-- & \yes/-- & on- and cross-socket setups on different machines \\
+Michael and Scott \cite{michael1996queue} & linked MPMC FIFO & throughput & -- & --/-- & --/-- & free-list reuse; aggregate timing of operation pairs \\
+Morrison and Afek \cite{morrison2013queues} & ring-segment MPMC FIFO & throughput, operation latency CDF & \yes & --/-- & \yes/-- & one versus four processors; per-operation timing \\
+Nikolaev \cite{nikolaev2019scq} & bounded MPMC ring & throughput, memory use & -- & --/-- & --/-- & no tail quantiles or topology factor \\
+Nikolaev and Ravindran \cite{nikolaev2022wcq} & bounded wait-free MPMC ring & throughput, memory use & -- & --/-- & --/-- & no prefetch or end-to-end tail \\
+Kappes and Anastasiadis \cite{kappes2022rcq} & relaxed MPMC queues and baselines & operation/item latency, throughput & \yes & --/-- & --/-- & rate imbalance rather than pre-generated arrivals; no PF control \\
+Denis and Goedefroit \cite{denis2025nblfq} & bounded MPMC ring & throughput, median network round trip & -- & --/-- & --/-- & low-contention focus; no tail or PF control \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}p{2.25cm}p{2.15cm}p{2.35cm}c c c p{3.45cm}@{}}
+\caption{Prefetch and tail-latency studies, using the notation of Table~\ref{tab:rw-queues}.}\label{tab:rw-prefetch-tail}\\
+\toprule
+Work & Object & Main response & Tail & PF & Top./OL & Limitation relative to this study \\
+\midrule
+\endfirsthead
+\toprule
+Work & Object & Main response & Tail & PF & Top./OL & Limitation relative to this study \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Luk and Mowry \cite{luk1996recursive} & lists, trees, graphs & runtime, memory stalls & -- & --/\yes & --/-- & not a concurrent queue \\
+Roth and Sohi \cite{roth1999jump} & linked structures with jump pointers & runtime, memory stalls & -- & \yes/\yes & --/-- & extra metadata changes the data structure \\
+Lee et al. \cite{lee2012prefetch} & application memory accesses & runtime, cache behavior & -- & \yes/\yes & --/-- & no queue or topology-controlled tail \\
+Xue et al. \cite{xue2025augur} & linked-data workloads & speedup, metadata storage & ? & \yes/? & ?/? & abstract reports hardware-prefetch comparisons \\
+Li et al. \cite{li2014tail} & network services & response latency & \yes & --/-- & \yes/\yes & no queue-representation or PF treatment \\
+\end{longtable}
+\endgroup
+
+The distinction is the combination of endpoint and controls. Earlier studies show how SPSC layout and core placement affect average transfer cost, and how contention affects the upper tail of queue operations. Here both queue families have one producer and one consumer. Within each family the design pairs feasible software hints with hardware state and measures accepted-event \pctl{99.9} at matched placement, working-set class and offered load. Section~\ref{sec:d532} shows how observed tails and paired directions varied across the two blocks.

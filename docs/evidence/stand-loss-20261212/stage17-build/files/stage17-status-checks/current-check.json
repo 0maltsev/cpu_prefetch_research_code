@@ -1,0 +1,121 @@
+{
+  "analysis.log": "{\"completed\": 1, \"total\": 103, \"capture_ordinal\": 1}\n{\"completed\": 2, \"total\": 103, \"capture_ordinal\": 2}\n{\"completed\": 3, \"total\": 103, \"capture_ordinal\": 4}\n{\"completed\": 4, \"total\": 103, \"capture_ordinal\": 3}\n",
+  "archived_captures": 103,
+  "collection.log": "stage17-formal: PASS; no scientific validity or new authority\n",
+  "completed_q16a_preserved": 708,
+  "failed_validation_results": [],
+  "global_deadline_monotonic_ns": 1345017879790668,
+  "last_archive_utc": "2026-11-16T19:32:53.674149+00:00",
+  "monotonic_ns": 1295185433959995,
+  "native_complete_captures": 103,
+  "new_validation_reports": 4,
+  "observed_utc": "2026-11-16T19:50:51.137098+00:00",
+  "reserved_cgroup_absent": true,
+  "retained_valid_captures": 17,
+  "seconds_to_global_deadline": 49832.416582444,
+  "terminal_documents": {
+    "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/working/1ccafebafafea4b8491b4daf5b70f1065d1ea2c0b854d662bae388bfb031b2ba/stage17-q16b-completion-v6.json": {
+      "document": {
+        "action_id": "Q16b",
+        "artifact_binding_count": 825,
+        "attempt_id": "CPU-PREFETCH-V5-D268-Q16B-ATTEMPT-2",
+        "completed_at_utc": "2026-11-16T19:35:52.154402Z",
+        "leader_reaped": true,
+        "live_restoration_readback": [
+          {
+            "cpu": 0,
+            "expected_hex": "0000000000000000",
+            "matches": true,
+            "observed_hex": "0000000000000000"
+          },
+          {
+            "cpu": 1,
+            "expected_hex": "0000000000000000",
+            "matches": true,
+            "observed_hex": "0000000000000000"
+          },
+          {
+            "cpu": 8,
+            "expected_hex": "0000000000000000",
+            "matches": true,
+            "observed_hex": "0000000000000000"
+          }
+        ],
+        "process_group_gone": true,
+        "quarantined": false,
+        "restoration_verified": true,
+        "schema_version": "cpu-prefetch-stage17-phase-action-completion/6"
+      },
+      "sha256": "0b940bbd17f2684fe3d29dc1e1ea637bb8745a55965881eaac1ada5a99343f2c",
+      "size_bytes": 120922
+    },
+    "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-27/d260-analysis-1/analysis-intent.json": {
+      "document": {
+        "deadline_monotonic_ns": 1307789470438595,
+        "execution_authority": false,
+        "observed_memory_available_bytes": 261971668992,
+        "per_capture_seconds": 900,
+        "physical_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "retained_failed_spool_bytes": 37485871104,
+        "scratch_bytes": 99401779618,
+        "worker_count": 8
+      },
+      "sha256": "fe310fde68a5075169cb2e8afa7b666517af9e5109796b331e4465d7118b6a00",
+      "size_bytes": 265
+    },
+    "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-27/d260-study-1/collection-result.json": {
+      "document": {
+        "completed_monotonic_ns": 1294286743779104,
+        "deadline_ns": 1327334921630888,
+        "exit_code": 0,
+        "leader_reaped": true,
+        "phase": "collection",
+        "pid": 253163,
+        "started_monotonic_ns": 1270875053805326
+      },
+      "sha256": "3591f577212ba8299e2ea74be39a66104663bcef2bf31458477b8d7cb36325a6",
+      "size_bytes": 213
+    },
+    "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-27/d260-study-1/partition-restoration.json": {
+      "document": {
+        "errors": [],
+        "receipt": {
+          "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-27/isolation-preparation-v27-resume-1/restoration.json",
+          "sha256": "58b014d0f4a4d9466ac06855275cc25e4c61f45cf5867548099027e003e1dc2b",
+          "size_bytes": 842
+        },
+        "verified": true
+      },
+      "sha256": "b3fdcbd1e062466cf9df5e23e721a2ec08449c07c0bce2422199bd3a4303ad2a",
+      "size_bytes": 301
+    }
+  },
+  "units": {
+    "cpu-prefetch-q16b-v27-study-1.service": {
+      "ActiveState": "active",
+      "ControlGroup": "/system.slice/cpu-prefetch-q16b-v27-study-1.service",
+      "ExecMainStatus": "0",
+      "MainPID": "252643",
+      "Result": "success",
+      "SubState": "running"
+    },
+    "cpu-prefetch-recovery-v27-qualified-1.service": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ExecMainStatus": "0",
+      "MainPID": "0",
+      "Result": "success",
+      "SubState": "dead"
+    }
+  },
+  "validated_new_captures": 4
+}

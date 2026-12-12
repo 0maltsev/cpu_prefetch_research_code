@@ -1,0 +1,86 @@
+{
+  "exists": {
+    "admission-complete.json": false,
+    "compaction/owner.json": false,
+    "controller-failure.json": false,
+    "controller-handoff.json": false,
+    "controller-intent.json": false,
+    "hardware-preparation-intent.json": false,
+    "isolation": false,
+    "namespace/failure.json": false,
+    "namespace/intent.json": false,
+    "namespace/reuse-intent.json": false,
+    "namespace/source-binding.json": false,
+    "pre-hardware-state.json": false,
+    "source-author/completion.json": false,
+    "source-author/failure.json": false,
+    "source-author/intent.json": false
+  },
+  "failures": {},
+  "observed_at_utc": "2026-11-25T12:28:38.468404+00:00",
+  "observed_monotonic_ns": 2046252765235385,
+  "observed_realtime_ns": 1795609718468396634,
+  "root_exists": false,
+  "units": {
+    "cpu-prefetch-s180-exit-5.service": {
+      "ActiveState": "inactive",
+      "ControlPID": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "dead"
+    },
+    "cpu-prefetch-s180-operator-1.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "b9e25b8ac2764d4b9922c9563de2af76",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-2.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "6dafa31c04b8435493d91e73041e5b95",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-3.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "6b3c908f6ea440d287ebee2a44a280fd",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-4.service": {
+      "ActiveState": "failed",
+      "ControlPID": "0",
+      "ExecMainStatus": "1",
+      "InvocationID": "c886cbaa7e32478f85179ca41c2a5d74",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    },
+    "cpu-prefetch-s180-operator-5.service": {
+      "ActiveState": "active",
+      "ControlPID": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "a978cf4d933345eea8c58904ceab7ce7",
+      "MainPID": "429601",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "running"
+    }
+  }
+}

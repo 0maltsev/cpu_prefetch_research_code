@@ -1,0 +1,116 @@
+[
+  {
+    "report": "discovery_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "formal_codegen_report.json",
+    "status": "FAIL",
+    "error": "duplicate formal worker identity",
+    "tools": {}
+  },
+  {
+    "report": "q15_controller_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "q15_probe_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "q15_runtime_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "queue_codegen_report.json",
+    "status": "FAIL",
+    "error": "queue provenance evidence mismatch for /home/omaltsev/research/cpu_prefetch_research_code/build/stage18-native-release-dadeb75/config/queue-provenance/ring-spsc.json:release_probe_sha256",
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "runner_combined_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "runner_relax_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "software_prefetch_mapping_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "software_prefetch_t0_mapping_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "storage_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "timing_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  },
+  {
+    "report": "workload_codegen_report.json",
+    "status": "PASS",
+    "error": null,
+    "tools": {
+      "GNU_OBJDUMP": "PASS",
+      "LLVM_OBJDUMP": "PASS"
+    }
+  }
+]

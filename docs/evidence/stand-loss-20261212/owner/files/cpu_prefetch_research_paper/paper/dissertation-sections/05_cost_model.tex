@@ -1,0 +1,110 @@
+\section{Operational Performance Model}
+\label{sec:model}
+
+We distinguish the time recorded for one accepted event from the response supplied by one run. We first collect the notation for both scales, then relate the recorded intervals to possible hardware mechanisms, and finally specify the model for comparisons across complete temporal blocks.
+
+\subsection{Notation}
+
+Table~\ref{tab:notation} identifies the two clock reads that bracket the handoff and the response and grouping variables used for inference. Event indices are local to each run. The producer records every attempted arrival, while consumer timestamps belong only to successful dequeues.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Timing boundaries and run-level quantities for the Stage~A protocol (ours).}
+\label{tab:notation}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning and unit \\
+\midrule
+$a_i,b_i,c_i,u_i,e_i$ & Scheduled arrival, handling start, lookup completion, enqueue invocation and response (time) \\
+$p_i,d_i$ & Reads immediately before release publication and after successful acquire observation (time) \\
+$v_i,r_i,f_i$ & Successful dequeue invocation, response and consumer-action completion (time) \\
+$L_i^{*},L_i^{\mathrm{obs}},\epsilon_i$ & Latent duration, recorded end-to-end duration and measurement error in Eq.~\ref{eq:measurement} (time) \\
+$S_{e,i},S_{d,i},S_{\mathrm{lookup},i},S_{\mathrm{action},i}$ & Enqueue, dequeue, lookup and action intervals (time) \\
+$O(t)$ & Accepted events still awaiting consumer observation (count) \\
+$g\in\mathcal G$, $h$ & Realized queue/software package and categorical hardware state ($H0$ or $H1$) \\
+$c=(P,W,A)$, $z=(g,h,c)$ & Placement, footprint class and offered-load context; complete treatment cell \\
+$Y_r$ & Natural log of run $r$'s accepted-event \pctl{99.9} divided by $1\,\mathrm{ps}$ (dimensionless) \\
+$\delta_{*}$ & Practical log-ratio margin; open at pre.1, later set to $\ln(21/20)$ for the amended research profile \\
+$u_m,v_{mb},g_{mbh}$ & Platform, temporal-block and hardware whole-plot intercepts on the log-response scale \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Mechanism map}
+
+The elapsed intervals in Eq.~\ref{eq:latency-identity} can respond to several mechanisms at once. For example, waiting for a remote cache line can delay observation of a successor, and recycling a node can delay publication of the next item. We organize the relevant markers for event $i$ as
+\begin{equation}
+\mathcal Z_i=\{Z_{\mathrm{alg}},Z_{\mathrm{recycle}},Z_{\mathrm{event}},
+Z_{\mathrm{atomic}},Z_{\mathrm{coh}},Z_{\mathrm{miss}},Z_{\mathrm{remote}},
+Z_{\mathrm{state}},Z_{\mathrm{meas}}\}_i .
+\end{equation}
+They represent algorithm work, recycling, record access, atomic operations, coherence, demand misses, remote access, queue state and measurement overhead. For an event in a run at cell $z=(g,h,c)$, the following map identifies what those mechanisms may affect:
+\begin{equation}
+ (z,\mathcal Z_i)\quad\longrightarrow\quad
+ (D_{\mathrm{adm},i},D_{\mathrm{res},i},D_{\mathrm{delivery},i}).
+\label{eq:mechanism-map}
+\end{equation}
+The arrow expresses a possible influence. A remote demand miss can appear in both stall and coherence counters, and prefetch can overlap other work. Adding those counts as distinct costs would assign time twice. The measured intervals already sum to $f_i-a_i$. The inferential comparison uses randomized contrasts in $Y_r$; matched counter runs describe possible mechanisms.
+
+For a ring with $C$ slots, the future slot $(k+d)\bmod C$ is available from the current index $k$. The calibrated issue interval gives the following heuristic for choosing the lead time of a hint:
+\begin{equation}
+d\,c_{\mathrm{issue}}\gtrsim\ell_{\mathrm{target}},
+\label{eq:ring-distance}
+\end{equation}
+where $d$ counts slots, $c_{\mathrm{issue}}$ is time per slot and $\ell_{\mathrm{target}}$ is the calibrated demand latency. Let $d_1$ be one cache-line distance in slots. The $R2$ rule rounds the lead estimate up to whole lines, imposes a two-line floor and caps the result at one quarter of capacity in whole lines. These constraints admit a distance precisely when $\lfloor C/(4d_1)\rfloor\geq2$, or $C\geq8d_1$. A cap of zero or one line requires revising capacity before freeze or declaring the cell ineligible. Only the comparison with ring-off can show how that feasible distance affects observed tail latency.
+
+On the D532 stand, one line spanned eight slots. In each of the six placement and footprint-class combinations the raw estimate was one or two slots, which rounded up to one line. The two-line floor therefore selected sixteen slots for $R2$ throughout, compared with eight for $R1$. The linked policy obtains the immediate successor's address by loading the current link and hints the successor's header. A multi-hop hint would require additional dependent loads or a changed node representation. Section~\ref{sec:problem} describes the address-pattern check needed to interpret this complete linked package.
+
+\subsection{Full-rank run-level model}
+
+Let $q=1$ for a linked package and $q=0$ for a ring. The indicators $x_{R1},x_{R2},x_{L1}$ equal one for their respective policies. The reference package $R0$ has four zero coordinates. Relative to $R0$, $R1$ and $R2$ activate their separate indicators, $L0$ activates $q$, and $L1$ activates both $q$ and $x_{L1}$. With an intercept these rows have rank five: subtracting $R0$ from $R1,R2,L0$ isolates three columns, and subtracting $L0$ from $L1$ isolates the fourth. Write $x_H=-1/2$ for state $h=H0$ and $x_H=+1/2$ for $h=H1$. Thus a change from default to changed hardware is a unit change in the model column. The context vectors $\mathbf p,\mathbf w,\mathbf a$ use full-rank sum-to-zero coding, so its columns average to zero when every level on the corresponding axis receives equal weight.
+
+Platform $m$ and temporal block $b$ identify two whole plots, $(m,b,H0)$ and $(m,b,H1)$, regardless of which state runs first. With run index $r$ and $\mathbf{x}=(x_{R1},x_{R2},x_{L1})^{\mathsf T}$, the prospective model is
+\begin{align}
+Y_{rmbh}={}&\beta_0+\beta_Qq+\beta_H x_H+\boldsymbol\beta_S^{\mathsf T}\mathbf{x}
+ +\boldsymbol\beta_P^{\mathsf T}\mathbf{p}
+ +\boldsymbol\beta_W^{\mathsf T}\mathbf{w}
+ +\boldsymbol\beta_A^{\mathsf T}\mathbf{a} \nonumber\\
+&+q(\boldsymbol\gamma_{QP}^{\mathsf T}\mathbf{p}
+     +\boldsymbol\gamma_{QW}^{\mathsf T}\mathbf{w}
+     +\boldsymbol\gamma_{QA}^{\mathsf T}\mathbf{a})
+ +\gamma_{HQ}x_H q+x_H\boldsymbol\gamma_{HS}^{\mathsf T}\mathbf{x} \nonumber\\
+&+x_H(\boldsymbol\eta_{HP}^{\mathsf T}\mathbf{p}
+     +\boldsymbol\eta_{HW}^{\mathsf T}\mathbf{w}
+     +\boldsymbol\eta_{HA}^{\mathsf T}\mathbf{a}) \nonumber\\
+&+\sum_{k\in\{R1,R2,L1\}}x_k
+  (\boldsymbol\theta_{kP}^{\mathsf T}\mathbf{p}
+  +\boldsymbol\theta_{kW}^{\mathsf T}\mathbf{w}
+  +\boldsymbol\theta_{kA}^{\mathsf T}\mathbf{a})
+ +u_m+v_{mb}+g_{mbh}+\varepsilon_{rmbh}.
+\label{eq:mixed-model}
+\end{align}
+Table~\ref{tab:model-terms} connects the fixed-effect terms to the predeclared contrast families. The $x_H\mathbf{x}$ columns allow hardware to modify a within-family software effect. For H2 the context modification of hardware is averaged over packages, and that of software over hardware states. A three-way interaction of hardware, software and context belongs to a separate exploratory analysis.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Stage~A model terms and their roles in the prospective analysis (ours).}
+\label{tab:model-terms}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Term & Interpretation & Role or contrast \\
+\midrule
+$q$, $\mathbf{x}$ & Linked-off baseline shift and within-family software effects & H1-SW-R1/R2, H1-R12 \\
+$x_H$ & Hardware change for the reference package at the mean context & H1 component \\
+$P,W,A$ & Context baselines & Adjustment \\
+$q{:}(P,W,A)$ & Context shifts in the linked-off versus ring-off baseline & Adjustment \\
+$x_H q$ & Linked-off versus ring-off change in hardware effect & H1-HQ \\
+$x_H\mathbf{x}$ & Hardware modification of each software effect & H1-HS-R1/R2/L1 \\
+$x_H{:}(P,W,A)$ & Context modification of the package-averaged hardware effect & H2, hardware rows \\
+$\mathbf{x}{:}(P,W,A)$ & Context modification of hardware-averaged software effects & H2, software rows \\
+Random effects & Shared platform, block and whole-plot variation & Covariance \\
+Higher-order terms & Condition-specific hardware--software modification & Exploratory \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each run supplies one response. Within a fixed platform, two runs in block $b$ share the block intercept $v_{mb}$. If they also share hardware state $h$, both contain $g_{mbh}$ in addition to their separate run errors $\varepsilon_{rmbh}$. With independent centered random effects, the within-plot covariance is therefore $\mathrm{Var}(v_{mb})+\mathrm{Var}(g_{mbh})$. A random platform intercept $u_m$ applies only with at least three independently characterized platforms; otherwise the analysis conditions on the measured platforms as fixed effects.
+
+Before fitting, the design must have the required column rank, complete cells, separation from build and seed families, and estimable contrast rows. A failed check blocks the affected confirmatory family. Residual diagnostics examine symmetry and variance on the log scale. For simultaneous intervals the bootstrap resamples whole temporal blocks within platform, preserving both hardware plots and all paired settings. It requires independent or otherwise exchangeable blocks for this resampling scheme. H3 uses its own training and held-out comparisons. Section~\ref{sec:d532} instead summarizes individual D532 runs and observed pairs in the absence of the required confirmatory blocks.

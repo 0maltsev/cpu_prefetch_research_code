@@ -1,0 +1,43 @@
+OPERATOR 2026-11-03T07:05:27Z ["python3", "-B", "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/operator-preparation-v18/author_fresh_qualification_records.py", "ext002", "--repository-root", "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/admission-root", "--evidence-root", "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18", "--bundle-root", "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-817c652-clean-2cafad333953", "--pilot-archive", "/home/omaltsev/stage17-owner-evidence/cpu-prefetch-pilot-candidate-2.0.0-817c652-clean-2cafad333953.tar.gz", "--pilot-sidecar", "/home/omaltsev/stage17-owner-evidence/cpu-prefetch-pilot-candidate-2.0.0-817c652-clean-2cafad333953.tar.gz.sha256", "--id-prefix", "CPU-PREFETCH-V5-V18", "--trusted-record", "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-12/ext002-authoring-1/ext002-trust-anchor.json"]
+Traceback (most recent call last):
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/operator-preparation-v18/author_fresh_qualification_records.py", line 377, in <module>
+    main()
+    ~~~~^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/operator-preparation-v18/author_fresh_qualification_records.py", line 371, in main
+    {"ext002": ext002, "ext003": ext003, "ext006": ext006,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "q15r-inputs": q15r, "q15w-inputs": q15w}[args.command](context)
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/operator-preparation-v18/author_fresh_qualification_records.py", line 246, in ext002
+    ctx.manifest("002", manifest, specs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/operator-preparation-v18/author_fresh_qualification_records.py", line 158, in manifest
+    self.operational.verify_manifest_v14(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        repository_root=self.root, manifest_path=destination,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        admitted_resolutions=self.validation.resolutions, expected_input_id=input_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        allow_synthetic=False, pinned_repository_bytes={})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/admission-root/tools/stage17_operational_semantics_v14.py", line 48, in verify_manifest_v14
+    return verify(**arguments)
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/admission-root/tools/stage17_operational_semantics_v11.py", line 198, in verify_manifest_v11
+    _validate(root, manifest, MANIFEST_SCHEMA, "operational manifest v4",
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              pinned_repository_bytes)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/admission-root/tools/stage17_operational_semantics_v4.py", line 278, in _validate
+    schema, schema_payload = _schema(root, relative, pinned)
+                             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/admission-root/tools/stage17_operational_semantics_v4.py", line 272, in _schema
+    raise OperationalSemanticError(f"schema is not policy-pinned: {relative}")
+stage17_operational_semantics_v4.OperationalSemanticError: schema is not policy-pinned: config/schemas/stage17-operational-input-manifest-v4.schema.json
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "<stdin>", line 7, in author
+  File "<stdin>", line 5, in op
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['runuser', '-u', 'omaltsev', '--', 'python3', '-B', '/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/operator-preparation-v18/author_fresh_qualification_records.py', 'ext002', '--repository-root', '/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/admission-root', '--evidence-root', '/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18', '--bundle-root', '/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-18/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-817c652-clean-2cafad333953', '--pilot-archive', '/home/omaltsev/stage17-owner-evidence/cpu-prefetch-pilot-candidate-2.0.0-817c652-clean-2cafad333953.tar.gz', '--pilot-sidecar', '/home/omaltsev/stage17-owner-evidence/cpu-prefetch-pilot-candidate-2.0.0-817c652-clean-2cafad333953.tar.gz.sha256', '--id-prefix', 'CPU-PREFETCH-V5-V18', '--trusted-record', '/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-12/ext002-authoring-1/ext002-trust-anchor.json']' returned non-zero exit status 1.

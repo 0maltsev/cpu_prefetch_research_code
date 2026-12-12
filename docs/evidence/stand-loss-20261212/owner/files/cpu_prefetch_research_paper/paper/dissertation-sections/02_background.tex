@@ -1,0 +1,30 @@
+\section{Background}
+\label{sec:background}
+
+Queue semantics determine which offers succeed. Core placement and address order influence the cost of accessing a slot or node. The publication and removal of an accepted event then delimit its residence in the queue, while the consumer's final action sets the endpoint of its measured latency.
+
+\subsection{Queue semantics and experimental objects}
+
+A FIFO is \emph{linearizable} if its operations admit a sequential FIFO history that respects the order of nonoverlapping calls. Each completed operation takes effect between invocation and response. Lock-freedom guarantees progress by the system as a whole; wait-freedom guarantees that each active operation completes in a bounded number of its own steps under the algorithm's assumptions. A bounded try-operation can complete by reporting an empty queue or a full one.
+
+Both experimental queues have a single producer and a single consumer (SPSC).
+The bounded ring follows Torquati's adaptation of Lamport's circular buffer: each worker owns an index, the indices occupy separate cache lines, and a distinguished empty value lets the worker test the slot at its own index \cite{torquati2010spsc}.
+The linked FIFO uses Torquati's dSPSC linkage and ring-based node cache \cite{torquati2010spsc}. Our adaptation draws cache-line-aligned nodes from a fixed arena. Before warm-up, a seeded permutation selects the sentinel and orders the remaining nodes in the recycler. Successful transfers repeat that order without sorting or randomizing on the measured path. An exhausted arena yields a full return. Section~\ref{sec:correctness} describes checks on FIFO order, progress, the seeded node cycle and safe reuse as the consumer returns nodes to the producer through the bounded recycler.
+
+With multiple producers and consumers (MPMC), node lifetime poses a different problem. In Michael and Scott's linked queue, a successful dequeue advances the head and returns the old dummy node to a free list for reuse \cite{michael1996queue}. Michael's later hazard pointers address the more general problem of reclaiming removed objects while another thread may still hold a reference \cite{michael2004hazard}. SCQ, wCQ, RCQ and NBLFQ offer other tradeoffs in ordering, progress, memory and contention \cite{nikolaev2019scq,nikolaev2022wcq,kappes2022rcq,denis2025nblfq}. The primary representation comparison keeps producer and consumer counts fixed.
+
+\subsection{Coherence, placement, and access pattern}
+
+Reading a newly published slot can require a cache-to-cache transfer even when its payload is resident. Two independently written control fields can also cause transfers if they share a cache line. Measurements of synchronization and cache coherence show that these costs depend on the cores and sockets involved \cite{molka2009nehalem,david2013synchronization}. NUMA-aware data structures exploit the difference between accessing data on the worker's own NUMA node and accessing data on another node \cite{calciu2017numa}.
+
+Software can compute a future ring-slot address directly, and a hardware stream prefetcher may recognize the sequence. In a linked FIFO, reading the current node reveals its successor. Allocation and reuse can nevertheless produce a nearly regular address sequence. Stage~A therefore checks successor-address deltas for excessive unit or repeated strides before interpreting the traversal as dependent and non-sequential. A one-hop hint can target the newly discovered successor. Looking farther along the unchanged list requires additional dependent loads. Jump pointers supply a shortcut at the cost of maintaining extra address information \cite{roth1999jump}.
+
+Timeliness describes how far a request advances before the demand access. Coverage measures the fraction of demand misses anticipated. Accuracy measures the fraction of prefetched lines subsequently used. An accurate request can still arrive late or displace another useful line. Adaptive hardware and coordinated prefetch studies relate those costs to bandwidth and interference \cite{srinath2007feedback,ebrahimi2009coordinated,lee2012prefetch}. Software hints also vary in effect across processors and memory distances \cite{mahling2025fetch}. At a whole-plot boundary, the protocol checks whether the requested configuration took effect before comparing the latency distributions collected under the two hardware states.
+
+\subsection{Ordering and latency observation}
+
+Coherence governs copies of a cache line. The language memory model governs which publications a consumer may observe. Stage~A initializes event records before warm-up and keeps them immutable. Producer release and consumer acquire operations order the pointer or link handoff; safe node reuse must also follow the consumer's last access. Torquati's discussion of weak ordering motivates the mapping, whose correctness depends on the implementation and its language model \cite{torquati2010spsc}. Before recording completion, the consumer reads the immutable index and aligned 64-bit payload and updates a private rolling checksum. Generated-code and checksum checks preserve this observable action. Mutable payloads, ownership transfer and alternative orderings belong to Stage~C.
+
+The latency clock starts at the scheduled arrival and ends when the consumer completes its action on an accepted event. The conceptual partition separates time to publication, queue residence and time from removal to completion. Producer lateness, lookup and operation-service intervals can overlap these components. Adding them again would double count time. Section~\ref{sec:problem} distinguishes conceptual operation boundaries from the observations used to time them.
+
+Open arrivals are scheduled independently of earlier completions \cite{schroeder2006open}. A synchronous generator can suppress intended arrivals during a stall, omitting some of the waiting time from the reported distribution \cite{friedrich2017omission}. The producer therefore retains the original scheduled time even when it starts late. A full return is recorded against the offer and has no corresponding consumer completion.

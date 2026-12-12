@@ -1,0 +1,12 @@
+{
+  "unit": "cpu-prefetch-q16c-resources-v28-3.service",
+  "configuration": {
+    "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-28/q16c-resources-operator-2/configuration.json",
+    "size_bytes": 1708,
+    "sha256": "485ec0c857ffe1ef372e6d8c45724500db95c37050960a42a765a4a80da1a751"
+  },
+  "systemd": "Running as unit: cpu-prefetch-q16c-resources-v28-3.service; invocation ID: 8cef6dba7e1847f093a1d393a2e0432a",
+  "corrected_caller_only": true,
+  "original_source_generation_repeated": false,
+  "experimental_actions": 0
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+    path=root/"source"/row["path"];path.chmod(0o600);path.write_bytes(b);path.chmod(0o400)
+                                   ~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1028, in chmod
+    os.chmod(self, mode, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/stage18-d460-pool-verified-8opve7wn/source/tests/d460_scale_probe.py'

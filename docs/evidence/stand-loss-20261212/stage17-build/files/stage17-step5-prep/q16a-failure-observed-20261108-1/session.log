@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/admission-root/tools/stage17_fixed_action_executor_v11.py", line 184, in run_archived_worker
+    raise FixedActionExecutionError("NATIVE_FAILURE", "archived native failure stops the family")
+stage17_fixed_action_executor_v5.FixedActionExecutionError: archived native failure stops the family
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/admission-root/tools/stage17_operational_cli_v18.py", line 687, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/admission-root/tools/stage17_operational_cli_v18.py", line 675, in main
+    if args.command == "execute-formal": execute_formal(**common)
+                                         ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/admission-root/tools/stage17_operational_cli_v18.py", line 490, in execute_formal
+    return controller.execute_once(**arguments)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/admission-root/tools/stage17_phase_controller_v26.py", line 138, in execute_once
+    return executor.execute_fixed_action(repository_root=prepared.root,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        authorization=prepared.authorization, authorization_bytes=prepared.authorization_bytes,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        archive_runtime_profile=prepared.archive_runtime_profile,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        synthetic_test_only=arguments.get("synthetic_test_only", False))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/admission-root/tools/stage17_fixed_action_executor_v11.py", line 273, in execute_fixed_action
+    return execute(**arguments)
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/admission-root/tools/stage17_fixed_action_executor_v10.py", line 260, in execute_fixed_action
+    transport = _run_formal_worker(
+        argv,
+    ...<3 lines>...
+        authority_guard=authority_guard,
+    )
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/admission-root/tools/stage17_fixed_action_executor_v11.py", line 260, in worker
+    return run_archived_worker(argv, pass_fds, request=request, profile=archive_runtime_profile,
+                               extent=extent, **values)
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/admission-root/tools/stage17_fixed_action_executor_v11.py", line 239, in run_archived_worker
+    raise failure from primary
+stage17_fixed_action_executor_v5.FixedActionExecutionError: archived native failure stops the family

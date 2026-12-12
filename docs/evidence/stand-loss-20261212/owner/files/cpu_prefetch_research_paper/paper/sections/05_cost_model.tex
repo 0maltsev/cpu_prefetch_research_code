@@ -1,0 +1,104 @@
+\section{Operational Performance Model}
+\label{sec:model}
+
+The model organizes possible mechanisms and defines estimable run responses.  It does not assert that processor events form a sum of disjoint physical delays.
+
+\subsection{Notation}
+
+\begin{center}
+\small
+\captionof{table}{Primary notation used in the operational and estimable models.}
+\label{tab:notation}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbol & Definition and unit \\
+\midrule
+$a_i,b_i,c_i,u_i,p_i,e_i$ & scheduled arrival, handling start, lookup completion, enqueue invocation, publication/linearization, and enqueue response (time) \\
+$v_i,d_i,r_i,f_i$ & successful dequeue invocation, removal/linearization, dequeue response, and consumer-action completion (time) \\
+$L_i^{*},L_i^{\mathrm{obs}}$ & latent and observed end-to-end latency for event $i$ (time) \\
+$\epsilon_i$ & timestamp and calibration error in Eq.~\ref{eq:measurement} (time) \\
+$S_{e,i},S_{d,i},S_{\mathrm{lookup},i},S_{\mathrm{action},i}$ & nested enqueue, dequeue, lookup, and consumer-action diagnostics (time) \\
+$O(t)$ & accepted, unconsumed events at time $t$ (events) \\
+$\mathcal{G}$ & packages $R0,R1,R2,L0,L1$ (ring/linked and nested software policy) \\
+$H,P,W,A$ & hardware state, placement, working-set class, and offered-load level \\
+$Y_r$ & log run-level \pctl{99.9} end-to-end latency (log time) \\
+$\delta_{*}$ & practical equivalence/non-inferiority bound to be frozen before confirmation (log ratio) \\
+$u_m,v_{mb},g_{mbh}$ & platform, temporal-block, and hardware whole-plot effects (log time) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Mechanism map}
+
+An event path can expose queue algorithm work, node recycling, immutable event-record access, atomic retries, cache-line ownership transfer, demand-miss latency, remote-memory access, empty/full outcomes, and measurement overhead.  Let
+\begin{equation}
+\mathcal{Z}_i=\{Z_{\mathrm{alg}},Z_{\mathrm{recycle}},Z_{\mathrm{event}},
+Z_{\mathrm{atomic}},Z_{\mathrm{coh}},Z_{\mathrm{miss}},Z_{\mathrm{remote}},
+Z_{\mathrm{state}},Z_{\mathrm{meas}}\}_i
+\end{equation}
+denote observable or latent mechanism markers.  The operational relation is
+\begin{equation}
+L_i^{*}=G\!\left(D_{\mathrm{adm},i},D_{\mathrm{res},i},D_{\mathrm{delivery},i},
+\mathcal{Z}_i;\mathcal{G},H,P,W,A\right).
+\label{eq:mechanism-map}
+\end{equation}
+$G$ is not additive: a remote demand miss may also be a stalled interval and a coherence transfer; prefetch can overlap other work; a recycler operation changes both algorithmic work and address traffic.  Counters approximate some $Z$ terms at run granularity but cannot assign causal time to an event.  Randomized contrasts in $Y_r$, not counter correlations, carry primary inference.
+
+For the ring, a future slot $k+d$ is available arithmetically, giving the treatment-feasibility condition
+\begin{equation}
+d\,c_{\mathrm{issue}}\gtrsim\ell_{\mathrm{target}},
+\label{eq:ring-distance}
+\end{equation}
+where $c_{\mathrm{issue}}$ and $\ell_{\mathrm{target}}$ are calibration quantities.  Equation~\ref{eq:ring-distance} selects a level and does not predict improvement.  In the linked package, the immediate successor becomes available only after the current link load.  Its one-hop hint targets that successor's header line; multi-hop pointers would alter the package.  Even with dependent linkage, a regular physical node cycle could assist a stride mechanism.  Address-dependence interpretation therefore requires the seed-permutation gate in Section~\ref{sec:problem}; the primary estimand remains the complete queue and reuse package regardless of that gate.
+
+\subsection{Full-rank run-level model}
+
+The five package levels use four explicit columns rather than an unexplained five-level factor.  Let $q=1$ for linked packages and zero for ring packages, and define $x_{R1},x_{R2},x_{L1}$ as indicators for the named positive software policies.  Thus the package rows $(q,x_{R1},x_{R2},x_{L1})$ are $R0=(0,0,0,0)$, $R1=(0,1,0,0)$, $R2=(0,0,1,0)$, $L0=(1,0,0,0)$, and $L1=(1,0,0,1)$.  Together with an intercept these rows are full rank.  Hardware uses centered coding $h=-1/2$ for $H0$ and $+1/2$ for $H1$; $P$, $W$, and $A$ use full-rank sum-to-zero columns so equal-weight marginal effects are explicit.
+
+Let $r$ index one run, $m$ platform, $b$ temporal block, and $h_b$ the hardware whole plot.  With $\mathbf{x}=(x_{R1},x_{R2},x_{L1})^{\mathsf T}$ and context-column vectors $\mathbf{p},\mathbf{w},\mathbf{a}$, the confirmatory model is
+\begin{align}
+Y_{rmbh_b}={}&\beta_0+\beta_Qq+\beta_Hh+\boldsymbol\beta_S^{\mathsf T}\mathbf{x}
+ +\boldsymbol\beta_P^{\mathsf T}\mathbf{p}
+ +\boldsymbol\beta_W^{\mathsf T}\mathbf{w}
+ +\boldsymbol\beta_A^{\mathsf T}\mathbf{a} \nonumber\\
+&+q(\boldsymbol\gamma_{QP}^{\mathsf T}\mathbf{p}
+     +\boldsymbol\gamma_{QW}^{\mathsf T}\mathbf{w}
+     +\boldsymbol\gamma_{QA}^{\mathsf T}\mathbf{a})
+ +\gamma_{HQ}hq+ h\boldsymbol\gamma_{HS}^{\mathsf T}\mathbf{x} \nonumber\\
+&+h(\boldsymbol\eta_{HP}^{\mathsf T}\mathbf{p}
+     +\boldsymbol\eta_{HW}^{\mathsf T}\mathbf{w}
+     +\boldsymbol\eta_{HA}^{\mathsf T}\mathbf{a}) \nonumber\\
+&+\sum_{k\in\{R1,R2,L1\}}x_k
+  (\boldsymbol\theta_{kP}^{\mathsf T}\mathbf{p}
+  +\boldsymbol\theta_{kW}^{\mathsf T}\mathbf{w}
+  +\boldsymbol\theta_{kA}^{\mathsf T}\mathbf{a})
+ +u_m+v_{mb}+g_{mbh_b}+\varepsilon_{rmbh_b}.
+\label{eq:mixed-model}
+\end{align}
+The $h\mathbf{x}$ columns are the required hardware--software interaction $H{:}S(Q)$.  No $H{:}S(Q){:}(P,W,A)$ or other unconstrained higher-order interaction is confirmatory; hardware context effects are averaged across packages and software context effects are averaged across hardware states in the H2 definitions.  Any condition-specific higher-order interaction is exploratory and reported only with that label.
+
+\begin{center}
+\footnotesize
+\captionof{table}{Model terms and their predeclared inferential roles.}
+\label{tab:model-terms}
+\begin{tabularx}{\linewidth}{@{}p{1.8cm}Xp{1.7cm}p{2.5cm}p{2.0cm}@{}}
+\toprule
+Term & Interpretation & RQ/H & Exact contrast identifiers & Status \\
+\midrule
+$Q$ and $\mathbf{x}$ & linked-off versus ring-off baseline and three within-family software effects & RQ1/H1 & H1-SW-R1, H1-SW-R2, H1-R12 & confirmatory \\
+$H$ & changed versus default hardware state for the reference package & RQ1/H1 & component of H1-HQ and H1-HS-* & confirmatory \\
+$P,W,A$ & context baselines under sum coding & adjustment & none alone & confirmatory nuisance \\
+$Q{:}(P,W,A)$ & queue-package baseline effect modification unrelated to prefetch & adjustment & none alone & confirmatory nuisance \\
+$H{:}Q$ & difference between linked-off and ring-off hardware effects & RQ1/H1 & H1-HQ & confirmatory \\
+$H{:}\mathbf{x}$ & hardware modification of each within-family software effect & RQ1/H1 & H1-HS-R1, H1-HS-R2, H1-HS-L1 & confirmatory \\
+$H{:}(P,W,A)$ & package-averaged hardware effect across context & RQ2/H2 & H2-P-H, H2-W12-H, H2-W23-H, H2-A12-H, H2-A23-H & confirmatory \\
+$\mathbf{x}{:}(P,W,A)$ & hardware-averaged software effects across context & RQ2/H2 & all H2-*-R1, H2-*-R2, H2-*-L1 & confirmatory \\
+Random effects & platform, temporal block, and hardware whole-plot variation & all & covariance structure only & confirmatory \\
+Higher-order terms & condition-specific HW--SW--context modification & exploratory & no confirmatory identifier & exploratory \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+$u_m$ is a random platform intercept only with at least three independently characterized platforms; otherwise platform is fixed and inference is platform-conditioned.  $v_{mb}$ is a temporal-block intercept and $g_{mbh_b}$ is the whole-plot error, distinct from run error $\varepsilon$.  The run is the independent unit.  Before analysis, the frozen matrix is checked for exact column rank, empty cells, aliasing with build or seed families, and estimability of every contrast row.  A failure blocks the affected confirmatory family; no column or cell is silently removed or imputed.
+
+Residual symmetry and variance homogeneity are checked on the log scale.  The predeclared outer cluster bootstrap supplies contrast covariance and simultaneous inference if model-based assumptions fail, while preserving temporal blocks and whole plots.  H3 may use the fixed model on training blocks, but its held-out comparison and precision rules are independent of H1/H2 estimation.  No fitted coefficient or recommendation is present in this pre-experiment model.

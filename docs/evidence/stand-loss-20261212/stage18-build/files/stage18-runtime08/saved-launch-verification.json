@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "REPORT.md": "675f0152bf9770100306480827d78713a0192aa252a76a8381e905bf55712a67",
+    "check-start-attempt.json": "6c5b0dfe73be0bd19c19b5c05b80730f30e624aab34d56538fb34a7ebb145227",
+    "check-started.json": "fa911a22fdf3df3c04f01a9b40e22102590689a3c68433db0c73d90876665455",
+    "installation-driver.log": "0df04db91983868e9209e541ab9ae4e19fc663e3fc1974f7728db96212e84906",
+    "installation.json": "4b5c05fdfa6611ddc7d261e9ef914c2baf5eed13f14ec2e2e682525ae03a306d",
+    "launch-observation-v2.json": "04d34b90e636424cdbc8095c89f8b5d1df1d2364a072aa55ab256d7e1500e5f9",
+    "pc-cleanup.json": "65db379fb34a95ce742a59bdb86407cdc332e71947a610d063c7d91012d56742",
+    "prelaunch-estimate.json": "0bd9850c14e0dccbb1a7f725563fe528c7145412f0c38f9c364f930816f0e0c6",
+    "private-runtime-loader.json": "ad0ca19e0c92eea6b47e65b3e66d8a58b386925f40f20ea68c10a1ba581b6962",
+    "results-qualified.json": "d6f82a907d7249fbff95bf25d7c421e5c1aa208530426afd7210ae0ab0c81d1c",
+    "retained-predecessor-readonly.json": "de71cdfd2a4cc2da4f88f46b545326599f1caa7f1a5a3d86f15c2566623296fb",
+    "run-start-attempt.json": "c91e584b337ecd87a371367cab2d71e7c630de174c525326431be57571227efe",
+    "run-started.json": "8e68bcc6ecea7aa5015c3d17c706e9e0bc7db10b3b5a97b657da5597c5be7fb4",
+    "run-unit.json": "b0ff26db73b712b58aac92ca4ecddd71f3532f8b29c13ff0a90fb747ec4ed983",
+    "successful-check.json": "9d2c26ad258449e79d4d2f998acf284b16aa0c4156ca1007cb22845816e53d55",
+    "transport.json": "5c9c373aa39b7329aa0c1fe95ae8904487b2b087c300339c6c2f3d6fdb91083f",
+    "verify_receipts.py": "6d9ff3b1fa523fce6bc3a6f8c473f100a37c945811a76ab2f7122fc2cd5d4007"
+  },
+  "cases": 666,
+  "clock_policy_sha256": "ecaa42dc09e1c311693d6cd7255fc1aba8f57e3b95d5781b8738c16a307a35dc",
+  "invocation": "138e3e09454a455ca91498803a82ade1",
+  "live_authority": false,
+  "observed_measurements": 0,
+  "observed_phase": "SOURCE_REPLAY_PENDING_CLOCK_Q15_COLLECTION",
+  "profile_sha256": "424602da3d631675063d6caa695ecc5c9c2843389f8b349929de49da84e3b625",
+  "skips": 2,
+  "software_commands": 37,
+  "status": "SAVED_LAUNCH_BINDINGS_VERIFIED",
+  "unchanged_source_artifact_count": 216
+}

@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+% Keep the PDF trailer independent of the build directory (pdfTeX).
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{capt-of}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Prefetching and Tail Latency in Two Inter-Core Queues: Protocol and Exploratory Measurements on One Xeon},
+  pdfauthor={},
+  pdfsubject={Dissertation manuscript with exploratory bare-metal measurements of inter-core queue tail latency},
+  pdfkeywords={lock-free queue, data prefetching, tail latency, NUMA, open-loop workload, experimental protocol}
+}
+\geometry{margin=1in}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep}
+\newcommand{\pctl}[1]{\ensuremath{p_{#1}}}
+\newcommand{\EEL}{\ensuremath{L_{\mathrm{e2e}}}}
+\newcommand{\QST}{\ensuremath{S_{\mathrm{op}}}}
+\newcommand{\QD}{\ensuremath{W_q}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+
+\title{Prefetching and Tail Latency in Two Inter-Core Queues: Protocol and Exploratory Measurements on One Xeon}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much can the tail latency of an inter-core queue vary when every offer succeeds? We measured two single-producer/single-consumer queues on an Intel Xeon E5-2667 v2: a bounded ring and a fixed-arena linked queue with a node recycler. For each accepted event we timed the interval from scheduled arrival to completion of the consumer action. We counted queue-full returns separately. Five queue/software packages, two hardware-prefetch states, two placements, three working-set classes and three offered loads gave 180 settings. Each capture comprised a five-second warmup and a one-second measurement. The 354 retained captures included all 180 in the first block and 174 in the second, through the capture whose queue-full returns triggered the stop. The block medians of the per-capture 99.9th percentiles were 10.02 and 9.86\,$\mu$s in the first and observed second blocks, respectively. At one repeated setting the percentile rose from 12.14 to 2,746.26\,$\mu$s with every offer accepted in both captures. Across blocks, 78 of 183 matched prefetch comparisons changed direction. After accounting for dependence among tail observations, every capture fell below the effective-count threshold of 200,000. These data describe the observed variation and leave the choice of prefetch policy unresolved.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Latency-sensitive pipelines often hand an event from a producer on one core to a consumer on another through a first-in, first-out queue (FIFO). The path can cross private caches, a shared last-level cache (LLC), or a remote memory domain. Work on server tail latency shows that operating-system activity, power state, thread placement and non-uniform memory access can widen upper quantiles even when typical service is fast \cite{li2014tail}. We ask how the upper tail of the entire handoff varies with the queue package and its prefetch policy.
+
+Our producer makes one enqueue attempt per scheduled arrival. If it succeeds, the consumer reads the event record and updates a private checksum. Figure~\ref{fig:event-path} traces a scheduled arrival through the two workers. End-to-end delay includes producer lateness and completions during drain.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(442,101)
+  \small
+  \put(23,82){\makebox(0,0){Scheduled}}
+  \put(23,69){\makebox(0,0){arrival $a_i$}}
+  \put(101,82){\makebox(0,0){Producer}}
+  \put(101,69){\makebox(0,0){tries once}}
+  \put(204,82){\makebox(0,0){Before producer}}
+  \put(204,69){\makebox(0,0){release $p_i$}}
+  \put(311,82){\makebox(0,0){After consumer}}
+  \put(311,69){\makebox(0,0){acquire $d_i$}}
+  \put(414,82){\makebox(0,0){Checksum}}
+  \put(414,69){\makebox(0,0){complete $f_i$}}
+  \put(23,55){\circle*{3}}   \put(23,55){\vector(1,0){75}}
+  \put(101,55){\circle*{3}}  \put(101,55){\vector(1,0){100}}
+  \put(152,61){\makebox(0,0){\scriptsize accepted}}
+  \put(204,55){\circle*{3}}  \put(204,55){\vector(1,0){104}}
+  \put(311,55){\circle*{3}}  \put(311,55){\vector(1,0){100}}
+  \put(414,55){\circle*{3}}
+  \put(101,55){\vector(0,-1){16}}
+  \put(101,31){\makebox(0,0){\texttt{FULL}: count one rejection}}
+  \put(221,8){\makebox(0,0){Accepted-event delay $f_i-a_i=(p_i-a_i)+(d_i-p_i)+(f_i-d_i)$}}
+\end{picture}
+\caption{Scheduled event path and recorded timing boundaries (ours). The accepted path includes admission, the interval bracketing the queue handoff, and delivery through checksum completion. Completion may fall during drain. A full return records loss without a consumer latency.}
+\label{fig:event-path}
+\end{figure}
+
+A ring exposes future slot addresses arithmetically. Cache-conscious single-producer/single-consumer (SPSC) designs reduce coherence traffic by separating producer and consumer indices or transferring items in batches \cite{giacomoni2008fastforward,torquati2010spsc,preudhomme2010batchqueue,wang2013bqueue}. In a linked FIFO, obtaining the successor address requires a load from the current node. Since arena reuse can itself produce a stride, our protocol permutes node order and checks the realized address pattern. Prior work explains the constraints on prefetching linked structures and the extra information needed to look further ahead \cite{luk1996recursive,roth1998dependence,roth1999jump,xue2025augur}. The ring lookaheads and the linked one-hop hint are therefore distinct treatments.
+
+Relaxed Concurrent Queues provide a precedent for measuring operation and item-transfer tails \cite{kappes2022rcq}. Other bounded concurrent queues address progress, memory footprint or low-contention communication \cite{nikolaev2019scq,nikolaev2022wcq,denis2025nblfq}. Prefetch studies examine timeliness, pollution, bandwidth and interactions between hardware and software policies \cite{srinath2007feedback,ebrahimi2009coordinated,lee2012prefetch,mahling2025fetch}. The gap in the reviewed work is the combination of queue-specific prefetch policies, verified hardware state, producer--consumer placement and upper-tail latency measured from independently scheduled arrivals (Section~\ref{sec:related}).
+
+The prospective protocol poses three questions about queue behavior and policy choice.
+\begin{description}[leftmargin=1.4cm,style=nextline]
+  \item[RQ1] At matched logical capacity and working-set class, how do hardware state and software hints affect run-level \pctl{99.9} end-to-end latency in each queue package?
+  \item[RQ2] How do placement, working set and load change prefetch effects and useful ring lookahead?
+  \item[RQ3] Can precision-gated training and sealed held-out validation support a platform-specific choice among policies in the six middle-load contexts?
+\end{description}
+
+The design originated in the version 2.0.0-pre.1 handoff. Its practical margin was open at that stage. The later implementation adopted version 2.0.0-pre.3 and registered $\ln(1.05)$ as an application-independent research margin. Separate amendments authorized the exploratory D532 measurements. The two exploratory blocks have no confirmatory training or validation role.
+
+Our protocol specifies seven contrasts for the first hypothesis family and twenty for the second, with a separate design for testing policy choices on held-out blocks (Sections~\ref{sec:hypotheses}, \ref{sec:analysis} and~\ref{sec:h3-validation}). Our empirical contribution is the retained sequence through the first loss-bearing capture, including a comparison of tails at repeated settings and the directions of matched prefetch ratios (Section~\ref{sec:d532}, Tables~\ref{tab:d532-blocks} and~\ref{tab:d532-ratios}). The precision and clock checks bound the interpretation (Section~\ref{sec:conclusion}).
+
+\input{dissertation-sections/02_background}
+\input{dissertation-sections/03_related_work}
+\input{dissertation-sections/04_problem_formulation}
+\input{dissertation-sections/05_cost_model}
+\input{dissertation-sections/06_methodology}
+\input{sections/07_exploratory_results}
+\input{sections/08_discussion_conclusion}
+
+\bibliographystyle{plain}
+\bibliography{dissertation-references}
+\end{document}

@@ -1,0 +1,457 @@
+{
+  "captured_at_utc": "2026-11-03T07:24:14.708970+00:00",
+  "scope": "READ_ONLY_FEASIBILITY_NOT_CONFIGURED_OR_QUALIFIED",
+  "directories": {
+    "/sys/fs/cgroup": {
+      "cgroup.type": {
+        "errno": 2
+      },
+      "cgroup.controllers": {
+        "text": "cpuset cpu io memory hugetlb pids rdma misc dmem\n"
+      },
+      "cgroup.subtree_control": {
+        "text": "cpu memory pids\n"
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "text": "0-31\n"
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "text": "0-1\n"
+      },
+      "cgroup.procs": {
+        "text": "2\n3\n4\n5\n6\n7\n8\n10\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n28\n29\n30\n31\n32\n34\n35\n36\n37\n38\n40\n41\n42\n43\n44\n46\n47\n48\n49\n50\n52\n53\n54\n55\n56\n58\n59\n60\n61\n62\n64\n65\n66\n67\n68\n70\n71\n72\n73\n74\n76\n77\n78\n79\n80\n82\n83\n84\n85\n86\n88\n89\n90\n91\n92\n94\n95\n96\n97\n98\n100\n101\n102\n103\n104\n106\n107\n108\n109\n110\n112\n113\n114\n115\n116\n118\n119\n120\n121\n122\n123\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n135\n137\n138\n139\n140\n141\n143\n144\n145\n146\n147\n149\n150\n151\n152\n153\n155\n156\n157\n158\n159\n161\n162\n163\n164\n165\n167\n168\n169\n170\n171\n173\n174\n175\n176\n177\n179\n180\n181\n182\n183\n185\n186\n187\n188\n189\n191\n192\n193\n194\n195\n197\n198\n199\n200\n201\n203\n204\n205\n206\n207\n209\n212\n213\n214\n215\n216\n217\n219\n221\n222\n223\n225\n226\n227\n228\n229\n230\n231\n232\n239\n240\n241\n242\n243\n244\n245\n246\n247\n248\n250\n251\n252\n253\n254\n255\n259\n260\n262\n263\n270\n273\n278\n282\n283\n284\n299\n300\n301\n302\n303\n306\n309\n311\n349\n364\n365\n379\n409\n416\n420\n443\n444\n451\n454\n478\n508\n511\n513\n515\n518\n519\n520\n521\n523\n539\n633\n634\n635\n636\n754\n774\n782\n783\n784\n786\n789\n790\n791\n792\n793\n794\n795\n797\n798\n799\n800\n801\n802\n803\n805\n806\n807\n808\n810\n811\n814\n817\n887\n1097\n1102\n1106\n1115\n1158\n1159\n1255\n1257\n1274\n1275\n1337\n1338\n1339\n1724\n1725\n1726\n1727\n1749\n1750\n1753\n1754\n1964\n1965\n1968\n2066\n2068\n2470\n2484\n2594\n2711\n3254\n3637\n3751\n7722\n10081\n11655\n12685\n13035\n13540\n13636\n14129\n14553\n14911\n15017\n15299\n15432\n15481\n15699\n16072\n16471\n16505\n16578\n16585\n16601\n16632\n16642\n16680\n16782\n16897\n16902\n16910\n16943\n17076\n17078\n17161\n17178\n17266\n17659\n17660\n17676\n18228\n18460\n18575\n18840\n18852\n18865\n18955\n18956\n18963\n18964\n19063\n19071\n19143\n19161\n19174\n19212\n"
+      }
+    },
+    "/sys/fs/cgroup/dev-hugepages.mount": {
+      "cgroup.type": {
+        "text": "domain\n"
+      },
+      "cgroup.controllers": {
+        "text": "cpu memory pids\n"
+      },
+      "cgroup.subtree_control": {
+        "text": ""
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "errno": 2
+      },
+      "cgroup.procs": {
+        "text": ""
+      }
+    },
+    "/sys/fs/cgroup/dev-mqueue.mount": {
+      "cgroup.type": {
+        "text": "domain\n"
+      },
+      "cgroup.controllers": {
+        "text": "cpu memory pids\n"
+      },
+      "cgroup.subtree_control": {
+        "text": ""
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "errno": 2
+      },
+      "cgroup.procs": {
+        "text": ""
+      }
+    },
+    "/sys/fs/cgroup/init.scope": {
+      "cgroup.type": {
+        "text": "domain\n"
+      },
+      "cgroup.controllers": {
+        "text": "cpu memory pids\n"
+      },
+      "cgroup.subtree_control": {
+        "text": ""
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "errno": 2
+      },
+      "cgroup.procs": {
+        "text": "1\n"
+      }
+    },
+    "/sys/fs/cgroup/proc-sys-fs-binfmt_misc.mount": {
+      "cgroup.type": {
+        "text": "domain\n"
+      },
+      "cgroup.controllers": {
+        "text": "cpu memory pids\n"
+      },
+      "cgroup.subtree_control": {
+        "text": ""
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "errno": 2
+      },
+      "cgroup.procs": {
+        "text": ""
+      }
+    },
+    "/sys/fs/cgroup/sys-fs-fuse-connections.mount": {
+      "cgroup.type": {
+        "text": "domain\n"
+      },
+      "cgroup.controllers": {
+        "text": "cpu memory pids\n"
+      },
+      "cgroup.subtree_control": {
+        "text": ""
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "errno": 2
+      },
+      "cgroup.procs": {
+        "text": ""
+      }
+    },
+    "/sys/fs/cgroup/sys-kernel-config.mount": {
+      "cgroup.type": {
+        "text": "domain\n"
+      },
+      "cgroup.controllers": {
+        "text": "cpu memory pids\n"
+      },
+      "cgroup.subtree_control": {
+        "text": ""
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "errno": 2
+      },
+      "cgroup.procs": {
+        "text": ""
+      }
+    },
+    "/sys/fs/cgroup/sys-kernel-debug.mount": {
+      "cgroup.type": {
+        "text": "domain\n"
+      },
+      "cgroup.controllers": {
+        "text": "cpu memory pids\n"
+      },
+      "cgroup.subtree_control": {
+        "text": ""
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "errno": 2
+      },
+      "cgroup.procs": {
+        "text": ""
+      }
+    },
+    "/sys/fs/cgroup/sys-kernel-tracing.mount": {
+      "cgroup.type": {
+        "text": "domain\n"
+      },
+      "cgroup.controllers": {
+        "text": "cpu memory pids\n"
+      },
+      "cgroup.subtree_control": {
+        "text": ""
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "errno": 2
+      },
+      "cgroup.procs": {
+        "text": ""
+      }
+    },
+    "/sys/fs/cgroup/system.slice": {
+      "cgroup.type": {
+        "text": "domain\n"
+      },
+      "cgroup.controllers": {
+        "text": "cpu memory pids\n"
+      },
+      "cgroup.subtree_control": {
+        "text": "cpu memory pids\n"
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "errno": 2
+      },
+      "cgroup.procs": {
+        "text": ""
+      }
+    },
+    "/sys/fs/cgroup/user.slice": {
+      "cgroup.type": {
+        "text": "domain\n"
+      },
+      "cgroup.controllers": {
+        "text": "cpu memory pids\n"
+      },
+      "cgroup.subtree_control": {
+        "text": "cpu memory pids\n"
+      },
+      "cpuset.cpus": {
+        "errno": 2
+      },
+      "cpuset.cpus.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive": {
+        "errno": 2
+      },
+      "cpuset.cpus.exclusive.effective": {
+        "errno": 2
+      },
+      "cpuset.cpus.partition": {
+        "errno": 2
+      },
+      "cpuset.mems": {
+        "errno": 2
+      },
+      "cpuset.mems.effective": {
+        "errno": 2
+      },
+      "cgroup.procs": {
+        "text": ""
+      }
+    }
+  },
+  "reserved_cpu_readbacks": {
+    "0": {
+      "thread_siblings_list": "0,16",
+      "numa_nodes": [
+        "node0"
+      ],
+      "physical_package_id": "0",
+      "core_id": "1"
+    },
+    "1": {
+      "thread_siblings_list": "1,17",
+      "numa_nodes": [
+        "node0"
+      ],
+      "physical_package_id": "0",
+      "core_id": "2"
+    },
+    "2": {
+      "thread_siblings_list": "2,18",
+      "numa_nodes": [
+        "node0"
+      ],
+      "physical_package_id": "0",
+      "core_id": "3"
+    },
+    "8": {
+      "thread_siblings_list": "8,24",
+      "numa_nodes": [
+        "node1"
+      ],
+      "physical_package_id": "1",
+      "core_id": "1"
+    },
+    "16": {
+      "thread_siblings_list": "0,16",
+      "numa_nodes": [
+        "node0"
+      ],
+      "physical_package_id": "0",
+      "core_id": "1"
+    },
+    "17": {
+      "thread_siblings_list": "1,17",
+      "numa_nodes": [
+        "node0"
+      ],
+      "physical_package_id": "0",
+      "core_id": "2"
+    },
+    "18": {
+      "thread_siblings_list": "2,18",
+      "numa_nodes": [
+        "node0"
+      ],
+      "physical_package_id": "0",
+      "core_id": "3"
+    },
+    "24": {
+      "thread_siblings_list": "8,24",
+      "numa_nodes": [
+        "node1"
+      ],
+      "physical_package_id": "1",
+      "core_id": "1"
+    }
+  }
+}

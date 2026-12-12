@@ -1,0 +1,75 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Inter-core and concurrent queues}
+
+Cache-conscious SPSC queues reduce communication overhead through index separation, temporal displacement, local caching, or cache-line batches \cite{giacomoni2008fastforward,torquati2010spsc,preudhomme2010batchqueue,wang2013bqueue}.  Their evaluations establish that layout and placement affect core-to-core transfer cost, but they predominantly report throughput or average operation latency.  BatchQueue explicitly trades increased item latency for cache-line batching \cite{preudhomme2010batchqueue}, illustrating why batching is not part of the single-item confirmatory core.
+
+MPMC work emphasizes scalability, semantics, progress, and memory use.  Michael--Scott is a linked baseline \cite{michael1996queue}; LCRQ and SCQ use ring segments or bounded rings to improve behavior on modern processors \cite{morrison2013queues,nikolaev2019scq}; wCQ adds wait-freedom with bounded memory \cite{nikolaev2022wcq}.  NBLFQ is a bounded MPMC ring designed for low contention and evaluates throughput and median communication latency across four architectures \cite{denis2025nblfq}.  RCQ is the closest latency-oriented study located: it reports 99.9th-percentile operation, wait, and task latency under closed and rate-imbalanced workloads \cite{kappes2022rcq}.  It does not, however, make verified hardware-prefetch state or family-specific software prefetch a factor, and its ``open system'' changes thread processing delay rather than preserving a pre-generated schedule of logical arrivals.
+
+\subsection{Prefetching linked and regular accesses}
+
+Software prefetching for recursive structures identifies the lack of an independently available future address as a limiting dependence \cite{luk1996recursive}.  Dependence-based hardware traversal and jump-pointer designs obtain more lead time through speculative traversal or added metadata \cite{roth1998dependence,roth1999jump}.  Augur uses semantic information in a hardware temporal prefetcher for linked-data workloads \cite{xue2025augur}.  These mechanisms support the premise that linked access differs from a stride, but their response is program speed or memory-stall behavior rather than queue residence or end-to-end tail latency.
+
+Studies of adaptive and coordinated prefetch control show that coverage alone is inadequate when inaccurate or aggressive requests consume cache and bandwidth resources \cite{srinath2007feedback,ebrahimi2009coordinated}.  Lee, Kim, and Vuduc directly analyze cooperation and interference between hardware and software policies \cite{lee2012prefetch}.  Mahling, Weisgut, and Rabl further demonstrate that a software hint can have processor-dependent behavior under long-latency memory \cite{mahling2025fetch}.  The present protocol therefore treats hardware state as a verified whole-plot factor and reports mechanism counters as diagnostics, not causal substitutes for randomized latency contrasts.
+
+\subsection{Tail-latency methodology}
+
+Li et al. measure median and 99.9th-percentile service latency under open-loop Poisson clients and identify placement, background work, and power management as sources of tail variation \cite{li2014tail}.  Schroeder et al. distinguish open from closed generators \cite{schroeder2006open}, while Friedrich et al. show how synchronous scheduling omits arrivals during a long response \cite{friedrich2017omission}.  These studies motivate the logical-arrival clock and count reconciliation in this design.  Kalibera and Jones motivate estimating uncertainty at the level where independent variation enters and choosing repetition counts from precision rather than convention \cite{kalibera2013rigorous}.
+
+Tables~\ref{tab:rw-queues} and~\ref{tab:rw-prefetch-tail} compare individual papers.  A check mark records only an explicitly evaluated dimension.  Each paired entry in the PF column reports hardware/software control; Top./OL reports topology or NUMA/open-loop coverage.  ``Open-loop'' means that arrivals are scheduled independently of operation completion and is not assigned merely because a paper calls a load-imbalanced experiment open.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}p{2.25cm}p{2.15cm}p{2.35cm}c c c p{3.45cm}@{}}
+\caption{Concurrent-queue studies. A dash denotes a dimension not explicitly evaluated. PF is reported as HW/SW and Top./OL as topology/open-loop.}\label{tab:rw-queues}\\
+\toprule
+Work & Object & Main response & Tail & PF & Top./OL & Limitation relative to this study \\
+\midrule
+\endfirsthead
+\toprule
+Work & Object & Main response & Tail & PF & Top./OL & Limitation relative to this study \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Giacomoni et al. \cite{giacomoni2008fastforward} & bounded SPSC ring & operation latency, pipeline speed & -- & --/-- & \yes/-- & no tail quantiles or prefetch treatments \\
+Torquati \cite{torquati2010spsc} & ring, linked, and block SPSC & average operation latency & -- & --/-- & \yes/-- & no upper-tail or controlled offered load \\
+Preud'homme et al. \cite{preudhomme2010batchqueue} & batched SPSC & transfer time, throughput & -- & --/-- & --/-- & batching changes latency semantics \\
+Wang et al. \cite{wang2013bqueue} & bounded SPSC ring & throughput, stability & -- & --/-- & \yes/-- & no tail or prefetch factor \\
+Michael and Scott \cite{michael1996queue} & linked MPMC FIFO & throughput & -- & --/-- & --/-- & reclamation and tail latency outside scope \\
+Morrison and Afek \cite{morrison2013queues} & ring-segment MPMC FIFO & throughput & -- & --/-- & --/-- & no prefetch or end-to-end response \\
+Nikolaev \cite{nikolaev2019scq} & bounded MPMC ring & throughput, memory use & -- & --/-- & --/-- & no tail quantiles or topology factor \\
+Nikolaev and Ravindran \cite{nikolaev2022wcq} & bounded wait-free MPMC ring & throughput, memory use & -- & --/-- & --/-- & no prefetch or end-to-end tail \\
+Kappes and Anastasiadis \cite{kappes2022rcq} & strict and relaxed array queues & operation/item latency, throughput & \yes & --/-- & --/-- & rate imbalance rather than pre-generated arrivals; no PF control \\
+Denis and Goedefroit \cite{denis2025nblfq} & bounded MPMC ring & throughput, median network latency & -- & --/-- & --/-- & low-contention focus; no tail or PF control \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}p{2.25cm}p{2.15cm}p{2.35cm}c c c p{3.45cm}@{}}
+\caption{Prefetch and tail-latency studies, using the notation of Table~\ref{tab:rw-queues}.}\label{tab:rw-prefetch-tail}\\
+\toprule
+Work & Object & Main response & Tail & PF & Top./OL & Limitation relative to this study \\
+\midrule
+\endfirsthead
+\toprule
+Work & Object & Main response & Tail & PF & Top./OL & Limitation relative to this study \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Luk and Mowry \cite{luk1996recursive} & lists, trees, graphs & runtime, memory stalls & -- & --/\yes & --/-- & not a concurrent queue \\
+Roth and Sohi \cite{roth1999jump} & linked structures with jump pointers & runtime, memory stalls & -- & \yes/\yes & --/-- & extra metadata changes the data structure \\
+Lee et al. \cite{lee2012prefetch} & application memory accesses & runtime, cache behavior & -- & \yes/\yes & --/-- & no queue or topology-controlled tail \\
+Xue et al. \cite{xue2025augur} & linked-data workloads & runtime, prefetch accuracy & -- & \yes/-- & --/-- & hardware proposal; no FIFO latency \\
+Li et al. \cite{li2014tail} & network services & response latency & \yes & --/-- & \yes/\yes & no queue-representation or PF treatment \\
+\end{longtable}
+\endgroup
+
+The proposed study occupies the conjunction of the table's sparse columns, not an unqualified claim of novelty.  It narrows the object comparison to two 1P1C FIFOs so that representation, prefetch feasibility, placement, working set, and open-loop \pctl{99.9} can be crossed without mixing in producer contention.  Stage~B can then test whether an MPMC algorithm instantiated as MPSC changes those conclusions.

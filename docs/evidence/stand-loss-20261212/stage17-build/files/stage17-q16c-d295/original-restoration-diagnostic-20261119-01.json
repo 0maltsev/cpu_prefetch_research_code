@@ -1,0 +1,147 @@
+{
+  "checked_at_utc": "2026-11-19T19:20:25.818957+00:00",
+  "historical_restoration_files": [
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/clock-qualification-v29-1/restoration.json",
+      "size_bytes": 849,
+      "sha256": "85721467a378d2dd72cb8d82c6e4c6e03cf21129d804f8aeb104d8d46a87e904"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/q16c-continuation-recovery-1/restoration.json",
+      "size_bytes": 842,
+      "sha256": "ad2eb45db7d7f8b11ed372a3a76816f551ac7ac0081dcdb6eeacc8d5646dd326"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/Q16C-D275-Q15-STOP-20261117-01/restoration.json",
+      "size_bytes": 842,
+      "sha256": "f7fc5472159c9571022e91ebd850b9b0e387882aca1e3e203635ff065048320b"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/Q16C-D277-COLD-STOP-20261117-01/restoration.json",
+      "size_bytes": 849,
+      "sha256": "f8253bafba99acb09e7a74aa9b96c72309ad8c418b76397d55ff10e59fc418e6"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/Q16B-D268-COMPLETE-20261117-01/restoration.json",
+      "size_bytes": 842,
+      "sha256": "58b014d0f4a4d9466ac06855275cc25e4c61f45cf5867548099027e003e1dc2b"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/Q16A-CONTINUATION-COLLECTED-20261113-01/restoration.json",
+      "size_bytes": 856,
+      "sha256": "f578eb5e4985aa77703fb985ecf2e98d9d1d64af0a14e09893200933c3db2b50"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/D256-E26-REPAIR-20261115-01/qualification/clock-qualification-v26-1/restoration.json",
+      "size_bytes": 842,
+      "sha256": "f8bbf300384c06d35cd89993f11d4876c1fdae8d5ee98733259c867aae3c5f4e"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/Q16A-PREFIX-COMPLETE-E25-20261109-01/qualification/clock-qualification-v25-1/restoration.json",
+      "size_bytes": 849,
+      "sha256": "4d7a5261523d24a3f7ce8429ad63f5d1d1b596770af5d642c2ab27ca9abadd0a"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/STAND-CLOCK-REQUALIFICATION-20261103-01/stand/restoration.json",
+      "size_bytes": 332,
+      "sha256": "2cba649f7a35e076bb9a89a456795479ec496f464d7125836cf43edca92fc108"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/DISCOVERY-RECOVERY-STOPPED-V19-20261103-01/originals/operator/discovery-isolation-r2-1/restoration.json",
+      "size_bytes": 332,
+      "sha256": "74da90d7d68672cc25892ee7b9f00b602ab1e012ad35c1136c1177240d9dcafb"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/FORMAL-Q16A-V22-PREPARATION-FAILURE-20261103-01/originals/clock-qualification-v22-1/restoration.json",
+      "size_bytes": 332,
+      "sha256": "86443f0bb3c92599f5728af41183ff26f9a8634e4c62eae543707fd8851a849f"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/Q16A-CONTINUATION-E25-20261109-01/isolation-preparation-v25-resume-1/restoration.json",
+      "size_bytes": 842,
+      "sha256": "6164321e36b417a95a606fc2d354d45e064b80654ff792a66eb6cdc0e7b0ce6a"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/DISCOVERY-D234-COMPLETE-FORMAL-V21-20261103-01/q15-preparation-failure/clock-qualification-v21-1/restoration.json",
+      "size_bytes": 332,
+      "sha256": "763f9f158dc043fc7f6ea7595a48094345c8a522b32058d4dd71345b35ea568c"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/local-bundle-extract/cpu-prefetch-pilot-candidate-2.0.0-7fb8944-clean-4f94fa5cf272/docs/evidence/stage17/DISCOVERY-STOPPED-V19-20261103-01/originals/operator/clock-requalification-2/restoration.json",
+      "size_bytes": 332,
+      "sha256": "8848063e5719491e08801228d17887de51ceba6e14c6bc9be6c4196347a0ff16"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/Q16C-D275-Q15-STOP-20261117-01/restoration.json",
+      "size_bytes": 842,
+      "sha256": "f7fc5472159c9571022e91ebd850b9b0e387882aca1e3e203635ff065048320b"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/Q16C-D277-COLD-STOP-20261117-01/restoration.json",
+      "size_bytes": 849,
+      "sha256": "f8253bafba99acb09e7a74aa9b96c72309ad8c418b76397d55ff10e59fc418e6"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/Q16B-D268-COMPLETE-20261117-01/restoration.json",
+      "size_bytes": 842,
+      "sha256": "58b014d0f4a4d9466ac06855275cc25e4c61f45cf5867548099027e003e1dc2b"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/Q16A-CONTINUATION-COLLECTED-20261113-01/restoration.json",
+      "size_bytes": 856,
+      "sha256": "f578eb5e4985aa77703fb985ecf2e98d9d1d64af0a14e09893200933c3db2b50"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/D256-E26-REPAIR-20261115-01/qualification/clock-qualification-v26-1/restoration.json",
+      "size_bytes": 842,
+      "sha256": "f8bbf300384c06d35cd89993f11d4876c1fdae8d5ee98733259c867aae3c5f4e"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/Q16A-PREFIX-COMPLETE-E25-20261109-01/qualification/clock-qualification-v25-1/restoration.json",
+      "size_bytes": 849,
+      "sha256": "4d7a5261523d24a3f7ce8429ad63f5d1d1b596770af5d642c2ab27ca9abadd0a"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/STAND-CLOCK-REQUALIFICATION-20261103-01/stand/restoration.json",
+      "size_bytes": 332,
+      "sha256": "2cba649f7a35e076bb9a89a456795479ec496f464d7125836cf43edca92fc108"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/DISCOVERY-RECOVERY-STOPPED-V19-20261103-01/originals/operator/discovery-isolation-r2-1/restoration.json",
+      "size_bytes": 332,
+      "sha256": "74da90d7d68672cc25892ee7b9f00b602ab1e012ad35c1136c1177240d9dcafb"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/FORMAL-Q16A-V22-PREPARATION-FAILURE-20261103-01/originals/clock-qualification-v22-1/restoration.json",
+      "size_bytes": 332,
+      "sha256": "86443f0bb3c92599f5728af41183ff26f9a8634e4c62eae543707fd8851a849f"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/Q16A-CONTINUATION-E25-20261109-01/isolation-preparation-v25-resume-1/restoration.json",
+      "size_bytes": 842,
+      "sha256": "6164321e36b417a95a606fc2d354d45e064b80654ff792a66eb6cdc0e7b0ce6a"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/DISCOVERY-D234-COMPLETE-FORMAL-V21-20261103-01/q15-preparation-failure/clock-qualification-v21-1/restoration.json",
+      "size_bytes": 332,
+      "sha256": "763f9f158dc043fc7f6ea7595a48094345c8a522b32058d4dd71345b35ea568c"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/admission-root/docs/evidence/stage17/DISCOVERY-STOPPED-V19-20261103-01/originals/operator/clock-requalification-2/restoration.json",
+      "size_bytes": 332,
+      "sha256": "8848063e5719491e08801228d17887de51ceba6e14c6bc9be6c4196347a0ff16"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/d287-guard-integration-check-1/check/restoration.json",
+      "size_bytes": 252,
+      "sha256": "2ec733f0dafe28e854ce150848e5a7f519b68bb6ed1ffa5e9187e8394e0289e8"
+    },
+    {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-29/d286-compaction-guard-check-1/check/restoration.json",
+      "size_bytes": 252,
+      "sha256": "0c8aa0aba8d06a581747aad45997282caff019862d2ac5fd56422af653b8ccf6"
+    }
+  ],
+  "compact_unevictable_allowed": "1",
+  "execution_authority": false
+}

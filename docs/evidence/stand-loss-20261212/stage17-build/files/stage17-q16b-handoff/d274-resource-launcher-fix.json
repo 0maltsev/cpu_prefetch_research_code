@@ -1,0 +1,10 @@
+{
+  "observed_at_utc": "2026-11-17T15:31:00.052638+00:00",
+  "prior_stop": "MISSING_QUALIFIED_PYTHONPATH_BEFORE_ANY_NATIVE_QUERY_OR_SOURCE_READ",
+  "previous_output_root_absent": true,
+  "verified_import": "COLD_PACKET_IMPORT_CLOSURE_PASS",
+  "unit": "cpu-prefetch-q16c-resources-v28-2.service",
+  "systemd": "Running as unit: cpu-prefetch-q16c-resources-v28-2.service; invocation ID: 767480c880ef46d48eed06d47e2a8ea4",
+  "original_sources_unchanged": true,
+  "experimental_actions": 0
+}

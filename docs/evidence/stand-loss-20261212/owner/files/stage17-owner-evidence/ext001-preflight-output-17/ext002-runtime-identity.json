@@ -1,0 +1,44 @@
+{
+  "measurements": {
+    "bundle_manifest_sha256": "a5f6853923ff236a3dcfd914d1ba28e430aea4049d6b18d1e03da1e3d09a08ed",
+    "bundle_profile": "STAGE17-PILOT-CANDIDATE-BUNDLE-v19",
+    "full_bundle_verifier_sha256": "a353adf150a40d441a82f1bb4bbe2873322893db3a291be030344d5323b616e7",
+    "inventory_sha256": "27f84f6a5e8b07ab0be3d59d0d97ac00cedbbd0f355462d604e84b4be8a27acb",
+    "runtime_profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+    "sbom_sha256": "4cd50349f0de302aefaca9c6de6c2c423146939b3c1670ade336ceac0d9f2f7a",
+    "sha256s_sha256": "6c14a866edb4b5947e8b2591535a581b682ab9a1320e6d5c4f9b1e5f616c154a",
+    "source_revision": "6291f6cc2fb4b4ffb5027454aaf259e28006b52b",
+    "supported_actions": [
+      "Q15-R",
+      "Q15-W",
+      "Q16a",
+      "Q16b",
+      "Q16c",
+      "STAGE17-BLINDED-PILOT"
+    ],
+    "worker_path": "/home/omaltsev/stage17-owner-evidence/release-bundle-extract-v19/cpu-prefetch-pilot-candidate-2.0.0-6291f6c-clean-f46d615c49aa/release/bin/cpu_prefetch_runner",
+    "worker_role": "STAGE17_FIXED_ACTION_WORKER",
+    "worker_sha256": "b922ca5c422d7d2afb01894e045a81325c959ac6230cec66d2fc95dcbe87d38c",
+    "worker_size_bytes": 2419440
+  },
+  "outcome": "VERIFIED",
+  "phase18_authority": false,
+  "record_id": "XEON-CPU-FETCH-EXT002-RUNTIME-IDENTITY-17",
+  "record_role": "RUNTIME_IDENTITY",
+  "recorded_at_utc": "2026-09-03T13:32:00.000000Z",
+  "schema_version": "cpu-prefetch-stage17-operational-typed-record/4",
+  "source_bindings": [
+    {
+      "id": "RUNTIME-PROVENANCE-17",
+      "sha256": "3bd235772e86903f17e2ee4fd34c0443a8bd57b025d9c526cf8467e7111a29ac",
+      "size_bytes": 1726
+    },
+    {
+      "id": "RUNTIME-WORKER-17",
+      "sha256": "b922ca5c422d7d2afb01894e045a81325c959ac6230cec66d2fc95dcbe87d38c",
+      "size_bytes": 2419440
+    }
+  ],
+  "subject_id": "XEON-CPU-FETCH",
+  "synthetic_test_only": false
+}

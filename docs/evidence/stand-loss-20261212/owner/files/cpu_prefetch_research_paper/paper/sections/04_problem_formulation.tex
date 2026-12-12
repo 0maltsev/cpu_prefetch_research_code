@@ -1,0 +1,93 @@
+\section{Problem Formulation}
+\label{sec:problem}
+
+\subsection{System, arrivals, and controlled address streams}
+
+One producer and one consumer are pinned to distinct physical cores.  The producer transfers pointers to fixed-size event records through queue package $q\in\{\mathrm{ring},\mathrm{linked}\}$.  Both packages use the same frozen logical capacity $C$: the ring has $C$ addressable slots, while the linked package has a $C+1$-node arena including its sentinel and a bounded ring-based SPSC recycler with operational capacity $C$.  Their allocated byte footprints need not be equal.  Queue occupancy $O(t)$ is the number of accepted, not-yet-consumed events at time $t$ and is observed rather than set as a Stage~A factor.
+
+Before a run, a seeded generator creates the complete ordered arrival schedule $\{a_i\}$ independently of queue completions.  Stage~A uses exponential interarrival times at fixed rate $\lambda$, giving a stationary open-loop Poisson schedule.  Its integer-tick deadlines occupy the half-open horizon $[t_0,t_0+H)$; the schedule records an exact rational nominal rate, count, namespace derivation, encoding, overflow rule, and checksum.  A \emph{logical arrival} exists at $a_i$ even when the producer is busy.  The producer never shifts a future $a_j$ in response to lateness; when several deadlines have passed, it attempts due events in sequence and records producer lateness.  The primary admission policy is one try-enqueue per logical arrival.  Full is an observed drop outcome without retry or backpressure: it is retained, counted, and never by itself invalidates or triggers replacement of a run.  Stage~A nevertheless targets a strict zero-loss sub-saturation regime.  Calibration and pilot data are used, before matrix freeze, to choose $C$ and offered loads for which a prospective simultaneous bound supports completing the whole planned matrix without a full outcome.  If $N_{\mathrm{full}}>0$ later occurs in a required confirmatory cell, the run and its accepted-event latency summary remain reported, but the cell is outside the predeclared regime and any confirmatory contrast requiring it is blocked rather than recomputed after deletion.
+
+The linked arena is one page-aligned, virtually contiguous allocation backed on the producer's NUMA node; each node occupies an integral number of cache lines and begins on a cache-line boundary.  Physical contiguity is not assumed.  Before first use, a separate address-order seed generates a permutation $\pi$ of all $C+1$ node indices.  Node $\pi_0$ is the initial sentinel and the recycler is seeded in FIFO order with $\pi_1,\ldots,\pi_C$.  Because each consumed old sentinel is appended to that recycler, zero-loss execution realizes the same cyclic permutation without random-number generation, sorting, allocation, or permutation on the measured path.  The arena mapping and $\pi$ persist across paired linked off/on and hardware-state runs within a temporal block.
+
+The event-record pool is a distinct, common arena of $C$ one-cache-line records for all queue packages at a common logical capacity and matched working-set residency class.  Every record is initialized before warm-up with an immutable index, one fixed aligned 64-bit payload word, and inert padding; no timestamp, logical sequence number, payload, or ownership field is rewritten during Stage~A.  A second seed defines the cyclic record-index order.  For each logical arrival, the producer performs deterministic index lookup and enqueues the corresponding pointer.  After dequeue, the consumer reads the index and payload, combines both into a consumer-private 64-bit rolling checksum using one frozen deterministic fixed-instruction integer-mixing operation, and only then records $f_i$.  The operation has no payload-dependent branch or allocation, is identical across packages, and is verified by generated-code inspection and a post-run checksum; no record field is made volatile, atomic, or mutable merely to preserve the loads.  Concurrent references to the same record are safe because the record is immutable.  Mutable event preparation, recycling, and ownership handoff are Stage~C extensions.  The same mapped pool, record order, and action are used across queue families and paired treatments; queue metadata remains family-specific.  The manifest stores both seeds, ordered-index checksums, virtual address-delta checksums, page counts, the frozen mixing-operation identity, and the first-touch and data-home records.
+
+The linked sequence is called \emph{seed-permuted dependent-address traversal} only after a pre-run trace confirms $C+1$ distinct node lines per cycle, no period shorter than $C+1$, and no more than 1\% unit-stride transitions or 1\% occurrences of any single nonzero signed delta.  The trace reports the complete successor-delta distribution, unit- and modal-stride fractions, distinct lines and pages, detected period, and equality of paired delta-vector checksums.  Physical page-frame order is recorded where the operating system exposes it.  Failure causes selection of the next treatment-blind seed before the matrix is frozen; it never causes post-outcome reseeding.  If no feasible seed passes, the linked package remains a complete-design comparison but no interpretation is attributed specifically to irregular pointer dependence.
+
+For every run,
+\begin{align}
+N_{\mathrm{offered}} &= N_{\mathrm{attempted}},\\
+N_{\mathrm{attempted}} &= N_{\mathrm{accepted}}+N_{\mathrm{full}},\\
+N_{\mathrm{accepted}} &= N_{\mathrm{consumed}}+O(t_{\mathrm{stop}}).
+\end{align}
+After the measurement window, a drain phase must make $O=0$.  Every logical producer row stores run identity, logical sequence, record index, scheduled arrival, handling start, record-lookup completion, enqueue invocation, completion of the single attempt, and accepted/full outcome; an accepted row additionally stores its enqueue linearization and accepted ordinal.  A full row stores no accepted ordinal or enqueue linearization.  Every successful consumer row stores run identity, consumed ordinal, observed record index, dequeue invocation, dequeue linearization, dequeue response, and consumer-action completion.  Post-run processing constructs the producer-accepted sequence and requires consumer observation $k$ to match accepted event $k$.  The join key is run identity plus accepted ordinal; the repeating record index is a validation field rather than a globally unique event identifier.  A count mismatch, unexpected pointer, index mismatch, duplication, omission, forbidden reordering, timestamp-order violation, or derived-equation violation is a correctness failure.  A failed join audit produces no joined latency data.  End-to-end latency is computed only after reconciliation passes.  Overload and retry or backpressure policies belong to Stage~C.
+
+\subsection{Latency variables}
+
+For logical arrival $i$, let $b_i$ be producer handling start, $c_i$ record-lookup completion, $u_i$ enqueue invocation, and $e_i$ completion of the single try-enqueue response.  An accepted row additionally records its queue-specific publication/linearization boundary $p_i$.  For a successful dequeue, let $v_i$ be invocation, $d_i$ removal/linearization, $r_i$ response completion, and $f_i$ completion of the index/payload loads and private rolling-checksum update.  Stage~A admission includes logical-arrival handling, deterministic record-index lookup, and enqueue publication, but no mutable payload preparation.  The exact derived quantities are
+\begin{align}
+L_{\mathrm{late},i} &= b_i-a_i, &
+S_{\mathrm{lookup},i} &= c_i-b_i,\\
+S_{e,i} &= e_i-u_i, &
+D_{\mathrm{adm},i} &= p_i-a_i,\\
+D_{\mathrm{res},i} &= d_i-p_i, &
+S_{d,i} &= r_i-v_i,\\
+D_{\mathrm{delivery},i} &= f_i-d_i, &
+S_{\mathrm{action},i} &= f_i-r_i,\\
+L_i^{*} &= f_i-a_i
+ =D_{\mathrm{adm},i}+D_{\mathrm{res},i}+D_{\mathrm{delivery},i}.
+\label{eq:latency-identity}
+\end{align}
+Only the three $D$ terms in Eq.~\ref{eq:latency-identity} form an additive partition.  Producer lateness, lookup, and enqueue invocation--response service are nested within or overlap admission; dequeue service and the consumer action are nested within the post-publication path and are never added again.  Recording linearization boundaries avoids defining residence from operation responses that may overlap across cores.  A full row retains $a_i,b_i,c_i,u_i,e_i$ but has no $p_i$, accepted ordinal, consumer row, or latency.  Equation~\ref{eq:latency-identity} is an identity between non-overlapping timestamp intervals, not a microarchitectural cost partition.  The recorded value is
+\begin{equation}
+L_i^{\mathrm{obs}}=L_i^{*}+\epsilon_i,
+\label{eq:measurement}
+\end{equation}
+where $\epsilon_i$ includes clock-read, synchronization, quantization, and calibration error.  Every timestamp equation is checked exactly in integer ticks after the accepted-ordinal join.
+
+Let a run contain $N_r$ accepted events whose logical arrival $a_i$ lies in the post-warm-up measurement horizon and whose index/payload loads and private checksum update complete either during that horizon or the subsequent drain.  Sort their observed latencies as $X_{(1)}\leq\cdots\leq X_{(N_r)}$, retaining repeated equal values as separate observations.  The non-interpolated inverse empirical-CDF estimator is
+\begin{equation}
+\widehat Q_{p,r}=X_{(\lceil pN_r\rceil)}.
+\label{eq:empirical-quantile}
+\end{equation}
+Thus ties require no special interpolation.  Events admitted before the arrival horizon ends remain included when they finish during drain.  A dropped event has no latency observation and contributes instead to the separately reported full/drop outcome.  Events are never pooled across runs to construct a primary response.  The primary run-level response is
+\begin{equation}
+Y_r=\log \widehat{Q}_{0.999,r}\!\left(L^{\mathrm{obs}}\right).
+\label{eq:primary-response}
+\end{equation}
+All reported run quantiles use Eq.~\ref{eq:empirical-quantile}.  Secondary responses are \pctl{50}, \pctl{90}, \pctl{99}, qualifying \pctl{99.99}, maximum with sample count and duration, operation and subpath diagnostics, throughput, occupancy, producer lateness, and mandatory full/drop count and rate.  Counter quantities remain diagnostic.
+
+\subsection{Treatments and primary estimand}
+
+Let the five queue/software packages be $\mathcal{G}=\{R0,R1,R2,L0,L1\}$: ring off, ring one-line, ring latency-matched, linked off, and linked one-hop.  Hardware state is $h\in\{H0,H1\}$.  Placement $P$ is near or far; working-set residency class $W$ is L2-resident, LLC-resident, or beyond-LLC; and offered load $A$ is 0.25, 0.50, or 0.75 of the frozen service-rate reference.  Ring and linked packages use the same logical $C$ and must each satisfy the class criterion, but $F_R(C;P)$ and $F_L(C;P)$ may differ because package-specific metadata and the recycler remain part of the complete-package estimand.  No byte-for-byte footprint equality is claimed.  Comparisons are valid only within one platform build, immutable payload and event-address schedule, node-order seed where applicable, placement definition, and measurement protocol.
+
+The ring Stage~A policy is a bundle: the producer hints the future slot line with write intent where available, and the consumer issues a read-oriented retaining hint for that line.  A platform without a documented write-intent hint uses a read-oriented producer fallback and labels the package accordingly; results are not treated as equivalent across those platform forms.  The linked $L1$ policy is a consumer-only read-oriented retaining hint targeting the immediate successor node-header line after its address has been acquired.  Stage~A never prefetches event records or recycler storage.  Producer-only and consumer-only ring variants, other locality forms, and event-record prefetch are exploratory ablations.
+
+The primary estimand compares complete queue-design packages.  For the linked package this includes recycler removal and return, node initialization, link publication, and unlink.  The ring has no equivalent node recycler.  Separate matched diagnostic runs time those linked subpaths and collect aligned counters, but primary runs retain only the end-to-end boundaries.  The experiment therefore cannot identify pointer dependence as the sole cause of a queue-family contrast; a passing node-pattern gate and consistent diagnostics provide supporting evidence only.
+
+\subsection{Confirmatory hypotheses}
+\label{sec:hypotheses}
+
+Let $\bar Y_{g,h,c}$ be the expected run response for package $g$, hardware state $h$, and context $c=(P,W,A)$.  Define hardware-averaged within-family software effects
+\begin{align}
+E_{Rj}(c)&=\tfrac12\sum_h\{\bar Y_{Rj,h,c}-\bar Y_{R0,h,c}\},\quad j\in\{1,2\},\\
+E_{L1}(c)&=\tfrac12\sum_h\{\bar Y_{L1,h,c}-\bar Y_{L0,h,c}\}.
+\end{align}
+The primary representation-specific software contrasts are effect modifications,
+\begin{equation}
+C_{\mathrm{SW},j}=\langle E_{Rj}(c)-E_{L1}(c)\rangle_c,
+\label{eq:sw-effect-modification}
+\end{equation}
+where $\langle\cdot\rangle_c$ is an equal-weight average over the eighteen Stage~A contexts.  Equation~\ref{eq:sw-effect-modification} compares within-family effects, not the absolute means or numeric distances of incomparable policies.  Queue-by-hardware, hardware-by-software, and the ring-level contrasts are defined with stable identifiers in Table~\ref{tab:h1-contrasts}.
+
+The practical bound is denoted $\delta_{*}$ but is not yet frozen.  No application latency budget or authorized engineering decision exists in the repository.  The candidate $\delta_0=\log(1.05)$ is therefore a sensitivity value only, not a confirmatory threshold.  Before confirmatory execution, a treatment-blind engineering review must select one $\delta_{*}$ using an application latency budget, measured clock capability, blinded baseline variation, instruction and platform-state complexity, and deployment and maintenance cost; treatment labels and effects remain inaccessible.  The bound, rationale, and reviewers are recorded, and all H1/H2 and H3 precision calculations and final replication counts are then recomputed.  Confirmatory execution and H3 validation cannot begin before this freeze.
+
+\paragraph{H1 (representation-specific prefetch effect modification).}
+H1 contains the seven two-sided contrasts in Table~\ref{tab:h1-contrasts}: two software effect-modification contrasts, one queue-by-hardware contrast, three hardware-by-software contrasts, and one ring-level contrast.  After $\delta_{*}$ is frozen, a contrast is supported only when its 95\% max-$T$ simultaneous interval lies wholly above $\delta_{*}$ or below $-\delta_{*}$.  If every interval lies inside $[-\delta_{*},\delta_{*}]$, the family is practically equivalent; other outcomes are inconclusive.  A contrast requiring any cell outside the zero-loss regime is non-estimable under the confirmatory estimand.  No raw $Rj$ mean is compared with a raw $L1$ mean as though the policies were common treatments.
+
+\paragraph{H2 (context-dependent prefetch response).}
+H2 contains the twenty two-sided contrasts in Table~\ref{tab:h2-contrasts}.  Four defined prefetch effects---package-averaged hardware, $E_{R1}$, $E_{R2}$, and $E_{L1}$---are crossed with far versus near placement, the two adjacent working-set-residency transitions, and the two adjacent load transitions.  The two context axes not under test are equal-weight averaged.  Support, practical equivalence, regime-gate blocking, and inconclusive outcomes use the H1 rule and the H2-specific max-$T$ family.
+
+\paragraph{H3 (precision-gated held-out selection).}
+H3 is conditionally confirmatory for the six predeclared contexts $\mathcal{C}_{H3}=\{(P,W,A):A=0.50\}$ on each platform.  For each context, training chooses from the frozen ten candidates in $\mathcal{G}\times\{H0,H1\}$ by minimizing the arithmetic mean of $Y_r$ over \texttt{H3\_TRAIN} blocks, with the fixed package-first lexicographic tie break defined in Section~\ref{sec:h3-validation}.  This is equivalent to minimizing the geometric mean of run-level $\widehat Q_{0.999,r}$.  Before selection, training precision is sized over all 270 context-specific unordered candidate pairs and validation precision over the complete 540-member ordered candidate-minus-alternative family.  The selected candidates and their training-record checksum are frozen before the \texttt{H3\_VALIDATION} namespace is unsealed; validation is never resized after selection.  Held-out reporting contains nine paired selected-minus-alternative comparisons per context, or 54 per platform, and requires every one-sided 95\% max-$T$ upper limit to be below $\delta_{*}$.  H1/H2 may access all complete role-assigned Stage~A blocks only after validation is unsealed, H3 is evaluated, and its access record is sealed.  Missing, invalid, zero-loss-regime-failed, or effective-tail-inestimable required cells make confirmatory RQ3 unresolved; no candidate is removed or imputed.  Leave-one-training-block-out selection frequency remains supplementary.
+
+MPSC producer count, batching, burstiness, cache or bandwidth interference, alternative data or page placement, memory-order variants, SMT placement, and overload have exploratory hypotheses only.  They cannot rescue a failed confirmatory hypothesis or replace a missing Stage~A cell.

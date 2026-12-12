@@ -1,0 +1,2916 @@
+[
+  {
+    "sha256": "629dfe8ffb82fa0e5ca711635c77ce70244e4bd81bb336c901d1736573bf18e3",
+    "bytes": 2102,
+    "category": "custody and attempt records",
+    "copy": "files/cpu-prefetch-stage17/STAGE17-327fc38-20260831-01/operational-d122-01/d123-action-revalidation-blocker-v1.json",
+    "sources": [
+      "/home/omaltsev/.local/share/cpu-prefetch-stage17/STAGE17-327fc38-20260831-01/operational-d122-01/d123-action-revalidation-blocker-v1.json"
+    ]
+  },
+  {
+    "sha256": "27c2b3ba863e251baef35179338be307edf03aa6047a670367371e230b601bab",
+    "bytes": 1321,
+    "category": "custody and attempt records",
+    "copy": "files/cpu-prefetch-stage17/STAGE17-4a03ad5-20260831-01/evidence-d121/d120-pre-marker-blocker-v1.json",
+    "sources": [
+      "/home/omaltsev/.local/share/cpu-prefetch-stage17/STAGE17-4a03ad5-20260831-01/evidence-d121/d120-pre-marker-blocker-v1.json"
+    ]
+  },
+  {
+    "sha256": "cb2da8a0398676b23e85fe68fbe71897b55028292d6b291b88ff8a74c6e9a0c7",
+    "bytes": 2650,
+    "category": "custody and attempt records",
+    "copy": "files/cpu-prefetch-stage17/STAGE17-4a03ad5-20260831-01/evidence-d121/d121-post-marker-blocker-v1.json",
+    "sources": [
+      "/home/omaltsev/.local/share/cpu-prefetch-stage17/STAGE17-4a03ad5-20260831-01/evidence-d121/d121-post-marker-blocker-v1.json"
+    ]
+  },
+  {
+    "sha256": "d3287899445f5e4dadba166add390424aa6a2f5e28da9c077a1f0c611ee38b87",
+    "bytes": 1321,
+    "category": "custody and attempt records",
+    "copy": "files/cpu-prefetch-stage17/STAGE17-4a03ad5-20260831-01/evidence/d120-pre-marker-blocker-v1.json",
+    "sources": [
+      "/home/omaltsev/.local/share/cpu-prefetch-stage17/STAGE17-4a03ad5-20260831-01/evidence/d120-pre-marker-blocker-v1.json"
+    ]
+  },
+  {
+    "sha256": "923f96450ad3beebccf9c2846f674c668e185cb554f92a7015a59de14890a0bb",
+    "bytes": 6497,
+    "category": "preflight",
+    "copy": "files/cpu-prefetch-stage17/STAGE17-4a03ad5-20260831-01/preflight-S17-EXT-001-4a03ad5-01/stage17-read-only-preflight-attempt-v8.json",
+    "sources": [
+      "/home/omaltsev/.local/share/cpu-prefetch-stage17/STAGE17-4a03ad5-20260831-01/preflight-S17-EXT-001-4a03ad5-01/stage17-read-only-preflight-attempt-v8.json"
+    ]
+  },
+  {
+    "sha256": "178dc5bbfaaae75ba4990bea7b2e76cb17e1a6127822bd42baf8a813e2733966",
+    "bytes": 14085,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/handoff/PROPOSED-PROSPECTIVE-METHODS-v1.md",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/handoff/PROPOSED-PROSPECTIVE-METHODS-v1.md"
+    ]
+  },
+  {
+    "sha256": "d311f2ffcfab13905bebcf963a7a2a2724a33bf8d28edd0e1b713dc0eff4eb23",
+    "bytes": 11755,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/dissertation-references.bib",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation-references.bib"
+    ]
+  },
+  {
+    "sha256": "c32f74b9510eb9480198519e129607004f6f03932678f597b79fd44790a2cbbe",
+    "bytes": 6146,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/dissertation-sections/02_background.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation-sections/02_background.tex"
+    ]
+  },
+  {
+    "sha256": "9a811031e00db32519009319d7c48ae837d6bc1aaf629891124f8030c45ca963",
+    "bytes": 9517,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/dissertation-sections/03_related_work.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation-sections/03_related_work.tex"
+    ]
+  },
+  {
+    "sha256": "32444893195cad4a72c812a16abe7d8baea51fd74b7c387ec8af9931915f74db",
+    "bytes": 16148,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/dissertation-sections/04_problem_formulation.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation-sections/04_problem_formulation.tex"
+    ]
+  },
+  {
+    "sha256": "b3590d7acaf276c4123b5a7d94050a385671f19b58d1e68e46461ac2aad5cd13",
+    "bytes": 9765,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/dissertation-sections/05_cost_model.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation-sections/05_cost_model.tex"
+    ]
+  },
+  {
+    "sha256": "09b2ab89eee2dc4880fb3e3a7ca426e532727c1fd0dcd3ddb54f6f196dc292e5",
+    "bytes": 53508,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/dissertation-sections/06_methodology.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation-sections/06_methodology.tex"
+    ]
+  },
+  {
+    "sha256": "0b7007e847169f767081a1b80c769348e69cbdd25bad0bbdd79309df2ffb774c",
+    "bytes": 571674,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/dissertation.pdf",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.pdf"
+    ]
+  },
+  {
+    "sha256": "3ee61f2b9a0f5b769240aa83008be24c7c8249950797dac5423122c831c2322b",
+    "bytes": 8381,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/dissertation.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/dissertation.tex"
+    ]
+  },
+  {
+    "sha256": "2866262f2aba756c0e9244191bc9dc18f8abfd13a050785f47bb49d078eb7cde",
+    "bytes": 28807,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/figures/d532-latency.pdf",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/figures/d532-latency.pdf"
+    ]
+  },
+  {
+    "sha256": "d8f8e716b582527021e88842dad33d61eca3a045de191093f2fd1c436abc50d8",
+    "bytes": 3709,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/main.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/main.tex"
+    ]
+  },
+  {
+    "sha256": "b4cf28815908999c7467f72a868c4c1277e40b2346eb75e7bc11950af4c96ddb",
+    "bytes": 11370,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/references.bib",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/references.bib"
+    ]
+  },
+  {
+    "sha256": "7b8ca269ee2a597237defb3678adf04f7e5def5e13c41c26b230e7104b3df56e",
+    "bytes": 6770,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/sections/01_introduction.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/01_introduction.tex"
+    ]
+  },
+  {
+    "sha256": "1c76bb76e846b9846ca877fec3aa65f77e2bf602032b1406e6e5b8fc12a0fb29",
+    "bytes": 7127,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/sections/02_background.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/02_background.tex"
+    ]
+  },
+  {
+    "sha256": "ae14ab73df5a3569999fe283eff009923f64e537661dc3534464ac80b7bbb5d8",
+    "bytes": 8103,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/sections/03_related_work.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/03_related_work.tex"
+    ]
+  },
+  {
+    "sha256": "1a478c7fea8d3a7e882a9c66afda9cd8a098f5f69db6768faeeddc4c31fd1ab8",
+    "bytes": 17309,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/sections/04_problem_formulation.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/04_problem_formulation.tex"
+    ]
+  },
+  {
+    "sha256": "2aefb7627e0d90b5f970683c32ad4c94560102663c09b38c7f13c601d181bf7d",
+    "bytes": 8459,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/sections/05_cost_model.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/05_cost_model.tex"
+    ]
+  },
+  {
+    "sha256": "ce124e6b3f84603cbf392175f74cd4da3ff8fd763541918e0d91e4c79216b889",
+    "bytes": 43846,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/sections/06_methodology.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/06_methodology.tex"
+    ]
+  },
+  {
+    "sha256": "cf9c7241813936c7f29beba0b060f70b98fc4856534ab6d19a2dacde5a2f5144",
+    "bytes": 1784,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/sections/07_conclusion.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/07_conclusion.tex"
+    ]
+  },
+  {
+    "sha256": "438cd8329b2696cc2dd39d36a3d0d93eb3eeb6782b004b7d6732c84b98fa956d",
+    "bytes": 12678,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/sections/07_exploratory_results.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/07_exploratory_results.tex"
+    ]
+  },
+  {
+    "sha256": "282163175db5d0448396087ddbe778228bce76f3fd2984363fc424d0c1ffa04d",
+    "bytes": 2986,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/paper/sections/08_discussion_conclusion.tex",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/paper/sections/08_discussion_conclusion.tex"
+    ]
+  },
+  {
+    "sha256": "a595c75dafd9c9780fd02f51bd606f0b21a4749dc17002fc35562b6157065de8",
+    "bytes": 11932,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/research/CLAIMS_LEDGER.md",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/research/CLAIMS_LEDGER.md"
+    ]
+  },
+  {
+    "sha256": "fe37a1e9d69df3520b691cd68beb87fb6bd99fea3614c7b6eb200a90efdcdbf8",
+    "bytes": 32663,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/research/CORPUS_INDEX.md",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/research/CORPUS_INDEX.md"
+    ]
+  },
+  {
+    "sha256": "1a1ec3a4592b97010a16b66dc6243652615dab36cfd70fcd40ce0f7eb389e2e0",
+    "bytes": 5401,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/research/D532_DISSERTATION_EVIDENCE.md",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/research/D532_DISSERTATION_EVIDENCE.md"
+    ]
+  },
+  {
+    "sha256": "8edc64b10bb530b2b060a2c034d68fba48d279c0dce874e85b052f7ef0ddd615",
+    "bytes": 10349,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/research/D532_REVIEW_RESPONSE.md",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/research/D532_REVIEW_RESPONSE.md"
+    ]
+  },
+  {
+    "sha256": "7f3a8b34fc3e8f4af5aea298fa52bd1b9802679b7767f7a054eca4e34ce7a159",
+    "bytes": 17560,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/research/EVIDENCE_MATRIX.md",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/research/EVIDENCE_MATRIX.md"
+    ]
+  },
+  {
+    "sha256": "99f8674ed5e4867b48710710aabea36ec87159965daa4ec4d3c87c65ae78a158",
+    "bytes": 7581,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/research/LITERATURE_SEARCH_LOG.md",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/research/LITERATURE_SEARCH_LOG.md"
+    ]
+  },
+  {
+    "sha256": "4fcb1dd55105c2617bf363b27c3b48bcbd3f716c6cc8d7c7a2c26c1df3c7940d",
+    "bytes": 11651,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/research/OPEN_QUESTIONS.md",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/research/OPEN_QUESTIONS.md"
+    ]
+  },
+  {
+    "sha256": "2b6e5880d3b7bdcc14c0dd283ea53613135124f005b2021f96b1dbe3cb2f7f03",
+    "bytes": 4653,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/research/PAPER_ARCHITECTURE.md",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/research/PAPER_ARCHITECTURE.md"
+    ]
+  },
+  {
+    "sha256": "0c80567e0d12f44eabc5e124d85884a22fb32936b99d1ec15657fd249874dba8",
+    "bytes": 15859,
+    "category": "publication and scientific analysis",
+    "copy": "files/cpu_prefetch_research_paper/research/REVISION_REPORT.md",
+    "sources": [
+      "/home/omaltsev/research/cpu_prefetch_research_paper/research/REVISION_REPORT.md"
+    ]
+  },
+  {
+    "sha256": "f481dac3b82fea0a9f6e44f589a0bbf053c9e072f6db9d7049104db07d1d433e",
+    "bytes": 652,
+    "category": "clock probe",
+    "copy": "files/stage17-owner-evidence/clock-vdso-static-probe-evidence/collect-20260903-output.log",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/clock-vdso-static-probe-evidence/collect-20260903-output.log"
+    ]
+  },
+  {
+    "sha256": "3e9e7161dd89ab7e487fcdd5a2f077a09a3d8555cdf385f4a9dc02ddd4cc00f3",
+    "bytes": 113,
+    "category": "clock probe",
+    "copy": "files/stage17-owner-evidence/clock-vdso-static-probe-evidence/trace-10m-stdout.log",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/clock-vdso-static-probe-evidence/trace-10m-stdout.log"
+    ]
+  },
+  {
+    "sha256": "78fdda6a4188bc61637d3a9d5113c87f73b8e652748d41b14b40743c914302bc",
+    "bytes": 1372,
+    "category": "clock probe",
+    "copy": "files/stage17-owner-evidence/clock-vdso-static-probe-evidence/trace-10m-strace.log",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/clock-vdso-static-probe-evidence/trace-10m-strace.log"
+    ]
+  },
+  {
+    "sha256": "3f466606c6bdb734fa7f5d403a27f2d980696cb3460c9ad98d283c58b949be79",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "2ef3061bfc5f5a72da43cc908885a560b63574d4fc5268814aa49e1d8cfc5178",
+    "bytes": 4640,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "947aeb5bf0e879b726766531f723a0c23b990240f67097754c6e8655994e281b",
+    "bytes": 313,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-002.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-9/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "9ac370c894172311330fb53d547fdb366ca2de941915da307d0b0554b73195a4",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "14d1a7fd683ea1b38c19b7c245b81cc3204a330dcd04e86c46de5ca2172860bf",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "af80f2c95e6d4f39bf6e0be4de4559f83d73a965987c9bdc3039a4962e2d6abd",
+    "bytes": 4628,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "d803097e26588d60f356e55771571aaa14a4f8b233a34d5ef810d68864001487",
+    "bytes": 1189,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "72baa60b5f308f3f1d6a0bf50b0950252b774bb41f0af28ce4116cdb7a68cb87",
+    "bytes": 4626,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "e76fedccdc2fa9af64c69832e289f4fcb6152be92649fe4ac5172f0d69b2a756",
+    "bytes": 139,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-005.stderr.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-005.stderr.bin"
+    ]
+  },
+  {
+    "sha256": "18f99e0f5cf9fa73350caafc93226fb80e35f0bf89b8284980bae37e0b9666bc",
+    "bytes": 7119,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "f9e915502fb3fa7638b2369f28851c20fc9cc8bd91df3c23d13faac6679d592b",
+    "bytes": 4767,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-10/stage17-read-only-preflight-failure-v8.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/stage17-read-only-preflight-failure-v8.json"
+    ]
+  },
+  {
+    "sha256": "032cd8b09eb1ad683ce0cdc7e1124a812ceeef3ba3e5e6b76316bd2e9240fc4a",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "a2e2d6fa7dc862fab21eeacb1334c7d1c6abe7566a2775a976d0423840e8d616",
+    "bytes": 4640,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "ad6692fe173030317859ce923d43e43957e2ebdd6a4e9d5915ff99a20d007fe7",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "1447232aa0afa032cee5a8344622c86758062a9386522add97b227a8f6a98fe6",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "f2bd7608bf39c73402b5ad9e65c758797da6eca88057e34445ed09a13909ef54",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "447fc6da9be1edd9c13f9b3256adc25b2acd15118dbc7d122c9bd276d3302a55",
+    "bytes": 4628,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "ac1f8f07d9f318acd2abe3f923f7010909007fbcf1b5c944bbcb4fc897cc6224",
+    "bytes": 1189,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "fcfa9f03289ea803c7c5b152eb7d2a36967c899618a340584a88a103c576e6e2",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "dbde4b7b973584639dd452d9f7da5125840b2a518ee98f9d7606f6b1cc448fe9",
+    "bytes": 1349,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "fde489c7565030180465f7edd52c0cba48af832182d7eacc8631cd683600e775",
+    "bytes": 4633,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "93c034ef195ecf53ee87e8b710b5050e137c55bd7afed78063bde107ea2ea555",
+    "bytes": 11112,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "b9ef1a3f11504e50f50d356bf86a06d9a6fa6ffd4bed012e8f965bf8087c2a85",
+    "bytes": 7119,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "afe8146310ae483f8f64bab8fc34a368511f31a4fa43632baa6872a57cd33fb9",
+    "bytes": 4753,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "32ab8887d2139819704195f98933710183832f3cf63f8b4527724d9683d2cdff",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-001.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "6cfa7d8884b6e4caebf6c1d9d42d708c91e98559ab06041ec0596fe71ea482f2",
+    "bytes": 4640,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-002.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "662957b9940761a80194f5c1d4065dcaf6722f1f22cc65fe91f47bf66ee2e222",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-002.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "3eb557431a4c783b8cd8f21ad753363ee83677a110d02b2c51f82c630d20cd45",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-003.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "ee2156107c6c1487d83605789bf77e120ea1be77dce2e352ea1aca249baa43f8",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-003.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "f8f37011f4ba1b245f823cbeee9566d0bfd8654f2d7886e72fae4fcdfc70b69e",
+    "bytes": 4628,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-004.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "13bf0dbcfa63b904f201aaf634fed60d5955a3f75b591d91cad69631f35ecbe2",
+    "bytes": 1189,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-004.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "3ea576b7f8fdbede6aa83ff8135c97791b94015dacd7cc623a66a01ec28d336c",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-005.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "4c3b8ed10ac19f8b650d7772b0a831c9a68fd8b71b24ff193755e3e68eca2f63",
+    "bytes": 1349,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-005.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "a288f70552517ad3ef826ad15ef47d4e6f976ef8aecce0fd5771b7637cda2def",
+    "bytes": 4633,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-006.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "cf490c60fdef003106a74274a87ce478a48ed425e43e14fd5b413fcd66b1870b",
+    "bytes": 11112,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-006.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "ad5b69587be50232d439717e719b92ee83d90613b040afd6e9be6904763604b5",
+    "bytes": 7119,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/stage17-read-only-preflight-attempt-v10.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "7df1c08401dcb15fe60ed8dd4e519e4270a06aed1325a0a3b775f99410225c5b",
+    "bytes": 4753,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/stage17-read-only-preflight-completion-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "996c2f2027871bbf5bd90b0e9141bd937b53c901954998fb4ddcad4cd6df69b8",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-001.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "47d2cae058bd798e6d483c0e42d7012c184d52c05360e946e41a6fbcbbf2b754",
+    "bytes": 4640,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-002.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "fad20684f024a87e9ac19a48a3e3f323f1fc60bac4093ffb104c94e29208128c",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-002.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "a9a17a5fef1bac1a3dd18ade7e906ebf4a6a9c52382109315b16800995ebdaa5",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-003.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "24cd74f9a4c3ad28e38dd962f532aaf67d0eef14f0b893e7ec26745d99316a67",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-003.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "c45b764b43f0d6371fe24b36f365ee466867b71686129f8fe02a6609c5e80e58",
+    "bytes": 4628,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-004.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "df9272b8c95d7a80426b47d3ad3ce89a448e5cb820df50d43e71a5e381474b32",
+    "bytes": 1189,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-004.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "f382ab9e64389106573176b4efd361c872e660dfeab727069ea5fba26a59754c",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-005.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "c9d2d0802913bc22b27f24e0b4aa59ebd6e9ed8047572d7a9356796c25eaa4f3",
+    "bytes": 1349,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-005.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "2948f4bdd9a0ee2e5c21aa830202c9c3fb74de0fd4a4cd3f261cbc3acde3f92e",
+    "bytes": 4633,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-006.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "d2be98152b11871fb3e131da7d30f8e6575516ffb11578952cf4137b52b7674f",
+    "bytes": 11112,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-006.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "ee5522c52a766fbf88f24bd5d90101224c13cb77ecb5657b88c4dc2922d3b57c",
+    "bytes": 7119,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/stage17-read-only-preflight-attempt-v10.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "bf18eb1647b66227166acd6e690f05b0dc792446e986844ffe016b7850f9c412",
+    "bytes": 4753,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/stage17-read-only-preflight-completion-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "fe5b2570534e3b6fa0d5fca3f835949bfea54cb3a8a7dba6f14656384675f5d4",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-001.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "ed79e38b153059097ee29b98dba6d32565bc879ce25c6d673a08168cb0c00ad3",
+    "bytes": 4640,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-002.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "b382b8c8cd2282cc639fb11a60e36837498e5d31b26904960c688312f037a0e4",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-002.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "c86a9ca4e3a5bb23394918c5f845c705c5fde887e18647c1ace29eb7d760dbe6",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-003.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "b85c5f44cb1277850725c81171124eb92ecf380620c11241b87de335e176a6de",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-003.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "d029314ff3e07440c22aeb79780949f23434db9a16e0e22f5e301af0a39fc463",
+    "bytes": 4628,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-004.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "f34c35f34a2e0dc81b684a576059a0b63931b702543f451c7eb9b648b2fc7aa2",
+    "bytes": 1189,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-004.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "a2a8100fd838e0721e07e1eb0ca207b0992aa4187a19380ba64aeee4134c0d65",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-005.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "734473a86e9879affee130ce50812e7f0b10eb862689cdc408d1c1f9495bda21",
+    "bytes": 1349,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-005.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "c6804a266b1af4a711749aba8f136608bddc1093a8e2c1cc071fe359980e6f92",
+    "bytes": 4633,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-006.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "58b18116caccce43d2c036c7a82fd34dd1ff898902a1d0416284547b993a6eb8",
+    "bytes": 11112,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-006.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "258e105f523266b187404f414096465d3327ae036a4da9b5e7234307da16b937",
+    "bytes": 7119,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/stage17-read-only-preflight-attempt-v10.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "bc558f70e273a8df813c6122c1ad61259dbdb976bc22877875f755410ce32ba5",
+    "bytes": 4753,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/stage17-read-only-preflight-completion-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "8916aad3b6850e76e21af6082c28372330ab80c70fda483e04bf753426eb9a74",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "1e1b2f6c21e835a9d8463ae9059c77575c30990f403aa76eb7c9f30d83ce3553",
+    "bytes": 4640,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "73024189ad3243342b4f08ba9ccba7a2788fc3e612357f2ba69f6c895feee74f",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "73aca818a0b6131e28104445efa0b114996df78595fae47c2d79477e73c326e9",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "fa90f34ff10de571f60b4c0cf194d29e295e12c77672d5d33657a016a9da3413",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "220fcac3019268d2a3c22addd28e8068828ee964c20dcb2cd4a7e37a3c655f2d",
+    "bytes": 4628,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "a208eca89c0ff0d67a91910637319319c33a64c49786eb3fd8d77eb98cc23c3a",
+    "bytes": 1189,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "5fb44c3907b7c8dcf0b465b2609209fae315df7c60412d114ee6dff8c055bddc",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "080522dd73efde7e0faa7be2b7c2d59f25b4a76e9e3f4e8d429476fb10ed591f",
+    "bytes": 1349,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "01e2eb77f6fe60e33eebfce2ddff27d9f5ed002c417bb717f9dff2bc768659f3",
+    "bytes": 4633,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "6c8fcddc19886c2e7aee6508b2ddb2eafa32620e460f6c7d247924312abb01bd",
+    "bytes": 11112,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "c8fa5ad4b541ae9296bd78baaffbc7ede77bff644286969bcdc83a558204d6f6",
+    "bytes": 7119,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "cd615393c684f852ca1cdd7fbd1cdbe666c4109fd46aefaf826d1bfeb5b368c6",
+    "bytes": 4753,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "79046eb8ac3c4a2b23614b8c16403e9e78877688abedfd16c23c08772c0d454a",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "7a21a0ae4ddcbd188e0ac6cedc3722fa4b2f555ef77582c2050aa64244a6ff8e",
+    "bytes": 4640,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "a4f7e3a340be142b89eb9c8960de7a98dcf7647d67ab686e449c9654a2aea8eb",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "450f8deb0fab9615a4c43ab68bab844607fae640d986817588b25dadf79503ff",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "310454e8c325d3fe30b2d3c57cae2b0ef6d9bee96bb995109a23f87334c53b53",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "3349e6357e0cb286c11fb9beef1b600be6bddc923601f1ffb1112b877e964b75",
+    "bytes": 4628,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "c7e42c2dd3662557ebf942a144dde8df4f25aabd8df2c768e8385ec4f34f7347",
+    "bytes": 1189,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "65298c1890d18015f54c8542aea760a6cc1da607a8d3bf88e9c5e63755b052cf",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "9ee4d8e5f5998a98232f2cf92bca8c5324693b62a3b69897e21783d680c72511",
+    "bytes": 1349,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "e54366e986e07572453d6d511989a92725857a2664d801506365895ffba40889",
+    "bytes": 4633,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "79dacfb48d4e2d499b391d7a4a356c0ca2f7c54d75c7d33b5b2d44716d6f3f79",
+    "bytes": 11112,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "a88e19930f4e4d169b20dfe449935550f35947d5f7df38b063e4ccf4372e06ba",
+    "bytes": 7119,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "198c133251404126585f9dea458985db04058228f4a8f8638c075f5c03de81c6",
+    "bytes": 4752,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "a73c71905e76e7a37fc0df901c99465306d893ad65324e4bd134edaed2c04899",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "5fbe20d3633962128e06c787413c74ebdb050cb69ed675c6fb7d897c327dc02f",
+    "bytes": 4640,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "6b73865e362876b260a954dead6c9ad335f7d6652777fe664cdb3adacd101d4f",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "7c54325daeb84422753faf8bbc0a35768eb0b87c584504606b0dd3929a9011d4",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "3b3addeef33fb707ec6b2639e24a5b84ff3046087d95e750246ed2967d1f54b7",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "5caaeec304762e0b5da09486081ae26a430b51cd24517bd354888a795860b85f",
+    "bytes": 4628,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "b02171ca25047430c5202dbce3e6b25d78622b9a438898070e3e4deb95fe5312",
+    "bytes": 1189,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "6855838e593cff73e20d720f0473272a524908d43d5b0fa5abeaf083793b3f61",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "2ea9764278ca1dddbf32bc5bdb09f26b383c7cf089514f787b4121cd4f389eff",
+    "bytes": 1349,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "1ca05299ee44eca57c75c35cbf61117181c0c1c53f82edd5059f037ebed86996",
+    "bytes": 4633,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "7ed1f8540261084c232b99f62a5e457fb41892a7e3a7ae5e70bff894c9dd1026",
+    "bytes": 11112,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "24e9626c0e274fb10742a028c3703b1090b96fd2f88fc27c42939d5d52e312d4",
+    "bytes": 7119,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "b7b02ca13325cec44b0a3aeb95edb9d21e612cc018c5f30ab0dedbf2461c06e4",
+    "bytes": 4753,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "6a7c14cf1b75c363eb54e43de54ef5057ea461ed4bad96922c463a34fa74625a",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "ac0fa9bf4eea52f129cd19af0b6feb2c8fd5109fb239a40cb50f597090465f68",
+    "bytes": 4640,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "6a172b59571c9a8f6e54a7c8a2475e3e7665c133d77296b50169704fab2305a7",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "7b28f89ddfdf30293e42b00fd8ce5611a088422484154fd11785ce4479392352",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "d5552912245472321d9881803f8a94bcc0aad11ddc32b89f7cc72b71293c818f",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "781e2981e05a25b423aaa99d9f200ea2129f825d08360dd8ee2ee271fbe4b55e",
+    "bytes": 4628,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "51c707efefa3bd9faf3e4239e54f90c576b9235dd60a59628fe3ad82872765df",
+    "bytes": 1192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "d9ff5c88b609286d9b97fb91d87a28393e8b020ed668f7c2549dbd42482a6709",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "fa15e8400779c5525b4a0561cf5e3e8d76b4425f52b4c9cfcd483a5da20f869a",
+    "bytes": 1352,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "7ceec88b72f278b82af58044d96aacde3aef0b7bec15472bf86ff15f5ae22695",
+    "bytes": 4633,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "73563c9c17b866ab769713774451ab5a243d79f8626c69f82d36f4497a9a07bc",
+    "bytes": 11107,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "3a118f2aeb90a9d49560f1c029b64ed4e874df8bb81915a97a5bd4641cd7082a",
+    "bytes": 7119,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "90537f1d984bb2ee39ff3630756e39936d665d1a9bfe4a54b169339ccfded8a0",
+    "bytes": 4753,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "1d8104beb151fc1d25997cae79cb7d23676f085f857c395255debbd47c7f651a",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "886a8c1f08d2de43a35c83290a67c6ddd6f1a9a1a918ecfa46faf3b179c2aea1",
+    "bytes": 4640,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "92747fb161782a560d987ae070146982a37a140c7a06319759843d75b9c1de7d",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "4fcc6a7467c7b9f8963630ed82690f6b2c40b79b86df004d84b840c6c0002b32",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "772fb6aed228471424a5210b407296b04f86661abe740f94c5ab4c66c594dd6f",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "a852f7ecd95f910fd122d91e0aed3d15670635ff9e461d561ddc472fd19af3e3",
+    "bytes": 4628,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "f6087454ce52c0b0bf3cdfc4b1358b800767e9d65f258afdfdc9a3d8e86f7bf0",
+    "bytes": 1192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "7d19b5c1d7fe00479125d9d583ae29082f03906231d2c39c3c90adc936445a9e",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "d65032983415bdeb72f7f08fc46f1718e3242be8878e540d461a2d1f4e808df5",
+    "bytes": 1352,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "4bba80f59195b2619335a21da28bd7d5a1c7a9d3a6eb7cbcec5e6979056ecd66",
+    "bytes": 4633,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "eb07e7e13ce175e2d306a6b551139ae4ea54ed73701dab7256e6f16e44c50e0c",
+    "bytes": 11107,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "7ad9d0a890a466eeda49460bc8abfa1376accfacf02f36049e1d0e53f311af97",
+    "bytes": 7119,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "b2419f2972b12f1846b916ac3b7e399b0a0e59110dc0db315d4f983af9031710",
+    "bytes": 4753,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "0b5878266e2724931733a3628a7f66bc672f930142bb5b23cdeb6be1842d4c02",
+    "bytes": 4630,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-6/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-6/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "7267c22f2a54b64a9077480f7516c88945ba32dd33e24c275cc9b2d204dd21f0",
+    "bytes": 4638,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-6/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-6/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "123a2551506cd673d3eecd2ce7069d947822c38ccfe42aac0e450293083e634b",
+    "bytes": 139,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-6/s17-ro-002.stderr.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-6/s17-ro-002.stderr.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-7/s17-ro-002.stderr.bin"
+    ]
+  },
+  {
+    "sha256": "fd6a8d40a05a7d021a751166efc90ca0b6b481372762f06da3b83c48e37385c5",
+    "bytes": 7117,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-6/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-6/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "05b52a00e216eeb4aacdc2c6a5a5ff4a3211a6d68a85a737009c6a93f5f53387",
+    "bytes": 4618,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-6/stage17-read-only-preflight-failure-v8.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-6/stage17-read-only-preflight-failure-v8.json"
+    ]
+  },
+  {
+    "sha256": "1eb47554d64b003c0dd715ca6f0cf119b1ada305dc23b0ae8b4d6b5b287e4158",
+    "bytes": 4630,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-7/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-7/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "d4ed554c686c000bd079e14a6878cf64b64a86618e710c86145e73f7cda391f5",
+    "bytes": 4638,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-7/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-7/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "0ba2feedcc5137abfc6fff94760b28024be7f4921640a2752c8abcdc987861bf",
+    "bytes": 7117,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-7/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-7/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "5ceb69d8fc1f47fb79807121730be72d580483ddf0ff87758243ff7e66778c85",
+    "bytes": 4618,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-7/stage17-read-only-preflight-failure-v8.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-7/stage17-read-only-preflight-failure-v8.json"
+    ]
+  },
+  {
+    "sha256": "b36ed883dab3797b62caeb028593aecca4a70dff37494c8b6cfb540059d20210",
+    "bytes": 4630,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-9/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-9/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "3bb032702302d9a86a6e22fc2a6a8e4d41c4f68b30eb7bd40aa09c9cf1c73135",
+    "bytes": 4638,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-9/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-9/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "eea37b381d08e77668968505588090e969f81b95f05adf75fc9d143bb27e2589",
+    "bytes": 4629,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-9/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-9/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "834accbe82b83bab18e88094f511d0d8835ac8bba71368aa42da82fd909db929",
+    "bytes": 138,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-9/s17-ro-003.stderr.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-9/s17-ro-003.stderr.bin"
+    ]
+  },
+  {
+    "sha256": "e2d0ffa8ca526319423a3ab458f7e0f432c21e7bde97ee06d6b598844bb95aad",
+    "bytes": 7117,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-9/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-9/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "42f0f816c13e8ab538306d2906324f444b6cd25ae553f2e519fa12c7528899d4",
+    "bytes": 4670,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-9/stage17-read-only-preflight-failure-v8.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-9/stage17-read-only-preflight-failure-v8.json"
+    ]
+  },
+  {
+    "sha256": "54bd14378c033e59be3cea82b60ba7845510905bf0d5173d8461e68e552ed7cf",
+    "bytes": 4630,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "1554764433ddb98bc1b9487f438281541af0aede713981f4ba939b94e8561654",
+    "bytes": 215,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output/s17-ro-001.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-10/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-6/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-7/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-9/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/s17-ro-001.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "394442bcf973200cbc7cde06b9e34ce6c197ea19484044cb024dd93bee42feba",
+    "bytes": 4638,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "0cae43444a7d4bd5db19db235b0ed346d09ed1c599e65a5e222d39e8a9b2a3ea",
+    "bytes": 344,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output/s17-ro-002.stderr.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output/s17-ro-002.stderr.bin"
+    ]
+  },
+  {
+    "sha256": "6c350209079fe54d942be5ddbd58787a46581ef5e3f544b4ae77be096bda63af",
+    "bytes": 7117,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "47091c6669f018950f7ca7ad7f4a9dc898135f95ef039953a10ec61873c0b9aa",
+    "bytes": 4618,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output/stage17-read-only-preflight-failure-v8.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output/stage17-read-only-preflight-failure-v8.json"
+    ]
+  },
+  {
+    "sha256": "b552b23e726e273ad6c89c8502b960e25f47e52fdd592a61c6faad708e15c745",
+    "bytes": 10869,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/ext002-manifest-13.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext002-manifest-13.json"
+    ]
+  },
+  {
+    "sha256": "25178b65b7c6f82945c586b1934c54b483ba7a6bdd4fe69cd54def284e5a83e0",
+    "bytes": 11412,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/ext002-manifest-15.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext002-manifest-15.json"
+    ]
+  },
+  {
+    "sha256": "5a3a0a86acc0c719398645619312e27f09ba3c2007e20c0006dee57d380fd6ec",
+    "bytes": 11660,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/ext002-manifest-16.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext002-manifest-16.json"
+    ]
+  },
+  {
+    "sha256": "d7e10407c2f5e06e477d9efad6e15279daf060f5590ebe7788965e2c8b848121",
+    "bytes": 11660,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/ext002-manifest-17.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext002-manifest-17.json"
+    ]
+  },
+  {
+    "sha256": "6e0567845b274a29f97ea45365804b6f92f0c38a65dfd6453d363103cb1d3b06",
+    "bytes": 11660,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/ext002-manifest-18.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext002-manifest-18.json"
+    ]
+  },
+  {
+    "sha256": "5b99a11278d0573c6c78e18fe1e6b931bfe21d7750d19ef08542fc6aed7eee02",
+    "bytes": 11661,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/ext002-manifest-19.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext002-manifest-19.json"
+    ]
+  },
+  {
+    "sha256": "901ec0fb39dca6865267aec232c22fb265bf452a6f8bcf04e69d425e173f86dc",
+    "bytes": 11661,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/ext002-manifest-20.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext002-manifest-20.json"
+    ]
+  },
+  {
+    "sha256": "224e1862f0f34f467bcd7986c8bceb9d9ada778e9d6bc6b5b842754a4fb4791d",
+    "bytes": 923,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-18/pilot-platform-measurements-18.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-18/pilot-platform-measurements-18.json"
+    ]
+  },
+  {
+    "sha256": "6a3410b9422b2282ce5ee271facc1ecf1a291f5e52de9200ecc3e73e4778a1a3",
+    "bytes": 1921,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-18/platform-manifest-18.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-18/platform-manifest-18.json"
+    ]
+  },
+  {
+    "sha256": "10f18acbd9daa758affb4979faecf7d6d8dd53e974d4d5e4e7d44ab8c45a2b0e",
+    "bytes": 923,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-20/pilot-platform-measurements-20.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-20/pilot-platform-measurements-20.json"
+    ]
+  },
+  {
+    "sha256": "2dfc8c46ac00596a134469a3df971086735186e46e4df025449542d2a2a3be60",
+    "bytes": 1921,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-20/platform-manifest-20.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-20/platform-manifest-20.json"
+    ]
+  },
+  {
+    "sha256": "b1364c165ddb4d03b0cabbafec3f3bdf4ed926e73fed18ff4c002ff61ce1a40a",
+    "bytes": 938,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-20/qualification-evidence-actual-cpu-migration-20.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-20/qualification-evidence-actual-cpu-migration-20.json"
+    ]
+  },
+  {
+    "sha256": "17fb401ea6eaacf1f36b70f35ac718b412ef04b9208c7444f1bff1f2c6686782",
+    "bytes": 1010,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-20/qualification-evidence-runtime-atomic-layout-20.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-20/qualification-evidence-runtime-atomic-layout-20.json"
+    ]
+  },
+  {
+    "sha256": "a5bd3b4dacdc8b5fc4fa26141e7378fdad67b340dc2dc08f735c5d9a61a86aad",
+    "bytes": 1179,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-20/qualification-evidence-software-prefetch-mapping-20.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-20/qualification-evidence-software-prefetch-mapping-20.json"
+    ]
+  },
+  {
+    "sha256": "5e5d0d617c4982c9f56a915d4ffb9e7a0c4a35cce3a354a649a072564c0921fe",
+    "bytes": 511,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-20/raw/q15-r-atomic-layout-raw-v1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-20/raw/q15-r-atomic-layout-raw-v1.json"
+    ]
+  },
+  {
+    "sha256": "cc74c236e05b8ae883f0ed2d7e00b6adb83956c563b4dc412859a957dd2515eb",
+    "bytes": 478,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-20/raw/q15-r-cpu-migration-raw-v1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-20/raw/q15-r-cpu-migration-raw-v1.json"
+    ]
+  },
+  {
+    "sha256": "7021be7ed42874f9165a86138cea973e85a2900d1b9d805ee34ea974e3b8baab",
+    "bytes": 458,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-20/raw/q15-r-software-prefetch-raw-v1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-20/raw/q15-r-software-prefetch-raw-v1.json"
+    ]
+  },
+  {
+    "sha256": "fc283444f5bc0248e21e6bb9361d97b913d67f74a19e938dbc5a15879da37b86",
+    "bytes": 1071,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-21/qualification-evidence-selected-pair-clock-far-21.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-21/qualification-evidence-selected-pair-clock-far-21.json"
+    ]
+  },
+  {
+    "sha256": "9ee59e90c58f319b15acb6070c2da282a6619cdd5720eca3892f960535070b5d",
+    "bytes": 1072,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-21/qualification-evidence-selected-pair-clock-near-21.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-21/qualification-evidence-selected-pair-clock-near-21.json"
+    ]
+  },
+  {
+    "sha256": "862fa4cdf38f57fc3c4082f0ea91e598cb07d47b7333ebbd65f8d726740dc551",
+    "bytes": 485,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-21/raw/q15-r-clock-pair-far-raw-v1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-21/raw/q15-r-clock-pair-far-raw-v1.json"
+    ]
+  },
+  {
+    "sha256": "fe9307bb76eff7273fff59d8b4b9faff4bbeea66ba217add6216617c65605cb6",
+    "bytes": 1178,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-24/pilot-platform-measurements-24.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-24/pilot-platform-measurements-24.json"
+    ]
+  },
+  {
+    "sha256": "c6fc9d7ac0669f88bc3c32beeb23d6dc658ff8b862e66be5376597e388f7f17f",
+    "bytes": 1993,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/ext004-authoring-24/platform-manifest-24.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext004-authoring-24/platform-manifest-24.json"
+    ]
+  },
+  {
+    "sha256": "50bfe5d367a70089a0c6f732496a252ddcd1b93867765046a0cff5643de7b718",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "65f3c47761a9f562f254da0bf157feb3025182fcdf1ee3b3e5be6ac92732bbbe",
+    "bytes": 216,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/s17-ro-001.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-001.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-001.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "f22659831ff2cd92c357336ab0bd6f2b8b5c18d55b79688289e55276c159c936",
+    "bytes": 4639,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "f8329371edd905e3b3a8f86da8d2a700bd7b6d3250c571d1b4eb125b6bf6cd84",
+    "bytes": 344,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/s17-ro-002.stderr.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/s17-ro-002.stderr.bin"
+    ]
+  },
+  {
+    "sha256": "b3d6fc00af4e805bbec8ed43419b1ab5428f79c1bf67a3e0fc7cadfd612e728f",
+    "bytes": 7118,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "a8669f5acfb5a2eea4352b6745a5c29a328a84c2eaea302ce16ce28deed21fab",
+    "bytes": 4619,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/stage17-read-only-preflight-failure-v8.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-ext001-remote-nonzero-exit-wrong-locator-paths/ext001-preflight-output-1/stage17-read-only-preflight-failure-v8.json"
+    ]
+  },
+  {
+    "sha256": "283fe32c720179aef166508ab6ea58bab1ac4fe393825c5b9db2add237f39c85",
+    "bytes": 800,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-pre-adr0170-rebuild/receipts/ext002-custody-receipt-2.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-pre-adr0170-rebuild/receipts/ext002-custody-receipt-2.json"
+    ]
+  },
+  {
+    "sha256": "a55a90e4fddf277669ce9e3a5980ff59210efcf507670c28869af07ed55825ff",
+    "bytes": 800,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-pre-adr0170-rebuild/receipts/ext002-custody-receipt-3.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/archive-pre-adr0170-rebuild/receipts/ext002-custody-receipt-3.json"
+    ]
+  },
+  {
+    "sha256": "d5c3e83b9dc4816d20fc06eb19f5b5ecfbb3394f1afd705d51e2ad0e0b6c2f7c",
+    "bytes": 1527,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/calibration-freeze-1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/calibration-freeze-1.json"
+    ]
+  },
+  {
+    "sha256": "30d0dff8d3852c8f41fee153b580d2b68e28a4bc3d71a55414b571fdd964f0ea",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-001.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "ed10c64cf0a39fe65628faf9b7f5fd08b823fe149e5e7365c927563e57090fc3",
+    "bytes": 4639,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-002.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "ef53868d0c0462d71d33c654d57102f2e2876926dd83fc1489a4e80d97163d90",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-002.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "757ec982103f11a84216e05ddf8b360fbb98acc711bc97214ead9686e24c58b7",
+    "bytes": 4630,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-003.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "c501d97648080dea3fe42040b016c7d193f462b017e86d2a5c35a5b2f9fe93b4",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-003.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "003570a250f93169ad77008bfa5e166ba1270457d51ba18ef94464c4b8271bd7",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-004.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "4ccaa822f7cb0e940bc79cc979b58608cdd2b6cacf6aa1f0656c2899054e5b23",
+    "bytes": 1300,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-004.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "e696d4c67cc02ec7ed395dbc8e80d992eef03c02c2cfbc9c456e7052c5f623fa",
+    "bytes": 4626,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-005.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "d744b5e6896bf69a71a568e10bb0933f05ffb048a1205d08558a6a4b8d6f0123",
+    "bytes": 1460,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-005.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "994c328c9ebb4f13651a14a33ac3bbff6106e1fca7d2fc9ce782e65fb45c6a91",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-006.receipt-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "0c8336fcf558bbbb8a090149fdc862b6d731aa2df1020c458e845d669bfb6334",
+    "bytes": 11107,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/s17-ro-006.stdout.bin",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "df125d7f6ac45addb6be1c497f4923a5e1fcda9b5da0a07d632bf2db7b267f99",
+    "bytes": 7118,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/stage17-read-only-preflight-attempt-v10.json",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "5f6b1c5cd5a8e165eb10623761c54e9aa1a4ca3e0fe5834a34989888bd5c7535",
+    "bytes": 4752,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2/stage17-read-only-preflight-completion-v7.json",
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-2.tar.gz!/ext001-preflight-output-2/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "f41c9e53a6a44029fba8c4d21039a8fc23bcb2f3f1c881a2f89f3dda1719779f",
+    "bytes": 4631,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-001.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-001.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "cebe083602dc1122b0ced57c9390015fdcdcda9f1ac8f36557691828dff5ef90",
+    "bytes": 4639,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-002.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-002.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "f763fd8a43b66e7813d756b42a4d70f5ebd7050f7452917996b103253fb25136",
+    "bytes": 314,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-002.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-002.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "ff280592cb28455787809856bb6b9bee80e6c042e5555cf1434248378a46e716",
+    "bytes": 4630,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-003.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-003.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "c16c8c6722cd682fecd8a0bc06f8c46dce7e0c4394aed9b7af4efa14ffc768c7",
+    "bytes": 192,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-003.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-003.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "804697214da901087eb3adadcb8d378d3a6d346039c41d6abe8080720c1dba98",
+    "bytes": 4627,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-004.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-004.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "bbf7c380daa16d67ccbef04a79c49f920b8cc1201192779ab41837e6b7e4502d",
+    "bytes": 1300,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-004.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-004.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "3d9ba3c4125caa45a4ce4c5eff2a251e0caea93b9fc9f187e0b905cb3c3d98c4",
+    "bytes": 4626,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-005.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-005.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "82d394b048a149c825e10e16c8a01472bb72568eb2a0889be8668a145e8c6d45",
+    "bytes": 1460,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-005.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-005.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "6cd778893fe8101138fc4321437f91181767ac902835fc9f44ab097d772d4798",
+    "bytes": 4632,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-006.receipt-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-006.receipt-v7.json"
+    ]
+  },
+  {
+    "sha256": "71b0e32171151c8f3cbdd39a1beed68b301d82954412d051fc2d2ec7165c6107",
+    "bytes": 11107,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-006.stdout.bin",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/s17-ro-006.stdout.bin"
+    ]
+  },
+  {
+    "sha256": "d6a8da3a565ac663744c944249253c548d88c6803fa4f629c129cec74f183af7",
+    "bytes": 7118,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/stage17-read-only-preflight-attempt-v10.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/stage17-read-only-preflight-attempt-v10.json"
+    ]
+  },
+  {
+    "sha256": "a68fff83ee300277f7fa2fdc07beac2337c9ddc0936ee66881a287ed2bcec5ba",
+    "bytes": 4752,
+    "category": "preflight",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/stage17-read-only-preflight-completion-v7.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext001-preflight-output-7/stage17-read-only-preflight-completion-v7.json"
+    ]
+  },
+  {
+    "sha256": "9ac122acdf3a294700b1f9f622bf0be2265ee75c737385cd9af305604bdc91e4",
+    "bytes": 11446,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-manifest-cpuprefetchv3-1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-manifest-cpuprefetchv3-1.json"
+    ]
+  },
+  {
+    "sha256": "e9b2f672152f4026aace30b5a50de83f70aeeb32c47a030fcf8c92f78231f7cc",
+    "bytes": 11519,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-manifest-cpuprefetchv3-2.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-manifest-cpuprefetchv3-2.json"
+    ]
+  },
+  {
+    "sha256": "d04904fa8b42fa1314d7da1b8d8c41c6d11d807523386729cd527929c7c4a299",
+    "bytes": 11519,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-manifest-cpuprefetchv3-3.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-manifest-cpuprefetchv3-3.json"
+    ]
+  },
+  {
+    "sha256": "d9fdaa14010c78d49bc72cee9103af8d846acc8e6dfc879d4b4752072550aca1",
+    "bytes": 11519,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-manifest-cpuprefetchv3-4.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-manifest-cpuprefetchv3-4.json"
+    ]
+  },
+  {
+    "sha256": "96f910880c72715c9431f93787716e32bec3d8f36c85b05173fc6c076ae1553a",
+    "bytes": 1128,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext004-authoring/qual-address-residency.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext004-authoring/qual-address-residency.json"
+    ]
+  },
+  {
+    "sha256": "fe5579d19b032f6dbb9baa7f807584ae77874a60bb444718aadd035eab07ffee",
+    "bytes": 964,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext004-authoring/qual-atomic-layout.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext004-authoring/qual-atomic-layout.json"
+    ]
+  },
+  {
+    "sha256": "7a670ceb552b9a79606fa4f1858a17c640fcaf1a30d25efa47fc63153f2859d9",
+    "bytes": 893,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext004-authoring/qual-cpu-migration.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext004-authoring/qual-cpu-migration.json"
+    ]
+  },
+  {
+    "sha256": "4692d985658ce2eb5a4f5942c54d070b92fe53ee9cfa6331f40bb3f303ba48a5",
+    "bytes": 938,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext004-authoring/qual-selected-pair-clock.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext004-authoring/qual-selected-pair-clock.json"
+    ]
+  },
+  {
+    "sha256": "86f4ac4112c2efbf8699837ca69e1f6b102ad0372081ad1158b538b5a063d991",
+    "bytes": 666,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-4/stage17-q15-session-failure-v3.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-4/stage17-q15-session-failure-v3.json"
+    ]
+  },
+  {
+    "sha256": "5323655ec8f846e760db37b7a560a823b55c79830d408d9b1d1bb92abcc494aa",
+    "bytes": 902,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-4/stage17-q15_r-attempt-v4.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-4/stage17-q15_r-attempt-v4.json"
+    ]
+  },
+  {
+    "sha256": "d56d376a0a74df301aa106ce5cc3fc3c9065becea1f240a37a9ddd92fe0ae2d1",
+    "bytes": 734,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-5/stage17-q15-session-failure-v3.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-5/stage17-q15-session-failure-v3.json"
+    ]
+  },
+  {
+    "sha256": "263d16667e255bd388234b94d67ec56a9ffa6f9b4fe2ecda21d37dd6c4b90c8c",
+    "bytes": 902,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-5/stage17-q15_r-attempt-v4.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-5/stage17-q15_r-attempt-v4.json"
+    ]
+  },
+  {
+    "sha256": "6fcc6bee186a6f5dd4c0121c883c16f0cad428c07ca0aeda7e952e0a7d1fc239",
+    "bytes": 831,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-6/stage17-q15-session-failure-v3.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-6/stage17-q15-session-failure-v3.json"
+    ]
+  },
+  {
+    "sha256": "cec22ad1bde2c6984683ceab80455ed7f9395ff1a8eac36e53eef845dccd1e4e",
+    "bytes": 902,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-6/stage17-q15_r-attempt-v4.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-6/stage17-q15_r-attempt-v4.json"
+    ]
+  },
+  {
+    "sha256": "fc0adc2ebfa7b53829a60e66a28065aa078b848aba9d67aad0d5f780e7fad1dd",
+    "bytes": 675,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/q15-r-address-residency-raw-v1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/q15-r-address-residency-raw-v1.json"
+    ]
+  },
+  {
+    "sha256": "49b7d0c662491cfd1c327a6361b211cc59a59cb2a4ba14f52373c2975e69c11f",
+    "bytes": 511,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/q15-r-atomic-layout-raw-v1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/q15-r-atomic-layout-raw-v1.json"
+    ]
+  },
+  {
+    "sha256": "31c6717af86c3dc66a2a074dd41c8a0ca88ce5abc280c89aca3a60a8a4903043",
+    "bytes": 478,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/q15-r-cpu-migration-raw-v1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/q15-r-cpu-migration-raw-v1.json"
+    ]
+  },
+  {
+    "sha256": "96398245bf040b4ec1dc6a886982ce7bb3bc8d2f92188ac3769655a4818f36b8",
+    "bytes": 1079,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/q15-r-output-v3.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/q15-r-output-v3.json"
+    ]
+  },
+  {
+    "sha256": "e56d1365ea433550ea0c3d3db259ae9b13653ae3c92e31e663f8eeb7696aedba",
+    "bytes": 458,
+    "category": "platform and qualification",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/q15-r-software-prefetch-raw-v1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/q15-r-software-prefetch-raw-v1.json"
+    ]
+  },
+  {
+    "sha256": "1a24ebb689f25294bd5bf1c973b03734c2299f18747afa72864f991d93115c2b",
+    "bytes": 3173,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/stage17-q15-r-result-v4.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/stage17-q15-r-result-v4.json"
+    ]
+  },
+  {
+    "sha256": "f5f1f2763a4ae4f4ef93e7bb6a27c9030c0d9cacd2d30988ee5442818685fce6",
+    "bytes": 758,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/stage17-q15-session-failure-v3.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/stage17-q15-session-failure-v3.json"
+    ]
+  },
+  {
+    "sha256": "5c5d31705f2b6177c4678f4d04e99b5d2f4438953df4df8d9d7193ea2973dbd7",
+    "bytes": 380,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/stage17-q15-session-waiting-v1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/stage17-q15-session-waiting-v1.json"
+    ]
+  },
+  {
+    "sha256": "99a27874732a62b4a980c99b793c265632248b0c4b12b82471bf8a21d8f3457d",
+    "bytes": 900,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/stage17-q15_r-attempt-v4.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/q15r-output-9/stage17-q15_r-attempt-v4.json"
+    ]
+  },
+  {
+    "sha256": "135c279721ad3fd37e0e94f60dc26ec796cbca0cd0202219d231467f23260b0d",
+    "bytes": 800,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext002-custody-receipt-3.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext002-custody-receipt-3.json"
+    ]
+  },
+  {
+    "sha256": "81afbfea894592d9459f9d33525bb8c70a4dc86a1927dfd589524349a4aba95e",
+    "bytes": 800,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext002-custody-receipt-4.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext002-custody-receipt-4.json"
+    ]
+  },
+  {
+    "sha256": "1bd5b513e46db58d518dbf3b271500b6a3b9bda7bbcdce09fa30b56780da92a1",
+    "bytes": 801,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext002-custody-receipt-5.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext002-custody-receipt-5.json"
+    ]
+  },
+  {
+    "sha256": "787fe7033b0be5a0d664e1be886ac2c76746c3521b34cecf21a9f4a2b782a9c1",
+    "bytes": 802,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext002-custody-receipt-r3.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext002-custody-receipt-r3.json"
+    ]
+  },
+  {
+    "sha256": "534b992a4bfdac09b8685e8f4b9339592f19919a5ff774bb3c21fd01e45cabc4",
+    "bytes": 788,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext004-custody-receipt-11.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext004-custody-receipt-11.json"
+    ]
+  },
+  {
+    "sha256": "9d31cb3923f957330452bf4017439d922f6efe2daa45faaeccecd4b1599014e5",
+    "bytes": 788,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext004-custody-receipt-12.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext004-custody-receipt-12.json"
+    ]
+  },
+  {
+    "sha256": "75adf1aa744f7dc7a8c9549370164aa38b8e8affe3b572bdc583e2beea216dec",
+    "bytes": 786,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext004-custody-receipt-9.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext004-custody-receipt-9.json"
+    ]
+  },
+  {
+    "sha256": "a462eb7f06eade4564e26a4b302c75028d756b05be78ec1601d8cf7b737260b7",
+    "bytes": 787,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext005-custody-receipt-11.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext005-custody-receipt-11.json"
+    ]
+  },
+  {
+    "sha256": "a2af74f9d3c9d63fa893d88dbdf69a745453852f19bc702e275403defed8255e",
+    "bytes": 787,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext005-custody-receipt-12.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext005-custody-receipt-12.json"
+    ]
+  },
+  {
+    "sha256": "905028e2888696030722163b38da8c92550b81a3be9c1267d97280814792007a",
+    "bytes": 813,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext006-custody-receipt-1.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext006-custody-receipt-1.json"
+    ]
+  },
+  {
+    "sha256": "f0352ba90f71e3ebb447f55f5122fd795a00ef85660a1e777e3f46d41a46e845",
+    "bytes": 815,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext006-custody-receipt-r3.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/receipts/ext006-custody-receipt-r3.json"
+    ]
+  },
+  {
+    "sha256": "59f9f5499c723db93a6e3b1dffec68b153c528053988dd1bdb0539c574b0a00e",
+    "bytes": 870,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/q15r-output-16/stage17-q15_r-attempt-v4.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/q15r-output-16/stage17-q15_r-attempt-v4.json"
+    ]
+  },
+  {
+    "sha256": "6ca1263bb1dc8d986a083a7edc4fa54bc4c70a12e4641ebb001975e2c563fe3c",
+    "bytes": 10120,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/ext002-manifest-13.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/ext002-manifest-13.json"
+    ]
+  },
+  {
+    "sha256": "11232c7c5a5fd8cb90704c80e17c96102576810aefd5b24a1d41744c7d43070f",
+    "bytes": 814,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-13/receipts/ext002-custody-receipt-13.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/receipts/ext002-custody-receipt-13.json"
+    ]
+  },
+  {
+    "sha256": "35650a630e8727f89f7bfe03765076c62a7c1204734bcae69cb9d2c6fd1c90b8",
+    "bytes": 1063,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext003-d15/ext003-manifest-15.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext003-d15/ext003-manifest-15.json"
+    ]
+  },
+  {
+    "sha256": "2ab9e47914e2ad9471740779b0e35187ca36671f2eff8b1224bdc982cd41b4cb",
+    "bytes": 743,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-15/receipts/ext002-custody-receipt-15.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/receipts/ext002-custody-receipt-15.json"
+    ]
+  },
+  {
+    "sha256": "a1f2039343ad544b4df2c03bb083f0c80819a5a6eef36e03a0f137cfaf98eec6",
+    "bytes": 1063,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-16/admission-root/evidence/ext003-d16/ext003-manifest-16.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-16/admission-root/evidence/ext003-d16/ext003-manifest-16.json"
+    ]
+  },
+  {
+    "sha256": "50c19e91026b21ec9a202dc0a225bc385b6a85ebe9e2126e7cf967247ae86d44",
+    "bytes": 743,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-16/receipts/ext002-custody-receipt-16.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-16/receipts/ext002-custody-receipt-16.json"
+    ]
+  },
+  {
+    "sha256": "186fdaddc37da032d3b01958a4f7ea8acf98ef2644b36bb7ea03d433217c771f",
+    "bytes": 1063,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-17/admission-root/evidence/ext003-d17/ext003-manifest-17.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-17/admission-root/evidence/ext003-d17/ext003-manifest-17.json"
+    ]
+  },
+  {
+    "sha256": "a7cd0e9d837730acdc74212f184851dd65880b5f9acf6f380a21cc9f7fa9af80",
+    "bytes": 743,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-17/receipts/ext002-custody-receipt-17.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-17/receipts/ext002-custody-receipt-17.json"
+    ]
+  },
+  {
+    "sha256": "c71aa92cc57d2dc534ab5b5d39ca927d47a5cc9325bbd165fde178c9b2ba8e57",
+    "bytes": 1063,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-18/admission-root/evidence/ext003-d18/ext003-manifest-18.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-18/admission-root/evidence/ext003-d18/ext003-manifest-18.json"
+    ]
+  },
+  {
+    "sha256": "b303ec2a3201828033fb498165cfa9911bfd848869719f856504d00414908135",
+    "bytes": 743,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-18/receipts/ext002-custody-receipt-18.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-18/receipts/ext002-custody-receipt-18.json"
+    ]
+  },
+  {
+    "sha256": "3f51d90dcf7df7362cedd830681445a3d78422a0f7b251e49b677a1a6c1b99f6",
+    "bytes": 1063,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-19/admission-root/evidence/ext003-19/ext003-manifest-19.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-19/admission-root/evidence/ext003-19/ext003-manifest-19.json"
+    ]
+  },
+  {
+    "sha256": "34e6d179099516e4c27267eaad7d3e0d64192a48ae6078fe645710f6b6628b46",
+    "bytes": 743,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-19/receipts/ext002-custody-receipt-19.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-19/receipts/ext002-custody-receipt-19.json"
+    ]
+  },
+  {
+    "sha256": "84545610fe8c1ccd7ba8bd464e98a647d3a3532cc775c4f206c0eea957c038da",
+    "bytes": 1063,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-20/admission-root/evidence/ext003-20/ext003-manifest-20.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-20/admission-root/evidence/ext003-20/ext003-manifest-20.json"
+    ]
+  },
+  {
+    "sha256": "298d5d75a3627c9a3221fa0e1125c06f8ce72c73a3e6b3acbdc58c1d0bf45244",
+    "bytes": 743,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-20/receipts/ext002-custody-receipt-20.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-20/receipts/ext002-custody-receipt-20.json"
+    ]
+  },
+  {
+    "sha256": "49fd41161828b17045ad4e555a069f190a2b61d04ad64a957909008356239e3b",
+    "bytes": 751,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-standv2-14/receipts/ext002-custody-receipt-standv2-14.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-standv2-14/receipts/ext002-custody-receipt-standv2-14.json"
+    ]
+  },
+  {
+    "sha256": "90b0663f1321886e0f01a89bdf2f0b3d30569c929d6ab080d443d04690899ead",
+    "bytes": 751,
+    "category": "custody and attempt records",
+    "copy": "files/stage17-owner-evidence/stage17-operational-evidence-standv2-18/receipts/ext002-custody-receipt-standv2-18.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-standv2-18/receipts/ext002-custody-receipt-standv2-18.json"
+    ]
+  },
+  {
+    "sha256": "01e01f32b758cf0ecd4d001c827fda6d7198c33ec44a456dff097521d7c57dce",
+    "bytes": 1616,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/ext002-runtime-identity.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/ext002-runtime-identity.json"
+    ]
+  },
+  {
+    "sha256": "1a88aedd5f95af919abbb90c95168758e2a768629aaadb87ae9477256bd74f2c",
+    "bytes": 1475,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-11/ext002-runtime-release-provenance.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-11/ext002-runtime-release-provenance.json"
+    ]
+  },
+  {
+    "sha256": "25f0e073316d7b1d0046e23d0757087d5674e7f4dca2c9e74efa5f98f1f015e4",
+    "bytes": 1856,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/ext002-runtime-identity.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/ext002-runtime-identity.json"
+    ]
+  },
+  {
+    "sha256": "3bd235772e86903f17e2ee4fd34c0443a8bd57b025d9c526cf8467e7111a29ac",
+    "bytes": 1726,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-17/ext002-runtime-release-provenance.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-17/ext002-runtime-release-provenance.json"
+    ]
+  },
+  {
+    "sha256": "5982d15d67eab60ee0919c85c3e097d1aae5ae51a46f1b4a382365bcfa99321f",
+    "bytes": 1726,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/ext002-runtime-release-provenance.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/ext002-runtime-release-provenance.json"
+    ]
+  },
+  {
+    "sha256": "59f48ed5f7348de2fbe9ca5aabf829f5682de1ce0607667a898428d906e78eab",
+    "bytes": 1616,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/ext002-runtime-identity.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/ext002-runtime-identity.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/ext002-runtime-identity.json"
+    ]
+  },
+  {
+    "sha256": "703df83b29ae1799cb6c6387b67d380fef34dfdf04aaa32a41b3a34c67c2c8e7",
+    "bytes": 1616,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/ext002-runtime-identity.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/ext002-runtime-identity.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/ext002-runtime-identity.json"
+    ]
+  },
+  {
+    "sha256": "844da9758d4bc520162b7fd71be3991a485f548843b9d805514677a04ddcb1c8",
+    "bytes": 1475,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/ext002-runtime-release-provenance.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/ext002-runtime-release-provenance.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/ext002-runtime-release-provenance.json"
+    ]
+  },
+  {
+    "sha256": "914d47bab3e9e1e046ccb66f61ca8b2100a4304edf8fb3e697dedfbe63a1871d",
+    "bytes": 1856,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/ext002-runtime-identity.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/ext002-runtime-identity.json"
+    ]
+  },
+  {
+    "sha256": "9d7f4c05b1f3b2a04e07716ac711126c927c2ac5eb92e0cfca740b1120bffc4d",
+    "bytes": 1857,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/ext002-runtime-identity.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/ext002-runtime-identity.json"
+    ]
+  },
+  {
+    "sha256": "aec102b1b039fe85b3acc292d596c80932c89477efe24134cef2cddd1fd37ab9",
+    "bytes": 1475,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-15/ext002-runtime-release-provenance.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-15/ext002-runtime-release-provenance.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-15/admission-root/evidence/ext002-d141-15/ext002-runtime-release-provenance.json"
+    ]
+  },
+  {
+    "sha256": "b8c6566781811281bfa33afd17553da43418a88cf0a52e1046369e1b95f3575a",
+    "bytes": 1634,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-runtime-identity.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-runtime-identity.json"
+    ]
+  },
+  {
+    "sha256": "bcd8f2cb89a89a9185e2d161c50a810500cbf297416754801470943ee8eb533a",
+    "bytes": 1856,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-16/ext002-runtime-identity.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-16/ext002-runtime-identity.json"
+    ]
+  },
+  {
+    "sha256": "c9ad16b1af9ac029b82f9583a12d12dc737da642ee747dd7695657f592df31b4",
+    "bytes": 1502,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-runtime-release-provenance.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv3-1/ext002-runtime-release-provenance.json"
+    ]
+  },
+  {
+    "sha256": "cbeef417e54260fe7038f0459d2c5ce4971dfa73b34be53da4202218bb75c736",
+    "bytes": 1727,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-19/ext002-runtime-release-provenance.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-19/ext002-runtime-release-provenance.json"
+    ]
+  },
+  {
+    "sha256": "ce2bd5b873c95756d2660756335a2b28da788a50838821bf13c899b30b05dd85",
+    "bytes": 1857,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/ext002-runtime-identity.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/ext002-runtime-identity.json"
+    ]
+  },
+  {
+    "sha256": "d4da0ef420045cb28c210a9b78cb568db409b98c83d6c429daa563390b372620",
+    "bytes": 1727,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-20/ext002-runtime-release-provenance.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-20/ext002-runtime-release-provenance.json"
+    ]
+  },
+  {
+    "sha256": "d7094c453bf3db6d10b4caea2814434ffe701fd1ae42f3b5734ebf83c924cc88",
+    "bytes": 1475,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-13/ext002-runtime-release-provenance.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-13/ext002-runtime-release-provenance.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-13/admission-root/evidence/ext002-d137-13/ext002-runtime-release-provenance.json"
+    ]
+  },
+  {
+    "sha256": "ea32e4f1f262baa18209edc759cd19fc05fff19450d14a4b65ac7df941f1bc4e",
+    "bytes": 1726,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-18/ext002-runtime-release-provenance.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-18/ext002-runtime-release-provenance.json"
+    ]
+  },
+  {
+    "sha256": "f05b11828f113e2bbbb40c3a9f9413ec14162edefccc7e3b23a577f51c137a64",
+    "bytes": 1616,
+    "category": "runtime identity and release provenance",
+    "copy": "files/stage17-owner-evidence/ext001-preflight-output-14/ext002-runtime-identity.json",
+    "sources": [
+      "/home/omaltsev/stage17-owner-evidence/ext001-preflight-output-14/ext002-runtime-identity.json",
+      "/home/omaltsev/stage17-owner-evidence/stage17-operational-evidence-14/admission-root/evidence/ext002-d139-14/ext002-runtime-identity.json"
+    ]
+  }
+]

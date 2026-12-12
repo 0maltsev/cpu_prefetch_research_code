@@ -1,0 +1,11 @@
+{
+  "free_bytes": 6275054067712,
+  "observed_at_utc": "2026-11-25T12:51:25.041386+00:00",
+  "pid": 429601,
+  "rss_bytes": 364470272,
+  "start_ticks": 204591920,
+  "state": "R",
+  "stime_ticks": 2797,
+  "ticks_per_second": 100,
+  "utime_ticks": 162881
+}

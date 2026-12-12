@@ -1,0 +1,11 @@
+{
+  "checked_files": 91735,
+  "errors": 0,
+  "matches": 0,
+  "observed_at_utc": "2026-11-25T22:14:28.229258+00:00",
+  "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-history-preflight-83fe3998/stand-history.json",
+  "reviewed_originals": 3,
+  "sha256": "e99d7c331b9c3315a1c878796c90817e98864120c39385fcfed83760e7d644c7",
+  "size_bytes": 21785487,
+  "status": "PASS_SCOPED_HISTORY_AUDIT"
+}

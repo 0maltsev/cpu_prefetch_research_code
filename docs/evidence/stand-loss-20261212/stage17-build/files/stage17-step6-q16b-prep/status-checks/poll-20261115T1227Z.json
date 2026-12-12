@@ -1,0 +1,333 @@
+{
+  "checkpoints": [
+    {
+      "capture_ordinal": 0,
+      "mtime_utc": "2026-11-15T10:36:01.401424+00:00",
+      "name": "formal-capture-0-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 0,
+          "validated": true
+        },
+        {
+          "full": 0,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "9efd75c5af50d0f48984a0ad9a96200066d28b3421586ff911f949b33c861817"
+    },
+    {
+      "capture_ordinal": 1,
+      "mtime_utc": "2026-11-15T10:46:29.720664+00:00",
+      "name": "formal-capture-1-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 1368,
+          "validated": true
+        },
+        {
+          "full": 0,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "88f6d59d5bbf608adb622e1c665ad6707e3bba5716500cb03d4846a58a57bbe3"
+    },
+    {
+      "capture_ordinal": 10,
+      "mtime_utc": "2026-11-15T12:20:50.559767+00:00",
+      "name": "formal-capture-10-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 0,
+          "validated": true
+        },
+        {
+          "full": 0,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "1088a1aad704e01b2056816bc24f2b7e52fd69a9de92833c0a8ca5b1d066d3d6"
+    },
+    {
+      "capture_ordinal": 2,
+      "mtime_utc": "2026-11-15T10:57:02.435816+00:00",
+      "name": "formal-capture-2-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 0,
+          "validated": true
+        },
+        {
+          "full": 0,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "443a8f25cd168227ec54fd31ce8898b9d92f4fa85845b25762d54d4b7ca376b4"
+    },
+    {
+      "capture_ordinal": 3,
+      "mtime_utc": "2026-11-15T11:07:42.657798+00:00",
+      "name": "formal-capture-3-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 3561,
+          "validated": true
+        },
+        {
+          "full": 0,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "3fa8e8d8c4909239b10ab1ad6008353a52b966f26e0bc700d6588e15f5bad5d5"
+    },
+    {
+      "capture_ordinal": 4,
+      "mtime_utc": "2026-11-15T11:18:07.766135+00:00",
+      "name": "formal-capture-4-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 0,
+          "validated": true
+        },
+        {
+          "full": 3724,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "37408f8fd2523a50d57dcb46f52c9ffe6242ed84c41632daa068ad66f90b681d"
+    },
+    {
+      "capture_ordinal": 5,
+      "mtime_utc": "2026-11-15T11:28:29.611550+00:00",
+      "name": "formal-capture-5-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 0,
+          "validated": true
+        },
+        {
+          "full": 4019,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "e3719892dbd25c651c13f4e0e1613e0b1c68b28a63f5da6e92796e280e091d9e"
+    },
+    {
+      "capture_ordinal": 6,
+      "mtime_utc": "2026-11-15T11:38:52.757934+00:00",
+      "name": "formal-capture-6-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 0,
+          "validated": true
+        },
+        {
+          "full": 0,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "59dc50e818442a04939830da5634311b4833d60e2143746b0cf2f198cf7c0591"
+    },
+    {
+      "capture_ordinal": 7,
+      "mtime_utc": "2026-11-15T11:49:20.608208+00:00",
+      "name": "formal-capture-7-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 3605,
+          "validated": true
+        },
+        {
+          "full": 0,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "4779312e5bf2255bdcaab3f503a6faeacbcb874412da602bfd7f3176faebb5c4"
+    },
+    {
+      "capture_ordinal": 8,
+      "mtime_utc": "2026-11-15T11:59:54.979328+00:00",
+      "name": "formal-capture-8-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 3724,
+          "validated": true
+        },
+        {
+          "full": 0,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "a1507ee481ea1e1c7986d7aad3f4786a4988ee02dead9dafab6a2e158e50223d"
+    },
+    {
+      "capture_ordinal": 9,
+      "mtime_utc": "2026-11-15T12:10:24.958010+00:00",
+      "name": "formal-capture-9-final-checkpoint.json",
+      "native_complete": true,
+      "phases": [
+        {
+          "full": 0,
+          "validated": true
+        },
+        {
+          "full": 0,
+          "validated": true
+        }
+      ],
+      "publication_succeeded": true,
+      "sha256": "b28a3d55fee051230bf297bb52785e9fbb5dfe359bc9a2527a2c9878020308e7"
+    }
+  ],
+  "custody": [
+    {
+      "artifact_failures": 0,
+      "artifacts": 6,
+      "capture_ordinal": 0,
+      "mtime_utc": "2026-11-15T10:44:21.294678+00:00",
+      "name": "formal-capture-0-archive-custody.json",
+      "physical_bytes": 580752288,
+      "sha256": "f413a8258f0bddf903a167812342bd9f7e6d59a861c0bdc96e1484f22cbdf64a",
+      "status": "ARCHIVED_AND_RELEASED"
+    },
+    {
+      "artifact_failures": 0,
+      "artifacts": 6,
+      "capture_ordinal": 1,
+      "mtime_utc": "2026-11-15T10:54:52.090874+00:00",
+      "name": "formal-capture-1-archive-custody.json",
+      "physical_bytes": 588269660,
+      "sha256": "8d0e5152171a9242a2af6034c7091930c9ba023f34d86b38df0411f4a9e0da67",
+      "status": "ARCHIVED_AND_RELEASED"
+    },
+    {
+      "artifact_failures": 0,
+      "artifacts": 6,
+      "capture_ordinal": 2,
+      "mtime_utc": "2026-11-15T11:05:33.609825+00:00",
+      "name": "formal-capture-2-archive-custody.json",
+      "physical_bytes": 610305067,
+      "sha256": "074edc3e9080edfc28200b6bf9b1e3be2c1fa47af230bdb453a444a939d49035",
+      "status": "ARCHIVED_AND_RELEASED"
+    },
+    {
+      "artifact_failures": 0,
+      "artifacts": 6,
+      "capture_ordinal": 3,
+      "mtime_utc": "2026-11-15T11:16:00.137129+00:00",
+      "name": "formal-capture-3-archive-custody.json",
+      "physical_bytes": 566197456,
+      "sha256": "e283dee026a1b59f08913e26d73b004ea8805eb24958aa99b05a84e889f22137",
+      "status": "ARCHIVED_AND_RELEASED"
+    },
+    {
+      "artifact_failures": 0,
+      "artifacts": 6,
+      "capture_ordinal": 4,
+      "mtime_utc": "2026-11-15T11:26:22.103541+00:00",
+      "name": "formal-capture-4-archive-custody.json",
+      "physical_bytes": 569211101,
+      "sha256": "33cf00cb40498541c3cefccc78cecf9765d3b501acd6de71d90926b00ee95e28",
+      "status": "ARCHIVED_AND_RELEASED"
+    },
+    {
+      "artifact_failures": 0,
+      "artifacts": 6,
+      "capture_ordinal": 5,
+      "mtime_utc": "2026-11-15T11:36:45.550918+00:00",
+      "name": "formal-capture-5-archive-custody.json",
+      "physical_bytes": 575748505,
+      "sha256": "13a6f0eeea4b0a071bf27a2a7177ba88e17d9b939f5b729d74f021848d84d7d2",
+      "status": "ARCHIVED_AND_RELEASED"
+    },
+    {
+      "artifact_failures": 0,
+      "artifacts": 6,
+      "capture_ordinal": 6,
+      "mtime_utc": "2026-11-15T11:47:10.692255+00:00",
+      "name": "formal-capture-6-archive-custody.json",
+      "physical_bytes": 571629490,
+      "sha256": "21502f0bb7018684905ce51ace5f9206ad17ea58fd38a64d39d8b245d887fe26",
+      "status": "ARCHIVED_AND_RELEASED"
+    },
+    {
+      "artifact_failures": 0,
+      "artifacts": 6,
+      "capture_ordinal": 7,
+      "mtime_utc": "2026-11-15T11:57:46.827334+00:00",
+      "name": "formal-capture-7-archive-custody.json",
+      "physical_bytes": 593103631,
+      "sha256": "e0f169b3608937aa697a2a284c66097f150cdeeeca171a559ad3588b54c6478b",
+      "status": "ARCHIVED_AND_RELEASED"
+    },
+    {
+      "artifact_failures": 0,
+      "artifacts": 6,
+      "capture_ordinal": 8,
+      "mtime_utc": "2026-11-15T12:08:16.501565+00:00",
+      "name": "formal-capture-8-archive-custody.json",
+      "physical_bytes": 584264041,
+      "sha256": "b74900a99deca09886c583f68e484b2658705f897763e2a54b4db3cfebeb5832",
+      "status": "ARCHIVED_AND_RELEASED"
+    },
+    {
+      "artifact_failures": 0,
+      "artifacts": 6,
+      "capture_ordinal": 9,
+      "mtime_utc": "2026-11-15T12:18:42.550988+00:00",
+      "name": "formal-capture-9-archive-custody.json",
+      "physical_bytes": 571688525,
+      "sha256": "1e475c09df3068c1ac9bca4dc0499407c5c805f074da5c62e49defabd6bb8b3c",
+      "status": "ARCHIVED_AND_RELEASED"
+    }
+  ],
+  "filesystem_available_bytes": 6438102974464,
+  "processes": [
+    {
+      "exe": "/usr/bin/python3.14",
+      "exists": true,
+      "pid": 196134,
+      "state": "State:\tS (sleeping)"
+    },
+    {
+      "exe": "/usr/bin/python3.14",
+      "exists": true,
+      "pid": 196367,
+      "state": "State:\tS (sleeping)"
+    },
+    {
+      "exe": "/memfd:cpu-prefetch-stage17-fixed-worker-v2 (deleted)",
+      "exists": true,
+      "pid": 197428,
+      "state": "State:\tS (sleeping)"
+    }
+  ],
+  "scientific_validity": "NOT_ASSESSED",
+  "terminal": {
+    "completion": null,
+    "failure": null,
+    "supervisor": null
+  },
+  "total_planned": 3540,
+  "utc": "2026-11-15T12:27:44.962339+00:00"
+}

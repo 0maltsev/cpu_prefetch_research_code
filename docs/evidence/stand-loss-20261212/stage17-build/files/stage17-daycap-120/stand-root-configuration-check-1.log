@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-26/daycap-operators-1/run_daycap_study.py", line 212, in configuration
+    operators = inventory(c['operator_inventory'], root, OPERATORS, extras=extras)
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-26/daycap-operators-1/run_daycap_study.py", line 185, in inventory
+    require({p.name for p in root.iterdir()} <= set(result) | {Path(value['path']).name} | set(extras),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'unbound extra packet member')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-26/daycap-operators-1/run_daycap_study.py", line 78, in require
+    raise RuntimeError(message)
+RuntimeError: unbound extra packet member

@@ -1,0 +1,517 @@
+{
+  "observed_at_utc": "2026-11-03T13:11:24.518355+00:00",
+  "files": [
+    {
+      "name": "discovery-c00-control.json",
+      "size_bytes": 281439922
+    },
+    {
+      "name": "discovery-c00-measurement-consumer.bin",
+      "size_bytes": 267189696
+    },
+    {
+      "name": "discovery-c00-measurement-demand.bin",
+      "size_bytes": 94468872
+    },
+    {
+      "name": "discovery-c00-measurement-producer.bin",
+      "size_bytes": 378552736
+    },
+    {
+      "name": "discovery-c00-warmup-consumer.bin",
+      "size_bytes": 1343995872
+    },
+    {
+      "name": "discovery-c00-warmup-demand.bin",
+      "size_bytes": 480162536
+    },
+    {
+      "name": "discovery-c00-warmup-producer.bin",
+      "size_bytes": 1904056712
+    },
+    {
+      "name": "discovery-c01-control.json",
+      "size_bytes": 281439954
+    },
+    {
+      "name": "discovery-c01-measurement-consumer.bin",
+      "size_bytes": 540388800
+    },
+    {
+      "name": "discovery-c01-measurement-demand.bin",
+      "size_bytes": 187371552
+    },
+    {
+      "name": "discovery-c01-measurement-producer.bin",
+      "size_bytes": 765571064
+    },
+    {
+      "name": "discovery-c01-warmup-consumer.bin",
+      "size_bytes": 1345444896
+    },
+    {
+      "name": "discovery-c01-warmup-demand.bin",
+      "size_bytes": 475014376
+    },
+    {
+      "name": "discovery-c01-warmup-producer.bin",
+      "size_bytes": 1906131528
+    },
+    {
+      "name": "discovery-c02-control.json",
+      "size_bytes": 281441445
+    },
+    {
+      "name": "discovery-c02-measurement-consumer.bin",
+      "size_bytes": 1352493888
+    },
+    {
+      "name": "discovery-c02-measurement-demand.bin",
+      "size_bytes": 474157408
+    },
+    {
+      "name": "discovery-c02-measurement-producer.bin",
+      "size_bytes": 1916098832
+    },
+    {
+      "name": "discovery-c02-warmup-consumer.bin",
+      "size_bytes": 1358869824
+    },
+    {
+      "name": "discovery-c02-warmup-demand.bin",
+      "size_bytes": 482234032
+    },
+    {
+      "name": "discovery-c02-warmup-producer.bin",
+      "size_bytes": 1925157928
+    },
+    {
+      "name": "discovery-c03-control.json",
+      "size_bytes": 474123079
+    },
+    {
+      "name": "discovery-c03-measurement-consumer.bin",
+      "size_bytes": 274836768
+    },
+    {
+      "name": "discovery-c03-measurement-demand.bin",
+      "size_bytes": 91946168
+    },
+    {
+      "name": "discovery-c03-measurement-producer.bin",
+      "size_bytes": 412853704
+    },
+    {
+      "name": "discovery-c03-warmup-consumer.bin",
+      "size_bytes": 1418737248
+    },
+    {
+      "name": "discovery-c03-warmup-demand.bin",
+      "size_bytes": 475634008
+    },
+    {
+      "name": "discovery-c03-warmup-producer.bin",
+      "size_bytes": 2073968176
+    },
+    {
+      "name": "discovery-c04-control.json",
+      "size_bytes": 474290860
+    },
+    {
+      "name": "discovery-c04-measurement-consumer.bin",
+      "size_bytes": 532518624
+    },
+    {
+      "name": "discovery-c04-measurement-demand.bin",
+      "size_bytes": 180315544
+    },
+    {
+      "name": "discovery-c04-measurement-producer.bin",
+      "size_bytes": 819985344
+    },
+    {
+      "name": "discovery-c04-warmup-consumer.bin",
+      "size_bytes": 1350258048
+    },
+    {
+      "name": "discovery-c04-warmup-demand.bin",
+      "size_bytes": 456417440
+    },
+    {
+      "name": "discovery-c04-warmup-producer.bin",
+      "size_bytes": 2038325432
+    },
+    {
+      "name": "discovery-c05-control.json",
+      "size_bytes": 474423491
+    },
+    {
+      "name": "discovery-c05-measurement-consumer.bin",
+      "size_bytes": 1302754464
+    },
+    {
+      "name": "discovery-c05-measurement-demand.bin",
+      "size_bytes": 444462128
+    },
+    {
+      "name": "discovery-c05-measurement-producer.bin",
+      "size_bytes": 2036975360
+    },
+    {
+      "name": "discovery-c05-warmup-consumer.bin",
+      "size_bytes": 1326073632
+    },
+    {
+      "name": "discovery-c05-warmup-demand.bin",
+      "size_bytes": 450243416
+    },
+    {
+      "name": "discovery-c05-warmup-producer.bin",
+      "size_bytes": 2036150656
+    },
+    {
+      "name": "discovery-c06-control.json",
+      "size_bytes": 2789247485
+    },
+    {
+      "name": "discovery-c06-measurement-consumer.bin",
+      "size_bytes": 303657120
+    },
+    {
+      "name": "discovery-c06-measurement-demand.bin",
+      "size_bytes": 90782824
+    },
+    {
+      "name": "discovery-c06-measurement-producer.bin",
+      "size_bytes": 430180920
+    },
+    {
+      "name": "discovery-c06-warmup-consumer.bin",
+      "size_bytes": 1251810816
+    },
+    {
+      "name": "discovery-c06-warmup-demand.bin",
+      "size_bytes": 419275896
+    },
+    {
+      "name": "discovery-c06-warmup-producer.bin",
+      "size_bytes": 2092706800
+    },
+    {
+      "name": "discovery-c07-control.json",
+      "size_bytes": 3371101800
+    },
+    {
+      "name": "discovery-c07-measurement-consumer.bin",
+      "size_bytes": 575991648
+    },
+    {
+      "name": "discovery-c07-measurement-demand.bin",
+      "size_bytes": 177389000
+    },
+    {
+      "name": "discovery-c07-measurement-producer.bin",
+      "size_bytes": 852860760
+    },
+    {
+      "name": "discovery-c07-warmup-consumer.bin",
+      "size_bytes": 1251575904
+    },
+    {
+      "name": "discovery-c07-warmup-demand.bin",
+      "size_bytes": 419147712
+    },
+    {
+      "name": "discovery-c07-warmup-producer.bin",
+      "size_bytes": 2091526184
+    },
+    {
+      "name": "discovery-c08-control.json",
+      "size_bytes": 3373611301
+    },
+    {
+      "name": "discovery-c08-measurement-consumer.bin",
+      "size_bytes": 1240589472
+    },
+    {
+      "name": "discovery-c08-measurement-demand.bin",
+      "size_bytes": 416601384
+    },
+    {
+      "name": "discovery-c08-measurement-producer.bin",
+      "size_bytes": 2094930400
+    },
+    {
+      "name": "discovery-c08-warmup-consumer.bin",
+      "size_bytes": 1251911424
+    },
+    {
+      "name": "discovery-c08-warmup-demand.bin",
+      "size_bytes": 419192472
+    },
+    {
+      "name": "discovery-c08-warmup-producer.bin",
+      "size_bytes": 2090861280
+    },
+    {
+      "name": "discovery-c09-control.json",
+      "size_bytes": 283572845
+    },
+    {
+      "name": "discovery-c09-measurement-consumer.bin",
+      "size_bytes": 178389120
+    },
+    {
+      "name": "discovery-c09-measurement-demand.bin",
+      "size_bytes": 64354728
+    },
+    {
+      "name": "discovery-c09-measurement-producer.bin",
+      "size_bytes": 252717920
+    },
+    {
+      "name": "discovery-c09-warmup-consumer.bin",
+      "size_bytes": 906967872
+    },
+    {
+      "name": "discovery-c09-warmup-demand.bin",
+      "size_bytes": 340972504
+    },
+    {
+      "name": "discovery-c09-warmup-producer.bin",
+      "size_bytes": 1285464520
+    },
+    {
+      "name": "discovery-c10-control.json",
+      "size_bytes": 283571532
+    },
+    {
+      "name": "discovery-c10-measurement-consumer.bin",
+      "size_bytes": 355882944
+    },
+    {
+      "name": "discovery-c10-measurement-demand.bin",
+      "size_bytes": 130371664
+    },
+    {
+      "name": "discovery-c10-measurement-producer.bin",
+      "size_bytes": 504167504
+    },
+    {
+      "name": "discovery-c10-warmup-consumer.bin",
+      "size_bytes": 913875840
+    },
+    {
+      "name": "discovery-c10-warmup-demand.bin",
+      "size_bytes": 342384896
+    },
+    {
+      "name": "discovery-c10-warmup-producer.bin",
+      "size_bytes": 1294657440
+    },
+    {
+      "name": "discovery-c11-control.json",
+      "size_bytes": 283573381
+    },
+    {
+      "name": "discovery-c11-measurement-consumer.bin",
+      "size_bytes": 904405152
+    },
+    {
+      "name": "discovery-c11-measurement-demand.bin",
+      "size_bytes": 330337056
+    },
+    {
+      "name": "discovery-c11-measurement-producer.bin",
+      "size_bytes": 1283399904
+    },
+    {
+      "name": "discovery-c11-warmup-consumer.bin",
+      "size_bytes": 920596896
+    },
+    {
+      "name": "discovery-c11-warmup-demand.bin",
+      "size_bytes": 345584376
+    },
+    {
+      "name": "discovery-c11-warmup-producer.bin",
+      "size_bytes": 1305321064
+    },
+    {
+      "name": "discovery-c12-control.json",
+      "size_bytes": 284504729
+    },
+    {
+      "name": "discovery-c12-measurement-consumer.bin",
+      "size_bytes": 236668128
+    },
+    {
+      "name": "discovery-c12-measurement-demand.bin",
+      "size_bytes": 83636480
+    },
+    {
+      "name": "discovery-c12-measurement-producer.bin",
+      "size_bytes": 335279848
+    },
+    {
+      "name": "discovery-c12-warmup-consumer.bin",
+      "size_bytes": 1160219232
+    },
+    {
+      "name": "discovery-c12-warmup-demand.bin",
+      "size_bytes": 415680560
+    },
+    {
+      "name": "discovery-c12-warmup-producer.bin",
+      "size_bytes": 1643643912
+    },
+    {
+      "name": "discovery-c13-control.json",
+      "size_bytes": 284504701
+    },
+    {
+      "name": "discovery-c13-measurement-consumer.bin",
+      "size_bytes": 446785344
+    },
+    {
+      "name": "discovery-c13-measurement-demand.bin",
+      "size_bytes": 160208824
+    },
+    {
+      "name": "discovery-c13-measurement-producer.bin",
+      "size_bytes": 632945904
+    },
+    {
+      "name": "discovery-c13-warmup-consumer.bin",
+      "size_bytes": 1129709952
+    },
+    {
+      "name": "discovery-c13-warmup-demand.bin",
+      "size_bytes": 407626024
+    },
+    {
+      "name": "discovery-c13-warmup-producer.bin",
+      "size_bytes": 1600422432
+    },
+    {
+      "name": "discovery-c14-control.json",
+      "size_bytes": 284504735
+    },
+    {
+      "name": "discovery-c14-measurement-consumer.bin",
+      "size_bytes": 1118834688
+    },
+    {
+      "name": "discovery-c14-measurement-demand.bin",
+      "size_bytes": 401211872
+    },
+    {
+      "name": "discovery-c14-measurement-producer.bin",
+      "size_bytes": 1585015808
+    },
+    {
+      "name": "discovery-c14-warmup-consumer.bin",
+      "size_bytes": 1132559904
+    },
+    {
+      "name": "discovery-c14-warmup-demand.bin",
+      "size_bytes": 408502824
+    },
+    {
+      "name": "discovery-c14-warmup-producer.bin",
+      "size_bytes": 1604459864
+    },
+    {
+      "name": "discovery-c15-control.json",
+      "size_bytes": 3198305393
+    },
+    {
+      "name": "discovery-c15-measurement-consumer.bin",
+      "size_bytes": 310898880
+    },
+    {
+      "name": "discovery-c15-measurement-demand.bin",
+      "size_bytes": 88748376
+    },
+    {
+      "name": "discovery-c15-measurement-producer.bin",
+      "size_bytes": 440440080
+    },
+    {
+      "name": "discovery-c15-warmup-consumer.bin",
+      "size_bytes": 1086693696
+    },
+    {
+      "name": "discovery-c15-warmup-demand.bin",
+      "size_bytes": 357530008
+    },
+    {
+      "name": "discovery-c15-warmup-producer.bin",
+      "size_bytes": 1744774872
+    },
+    {
+      "name": "discovery-c16-control.json",
+      "size_bytes": 3371500959
+    },
+    {
+      "name": "discovery-c16-measurement-consumer.bin",
+      "size_bytes": 513331488
+    },
+    {
+      "name": "discovery-c16-measurement-demand.bin",
+      "size_bytes": 157392424
+    },
+    {
+      "name": "discovery-c16-measurement-producer.bin",
+      "size_bytes": 779225192
+    },
+    {
+      "name": "discovery-c16-warmup-consumer.bin",
+      "size_bytes": 1086396864
+    },
+    {
+      "name": "discovery-c16-warmup-demand.bin",
+      "size_bytes": 357426232
+    },
+    {
+      "name": "discovery-c16-warmup-producer.bin",
+      "size_bytes": 1744272216
+    },
+    {
+      "name": "discovery-c17-control.json",
+      "size_bytes": 3373600714
+    },
+    {
+      "name": "discovery-c17-measurement-consumer.bin",
+      "size_bytes": 1074571872
+    },
+    {
+      "name": "discovery-c17-measurement-demand.bin",
+      "size_bytes": 355114000
+    },
+    {
+      "name": "discovery-c17-measurement-producer.bin",
+      "size_bytes": 1755220352
+    },
+    {
+      "name": "discovery-c17-warmup-consumer.bin",
+      "size_bytes": 1087048896
+    },
+    {
+      "name": "discovery-c17-warmup-demand.bin",
+      "size_bytes": 357651536
+    },
+    {
+      "name": "discovery-c17-warmup-producer.bin",
+      "size_bytes": 1745331248
+    },
+    {
+      "name": "stage17-q16a_duration_discovery-attempt-v5.json",
+      "size_bytes": 944
+    }
+  ],
+  "total_bytes": 117044899230,
+  "control_files_present": 18,
+  "supervisor_result": null,
+  "console_tail": "DISCOVERY_LAUNCH 2026-11-03T12:29:53.527609+00:00\n"
+}

@@ -1,0 +1,24 @@
+clock-vdso-probe: PASS static clock evidence
+  bare_metal_linux_x86_64=1
+  clock_monotonic_raw_supported=1
+  current_clocksource_tsc=1
+  no_unstable_clock_report=1
+  constant_tsc=1
+  nonstop_tsc=1
+  invariant_tsc=1
+  vdso_versioned_symbol=1
+  glibc_call_path_verified_vdso=1
+  probe_call_count=10000000
+  probe_syscall_count=0
+  probe_failure_count=0
+  no_clocksource_override=1
+  generated_code_passes=1
+  resolution_picoseconds=1000
+  -- evaluate_static_clock_evidence() --
+  platform_passes=1
+  source_passes=1
+  frequency_invariance_passes=1
+  vdso_symbol_passes=1
+  vdso_execution_passes=1
+  generated_code_passes_evidence=1
+  resolution_passes=1

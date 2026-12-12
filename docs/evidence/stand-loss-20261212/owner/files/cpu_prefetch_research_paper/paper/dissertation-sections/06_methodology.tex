@@ -1,0 +1,327 @@
+\section{Experimental Methodology}
+\label{sec:methodology}
+
+Sections~\ref{sec:staged-design}--\ref{sec:stage-a} describe the study stages, queue contracts, placement, prefetch treatments and exposure. Sections~\ref{sec:run-controls}--\ref{sec:analysis} cover run controls, timing and statistical contrasts. Sections~\ref{sec:h3-validation}--\ref{sec:threats} cover held-out validation, correctness checks, planned outputs and threats to validity.
+
+The historical handoff (2.0.0-pre.1) describes the planned confirmatory design. The implementation uses 2.0.0-pre.3 with scoped amendments; Section~\ref{sec:d532} reports the separate D532 exploratory design. Here the exact-exposure specification, capacity-release interpretation and revised inferential and access rules are prospective proposals (Methods Amendment v1, pending owner review). D532 had no training or validation blocks and tested no proposed rule or confirmatory gate.
+
+\subsection{Staged design}
+\label{sec:staged-design}
+
+Stage~A is the mandatory confirmatory core: the bounded SPSC ring and linked 1P1C package, two verified hardware states, five queue-nested software packages, near and far placement, three working-set residency classes, and three sub-saturation loads.  It uses one immutable event-record size and observes occupancy and full/drop outcomes.  Stage~B is an exploratory contention extension using tagged-pointer NBLFQ as MPSC when its representation assumptions hold \cite{denis2025nblfq}; it varies producer count and batching and records CAS, scan, fairness, and ownership diagnostics.  Stage~C contains mutable event preparation and ownership handoff, burstiness, cache or bandwidth interference, alternative data/page placement, memory-order sensitivity, same-core SMT, and overload.  Neither extension can substitute for an omitted Stage~A cell.
+
+\subsection{Queue packages, address order, and correctness contract}
+\label{sec:objects}
+
+Table~\ref{tab:queue-objects} identifies both source algorithms. At capacity $C$, the ring supplies $C$ usable slots and the linked instance supplies $C$ recyclable nodes plus its sentinel.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Mandatory queue packages. The linked timed path includes its regular ring-based recycler.}
+\label{tab:queue-objects}
+\begin{tabularx}{\linewidth}{@{}p{3.0cm}XX@{}}
+\toprule
+Property & Bounded SPSC ring instance (ours) & Linked 1P1C instance (ours) \\
+\midrule
+Primary source & Torquati, Fig.~3 \cite{torquati2010spsc} & Torquati dSPSC linkage and node cache, Fig.~6 \cite{torquati2010spsc} \\
+Representation & circular event-pointer slots; producer and consumer cursors on separate lines & sentinel-headed linked nodes plus a bounded circular SPSC pointer recycler \\
+Cardinality/capacity & one producer, one consumer; $C$ slots & one producer, one consumer; $C$ events plus one sentinel \\
+Empty/full & distinguished empty slot; try-operation returns false & successor null means empty; unavailable recycled node means full \\
+Allocation/order & fixed ring and common event pool & fixed, line-aligned arena; sentinel and supply order follow a frozen permutation of $C+1$ nodes \\
+Publication/reuse & release-publish and acquire-observe slot; circular reuse & release-publish and acquire-observe link; old sentinel returns through release/acquire recycler handoff \\
+Timed path & deterministic record-index lookup, slot enqueue/dequeue, index/payload loads, private checksum update & deterministic record-index lookup, recycler obtain/return, node initialization, link/unlink, index/payload loads, private checksum update \\
+Primary interpretation & complete ring package & complete linked-plus-recycler package; pointer-dependence interpretation requires the address-pattern gate \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A successful acquire finds the FIFO head. The producer can still encounter a full queue if the consumer pauses after that acquire in a full instance. Under the proposed strict bounded-FIFO interpretation, removal takes effect when the consumer releases the capacity: the ring clears the occupied slot; the linked consumer publishes the old sentinel to the recycler after advancing the head. In the pause example a producer can return full before that release, and the same consumer cannot start a second dequeue in the meantime. Section~\ref{sec:correctness} states what must be proved for every interleaving before using this interpretation in confirmation.
+
+Both packages transfer a pointer to the same one-cache-line event record.  A common pool of $C$ records and a frozen event-order permutation are reused across paired package and prefetch runs.  Each record contains an immutable index, one fixed aligned 64-bit payload word, and inert padding; the producer never rewrites a record during Stage~A.  After dequeue, the consumer reads both fields, applies one frozen branch-free fixed-instruction integer-mixing operation to its private 64-bit rolling checksum, and records $f_i$ after the update.  The mixing operation is identical for all packages, allocates no memory, and is selected before pilot; generated-code inspection and the post-run checksum establish that the loads and update remain present without volatile, atomic, or mutable record fields.  The linked arena is a single virtually contiguous, producer-home allocation of $C+1$ integral-cache-line nodes.  The initial sentinel and recycler order follow the permutation in Section~\ref{sec:problem}; the recycler is FIFO, so zero-loss execution repeats the same cycle.  The node arena, event pool, and their mappings persist across paired hardware and software treatments within a temporal block.  No record ownership handoff, event-record recycling, mutable payload preparation, allocation, random-number generation, permutation, or sorting occurs during the measured horizon.
+
+The producer publishes the ring pointer with a release store; the consumer acquires the pointer and release-clears the slot. In the linked package the producer acquires a recycler node, release-clears its recycler slot, initializes its exclusively owned successor link to null with a relaxed store, and release-links the node through the old tail. The consumer acquires the successor and release-publishes the old sentinel to the recycler after its last access. The cursors are ordinary thread-owned fields. Event records are immutable throughout the run. The proposed refinement must justify these orderings under the language model. Stage~C covers other orderings and mutable-record ownership.
+
+\subsection{Frozen Stage A data placement and working sets}
+\label{sec:stage-a-placement}
+
+Table~\ref{tab:numa-policy} gives the common Stage~A data-home and first-touch policy for the two packages.  Shared queue storage, the linked arena and recycler, and the event-record pool reside on the producer's NUMA node.  Producer-private timing/sample storage is producer-local and consumer-private timing/sample storage is consumer-local.  Alternative consumer-local, interleaved, replicated, migrated, or huge-page data policies are Stage~C treatments.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Mandatory Stage~A allocation and first-touch policy.}
+\label{tab:numa-policy}
+\begin{tabularx}{\linewidth}{@{}p{3.0cm}p{3.0cm}p{3.0cm}X@{}}
+\toprule
+Structure & Stage A data home (ours) & First-touch responsibility & Verification \\
+\midrule
+Ring slots/control & producer NUMA node & producer initializes every page before warm-up & page-node map before, monitored during, and checked after run \\
+Linked arena/recycler & producer NUMA node & producer initializes nodes and recycler pages in frozen order & same, plus node-map and delta checksums \\
+Event-record pool & producer NUMA node & producer initializes every record page; consumer work does not migrate pages & same map and event-delta checksum for paired packages \\
+Producer-private samples & producer NUMA node & producer & allocation node and page residency \\
+Consumer-private samples & consumer NUMA node & consumer & allocation node and page residency \\
+Arrival schedule/manifest & producer node; immutable & producer for schedule, control thread for manifest & generation, checksum, and I/O outside measurement; deadline reads are common driver work \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Near placement uses distinct non-SMT cores in the same NUMA node and the closest LLC-sharing domain.  Far placement keeps all shared data producer-local and pins the consumer to a different NUMA node.  A platform without both placements is ineligible for confirmatory RQ2; a single-NUMA cross-LLC case may be reported only in Stage~C.  A documented operating-system mechanism verifies allocation nodes before the run, monitors migration or residency changes during it without touching hot lines, and rechecks them afterward.  Any mismatch invalidates the run.
+
+Let $F_q(C;P)$ be the measured shared hot footprint for package $q$ at common logical queue/event-pool capacity $C$, including slots or nodes, recycler where applicable, event records, padding, and allocation rounding.  In general $F_R(C;P)\ne F_L(C;P)$; package-specific metadata and the linked recycler are deliberately retained, and the design makes no byte-for-byte footprint-matching claim.  Private sample buffers and immutable manifests are reported separately.  Let $K_2(P)$ be the smaller usable L2 capacity of the selected producer and consumer, and let $K_{\mathrm{home}}(P)$ be the usable capacity of the single producer-home LLC domain after documented sharing.  Both placements count the producer's home LLC alone. The near consumer shares it; the far consumer uses a different LLC.
+
+For each placement, capacities are resolved independently by the following common-logical-capacity rules; both package footprints must satisfy the same frozen residency-class criterion:
+\begin{itemize}
+  \item \textbf{L2-resident:} largest power-of-two $C$ for which $4B<F_q(C;P)\leq0.5K_2(P)$ for both packages;
+  \item \textbf{LLC-resident:} largest $C$ for which $2K_2(P)<F_q(C;P)\leq0.5K_{\mathrm{home}}(P)$ for both packages;
+  \item \textbf{beyond LLC:} smallest $C$ for which $F_q(C;P)\geq2K_{\mathrm{home}}(P)$ for both packages.
+\end{itemize}
+Here $B$ is measured line size.  A platform is ineligible if a common logical capacity does not exist.  Matching residency class guarantees neither equal footprints nor a hit in the named cache.
+
+\subsection{Prefetch treatments, cells, and feasibility}
+\label{sec:stage-a}
+
+Table~\ref{tab:prefetch-sites} fixes every Stage~A hint target.  ``Retaining'' means the platform's documented temporal/local-cache form; exact instruction semantics are recorded rather than assumed portable.  Ring policies $R1$ and $R2$ bundle the producer and consumer hints. Attributing an effect to either worker requires a separately declared exploratory experiment in which hints are enabled on that worker alone.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Stage~A software-prefetch sites and target semantics.}
+\label{tab:prefetch-sites}
+\begin{tabularx}{\linewidth}{@{}p{1.5cm}p{2.0cm}p{2.7cm}p{2.7cm}X@{}}
+\toprule
+Package (ours) & Worker & Target & Hint form & Platform-conditioned rule \\
+\midrule
+$R1,R2$ & producer & future ring slot cache line & write-intent, retaining & if unavailable, read-oriented retaining fallback is named and analyzed as a distinct platform form \\
+$R1,R2$ & consumer & future ring slot cache line & read-oriented, retaining & same resolved distance as producer \\
+$L1$ & consumer & immediate successor node-header line & read-oriented, retaining & issued only after acquiring successor address \\
+All & both & event record and payload & no Stage~A hint & identical deterministic event stream remains a control \\
+Linked & both & recycler storage & no Stage~A hint & recycler effects remain part of the package \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For pointer-size slot $b_s$, ring one-line distance is $d_1=\lceil B/b_s\rceil$.  A treatment-blind ring-off calibration separately measures producer and consumer slot-demand latency and issue interval.  Let $\ell^{*}$ be the larger of the two frozen conservative latency summaries and $c^{*}$ the smaller of the two frozen conservative issue-interval summaries.  The latency-matched distance, rounded upward to a whole cache-line distance, is
+\begin{equation}
+d_2=\min\!\left(\left\lfloor\frac{C}{4d_1}\right\rfloor d_1,
+\max\!\left(2d_1,\left\lceil\frac{\ell^{*}}{c^{*}d_1}\right\rceil d_1\right)\right).
+\end{equation}
+The calibration is repeated separately for every platform, placement, and working-set capacity for which these quantities differ; the same frozen $d_2$ is used by producer and consumer in $R2$.  A feasible $R2$ requires $\lfloor C/(4d_1)\rfloor\geq2$, equivalently $C\geq8d_1$. Cap multipliers zero and one both require a pre-freeze capacity revision consistent with the residency class or an ineligible cell/platform. With $d_1=8$ slots, $C=16$ permits zero lines and $C=32$ permits one; neither qualifies. The D532 calibration rounded the raw one- or two-slot lead to one line in all six placement/class contexts. The two-line floor therefore determined $R2$ everywhere: 16 slots versus eight for $R1$.  No confirmatory outcome influences distance selection.  Linked lookahead ends at the acquired successor.
+
+Hardware state $H0$ is the platform default and $H1$ one documented changed state.  Readback and separate regular/pointer behavioral probes must distinguish them; the paper names controlled, unchanged, and unknown engines and never generalizes a partial change to ``prefetch off.''  On platform $m$, each temporal block $b$ has two distinct hardware whole plots keyed by $(m,b,H0)$ and $(m,b,H1)$. Their 90 runs apiece share a treatment assignment within the plot.  Its order is counterbalanced across temporal blocks, and the 90 package/placement/working-set/load cells are randomized within each state.  Paired seed families fix arrival, node, and event orders.
+
+Service-rate calibration uses the same queue implementation, consumer action, placement, capacity, working-set class, hardware state, and software policy as its Stage~A cell, but a continuously ready producer and fixed-duration independent calibration runs are used only to estimate transfer capacity.  The response is run-level consumed-event throughput.  For every required package/state/context let $\mu_{\mathrm{cell}}$ be its one-sided 95\% lower confidence bound over independent calibration runs, and define $\mu_{\mathrm{ref}}=\min\mu_{\mathrm{cell}}$ over all valid required cells.  Candidate open-loop loads are $\{0.25,0.50,0.75\}\mu_{\mathrm{ref}}$ and undergo a separate matrix-level zero-loss feasibility probe.  Before confirmation, a treatment-blind record freezes the per-cell full-probability estimator, simultaneous confidence level, dependence treatment, minimum acceptable whole-matrix completion probability $\pi_{\mathrm{matrix}}$, and global load-reduction rule.  For a fixed platform, let $c=(P,W,A)$ index 18 contexts and $z=(g,h,c)$ index the 180 complete cells. Let $n_{bz}$ be the sealed number of scheduled offers in cell $z$ of block $b$ and set $E_z=\sum_b n_{bz}$. A predeclared upper bound for each block/cell count may replace that count when schedules are unopened. Specify the covered set of blocks and include authorized replacement exposure if the guarantee covers those attempts. A single observed cell count multiplied by the number of blocks need not bound this sum. Given simultaneous per-offer upper bounds $p_z^U$ valid for the covered schedules and assignments, the union bound gives
+\begin{equation}
+P_L(\hbox{no full in Stage A})=\max\!\left(0,1-\sum_{z} E_z p^U_z\right).
+\label{eq:matrix-zero-loss}
+\end{equation}
+For the original complete blocks the gate covers $180R_{\mathrm{total}}$ runs. Dependence among offers is allowed. Admission requires $P_L\geq\pi_{\mathrm{matrix}}$ under the frozen simultaneous-bound procedure; zero observed pilot drops alone cannot establish that inequality.  If Eq.~\ref{eq:matrix-zero-loss} is insufficient, all loads are reduced by the frozen rule, capacity is revised, the platform is declared infeasible, or confirmation remains unresolved.  Strict confirmatory zero loss is unchanged: no nonzero threshold, cell-specific rate, confirmatory tuning, or repeat after a correctly reconciled full outcome is permitted.  Calibration duration, repetitions, capacities, confidence method and $\pi_{\mathrm{matrix}}$ belong to the confirmatory freeze. The D532 design instead used the Q16b observed minimum of 1,670,571 events/s with global scale one: the three nominal rates were $1{,}670{,}571/4$, $1{,}670{,}571/2$ and $5{,}011{,}713/4$ events/s. D389 registered these descriptive rates without an advance matrix-completion guarantee. The separate D532 exploratory plan stopped collection at the first observed measurement loss and retained that capture.  Five packages, two hardware states, two placements, three working-set residency classes, and three loads give
+\begin{equation}
+5\times2\times2\times3\times3=180\ \text{cells per complete block and platform}.
+\end{equation}
+
+The historical design required a margin freeze before pilot sizing. The later implementation registered the research margin $\delta_{*}=\ln(1.05)$; its scope is research precision, independent of application costs. For a separately authorized confirmation, pilot data would estimate covariance and max-$T$ critical values separately for the seven H1 contrasts and twenty H2 contrasts.  $R_{H1}$ and $R_{H2}$ are the respective smallest complete-block counts of at least 20 whose largest prospective within-family simultaneous half-width is at most $\delta_{*}/2$, and $R_{12}=\max(R_{H1},R_{H2})$.  There is no combined 27-contrast max-$T$ family.  A ceiling of 30 is a Stage~A go/no-go boundary for each requirement: if either exceeds it, H1/H2 do not start until the design, bound, or available budget is revised without seeing treatment outcomes.  The resulting $180R_{12}$ runs fall within a 3,600--5,400 planning envelope only if the frozen bound and both pilot precision rules pass; that range is not a final count in this pre-freeze draft.  H3 can require more blocks for training and validation (Section~\ref{sec:h3-validation}).
+
+There is one common pool of complete confirmatory Stage~A blocks.  Before execution, each block receives one immutable role: \texttt{H3\_TRAIN}, \texttt{H3\_VALIDATION}, or \texttt{H1H2\_SUPPLEMENTAL}.  Train, validation, and supplemental blocks occupy role-specific subspaces of one common Stage~A block namespace; there is no separate H1--H2 confirmatory namespace.  All complete blocks may eventually enter H1/H2, but H1/H2 outcomes remain inaccessible until training has been opened, selected candidates and the selection-record checksum have been frozen, and validation has been unsealed and evaluated.  If $R_{12}>R_{\mathrm{train}}+R_{\mathrm{val}}$, the difference is supplemental; otherwise the training and validation blocks cover the planned H1/H2 count. H1/H2 may use the common pool only after a complete validation evaluation is sealed and the custodian authorizes release under Section~\ref{sec:h3-validation}.  Thus $R_{\mathrm{total}}=\max(R_{12},R_{\mathrm{train}}+R_{\mathrm{val}})$ and $N_{\mathrm{runs}}=180R_{\mathrm{total}}$ per platform.
+
+Before Stage~A, the pilot freezes the parameterized wall-clock estimate
+\begin{equation}
+T_{\mathrm{platform}}^{(s)}=N_{\mathrm{runs}}^{(s)}
+\left(T_{\mathrm{setup}}+T_{\mathrm{warmup}}+T_{\mathrm{measurement}}+
+T_{\mathrm{drain}}+T_{\mathrm{recovery}}\right)+T_{\mathrm{state\ changes}}^{(s)}
+\label{eq:duration-model}
+\end{equation}
+for each study component $s$: pilot/calibration, H1/H2 primary runs, additional H3 blocks, matched counter runs, Stage~B, and Stage~C.  A documented stand-budget review is a go/no-go gate.  Optional counter groups and Stages B/C are narrowed first if the budget is exceeded.  All confirmatory cells remain. Narrow an infeasible H3 before collecting outcomes or report it as exploratory.
+
+\subsection{Platform and open-loop run controls}
+\label{sec:run-controls}
+
+Each platform record includes processor model, stepping, microcode, sockets, physical cores, SMT, frequency/power policy, cache and NUMA topology, line size, memory population, operating system/kernel, compiler/library, full flags, base-page policy, and relevant firmware settings.  Affinity, actual CPU, data home, frequency, temperature, migrations, interrupts, and context switches are verified or observed.  Recheck state and behavior at each whole-plot boundary.
+
+Pilot, calibration, confirmatory, diagnostic, and exploratory identifiers occupy disjoint namespaces.  Warm-up has its own seed namespace and never enters pilot or confirmatory inference.  It uses the same queue/software package, hardware-prefetch state, placement, persistent arena mappings, and consumer action as the following measured run.  If $h_{\max}$ is the largest valid pilot tail-indicator correlation horizon in event lags and $\rho_{\min}$ is the slowest valid pilot accepted-event rate in events per unit time, then $\tau_{\mathrm{corr}}=h_{\max}/\rho_{\min}$ has units of time.  Warm-up lasts at least $\max(5\ \mathrm{s},10\tau_{\mathrm{corr}})$.
+
+At the end of warm-up, the driver stops creating warm-up arrivals, drains the queue, and stops both workers at a barrier while retaining every allocated and first-touched arena and mapping.  A deterministic logical reset restores ring slots empty with both cursors zero; linked sentinel $\pi_0$ with recycler entries $\pi_1,\ldots,\pi_C$ in frozen order; event-order position, run counters, and sample indices zero; occupancy zero; and no accepted warm-up event present.  Reset performs no reallocation, remapping, regeneration, or broad payload retouch.  Both workers then synchronize at a start barrier and derive measurement $t_0$ from the frozen clock protocol.  Hardware-prefetch and cache history are not explicitly cleared: this is a controlled warm-start with deterministic logical reset.  Whole-plot counterbalancing, persistent paired mappings, identical reset logic, and a separately frozen recovery interval control carryover.  Measurement address/checksum reports begin at this origin and exclude warm-up activity.  The pilot freezes one applicable measurement horizon before confirmation; no run is shortened, extended, or repeated after inspecting treatment-dependent effective count.
+
+The producer waits for each pre-generated deadline in a tight clock-poll loop using the platform's non-sleeping processor-relax hint and never calls sleep, yield, or a scheduler API in Stage~A.  The consumer repeatedly invokes \texttt{try-dequeue}; an empty result executes the same relax hint and immediately retries, without adaptive backoff.  One shared driver is specialized before measurement so queue selection introduces neither virtual dispatch nor treatment-dependent hot-path branches; generated machine code is inspected for every package.  After attempting all scheduled arrivals, the producer release-publishes an \texttt{arrivals\_finished} flag on a control cache line separate from queue metadata.  The consumer continues until it acquire-observes the flag and the queue is empty, completes drain, and exits.  All control fields occupy cache lines separate from hot queue metadata.
+
+All arrivals, node order, and event-record order are generated before the run, and event records are initialized and checksummed before warm-up.  A late producer retains $a_i$ and attempts overdue events in order.  Stage~A admission includes logical-arrival handling, deterministic pointer/index lookup, and enqueue work; it contains no mutable payload preparation.  The manifest reconciles offered, attempted, accepted, full, consumed, and final occupancy counts and records producer accepted/drop indices, consumer-observed record indices, lateness, node/event delta checksums, and maximum occupancy.  Exact reconciliation and correctness remain run-validity requirements.  A correctly counted full return remains in the run, while $N_{\mathrm{full}}>0$ marks that required cell outside the strict zero-loss regime and blocks each confirmatory contrast that depends on it.
+
+\subsection{Timing and diagnostic counters}
+
+The clock must be monotonic across selected cores, have stable conversion, and pass skew, drift, resolution, serialization, and read-cost gates.  Timestamp boundaries prevent compiler movement without strengthening queue order.  Boundary overhead is calibrated as a distribution; corrected and uncorrected values are retained.  Every pilot, calibration, and confirmatory Stage~A latency run writes ordered per-event observations to preallocated producer-private and consumer-private buffers.  Every row carries run identity.  Producer rows contain logical sequence, record index, $a_i,b_i,c_i,u_i,e_i$, attempted and accepted/full status, and, only when accepted, $p_i$ and accepted ordinal. In the implemented clock policy the producer reads $p_i$ immediately before the release store publishing the slot pointer or successor link. The consumer reads $d_i$ immediately after the acquire load observes a nonempty slot or nonnull successor, before capacity release. A pause in either gap can change the recorded subinterval. The hook-to-hook quantity $d_i-p_i$ includes that bracketing time. It does not measure elapsed time to capacity release. The intermediate reads cancel in $f_i-a_i$. A successful call can start at $v_i<p_i$; its service interval can straddle publication. Only the final consumer action lies wholly within delivery.  Consumer rows contain consumed ordinal, observed record index, $v_i,d_i,r_i,f_i$.  After the run, within a run the $k$th consumer row must match the $k$th \emph{accepted} producer row in FIFO order, timestamp ordering and every equation in Section~\ref{sec:problem} must hold, and only then is latency computed.  A join audit is retained whether it passes or fails; successful joined rows additionally retain source-row ordinals and all derived intervals.  A full row retains its attempt boundaries but has no accepted ordinal, consumer row, or latency.
+
+The row schema is logical rather than physical.  A small envelope records logical-schema and physical-format IDs, encoding, integer time unit, endianness, compression, row and byte counts, immutable order, SHA-256, an external artifact reference, and the phase/integrity reference; inline JSON rows are test-only.  Let $N_s$ and $N_a$ be scheduled and accepted rows and $b_P,b_C,b_J$ the later-frozen physical row sizes.  The measured buffer satisfies $B_{\mathrm{hot}}\geq N_sb_P+N_ab_C$, conservatively $N_s(b_P+b_C)$, while $N_a\geq N_{\mathrm{eff}}\geq200{,}000$ is necessary for an estimable primary tail.  Across $180R_{\mathrm{total}}$ runs, durable and temporary storage is budgeted symbolically from these row counts, physical sizes, joined rows, and frozen copy multipliers.  Compression occurs only after measurement and receives no credit in the hot-buffer bound.  Raw rows become immutable after sealing.  Histograms, CCDFs, and quantiles are derived artifacts and never replace the primary ordered data.  Counter-only diagnostic runs may use smaller products only when the corresponding primary latency run exists and the diagnostic contract requires no ordered event analysis.  Compute percentiles, allocate memory, format output and perform file I/O only outside the measurement loop.
+
+Primary latency runs collect only validity metadata.  Matched diagnostic runs use the same cell and seeds but may add timing boundaries for deterministic immutable-record pointer lookup and, for the linked package, recycler obtain, node initialization, link publication, unlink/head advance, and recycler return.  There is no Stage~A event-record obtain/return boundary.  Those diagnostics are never enabled in a primary run.  Counter groups cover demand fills, prefetch requests/use where exposed, stalls and memory-level parallelism, coherence transfer, local/remote traffic, and disturbances; Stage~B adds CAS and scan diagnostics.  Queue metadata, linked recycler, and event-record address ranges are separated in address filters or sampling attribution where the platform permits.  Each event's encoding, domain, multiplexing, skid, and limitation are recorded.  Diagnostic associations cannot replace randomized end-to-end contrasts.
+
+\subsection{Statistical protocol and exact contrasts}
+\label{sec:analysis}
+
+Each complete run contributes one response. Complete temporal blocks are the resampling units within platform. This inference requires exchangeability of those blocks, with independent block replication or an approved justification for the sampling scheme; runs within a block share seeds, time and hardware whole plots.  Event observations estimate its quantile by Eq.~\ref{eq:empirical-quantile} but are not independent replications and are never pooled across runs.  The proposed simultaneous intervals target nominal 95\% coverage under the stated block assumptions.  Differential tail amplification relative to the median is
+\begin{equation}
+\Delta_{\mathrm{tail}}=
+\log\!\frac{\widehat Q_{0.999,t}}{\widehat Q_{0.999,0}}-
+\log\!\frac{\widehat Q_{0.50,t}}{\widehat Q_{0.50,0}},
+\end{equation}
+from run summaries for treatment $t$ and its predeclared within-contrast baseline $0$.
+
+For compact definitions let $\Delta_H(g,c)=\bar Y_{g,H1,c}-\bar Y_{g,H0,c}$ and $E_H(c)=|\mathcal G|^{-1}\sum_{g\in\mathcal G}\Delta_H(g,c)$.  $E_{R1}$, $E_{R2}$, and $E_{L1}$ are defined in Section~\ref{sec:hypotheses}.  Angle brackets denote equal weighting over the named nuisance axes.  Every row of Tables~\ref{tab:h1-contrasts} and~\ref{tab:h2-contrasts} is two-sided, uses bounds $[-\delta_{*},\delta_{*}]$, and belongs respectively to the H1 or H2 max-$T$ multiplicity family; no direction is predicted.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{2.25cm}p{5.2cm}p{3.0cm}p{3.3cm}@{}}
+\caption{H1 contrasts and their definitions. The brackets $\langle\cdot\rangle_c$ denote the average over all placement, working-set and load cells.}\label{tab:h1-contrasts}\\
+\toprule
+Contrast (ours) & Mathematical definition & Fixed/averaged factors & Interpretation \\
+\midrule
+\endfirsthead
+\toprule
+Contrast (ours) & Mathematical definition & Fixed/averaged factors & Interpretation \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+H1-SW-R1 & $\langle E_{R1}(c)-E_{L1}(c)\rangle_c$ & SW within family; average $H,P,W,A$ & one-line ring versus linked one-hop effect modification \\
+H1-SW-R2 & $\langle E_{R2}(c)-E_{L1}(c)\rangle_c$ & SW within family; average $H,P,W,A$ & latency-matched ring versus linked one-hop effect modification \\
+H1-HQ & $\langle\Delta_H(L0,c)-\Delta_H(R0,c)\rangle_c$ & SW off; average $P,W,A$ & queue modification of hardware effect \\
+H1-HS-R1 & $\langle\Delta_H(R1,c)-\Delta_H(R0,c)\rangle_c$ & ring; average $P,W,A$ & hardware modification of ring one-line effect \\
+H1-HS-R2 & $\langle\Delta_H(R2,c)-\Delta_H(R0,c)\rangle_c$ & ring; average $P,W,A$ & hardware modification of ring latency-matched effect \\
+H1-HS-L1 & $\langle\Delta_H(L1,c)-\Delta_H(L0,c)\rangle_c$ & linked; average $P,W,A$ & hardware modification of linked one-hop effect \\
+H1-R12 & $\langle E_{R2}(c)-E_{R1}(c)\rangle_c$ & ring; average $H,P,W,A$ & difference between positive ring lookaheads \\
+\end{longtable}
+\endgroup
+
+Define five context operators: $D_P(e)=\langle e(\mathrm{far},W,A)-e(\mathrm{near},W,A)\rangle_{W,A}$; $D_{W12}(e)=\langle e(P,\mathrm{LLC},A)-e(P,\mathrm{L2},A)\rangle_{P,A}$; $D_{W23}(e)=\langle e(P,\mathrm{beyond},A)-e(P,\mathrm{LLC},A)\rangle_{P,A}$; $D_{A12}(e)=\langle e(P,W,0.50)-e(P,W,0.25)\rangle_{P,W}$; and $D_{A23}(e)=\langle e(P,W,0.75)-e(P,W,0.50)\rangle_{P,W}$.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{2.3cm}p{3.0cm}p{3.4cm}p{5.0cm}@{}}
+\caption{The twenty exact H2 contrasts. Hardware effects average the five packages; software effects average $H0/H1$. The two context axes not named by an operator are equal-weight averaged.}\label{tab:h2-contrasts}\\
+\toprule
+Contrast (ours) & Definition & Package/treatment & Context interpretation \\
+\midrule
+\endfirsthead
+\toprule
+Contrast (ours) & Definition & Package/treatment & Context interpretation \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+H2-P-H & $D_P(E_H)$ & changed--default, average $\mathcal G$ & hardware effect, far versus near \\
+H2-P-R1 & $D_P(E_{R1})$ & ring one-line--off, average $H$ & software effect, far versus near \\
+H2-P-R2 & $D_P(E_{R2})$ & ring matched--off, average $H$ & software effect, far versus near \\
+H2-P-L1 & $D_P(E_{L1})$ & linked one-hop--off, average $H$ & software effect, far versus near \\
+H2-W12-H & $D_{W12}(E_H)$ & changed--default, average $\mathcal G$ & hardware effect, LLC versus L2 \\
+H2-W12-R1 & $D_{W12}(E_{R1})$ & ring one-line--off, average $H$ & software effect, LLC versus L2 \\
+H2-W12-R2 & $D_{W12}(E_{R2})$ & ring matched--off, average $H$ & software effect, LLC versus L2 \\
+H2-W12-L1 & $D_{W12}(E_{L1})$ & linked one-hop--off, average $H$ & software effect, LLC versus L2 \\
+H2-W23-H & $D_{W23}(E_H)$ & changed--default, average $\mathcal G$ & hardware effect, beyond versus LLC \\
+H2-W23-R1 & $D_{W23}(E_{R1})$ & ring one-line--off, average $H$ & software effect, beyond versus LLC \\
+H2-W23-R2 & $D_{W23}(E_{R2})$ & ring matched--off, average $H$ & software effect, beyond versus LLC \\
+H2-W23-L1 & $D_{W23}(E_{L1})$ & linked one-hop--off, average $H$ & software effect, beyond versus LLC \\
+H2-A12-H & $D_{A12}(E_H)$ & changed--default, average $\mathcal G$ & hardware effect, 0.50 versus 0.25 load \\
+H2-A12-R1 & $D_{A12}(E_{R1})$ & ring one-line--off, average $H$ & software effect, 0.50 versus 0.25 load \\
+H2-A12-R2 & $D_{A12}(E_{R2})$ & ring matched--off, average $H$ & software effect, 0.50 versus 0.25 load \\
+H2-A12-L1 & $D_{A12}(E_{L1})$ & linked one-hop--off, average $H$ & software effect, 0.50 versus 0.25 load \\
+H2-A23-H & $D_{A23}(E_H)$ & changed--default, average $\mathcal G$ & hardware effect, 0.75 versus 0.50 load \\
+H2-A23-R1 & $D_{A23}(E_{R1})$ & ring one-line--off, average $H$ & software effect, 0.75 versus 0.50 load \\
+H2-A23-R2 & $D_{A23}(E_{R2})$ & ring matched--off, average $H$ & software effect, 0.75 versus 0.50 load \\
+H2-A23-L1 & $D_{A23}(E_{L1})$ & linked one-hop--off, average $H$ & software effect, 0.75 versus 0.50 load \\
+\end{longtable}
+\endgroup
+
+H1 and H2 use separate standardized complete-block bootstrap max-$T$ procedures.  The bootstrap replicate count $B_{\mathrm{boot}}$ and random seed are frozen before confirmatory analysis.  For either frozen family, let $\widehat{\mathbf C}$ be the original fitted contrast vector.  The procedure is:
+\begin{enumerate}[leftmargin=1.5em]
+  \item For each $b=1,\ldots,B_{\mathrm{boot}}$, sample complete blocks within platform with replacement. Retain both whole plots, all cells and the paired arrival, node and event seeds in every block drawn.
+  \item Refit the frozen model to the sampled blocks and save its complete contrast vector $\widehat{\mathbf C}^{(b)}$. Retain the same cells, model coefficients and contrasts in every replicate.
+  \item Estimate $\widehat\Sigma_C$ as the sample covariance of the $B_{\mathrm{boot}}$ contrast vectors and set $\widehat s_j=\sqrt{(\widehat\Sigma_C)_{jj}}$.
+  \item Form $T^{(b)}=\max_j|\widehat C_j^{(b)}-\widehat C_j|/\widehat s_j$ and let $c_{0.95}$ be its empirical 95th percentile.
+  \item Report $\widehat C_j\pm c_{0.95}\widehat s_j$ for every member of the family.  Practical equivalence requires both endpoints of the adjusted confidence interval to lie within the prespecified bounds $[-\delta_{*},\delta_{*}]$.
+\end{enumerate}
+The following whole-family disposition is proposed for sizing and inference. Record the status of each required component before forming any maximum. A missing, invalid, out-of-regime or effective-tail-inestimable required input, a failed refit, a nonfinite estimate or a nonpositive or nonfinite required standard error leaves that family unresolved. Preserve the affected IDs and reason. Issue no count from an unusable sizing family and no simultaneous intervals or decision from an unusable inference family. Keep every member in the registry; omitting a coordinate or failed replicate would change the calibration. A singular covariance with finite positive diagonals is admissible here because only the diagonals enter the standardization. The seven- and twenty-member families are checked separately, subject to the common access gate.
+
+This standardization is the only variance layer in primary H1/H2 intervals.  Ordinary intervals and Holm-adjusted $p$-values are not described as simultaneous.
+
+The event-level moving-block analysis is not nested inside primary contrast bootstraps.  The event dependence estimates inform measurement duration; event blocks support stability checks of Eq.~\ref{eq:empirical-quantile}.  D532 used the exact D346 convention, implemented as \texttt{D402-QHCB8-TAIL-EXACT-v1}. For $N$ accepted latencies in their joined FIFO order and $p=0.999$ or $0.9999$, let $I_i=\mathbf1\{L_i^{\mathrm{obs}}>\widehat Q_{p,r}\}$ and $\bar I=N^{-1}\sum_{i=1}^{N} I_i$. Ties at the empirical quantile have indicator zero. Compute, for $0\leq k<N$,
+\[
+ \gamma_k=\frac1N\sum_{i=1}^{N-k}(I_i-\bar I)(I_{i+k}-\bar I),
+ \qquad \rho_k=\gamma_k/\gamma_0 .
+\]
+An empty series or zero indicator variance leaves dependence undefined. Form the complete observed pairs $G_j=\rho_{2j}+\rho_{2j+1}$ starting at $j=0$. Stop before the first nonpositive pair and set $\tau_{\rm raw}=-1+2\sum G_j$ over the preceding positive pairs. An absent stopping pair or a nonpositive $\tau_{\rm raw}$ leaves the effective count unresolved. Otherwise $N_{\rm eff}(p,r)=N/\max(1,\tau_{\rm raw})$; exact rational comparisons determine each gate. The primary and secondary tails use their own indicators.
+
+Separately, the correlation horizon is the first observed lag $h\geq1$ starting ten consecutive values with $|\rho_k|<1.96/\sqrt{N}$. An absent ten-lag window leaves this horizon unresolved even if the positive-sequence count exists. The reference event-block length is twice the largest valid pilot horizon. Primary \pctl{99.9} requires $N_{\mathrm{eff}}\geq200{,}000$; \pctl{99.99} requires $N_{\mathrm{eff}}\geq2{,}000{,}000$.  The horizon is frozen from treatment-blind pilot data and applied unchanged to the applicable confirmatory runs.  A genuine, correctly recorded $N_{\mathrm{eff}}<200{,}000$ is retained, not extended or repeated, and fails the effective-tail estimability gate; its cell and every dependent confirmatory contrast are non-estimable.  Insufficient effective count for \pctl{99.99} suppresses only that secondary estimate.  Only actual sample loss, buffer overflow, process interruption, corrupt output, or another correctness/measurement failure may invalidate a run.  A correctly reconciled full return, genuine low effective count, and an extreme valid latency are never exclusion reasons.  Sensitivity checks reinstate disturbance-only exclusions, assess stability of the run quantiles, report uncorrected timestamps and repeat the analysis at half and twice the reference event-block length.
+
+\subsection{H3 training and validation gate}
+\label{sec:h3-validation}
+
+H3 uses the preassigned \texttt{H3\_TRAIN} and \texttt{H3\_VALIDATION} role subspaces of the common Stage~A block namespace and the frozen candidate order
+\begin{equation}
+\begin{split}
+&(R0,H0),(R0,H1),(R1,H0),(R1,H1),(R2,H0),\\
+&(R2,H1),(L0,H0),(L0,H1),(L1,H0),(L1,H1).
+\end{split}
+\label{eq:h3-order}
+\end{equation}
+This is package-first lexicographic order using the declared $\mathcal G$ order and $H0<H1$.  Selection is performed independently for each of the six $A=0.50$ contexts.  For candidate $k$ and context $c$, training computes
+\begin{equation}
+\widehat\mu_{k,c}^{\mathrm{train}}=
+\frac{1}{R_{\mathrm{train}}}\sum_{b\in\mathcal B_{\mathrm{train}}}Y_{kcb}.
+\label{eq:h3-training}
+\end{equation}
+It selects the smallest $\widehat\mu_{k,c}^{\mathrm{train}}$ and uses Eq.~\ref{eq:h3-order} for an exact numerical tie.  Because $Y$ is the natural logarithm of the run quantile divided by $1\,\mathrm{ps}$, this minimizes the geometric mean of the run-level \pctl{99.9} estimates.  Validation data, adaptive features, counters, and treatment-dependent removal are not used.  A missing, invalid, zero-loss-regime-failed, or effective-tail-inestimable required training cell makes confirmatory H3 unresolved; no value is imputed and no candidate is removed.
+
+$R_{\mathrm{train}}$ is at least 12 and is sized before selection from all $\binom{10}{2}=45$ unordered candidate differences in each of six contexts, or 270 prospective differences.  It is the smallest full-rank count whose largest prospective standard error over that complete set is no larger than $\delta_{*}/2$.  $R_{\mathrm{val}}$ is at least 8 and is sized before selection from all $6\times10\times9=540$ ordered candidate-minus-alternative comparisons.  It is the smallest count whose largest one-sided max-$T$ simultaneous half-width over that complete family is no larger than $\delta_{*}/2$.  Both calculations use blinded pilot covariance, the frozen candidate set, and the frozen $\delta_{*}$ without training-effect or validation-outcome access.  Validation is not resized after selection; only the resulting 54 selected-minus-alternative comparisons are reported.  The sum of the counts is not capped at 30 merely because H1/H2 are.  A registered margin alone does not determine either count. Confirmation requires usable, positive scales for both sizing families.
+
+Freeze the six context keys, candidate order, block roles, precision records, seeds and estimator versions before opening training. The custodian keeps all validation outcomes sealed. A successful selection record identifies one candidate per context and hashes the training inputs. Proposed failure disposition: if any required training cell is unavailable, invalid, outside regime or inestimable, record a terminal unresolved training outcome against the training hashes. Keep validation sealed and H1/H2 access blocked for this confirmatory pool. No selection, substitute candidate or unseal record is produced. Any future design requires separate prospective review.
+
+For a successful selection, the validation custodian links the selection hash, validation namespace, artifact hashes and authorized block IDs in the transition from \texttt{SELECTION\_FROZEN} to \texttt{VALIDATION\_UNSEALED}. On each complete validation block $b$, form $D_{jcb}=Y_{\mathrm{selected}(c),cb}-Y_{jcb}$ for each of the nine alternatives $j$ in context $c$. Let $\widehat D_{jc}$ be its validation-block mean. Conditional on the frozen training record, resample entire validation blocks within platform with the same draw for all 54 coordinates. Compute $\widehat D_{jc}^{(u)}$ for each draw, using the fixed bootstrap sample standard deviation $\widehat s_{jc}$ for its coordinate throughout the validation procedure.
+
+The proposed one-sided root for an upper bound is
+\[
+ T_{\rm up}^{(u)}
+    =\max_{j,c}\frac{\widehat D_{jc}-\widehat D_{jc}^{(u)}}{\widehat s_{jc}},
+ \qquad U_{jc}=\widehat D_{jc}+c_{.95,\rm up}\widehat s_{jc}.
+\]
+Here $c_{.95,\rm up}$ is the inverse empirical-CDF 95th percentile of the signed maxima. Coverage requires the maximum of $(D_{jc}-\widehat D_{jc})/\widehat s_{jc}$ to be at most the critical value. Replacing population by estimate and estimate by resample gives the displayed sign. The historical handoff and analysis kernel center the opposite way. The complete 540 ordered pairs used for sizing contain both directions; the selected 54 used for validation need not. The nominal coverage relies on representative exchangeable validation blocks, independent training selection and an adequate approximation to the joint centered error. The sign calculation alone supplies no finite-sample coverage guarantee.
+
+An asymmetric regression has eight paired differences $(-1,0,0,0,0,0,0,0)$. If $K$ is the number of negative values in an eight-draw block resample, then $K\sim{\rm Binomial}(8,1/8)$ and $\widehat D^*-\widehat D=(1-K)/8$. Its exact 95th percentile is $1/8$; that of $(K-1)/8$ is $1/4$. Identical coordinates across 54 comparisons preserve the maximum and a fixed positive standardizer cancels in the endpoint increment. At $\widehat D=-1/8$ the historical orientation gives an upper limit of zero; the proposed orientation gives $1/8$. Only the former would fall below $\ln(1.05)$. This is an algebraic regression case.
+
+The proposed H3 decision requires all 54 finite upper limits strictly below $\delta_*$. An equality or exceedance with a usable family fails the decision. An unavailable coordinate or unusable scale leaves the family unresolved. A low-load supplemental cell used only by H1/H2 is outside the medium-load H3 family. Under the proposal a full return in that cell blocks each family requiring it at authorized analysis time. It does not open the sealed supplemental outcomes during H3 or overturn an evaluable H3 result. An independent campaign-wide integrity failure still blocks the campaign. Validation cannot resize the family, reopen training or select another candidate. A completed evaluation, including an ordinary failure to meet the margin, is sealed before the custodian may release the common block pool for H1/H2. Under the proposal an unusable validation family yields an unresolved terminal record and withholds that release. Independent verification of the signed kernel, family failures, capacity refinement and sealing transitions, followed by versioned approval, remains a condition for prospective use.
+
+The total depends on the approved sizing and budget records: $R_{\mathrm{total}}=\max(R_{12},R_{\mathrm{train}}+R_{\mathrm{val}})$ and $N_{\mathrm{runs}}=180R_{\mathrm{total}}$ per platform.  Both precision and budget determine the final counts.
+
+\subsection{Correctness and validity gates}
+\label{sec:correctness}
+
+Both objects must pass FIFO semantics, long concurrent sequence, empty/full boundary, wraparound/reuse, data-race and undefined-behavior, and delayed-worker progress tests.  For both packages the proposed capacity-release removal point requires a language-model refinement proof covering accepted and failed operations, FIFO order, full and empty observations, capacity reuse and real-time ordering. In a full instance, pause the consumer after observing the head and before releasing the slot or recycler capacity; a producer attempt in that interval may return full. The complementary trace resumes the consumer through release and completion, then starts the sole producer with a free place: strict bounded-FIFO semantics require acceptance. This trace is a necessary regression, not a proof over all interleavings. The linked package also requires exclusive node-state ownership; no recycle while reachable; exact reproduction of the $C+1$ permutation; the successor-delta, distinct-line/page, unit/modal-stride, period, and paired-checksum gates; and repeated recycler stress.  Event-record gates require pre/post-horizon equality of every record checksum; absence of writes to record payload, timestamp, sequence, or ownership fields; exact frozen record-index order; presence of the expected index/payload loads and rolling-checksum update in generated code; and equality between producer-accepted and consumer-observed streams after joining by accepted ordinal.  A count mismatch, unexpected pointer, index mismatch, duplicate, omission, forbidden reordering, or mutated record fails correctness.  Reset/start phase checks must also establish the frozen logical origin and absence of warm-up events before measurement.
+
+Every run gates worker affinity, producer-home shared-data placement, consumer-local private buffers, hardware state, clock stability, address-sequence identity, phase/reset identity, count reconciliation, ordered-buffer integrity, and environment.  Its manifest distinguishes planned, pre-run, warm-up, reset, measurement-started, measurement-failure, drain-failure, and completed states, plus not-attempted, failed, or passed join.  An early failure requires a failure record but no fabricated raw artifact; a failed join retains its audit but no successful joined dataset.  A valid completed Stage~A run requires both raw streams, passed join evidence, joined rows, complete counts, provenance, and a phase/integrity artifact containing the final rolling checksum, pre/post record-content checksums, ordered-index checksum, address-delta checksum, and their algorithm/version identifiers.
+
+Each failed run keeps its identifier and reason.  A correctness or measurement failure makes its original 180-cell temporal block incomplete for primary inference; no cell is replaced inside that block.  The complete original block record and all of its valid and invalid runs are retained.  If the pre-frozen $R_{\mathrm{replacement,max}}$ budget and replacement authority permit, a new complete 180-cell block receives a new block identifier and ordinal, the same immutable role, a new role-compatible seed subspace, and newly randomized whole-plot/cell order.  It never reuses the failed identity.  Original plans store explicit null replacement fields; replacement plans store both nonempty linkage/authorization IDs.  A semantic validator, rather than array uniqueness alone, proves the exact 180-cell Cartesian product and replacement lineage.  An incomplete original block is diagnostic or sensitivity-only and never enters the primary complete-block bootstrap.  Exceeding the replacement budget stops confirmatory collection and leaves the study unresolved.  Table~\ref{tab:full-classification} distinguishes invalid runs from valid observations that fail a tail-estimability or zero-loss gate.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Classification of invalidity and observed estimability/regime outcomes.}
+\label{tab:full-classification}
+\begin{tabularx}{\linewidth}{@{}p{3.0cm}p{4.2cm}X@{}}
+\toprule
+Gate (ours) & Examples & Consequence \\
+\midrule
+Correctness or measurement failure & duplicate or reordered event, invalid clock, wrong placement, sample loss or buffer overflow & run invalid; original block incomplete; only a new complete block may be scheduled within the frozen budget \\
+Count reconciliation failure & any offered, attempted, accepted, full, consumed, or occupancy identity mismatch & protocol failure; run invalid and never repaired by deleting observations \\
+Observed queue-full outcome & correctly counted $N_{\mathrm{full}}>0$ with identities intact & run retained and reported with accepted-event latencies and mandatory full/drop count and rate; no automatic repeat \\
+Zero-loss regime failure & any required confirmatory cell has a retained full outcome & withhold intervals for every family requiring that cell; a failed H3 input leaves H3 unresolved \\
+Effective-tail insufficiency & genuine $N_{\mathrm{eff}}<200{,}000$ with complete ordered data & retain run; withhold the affected family intervals under Section~\ref{sec:analysis} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Planned presentation and threats to validity}
+\label{sec:threats}
+
+The later results phase will contain latency CCDFs and percentile--load curves grouped by package and hardware state; mandatory full/drop counts and rates beside every latency panel; forest plots for whole estimable H1/H2 families and explicit reasons for withholding an affected family; ring $R1/R2$ and linked $L1$ within-family effects; node- and event-delta diagnostics; placement and working-set-residency interactions; occupancy and lateness; separated queue/recycler/event counter panels; linked diagnostic subpath intervals; and H3 held-out upper intervals for the six declared contexts.  Only the six declared contexts qualify for a decision table. Report it only when training and validation meet the H3 precision requirements and the zero-loss and non-inferiority gates pass.
+
+Internal validity is threatened by incomplete hardware-state control, clock error, data migration, address-pattern drift, warm-start carryover, instrumentation, validation leakage, and outcome-dependent selection.  Readback, persistent paired mappings, deterministic logical reset, recovery/counterbalancing, pattern checks, sealed access records, diagnostic-only instrumentation, and retaining full and genuine low-$N_{\mathrm{eff}}$ outcomes address these risks.  Construct validity is limited because the primary queue contrast bundles unequal package footprints, metadata, and reuse work: the packages share logical capacity and residency class, not byte count; the linked recycler is regular and the package is not a pure linked-only path.  Address diagnostics can support but not isolate pointer dependence.  Immutable records and the fixed rolling-checksum action remove Stage~A ownership ambiguity but exclude mutable preparation costs.  External validity is platform-conditioned and excludes hard real-time guarantees, other data-home policies, allocators, mutable payload lifecycles, and queue algorithms.  Conclusion validity depends on the frozen practical bound, zero-loss and effective-tail estimability gates, complete-block replacement budget, full-rank design, max-$T$ coverage, independent sealed H3 validation, and the wall-clock feasibility gate.

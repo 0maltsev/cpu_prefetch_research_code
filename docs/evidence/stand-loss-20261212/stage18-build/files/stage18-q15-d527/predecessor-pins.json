@@ -1,0 +1,29 @@
+{
+  "files": {
+    "start.json": "dbcefcacd815a589702c04fab8fe71ed83744bb6af2cf4adec4b5ca26cd12eca",
+    "sources/author-complete.json": "91f2a96776b6284613c89b5f8188e496c9492192ac5794a40bb5dadfec0bb470",
+    "sources/failure.json": "3d1630831907a192ef741749499670fc04509f44b048fc9d6974149504173294",
+    "sources/verified-bank.json": "ab9f045b5199db7bb78798a4ac7bacf73d0794e2a1eeddd2b0038121684a599e",
+    "clock-qualification/completion.json": "b78868f7dc26ff7a1afa1f4228196b536dc4b7f7556c27872c85dee0e764f529",
+    "clock-qualification/near/result.json": "8e2698c6bc060b49c15862c186316d42607f10eac5039668e0c25d2449daef17",
+    "clock-qualification/far/result.json": "98138965497b64f6fd8ab81a789487c70c6587783e93e7ee23fd518f4dee209f",
+    "q15-qualification/terminal.json": "93ba6e4a0b694aabfbc1e30470c09184c59b0d5d07ff43fb35f34ebf41535cac",
+    "platform/normal-restoration.json": "7085603c1d2790615e7f6186ffe7581f168802891c07ff4f1102cb6a42f9f569"
+  },
+  "reservation_sha256": "12071333a56cb8eeea76a66a16735469ffcdf901a6e2f2c7c9c9030f09487e36",
+  "native_inventory": [],
+  "controller_exists": false,
+  "store_inventory": {
+    "scope.json": "file",
+    "intents": "directory",
+    "manifests": "directory",
+    "owner.lock": "file",
+    "release-hold": "directory",
+    "receipts": "directory",
+    "objects": "directory",
+    "release-intents": "directory",
+    "release-receipts": "directory"
+  },
+  "final_exists": false,
+  "execution_admission_exists": false
+}

@@ -1,0 +1,22 @@
+{
+  "actual_chain_ns": 3826898085,
+  "captures": 0,
+  "complete_chain_and_launch_replay_passed": false,
+  "conservative_chain_ns": 3826898085,
+  "counts": {},
+  "cumulative_metadata_cap_ns": 600000000000,
+  "deadline_renewed": false,
+  "explicit_software_physics_doubles": true,
+  "hardware_writes": 0,
+  "inventory_objects": 100316,
+  "ledger_records": 79874,
+  "native_launched": false,
+  "observed_at_utc": "2026-11-26T13:51:35.803407+00:00",
+  "original_programme_unchanged": true,
+  "qualified_transaction_cap_ns": 360000000000,
+  "real_crypto_source_store_semantics": true,
+  "real_retained_programme_checks": true,
+  "software_only": true,
+  "tested_transaction_cap_ns": 120000000000,
+  "total_actual_ns": 41548339958
+}

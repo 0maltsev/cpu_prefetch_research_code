@@ -1,0 +1,26 @@
+{
+  "measurements": {
+    "platform_manifest_sha256": "6a3410b9422b2282ce5ee271facc1ecf1a291f5e52de9200ecc3e73e4778a1a3",
+    "q15_r_result_sha256": "9b6042366dcb83ae752428b42f1adfabc4120b7f961d96ddb390da371dcb435e"
+  },
+  "outcome": "VERIFIED",
+  "phase18_authority": false,
+  "record_id": "XEON-CPU-FETCH-EXT004-PILOT-PLATFORM-MEASUREMENTS-18",
+  "record_role": "PILOT_PLATFORM_MEASUREMENTS",
+  "recorded_at_utc": "2026-09-03T15:25:00.000000Z",
+  "schema_version": "cpu-prefetch-stage17-operational-typed-record/4",
+  "source_bindings": [
+    {
+      "id": "PLATFORM-MANIFEST-18",
+      "sha256": "6a3410b9422b2282ce5ee271facc1ecf1a291f5e52de9200ecc3e73e4778a1a3",
+      "size_bytes": 1921
+    },
+    {
+      "id": "Q15-R-RESULT-18",
+      "sha256": "9b6042366dcb83ae752428b42f1adfabc4120b7f961d96ddb390da371dcb435e",
+      "size_bytes": 2056
+    }
+  ],
+  "subject_id": "XEON-CPU-FETCH",
+  "synthetic_test_only": false
+}

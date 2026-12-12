@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-11-24T16:51:31Z",
+  "pid": 405145,
+  "io": "rchar: 7326654374\nwchar: 272604646\nsyscr: 701089\nsyscw: 5003\nread_bytes: 0\nwrite_bytes: 25100288\ncancelled_write_bytes: 0\n",
+  "schedstat": "4285255198759 647026944 16731\n",
+  "wchan": "0",
+  "source_author_entries": [
+    {
+      "name": "intent.json",
+      "size_bytes": 2308
+    },
+    {
+      "name": "plan-preparation.json",
+      "size_bytes": 1179
+    },
+    {
+      "name": "plan.json",
+      "size_bytes": 3285609
+    }
+  ]
+}

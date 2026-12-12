@@ -1,0 +1,39 @@
+{
+  "observed_at_utc": "2026-11-26T21:20:24.125761+00:00",
+  "pid": 462895,
+  "clock_ticks_per_second": 100,
+  "first": {
+    "monotonic_ns": 2164556422178363,
+    "state": "R",
+    "cpu_ticks": 282373,
+    "start_ticks": 216168933,
+    "source_descriptors": [
+      {
+        "fd": 4,
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/owner.lock"
+      },
+      {
+        "fd": 8,
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-06.u64be"
+      }
+    ]
+  },
+  "second": {
+    "monotonic_ns": 2164558422575884,
+    "state": "R",
+    "cpu_ticks": 282573,
+    "start_ticks": 216168933,
+    "source_descriptors": [
+      {
+        "fd": 4,
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/owner.lock"
+      },
+      {
+        "fd": 8,
+        "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-32/s180-d310-1/namespace/sources/source-06.u64be"
+      }
+    ]
+  },
+  "cpu_ticks_advanced": 200,
+  "read_only": true
+}

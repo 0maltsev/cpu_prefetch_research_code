@@ -1,0 +1,2 @@
+{"output_root": "/home/omaltsev/stage18-d460-pool-software-0d0jhfbm", "package_sha256": "ae2a31c189ec31903b64f731b9b31c9a802020bab36581737267b0880873fadd", "files": 1729, "scientific_measurements": 0}
+{"output_root": "/home/omaltsev/stage18-d460-pool-software-0d0jhfbm", "returncode": 0, "smoke_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.361s\n\nOK\n"}

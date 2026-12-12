@@ -1,0 +1,43 @@
+{
+  "after_aliases": {
+    "child_pids": [],
+    "fd_count": 43,
+    "fd_table_sha256": "bd4b902b5fce89d42fed75087c702ede34ec5d3a024080d22e958f8e06779311",
+    "map_bytes": 36714,
+    "map_rows": 300,
+    "maps_sha256": "60b00298ba945ba4a60bf99f570bf974bd1f77b6d1ead7ad2bf90a4e8ccf92ba",
+    "original_aliases_observed": 0,
+    "pid": 4,
+    "start_ticks": 8298275,
+    "task_ids": [
+      4
+    ]
+  },
+  "execution_authority": false,
+  "final_custody_verified": false,
+  "intent": {
+    "file_name": "s18-e0-reconstruction-release-intent.json",
+    "sha256": "eed0d4e2ef3c1fb24176c88813cac95b3e420eaef9318656f2f98d96b515dae1",
+    "size_bytes": 1095
+  },
+  "native_process_exit_verified": false,
+  "phase18_authority": false,
+  "physical_qualification_verified": false,
+  "raw_release_authority": false,
+  "reconstructed_control": {
+    "device": 49,
+    "inode": 1052973,
+    "path": "/tmp/stage18-encoded-0bcns6as/final-workspace/8d78a645292d9d0f9f51c3b9b2c82c0c/s18-e0-control.json",
+    "sha256": "88f503214ab78ada2f4c0d7981cfccdac58bf8469133f73550a4554e2caa1e5a",
+    "size_bytes": 130495
+  },
+  "reconstructed_workspace_unlinked": true,
+  "schema_version": "cpu-prefetch-stage18-reconstructed-control-release/1",
+  "status": "COMPLETED",
+  "validation": {
+    "file_name": "s18-e0-archive-final.json",
+    "sha256": "ed57171763df6eb6f6c3bba6839a89504894ccde48ef9b822356b820df5afcff",
+    "size_bytes": 33120
+  },
+  "workspace_directory_fsync_completed": true
+}

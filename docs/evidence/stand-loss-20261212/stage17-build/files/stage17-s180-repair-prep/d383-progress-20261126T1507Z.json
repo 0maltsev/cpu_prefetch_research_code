@@ -1,0 +1,22 @@
+{
+  "first": {
+    "observed_at_utc": "2026-11-26T15:06:52.954289+00:00",
+    "pid": 454025,
+    "state": "R",
+    "user_ticks": 258815,
+    "system_ticks": 2836,
+    "rss_pages": 89496,
+    "children": []
+  },
+  "second": {
+    "observed_at_utc": "2026-11-26T15:06:54.954626+00:00",
+    "pid": 454025,
+    "state": "R",
+    "user_ticks": 259015,
+    "system_ticks": 2836,
+    "rss_pages": 89496,
+    "children": []
+  },
+  "clock_ticks_per_second": 100,
+  "parent_cpu_ticks_advanced": 200
+}

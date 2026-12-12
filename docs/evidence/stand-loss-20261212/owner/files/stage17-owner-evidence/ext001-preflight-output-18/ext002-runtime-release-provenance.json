@@ -1,0 +1,50 @@
+{
+  "bundle_manifest": {
+    "path": "BUNDLE_MANIFEST.json",
+    "sha256": "3a7564b680924d6b53df82dd41dd1519d1d9becd7c1151622900808de86d224a",
+    "size_bytes": 110073
+  },
+  "bundle_profile": "STAGE17-PILOT-CANDIDATE-BUNDLE-v20",
+  "bundle_root": "/home/omaltsev/stage17-owner-evidence/release-bundle-extract-v20/cpu-prefetch-pilot-candidate-2.0.0-475e027-clean-1dbcb9cb3b9e",
+  "full_bundle_verifier": {
+    "path": "validators/verify_stand_bundle.py",
+    "result": "PASS",
+    "sha256": "6a8a6a35f0a7ee1e06aee4846addac436edface47bafc6c71c686fcf1a186e9b",
+    "size_bytes": 67093
+  },
+  "inventory": {
+    "path": "BUNDLE_INVENTORY.json",
+    "sha256": "009859150dc5e13d365f71b247c9b54b39a569e686aa3b9325cc6ebbb0e3d017",
+    "size_bytes": 226541
+  },
+  "phase18_authority": false,
+  "receipt_id": "XEON-CPU-FETCH-EXT002-PROVENANCE-18",
+  "sbom": {
+    "path": "SBOM.spdx.json",
+    "sha256": "785348d587356d104afad85e969ee194ae4d1fe88e40658f2db4aca209c0616d",
+    "size_bytes": 11332
+  },
+  "schema_version": "cpu-prefetch-stage17-runtime-release-provenance/5",
+  "sha256s": {
+    "path": "SHA256SUMS",
+    "sha256": "c80e3df45dc09a32448ee9023b769ac9f2ff01ec0f032cb0824c690499ced5fe",
+    "size_bytes": 174193
+  },
+  "source_revision": "475e0277c0c6fa9c0157b72661afcf7927ebc949",
+  "synthetic_test_only": false,
+  "worker": {
+    "path": "release/bin/cpu_prefetch_runner",
+    "role": "STAGE17_FIXED_ACTION_WORKER",
+    "runtime_profile": "STAGE17-FIXED-ACTION-WORKER-v4",
+    "sha256": "b51e15c0788c69fd291bd297d3b4222f0fec20885d65647806dcc4afb68e1543",
+    "size_bytes": 2419440,
+    "supported_actions": [
+      "Q15-R",
+      "Q15-W",
+      "Q16a",
+      "Q16b",
+      "Q16c",
+      "STAGE17-BLINDED-PILOT"
+    ]
+  }
+}

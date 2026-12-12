@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{capt-of}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Prefetching and Tail Latency in Lock-Free Inter-Core Queues: Effects of Access Pattern, Placement, and Offered Load},
+  pdfauthor={},
+  pdfsubject={Pre-experiment protocol for hardware and software prefetch effects on lock-free inter-core queue tail latency},
+  pdfkeywords={lock-free queue, data prefetching, tail latency, NUMA, open-loop workload, experimental protocol}
+}
+\geometry{margin=1in}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep}
+\newcommand{\pctl}[1]{\ensuremath{p_{#1}}}
+\newcommand{\EEL}{\ensuremath{L_{\mathrm{e2e}}}}
+\newcommand{\QST}{\ensuremath{S_{\mathrm{op}}}}
+\newcommand{\QD}{\ensuremath{W_q}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+
+\title{Prefetching and Tail Latency in Lock-Free Inter-Core Queues: Effects of Access Pattern, Placement, and Offered Load}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Inter-core queues form an event-transfer boundary in latency-sensitive pipelines, but queue and prefetch studies usually optimize different response variables.  Concurrent-queue work has measured throughput, operation latency, and, in recent cases, upper-tail item-transfer latency, whereas linked-data prefetch research has primarily measured program runtime or memory stalls.  The reviewed literature does not jointly isolate queue-design policy, verified hardware- and software-prefetch policies, producer--consumer topology, and open-loop upper-tail latency.  This paper develops a pre-specified experiment comparing a bounded single-producer/single-consumer ring with a fixed-arena linked one-producer/one-consumer FIFO, including its node recycler, under fixed producer-home data placement, immutable matched event-record access, common logical capacity, matched working-set residency class, and sub-saturation offered load.  The ring uses arithmetic slot lookahead; the linked policy uses a one-hop read hint on a successor drawn from a pre-generated seed-permuted node cycle.  The primary estimand concerns each complete representation and reuse policy; address-pattern diagnostics support, but cannot alone establish, a pointer-dependence explanation, and package footprints need not be equal.  The design uses independently verified hardware-prefetch states, pre-generated open-loop arrivals, a deterministic warm-start reset, ordered invocation/linearization/response observations joined by accepted ordinal, a non-interpolated run-level \pctl{99.9} response, separate H1/H2 complete-block max-$T$ families, and sealed validation sized over a complete pre-selection family.  Queue-full returns and genuine effective-tail insufficiency are retained as observed outcomes that separately gate the confirmatory estimand; a treatment-blind matrix-level feasibility bound precedes strict-zero-loss confirmation.  The intended contribution is an estimable operational model and a reproducible pre-freeze methodology; no empirical outcome is asserted, and confirmatory execution remains blocked until the practical bound and other mandatory protocol items are frozen.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_related_work}
+\input{sections/04_problem_formulation}
+\input{sections/05_cost_model}
+\input{sections/06_methodology}
+\input{sections/07_conclusion}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

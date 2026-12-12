@@ -1,0 +1,1 @@
+clock-vdso-probe: PROBE_COMPLETE call_count=10000000 call_failures=0 probe_syscall_count=EXTERNAL_TRACE_REQUIRED

@@ -1,0 +1,901 @@
+{
+  "captured_at_utc": "2026-11-03T01:10:04.715661+00:00",
+  "scope": "READ_ONLY_PUBLIC_EVIDENCE_NO_EXPERIMENT",
+  "root": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-12",
+  "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+  "entries": [
+    {
+      "name": "actions",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "admission-root",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "authorizations",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "ext001-authoring-1",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "ext001-preflight-output-1",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "ext002-artifact-specs-v5-12.txt",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 4651
+    },
+    {
+      "name": "ext002-authoring-1",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "ext002-manifest-1.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 11456
+    },
+    {
+      "name": "ext004-artifact-specs-1.txt",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 3430
+    },
+    {
+      "name": "ext004-authoring-1",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "ext004-manifest-1.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 10695
+    },
+    {
+      "name": "ext005-artifact-specs-1.txt",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 1120
+    },
+    {
+      "name": "ext005-artifact-specs-2.txt",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 1248
+    },
+    {
+      "name": "ext005-manifest-1.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 4364
+    },
+    {
+      "name": "journal",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "local-bundle-extract",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "manifests",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "q15-r-address-residency-raw-v1.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 666
+    },
+    {
+      "name": "q15-r-atomic-layout-raw-v1.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 502
+    },
+    {
+      "name": "q15-r-cpu-migration-raw-v1.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 469
+    },
+    {
+      "name": "q15-r-output-v3.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 1069
+    },
+    {
+      "name": "q15-r-software-prefetch-raw-v1.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 442
+    },
+    {
+      "name": "q15-w-output-v3.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 1017
+    },
+    {
+      "name": "q15r-action-inputs-1.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 304
+    },
+    {
+      "name": "q15w-action-inputs-1.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 487
+    },
+    {
+      "name": "q16a-authoring-1",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "receipts",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "records",
+      "is_symlink": false,
+      "is_directory": true,
+      "size_bytes": 4096
+    },
+    {
+      "name": "stage17-q15-r-result-v4.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 3173
+    },
+    {
+      "name": "stage17-q15-session-waiting-v1.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 380
+    },
+    {
+      "name": "stage17-q15-w-result-v4.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 2196
+    },
+    {
+      "name": "stage17-q15_r-attempt-v4.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 890
+    },
+    {
+      "name": "stage17-q15_w-attempt-v4.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 890
+    },
+    {
+      "name": "stage17-q15_w-completion-v4.json",
+      "is_symlink": false,
+      "is_directory": false,
+      "size_bytes": 1232
+    }
+  ],
+  "journals": [
+    {
+      "name": "stage17-state-journal-000000.json",
+      "document": {
+        "authority_boundary": {
+          "automatic_transition": false,
+          "retry_allowed": false,
+          "stage18_authority": false
+        },
+        "catalog": {
+          "path": "config/stage17/stage17-external-input-catalog-v1.json",
+          "sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa"
+        },
+        "genesis": {
+          "genesis_record": {
+            "authority_scope": "NO_EXECUTION_AUTHORITY",
+            "catalog_sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa",
+            "graph_sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802",
+            "initial_state": "PREPARED",
+            "journal_id": "STAGE17-STATE-JOURNAL-v1",
+            "protocol_version": "2.0.0-pre.2",
+            "version_hashes": {
+              "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+              "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+              "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+              "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+              "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+              "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+              "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+            }
+          },
+          "genesis_sha256": "42cc89ed8bc596602a23f977ec75f745119bdd861daa1cd2d8881043b0117e29",
+          "hash_algorithm": "SHA-256-CANONICAL-JSON-v1",
+          "initial_state": "PREPARED"
+        },
+        "graph": {
+          "path": "config/stage17/stage17-operational-graph-definition-v1.json",
+          "sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802"
+        },
+        "journal_id": "STAGE17-STATE-JOURNAL-v1",
+        "journal_sequence_number": 0,
+        "previous_journal": null,
+        "protocol_version": "2.0.0-pre.2",
+        "resolution_records": [],
+        "schema_version": "cpu-prefetch-stage17-state-journal/1",
+        "transition_records": [],
+        "version_hashes": {
+          "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+          "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+          "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+          "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+          "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+          "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+          "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+        }
+      }
+    },
+    {
+      "name": "stage17-state-journal-000001.json",
+      "document": {
+        "authority_boundary": {
+          "automatic_transition": false,
+          "retry_allowed": false,
+          "stage18_authority": false
+        },
+        "catalog": {
+          "path": "config/stage17/stage17-external-input-catalog-v1.json",
+          "sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa"
+        },
+        "genesis": {
+          "genesis_record": {
+            "authority_scope": "NO_EXECUTION_AUTHORITY",
+            "catalog_sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa",
+            "graph_sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802",
+            "initial_state": "PREPARED",
+            "journal_id": "STAGE17-STATE-JOURNAL-v1",
+            "protocol_version": "2.0.0-pre.2",
+            "version_hashes": {
+              "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+              "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+              "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+              "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+              "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+              "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+              "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+            }
+          },
+          "genesis_sha256": "42cc89ed8bc596602a23f977ec75f745119bdd861daa1cd2d8881043b0117e29",
+          "hash_algorithm": "SHA-256-CANONICAL-JSON-v1",
+          "initial_state": "PREPARED"
+        },
+        "graph": {
+          "path": "config/stage17/stage17-operational-graph-definition-v1.json",
+          "sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802"
+        },
+        "journal_id": "STAGE17-STATE-JOURNAL-v1",
+        "journal_sequence_number": 1,
+        "previous_journal": {
+          "path": "journal/stage17-state-journal-000000.json",
+          "sha256": "da9ba7f6072b2e4555db98db8d7c886c133c7f5e98c4f2964b5ef67ba438fafe"
+        },
+        "protocol_version": "2.0.0-pre.2",
+        "resolution_records": [
+          {
+            "path": "records/resolution-001-s17-ext-001.json",
+            "sha256": "5da04ae6350f1eff230cba1d615fc1a6e8867d91b27fa5c252da5ed2e620a3fc"
+          }
+        ],
+        "schema_version": "cpu-prefetch-stage17-state-journal/1",
+        "transition_records": [],
+        "version_hashes": {
+          "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+          "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+          "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+          "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+          "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+          "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+          "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+        }
+      }
+    },
+    {
+      "name": "stage17-state-journal-000002.json",
+      "document": {
+        "authority_boundary": {
+          "automatic_transition": false,
+          "retry_allowed": false,
+          "stage18_authority": false
+        },
+        "catalog": {
+          "path": "config/stage17/stage17-external-input-catalog-v1.json",
+          "sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa"
+        },
+        "genesis": {
+          "genesis_record": {
+            "authority_scope": "NO_EXECUTION_AUTHORITY",
+            "catalog_sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa",
+            "graph_sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802",
+            "initial_state": "PREPARED",
+            "journal_id": "STAGE17-STATE-JOURNAL-v1",
+            "protocol_version": "2.0.0-pre.2",
+            "version_hashes": {
+              "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+              "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+              "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+              "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+              "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+              "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+              "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+            }
+          },
+          "genesis_sha256": "42cc89ed8bc596602a23f977ec75f745119bdd861daa1cd2d8881043b0117e29",
+          "hash_algorithm": "SHA-256-CANONICAL-JSON-v1",
+          "initial_state": "PREPARED"
+        },
+        "graph": {
+          "path": "config/stage17/stage17-operational-graph-definition-v1.json",
+          "sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802"
+        },
+        "journal_id": "STAGE17-STATE-JOURNAL-v1",
+        "journal_sequence_number": 2,
+        "previous_journal": {
+          "path": "journal/stage17-state-journal-000001.json",
+          "sha256": "71ff510593199ccbbdbf138b6802cdc43cba0a176f1601c554fc2b2b75702f90"
+        },
+        "protocol_version": "2.0.0-pre.2",
+        "resolution_records": [
+          {
+            "path": "records/resolution-001-s17-ext-001.json",
+            "sha256": "5da04ae6350f1eff230cba1d615fc1a6e8867d91b27fa5c252da5ed2e620a3fc"
+          }
+        ],
+        "schema_version": "cpu-prefetch-stage17-state-journal/1",
+        "transition_records": [
+          {
+            "path": "records/transition-001.json",
+            "sha256": "0a21f61090222a50b54bc2d7c22058dcaff4cef9f082a109c6c0bd6c4d69aa0f"
+          }
+        ],
+        "version_hashes": {
+          "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+          "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+          "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+          "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+          "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+          "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+          "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+        }
+      }
+    },
+    {
+      "name": "stage17-state-journal-000003.json",
+      "document": {
+        "authority_boundary": {
+          "automatic_transition": false,
+          "retry_allowed": false,
+          "stage18_authority": false
+        },
+        "catalog": {
+          "path": "config/stage17/stage17-external-input-catalog-v1.json",
+          "sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa"
+        },
+        "genesis": {
+          "genesis_record": {
+            "authority_scope": "NO_EXECUTION_AUTHORITY",
+            "catalog_sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa",
+            "graph_sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802",
+            "initial_state": "PREPARED",
+            "journal_id": "STAGE17-STATE-JOURNAL-v1",
+            "protocol_version": "2.0.0-pre.2",
+            "version_hashes": {
+              "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+              "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+              "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+              "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+              "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+              "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+              "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+            }
+          },
+          "genesis_sha256": "42cc89ed8bc596602a23f977ec75f745119bdd861daa1cd2d8881043b0117e29",
+          "hash_algorithm": "SHA-256-CANONICAL-JSON-v1",
+          "initial_state": "PREPARED"
+        },
+        "graph": {
+          "path": "config/stage17/stage17-operational-graph-definition-v1.json",
+          "sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802"
+        },
+        "journal_id": "STAGE17-STATE-JOURNAL-v1",
+        "journal_sequence_number": 3,
+        "previous_journal": {
+          "path": "journal/stage17-state-journal-000002.json",
+          "sha256": "56379a28b54d9b1ccf4b9bdeb0975892d350dd7e1c9a2e8d77dc730163f20a48"
+        },
+        "protocol_version": "2.0.0-pre.2",
+        "resolution_records": [
+          {
+            "path": "records/resolution-001-s17-ext-001.json",
+            "sha256": "5da04ae6350f1eff230cba1d615fc1a6e8867d91b27fa5c252da5ed2e620a3fc"
+          },
+          {
+            "path": "records/resolution-002-s17-ext-002.json",
+            "sha256": "90dcbb84fbeaaea0313c598b4a266ab81b29fef92587f248f3aaab72e88f5895"
+          }
+        ],
+        "schema_version": "cpu-prefetch-stage17-state-journal/1",
+        "transition_records": [
+          {
+            "path": "records/transition-001.json",
+            "sha256": "0a21f61090222a50b54bc2d7c22058dcaff4cef9f082a109c6c0bd6c4d69aa0f"
+          }
+        ],
+        "version_hashes": {
+          "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+          "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+          "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+          "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+          "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+          "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+          "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+        }
+      }
+    },
+    {
+      "name": "stage17-state-journal-000004.json",
+      "document": {
+        "authority_boundary": {
+          "automatic_transition": false,
+          "retry_allowed": false,
+          "stage18_authority": false
+        },
+        "catalog": {
+          "path": "config/stage17/stage17-external-input-catalog-v1.json",
+          "sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa"
+        },
+        "genesis": {
+          "genesis_record": {
+            "authority_scope": "NO_EXECUTION_AUTHORITY",
+            "catalog_sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa",
+            "graph_sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802",
+            "initial_state": "PREPARED",
+            "journal_id": "STAGE17-STATE-JOURNAL-v1",
+            "protocol_version": "2.0.0-pre.2",
+            "version_hashes": {
+              "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+              "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+              "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+              "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+              "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+              "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+              "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+            }
+          },
+          "genesis_sha256": "42cc89ed8bc596602a23f977ec75f745119bdd861daa1cd2d8881043b0117e29",
+          "hash_algorithm": "SHA-256-CANONICAL-JSON-v1",
+          "initial_state": "PREPARED"
+        },
+        "graph": {
+          "path": "config/stage17/stage17-operational-graph-definition-v1.json",
+          "sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802"
+        },
+        "journal_id": "STAGE17-STATE-JOURNAL-v1",
+        "journal_sequence_number": 4,
+        "previous_journal": {
+          "path": "journal/stage17-state-journal-000003.json",
+          "sha256": "b79e576c45f4c245a7c7f83f7fb937f974549e972305b713e3ab3f9a35941987"
+        },
+        "protocol_version": "2.0.0-pre.2",
+        "resolution_records": [
+          {
+            "path": "records/resolution-001-s17-ext-001.json",
+            "sha256": "5da04ae6350f1eff230cba1d615fc1a6e8867d91b27fa5c252da5ed2e620a3fc"
+          },
+          {
+            "path": "records/resolution-002-s17-ext-002.json",
+            "sha256": "90dcbb84fbeaaea0313c598b4a266ab81b29fef92587f248f3aaab72e88f5895"
+          },
+          {
+            "path": "records/resolution-003-s17-ext-003.json",
+            "sha256": "9b52fe6dc20cfde1b3e9ee1ae0c4ac4b832ede195700c1970beaa4e191cf56c5"
+          }
+        ],
+        "schema_version": "cpu-prefetch-stage17-state-journal/1",
+        "transition_records": [
+          {
+            "path": "records/transition-001.json",
+            "sha256": "0a21f61090222a50b54bc2d7c22058dcaff4cef9f082a109c6c0bd6c4d69aa0f"
+          }
+        ],
+        "version_hashes": {
+          "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+          "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+          "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+          "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+          "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+          "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+          "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+        }
+      }
+    },
+    {
+      "name": "stage17-state-journal-000005.json",
+      "document": {
+        "authority_boundary": {
+          "automatic_transition": false,
+          "retry_allowed": false,
+          "stage18_authority": false
+        },
+        "catalog": {
+          "path": "config/stage17/stage17-external-input-catalog-v1.json",
+          "sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa"
+        },
+        "genesis": {
+          "genesis_record": {
+            "authority_scope": "NO_EXECUTION_AUTHORITY",
+            "catalog_sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa",
+            "graph_sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802",
+            "initial_state": "PREPARED",
+            "journal_id": "STAGE17-STATE-JOURNAL-v1",
+            "protocol_version": "2.0.0-pre.2",
+            "version_hashes": {
+              "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+              "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+              "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+              "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+              "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+              "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+              "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+            }
+          },
+          "genesis_sha256": "42cc89ed8bc596602a23f977ec75f745119bdd861daa1cd2d8881043b0117e29",
+          "hash_algorithm": "SHA-256-CANONICAL-JSON-v1",
+          "initial_state": "PREPARED"
+        },
+        "graph": {
+          "path": "config/stage17/stage17-operational-graph-definition-v1.json",
+          "sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802"
+        },
+        "journal_id": "STAGE17-STATE-JOURNAL-v1",
+        "journal_sequence_number": 5,
+        "previous_journal": {
+          "path": "journal/stage17-state-journal-000004.json",
+          "sha256": "36a3947bb50d4d3b13a79e2d11af46b8c21161dcf498ff74e86647c6af2bf0df"
+        },
+        "protocol_version": "2.0.0-pre.2",
+        "resolution_records": [
+          {
+            "path": "records/resolution-001-s17-ext-001.json",
+            "sha256": "5da04ae6350f1eff230cba1d615fc1a6e8867d91b27fa5c252da5ed2e620a3fc"
+          },
+          {
+            "path": "records/resolution-002-s17-ext-002.json",
+            "sha256": "90dcbb84fbeaaea0313c598b4a266ab81b29fef92587f248f3aaab72e88f5895"
+          },
+          {
+            "path": "records/resolution-003-s17-ext-003.json",
+            "sha256": "9b52fe6dc20cfde1b3e9ee1ae0c4ac4b832ede195700c1970beaa4e191cf56c5"
+          },
+          {
+            "path": "records/resolution-004-s17-ext-006.json",
+            "sha256": "edf45d835a1ae876840002071075425b695b850b0cf21d05c8a97a8a68443789"
+          }
+        ],
+        "schema_version": "cpu-prefetch-stage17-state-journal/1",
+        "transition_records": [
+          {
+            "path": "records/transition-001.json",
+            "sha256": "0a21f61090222a50b54bc2d7c22058dcaff4cef9f082a109c6c0bd6c4d69aa0f"
+          }
+        ],
+        "version_hashes": {
+          "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+          "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+          "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+          "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+          "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+          "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+          "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+        }
+      }
+    },
+    {
+      "name": "stage17-state-journal-000006.json",
+      "document": {
+        "authority_boundary": {
+          "automatic_transition": false,
+          "retry_allowed": false,
+          "stage18_authority": false
+        },
+        "catalog": {
+          "path": "config/stage17/stage17-external-input-catalog-v1.json",
+          "sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa"
+        },
+        "genesis": {
+          "genesis_record": {
+            "authority_scope": "NO_EXECUTION_AUTHORITY",
+            "catalog_sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa",
+            "graph_sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802",
+            "initial_state": "PREPARED",
+            "journal_id": "STAGE17-STATE-JOURNAL-v1",
+            "protocol_version": "2.0.0-pre.2",
+            "version_hashes": {
+              "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+              "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+              "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+              "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+              "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+              "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+              "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+            }
+          },
+          "genesis_sha256": "42cc89ed8bc596602a23f977ec75f745119bdd861daa1cd2d8881043b0117e29",
+          "hash_algorithm": "SHA-256-CANONICAL-JSON-v1",
+          "initial_state": "PREPARED"
+        },
+        "graph": {
+          "path": "config/stage17/stage17-operational-graph-definition-v1.json",
+          "sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802"
+        },
+        "journal_id": "STAGE17-STATE-JOURNAL-v1",
+        "journal_sequence_number": 6,
+        "previous_journal": {
+          "path": "journal/stage17-state-journal-000005.json",
+          "sha256": "f541611a464d274bab1fb8937b8e2469cda53b53b08dbe3ceb6b3d3cafa3c5f6"
+        },
+        "protocol_version": "2.0.0-pre.2",
+        "resolution_records": [
+          {
+            "path": "records/resolution-001-s17-ext-001.json",
+            "sha256": "5da04ae6350f1eff230cba1d615fc1a6e8867d91b27fa5c252da5ed2e620a3fc"
+          },
+          {
+            "path": "records/resolution-002-s17-ext-002.json",
+            "sha256": "90dcbb84fbeaaea0313c598b4a266ab81b29fef92587f248f3aaab72e88f5895"
+          },
+          {
+            "path": "records/resolution-003-s17-ext-003.json",
+            "sha256": "9b52fe6dc20cfde1b3e9ee1ae0c4ac4b832ede195700c1970beaa4e191cf56c5"
+          },
+          {
+            "path": "records/resolution-004-s17-ext-006.json",
+            "sha256": "edf45d835a1ae876840002071075425b695b850b0cf21d05c8a97a8a68443789"
+          }
+        ],
+        "schema_version": "cpu-prefetch-stage17-state-journal/1",
+        "transition_records": [
+          {
+            "path": "records/transition-001.json",
+            "sha256": "0a21f61090222a50b54bc2d7c22058dcaff4cef9f082a109c6c0bd6c4d69aa0f"
+          },
+          {
+            "path": "records/transition-002.json",
+            "sha256": "1bcac619eaaad622f6c69e08257af6bb1c2284284f5d9a9e291108b1a1f81369"
+          }
+        ],
+        "version_hashes": {
+          "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+          "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+          "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+          "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+          "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+          "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+          "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+        }
+      }
+    },
+    {
+      "name": "stage17-state-journal-000007.json",
+      "document": {
+        "authority_boundary": {
+          "automatic_transition": false,
+          "retry_allowed": false,
+          "stage18_authority": false
+        },
+        "catalog": {
+          "path": "config/stage17/stage17-external-input-catalog-v1.json",
+          "sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa"
+        },
+        "genesis": {
+          "genesis_record": {
+            "authority_scope": "NO_EXECUTION_AUTHORITY",
+            "catalog_sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa",
+            "graph_sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802",
+            "initial_state": "PREPARED",
+            "journal_id": "STAGE17-STATE-JOURNAL-v1",
+            "protocol_version": "2.0.0-pre.2",
+            "version_hashes": {
+              "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+              "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+              "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+              "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+              "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+              "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+              "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+            }
+          },
+          "genesis_sha256": "42cc89ed8bc596602a23f977ec75f745119bdd861daa1cd2d8881043b0117e29",
+          "hash_algorithm": "SHA-256-CANONICAL-JSON-v1",
+          "initial_state": "PREPARED"
+        },
+        "graph": {
+          "path": "config/stage17/stage17-operational-graph-definition-v1.json",
+          "sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802"
+        },
+        "journal_id": "STAGE17-STATE-JOURNAL-v1",
+        "journal_sequence_number": 7,
+        "previous_journal": {
+          "path": "journal/stage17-state-journal-000006.json",
+          "sha256": "ca4b7f874ce76cba05eeea846ddd5ac7211ed568115e538a451641c553627462"
+        },
+        "protocol_version": "2.0.0-pre.2",
+        "resolution_records": [
+          {
+            "path": "records/resolution-001-s17-ext-001.json",
+            "sha256": "5da04ae6350f1eff230cba1d615fc1a6e8867d91b27fa5c252da5ed2e620a3fc"
+          },
+          {
+            "path": "records/resolution-002-s17-ext-002.json",
+            "sha256": "90dcbb84fbeaaea0313c598b4a266ab81b29fef92587f248f3aaab72e88f5895"
+          },
+          {
+            "path": "records/resolution-003-s17-ext-003.json",
+            "sha256": "9b52fe6dc20cfde1b3e9ee1ae0c4ac4b832ede195700c1970beaa4e191cf56c5"
+          },
+          {
+            "path": "records/resolution-004-s17-ext-006.json",
+            "sha256": "edf45d835a1ae876840002071075425b695b850b0cf21d05c8a97a8a68443789"
+          },
+          {
+            "path": "records/resolution-005-s17-ext-004.json",
+            "sha256": "bc0b68d0bbd02b30f523f691550d7cf1ea22b05a426242d04e29ff0d57834b6b"
+          }
+        ],
+        "schema_version": "cpu-prefetch-stage17-state-journal/1",
+        "transition_records": [
+          {
+            "path": "records/transition-001.json",
+            "sha256": "0a21f61090222a50b54bc2d7c22058dcaff4cef9f082a109c6c0bd6c4d69aa0f"
+          },
+          {
+            "path": "records/transition-002.json",
+            "sha256": "1bcac619eaaad622f6c69e08257af6bb1c2284284f5d9a9e291108b1a1f81369"
+          }
+        ],
+        "version_hashes": {
+          "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+          "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+          "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+          "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+          "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+          "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+          "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+        }
+      }
+    },
+    {
+      "name": "stage17-state-journal-000008.json",
+      "document": {
+        "authority_boundary": {
+          "automatic_transition": false,
+          "retry_allowed": false,
+          "stage18_authority": false
+        },
+        "catalog": {
+          "path": "config/stage17/stage17-external-input-catalog-v1.json",
+          "sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa"
+        },
+        "genesis": {
+          "genesis_record": {
+            "authority_scope": "NO_EXECUTION_AUTHORITY",
+            "catalog_sha256": "044a6187d36a6e309b187e1a8b7071bb3b8b7e56d8b1ddb8daeaf3d0c5f495fa",
+            "graph_sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802",
+            "initial_state": "PREPARED",
+            "journal_id": "STAGE17-STATE-JOURNAL-v1",
+            "protocol_version": "2.0.0-pre.2",
+            "version_hashes": {
+              "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+              "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+              "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+              "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+              "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+              "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+              "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+            }
+          },
+          "genesis_sha256": "42cc89ed8bc596602a23f977ec75f745119bdd861daa1cd2d8881043b0117e29",
+          "hash_algorithm": "SHA-256-CANONICAL-JSON-v1",
+          "initial_state": "PREPARED"
+        },
+        "graph": {
+          "path": "config/stage17/stage17-operational-graph-definition-v1.json",
+          "sha256": "70d1a5c48b60fccdc21ed797733c3fa09829c58a2306b2ca960a769938e63802"
+        },
+        "journal_id": "STAGE17-STATE-JOURNAL-v1",
+        "journal_sequence_number": 8,
+        "previous_journal": {
+          "path": "journal/stage17-state-journal-000007.json",
+          "sha256": "f87e9a434cff9e1269d09bb3fb5ea88ffbc8e5b9be737543f69453760b5b1f05"
+        },
+        "protocol_version": "2.0.0-pre.2",
+        "resolution_records": [
+          {
+            "path": "records/resolution-001-s17-ext-001.json",
+            "sha256": "5da04ae6350f1eff230cba1d615fc1a6e8867d91b27fa5c252da5ed2e620a3fc"
+          },
+          {
+            "path": "records/resolution-002-s17-ext-002.json",
+            "sha256": "90dcbb84fbeaaea0313c598b4a266ab81b29fef92587f248f3aaab72e88f5895"
+          },
+          {
+            "path": "records/resolution-003-s17-ext-003.json",
+            "sha256": "9b52fe6dc20cfde1b3e9ee1ae0c4ac4b832ede195700c1970beaa4e191cf56c5"
+          },
+          {
+            "path": "records/resolution-004-s17-ext-006.json",
+            "sha256": "edf45d835a1ae876840002071075425b695b850b0cf21d05c8a97a8a68443789"
+          },
+          {
+            "path": "records/resolution-005-s17-ext-004.json",
+            "sha256": "bc0b68d0bbd02b30f523f691550d7cf1ea22b05a426242d04e29ff0d57834b6b"
+          },
+          {
+            "path": "records/resolution-006-s17-ext-005.json",
+            "sha256": "960d1494a485d7a60cf57abc295d2607deb0f165b07efd1706133c4e8d9a8b68"
+          }
+        ],
+        "schema_version": "cpu-prefetch-stage17-state-journal/1",
+        "transition_records": [
+          {
+            "path": "records/transition-001.json",
+            "sha256": "0a21f61090222a50b54bc2d7c22058dcaff4cef9f082a109c6c0bd6c4d69aa0f"
+          },
+          {
+            "path": "records/transition-002.json",
+            "sha256": "1bcac619eaaad622f6c69e08257af6bb1c2284284f5d9a9e291108b1a1f81369"
+          }
+        ],
+        "version_hashes": {
+          "authorization_schema_sha256": "c7c73124e572ce22e02eb0685b10cbddcfc77995b024dad7ccb792e7d35606d7",
+          "catalog_schema_sha256": "a4a2edf8fa390ce7b365c28d4fe56af932fd8e876f005c9c7b73b1447f08c10a",
+          "custody_receipt_schema_sha256": "68f77164d137665208639475649b926d6b7124eafced3e1ed79374e8a62a5b5a",
+          "graph_schema_sha256": "2e0d38e05ad77bb0cb52ac0e70715a5458b73fee504862070c9f906514b01917",
+          "journal_schema_sha256": "cb089bad7638cc1d2d763f40be93a58844cca0e3b52859bc20b8aa0cd14b6781",
+          "resolution_schema_sha256": "09f4fd122cc4a5441c6f2bdf785780a2f3649ae098bcbec703cfb89f1fd209f6",
+          "transition_schema_sha256": "11aeb331e6e28f1d5f49307347de6f2843bab4a83963e92eaa8c15e32db13997"
+        }
+      }
+    }
+  ]
+}

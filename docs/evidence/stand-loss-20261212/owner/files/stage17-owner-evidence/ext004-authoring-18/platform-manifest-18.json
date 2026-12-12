@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0.0-pre.3",
+  "protocol_version": "2.0.0-pre.3",
+  "platform_id": "XEON-CPU-FETCH",
+  "cpu": {
+    "vendor": "GenuineIntel",
+    "model": "06_55H",
+    "stepping": "7",
+    "microcode": "0x5003901",
+    "cache_line_bytes": 64,
+    "atomic_width_bits": 64,
+    "atomic_alignment_bytes": 8
+  },
+  "topology": {
+    "sockets": 2,
+    "numa_nodes": 2,
+    "physical_cores": 52,
+    "smt_enabled": true,
+    "cache_domains": ["XEON-CPU-FETCH-NUMA0-LLC", "XEON-CPU-FETCH-NUMA1-LLC"],
+    "near_core_pair": [0, 1],
+    "far_core_pair": [0, 26]
+  },
+  "memory": {
+    "population": "NUMA-node-local anonymous mmap allocation, first-touch populated",
+    "base_page_bytes": 4096,
+    "residency_verification_method": "Linux move_pages(2) per-page NUMA node query"
+  },
+  "software": {
+    "operating_system": "Linux",
+    "kernel": "7.0.0-30-generic",
+    "compiler": "GCC 16.1.1",
+    "standard_library": "GNU libstdc++ (GCC 16.1.1)",
+    "language_standard": "C++20",
+    "flags": ["-O3", "-DNDEBUG"],
+    "link_mode": "dynamic"
+  },
+  "clock": {
+    "source": "CLOCK_MONOTONIC",
+    "time_unit": "nanoseconds",
+    "conversion_record_id": "STAGE8-CLOCK-QUALIFICATION-NOT-YET-ADMITTED",
+    "serialization_record_id": "STAGE8-CLOCK-QUALIFICATION-NOT-YET-ADMITTED",
+    "acceptance_record_id": "STAGE8-CLOCK-QUALIFICATION-NOT-YET-ADMITTED"
+  },
+  "hardware_prefetch_states": [
+    {
+      "requested": "H0",
+      "verified": "VERIFIED_DEFAULT",
+      "readback_artifact_id": "Q15-R-OUTPUT-18",
+      "behavioral_probe_artifact_id": "Q15-R-OUTPUT-18",
+      "privileged_authority_id": "NONE"
+    },
+    {
+      "requested": "H1",
+      "verified": "UNKNOWN",
+      "readback_artifact_id": "Q15-R-OUTPUT-18",
+      "behavioral_probe_artifact_id": "Q15-R-OUTPUT-18",
+      "privileged_authority_id": "NONE"
+    }
+  ],
+  "record_sha256": "e2774881dd02ae6b0f36fcba703fbb6fbf4b52fac6fcb69f0594354385b23c73"
+}

@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{capt-of}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Prefetching and Tail Latency in Lock-Free Inter-Core Queues: Effects of Access Pattern, Placement, and Offered Load},
+  pdfauthor={},
+  pdfsubject={Dissertation manuscript with exploratory bare-metal measurements of inter-core queue tail latency},
+  pdfkeywords={lock-free queue, data prefetching, tail latency, NUMA, open-loop workload, experimental protocol}
+}
+\geometry{margin=1in}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep}
+\newcommand{\pctl}[1]{\ensuremath{p_{#1}}}
+\newcommand{\EEL}{\ensuremath{L_{\mathrm{e2e}}}}
+\newcommand{\QST}{\ensuremath{S_{\mathrm{op}}}}
+\newcommand{\QD}{\ensuremath{W_q}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+
+\title{Prefetching and Tail Latency in Lock-Free Inter-Core Queues: Effects of Access Pattern, Placement, and Offered Load}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A queue-full return measures whether an event entered a bounded queue. A high latency percentile measures what happened to the events that entered. We studied both outcomes on a bare-metal Intel Xeon E5-2667 v2 platform using a bounded single-producer/single-consumer ring and a fixed-arena linked FIFO with a recycler. The exploratory design crossed five queue/software packages with two hardware-prefetch states, two placements, three working-set classes and three offered loads. A one-second measurement followed each five-second warmup. We retained 354 captures across all 180 settings before the first capture with queue-full returns stopped collection. The median run-level \pctl{99.9} was 10.02 and 9.86\,$\mu$s in the first and observed second blocks, respectively. At one repeated setting it rose from 12.14 to 2,746.26\,$\mu$s with zero losses in either capture. The direction of a paired prefetch comparison reversed between blocks in 78 of 183 matched comparisons. All captures fell below the specified effective-count threshold. These findings describe variation in the observed tails and the limits of policy selection from short measurement windows.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Latency-sensitive event pipelines often hand an event from a producer on one core to a consumer on another through a concurrent FIFO.  The queue is therefore both a synchronization object and a memory-access path.  Its contribution to delay can change when an event or queue line is supplied by a private cache, a shared last-level cache (LLC), another coherence domain, or remote memory.  These effects need not appear in the median alone.  Work on server tail latency has shown that operating-system activity, power state, thread placement, and non-uniform memory access can widen upper quantiles even when ordinary operation is fast \cite{li2014tail}.  This paper does not claim hard real-time bounds; it concerns observed latency distributions in low-latency event pipelines.
+
+Queue representation changes what a prefetcher can predict.  A bounded ring exposes an arithmetic stream of slot addresses, and cache-conscious SPSC designs use ownership separation and batching to reduce coherence traffic \cite{giacomoni2008fastforward,torquati2010spsc,preudhomme2010batchqueue,wang2013bqueue}.  A linked FIFO discovers a successor through a load from the current node, but a contiguous arena and FIFO reuse can accidentally turn its realized addresses into a stride.  The protocol therefore supplies cache-line-aligned nodes in a fixed seed-permuted cycle and accepts an address-dependence interpretation only after the measured successor-delta trace passes its pattern gate.  Compiler, hardware, and jump-pointer studies identify serial address dependence as an obstacle to timely linked-data prefetching \cite{luk1996recursive,roth1998dependence,roth1999jump,xue2025augur}; an arbitrary address several nodes ahead is not available in the unchanged linkage.  Consequently, a numeric ``prefetch distance'' is not a representation-independent treatment.
+
+The queue literature has also moved beyond mean throughput.  Relaxed Concurrent Queues (RCQs) report the 99.9th percentile of operation and item-transfer latency in closed and rate-imbalanced settings \cite{kappes2022rcq}; modern bounded queues such as SCQ and wCQ establish strong memory-footprint and progress properties under MPMC use \cite{nikolaev2019scq,nikolaev2022wcq}; and NBLFQ targets the low-contention region of a bounded MPMC queue \cite{denis2025nblfq}.  These studies make a throughput-only account insufficient, but they do not control hardware and software prefetch as experimental factors under pre-generated open-loop arrivals.  Conversely, prefetch studies expose timeliness, accuracy, pollution, bandwidth, and hardware--software interaction, but do not measure end-to-end FIFO tail latency \cite{srinath2007feedback,ebrahimi2009coordinated,lee2012prefetch,mahling2025fetch}.
+
+The resulting gap is narrow.  Prior work has studied concurrent-queue latency and linked-data prefetching separately, but the reviewed literature does not jointly isolate queue representation, independently verified hardware- and software-prefetch policies, producer--consumer topology, and open-loop upper-tail latency.  This statement is limited to the sources and search process documented with this draft; it is not a claim that no related experiment exists.
+
+The confirmatory study asks three questions:
+
+\begin{description}[leftmargin=1.4cm,style=nextline]
+  \item[RQ1] How do verified hardware-prefetch configurations and feasible, family-specific software-prefetch policies modify \pctl{99.9} end-to-end latency across a bounded ring package and a seed-permuted linked-FIFO-plus-recycler package at common logical capacity and matched working-set residency class?
+  \item[RQ2] How do producer--consumer placement, working-set residency, and offered load change the direction and magnitude of a prefetch effect and the useful ring lookahead?
+  \item[RQ3] Can independently precision-gated training and held-out measurements support a platform-conditioned selection rule for a predeclared operational subset?
+\end{description}
+
+The prospective protocol defines seven contrasts for H1 and twenty for H2, with separate precision requirements for each family. H3 requires independent training and sealed validation. Sections~\ref{sec:problem} through~\ref{sec:methodology} reproduce the design as specified in the original implementation handoff (version 2.0.0-pre.1), including decisions that were open at that time. The later implementation adopted version 2.0.0-pre.3 and separate amendments for the exploratory measurements reported in Section~\ref{sec:d532}. In particular, it registered $\ln(1.05)$ as an application-independent research margin. The descriptive ratios below carry no equivalence or deployment decision under that margin.
+
+The empirical question here is how much run-level tail latency and the direction of paired comparisons varied on the measured stand. We report the incomplete second block, the observations that triggered the stop, and the clock and precision evidence needed to interpret the tails. The confirmatory model gives the framework for future inference. The current evidence comes from the two-block exploratory design.
+
+\input{sections/02_background}
+\input{sections/03_related_work}
+\input{sections/04_problem_formulation}
+\input{sections/05_cost_model}
+\input{sections/06_methodology}
+\clearpage
+\input{sections/07_exploratory_results}
+\input{sections/08_discussion_conclusion}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

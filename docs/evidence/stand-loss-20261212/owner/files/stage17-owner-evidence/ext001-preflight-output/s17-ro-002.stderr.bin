@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+  File "<frozen genericpath>", line 86, in getsize
+FileNotFoundError: [Errno 2] No such file or directory: '/home/omaltsev/research/cpu_prefetch_research_code/build/release-gcc/pilot-candidate-bundle/cpu-prefetch-pilot-candidate-2.0.0-6ae31a5-clean-fc6f5162084a.tar.gz'

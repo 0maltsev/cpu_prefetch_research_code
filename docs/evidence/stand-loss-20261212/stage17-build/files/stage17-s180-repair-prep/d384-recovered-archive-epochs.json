@@ -1,0 +1,133 @@
+{
+  "archive_epochs": [
+    {
+      "ctime_ns": 1795716763418291842,
+      "device": 2307,
+      "gid": 0,
+      "inode": 209114710,
+      "mode": 384,
+      "mtime_ns": 1795716719892345361,
+      "nlink": 1,
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/archives/65c7bcdb9ec81a2f0d1ccd6c9edbdcdfbb8cb9c388b32a4380e9f87840a319b6.cpfa",
+      "physical": {
+        "sha256": "c01a0a23b2b351b3a61fa1528d0fb2c5ee701470c3f40a577fe194244c838122",
+        "size_bytes": 143532789
+      },
+      "size_bytes": 143532789,
+      "uid": 0
+    },
+    {
+      "ctime_ns": 1795719548332225381,
+      "device": 2307,
+      "gid": 0,
+      "inode": 209114723,
+      "mode": 384,
+      "mtime_ns": 1795719519376805678,
+      "nlink": 1,
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/archives/0e64658c46baf678923d287d3ef1a73d8303fdcd9a7f6a5986c13a7dc4e3f1bc.cpfa",
+      "physical": {
+        "sha256": "c767ba4038440843a6577c7a78c34d475b8ba2d0085c68a3ad13aa4de3ac366d",
+        "size_bytes": 94505455
+      },
+      "size_bytes": 94505455,
+      "uid": 0
+    },
+    {
+      "ctime_ns": 1795719598590205091,
+      "device": 2307,
+      "gid": 0,
+      "inode": 209114733,
+      "mode": 384,
+      "mtime_ns": 1795719587530430977,
+      "nlink": 1,
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/archives/ece94f0976a23c34b54bccce2ca445ce0c654eab2ed7777ee6738146601f1c37.cpfa",
+      "physical": {
+        "sha256": "1f9389fe95d992597db51bf300f47e4790381d0b3991b38a49e154d892d86379",
+        "size_bytes": 28653194
+      },
+      "size_bytes": 28653194,
+      "uid": 0
+    },
+    {
+      "ctime_ns": 1795719626622629285,
+      "device": 2307,
+      "gid": 0,
+      "inode": 209114743,
+      "mode": 384,
+      "mtime_ns": 1795719617068826044,
+      "nlink": 1,
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/archives/4587f56bf15eba89c45c9ad04013494df9b18a91c510c7c39c899a72b17c9fa8.cpfa",
+      "physical": {
+        "sha256": "1b65824a917ac2c4146d6552875bd3919e67d06225ce04d3300eba6256def963",
+        "size_bytes": 18903728
+      },
+      "size_bytes": 18903728,
+      "uid": 0
+    },
+    {
+      "ctime_ns": 1795719647080206225,
+      "device": 2307,
+      "gid": 0,
+      "inode": 209114753,
+      "mode": 384,
+      "mtime_ns": 1795719642257306172,
+      "nlink": 1,
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/archives/4e59b47994dbd7380132a81900d4f4e0423a0b12cb3049363d4c1d29ee81f8f1.cpfa",
+      "physical": {
+        "sha256": "79db7e9ebd7b8d65544fb1aaced93805c73646774e29ff785dd04adbb3f3046b",
+        "size_bytes": 2426
+      },
+      "size_bytes": 2426,
+      "uid": 0
+    },
+    {
+      "ctime_ns": 1795719664353847216,
+      "device": 2307,
+      "gid": 0,
+      "inode": 209114763,
+      "mode": 384,
+      "mtime_ns": 1795719657867982205,
+      "nlink": 1,
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/archives/3c806ef8f09037a339d3870350f1e6610c5e717a58a841b99e61610a777114c3.cpfa",
+      "physical": {
+        "sha256": "0d1578e5c397e094e3a3af1b3cd76396fb6b265a2bbeee4e7c610ee3547eef58",
+        "size_bytes": 21434061
+      },
+      "size_bytes": 21434061,
+      "uid": 0
+    },
+    {
+      "ctime_ns": 1795719681595487295,
+      "device": 2307,
+      "gid": 0,
+      "inode": 209114773,
+      "mode": 384,
+      "mtime_ns": 1795719676418595526,
+      "nlink": 1,
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/archives/120446fc72ac332a09095b17f7107cbbb8640e9b6786e2d76e9dd808707f8365.cpfa",
+      "physical": {
+        "sha256": "c4c9e7ee534e22023422770efd80088f07e2d5c01b143dfc4239138bfadacbd2",
+        "size_bytes": 4286282
+      },
+      "size_bytes": 4286282,
+      "uid": 0
+    },
+    {
+      "ctime_ns": 1795719697914145235,
+      "device": 2307,
+      "gid": 0,
+      "inode": 209114783,
+      "mode": 384,
+      "mtime_ns": 1795719692647255782,
+      "nlink": 1,
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-23/formal-archive-program-1/archives/4c7557e2592fb013f02d9eecfb1b6d5db73ab48faba5e43e1673d38661813c91.cpfa",
+      "physical": {
+        "sha256": "72b7ef3268d8287ed041fcd1ee4c0667beda84c44225f266daf53a164ef2c722",
+        "size_bytes": 3577782
+      },
+      "size_bytes": 3577782,
+      "uid": 0
+    }
+  ],
+  "observed_at_utc": "2026-11-26T19:12:10.247215+00:00"
+}

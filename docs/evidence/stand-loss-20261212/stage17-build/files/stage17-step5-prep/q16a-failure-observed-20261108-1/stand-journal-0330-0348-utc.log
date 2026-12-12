@@ -1,0 +1,220 @@
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: modprobe@sd_mod.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Finished modprobe@sd_mod.service - Load Kernel Module sd_mod.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: ModemManager.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopped ModemManager.service - Modem Manager.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting fwupd.service - Firmware update daemon...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopping polkit.service - Authorization Manager...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopping systemd-resolved.service - Network Name Resolution...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopping udisks2.service - Disk Manager...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopping upower.service - Daemon for power management...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: upower.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopped upower.service - Daemon for power management.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting upower.service - Daemon for power management...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: polkit.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopped polkit.service - Authorization Manager.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: polkit.service: Consumed 6.260s CPU time over 3d 7h 36min 37.318s wall clock time, 4.2M memory peak.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: systemd-networkd-persistent-storage.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopped systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting polkit.service - Authorization Manager...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopping systemd-networkd.service - Network Management...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: udisks2.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopped udisks2.service - Disk Manager.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: udisks2.service: Consumed 5.696s CPU time over 3d 7h 36min 37.245s wall clock time, 11.9M memory peak.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting udisks2.service - Disk Manager...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: atop.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopped atop.service - Atop advanced performance monitor.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: atop.service: Consumed 2.256s CPU time over 6h 43min 25.749s wall clock time, 12.5M memory peak.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting atop.service - Atop advanced performance monitor...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: systemd-journald.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopped systemd-journald.service - Journal Service.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: systemd-journald.service: Consumed 13.619s CPU time over 3d 7h 38min 40.976s wall clock time, 41.3M memory peak.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started multipathd.service - Device-Mapper Multipath Device Controller.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: systemd-resolved.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopped systemd-resolved.service - Network Name Resolution.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting systemd-journald.service - Journal Service...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting systemd-resolved.service - Network Name Resolution...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started atop.service - Atop advanced performance monitor.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-journald[78587]: Collecting audit messages is disabled.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-journald[78587]: Journal started
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-journald[78587]: System Journal (/var/log/journal/cbd480f127f6e7cb730f3daa6ad74d62) is 135.1M, max 4G, 3.8G free.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 PackageKit[78532]: daemon start
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started systemd-journald.service - Journal Service.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 dbus-daemon[2517]: [system] Activating via systemd: service name='org.freedesktop.PolicyKit1' unit='polkit.service' requested by ':1.493' (uid=0 pid=78532 comm="/usr/libexec/packagekitd" label="unconfined")
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 multipathd[78534]: multipathd v0.14.3: start up
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 multipathd[78534]: reconfigure: setting up paths and maps
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 polkitd[78568]: Started polkitd version 127
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: systemd-networkd.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopped systemd-networkd.service - Network Management.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: systemd-networkd.service: Consumed 1.267s CPU time over 3d 7h 38min 38.847s wall clock time, 9.3M memory peak.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started polkit.service - Authorization Manager.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 dbus-daemon[2517]: [system] Successfully activated service 'org.freedesktop.PolicyKit1'
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting ModemManager.service - Modem Manager...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopping systemd-udevd.service - Rule-based Manager for Device Events and Files...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: man-db.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Finished man-db.service - Daily man-db regeneration.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 dbus-daemon[2517]: [system] Activating via systemd: service name='org.freedesktop.UDisks2' unit='udisks2.service' requested by ':1.497' (uid=0 pid=78552 comm="/usr/libexec/fwupd/fwupd" label="unconfined")
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started packagekit.service - PackageKit Daemon.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup skipped, unmet condition check ConditionFileIsExecutable=/usr/bin/ovs-vsctl
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-resolved[78588]: Positive Trust Anchors:
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-resolved[78588]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-resolved[78588]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-resolved[78588]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.arpa 19.172.in-addr.arpa 20.172.in-addr.arpa 21.172.in-addr.arpa 22.172.in-addr.arpa 23.172.in-addr.arpa 24.172.in-addr.arpa 25.172.in-addr.arpa 26.172.in-addr.arpa 27.172.in-addr.arpa 28.172.in-addr.arpa 29.172.in-addr.arpa 30.172.in-addr.arpa 31.172.in-addr.arpa 170.0.0.192.in-addr.arpa 171.0.0.192.in-addr.arpa 168.192.in-addr.arpa d.f.ip6.arpa ipv4only.arpa resolver.arpa corp home internal intranet lan local private test
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-resolved[78588]: Using system hostname 'cpu-prefetch-v5'.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started systemd-resolved.service - Network Name Resolution.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: systemd-udevd.service: Deactivated successfully.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Stopped systemd-udevd.service - Rule-based Manager for Device Events and Files.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: systemd-udevd.service: Consumed 8.100s CPU time over 3d 7h 38min 40.061s wall clock time, 178.7M memory peak.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 ModemManager[78625]: <msg> ModemManager (version 1.25.95) starting in system bus...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started upower.service - Daemon for power management.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started ModemManager.service - Modem Manager.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 dbus-daemon[2517]: [system] Successfully activated service 'org.freedesktop.UDisks2'
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started udisks2.service - Disk Manager.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-udevd[78635]: Using default interface naming scheme 'v259'.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting systemd-networkd.service - Network Management...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: lo: Link UP
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: lo: Gained carrier
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: enx002590928254: Link UP
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: enx002590928255: Link UP
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: etx2: Link UP
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: etx2: Gained carrier
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: etx1: Link UP
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: etx1: Gained carrier
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: etx2: Gained IPv6LL
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: etx1: Gained IPv6LL
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: enx002590928255: Configuring with /run/systemd/network/zzzz-dracut-default.network.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Started systemd-networkd.service - Network Management.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-timesyncd[1322]: No network connectivity, watching for changes.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: etx2: Configuring with /run/systemd/network/10-netplan-etx2.network.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Starting systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd...
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-timesyncd[1322]: Network configuration changed, trying to establish connection.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: enx002590928254: Configuring with /run/systemd/network/zzzz-dracut-default.network.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-networkd[78644]: etx1: Configuring with /run/systemd/network/10-netplan-etx1.network.
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd-timesyncd[1322]: Contacted time server 194.190.168.1:123 (ntp.ix.ru).
+2026-11-05T03:43:27+00:00 cpu-prefetch-v5 systemd[1]: Finished systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd.
+2026-11-05T03:43:28+00:00 cpu-prefetch-v5 fwupd[78552]: 03:43:28.674 FuMain               fwupd 2.1.1 ready for requests (locale en_US.UTF-8)
+2026-11-05T03:43:28+00:00 cpu-prefetch-v5 systemd[1]: Started fwupd.service - Firmware update daemon.
+2026-11-05T03:43:31+00:00 cpu-prefetch-v5 ModemManager[78625]: <msg> [base-manager] couldn't check support for device '/sys/devices/pci0000:00/0000:00:01.1/0000:04:00.0': not supported by any plugin
+2026-11-05T03:43:31+00:00 cpu-prefetch-v5 ModemManager[78625]: <msg> [base-manager] couldn't check support for device '/sys/devices/pci0000:00/0000:00:01.1/0000:04:00.1': not supported by any plugin
+2026-11-05T03:43:31+00:00 cpu-prefetch-v5 ModemManager[78625]: <msg> [base-manager] couldn't check support for device '/sys/devices/pci0000:00/0000:00:03.2/0000:08:00.0': not supported by any plugin
+2026-11-05T03:43:33+00:00 cpu-prefetch-v5 systemd[1]: apt-daily-upgrade.service: Deactivated successfully.
+2026-11-05T03:43:33+00:00 cpu-prefetch-v5 systemd[1]: Finished apt-daily-upgrade.service - Daily apt upgrade and clean activities.
+2026-11-05T03:43:33+00:00 cpu-prefetch-v5 systemd[1]: apt-daily-upgrade.service: Consumed 43.502s CPU time over 1min 19.991s wall clock time, 522.4M memory peak.
+2026-11-05T03:43:35+00:00 cpu-prefetch-v5 systemd[1]: apt-daily.service: Deactivated successfully.
+2026-11-05T03:43:35+00:00 cpu-prefetch-v5 systemd[1]: Finished apt-daily.service - Daily apt download activities.
+2026-11-05T03:43:35+00:00 cpu-prefetch-v5 systemd[1]: apt-daily.service: Consumed 1.699s CPU time over 45.646s wall clock time, 178.8M memory peak.
+2026-11-05T03:43:45+00:00 cpu-prefetch-v5 sshd-session[78946]: Unable to negotiate with 71.161.90.170 port 6103: no matching key exchange method found. Their offer: diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-05T03:44:12+00:00 cpu-prefetch-v5 kernel: filter_write: 5 callbacks suppressed
+2026-11-05T03:44:12+00:00 cpu-prefetch-v5 kernel: msr: Write to unrecognized MSR 0x1a4 by python3.14 (pid: 51117), tainting CPU_OUT_OF_SPEC.
+2026-11-05T03:44:12+00:00 cpu-prefetch-v5 kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+2026-11-05T03:44:12+00:00 cpu-prefetch-v5 systemd[1]: session-655.scope: Deactivated successfully.
+2026-11-05T03:44:12+00:00 cpu-prefetch-v5 systemd[1]: session-655.scope: Consumed 2min 29.757s CPU time over 1d 6h 5min 43.345s wall clock time, 408.5M memory peak.
+2026-11-05T03:44:12+00:00 cpu-prefetch-v5 systemd-logind[2530]: Removed session 655.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[1]: Stopping user@0.service - User Manager for UID 0...
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Activating special unit exit.target...
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Stopped target default.target - Main User Target.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Stopped target basic.target - Basic System.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Stopped target paths.target - Paths.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Stopped target sockets.target - Sockets.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Stopped target timers.target - Timers.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Stopped launchpadlib-cache-clean.timer - Clean up old files in the Launchpadlib cache.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Closed dbus.socket - D-Bus User Message Bus Socket.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Closed dirmngr.socket - GnuPG network certificate management daemon.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Closed gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Closed gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Stopping gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Stopping gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Closed keyboxd.socket - GnuPG public key management service.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Closed pk-debconf-helper.socket - debconf communication socket.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Stopping ssh-agent.socket - OpenSSH Agent socket...
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Closed systemd-ask-password.socket - Query the User Interactively for a Password.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Closed gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Closed ssh-agent.socket - OpenSSH Agent socket.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Closed gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Removed slice app.slice - User Application Slice.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Reached target shutdown.target - Shutdown.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Finished systemd-exit.service - Exit the Session.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[50920]: Reached target exit.target - Exit the Session.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 (sd-pam)[50923]: pam_unix(systemd-user:session): session closed for user root
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd-logind[2530]: Removed session 656.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[1]: user@0.service: Deactivated successfully.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[1]: Stopped user@0.service - User Manager for UID 0.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[1]: Stopping user-runtime-dir@0.service - User Runtime Directory /run/user/0...
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[1]: run-user-0.mount: Deactivated successfully.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[1]: user-runtime-dir@0.service: Deactivated successfully.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[1]: Stopped user-runtime-dir@0.service - User Runtime Directory /run/user/0.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[1]: Removed slice user-0.slice - User Slice of UID 0.
+2026-11-05T03:44:22+00:00 cpu-prefetch-v5 systemd[1]: user-0.slice: Consumed 2min 46.734s CPU time over 1d 6h 5min 53.982s wall clock time, 417.1M memory peak.
+2026-11-05T03:45:31+00:00 cpu-prefetch-v5 sshd-session[78977]: Invalid user ubuntu from 121.188.236.128 port 36916
+2026-11-05T03:45:33+00:00 cpu-prefetch-v5 sshd-session[78977]: error: maximum authentication attempts exceeded for invalid user ubuntu from 121.188.236.128 port 36916 ssh2 [preauth]
+2026-11-05T03:45:33+00:00 cpu-prefetch-v5 sshd-session[78977]: Disconnecting invalid user ubuntu 121.188.236.128 port 36916: Too many authentication failures [preauth]
+2026-11-05T03:45:37+00:00 cpu-prefetch-v5 sshd-session[78979]: Invalid user ubuntu from 121.188.236.128 port 38172
+2026-11-05T03:45:39+00:00 cpu-prefetch-v5 sshd-session[78979]: error: maximum authentication attempts exceeded for invalid user ubuntu from 121.188.236.128 port 38172 ssh2 [preauth]
+2026-11-05T03:45:39+00:00 cpu-prefetch-v5 sshd-session[78979]: Disconnecting invalid user ubuntu 121.188.236.128 port 38172: Too many authentication failures [preauth]
+2026-11-05T03:45:42+00:00 cpu-prefetch-v5 sshd-session[78981]: Invalid user ubuntu from 121.188.236.128 port 39172
+2026-11-05T03:45:43+00:00 cpu-prefetch-v5 sshd-session[78981]: Received disconnect from 121.188.236.128 port 39172:11: disconnected by user [preauth]
+2026-11-05T03:45:43+00:00 cpu-prefetch-v5 sshd-session[78981]: Disconnected from invalid user ubuntu 121.188.236.128 port 39172 [preauth]
+2026-11-05T03:45:48+00:00 cpu-prefetch-v5 sshd-session[78983]: Invalid user pi from 121.188.236.128 port 39864
+2026-11-05T03:45:49+00:00 cpu-prefetch-v5 sshd-session[78983]: Received disconnect from 121.188.236.128 port 39864:11: disconnected by user [preauth]
+2026-11-05T03:45:49+00:00 cpu-prefetch-v5 sshd-session[78983]: Disconnected from invalid user pi 121.188.236.128 port 39864 [preauth]
+2026-11-05T03:45:56+00:00 cpu-prefetch-v5 sshd-session[78985]: Invalid user usuario from 121.188.236.128 port 40700
+2026-11-05T03:45:57+00:00 cpu-prefetch-v5 sshd-session[78985]: error: maximum authentication attempts exceeded for invalid user usuario from 121.188.236.128 port 40700 ssh2 [preauth]
+2026-11-05T03:45:57+00:00 cpu-prefetch-v5 sshd-session[78985]: Disconnecting invalid user usuario 121.188.236.128 port 40700: Too many authentication failures [preauth]
+2026-11-05T03:46:01+00:00 cpu-prefetch-v5 sshd-session[78987]: Invalid user usuario from 121.188.236.128 port 42004
+2026-11-05T03:46:02+00:00 cpu-prefetch-v5 sshd-session[78987]: error: maximum authentication attempts exceeded for invalid user usuario from 121.188.236.128 port 42004 ssh2 [preauth]
+2026-11-05T03:46:02+00:00 cpu-prefetch-v5 sshd-session[78987]: Disconnecting invalid user usuario 121.188.236.128 port 42004: Too many authentication failures [preauth]
+2026-11-05T03:46:05+00:00 cpu-prefetch-v5 sshd-session[78991]: Connection closed by 103.172.29.238 port 56948
+2026-11-05T03:46:08+00:00 cpu-prefetch-v5 sshd-session[78989]: Invalid user usuario from 121.188.236.128 port 42842
+2026-11-05T03:46:08+00:00 cpu-prefetch-v5 sshd-session[78989]: Received disconnect from 121.188.236.128 port 42842:11: disconnected by user [preauth]
+2026-11-05T03:46:08+00:00 cpu-prefetch-v5 sshd-session[78989]: Disconnected from invalid user usuario 121.188.236.128 port 42842 [preauth]
+2026-11-05T03:46:13+00:00 cpu-prefetch-v5 sshd-session[78992]: Invalid user test1 from 121.188.236.128 port 43666
+2026-11-05T03:46:14+00:00 cpu-prefetch-v5 sshd-session[78992]: error: maximum authentication attempts exceeded for invalid user test1 from 121.188.236.128 port 43666 ssh2 [preauth]
+2026-11-05T03:46:14+00:00 cpu-prefetch-v5 sshd-session[78992]: Disconnecting invalid user test1 121.188.236.128 port 43666: Too many authentication failures [preauth]
+2026-11-05T03:46:19+00:00 cpu-prefetch-v5 sshd-session[78994]: Invalid user test1 from 121.188.236.128 port 44670
+2026-11-05T03:46:21+00:00 cpu-prefetch-v5 sshd-session[78994]: error: maximum authentication attempts exceeded for invalid user test1 from 121.188.236.128 port 44670 ssh2 [preauth]
+2026-11-05T03:46:21+00:00 cpu-prefetch-v5 sshd-session[78994]: Disconnecting invalid user test1 121.188.236.128 port 44670: Too many authentication failures [preauth]
+2026-11-05T03:46:26+00:00 cpu-prefetch-v5 sshd-session[78996]: Invalid user test1 from 121.188.236.128 port 45624
+2026-11-05T03:46:26+00:00 cpu-prefetch-v5 sshd-session[78996]: Received disconnect from 121.188.236.128 port 45624:11: disconnected by user [preauth]
+2026-11-05T03:46:26+00:00 cpu-prefetch-v5 sshd-session[78996]: Disconnected from invalid user test1 121.188.236.128 port 45624 [preauth]
+2026-11-05T03:46:31+00:00 cpu-prefetch-v5 sshd-session[78998]: error: maximum authentication attempts exceeded for root from 121.188.236.128 port 46434 ssh2 [preauth]
+2026-11-05T03:46:31+00:00 cpu-prefetch-v5 sshd-session[78998]: Disconnecting authenticating user root 121.188.236.128 port 46434: Too many authentication failures [preauth]
+2026-11-05T03:46:37+00:00 cpu-prefetch-v5 sshd-session[79000]: error: maximum authentication attempts exceeded for root from 121.188.236.128 port 47268 ssh2 [preauth]
+2026-11-05T03:46:37+00:00 cpu-prefetch-v5 sshd-session[79000]: Disconnecting authenticating user root 121.188.236.128 port 47268: Too many authentication failures [preauth]
+2026-11-05T03:46:43+00:00 cpu-prefetch-v5 sshd-session[79002]: error: maximum authentication attempts exceeded for root from 121.188.236.128 port 48150 ssh2 [preauth]
+2026-11-05T03:46:43+00:00 cpu-prefetch-v5 sshd-session[79002]: Disconnecting authenticating user root 121.188.236.128 port 48150: Too many authentication failures [preauth]
+2026-11-05T03:46:51+00:00 cpu-prefetch-v5 sshd-session[79004]: Received disconnect from 121.188.236.128 port 49118:11: disconnected by user [preauth]
+2026-11-05T03:46:51+00:00 cpu-prefetch-v5 sshd-session[79004]: Disconnected from authenticating user root 121.188.236.128 port 49118 [preauth]
+2026-11-05T03:46:56+00:00 cpu-prefetch-v5 sshd-session[79006]: Invalid user ftpuser from 121.188.236.128 port 50328
+2026-11-05T03:46:57+00:00 cpu-prefetch-v5 sshd-session[79006]: error: maximum authentication attempts exceeded for invalid user ftpuser from 121.188.236.128 port 50328 ssh2 [preauth]
+2026-11-05T03:46:57+00:00 cpu-prefetch-v5 sshd-session[79006]: Disconnecting invalid user ftpuser 121.188.236.128 port 50328: Too many authentication failures [preauth]
+2026-11-05T03:47:03+00:00 cpu-prefetch-v5 sshd-session[79008]: Invalid user ftpuser from 121.188.236.128 port 51364
+2026-11-05T03:47:04+00:00 cpu-prefetch-v5 sshd-session[79008]: error: maximum authentication attempts exceeded for invalid user ftpuser from 121.188.236.128 port 51364 ssh2 [preauth]
+2026-11-05T03:47:04+00:00 cpu-prefetch-v5 sshd-session[79008]: Disconnecting invalid user ftpuser 121.188.236.128 port 51364: Too many authentication failures [preauth]
+2026-11-05T03:47:06+00:00 cpu-prefetch-v5 sshd-session[79010]: Invalid user ftpuser from 121.188.236.128 port 52400
+2026-11-05T03:47:07+00:00 cpu-prefetch-v5 sshd-session[79010]: Received disconnect from 121.188.236.128 port 52400:11: disconnected by user [preauth]
+2026-11-05T03:47:07+00:00 cpu-prefetch-v5 sshd-session[79010]: Disconnected from invalid user ftpuser 121.188.236.128 port 52400 [preauth]
+2026-11-05T03:47:12+00:00 cpu-prefetch-v5 sshd-session[79012]: Invalid user oracle from 121.188.236.128 port 52824
+2026-11-05T03:47:13+00:00 cpu-prefetch-v5 sshd-session[79012]: error: maximum authentication attempts exceeded for invalid user oracle from 121.188.236.128 port 52824 ssh2 [preauth]
+2026-11-05T03:47:13+00:00 cpu-prefetch-v5 sshd-session[79012]: Disconnecting invalid user oracle 121.188.236.128 port 52824: Too many authentication failures [preauth]
+2026-11-05T03:47:18+00:00 cpu-prefetch-v5 sshd-session[79014]: Invalid user oracle from 121.188.236.128 port 53790
+2026-11-05T03:47:19+00:00 cpu-prefetch-v5 sshd-session[79014]: error: maximum authentication attempts exceeded for invalid user oracle from 121.188.236.128 port 53790 ssh2 [preauth]
+2026-11-05T03:47:19+00:00 cpu-prefetch-v5 sshd-session[79014]: Disconnecting invalid user oracle 121.188.236.128 port 53790: Too many authentication failures [preauth]
+2026-11-05T03:47:25+00:00 cpu-prefetch-v5 sshd-session[79016]: Invalid user oracle from 121.188.236.128 port 54834
+2026-11-05T03:47:26+00:00 cpu-prefetch-v5 sshd-session[79016]: Received disconnect from 121.188.236.128 port 54834:11: disconnected by user [preauth]
+2026-11-05T03:47:26+00:00 cpu-prefetch-v5 sshd-session[79016]: Disconnected from invalid user oracle 121.188.236.128 port 54834 [preauth]
+2026-11-05T03:47:30+00:00 cpu-prefetch-v5 sshd-session[79018]: Invalid user admin from 121.188.236.128 port 55900
+2026-11-05T03:47:31+00:00 cpu-prefetch-v5 sshd-session[79018]: error: maximum authentication attempts exceeded for invalid user admin from 121.188.236.128 port 55900 ssh2 [preauth]
+2026-11-05T03:47:31+00:00 cpu-prefetch-v5 sshd-session[79018]: Disconnecting invalid user admin 121.188.236.128 port 55900: Too many authentication failures [preauth]
+2026-11-05T03:47:36+00:00 cpu-prefetch-v5 sshd-session[79020]: Invalid user admin from 121.188.236.128 port 56812
+2026-11-05T03:47:38+00:00 cpu-prefetch-v5 sshd-session[79020]: error: maximum authentication attempts exceeded for invalid user admin from 121.188.236.128 port 56812 ssh2 [preauth]
+2026-11-05T03:47:38+00:00 cpu-prefetch-v5 sshd-session[79020]: Disconnecting invalid user admin 121.188.236.128 port 56812: Too many authentication failures [preauth]
+2026-11-05T03:47:43+00:00 cpu-prefetch-v5 sshd-session[79022]: Invalid user admin from 121.188.236.128 port 57856
+2026-11-05T03:47:44+00:00 cpu-prefetch-v5 sshd-session[79022]: Received disconnect from 121.188.236.128 port 57856:11: disconnected by user [preauth]
+2026-11-05T03:47:44+00:00 cpu-prefetch-v5 sshd-session[79022]: Disconnected from invalid user admin 121.188.236.128 port 57856 [preauth]
+2026-11-05T03:47:50+00:00 cpu-prefetch-v5 sshd-session[79024]: Invalid user test from 121.188.236.128 port 58778
+2026-11-05T03:47:51+00:00 cpu-prefetch-v5 sshd-session[79024]: error: maximum authentication attempts exceeded for invalid user test from 121.188.236.128 port 58778 ssh2 [preauth]
+2026-11-05T03:47:51+00:00 cpu-prefetch-v5 sshd-session[79024]: Disconnecting invalid user test 121.188.236.128 port 58778: Too many authentication failures [preauth]
+2026-11-05T03:47:58+00:00 cpu-prefetch-v5 sshd-session[79026]: Invalid user test from 121.188.236.128 port 59976
+2026-11-05T03:47:59+00:00 cpu-prefetch-v5 sshd-session[79026]: error: maximum authentication attempts exceeded for invalid user test from 121.188.236.128 port 59976 ssh2 [preauth]
+2026-11-05T03:47:59+00:00 cpu-prefetch-v5 sshd-session[79026]: Disconnecting invalid user test 121.188.236.128 port 59976: Too many authentication failures [preauth]

@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-11-17T15:33:58.419430+00:00",
+  "state": "ActiveState=failed\nMainPID=0\nResult=exit-code\nExecMainStatus=1\n",
+  "outputs": 0,
+  "console_tail": "Traceback (most recent call last):\n  File \"/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-28/q16c-resources-operator-1/prepare_stage17_q16c_resources_v1.py\", line 113, in <module>\n    if __name__=='__main__':raise SystemExit(main())\n                                             ~~~~^^\n  File \"/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-28/q16c-resources-operator-1/prepare_stage17_q16c_resources_v1.py\", line 109, in main\n    result=prepare(metadata._json(raw));print(json.dumps(result),flush=True)\n  File \"/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-28/q16c-resources-operator-1/prepare_stage17_q16c_resources_v1.py\", line 93, in prepare\n    require(result.returncode==0,'actual native description failed: '+result.stderr.decode(errors='replace')[:2048])\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-28/q16c-resources-operator-1/prepare_stage17_q16c_resources_v1.py\", line 23, in require\n    if not ok:raise ValueError('Q16c sizing: '+message)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Q16c sizing: actual native description failed: sealed schedule transient allocation is unbudgeted\nnative pure layout/parser rejected input\n\n",
+  "window": {
+    "boot_id": "4c08cd05-b362-49dd-b37f-629e9c7ad79a",
+    "global_deadline_ns": 1434917259623071,
+    "phase18_authority": false,
+    "retry_authorized": false,
+    "source_deadline_ns": 1371017259623071,
+    "source_setup": {
+      "path": "/home/omaltsev/stage17-owner-evidence/local-authoring-cpuprefetchv5-28/q16c-source-operator-1/source-setup.json",
+      "sha256": "9bdc7e6683ce1c74ec17afedf3ebf4be5c0f0b6499457fa28c09cffb3def5c76",
+      "size_bytes": 217639
+    },
+    "started_monotonic_ns": 1348517259623071
+  },
+  "observed_monotonic_ns": 1366172732603209
+}

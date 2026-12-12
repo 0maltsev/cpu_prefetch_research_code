@@ -1,0 +1,96 @@
+\section{Exploratory measurements on the bare-metal stand}
+\label{sec:d532}
+
+We used two temporal blocks to ask how much a tail measurement or the direction of a prefetch comparison could change at the same setting. We first specify the treatments and the loss stop (Section~\ref{sec:d532-design}), then compare individual captures with block summaries (Section~\ref{sec:d532-latency}) and compare matched prefetch ratios within and across the two blocks (Section~\ref{sec:d532-ratios}).
+
+\subsection{Executed design and coverage}
+\label{sec:d532-design}
+
+On 5--6 December 2026 we measured five queue/software packages on the bare-metal Intel Xeon E5-2667 v2 stand CPU-PREFETCH-V5. CPU~0 produced events. The consumer ran on CPU~1 in the same socket and LLC domain (near) or on CPU~8 in the other socket and NUMA node (far). Shared data stayed on the producer's node. Both queue families used logical capacities of 512, 65,536 and 1,048,576 events for the L2-resident, LLC-resident and beyond-LLC classes, respectively. These classes describe the shared working set (Section~\ref{sec:stage-a-placement}).
+
+Table~\ref{tab:d532-loads} gives the rates used to generate arrivals. In the preceding \href{https://github.com/0maltsev/cpu_prefetch_research_code/blob/cef33870a711debc9fa5ed465a3d31d21eb18835/docs/evidence/stage17/EXT007-D307-FREEZE-PUBLISHED-20261120-01/descriptive-calibration-freeze-1/calibration-freeze.json}{service-rate calibration}, two one-second runs at each of 60 package, hardware, placement and working-set combinations supplied descriptive throughput measurements. The lowest observed rate was 1,670,571 events/s. D532 scaled this minimum directly. The minimum is a descriptive reference. Sustainable capacity and loss under the full matrix remained open empirical questions.
+
+\begin{table}[!htb]
+\centering
+\caption{D532 scheduled arrival rates (ours) as fractions of the observed calibration minimum.}
+\label{tab:d532-loads}
+\begin{tabular}{@{}rr@{}}
+\toprule
+Load (fraction of reference) & Nominal offers/s \\
+\midrule
+0.25 & 417,642.75 \\
+0.50 & 835,285.50 \\
+0.75 & 1,252,928.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each hardware whole plot scheduled 90 captures. State $H0$ retained the saved register value on CPUs 0, 1 and 8. State $H1$ requested the same value with \href{https://github.com/0maltsev/cpu_prefetch_research_code/blob/cef33870a711debc9fa5ed465a3d31d21eb18835/docs/decisions/0172-stage17-ivy-bridge-ep-hardware-prefetch-control-mapping.md}{bits 0--3} of MSR \texttt{0x1A4} set, targeting the L2 hardware, L2 adjacent-line, DCU and DCU-IP prefetchers together. Qualification used regular-stream and pointer-stream probes. Plot entry checked processor identity and the complete register readback against the request, and restoration checked the saved value. The released capture table identifies the requested state. The \href{https://github.com/0maltsev/cpu_prefetch_research_code/blob/cef33870a711debc9fa5ed465a3d31d21eb18835/docs/evidence/stage18/D532-FULL-20261206-01/REPORT.md}{stop record} reports zero restoration errors. The hardware-state sequence was $H1,H0$ in block~1 and $H0,H1$ in block~2.
+
+The ring-off ($R0$) and linked-off ($L0$) packages omitted software hints. In our ring packages $R1$ and $R2$, both workers hinted a future slot line. This processor used the read-oriented retaining instruction \texttt{PREFETCHT0} at both sites. $R1$ looked ahead one 64-byte line (eight slots). In all six placement and working-set combinations the calibration rounded to one line before the two-line minimum applied, so $R2$ always looked ahead sixteen slots. In our linked package $L1$, the consumer issued \texttt{PREFETCHT0} for the acquired successor node. Software prefetched neither recycler storage nor event records in any of the five queue packages.
+
+Each block scheduled $5\times2\times2\times3\times3=180$ distinct settings. Each capture followed a pre-generated schedule for five seconds of warmup and one second of measurement. We measured accepted events from scheduled arrival to consumer action completion, including completions during normal drain, and computed the inverse empirical-CDF percentile separately for each capture (Eq.~\ref{eq:empirical-quantile}). Rejected offers counted as \texttt{FULL} and never reached the consumer.
+
+The first capture with measurement loss stopped collection. We retained all 180 captures in the first block and 174 in the second, including the stopping capture. All six uncollected settings belonged to $H1$ in block~2. Across the 354 measurement windows, 295,299,109 offers yielded 295,298,347 acceptances. All 762 full returns occurred in ordinal~353, at far placement with $H1$, $R1$, the L2-resident working set and load 0.50. This was 0.0912\% of its 835,799 offers. Its 835,037 accepted events had a \pctl{99.9} of 17.30\,$\mu$s. Both pairs and the block summaries include it.
+
+The \href{https://github.com/0maltsev/cpu_prefetch_research_code/blob/cef33870a711debc9fa5ed465a3d31d21eb18835/docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/prelaunch-estimate.json}{prelaunch estimate} allowed 40--60 elapsed hours on one stand for all 360 captures. It covered fresh schedule generation and independent replay, placement and hardware/clock qualification, collection, reconciliation, archiving, exploratory analysis, restoration and exit. Software preparation preceded that estimate. The operational ceiling was 96 hours. The \href{https://github.com/0maltsev/cpu_prefetch_research_code/blob/cef33870a711debc9fa5ed465a3d31d21eb18835/docs/protocol-amendments/AMEND-2.0.0-pre.3-STAGE18-EXPLORATORY-DEMO-v8-D532.md}{D532 plan} allowed 5~TB for archives, 512~GiB for working space, 256~GiB for analysis scratch and a 16~GiB reserve. The 354 observed warmup and measurement windows together account for $354(5+1)=2{,}124$ seconds (0.590 hours) of stand time. This subtotal excludes preparation, recovery, drain and archival work.
+
+\subsection{Latency within and between captures}
+\label{sec:d532-latency}
+
+Table~\ref{tab:d532-blocks} weights each observed capture equally. For example, 10.02\,$\mu$s is the median of 180 first-block \pctl{99.9} values. Pooling events would give higher-load captures more weight. The two block medians are close even though their maxima differ by nearly two orders of magnitude.
+
+\begin{table}[!htb]
+\centering
+\caption{Latency in D532 captures (ours), in microseconds. The medians summarize per-capture percentiles. The range gives the lowest and highest per-capture \pctl{99.9}.}
+\label{tab:d532-blocks}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Block & Captures & Median $p_{50}{\downarrow}$ & Median $p_{99}{\downarrow}$ & Median $p_{99.9}{\downarrow}$ & $p_{99.9}$ range \\
+\midrule
+1 & 180/180 & 0.607 & 1.877 & 10.02 & 4.86--28.16 \\
+2 & 174/180 & 0.607 & 2.044 & 9.86 & 4.16--2,746.26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the repeated $H1$, $R1$, far-placement, LLC-resident setting with load 0.50, \pctl{99.9} rose from 12.14\,$\mu$s in ordinal~11 to 2,746.26\,$\mu$s in ordinal~314. Both runs accepted every offer. Thus complete acceptance at this setting coexisted with a greater than 200-fold change in the observed tail. Figure~\ref{fig:d532-latency} locates this excursion and the separate loss-bearing capture in execution order.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/d532-latency.pdf}
+\caption{D532 queue-package experiment (ours). Points show each capture's accepted-event percentiles on a logarithmic scale. The ring marks the \pctl{99.9} of ordinal~353, which returned \texttt{FULL}. Hatching identifies ordinals 354 through 359, which were scheduled but never collected.}
+\label{fig:d532-latency}
+\end{figure}
+
+For each capture we estimated the effective count of the ordered accepted-event latency sequence at its own \pctl{99.9}. The \href{https://github.com/0maltsev/cpu_prefetch_research_code/blob/cef33870a711debc9fa5ed465a3d31d21eb18835/tools/stage18_pilot_tail_v1.py}{released estimator} (\texttt{D402-QHCB8-TAIL-EXACT-v1}) uses the dependence between indicators of strict exceedance. Section~\ref{sec:analysis} gives the autocovariance normalization, positive-pair stopping rule, formula and undefined cases. All 354 effective counts were defined. They ranged from about 1,002 to 133,726, so every capture fell below the primary threshold of 200,000. The percentiles describe the observed tails with this precision limitation.
+
+\subsection{Prefetch comparisons within a temporal block}
+\label{sec:d532-ratios}
+
+Table~\ref{tab:d532-ratios} pairs observations within the same temporal block, placement, working-set class and load. A hardware comparison holds the queue/software package fixed. A software comparison holds hardware state and queue family fixed. The numerator is the changed hardware state or the indicated hint. A ratio below one means lower measured latency for that numerator. Both members were observed for all 198 planned comparisons in block~1 and for 183 of 198 in block~2.
+
+\begin{table}[!htb]
+\centering
+\caption{D532 prefetch comparisons (ours). Each block column gives the median ratio of run-level \pctl{99.9} values, with the number of pairs in parentheses. The last column counts strict crossings of one among comparisons with observations in both blocks.}
+\label{tab:d532-ratios}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Comparison & Block 1 ratio $\downarrow$ & Block 2 ratio $\downarrow$ & Reversed/matched \\
+\midrule
+Changed/default hardware ($H1/H0$)  & 0.988 (90) & 0.976 (84) & 31/84 \\
+Ring one-line/off ($R1/R0$)         & 0.978 (36) & 0.995 (32) & 18/32 \\
+Ring two-line/off ($R2/R0$)         & 1.005 (36) & 1.014 (33) & 13/33 \\
+Linked one-hop/off ($L1/L0$)        & 1.019 (36) & 1.017 (34) & 16/34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For RQ1 the median paired \pctl{99.9} ratio for the one-line ring hint relative to ring-off was below one in both blocks. The corresponding ratios for the two-line ring hint and the linked one-hop hint were above one. The one-line comparison nevertheless reversed direction in 18 of 32 repeated settings. Across all four rows, 78 of 183 repeated comparisons crossed one. Using the research margin $\ln(1.05)$ only to describe magnitude, 40 of these 78 had one ratio below $1/1.05$ and the other above $1.05$. Ten stayed inside $[1/1.05,1.05]$ in both blocks and 28 had only one ratio inside. These counts use unrounded point estimates. Some comparisons share a capture. The counts establish neither equivalence nor a stable speed advantage.
+
+For RQ2 the median $H1/H0$ ratio at near placement was 1.034 in both blocks (45 and 42 pairs). At far placement the corresponding medians were 0.891 and 0.904 (45 and 42 pairs). Restricting both blocks to the same 42 settings per placement gives near medians of 1.034 and 1.034 and far medians of 0.872 and 0.904. On this stand the changed state thus had lower median paired ratios at far placement and higher ones at near placement under either summary. The six missing settings affect the size of the far difference. Whole-plot assignment, limited tail precision and placement-specific clock qualification (Section~\ref{sec:conclusion}) leave the hardware-by-placement interaction unresolved.
+
+\paragraph{Evidence and offline check.}
+The evidence index shipped in the supplement (\nolinkurl{research/D532_DISSERTATION_EVIDENCE.md}) gives the SHA-256 digests of the released tables, clock record, custody receipt and original figure. The \href{https://github.com/0maltsev/cpu_prefetch_research_code/tree/cef33870a711debc9fa5ed465a3d31d21eb18835/docs/evidence/stage18/D532-RETAINED-20261206-01}{results release} contains the archive report reader, table exporter and original plotting source. The \href{https://github.com/0maltsev/cpu_prefetch_research_code/blob/cef33870a711debc9fa5ed465a3d31d21eb18835/docs/evidence/stage18/SUCCESSOR-LAUNCH-20261205-14/deployment-inputs.json}{deployment manifest} identifies the operator (\texttt{953d6eaa}), runner (\texttt{a466e07c}), worker (\texttt{e203ea50}) and clock (\texttt{5f7b1e85}) revisions used for collection. The co-distributed \texttt{D532-review-supplement.zip} provides the tables, plots, receipt, checksums and a verification script for offline use. The supplement supports offline verification of the released summaries; access to the original per-event archives remains restricted to the experimental stand.
+
+From the extracted supplement directory, run \texttt{python3 verify.py}. Block~1 has 180 observed captures with a median run-level \pctl{99.9} of 10.02\,$\mu$s. For the 174 observed captures in the second block, the corresponding median is 9.86\,$\mu$s (Table~\ref{tab:d532-blocks}).

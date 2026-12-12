@@ -1,0 +1,70 @@
+{
+  "binding_scope": {
+    "declaration_sha256": "631cc026619d5825e3a3f682b926a609aa03f333b2954b3ad558d8dca499c6f5",
+    "exact_request_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "program_scope_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "session_id": "SOFTWARE_D447",
+    "source_bank_report_sha256": "228d4945501fdd95433db088c9c7c74ff480c6724134990a2a45c38b7115335a",
+    "window_end_monotonic_ns": 681225798580987,
+    "window_start_monotonic_ns": 76425798580987
+  },
+  "capture_validity_verified": false,
+  "execution_authority": false,
+  "governance": {
+    "path": "config/stage18/approved-method-d402-d433-a-d442-v1.json",
+    "sha256": "3a7fe1193dadd253033fd6f7596878d41e605b358aa62d0fdb21b2d9ba80fa01",
+    "size_bytes": 2789
+  },
+  "limits": {
+    "max_files": 512,
+    "max_metadata_bytes": 8388608,
+    "max_metadata_nodes": 1000000,
+    "max_object_bytes": 8388608,
+    "max_original_bytes": 67108864,
+    "quota_bytes": 134217728,
+    "reserve_bytes": 0
+  },
+  "measurement_authority": false,
+  "nonce": "751797e56d8f2b62240b475c9bddde8c",
+  "phase18_authority": false,
+  "policy": {
+    "path": "config/stage18/approved-pilot-custody-d440-v1.json",
+    "sha256": "a58c6f837dc7a7410e295e12a5e87d86ba1d1f0bec29fec482a49a5254599082",
+    "size_bytes": 2698
+  },
+  "profile": {
+    "codec": {
+      "checksum": 1,
+      "codec_id": "CP18-CLOCKRESIDUAL-MODDELTA8192-ZIGZAG-BYTEPLANES8-ZSTD157-L3-W22-REFNATIVE-NATIVEJOIN-v4",
+      "content_size": 1,
+      "dictionary_id": 0,
+      "implementation_sha256": "7e4e3a0b86d83eff0fd2d7a6974d8e09c4a6fcd1270f839443910821cc936df8",
+      "joined_image_sha256": "0d6f1a324ad37287d044c83ce7b571590a1477a1bb280649d03e8d4c45dd8754",
+      "joined_implementation_sha256": "9d9a30fe20820a7a8015f9a09d99e8cb62a5e92c6f2e295d706f8e9080b23de7",
+      "joined_reconstruction_profile": "STAGE18-JOINED-FROM-S180-PRIMARY-NATIVE-v1",
+      "level": 3,
+      "native_image_sha256": "06a35d983b3f86f9361b2ea5faca7c109a571697e4e2083139569c1c0d809be6",
+      "reference_backend": "SEPARATE-COLUMN-SUM-CLOCK-INVERSE-v1",
+      "reference_image_sha256": "a18e7190b1a680b058fd6244ff323b9102b5d8ca397760ca634e39071d1b371c",
+      "reference_implementation_sha256": "8c7bde4abcb50419fd4f219af16ab45d4f1fda462d59ae35bf059d45c91b7409",
+      "window_log": 22,
+      "worker_threads": 1,
+      "zigzag_image_sha256": "317390e9a5b7398a76c8e8239f1fefb9218dd4c7fef9cc060b8974197c248f37",
+      "zigzag_implementation_sha256": "ed0cf5a2380a6851d68aefe715678f87dcf4ea5488367f70154b2ff0826342bc",
+      "zstd_image_sha256": "f023d49e85fb22057bfdd21857263d2638b73356c06f3b342f678a75212379f8",
+      "zstd_version": "1.5.7"
+    },
+    "reference_joiner": {
+      "image_sha256": "274d273979a8c6a8d2e82cffb4d734ae340a1ee78124c484ed6ca80ae7ad3cb3",
+      "profile": "STAGE18-JOINED-FROM-S180-PRIMARY-REFERENCE-v1"
+    }
+  },
+  "release_authority": false,
+  "root_identity": [
+    49,
+    1027187
+  ],
+  "schema_version": "cpu-prefetch-stage18-pilot-store/2",
+  "store_id": "SOFTWARE_D447",
+  "whole_pilot_resources_qualified": false
+}

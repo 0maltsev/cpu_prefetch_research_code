@@ -1,0 +1,55 @@
+\section{Exploratory measurements on the bare-metal stand}
+\label{sec:d532}
+
+\subsection{Executed design and coverage}
+On 5--6 December 2026 we measured the five queue/software packages on the CPU-PREFETCH-V5 stand. The processor was an Intel Xeon E5-2667 v2. Each temporal block crossed hardware state (platform default $H0$ or the documented changed prefetch state $H1$), producer--consumer placement (near or far), working-set class (L2-resident, LLC-resident or beyond LLC), and offered-load level (0.25, 0.50 or 0.75 of the calibration reference) with each package. These levels specify offered arrival rates. Each capture used a five-second warmup and a fixed one-second measurement. The second block reversed the first block's hardware-state order. Schedules were generated before collection. For accepted events we measured the interval from scheduled arrival to consumer action completion, retaining completions during normal drain. We calculated the inverse empirical-CDF percentile separately for each run. A queue-full return contributed to the loss count and had no consumer latency.
+
+The D532 exploratory design scheduled 180 captures in each of two blocks and stopped at the first observed measurement loss. The first block covered all 180 settings. The second retained 174, including the capture that triggered the stop. All six uncollected rows belonged to $H1$ in the second block. The archive and exit records verified the retained sequence. Across the 354 one-second windows, the producer offered 295,299,109 events and the queues accepted 295,298,347. All 762 full returns occurred in the final capture (ordinal 353), at far placement with $H1$, ring one-line lookahead, the L2-resident working set and load 0.50. This represents 0.0912\% of its 835,799 offers. Its accepted-event \pctl{99.9} was 17.30\,$\mu$s. We retained that observation in the block summaries and paired comparisons.
+
+\subsection{Latency within and between captures}
+\label{sec:d532-latency}
+Table~\ref{tab:d532-blocks} gives equal weight to each observed capture. For example, 10.02\,$\mu$s is the median of 180 first-block \pctl{99.9} values. Pooling events would give more weight to higher offered loads and would obscure the temporal block in which each observation occurred. The similarity of the two block medians conceals a wider spread in the second block. At the same $H1$, R1, far-placement, LLC-resident setting with load 0.50, \pctl{99.9} rose from 12.14\,$\mu$s in ordinal 11 to 2,746.26\,$\mu$s in ordinal 314. Both runs accepted every offer. Thus the largest observed tail excursion and the observed loss arose in different captures. Figure~\ref{fig:d532-latency} locates both in execution order.
+
+\begin{table}[!htbp]
+\centering
+\caption{Median of the per-capture latency percentiles and range of per-capture \pctl{99.9}, in microseconds. The second row describes the observed part of block 2.}
+\label{tab:d532-blocks}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Block & Captures & Median \pctl{50} & Median \pctl{99} & Median \pctl{99.9} & \pctl{99.9} range \\
+\midrule
+1 & 180/180 & 0.607 & 1.877 & 10.02 & 4.86--28.16 \\
+2 & 174/180 & 0.607 & 2.044 & 9.86 & 4.16--2,746.26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/d532-latency.pdf}
+\caption{Accepted-event latency percentiles for each scheduled capture. The logarithmic axis includes all observed tails. The outlined point marks the \pctl{99.9} of the capture with full returns. Hatching marks the six uncollected ordinals.}
+\label{fig:d532-latency}
+\end{figure}
+
+\subsection{Prefetch comparisons within a temporal block}
+Each comparison in Table~\ref{tab:d532-ratios} pairs runs at the same placement, working-set class and load. A hardware comparison holds the queue/software package fixed. A software comparison holds hardware state and queue family fixed. The numerator is the changed hardware state or the indicated software hint. A ratio below one means that its observed \pctl{99.9} was lower than its baseline's. All 198 planned comparisons in the first block and 183 of 198 in the second had both observations. Missing observations leave 15 ratios undefined. The loss-bearing capture contributes its accepted-event percentile wherever it occurs in a pair.
+
+\begin{table}[!htbp]
+\centering
+\caption{Descriptive ratios of run-level \pctl{99.9}. Each block column gives the median ratio and number of pairs. The last column counts comparisons on opposite sides of one in the two blocks, over all comparisons observed in both.}
+\label{tab:d532-ratios}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Comparison & Block 1 & Block 2 & Direction reversed \\
+\midrule
+Changed/default hardware ($H1/H0$)  & 0.988 (90) & 0.976 (84) & 31/84 \\
+Ring one-line/off (R1/R0)            & 0.978 (36) & 0.995 (32) & 18/32 \\
+Ring latency-matched/off (R2/R0)     & 1.005 (36) & 1.014 (33) & 13/33 \\
+Linked one-hop/off (L1/L0)           & 1.019 (36) & 1.017 (34) & 16/34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For RQ1, the block medians place R1/R0 just below one and R2/R0 and L1/L0 just above one. The direction at a particular setting was less stable. For example, R1/R0 crossed one between blocks in 18 of 32 repeated comparisons. Across all four rows, direction reversed in 78 of 183 comparisons. Several ratios share an observation, so the 183 comparisons are dependent.
+
+For RQ2, stratifying the hardware comparison by placement reveals differences that the overall medians conceal. At near placement the median $H1/H0$ ratio was 1.034 in both blocks (45 and 42 pairs). At far placement it was 0.891 and 0.904 (45 and 42 pairs). Each median summarizes the available package, working-set and load combinations within that placement. Missing second-block settings and placement-specific clock qualification limit interpretation of this descriptive pattern. Estimating a hardware-by-placement interaction requires the planned precision analysis.
